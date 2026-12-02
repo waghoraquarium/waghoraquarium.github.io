@@ -1308,6 +1308,15 @@ body.anim-paused #startSwim .rays,body.anim-paused #startSwim .sbub,body.anim-pa
 #startInfo{font-size:clamp(.88rem,3.3vw,1.05rem);line-height:1.4;padding:0 6px}
 #viewStart #devCredit,#viewStart #iabHelpLinkStart{color:rgba(255,255,255,.78)!important;opacity:1!important}
 </style>
+<style id="minigame-touch-lock">
+.arena, .hab-zone, .drag-tray, .drag-item, .slot-box, .swipe-card-full,
+#s45Arena, #s45PadWrap, #s45JoyBase, #s45JoyKnob, canvas {
+  touch-action: none !important;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+</style>
 </head>
 <body>
 <div class="bubbles" id="bubbles"></div>
