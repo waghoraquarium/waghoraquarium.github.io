@@ -277,10 +277,64 @@
       .memo-table { font-size: 11px !important; }
       .memo-table th, .memo-table td { padding: 3px 4px !important; }
     }
+    #offlineBanner {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 9998;
+      background: #991B1B;
+      color: #FFFFFF;
+      text-align: center;
+      padding: 8px 16px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+    #offlineBanner.show { display: block; }
+    @keyframes waghorShimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    .waghor-skeleton {
+      display: inline-block;
+      border-radius: 0.5rem;
+      background: linear-gradient(90deg, rgba(148,163,184,0.18) 25%, rgba(148,163,184,0.34) 50%, rgba(148,163,184,0.18) 75%);
+      background-size: 200% 100%;
+      animation: waghorShimmer 1.35s ease-in-out infinite;
+    }
+    html[data-theme="dark"] .waghor-skeleton {
+      background: linear-gradient(90deg, rgba(148,163,184,0.12) 25%, rgba(148,163,184,0.24) 50%, rgba(148,163,184,0.12) 75%);
+      background-size: 200% 100%;
+    }
+    .waghor-sync-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.3;
+      border: 1px solid var(--bot-border);
+      background: var(--bot-surface);
+      color: var(--bot-accent);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .waghor-sync-pill-btn.outbox {
+      color: #D97706;
+      border-color: rgba(245, 158, 11, 0.45);
+      background: rgba(245, 158, 11, 0.12);
+    }
+    html[data-theme="dark"] .waghor-sync-pill-btn.outbox {
+      color: #FCD34D;
+      background: rgba(245, 158, 11, 0.2);
+    }
+    .waghor-sync-pill-btn.hidden { display: none; }
   </style>
 <style id="waghor-no-zoom-css">*,*::before,*::after{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y;}html,body{touch-action:pan-x pan-y!important;-ms-touch-action:pan-x pan-y!important;}@supports (-webkit-touch-callout:none){input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:max(16px,1em)!important;}}</style><script id="waghor-no-zoom-js">(function(){var o={passive:false,capture:true};var p=function(e){if(e.cancelable!==false)e.preventDefault();};var t=function(e){if((e.touches&&e.touches.length>1)||(typeof e.scale==="number"&&e.scale!==1)){if(e.cancelable!==false)e.preventDefault();}};["gesturestart","gesturechange","gestureend"].forEach(function(ev){document.addEventListener(ev,p,o);window.addEventListener(ev,p,o);});document.addEventListener("touchstart",t,o);document.addEventListener("touchmove",t,o);})();</script>
 </head>
 <body class="pb-28 md:pb-10">
+  <div id="offlineBanner" class="no-print" role="status" aria-live="polite">ไม่มีการเชื่อมต่ออินเทอร์เน็ต กำลังแสดงข้อมูลที่บันทึกไว้ในเครื่อง</div>
 
   <!-- CENTRAL SSO / DEMO AUTH GATE -->
   <div id="auth-gate" role="dialog" aria-modal="true" aria-label="เข้าสู่ระบบ Waghor AquaBreed" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 no-print overflow-y-auto">
@@ -358,6 +412,8 @@
           <i data-lucide="refresh-cw" class="w-4 h-4" aria-hidden="true"></i>
           <span class="hidden sm:inline" id="sync-label">โหมดทดลอง</span>
         </button>
+        <button id="btn-sync-retry" type="button" class="hidden waghor-sync-pill-btn">ลองซิงค์ใหม่</button>
+        <button id="outboxSyncBtn" type="button" class="hidden waghor-sync-pill-btn outbox"></button>
         <button id="btn-open-settings" type="button" aria-label="ตั้งค่าระบบสำหรับผู้ดูแล" title="ตั้งค่าระบบ (Admin)" class="hidden tap-target p-2 rounded-2xl items-center justify-center transition" style="background: var(--bot-surface-alt); color: var(--bot-text); border: 1px solid var(--bot-border);">
           <i data-lucide="settings" class="w-4 h-4" aria-hidden="true"></i>
         </button>
@@ -1387,6 +1443,11 @@
   const DEFAULT_API_URL = 'https://script.google.com/macros/s/AKfycbzXvBGokDV2LTsr1eVqyktGUz5RtwFA9bvnWZR92q3fp_qPMQLgqCh58PrRoYo2HDuS/exec';
   const SSO_STORAGE_KEY = 'waghor_sso_session';
   const DEMO_USER_KEY = 'waghor_aquabreed_demo_staff';
+  const DATA_CACHE_KEY = 'waghor_aquabreed_cache_v1';
+  const SYNC_META_KEY = 'waghor_aquabreed_sync_meta_v1';
+  const OUTBOX_KEY = 'waghor_aquabreed_outbox_v1';
+  const OUTBOX_MAX_BYTES = 200 * 1024;
+  const CACHE_MAX_BYTES = 1500 * 1024;
   const THAI_MONTHS = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
   const THAI_MONTHS_SHORT = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
 
@@ -1672,6 +1733,8 @@
   };
 
   let state = JSON.parse(JSON.stringify(SEED_STATE));
+  let isHydratedFromCache = false;
+  let isFlushingOutbox = false;
   let currentUser = null;
   let adminViewScope = 'wanpen';
   let activeLogMode = 'death';
@@ -1724,44 +1787,305 @@
     }
   }
 
+  function formatSyncClock(ts) {
+    const d = ts ? new Date(ts) : new Date();
+    return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ' น.';
+  }
+
+  function loadSyncMeta() {
+    try {
+      const raw = localStorage.getItem(SYNC_META_KEY);
+      const parsed = raw ? JSON.parse(raw) : null;
+      return (parsed && typeof parsed === 'object') ? parsed : {};
+    } catch (e) { return {}; }
+  }
+
+  function saveSyncMeta(patch) {
+    try {
+      const next = Object.assign({}, loadSyncMeta(), patch || {});
+      localStorage.setItem(SYNC_META_KEY, JSON.stringify(next));
+      return next;
+    } catch (e) { return {}; }
+  }
+
+  const STATE_CACHE_KEYS = ['tanks','exhibit_tanks','species','staff','lots','movements','mortality','live_feed','snapshots','plankton_lab','plankton_issues','mass_algae'];
+
+  function snapshotStateSlices() {
+    const snap = {};
+    STATE_CACHE_KEYS.forEach(k => {
+      snap[k] = JSON.parse(JSON.stringify(Array.isArray(state[k]) ? state[k] : []));
+    });
+    return snap;
+  }
+
+  function restoreStateSlices(snap) {
+    if (!snap || typeof snap !== 'object') return;
+    STATE_CACHE_KEYS.forEach(k => {
+      if (Array.isArray(snap[k])) state[k] = snap[k];
+    });
+  }
+
+  function loadDataCache() {
+    try {
+      const raw = localStorage.getItem(DATA_CACHE_KEY);
+      if (!raw) return false;
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.tanks)) return false;
+      STATE_CACHE_KEYS.forEach(k => {
+        if (Array.isArray(parsed[k])) state[k] = parsed[k];
+      });
+      if (parsed.auth_session) state.auth_session = parsed.auth_session;
+      isHydratedFromCache = true;
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function saveDataCache() {
+    try {
+      const payload = {};
+      STATE_CACHE_KEYS.forEach(k => {
+        payload[k] = Array.isArray(state[k]) ? state[k] : [];
+      });
+      if (state.auth_session) payload.auth_session = state.auth_session;
+      const raw = JSON.stringify(payload);
+      if (raw.length <= CACHE_MAX_BYTES) {
+        localStorage.setItem(DATA_CACHE_KEY, raw);
+      }
+    } catch (e) {}
+  }
+
+  function loadOutbox() {
+    try {
+      const raw = localStorage.getItem(OUTBOX_KEY);
+      if (!raw) return [];
+      const arr = JSON.parse(raw);
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+
+  function saveOutbox(queue) {
+    try {
+      localStorage.setItem(OUTBOX_KEY, JSON.stringify(Array.isArray(queue) ? queue : []));
+    } catch (e) { return false; }
+    updateOutboxUI();
+    return true;
+  }
+
+  function updateOutboxUI() {
+    const queue = loadOutbox();
+    const btn = document.getElementById('outboxSyncBtn');
+    const banner = document.getElementById('offlineBanner');
+    if (btn) {
+      if (queue.length > 0) {
+        btn.textContent = `ซิงค์คิวค้าง (${queue.length})`;
+        btn.classList.remove('hidden');
+        btn.disabled = isFlushingOutbox;
+      } else {
+        btn.classList.add('hidden');
+      }
+    }
+    if (banner) {
+      banner.textContent = queue.length > 0
+        ? `ไม่มีการเชื่อมต่ออินเทอร์เน็ต กำลังแสดงข้อมูลในเครื่อง (มีรายการรอซิงค์ ${queue.length} รายการ)`
+        : 'ไม่มีการเชื่อมต่ออินเทอร์เน็ต กำลังแสดงข้อมูลที่บันทึกไว้ในเครื่อง';
+    }
+  }
+
+  function enqueueOutbox(entry) {
+    const item = {
+      id: entry.id || `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+      action: entry.action,
+      payload: entry.payload || {},
+      client_tx_id: entry.client_tx_id || `${entry.action}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
+      createdAt: entry.createdAt || Date.now()
+    };
+    const serialized = JSON.stringify(item);
+    if (serialized.length > OUTBOX_MAX_BYTES) {
+      return { ok: false, reason: 'too_large', bytes: serialized.length };
+    }
+    const queue = loadOutbox();
+    if (JSON.stringify([...queue, item]).length > 1024 * 1024) {
+      return { ok: false, reason: 'queue_full' };
+    }
+    queue.push(item);
+    if (!saveOutbox(queue)) return { ok: false, reason: 'storage_error' };
+    return { ok: true };
+  }
+
+  async function flushOutbox(opts) {
+    const silent = Boolean(opts && opts.silent);
+    if (isFlushingOutbox) return false;
+    const queue = loadOutbox();
+    if (!queue.length) {
+      updateOutboxUI();
+      return true;
+    }
+    if (!getApiUrl()) return false;
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      if (!silent) showToast('ยังไม่มีการเชื่อมต่ออินเทอร์เน็ต ไม่สามารถส่งคิวค้างได้', true);
+      return false;
+    }
+    isFlushingOutbox = true;
+    updateOutboxUI();
+    let flushedCount = 0;
+    try {
+      const remaining = queue.slice();
+      while (remaining.length > 0) {
+        const item = remaining[0];
+        try {
+          await apiPost(item.action, Object.assign({}, item.payload, { client_tx_id: item.client_tx_id }));
+          remaining.shift();
+          flushedCount++;
+          saveOutbox(remaining);
+        } catch (err) {
+          if (err && err.isNetworkError) {
+            if (!silent) showToast('การเชื่อมต่อขัดข้อง ยังเหลือคิวรอซิงค์ ' + remaining.length + ' รายการ', true);
+            return false;
+          }
+          saveOutbox(remaining);
+          if (err && err.isAuthError) {
+            showToast('ซิงค์คิวค้างหยุดชั่วคราว: กรุณาเข้าสู่ระบบใหม่', true);
+            showAuthGate(err.message || 'เซสชันหมดอายุ กรุณาเข้าสู่ระบบใหม่');
+          } else {
+            showToast('ซิงค์คิวค้างไม่สำเร็จ: ' + (err && err.message ? err.message : 'เซิร์ฟเวอร์ปฏิเสธคำขอ'), true);
+          }
+          return false;
+        }
+      }
+      if (flushedCount > 0) {
+        showToast(`ซิงค์ข้อมูลที่ค้างอยู่ ${flushedCount} รายการเรียบร้อยแล้ว`);
+        await syncAll({ silent: true });
+      }
+      return true;
+    } finally {
+      isFlushingOutbox = false;
+      updateOutboxUI();
+    }
+  }
+
+  function renderLoadingSkeletons() {
+    const skelCard = `
+      <div class="rounded-2xl border p-4 space-y-2.5" style="background:var(--bot-surface);border-color:var(--bot-border);" aria-hidden="true">
+        <div class="flex items-center justify-between gap-2">
+          <span class="waghor-skeleton h-4 w-2/5"></span>
+          <span class="waghor-skeleton h-5 w-16 rounded-full"></span>
+        </div>
+        <span class="waghor-skeleton h-3.5 w-3/4 block"></span>
+        <span class="waghor-skeleton h-3.5 w-1/2 block"></span>
+      </div>`;
+    const stockEl = document.getElementById('stock-cards');
+    const histEl = document.getElementById('history-list');
+    const trfEl = document.getElementById('transfers-list');
+    if (stockEl && !isHydratedFromCache) stockEl.innerHTML = skelCard + skelCard + skelCard + skelCard;
+    if (histEl && !isHydratedFromCache) histEl.innerHTML = skelCard + skelCard + skelCard;
+    if (trfEl && !isHydratedFromCache) trfEl.innerHTML = skelCard + skelCard;
+  }
+
+  function renderEmptyRetryCard(containerId, msg) {
+    const el = document.getElementById(containerId);
+    if (!el || isHydratedFromCache) return;
+    el.innerHTML = `
+      <div class="col-span-full rounded-2xl border border-rose-200 bg-rose-50 p-4 flex items-center justify-between gap-3 flex-wrap text-xs text-rose-700">
+        <span>${esc(msg || 'ไม่สามารถโหลดข้อมูลจากเซิร์ฟเวอร์ได้')}</span>
+        <button type="button" class="waghor-sync-pill-btn" onclick="document.getElementById('btn-sync')?.click()">ลองใหม่อีกครั้ง</button>
+      </div>`;
+  }
+
   async function apiGet(action, params = {}) {
     const url = getApiUrl();
     if (!url) return null;
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      const offErr = new Error('ไม่มีการเชื่อมต่ออินเทอร์เน็ต');
+      offErr.isNetworkError = true;
+      throw offErr;
+    }
     const qs = new URLSearchParams(Object.assign({ action }, params));
     const tok = getSessionToken();
     if (tok) qs.set('sessionToken', tok);
-    const res = await fetchWithTimeout(`${url}?${qs.toString()}`, {}, 25000);
-    const json = await res.json();
-    if (!json.ok) throw new Error(json.error || 'ดึงข้อมูลไม่สำเร็จ');
+    let res;
+    try {
+      res = await fetchWithTimeout(`${url}?${qs.toString()}`, {}, 25000);
+    } catch (err) {
+      if (err && !err.isServerRejection) err.isNetworkError = true;
+      throw err;
+    }
+    if (!res.ok) {
+      const httpErr = new Error('HTTP ' + res.status);
+      httpErr.isNetworkError = res.status >= 500;
+      httpErr.isServerRejection = res.status < 500;
+      throw httpErr;
+    }
+    let json;
+    try {
+      json = await res.json();
+    } catch (_) {
+      const pErr = new Error('การตอบกลับจากเซิร์ฟเวอร์ไม่สมบูรณ์');
+      pErr.isNetworkError = true;
+      throw pErr;
+    }
+    if (!json.ok) {
+      const err = new Error(json.error || 'ดึงข้อมูลไม่สำเร็จ');
+      err.code = json.code;
+      err.isServerRejection = true;
+      err.isAuthError = Boolean(json.authRequired || json.code === 'UNAUTHORIZED' || /session|token|เข้าสู่ระบบ|สิทธิ์|unauthorized/i.test(String(json.error || '')));
+      throw err;
+    }
     return json.data;
   }
 
   async function apiPost(action, body) {
     const url = getApiUrl();
     if (!url) return null;
-    const payload = Object.assign({}, body, {
-      action,
-      sessionToken: getSessionToken(),
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      const offErr = new Error('ไม่มีการเชื่อมต่ออินเทอร์เน็ต');
+      offErr.isNetworkError = true;
+      throw offErr;
+    }
+    const payload = Object.assign({
       client_tx_id: `${action}_${Date.now()}_${Math.random().toString(36).slice(2,8)}`
+    }, body, {
+      action,
+      sessionToken: getSessionToken()
     });
-    const res = await fetchWithTimeout(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(payload)
-    }, 25000);
-    const json = await res.json();
+    let res;
+    try {
+      res = await fetchWithTimeout(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      }, 25000);
+    } catch (err) {
+      if (err && !err.isServerRejection) err.isNetworkError = true;
+      throw err;
+    }
+    if (!res.ok) {
+      const httpErr = new Error('HTTP ' + res.status);
+      httpErr.isNetworkError = res.status >= 500;
+      httpErr.isServerRejection = res.status < 500;
+      throw httpErr;
+    }
+    let json;
+    try {
+      json = await res.json();
+    } catch (_) {
+      const pErr = new Error('การตอบกลับจากเซิร์ฟเวอร์ไม่สมบูรณ์');
+      pErr.isNetworkError = true;
+      throw pErr;
+    }
     if (!json.ok) {
       const err = new Error(json.error || 'บันทึกข้อมูลไม่สำเร็จ');
       err.code = json.code;
+      err.isServerRejection = true;
+      err.isAuthError = Boolean(json.authRequired || json.code === 'UNAUTHORIZED' || /session|token|เข้าสู่ระบบ|สิทธิ์|unauthorized/i.test(String(json.error || '')));
       throw err;
     }
     return json.data;
   }
 
   let _syncAllInFlight = null;
-  async function syncAll() {
+  async function syncAll(opts) {
     if (_syncAllInFlight) return _syncAllInFlight;
-    _syncAllInFlight = _syncAllImpl();
+    _syncAllInFlight = _syncAllImpl(opts);
     try {
       return await _syncAllInFlight;
     } finally {
@@ -1769,19 +2093,30 @@
     }
   }
 
-  async function _syncAllImpl() {
+  async function _syncAllImpl(opts) {
+    const silent = Boolean(opts && opts.silent);
     const dot = document.getElementById('sync-dot');
     const lbl = document.getElementById('sync-label');
+    const retryBtn = document.getElementById('btn-sync-retry');
     const url = getApiUrl();
     if (!url) {
-      dot.className = 'w-2 h-2 rounded-full bg-amber-400';
-      lbl.textContent = 'โหมดทดลอง';
+      if (dot) dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+      if (lbl) lbl.textContent = 'โหมดทดลอง';
+      if (retryBtn) retryBtn.classList.add('hidden');
       renderAll();
       return true;
     }
+    const meta = loadSyncMeta();
+    const lastSyncedAt = Number(meta.lastSyncedAt || 0);
+    if (retryBtn) retryBtn.classList.add('hidden');
+    if (dot) dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
+    if (lbl) {
+      lbl.textContent = (isHydratedFromCache && lastSyncedAt)
+        ? `ข้อมูลแคชล่าสุด ${formatSyncClock(lastSyncedAt)} · กำลังอัปเดต...`
+        : 'กำลังซิงก์...';
+    }
+    if (!isHydratedFromCache) renderLoadingSkeletons();
     try {
-      dot.className = 'w-2 h-2 rounded-full bg-sky-400 animate-pulse';
-      lbl.textContent = 'กำลังซิงก์...';
       let data;
       try {
         data = await apiPost('getBootstrap', {});
@@ -1794,22 +2129,40 @@
       }
       if (data) {
         state = Object.assign({}, state, data);
+        isHydratedFromCache = true;
+        saveDataCache();
+        const nowTs = Date.now();
+        saveSyncMeta({ lastSyncedAt: nowTs });
         if (data.auth_session) {
           applyLoggedInUser(data.auth_session, false, true);
+          saveSessionObj(Object.assign({}, getSessionObj() || {}, data.auth_session));
         }
-        dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
-        lbl.textContent = 'เชื่อมต่อแล้ว';
+        if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+        if (lbl) lbl.textContent = `ซิงค์ล่าสุด ${formatSyncClock(nowTs)}`;
+        if (retryBtn) retryBtn.classList.add('hidden');
         if (data.cross_sync && data.cross_sync.synced > 0) {
           showToast(`ซิงก์สถานะ AquaLog แล้ว (รับเข้า ${data.cross_sync.completed} / ตีกลับ ${data.cross_sync.rejected})`);
         }
       }
       renderAll();
+      if (loadOutbox().length > 0 && navigator.onLine !== false) {
+        flushOutbox({ silent: true });
+      }
       return true;
     } catch (err) {
       console.error('syncAll error:', err);
-      dot.className = 'w-2 h-2 rounded-full bg-rose-500';
-      lbl.textContent = 'ซิงก์ไม่สำเร็จ';
-      showToast('เชื่อมต่อ Google Sheets ไม่สำเร็จ: ' + err.message, true);
+      if (dot) dot.className = 'w-2 h-2 rounded-full bg-rose-500';
+      if (lbl) {
+        lbl.textContent = lastSyncedAt
+          ? `ข้อมูลแคช ${formatSyncClock(lastSyncedAt)} (ซิงค์ไม่สำเร็จ)`
+          : 'ซิงค์ไม่สำเร็จ';
+      }
+      if (retryBtn) retryBtn.classList.remove('hidden');
+      if (!isHydratedFromCache) {
+        renderEmptyRetryCard('stock-cards', 'ไม่สามารถโหลดข้อมูลสต็อกได้: ' + err.message);
+        renderEmptyRetryCard('transfers-list', 'ไม่สามารถโหลดข้อมูลรายการรับเข้าได้');
+      }
+      if (!silent) showToast('เชื่อมต่อ Google Sheets ไม่สำเร็จ: ' + err.message, true);
       return false;
     }
   }
@@ -1928,8 +2281,39 @@
         showAuthGate();
         return;
       }
+      const hadCache = loadDataCache();
+      const sessObj = getSessionObj();
+      const cachedUser = (sessObj && (sessObj.fullName || sessObj.staff_name)) ? sessObj : state.auth_session;
+      if (hadCache && cachedUser) {
+        applyLoggedInUser(cachedUser, true);
+        if (loadOutbox().length > 0 && navigator.onLine !== false) {
+          flushOutbox({ silent: true });
+        }
+        (async () => {
+          try {
+            const sess = await apiPost('validateSession', {});
+            saveSessionObj(Object.assign({}, getSessionObj() || {}, sess));
+            applyLoggedInUser(sess, false, true);
+            await syncAll({ silent: true });
+          } catch (err) {
+            if (err && err.isNetworkError) {
+              const meta = loadSyncMeta();
+              const dot = document.getElementById('sync-dot');
+              const lbl = document.getElementById('sync-label');
+              const retryBtn = document.getElementById('btn-sync-retry');
+              if (dot) dot.className = 'w-2 h-2 rounded-full bg-rose-500';
+              if (lbl) lbl.textContent = meta.lastSyncedAt ? `ข้อมูลแคช ${formatSyncClock(meta.lastSyncedAt)} (ซิงค์ไม่สำเร็จ)` : 'ซิงค์ไม่สำเร็จ';
+              if (retryBtn) retryBtn.classList.remove('hidden');
+            } else {
+              showAuthGate((err && err.message) || 'เซสชันหมดอายุ กรุณาเข้าสู่ระบบใหม่');
+            }
+          }
+        })();
+        return;
+      }
       try {
         const sess = await apiPost('validateSession', {});
+        saveSessionObj(Object.assign({}, getSessionObj() || {}, sess));
         applyLoggedInUser(sess, false);
         await runInitialSyncWithSplash();
       } catch (err) {
@@ -4640,7 +5024,59 @@
   document.getElementById('btn-cancel-plk-edit').addEventListener('click', resetPlkForm);
   document.getElementById('btn-cancel-issue-edit').addEventListener('click', resetIssueForm);
 
-  /* ======================== SUBMIT HANDLERS (WITH DOUBLE-SUBMIT GUARD) ======================== */
+  /* ======================== SUBMIT HANDLERS (WITH DOUBLE-SUBMIT GUARD & OPTIMISTIC OUTBOX) ======================== */
+  async function runOptimisticMutation({ action, payload, applyOptimistic, onServerSuccess, okMsg, offlineMsg, onRollback }) {
+    const snap = snapshotStateSlices();
+    applyOptimistic();
+    saveDataCache();
+    renderAll();
+    if (!getApiUrl()) {
+      if (okMsg) showToast(okMsg);
+      return { ok: true, localOnly: true };
+    }
+    const client_tx_id = `${action}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+    try {
+      const res = await apiPost(action, Object.assign({}, payload, { client_tx_id }));
+      if (typeof onServerSuccess === 'function') {
+        await onServerSuccess(res);
+      } else {
+        await syncAll({ silent: true });
+      }
+      saveDataCache();
+      if (okMsg) showToast(okMsg);
+      return { ok: true, res };
+    } catch (err) {
+      if (err && err.isNetworkError) {
+        const qRes = enqueueOutbox({ action, payload, client_tx_id });
+        if (qRes.ok) {
+          saveDataCache();
+          showToast(offlineMsg || 'บันทึกไว้ในคิวออฟไลน์แล้ว จะซิงค์อัตโนมัติเมื่อออนไลน์');
+          return { ok: true, queued: true };
+        }
+        restoreStateSlices(snap);
+        if (typeof onRollback === 'function') onRollback();
+        saveDataCache();
+        renderAll();
+        showToast(
+          qRes.reason === 'too_large'
+            ? 'ข้อมูลมีขนาดใหญ่เกิน 200 KB สำหรับคิวออฟไลน์ กรุณาลองใหม่อีกครั้งเมื่อออนไลน์'
+            : 'ไม่สามารถบันทึกคิวออฟไลน์ได้ กรุณาลองใหม่อีกครั้ง',
+          true
+        );
+        return { ok: false, error: err };
+      }
+      restoreStateSlices(snap);
+      if (typeof onRollback === 'function') onRollback();
+      saveDataCache();
+      renderAll();
+      showToast((err && err.message) || 'บันทึกข้อมูลไม่สำเร็จ', true);
+      if (err && err.isAuthError) {
+        showAuthGate(err.message || 'เซสชันหมดอายุ กรุณาเข้าสู่ระบบใหม่');
+      }
+      return { ok: false, error: err };
+    }
+  }
+
   document.getElementById('form-death').addEventListener('submit', async (e) => {
     e.preventDefault();
     const btn = document.getElementById('btn-submit-death');
@@ -4661,23 +5097,25 @@
         weight_g: document.getElementById('death-weight').value,
         note: document.getElementById('death-note').value.trim()
       };
-      if (getApiUrl()) {
-        await apiPost('recordDeath', payload);
-        await syncAll();
-      } else {
-        const { cost, carried } = fifoDeductLocal(tankId, species_id, life_stage, qty);
-        const sp = state.species.find(s => s.species_id === species_id);
-        const tk = state.tanks.find(t => t.tank_id === tankId);
-        state.mortality.push(Object.assign({
-          death_id: 'DTH-LOCAL-' + Date.now(), species_name_snapshot: sp ? sp.species_name_th : species_id,
-          water_type: tk ? tk.water_type : 'น้ำเค็ม', unit_cost: qty ? cost / qty : 0, total_cost: cost,
-          created_by: actorId(), _carried: carried
-        }, payload));
-        renderAll();
+      const result = await runOptimisticMutation({
+        action: 'recordDeath',
+        payload,
+        applyOptimistic: () => {
+          const { cost, carried } = fifoDeductLocal(tankId, species_id, life_stage, qty);
+          const sp = state.species.find(s => s.species_id === species_id);
+          const tk = state.tanks.find(t => t.tank_id === tankId);
+          state.mortality.push(Object.assign({
+            death_id: 'DTH-LOCAL-' + Date.now(), species_name_snapshot: sp ? sp.species_name_th : species_id,
+            water_type: tk ? tk.water_type : 'น้ำเค็ม', unit_cost: qty ? cost / qty : 0, total_cost: cost,
+            created_by: actorId(), _carried: carried
+          }, payload));
+        },
+        okMsg: 'บันทึกซากสัตว์น้ำเรียบร้อยแล้ว'
+      });
+      if (result.ok) {
+        document.getElementById('death-symptoms').value = '';
+        document.getElementById('death-note').value = '';
       }
-      document.getElementById('death-symptoms').value = '';
-      document.getElementById('death-note').value = '';
-      showToast('บันทึกซากสัตว์น้ำเรียบร้อยแล้ว');
     } catch (err) {
       console.error(err);
       showToast(err.message, true);
@@ -4703,33 +5141,33 @@
         ready_for_display: document.getElementById('move-ready').checked,
         note: document.getElementById('move-note').value.trim()
       };
-      if (getApiUrl()) {
-        await apiPost('recordMovement', payload);
-        await syncAll();
-      } else {
-        const sp = state.species.find(s => s.species_id === speciesId);
-        const tk = state.tanks.find(t => t.tank_id === tankId);
-        if (moveDir === 'IN') {
-          state.lots.push({
-            lot_id: 'LOT-LOCAL-' + Date.now(), tank_id: tankId, species_id: speciesId,
-            species_name_snapshot: sp ? sp.species_name_th : speciesId, water_type: tk ? tk.water_type : 'น้ำเค็ม',
-            life_stage: payload.life_stage, received_date: activeDateIso, source_type: payload.category,
-            unit_cost: payload.category === 'จัดซื้อ' ? payload.unit_cost : 0,
-            qty_initial: qty, qty_remaining: qty, ready_for_display: payload.ready_for_display, status: 'ACTIVE', note: payload.note
+      const result = await runOptimisticMutation({
+        action: 'recordMovement',
+        payload,
+        applyOptimistic: () => {
+          const sp = state.species.find(s => s.species_id === speciesId);
+          const tk = state.tanks.find(t => t.tank_id === tankId);
+          if (moveDir === 'IN') {
+            state.lots.push({
+              lot_id: 'LOT-LOCAL-' + Date.now(), tank_id: tankId, species_id: speciesId,
+              species_name_snapshot: sp ? sp.species_name_th : speciesId, water_type: tk ? tk.water_type : 'น้ำเค็ม',
+              life_stage: payload.life_stage, received_date: activeDateIso, source_type: payload.category,
+              unit_cost: payload.category === 'จัดซื้อ' ? payload.unit_cost : 0,
+              qty_initial: qty, qty_remaining: qty, ready_for_display: payload.ready_for_display, status: 'ACTIVE', note: payload.note
+            });
+          } else {
+            fifoDeductLocal(tankId, speciesId, payload.life_stage, qty);
+          }
+          state.movements.push({
+            move_id: 'MOV-LOCAL-' + Date.now(), move_date: activeDateIso, direction: moveDir, category: payload.category,
+            from_tank_id: moveDir === 'OUT' ? tankId : '', to_tank_id: moveDir === 'IN' ? tankId : '',
+            species_id: speciesId, species_name_snapshot: sp ? sp.species_name_th : speciesId, life_stage: payload.life_stage,
+            qty, unit_cost: payload.unit_cost, transfer_status: 'COMPLETED', created_by: actorId(), note: payload.note
           });
-        } else {
-          fifoDeductLocal(tankId, speciesId, payload.life_stage, qty);
-        }
-        state.movements.push({
-          move_id: 'MOV-LOCAL-' + Date.now(), move_date: activeDateIso, direction: moveDir, category: payload.category,
-          from_tank_id: moveDir === 'OUT' ? tankId : '', to_tank_id: moveDir === 'IN' ? tankId : '',
-          species_id: speciesId, species_name_snapshot: sp ? sp.species_name_th : speciesId, life_stage: payload.life_stage,
-          qty, unit_cost: payload.unit_cost, transfer_status: 'COMPLETED', created_by: actorId(), note: payload.note
-        });
-        renderAll();
-      }
-      document.getElementById('move-note').value = '';
-      showToast('บันทึกรายการรับเข้า/ส่งออกเรียบร้อยแล้ว');
+        },
+        okMsg: 'บันทึกรายการรับเข้า/ส่งออกเรียบร้อยแล้ว'
+      });
+      if (result.ok) document.getElementById('move-note').value = '';
     } catch (err) {
       console.error(err);
       showToast(err.message, true);
@@ -4753,26 +5191,26 @@
         from_tank_id: fromTank, to_tank_id: toTank, species_id, life_stage,
         qty, note: document.getElementById('trf-note').value.trim()
       };
-      if (getApiUrl()) {
-        await apiPost('createTransfer', payload);
-        await syncAll();
-      } else {
-        const { carried } = fifoDeductLocal(fromTank, species_id, life_stage, qty);
-        const sp = state.species.find(s => s.species_id === species_id);
-        state.movements.push({
-          move_id: 'EXP-LOCAL-' + Date.now(), move_date: activeDateIso,
-          direction: trfScope === 'AQUALOG_DISPLAY' ? 'EXPORT_DISPLAY' : 'TRANSFER',
-          category: trfScope === 'AQUALOG_DISPLAY' ? 'ส่งเข้าตู้จัดแสดง' : 'ย้ายภายในเพาะเลี้ยง',
-          from_tank_id: fromTank, to_tank_id: toTank, species_id,
-          species_name_snapshot: sp ? sp.species_name_th : species_id,
-          life_stage, qty, transfer_status: 'PENDING_RECEIVE',
-          linked_aqualog_move_id: trfScope === 'AQUALOG_DISPLAY' ? 'TRF-DEMO' : '',
-          created_by: actorId(), note: payload.note, _carried: carried
-        });
-        renderAll();
-      }
-      document.getElementById('trf-note').value = '';
-      showToast(trfScope === 'AQUALOG_DISPLAY' ? 'ส่งคำขอโอนเข้าตู้จัดแสดงใน AquaLog แล้ว' : 'สร้างรายการโอนย้ายภายในแผนกเพาะเลี้ยงแล้ว');
+      const result = await runOptimisticMutation({
+        action: 'createTransfer',
+        payload,
+        applyOptimistic: () => {
+          const { carried } = fifoDeductLocal(fromTank, species_id, life_stage, qty);
+          const sp = state.species.find(s => s.species_id === species_id);
+          state.movements.push({
+            move_id: 'EXP-LOCAL-' + Date.now(), move_date: activeDateIso,
+            direction: trfScope === 'AQUALOG_DISPLAY' ? 'EXPORT_DISPLAY' : 'TRANSFER',
+            category: trfScope === 'AQUALOG_DISPLAY' ? 'ส่งเข้าตู้จัดแสดง' : 'ย้ายภายในเพาะเลี้ยง',
+            from_tank_id: fromTank, to_tank_id: toTank, species_id,
+            species_name_snapshot: sp ? sp.species_name_th : species_id,
+            life_stage, qty, transfer_status: 'PENDING_RECEIVE',
+            linked_aqualog_move_id: trfScope === 'AQUALOG_DISPLAY' ? 'TRF-DEMO' : '',
+            created_by: actorId(), note: payload.note, _carried: carried
+          });
+        },
+        okMsg: trfScope === 'AQUALOG_DISPLAY' ? 'ส่งคำขอโอนเข้าตู้จัดแสดงใน AquaLog แล้ว' : 'สร้างรายการโอนย้ายภายในแผนกเพาะเลี้ยงแล้ว'
+      });
+      if (result.ok) document.getElementById('trf-note').value = '';
     } catch (err) {
       console.error(err);
       showToast(err.message, true);
@@ -4791,30 +5229,31 @@
     const [species_id] = spVal.split('||');
     btn.disabled = true;
     try {
-      if (getApiUrl()) {
-        await apiPost('promoteStage', { move_date: activeDateIso, from_tank_id: fromTank, to_tank_id: toTank, species_id, qty });
-        await syncAll();
-      } else {
-        const { cost } = fifoDeductLocal(fromTank, species_id, 'ลูกพันธุ์', qty);
-        const sp = state.species.find(s => s.species_id === species_id);
-        const tkTo = state.tanks.find(t => t.tank_id === toTank);
-        state.lots.push({
-          lot_id: 'LOT-PRM-' + Date.now(), tank_id: toTank, species_id,
-          species_name_snapshot: sp ? sp.species_name_th : species_id,
-          water_type: tkTo ? tkTo.water_type : 'น้ำเค็ม', life_stage: 'พ่อแม่พันธุ์',
-          received_date: activeDateIso, source_type: 'เพาะเลี้ยง',
-          unit_cost: qty ? cost / qty : 0, qty_initial: qty, qty_remaining: qty,
-          ready_for_display: false, status: 'ACTIVE', note: 'เลื่อนขั้นเป็นพ่อแม่พันธุ์'
-        });
-        state.movements.push({
-          move_id: 'PRM-LOCAL-' + Date.now(), move_date: activeDateIso, direction: 'PROMOTE',
-          category: 'เลื่อนขั้นเป็นพ่อแม่พันธุ์', from_tank_id: fromTank, to_tank_id: toTank,
-          species_id, species_name_snapshot: sp ? sp.species_name_th : species_id,
-          life_stage: 'ลูกพันธุ์ -> พ่อแม่พันธุ์', qty, transfer_status: 'COMPLETED', created_by: actorId()
-        });
-        renderAll();
-      }
-      showToast('บันทึกเลื่อนขั้นลูกพันธุ์ → พ่อแม่พันธุ์เรียบร้อยแล้ว');
+      const payload = { move_date: activeDateIso, from_tank_id: fromTank, to_tank_id: toTank, species_id, qty };
+      await runOptimisticMutation({
+        action: 'promoteStage',
+        payload,
+        applyOptimistic: () => {
+          const { cost } = fifoDeductLocal(fromTank, species_id, 'ลูกพันธุ์', qty);
+          const sp = state.species.find(s => s.species_id === species_id);
+          const tkTo = state.tanks.find(t => t.tank_id === toTank);
+          state.lots.push({
+            lot_id: 'LOT-PRM-' + Date.now(), tank_id: toTank, species_id,
+            species_name_snapshot: sp ? sp.species_name_th : species_id,
+            water_type: tkTo ? tkTo.water_type : 'น้ำเค็ม', life_stage: 'พ่อแม่พันธุ์',
+            received_date: activeDateIso, source_type: 'เพาะเลี้ยง',
+            unit_cost: qty ? cost / qty : 0, qty_initial: qty, qty_remaining: qty,
+            ready_for_display: false, status: 'ACTIVE', note: 'เลื่อนขั้นเป็นพ่อแม่พันธุ์'
+          });
+          state.movements.push({
+            move_id: 'PRM-LOCAL-' + Date.now(), move_date: activeDateIso, direction: 'PROMOTE',
+            category: 'เลื่อนขั้นเป็นพ่อแม่พันธุ์', from_tank_id: fromTank, to_tank_id: toTank,
+            species_id, species_name_snapshot: sp ? sp.species_name_th : species_id,
+            life_stage: 'ลูกพันธุ์ -> พ่อแม่พันธุ์', qty, transfer_status: 'COMPLETED', created_by: actorId()
+          });
+        },
+        okMsg: 'บันทึกเลื่อนขั้นลูกพันธุ์ → พ่อแม่พันธุ์เรียบร้อยแล้ว'
+      });
     } catch (err) {
       console.error(err);
       showToast(err.message, true);
@@ -4830,6 +5269,8 @@
     if (isFutureDate(activeDateIso)) return showToast('ไม่สามารถบันทึกวันที่ล่วงหน้าในอนาคตได้', true);
     if (amount_g <= 0) return showToast(`กรุณาระบุปริมาณ (${getFeedUnit(feedTypeVal)}) มากกว่า 0`, true);
     btn.disabled = true;
+    const origLabel = btn.textContent;
+    btn.textContent = 'กำลังบันทึก...';
     try {
       const payload = {
         feed_id: editId,
@@ -4839,41 +5280,37 @@
         destination: document.getElementById('feed-dest').value.trim() || 'ตู้จัดแสดง',
         note: document.getElementById('feed-note').value.trim()
       };
-      const origLabel = btn.textContent;
-      btn.textContent = 'กำลังบันทึก...';
-      try {
-        if (getApiUrl()) {
-          const res = await apiPost('recordLiveFeed', payload);
-          const savedRow = (res && res.row) ? res.row : Object.assign({ feed_id: editId || (res && res.feed_id) || ('FED-' + Date.now()), created_by: actorId() }, payload);
-          state.live_feed = state.live_feed || [];
-          if (editId) {
-            const idx = state.live_feed.findIndex(x => x.feed_id === editId);
-            if (idx >= 0) state.live_feed[idx] = savedRow;
-            else state.live_feed.push(savedRow);
-          } else {
-            state.live_feed.push(savedRow);
-          }
-          renderAll();
-        } else {
+      const tempId = editId || ('FED-LOCAL-' + Date.now());
+      const result = await runOptimisticMutation({
+        action: 'recordLiveFeed',
+        payload,
+        applyOptimistic: () => {
           state.live_feed = state.live_feed || [];
           if (editId) {
             const idx = state.live_feed.findIndex(x => x.feed_id === editId);
             if (idx >= 0) state.live_feed[idx] = Object.assign({}, state.live_feed[idx], payload);
           } else {
-            state.live_feed.push(Object.assign({ feed_id: 'FED-LOCAL-' + Date.now(), created_by: actorId() }, payload));
+            state.live_feed.push(Object.assign({ feed_id: tempId, created_by: actorId() }, payload));
           }
+        },
+        onServerSuccess: (res) => {
+          const savedRow = (res && res.row) ? res.row : Object.assign({ feed_id: editId || (res && res.feed_id) || tempId, created_by: actorId() }, payload);
+          const idx = state.live_feed.findIndex(x => x.feed_id === (editId || tempId));
+          if (idx >= 0) state.live_feed[idx] = savedRow;
+          else state.live_feed.push(savedRow);
           renderAll();
-        }
-        resetFeedForm();
-        showToast(editId ? 'อัปเดตข้อมูลอาหารมีชีวิตเรียบร้อยแล้ว' : 'บันทึกผลผลิตอาหารมีชีวิตเรียบร้อยแล้ว');
-      } finally {
-        btn.textContent = origLabel;
-        if (!document.getElementById('feed-edit-id').value.trim()) btn.textContent = 'บันทึกข้อมูล';
-      }
+        },
+        okMsg: editId ? 'อัปเดตข้อมูลอาหารมีชีวิตเรียบร้อยแล้ว' : 'บันทึกผลผลิตอาหารมีชีวิตเรียบร้อยแล้ว'
+      });
+      if (result.ok) resetFeedForm();
     } catch (err) {
       console.error(err);
       showToast(err.message, true);
-    } finally { btn.disabled = false; }
+    } finally {
+      btn.disabled = false;
+      btn.textContent = origLabel;
+      if (!document.getElementById('feed-edit-id').value.trim()) btn.textContent = 'บันทึกข้อมูล';
+    }
   });
 
   document.getElementById('form-algae-submit').addEventListener('submit', async (e) => {
@@ -4890,6 +5327,8 @@
       return showToast('กรุณาระบุปริมาณผลผลิต (ลิตร)', true);
     }
     btn.disabled = true;
+    const origLabel = btn.textContent;
+    btn.textContent = 'กำลังบันทึก...';
     try {
       const payload = {
         algae_id: editId,
@@ -4904,36 +5343,36 @@
         destination: isRot ? (document.getElementById('alg-dest').value.trim() || 'ลูกปลาการ์ตูน/แมงกะพรุน') : 'อาหารโรติเฟอร์ / อาร์ทีเมีย',
         note: document.getElementById('alg-note').value.trim()
       };
-      const origLabel = btn.textContent;
-      btn.textContent = 'กำลังบันทึก...';
-      try {
-        if (getApiUrl()) {
-          const res = await apiPost('recordMassAlgae', payload);
-          const savedRow = (res && res.row) ? res.row : Object.assign({}, payload, { algae_id: (res && res.algae_id) || editId || ('ALG-' + Date.now()), created_by: actorId() });
-          state.mass_algae = state.mass_algae || [];
-          const idx = editId ? state.mass_algae.findIndex(x => x.algae_id === editId) : -1;
-          if (idx >= 0) state.mass_algae[idx] = Object.assign({}, state.mass_algae[idx], savedRow);
-          else state.mass_algae.push(savedRow);
-          renderAll();
-        } else {
+      const tempId = editId || ('ALG-LOCAL-' + Date.now());
+      const result = await runOptimisticMutation({
+        action: 'recordMassAlgae',
+        payload,
+        applyOptimistic: () => {
           state.mass_algae = state.mass_algae || [];
           if (editId) {
             const item = state.mass_algae.find(x => x.algae_id === editId);
             if (item) Object.assign(item, payload);
           } else {
-            state.mass_algae.push(Object.assign({}, payload, { algae_id: 'ALG-LOCAL-' + Date.now(), created_by: actorId() }));
+            state.mass_algae.push(Object.assign({}, payload, { algae_id: tempId, created_by: actorId() }));
           }
+        },
+        onServerSuccess: (res) => {
+          const savedRow = (res && res.row) ? res.row : Object.assign({}, payload, { algae_id: (res && res.algae_id) || editId || tempId, created_by: actorId() });
+          const idx = state.mass_algae.findIndex(x => x.algae_id === (editId || tempId));
+          if (idx >= 0) state.mass_algae[idx] = Object.assign({}, state.mass_algae[idx], savedRow);
+          else state.mass_algae.push(savedRow);
           renderAll();
-        }
-        resetAlgForm();
-        showToast(editId ? 'อัปเดตข้อมูลแพลงก์ตอนภาคสนามแล้ว' : 'บันทึกข้อมูลแพลงก์ตอนภาคสนามเรียบร้อยแล้ว');
-      } finally {
-        btn.textContent = origLabel;
-      }
+        },
+        okMsg: editId ? 'อัปเดตข้อมูลแพลงก์ตอนภาคสนามแล้ว' : 'บันทึกข้อมูลแพลงก์ตอนภาคสนามเรียบร้อยแล้ว'
+      });
+      if (result.ok) resetAlgForm();
     } catch (err) {
       console.error(err);
       showToast(err.message, true);
-    } finally { btn.disabled = false; }
+    } finally {
+      btn.disabled = false;
+      btn.textContent = origLabel;
+    }
   });
 
   document.getElementById('form-plk-submit').addEventListener('submit', async (e) => {
@@ -4967,26 +5406,29 @@
         activity: '',
         other_note: ''
       };
-      if (getApiUrl()) {
-        const res = await apiPost('savePlanktonLog', payload);
-        const savedRow = (res && res.row) ? res.row : Object.assign({}, payload, { log_id: (res && res.log_id) || editId || ('PLK-' + Date.now()), created_by: actorId() });
-        state.plankton_lab = state.plankton_lab || [];
-        const idx = editId ? state.plankton_lab.findIndex(x => x.log_id === editId) : -1;
-        if (idx >= 0) state.plankton_lab[idx] = Object.assign({}, state.plankton_lab[idx], savedRow);
-        else state.plankton_lab.push(savedRow);
-        renderAll();
-      } else {
-        state.plankton_lab = state.plankton_lab || [];
-        if (editId) {
-          const row = state.plankton_lab.find(x => x.log_id === editId);
-          if (row) Object.assign(row, payload);
-        } else {
-          state.plankton_lab.push(Object.assign({}, payload, { log_id: 'PLK-LOCAL-' + Date.now(), created_by: actorId() }));
-        }
-        renderAll();
-      }
-      resetPlkForm();
-      showToast(editId ? 'อัปเดตข้อมูลแพลงก์ตอนรายวันแล้ว' : 'บันทึกข้อมูลแพลงก์ตอนรายวันเรียบร้อยแล้ว');
+      const tempId = editId || ('PLK-LOCAL-' + Date.now());
+      const result = await runOptimisticMutation({
+        action: 'savePlanktonLog',
+        payload,
+        applyOptimistic: () => {
+          state.plankton_lab = state.plankton_lab || [];
+          if (editId) {
+            const row = state.plankton_lab.find(x => x.log_id === editId);
+            if (row) Object.assign(row, payload);
+          } else {
+            state.plankton_lab.push(Object.assign({}, payload, { log_id: tempId, created_by: actorId() }));
+          }
+        },
+        onServerSuccess: (res) => {
+          const savedRow = (res && res.row) ? res.row : Object.assign({}, payload, { log_id: (res && res.log_id) || editId || tempId, created_by: actorId() });
+          const idx = state.plankton_lab.findIndex(x => x.log_id === (editId || tempId));
+          if (idx >= 0) state.plankton_lab[idx] = Object.assign({}, state.plankton_lab[idx], savedRow);
+          else state.plankton_lab.push(savedRow);
+          renderAll();
+        },
+        okMsg: editId ? 'อัปเดตข้อมูลแพลงก์ตอนรายวันแล้ว' : 'บันทึกข้อมูลแพลงก์ตอนรายวันเรียบร้อยแล้ว'
+      });
+      if (result.ok) resetPlkForm();
     } catch (err) {
       console.error(err);
       showToast(err.message, true);
@@ -5014,42 +5456,51 @@
     try {
       const curScope = activeIssueScope();
       const payload = { issue_id: editId, period_ym, problem, solution, result, work_scope: curScope };
-      let savedIssueId = editId;
-      if (getApiUrl()) {
-        const res = await apiPost('savePlanktonIssue', payload);
-        savedIssueId = (res && res.issue_id) ? res.issue_id : editId;
-        if (savedIssueId) {
-          if (draftIssuePhotos.length) issuePhotosMap[savedIssueId] = draftIssuePhotos.slice();
-          else delete issuePhotosMap[savedIssueId];
+      const pfxMap = { wanpen: 'WIS', techin: 'TIS', nattaphon: 'NIS', kanittha: 'PLI' };
+      const tempId = editId || ((pfxMap[curScope] || 'PLI') + '-LOCAL-' + Date.now());
+      const prevPhotos = issuePhotosMap[tempId] ? issuePhotosMap[tempId].slice() : null;
+      const mutRes = await runOptimisticMutation({
+        action: 'savePlanktonIssue',
+        payload,
+        applyOptimistic: () => {
+          state.plankton_issues = state.plankton_issues || [];
+          if (editId) {
+            const item = state.plankton_issues.find(x => x.issue_id === editId);
+            if (item) Object.assign(item, payload);
+          } else {
+            state.plankton_issues.push(Object.assign({}, payload, { issue_id: tempId, created_by: actorId(), updated_at: todayIso() }));
+          }
+          if (draftIssuePhotos.length) issuePhotosMap[tempId] = draftIssuePhotos.slice();
+          else delete issuePhotosMap[tempId];
           saveIssuePhotosMap();
-        }
-        const savedRow = (res && res.row) ? res.row : Object.assign({}, payload, { issue_id: savedIssueId || ('PLI-' + Date.now()), created_by: actorId(), updated_at: todayIso() });
-        state.plankton_issues = state.plankton_issues || [];
-        const idx = editId ? state.plankton_issues.findIndex(x => x.issue_id === editId) : -1;
-        if (idx >= 0) state.plankton_issues[idx] = Object.assign({}, state.plankton_issues[idx], savedRow);
-        else state.plankton_issues.push(savedRow);
-        renderAll();
-      } else {
-        state.plankton_issues = state.plankton_issues || [];
-        if (editId) {
-          const item = state.plankton_issues.find(x => x.issue_id === editId);
-          if (item) Object.assign(item, payload);
-        } else {
-          const pfxMap = { wanpen: 'WIS', techin: 'TIS', nattaphon: 'NIS', kanittha: 'PLI' };
-          savedIssueId = (pfxMap[curScope] || 'PLI') + '-LOCAL-' + Date.now();
-          state.plankton_issues.push(Object.assign({}, payload, { issue_id: savedIssueId, created_by: actorId(), updated_at: todayIso() }));
-        }
-        if (savedIssueId) {
-          if (draftIssuePhotos.length) issuePhotosMap[savedIssueId] = draftIssuePhotos.slice();
-          else delete issuePhotosMap[savedIssueId];
+        },
+        onServerSuccess: (res) => {
+          const savedIssueId = (res && res.issue_id) ? res.issue_id : tempId;
+          if (savedIssueId && savedIssueId !== tempId) {
+            if (issuePhotosMap[tempId]) {
+              issuePhotosMap[savedIssueId] = issuePhotosMap[tempId];
+              delete issuePhotosMap[tempId];
+              saveIssuePhotosMap();
+            }
+          }
+          const savedRow = (res && res.row) ? res.row : Object.assign({}, payload, { issue_id: savedIssueId, created_by: actorId(), updated_at: todayIso() });
+          const idx = state.plankton_issues.findIndex(x => x.issue_id === tempId || x.issue_id === savedIssueId);
+          if (idx >= 0) state.plankton_issues[idx] = Object.assign({}, state.plankton_issues[idx], savedRow);
+          else state.plankton_issues.push(savedRow);
+          renderAll();
+        },
+        onRollback: () => {
+          if (prevPhotos) issuePhotosMap[tempId] = prevPhotos;
+          else delete issuePhotosMap[tempId];
           saveIssuePhotosMap();
-        }
-        renderAll();
+        },
+        okMsg: editId ? 'อัปเดตรายการปัญหา/แนวทางแก้ไขแล้ว' : 'บันทึกรายการปัญหา/แนวทางแก้ไขเรียบร้อยแล้ว'
+      });
+      if (mutRes.ok) {
+        draftIssuePhotos = [];
+        renderDraftIssuePhotos();
+        resetIssueForm();
       }
-      draftIssuePhotos = [];
-      renderDraftIssuePhotos();
-      resetIssueForm();
-      showToast(editId ? 'อัปเดตรายการปัญหา/แนวทางแก้ไขแล้ว' : 'บันทึกรายการปัญหา/แนวทางแก้ไขเรียบร้อยแล้ว');
     } catch (err) {
       console.error(err);
       showToast(err.message, true);
@@ -5138,20 +5589,22 @@
     if (!confirm(confirmMsg)) return;
     btn.disabled = true;
     try {
-      if (getApiUrl()) {
-        await apiPost(action, { [keyName]: id });
-        await syncAll();
-      } else {
-        const arr = state[listName] || [];
-        const idx = arr.findIndex(x => x[itemKey] === id);
-        if (idx >= 0) arr.splice(idx, 1);
-        renderAll();
+      const result = await runOptimisticMutation({
+        action,
+        payload: { [keyName]: id },
+        applyOptimistic: () => {
+          const arr = state[listName] || [];
+          const idx = arr.findIndex(x => x[itemKey] === id);
+          if (idx >= 0) arr.splice(idx, 1);
+        },
+        okMsg
+      });
+      if (result.ok) {
+        if (document.getElementById('alg-edit-id')?.value === id) resetAlgForm();
+        if (document.getElementById('feed-edit-id')?.value === id) resetFeedForm();
+        if (document.getElementById('plk-edit-id')?.value === id) resetPlkForm();
+        if (document.getElementById('plk-issue-edit-id')?.value === id) resetIssueForm();
       }
-      if (document.getElementById('alg-edit-id')?.value === id) resetAlgForm();
-      if (document.getElementById('feed-edit-id')?.value === id) resetFeedForm();
-      if (document.getElementById('plk-edit-id')?.value === id) resetPlkForm();
-      if (document.getElementById('plk-issue-edit-id')?.value === id) resetIssueForm();
-      showToast(okMsg);
     } catch (err) {
       console.error(err);
       showToast(err.message, true);
@@ -5212,30 +5665,30 @@
     btn.disabled = true;
     try {
       const act = btn.dataset.act === 'confirm' ? 'confirmTransfer' : 'rejectTransfer';
-      if (getApiUrl()) {
-        await apiPost(act, { move_id: btn.dataset.id });
-        await syncAll();
-      } else {
-        const m = state.movements.find(x => x.move_id === btn.dataset.id);
-        if (m) {
-          m.transfer_status = btn.dataset.act === 'confirm' ? 'COMPLETED' : 'REJECTED';
-          if (btn.dataset.act === 'reject' && Array.isArray(m._carried)) {
-            m._carried.forEach(c => {
-              if (c.lotRef) c.lotRef.qty_remaining = Number(c.lotRef.qty_remaining) + Number(c.qty_deducted || 0);
-            });
-          } else if (btn.dataset.act === 'confirm' && m.direction === 'TRANSFER' && m.to_tank_id) {
-            const tkTo = state.tanks.find(t => t.tank_id === m.to_tank_id);
-            state.lots.push({
-              lot_id: 'LOT-TRF-' + Date.now(), tank_id: m.to_tank_id, species_id: m.species_id,
-              species_name_snapshot: m.species_name_snapshot, water_type: tkTo ? tkTo.water_type : 'น้ำเค็ม',
-              life_stage: m.life_stage, received_date: m.move_date, source_type: 'ย้ายภายใน',
-              unit_cost: 0, qty_initial: m.qty, qty_remaining: m.qty, ready_for_display: false, status: 'ACTIVE', note: m.note || ''
-            });
+      await runOptimisticMutation({
+        action: act,
+        payload: { move_id: btn.dataset.id },
+        applyOptimistic: () => {
+          const m = state.movements.find(x => x.move_id === btn.dataset.id);
+          if (m) {
+            m.transfer_status = btn.dataset.act === 'confirm' ? 'COMPLETED' : 'REJECTED';
+            if (btn.dataset.act === 'reject' && Array.isArray(m._carried)) {
+              m._carried.forEach(c => {
+                if (c.lotRef) c.lotRef.qty_remaining = Number(c.lotRef.qty_remaining) + Number(c.qty_deducted || 0);
+              });
+            } else if (btn.dataset.act === 'confirm' && m.direction === 'TRANSFER' && m.to_tank_id) {
+              const tkTo = state.tanks.find(t => t.tank_id === m.to_tank_id);
+              state.lots.push({
+                lot_id: 'LOT-TRF-' + Date.now(), tank_id: m.to_tank_id, species_id: m.species_id,
+                species_name_snapshot: m.species_name_snapshot, water_type: tkTo ? tkTo.water_type : 'น้ำเค็ม',
+                life_stage: m.life_stage, received_date: m.move_date, source_type: 'ย้ายภายใน',
+                unit_cost: 0, qty_initial: m.qty, qty_remaining: m.qty, ready_for_display: false, status: 'ACTIVE', note: m.note || ''
+              });
+            }
           }
-        }
-        renderAll();
-      }
-      showToast(btn.dataset.act === 'confirm' ? 'ยืนยันรับเข้าเรียบร้อยแล้ว' : 'ตีกลับรายการและคืนสต็อกแล้ว');
+        },
+        okMsg: btn.dataset.act === 'confirm' ? 'ยืนยันรับเข้าเรียบร้อยแล้ว' : 'ตีกลับรายการและคืนสต็อกแล้ว'
+      });
     } catch (err) { console.error(err); showToast(err.message, true); }
     finally { btn.disabled = false; }
   });
@@ -5333,48 +5786,53 @@
     saveBtn.disabled = true;
     saveBtn.textContent = 'กำลังบันทึก...';
     try {
-      let summaryMsg = `อัปเดตราคาเป็น ${fmtDec(newCost)} บาท/ตัว แล้ว`;
-      if (getApiUrl()) {
-        const res = await apiPost('updateLotPrice', {
+      let localCount = 0;
+      const result = await runOptimisticMutation({
+        action: 'updateLotPrice',
+        payload: {
           lot_id: lotId,
           new_unit_cost: newCost,
           apply_to_zero_lots: applyZero,
           update_central_price: updateCentral
-        });
-        await syncAll();
-        const parts = [`อัปเดต ${fmtNum((res && res.updated_lots_count) || 1)} ล็อต`];
-        if (updateCentral) {
-          if (res && res.central_updated) parts.push('อัปเดตราคากลางแล้ว');
-          else if (res && res.master_updated) parts.push('อัปเดต Master_Species แล้ว' + (res.central_note ? ` (${res.central_note})` : ''));
-        }
-        summaryMsg = `บันทึกราคา ${fmtDec(newCost)} บ./ตัว (${parts.join(' • ')})`;
-      } else {
-        let count = 0;
-        const target = state.lots.find(x => x.lot_id === lotId);
-        if (target && target.life_stage === 'พ่อแม่พันธุ์') {
-          target.unit_cost = newCost;
-          count++;
-        }
-        if (applyZero) {
-          state.lots.forEach(x => {
-            if (x.lot_id !== lotId && x.species_id === speciesId && x.life_stage === 'พ่อแม่พันธุ์' && Number(x.unit_cost || 0) === 0) {
-              x.unit_cost = newCost;
-              count++;
-            }
-          });
-        }
-        if (updateCentral) {
-          const sp = state.species.find(s => s.species_id === speciesId);
-          if (sp) {
-            sp.reference_price = newCost;
-            sp.price_updated_at = todayIso();
+        },
+        applyOptimistic: () => {
+          const target = state.lots.find(x => x.lot_id === lotId);
+          if (target && target.life_stage === 'พ่อแม่พันธุ์') {
+            target.unit_cost = newCost;
+            localCount++;
           }
+          if (applyZero) {
+            state.lots.forEach(x => {
+              if (x.lot_id !== lotId && x.species_id === speciesId && x.life_stage === 'พ่อแม่พันธุ์' && Number(x.unit_cost || 0) === 0) {
+                x.unit_cost = newCost;
+                localCount++;
+              }
+            });
+          }
+          if (updateCentral) {
+            const sp = state.species.find(s => s.species_id === speciesId);
+            if (sp) {
+              sp.reference_price = newCost;
+              sp.price_updated_at = todayIso();
+            }
+          }
+        },
+        onServerSuccess: async (res) => {
+          await syncAll({ silent: true });
+          const parts = [`อัปเดต ${fmtNum((res && res.updated_lots_count) || localCount || 1)} ล็อต`];
+          if (updateCentral) {
+            if (res && res.central_updated) parts.push('อัปเดตราคากลางแล้ว');
+            else if (res && res.master_updated) parts.push('อัปเดต Master_Species แล้ว' + (res.central_note ? ` (${res.central_note})` : ''));
+          }
+          showToast(`บันทึกราคา ${fmtDec(newCost)} บ./ตัว (${parts.join(' • ')})`);
         }
-        renderAll();
-        summaryMsg = `บันทึกราคา ${fmtDec(newCost)} บ./ตัว (อัปเดต ${fmtNum(count)} ล็อต${updateCentral ? ' • อัปเดตราคากลางแล้ว' : ''})`;
+      });
+      if (result.ok) {
+        closeEditPriceModal();
+        if (result.localOnly) {
+          showToast(`บันทึกราคา ${fmtDec(newCost)} บ./ตัว (อัปเดต ${fmtNum(localCount)} ล็อต${updateCentral ? ' • อัปเดตราคากลางแล้ว' : ''})`);
+        }
       }
-      closeEditPriceModal();
-      showToast(summaryMsg);
     } catch (err) {
       console.error(err);
       showToast(err.message || 'ไม่สามารถบันทึกราคาได้', true);
@@ -5396,15 +5854,15 @@
     const nextReady = btn.dataset.ready !== '1';
     btn.disabled = true;
     try {
-      if (getApiUrl()) {
-        await apiPost('toggleReadyForDisplay', { lot_id: lotId, ready_for_display: nextReady });
-        await syncAll();
-      } else {
-        const l = state.lots.find(x => x.lot_id === lotId);
-        if (l) l.ready_for_display = nextReady;
-        renderAll();
-      }
-      showToast(nextReady ? 'ตั้งสถานะเป็น "พร้อมจัดแสดง" แล้ว' : 'เปลี่ยนกลับเป็นสถานะ "อนุบาล" แล้ว');
+      await runOptimisticMutation({
+        action: 'toggleReadyForDisplay',
+        payload: { lot_id: lotId, ready_for_display: nextReady },
+        applyOptimistic: () => {
+          const l = state.lots.find(x => x.lot_id === lotId);
+          if (l) l.ready_for_display = nextReady;
+        },
+        okMsg: nextReady ? 'ตั้งสถานะเป็น "พร้อมจัดแสดง" แล้ว' : 'เปลี่ยนกลับเป็นสถานะ "อนุบาล" แล้ว'
+      });
     } catch (err) { console.error(err); showToast(err.message, true); }
     finally { btn.disabled = false; }
   });
@@ -5415,23 +5873,23 @@
       if (!confirm('ยืนยันยกเลิกรายการซากนี้และคืนสต็อกกลับล็อตเดิมหรือไม่?')) return;
       deathBtn.disabled = true;
       try {
-        if (getApiUrl()) {
-          await apiPost('cancelMortality', { death_id: deathBtn.dataset.cancelDeath });
-          await syncAll();
-        } else {
-          const idx = state.mortality.findIndex(x => x.death_id === deathBtn.dataset.cancelDeath);
-          if (idx >= 0) {
-            const rec = state.mortality[idx];
-            if (Array.isArray(rec._carried)) {
-              rec._carried.forEach(c => {
-                if (c.lotRef) c.lotRef.qty_remaining = Number(c.lotRef.qty_remaining) + Number(c.qty_deducted || 0);
-              });
+        await runOptimisticMutation({
+          action: 'cancelMortality',
+          payload: { death_id: deathBtn.dataset.cancelDeath },
+          applyOptimistic: () => {
+            const idx = state.mortality.findIndex(x => x.death_id === deathBtn.dataset.cancelDeath);
+            if (idx >= 0) {
+              const rec = state.mortality[idx];
+              if (Array.isArray(rec._carried)) {
+                rec._carried.forEach(c => {
+                  if (c.lotRef) c.lotRef.qty_remaining = Number(c.lotRef.qty_remaining) + Number(c.qty_deducted || 0);
+                });
+              }
+              state.mortality.splice(idx, 1);
             }
-            state.mortality.splice(idx, 1);
-          }
-          renderAll();
-        }
-        showToast('ยกเลิกรายการซากและคืนสต็อกเรียบร้อยแล้ว');
+          },
+          okMsg: 'ยกเลิกรายการซากและคืนสต็อกเรียบร้อยแล้ว'
+        });
       } catch (err) { console.error(err); showToast(err.message, true); }
       finally { deathBtn.disabled = false; }
       return;
@@ -5451,8 +5909,10 @@
   });
 
   /* Buttons */
-  document.getElementById('btn-sync').addEventListener('click', syncAll);
-  document.getElementById('btn-sync-cross').addEventListener('click', syncAll);
+  document.getElementById('btn-sync').addEventListener('click', () => syncAll({ silent: false }));
+  document.getElementById('btn-sync-cross').addEventListener('click', () => syncAll({ silent: false }));
+  document.getElementById('btn-sync-retry')?.addEventListener('click', () => syncAll({ silent: false }));
+  document.getElementById('outboxSyncBtn')?.addEventListener('click', () => flushOutbox({ silent: false }));
   document.getElementById('btn-export-docx').addEventListener('click', exportMemoDocx);
   document.getElementById('btn-plk-docx').addEventListener('click', () => exportPlanktonDocx('plk-report-month'));
   document.getElementById('btn-report-plk-docx').addEventListener('click', () => exportPlanktonDocx('report-plk-month'));
@@ -5593,14 +6053,14 @@
     btn.disabled = true;
     const r = computeMonthlySummary(ym);
     try {
-      if (getApiUrl()) {
-        await apiPost('lockMonth', { period_ym: ym, summary: [r.fw, r.sw] });
-        await syncAll();
-      } else {
-        state.snapshots.push({ period_ym: ym, water_type: 'รวม', locked_at: todayIso(), locked_by: actorId() });
-        renderReportMemo();
-      }
-      showToast(`ปิดยอดเดือน ${r.monthLabel} เรียบร้อยแล้ว`);
+      await runOptimisticMutation({
+        action: 'lockMonth',
+        payload: { period_ym: ym, summary: [r.fw, r.sw] },
+        applyOptimistic: () => {
+          state.snapshots.push({ period_ym: ym, water_type: 'รวม', locked_at: todayIso(), locked_by: actorId() });
+        },
+        okMsg: `ปิดยอดเดือน ${r.monthLabel} เรียบร้อยแล้ว`
+      });
     } catch (err) { console.error(err); showToast(err.message, true); }
     finally { btn.disabled = false; }
   });
@@ -5634,15 +6094,15 @@
     btn.disabled = true;
     try {
       const payload = { species_name_th: name, water_type: document.getElementById('new-sp-water').value, reference_price: Number(document.getElementById('new-sp-price').value || 0) };
-      if (getApiUrl()) {
-        await apiPost('addSpecies', payload);
-        await syncAll();
-      } else {
-        state.species.push(Object.assign({ species_id: 'SPB' + String(state.species.length + 1).padStart(3, '0'), is_active: true }, payload));
-        renderAll();
-      }
-      document.getElementById('new-sp-name').value = '';
-      showToast(`เพิ่มชนิด "${name}" เรียบร้อยแล้ว`);
+      const result = await runOptimisticMutation({
+        action: 'addSpecies',
+        payload,
+        applyOptimistic: () => {
+          state.species.push(Object.assign({ species_id: 'SPB' + String(state.species.length + 1).padStart(3, '0'), is_active: true }, payload));
+        },
+        okMsg: `เพิ่มชนิด "${name}" เรียบร้อยแล้ว`
+      });
+      if (result.ok) document.getElementById('new-sp-name').value = '';
     } catch (err) { console.error(err); showToast(err.message, true); }
     finally { btn.disabled = false; }
   });
@@ -5657,16 +6117,18 @@
     btn.disabled = true;
     try {
       const payload = { tank_id, tank_name, water_type, zone, owner_staff_id };
-      if (getApiUrl()) {
-        await apiPost('addTank', payload);
-        await syncAll();
-      } else {
-        state.tanks.push(Object.assign({}, payload, { is_active: true, work_scope: getTankScope(payload) }));
-        renderAll();
+      const result = await runOptimisticMutation({
+        action: 'addTank',
+        payload,
+        applyOptimistic: () => {
+          state.tanks.push(Object.assign({}, payload, { is_active: true, work_scope: getTankScope(payload) }));
+        },
+        okMsg: `เพิ่มตู้ "${tank_name}" เรียบร้อยแล้ว`
+      });
+      if (result.ok) {
+        document.getElementById('new-tank-id').value = '';
+        document.getElementById('new-tank-name').value = '';
       }
-      document.getElementById('new-tank-id').value = '';
-      document.getElementById('new-tank-name').value = '';
-      showToast(`เพิ่มตู้ "${tank_name}" เรียบร้อยแล้ว`);
     } catch (err) { console.error(err); showToast(err.message, true); }
     finally { btn.disabled = false; }
   });
@@ -5706,7 +6168,26 @@
     renderLiveFeedPanel();
   });
   setSharedDate(activeDateIso);
+  updateOutboxUI();
+  const offlineBannerEl = document.getElementById('offlineBanner');
+  const syncOfflineBanner = () => {
+    if (offlineBannerEl) offlineBannerEl.classList.toggle('show', !navigator.onLine);
+  };
+  window.addEventListener('online', () => {
+    syncOfflineBanner();
+    flushOutbox({ silent: true });
+  });
+  window.addEventListener('offline', syncOfflineBanner);
+  syncOfflineBanner();
   bootstrapAuth();
+
+  if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js', { scope: './' }).catch((err) => {
+        console.warn('[AquaBreed SW] register failed:', err);
+      });
+    });
+  }
 })();
 
     /* === Apple Botanical Glass Theme Toggle (Light / Dark) === */

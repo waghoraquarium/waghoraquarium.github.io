@@ -564,6 +564,37 @@ html[data-theme="dark"] .nav-tab[aria-selected="true"] .tab-count {
   color: #fbbf24;
 }
 
+/* Phase 2 Skeleton Shimmer & Sync Status Pill */
+@keyframes waghorShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+.waghor-skeleton {
+  display: inline-block;
+  border-radius: 0.5rem;
+  background: linear-gradient(90deg, rgba(148,163,184,0.20) 25%, rgba(148,163,184,0.36) 50%, rgba(148,163,184,0.20) 75%);
+  background-size: 200% 100%;
+  animation: waghorShimmer 1.35s ease-in-out infinite;
+}
+[data-theme="dark"] .waghor-skeleton {
+  background: linear-gradient(90deg, rgba(148,163,184,0.12) 25%, rgba(148,163,184,0.26) 50%, rgba(148,163,184,0.12) 75%);
+  background-size: 200% 100%;
+}
+.sync-meta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 6px 12px;
+  border-radius: 12px;
+  background: var(--glass-card-bg);
+  border: 1px solid var(--glass-border);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+.sync-meta-bar[hidden] { display: none; }
+
 /* Main Container */
 main {
   max-width: 704px;
@@ -3343,7 +3374,7 @@ input:focus, select:focus, textarea:focus {
       <img src="data:image/webp;base64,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" alt="น้องวากะ" class="sw-waka-avatar" width="42" height="42">
       <div class="sw-status-copy">
         <span class="status-label sw-status-folio" id="pt" aria-live="polite">ปกติครบ 9/9</span>
-        <span class="sw-status-note">พร้อมสรุปรายงานส่ง Google Sheets และ LINE</span>
+        <span class="sw-status-note" id="sw-sync-meta-note">พร้อมสรุปรายงานส่ง Google Sheets และ LINE</span>
       </div>
       <button type="button" id="offline-status-pill" class="offline-pill" aria-live="polite" title="สถานะพร้อมใช้งานออฟไลน์">กำลังเตรียมแคช...</button>
     </div>
@@ -3383,7 +3414,7 @@ input:focus, select:focus, textarea:focus {
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
       <span id="queue-text">รอซิงก์ขึ้น Google Sheet 0 รายการ</span>
     </span>
-    <button type="button" class="btn btn-primary btn-sm" id="btn-sync-now" style="min-height:36px">ซิงก์ตอนนี้</button>
+    <button type="button" class="btn btn-primary btn-sm" id="btn-sync-now" style="min-height:36px">ซิงค์คิวค้าง (0)</button>
   </div>
 </div>
 
@@ -3655,6 +3686,11 @@ input:focus, select:focus, textarea:focus {
       </div>
     </div>
 
+    <div class="sync-meta-bar" id="hist-sync-meta" hidden>
+      <span id="hist-sync-meta-text">กำลังตรวจสอบสถานะ...</span>
+      <button type="button" class="btn btn-ghost btn-sm" id="hist-retry-btn" hidden style="min-height:28px;padding:3px 10px;font-size:0.75rem;">ลองซิงค์ใหม่</button>
+    </div>
+
     <div id="hist-deeplink-bar" style="display:none;margin-bottom:12px;padding:10px 14px;border-radius:12px;background:#EFF6FF;border:1px solid #BFDBFE;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:#1E3A8A;">
       <span id="hist-deeplink-text"></span>
       <button type="button" class="btn btn-ghost btn-sm" id="hist-deeplink-clear">แสดงทั้งหมด</button>
@@ -3694,7 +3730,10 @@ input:focus, select:focus, textarea:focus {
     <div class="panel">
       <div class="section-head first" style="margin-bottom:4px">
         <h2><span class="section-num">TOP</span> อันดับจุดเสียซ้ำซาก</h2>
-        <span class="section-meta" id="st-source-lbl">จากประวัติในเครื่อง</span>
+        <div style="display:inline-flex;align-items:center;gap:8px;">
+          <span class="section-meta" id="st-source-lbl">จากประวัติในเครื่อง</span>
+          <button type="button" class="btn btn-ghost btn-sm" id="stats-retry-btn" hidden style="min-height:28px;padding:3px 10px;font-size:0.75rem;">ลองซิงค์ใหม่</button>
+        </div>
       </div>
       <div id="st-top-assets"></div>
     </div>
@@ -4035,6 +4074,9 @@ function saveCloudCfg(cfg) {
 }
 const KM = "waghor_checklist_master";
 const KS = "waghor_checklist_tank_species";
+const K_SYNC_META = "waghor_aquacheck_sync_meta_v1";
+const K_OUTBOX = "waghor_aquacheck_outbox_v1";
+const OUTBOX_MAX_BYTES = 200 * 1024;
 const $ = s => document.querySelector(s);
 
 let st = fresh();
@@ -4043,7 +4085,35 @@ let masterStaff = DEFAULT_STAFF.slice();
 let tankSpeciesCache = { updatedAt: "", tanks: {}, aliasMap: {} };
 let swOfflineReady = false;
 let netUnreachable = false;
+let syncMeta = { masterAt: 0, historyAt: 0, statsAt: 0, lastError: "" };
+let lastHistorySyncError = "";
+let cloudStatsLoading = false;
+let lastStatsSyncError = "";
+let isFlushingOutbox = false;
 const CLOUD_FETCH_TIMEOUT_MS = 8500;
+
+function formatSyncClock_(ts) {
+  const d = ts ? new Date(ts) : new Date();
+  return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")} น.`;
+}
+
+function loadSyncMeta_() {
+  const raw = load(K_SYNC_META, null);
+  if (raw && typeof raw === "object") {
+    syncMeta = {
+      masterAt: Number(raw.masterAt) || 0,
+      historyAt: Number(raw.historyAt) || 0,
+      statsAt: Number(raw.statsAt) || 0,
+      lastError: typeof raw.lastError === "string" ? raw.lastError : ""
+    };
+  }
+}
+
+function saveSyncMeta_() {
+  store(K_SYNC_META, syncMeta);
+}
+
+loadSyncMeta_();
 
 async function fetchWithTimeout_(url, options, timeoutMs) {
   const ms = Number(timeoutMs) || CLOUD_FETCH_TIMEOUT_MS;
@@ -4067,22 +4137,24 @@ function registerAquaCheckSW_() {
     swOfflineReady = true;
     updateSyncUI();
   }
-  navigator.serviceWorker.register("./sw.js", { scope: "./" })
-    .then(reg => {
-      if (reg && (reg.active || reg.waiting || reg.installing)) {
-        const markReady = () => { swOfflineReady = true; updateSyncUI(); };
-        if (reg.active) markReady();
-        else {
-          const worker = reg.installing || reg.waiting;
-          if (worker) {
-            worker.addEventListener("statechange", () => {
-              if (worker.state === "activated" || worker.state === "installed") markReady();
-            });
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js", { scope: "./" })
+      .then(reg => {
+        if (reg && (reg.active || reg.waiting || reg.installing)) {
+          const markReady = () => { swOfflineReady = true; updateSyncUI(); };
+          if (reg.active) markReady();
+          else {
+            const worker = reg.installing || reg.waiting;
+            if (worker) {
+              worker.addEventListener("statechange", () => {
+                if (worker.state === "activated" || worker.state === "installed") markReady();
+              });
+            }
           }
         }
-      }
-    })
-    .catch(err => console.warn("[AquaCheck] SW register skipped:", err));
+      })
+      .catch(err => console.warn("[AquaCheck] SW register skipped:", err));
+  });
 }
 const TANK_ID_ALIASES_FE = {
   "BIG_TANK": "BIGTANK",
@@ -4447,8 +4519,48 @@ function getRecentHistory() {
   return load(KH, []).filter(r => r && r.ts >= lim).sort((a, b) => b.ts - a.ts);
 }
 
+function loadOutbox_() {
+  const arr = load(K_OUTBOX, []);
+  return Array.isArray(arr) ? arr : [];
+}
+
+function saveOutbox_(queue) {
+  store(K_OUTBOX, Array.isArray(queue) ? queue : []);
+}
+
 function getPendingRecords() {
-  return getRecentHistory().filter(r => r.syncStatus === "pending");
+  const pendingHist = getRecentHistory().filter(r => r.syncStatus === "pending");
+  const outbox = loadOutbox_();
+  const byId = new Map();
+  outbox.forEach(item => {
+    if (item && item.id) byId.set(String(item.id), item);
+  });
+  pendingHist.forEach(r => {
+    if (r && r.id && !byId.has(String(r.id))) byId.set(String(r.id), r);
+  });
+  return Array.from(byId.values()).sort((a, b) => (Number(a.ts) || 0) - (Number(b.ts) || 0));
+}
+
+function enqueueOutbox_(rec) {
+  if (!rec || !rec.id) return false;
+  const payloadStr = JSON.stringify(recordToPayload(rec));
+  const payloadBytes = typeof Blob !== "undefined" ? new Blob([payloadStr]).size : payloadStr.length;
+  if (payloadBytes > OUTBOX_MAX_BYTES) {
+    return false;
+  }
+  const queue = loadOutbox_();
+  const idx = queue.findIndex(item => item && item.id === rec.id);
+  if (idx >= 0) queue[idx] = rec;
+  else queue.push(rec);
+  saveOutbox_(queue);
+  return true;
+}
+
+function removeOutboxIds_(ids) {
+  const idSet = new Set((ids || []).map(String));
+  if (!idSet.size) return;
+  const next = loadOutbox_().filter(item => item && !idSet.has(String(item.id)));
+  saveOutbox_(next);
 }
 
 function updateSyncUI() {
@@ -4468,17 +4580,74 @@ function updateSyncUI() {
   }
 
   const banner = $("#queue-banner");
+  const syncNowBtn = $("#btn-sync-now");
   if (hasCloud && pending.length > 0) {
     banner.hidden = false;
     $("#queue-text").textContent = `รอซิงก์ขึ้น Google Sheet ${pending.length} รายการ`;
+    if (syncNowBtn) {
+      syncNowBtn.textContent = `ซิงค์คิวค้าง (${pending.length})`;
+      syncNowBtn.disabled = isFlushingOutbox;
+    }
   } else {
     banner.hidden = true;
+    if (syncNowBtn) {
+      syncNowBtn.textContent = "ซิงค์คิวค้าง (0)";
+      syncNowBtn.disabled = false;
+    }
   }
 
   const pill = $("#conn-status-pill");
   if (pill) {
     pill.className = "conn-pill " + (hasCloud ? "ok" : "off");
     pill.textContent = hasCloud ? "เชื่อมต่อ Google Sheets แล้ว" : "ยังไม่ได้เชื่อมต่อ (โหมดในเครื่อง)";
+  }
+
+  const swNote = $("#sw-sync-meta-note");
+  const latestTs = Math.max(syncMeta.historyAt || 0, syncMeta.masterAt || 0);
+  if (swNote) {
+    if (!hasCloud) {
+      swNote.textContent = "โหมดบันทึกในเครื่อง (ยังไม่ได้เชื่อม Google Sheets)";
+    } else if (bgSyncing || cloudHistoryLoading) {
+      swNote.textContent = latestTs
+        ? `ข้อมูลแคชล่าสุด ${formatSyncClock_(latestTs)} · กำลังอัปเดต...`
+        : "กำลังซิงค์ข้อมูลล่าสุดจาก Google Sheets...";
+    } else if (syncMeta.lastError || lastHistorySyncError) {
+      swNote.textContent = latestTs
+        ? `ข้อมูลแคชล่าสุด ${formatSyncClock_(latestTs)} (ซิงก์ไม่สำเร็จ)`
+        : "ซิงก์ไม่สำเร็จ · แตะอัปเดตเพื่อลองใหม่";
+    } else if (latestTs) {
+      swNote.textContent = `ซิงก์ล่าสุด ${formatSyncClock_(latestTs)} · พร้อมส่ง Google Sheets และ LINE`;
+    } else {
+      swNote.textContent = "พร้อมสรุปรายงานส่ง Google Sheets และ LINE";
+    }
+  }
+
+  const histMetaBar = $("#hist-sync-meta");
+  const histMetaText = $("#hist-sync-meta-text");
+  const histRetryBtn = $("#hist-retry-btn");
+  if (histMetaBar && histMetaText) {
+    if (!hasCloud) {
+      histMetaBar.hidden = true;
+    } else {
+      histMetaBar.hidden = false;
+      if (cloudHistoryLoading) {
+        histMetaText.textContent = syncMeta.historyAt
+          ? `ข้อมูลแคชล่าสุด ${formatSyncClock_(syncMeta.historyAt)} · กำลังอัปเดต...`
+          : "กำลังโหลดประวัติจาก Google Sheets...";
+        if (histRetryBtn) histRetryBtn.hidden = true;
+      } else if (lastHistorySyncError) {
+        histMetaText.textContent = syncMeta.historyAt
+          ? `ข้อมูลแคชล่าสุด ${formatSyncClock_(syncMeta.historyAt)} · ซิงก์ไม่สำเร็จ`
+          : `เชื่อมต่อไม่สำเร็จ: ${lastHistorySyncError}`;
+        if (histRetryBtn) histRetryBtn.hidden = false;
+      } else if (syncMeta.historyAt) {
+        histMetaText.textContent = `ซิงก์ประวัติล่าสุด ${formatSyncClock_(syncMeta.historyAt)} (${h.length} รายการ)`;
+        if (histRetryBtn) histRetryBtn.hidden = true;
+      } else {
+        histMetaText.textContent = `ประวัติในเครื่อง ${h.length} รายการ`;
+        if (histRetryBtn) histRetryBtn.hidden = true;
+      }
+    }
   }
 
   const offPill = $("#offline-status-pill");
@@ -4488,7 +4657,10 @@ function updateSyncUI() {
     offPill.classList.remove("is-ready", "is-offline");
     if (isBrowserOffline || netUnreachable) {
       offPill.classList.add("is-offline");
-      offPill.textContent = pending.length > 0 ? `ออฟไลน์ (คิว ${pending.length})` : "ออฟไลน์ • บันทึกได้";
+      offPill.textContent = pending.length > 0 ? `ซิงค์คิวค้าง (${pending.length})` : "ออฟไลน์ • บันทึกได้";
+    } else if (pending.length > 0) {
+      offPill.classList.add("is-offline");
+      offPill.textContent = `ซิงค์คิวค้าง (${pending.length})`;
     } else if (swOfflineReady || hasSpecies) {
       offPill.classList.add("is-ready");
       offPill.textContent = "พร้อมออฟไลน์";
@@ -4698,8 +4870,56 @@ function recordToPayload(rec) {
   };
 }
 
+function rollbackRejectedRecords_(rejectedIds) {
+  const idSet = new Set((rejectedIds || []).map(String));
+  if (!idSet.size) return;
+  removeOutboxIds_(rejectedIds);
+  const all = load(KH, []);
+  const kept = [];
+  let restoredDraft = null;
+  all.forEach(r => {
+    if (r && idSet.has(String(r.id))) {
+      if (r.st && !restoredDraft) restoredDraft = r.st;
+      return;
+    }
+    kept.push(r);
+  });
+  store(KH, kept);
+  if (restoredDraft) {
+    st = Object.assign(fresh(), restoredDraft);
+    draft();
+    render();
+  }
+  updateSyncUI();
+  if (!$("#hist").hidden) renderHist();
+}
+
+async function pushSingleRecordToCloud_(rec) {
+  const res = await fetchWithTimeout_(cloudCfg.url.trim(), {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({
+      token: cloudCfg.token || "",
+      records: [recordToPayload(rec)]
+    })
+  }, CLOUD_FETCH_TIMEOUT_MS);
+  if (!res.ok) {
+    const err = new Error("HTTP " + res.status);
+    err.isHttpReject = res.status >= 400 && res.status < 500;
+    throw err;
+  }
+  const data = await res.json();
+  if (!data || data.ok === false) {
+    const err = new Error((data && data.error) || "Apps Script ปฏิเสธการบันทึก");
+    err.isServerReject = true;
+    throw err;
+  }
+  return data;
+}
+
 async function syncPendingToCloud(silent) {
   if (!isValidAppsScriptUrl(cloudCfg.url)) return false;
+  if (isFlushingOutbox) return false;
   if (typeof navigator !== "undefined" && navigator.onLine === false) {
     if (!silent) toast("ขณะนี้ออฟไลน์ เก็บคิวไว้ซิงก์อัตโนมัติเมื่อมีสัญญาณ");
     return false;
@@ -4709,49 +4929,75 @@ async function syncPendingToCloud(silent) {
     if (!silent) toast("ข้อมูลทั้งหมดซิงก์ขึ้น Google Sheet แล้ว");
     return true;
   }
+  isFlushingOutbox = true;
+  updateSyncUI();
+  let syncedCount = 0;
+  const collectedAsLinks = [];
   try {
-    const res = await fetchWithTimeout_(cloudCfg.url.trim(), {
-      method: "POST",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({
-        token: cloudCfg.token || "",
-        records: pending.map(recordToPayload)
-      })
-    }, CLOUD_FETCH_TIMEOUT_MS);
-    const data = await res.json();
-    if (!data || !data.ok) throw new Error((data && data.error) || "Sync failed");
-    netUnreachable = false;
-    const accepted = new Set(data.acceptedIds || pending.map(r => r.id));
-    const returnedIssueIds = (data && data.issueIds) || {};
-    const lim = Date.now() - 30 * 864e5;
-    const all = load(KH, []).filter(r => r && r.ts >= lim).map(r => {
-      if (accepted.has(r.id)) {
-        const nextCloud = Object.assign({}, r.cloud || {}, {
-          issueId: returnedIssueIds[r.id] || (r.cloud && r.cloud.issueId) || "",
-          resolutionStatus: (r.cloud && r.cloud.resolutionStatus) || (isRecordBad(r) ? "OPEN" : "")
-        });
-        return Object.assign({}, r, { syncStatus: "synced", cloud: nextCloud });
+    for (let i = 0; i < pending.length; i++) {
+      const rec = pending[i];
+      let data;
+      try {
+        data = await pushSingleRecordToCloud_(rec);
+      } catch (err) {
+        if (err && (err.isServerReject || err.isHttpReject)) {
+          netUnreachable = false;
+          const errMsg = err.message || "เซิร์ฟเวอร์ปฏิเสธคำขอ";
+          rollbackRejectedRecords_([rec.id]);
+          if (/token|auth|pin|สิทธิ์/i.test(errMsg)) {
+            cloudCfg.token = "";
+            saveCloudCfg(cloudCfg);
+            openCloudModal();
+          }
+          toast("ส่งข้อมูลไม่สำเร็จ (เซิร์ฟเวอร์ปฏิเสธ): " + errMsg);
+          return false;
+        }
+        netUnreachable = true;
+        updateSyncUI();
+        if (!silent) {
+          const isTimeout = err && err.name === "AbortError";
+          toast(isTimeout
+            ? "เชื่อมต่อช้า/เน็ตถูกบล็อก — เก็บลงคิวออฟไลน์แล้ว รอต่อ Wi-Fi เพื่อส่ง"
+            : "ยังซิงก์ไม่ได้ (อับสัญญาณหรือไม่มีเน็ต) เก็บไว้ในคิวออฟไลน์แล้ว");
+        }
+        return false;
       }
-      return r;
-    });
-    store(KH, all);
-    updateSyncUI();
+
+      netUnreachable = false;
+      const accepted = new Set(data.acceptedIds || [rec.id]);
+      const returnedIssueIds = (data && data.issueIds) || {};
+      const lim = Date.now() - 30 * 864e5;
+      const all = load(KH, []).filter(r => r && r.ts >= lim).map(r => {
+        if (accepted.has(r.id)) {
+          const nextCloud = Object.assign({}, r.cloud || {}, {
+            issueId: returnedIssueIds[r.id] || (r.cloud && r.cloud.issueId) || "",
+            resolutionStatus: (r.cloud && r.cloud.resolutionStatus) || (isRecordBad(r) ? "OPEN" : "")
+          });
+          return Object.assign({}, r, { syncStatus: "synced", cloud: nextCloud });
+        }
+        return r;
+      });
+      store(KH, all);
+      removeOutboxIds_(Array.from(accepted));
+      syncedCount++;
+      syncMeta.historyAt = Date.now();
+      syncMeta.lastError = "";
+      saveSyncMeta_();
+      if (Array.isArray(data.aquaServiceLinks) && data.aquaServiceLinks.length > 0) {
+        data.aquaServiceLinks.forEach(l => collectedAsLinks.push(l));
+      }
+    }
+    if (collectedAsLinks.length > 0) {
+      showAquaServiceSyncBanner_(collectedAsLinks);
+    }
     if (!$("#hist").hidden) renderHist();
-    if (Array.isArray(data.aquaServiceLinks) && data.aquaServiceLinks.length > 0) {
-      showAquaServiceSyncBanner_(data.aquaServiceLinks);
+    if (!silent && syncedCount > 0) {
+      toast(`ซิงก์ขึ้น Google Sheet สำเร็จ ${syncedCount} รายการ`);
     }
-    if (!silent) toast(`ซิงก์ขึ้น Google Sheet สำเร็จ ${pending.length} รายการ`);
     return true;
-  } catch (err) {
-    netUnreachable = true;
+  } finally {
+    isFlushingOutbox = false;
     updateSyncUI();
-    if (!silent) {
-      const isTimeout = err && err.name === "AbortError";
-      toast(isTimeout
-        ? "เชื่อมต่อช้า/เน็ตถูกบล็อก — เก็บลงคิวออฟไลน์แล้ว รอต่อ Wi-Fi เพื่อส่ง"
-        : "ยังซิงก์ไม่ได้ (อับสัญญาณหรือไม่มีเน็ต) เก็บไว้ในคิวออฟไลน์แล้ว");
-    }
-    return false;
   }
 }
 
@@ -4840,8 +5086,12 @@ function applyMasterConfig_(assets, staff, tankSpecies) {
   if (Array.isArray(assets) && assets.length) masterAssets = assets;
   if (Array.isArray(staff) && staff.length) masterStaff = staff;
   store(KM, { assets: masterAssets, staff: masterStaff, updatedAt: Date.now() });
+  syncMeta.masterAt = Date.now();
+  syncMeta.lastError = "";
+  saveSyncMeta_();
   if (tankSpecies && tankSpecies.tanks) applyTankSpeciesCache_(tankSpecies);
   renderStaffDropdown();
+  updateSyncUI();
 }
 
 function mergeCloudHistory_(historyList) {
@@ -4902,6 +5152,10 @@ function mergeCloudHistory_(historyList) {
     .sort((a, b) => b.ts - a.ts);
   store(KH, merged);
   lastCloudHistoryAt = Date.now();
+  lastHistorySyncError = "";
+  syncMeta.historyAt = lastCloudHistoryAt;
+  syncMeta.lastError = "";
+  saveSyncMeta_();
   updateSyncUI();
   if (!$("#hist").hidden) renderHist();
   if (!$("#stats").hidden && statsSource === "local") refreshStatsView(true);
@@ -4975,16 +5229,28 @@ async function pullCloudStats(silent, opts) {
     if (!silent) toast("ยังไม่ได้เชื่อมต่อ Google Sheets");
     return null;
   }
+  cloudStatsLoading = true;
+  lastStatsSyncError = "";
+  if (statsSource === "cloud" && !cloudStatsCache && !$("#stats").hidden) {
+    renderStatsSkeleton_();
+  }
   try {
     const params = opts && opts.nocache ? { nocache: 1 } : {};
     const data = await fetchCloudAction("stats", params);
     if (!data || !data.ok || !data.stats) throw new Error((data && data.error) || "Stats error");
     cloudStatsCache = data.stats;
+    syncMeta.statsAt = Date.now();
+    saveSyncMeta_();
     return cloudStatsCache;
   } catch (err) {
     console.error("[AquaCheck] pullCloudStats error:", err);
+    lastStatsSyncError = (err && err.name === "AbortError")
+      ? "เชื่อมต่อหมดเวลา"
+      : ((err && err.message) || "ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้");
     if (!silent) toast("ดึงสถิติจากชีตกลางไม่สำเร็จ");
     return null;
+  } finally {
+    cloudStatsLoading = false;
   }
 }
 
@@ -4996,6 +5262,9 @@ async function pullCloudHistory(silent, opts) {
     return getRecentHistory();
   }
   cloudHistoryLoading = true;
+  lastHistorySyncError = "";
+  updateSyncUI();
+  if (!$("#hist").hidden && getRecentHistory().length === 0) renderHist();
   const task = (async () => {
     try {
       const params = { days: 30 };
@@ -5009,11 +5278,18 @@ async function pullCloudHistory(silent, opts) {
       return merged;
     } catch (err) {
       console.error("[AquaCheck] pullCloudHistory error:", err);
+      lastHistorySyncError = (err && err.name === "AbortError")
+        ? "เชื่อมต่อหมดเวลา"
+        : ((err && err.message) || "ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้");
+      syncMeta.lastError = lastHistorySyncError;
+      saveSyncMeta_();
       if (!silent) toast("ดึงประวัติจากชีตกลางไม่สำเร็จ");
       return null;
     } finally {
       cloudHistoryLoading = false;
       cloudHistoryPromise = null;
+      updateSyncUI();
+      if (!$("#hist").hidden) renderHist();
     }
   })();
   cloudHistoryPromise = task;
@@ -5095,10 +5371,40 @@ function persist() {
     syncStatus: hasCloud ? "pending" : "local",
     st: JSON.parse(JSON.stringify(st))
   };
+  const payloadStr = JSON.stringify(recordToPayload(rec));
+  const payloadBytes = typeof Blob !== "undefined" ? new Blob([payloadStr]).size : payloadStr.length;
+  const exceedsOutboxLimit = payloadBytes > OUTBOX_MAX_BYTES;
+  if (hasCloud && exceedsOutboxLimit) {
+    if (typeof navigator !== "undefined" && navigator.onLine === false) {
+      toast("ข้อมูลมีขนาดใหญ่เกิน 200 KB ไม่สามารถเก็บเข้าคิวออฟไลน์ได้ กรุณาเชื่อมต่ออินเทอร์เน็ตแล้วลองใหม่");
+      return null;
+    }
+    rec.syncStatus = "local";
+    const lim = Date.now() - 30 * 864e5;
+    const h = load(KH, []).filter(r => r && r.ts >= lim);
+    h.push(rec);
+    store(KH, h);
+    updateSyncUI();
+    pushSingleRecordToCloud_(rec).then(data => {
+      const accepted = new Set((data && data.acceptedIds) || [rec.id]);
+      const all = load(KH, []).map(r => accepted.has(r.id) ? Object.assign({}, r, { syncStatus: "synced" }) : r);
+      store(KH, all);
+      updateSyncUI();
+      if (!$("#hist").hidden) renderHist();
+      toast("ซิงก์ข้อมูลขนาดใหญ่ขึ้น Google Sheet สำเร็จ");
+    }).catch(err => {
+      toast("ส่งข้อมูลขนาดใหญ่ไม่สำเร็จ: " + ((err && err.message) || "กรุณาลองใหม่อีกครั้ง"));
+    });
+    return rec;
+  }
+
   const lim = Date.now() - 30 * 864e5;
   const h = load(KH, []).filter(r => r && r.ts >= lim);
   h.push(rec);
   store(KH, h);
+  if (hasCloud) {
+    enqueueOutbox_(rec);
+  }
   updateSyncUI();
   if (hasCloud) {
     syncPendingToCloud(true);
@@ -5554,6 +5860,35 @@ function renderHist() {
   }
 
   if (!filtered.length) {
+    if (all.length === 0 && cloudHistoryLoading) {
+      $("#hl").innerHTML = Array.from({ length: 3 }).map(() => `
+        <article class="hcard" aria-busy="true">
+          <div class="hcard-row">
+            <div style="flex:1">
+              <span class="waghor-skeleton" style="width:120px;height:16px;display:block;margin-bottom:8px;"></span>
+              <span class="waghor-skeleton" style="width:190px;height:13px;display:block;"></span>
+            </div>
+            <span class="waghor-skeleton" style="width:82px;height:26px;border-radius:999px;"></span>
+          </div>
+          <div class="hbtns" style="margin-top:12px;">
+            <span class="waghor-skeleton" style="width:84px;height:32px;border-radius:10px;"></span>
+            <span class="waghor-skeleton" style="width:76px;height:32px;border-radius:10px;"></span>
+          </div>
+        </article>`).join("");
+      return;
+    }
+    if (all.length === 0 && lastHistorySyncError) {
+      $("#hl").innerHTML = `
+        <div class="empty-state">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+          <p>ดึงประวัติการตรวจเช็คไม่สำเร็จ</p>
+          <span>${esc(lastHistorySyncError)}</span>
+          <div style="margin-top:14px;">
+            <button type="button" class="btn btn-primary btn-sm" data-retry-hist>ลองซิงค์ใหม่</button>
+          </div>
+        </div>`;
+      return;
+    }
     $("#hl").innerHTML = `
       <div class="empty-state">
         <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
@@ -5631,6 +5966,11 @@ document.querySelectorAll(".filter-btn[data-filter]").forEach(btn => {
 });
 
 $("#hl").addEventListener("click", async e => {
+  const retryHistBtn = e.target.closest("button[data-retry-hist]");
+  if (retryHistBtn) {
+    pullCloudHistory(false, { force: true, nocache: 1 });
+    return;
+  }
   const b = e.target.closest("button[data-h]");
   if (!b) return;
   const r = getRecentHistory().find(x => String(x.id || x.ts) === b.dataset.i);
@@ -5703,21 +6043,75 @@ function renderStats(data, label) {
   }).join("")}</div>`;
 }
 
+function renderStatsSkeleton_() {
+  $("#st-source-lbl").textContent = "กำลังโหลดสถิติจากชีตกลาง...";
+  const retryBtn = $("#stats-retry-btn");
+  if (retryBtn) retryBtn.hidden = true;
+  $("#st-top-assets").innerHTML = `<div class="stat-list">${Array.from({ length: 4 }).map(() => `
+    <div class="stat-row" aria-busy="true">
+      <div class="stat-row-top">
+        <span class="waghor-skeleton" style="width:160px;height:14px;"></span>
+        <span class="waghor-skeleton" style="width:48px;height:14px;"></span>
+      </div>
+      <div class="stat-track">
+        <span class="waghor-skeleton" style="width:70%;height:100%;display:block;"></span>
+      </div>
+    </div>`).join("")}</div>`;
+}
+
 async function refreshStatsView(silent, opts) {
+  const retryBtn = $("#stats-retry-btn");
   if (statsSource === "cloud") {
     if (!isValidAppsScriptUrl(cloudCfg.url)) {
+      if (retryBtn) retryBtn.hidden = true;
       renderStats({ total: 0, okCount: 0, badCount: 0, topAssets: [] }, "ยังไม่ได้เชื่อมต่อ Google Sheets");
       if (!silent) toast("กรุณาเชื่อมต่อ Google Sheets ที่ไอคอนก้อนเมฆด้านบนก่อน");
       return;
     }
+    if (cloudStatsCache) {
+      const tsStr = syncMeta.statsAt ? `แคชล่าสุด ${formatSyncClock_(syncMeta.statsAt)} · กำลังอัปเดต...` : "กำลังอัปเดต...";
+      renderStats(cloudStatsCache, tsStr);
+    }
     const cloudData = await pullCloudStats(silent, opts);
     if (cloudData) {
-      renderStats(cloudData, `ข้อมูลรวมชีตกลาง (${cloudData.monthKey})`);
+      if (retryBtn) retryBtn.hidden = true;
+      renderStats(cloudData, `ข้อมูลรวมชีตกลาง (${cloudData.monthKey}) · ซิงก์ ${formatSyncClock_(syncMeta.statsAt)}`);
+    } else if (!cloudStatsCache) {
+      if (retryBtn) retryBtn.hidden = false;
+      $("#st-source-lbl").textContent = "เชื่อมต่อชีตกลางไม่สำเร็จ";
+      $("#st-top-assets").innerHTML = `
+        <div class="empty-state" style="border:0;background:transparent;padding:24px 10px">
+          <p>โหลดสถิติจากชีตกลางไม่สำเร็จ</p>
+          <span>${esc(lastStatsSyncError || "กรุณาตรวจสอบการเชื่อมต่ออินเทอร์เน็ตแล้วลองใหม่")}</span>
+          <div style="margin-top:12px;">
+            <button type="button" class="btn btn-primary btn-sm" data-retry-stats>ลองซิงค์ใหม่</button>
+          </div>
+        </div>`;
+    } else {
+      if (retryBtn) retryBtn.hidden = false;
+      renderStats(cloudStatsCache, `ข้อมูลแคชล่าสุด ${syncMeta.statsAt ? formatSyncClock_(syncMeta.statsAt) : ""} (ซิงก์ไม่สำเร็จ)`);
     }
   } else {
+    if (retryBtn) retryBtn.hidden = true;
     renderStats(computeLocalStats(), "จากประวัติในเครื่อง (30 วัน)");
   }
 }
+
+if ($("#hist-retry-btn")) {
+  $("#hist-retry-btn").addEventListener("click", () => {
+    pullCloudHistory(false, { force: true, nocache: 1 });
+  });
+}
+if ($("#stats-retry-btn")) {
+  $("#stats-retry-btn").addEventListener("click", () => {
+    refreshStatsView(false, { nocache: 1 });
+  });
+}
+$("#st-top-assets").addEventListener("click", e => {
+  if (e.target.closest("button[data-retry-stats]")) {
+    refreshStatsView(false, { nocache: 1 });
+  }
+});
 
 document.querySelectorAll(".filter-btn[data-stats-src]").forEach(btn => {
   btn.addEventListener("click", () => {

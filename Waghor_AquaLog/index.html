@@ -212,6 +212,35 @@
     }
     .text-\[10px\], .text-\[11px\] { font-size: 12px !important; line-height: 1.4 !important; }
     #record-sticky-bar { padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+    #offlineBanner {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 9998;
+      background: #991B1B;
+      color: #FFFFFF;
+      text-align: center;
+      padding: 8px 16px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    #offlineBanner.show { display: block; }
+    @keyframes waghorShimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    .waghor-skeleton {
+      display: inline-block;
+      border-radius: 0.5rem;
+      background: linear-gradient(90deg, rgba(148,163,184,0.18) 25%, rgba(148,163,184,0.34) 50%, rgba(148,163,184,0.18) 75%);
+      background-size: 200% 100%;
+      animation: waghorShimmer 1.35s ease-in-out infinite;
+    }
+    html[data-theme="dark"] .waghor-skeleton,
+    [data-theme="dark"] .waghor-skeleton {
+      background: linear-gradient(90deg, rgba(148,163,184,0.12) 25%, rgba(148,163,184,0.24) 50%, rgba(148,163,184,0.12) 75%);
+      background-size: 200% 100%;
+    }
   
 /* === WAGHOR FLOATING PILL BOTTOM NAV === */
 :is(a, button, input, select, textarea, [tabindex]) {
@@ -485,13 +514,14 @@ html[data-theme="dark"] .waka-pill-btn:hover,
   display: none !important;
 }
 @media print {
-  .waka-pill-nav, .waka-more-menu, body::after { display: none !important; }
+  .waka-pill-nav, .waka-more-menu, body::after, #offlineBanner { display: none !important; }
   body { padding-bottom: 0 !important; }
 }
 </style>
 <style id="waghor-no-zoom-css">*,*::before,*::after{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y;}html,body{touch-action:pan-x pan-y!important;-ms-touch-action:pan-x pan-y!important;}@supports (-webkit-touch-callout:none){input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:max(16px,1em)!important;}}</style><script id="waghor-no-zoom-js">(function(){var o={passive:false,capture:true};var p=function(e){if(e.cancelable!==false)e.preventDefault();};var t=function(e){if((e.touches&&e.touches.length>1)||(typeof e.scale==="number"&&e.scale!==1)){if(e.cancelable!==false)e.preventDefault();}};["gesturestart","gesturechange","gestureend"].forEach(function(ev){document.addEventListener(ev,p,o);window.addEventListener(ev,p,o);});document.addEventListener("touchstart",t,o);document.addEventListener("touchmove",t,o);})();</script>
 </head>
 <body class="min-h-screen pb-36 md:pb-24">
+  <div id="offlineBanner" class="no-print" role="status" aria-live="polite">ไม่มีการเชื่อมต่ออินเทอร์เน็ต กำลังแสดงข้อมูลที่บันทึกไว้ในเครื่อง</div>
   <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[9999] focus:bg-white focus:text-slate-900 focus:px-3 focus:py-2 focus:rounded-lg focus:shadow-lg focus:font-semibold">ข้ามไปยังเนื้อหาหลัก</a>
 
   <!-- Top Header -->
@@ -503,7 +533,10 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         </div>
         <div class="min-w-0">
           <h1 class="text-[15px] sm:text-lg font-bold leading-tight truncate tracking-tight"><span>Waghor AquaLog</span><span class="hidden sm:inline"> : ระบบจัดการสัตว์น้ำ</span></h1>
-          <p class="text-[11px] sm:text-xs text-sky-200/80 truncate">กลุ่มพิพิธภัณฑ์สัตว์น้ำ</p>
+          <div class="flex items-center gap-1.5 text-[11px] sm:text-xs text-sky-200/80 min-w-0">
+            <span id="sync-status-sub" class="truncate">กลุ่มพิพิธภัณฑ์สัตว์น้ำ</span>
+            <button id="btn-sync-retry-pill" type="button" class="hidden shrink-0 px-2 py-0.5 rounded-full bg-amber-400/20 hover:bg-amber-400/30 border border-amber-300/40 text-amber-100 text-[11px] font-semibold leading-tight cursor-pointer">ลองซิงค์ใหม่</button>
+          </div>
         </div>
       </div>
 
@@ -586,6 +619,15 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         <div class="kpi-sub text-xs text-slate-500 mt-0.5">แตะเพื่อยืนยัน</div>
       </button>
     </section>
+
+    <!-- Inline Sync Error Retry Banner -->
+    <div id="sync-error-banner" class="hidden no-print rounded-2xl border border-amber-300 bg-amber-50 px-3.5 py-2.5 text-xs flex flex-wrap items-center justify-between gap-2 text-amber-900">
+      <div class="flex items-center gap-2 min-w-0">
+        <i data-lucide="wifi-off" class="w-4 h-4 text-amber-700 shrink-0"></i>
+        <span id="sync-error-banner-text" class="font-medium leading-snug">ซิงค์ข้อมูลจาก Google Sheets ไม่สำเร็จ กำลังแสดงข้อมูลที่บันทึกไว้ในเครื่อง</span>
+      </div>
+      <button id="btn-inline-retry-sync" type="button" class="tap-target px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold shrink-0">ลองใหม่อีกครั้ง</button>
+    </div>
 
     <!-- Deep Link Status Notice Banner (แจ้งสถานะรายการที่เปิดจากแจ้งเตือน เช่น บันทึกไปแล้ว / ไม่มีสิทธิ์) -->
     <div id="deeplink-status-banner" class="hidden no-print rounded-2xl border px-4 py-3 text-sm flex items-start justify-between gap-3 shadow-xs">
@@ -1817,8 +1859,52 @@ html[data-theme="dark"] .waka-pill-btn:hover,
     const STORAGE_KEY = 'waghor_aqualog_state_v1';
     const API_URL_KEY = 'waghor_aqualog_api_url_v1';
     const AUTH_URL_KEY = 'waghor_sso_auth_url';
+    const SYNC_META_KEY = 'waghor_aqualog_sync_meta_v1';
+    const OUTBOX_MAX_BYTES = 200 * 1024;
     const DEFAULT_API_URL = 'https://script.google.com/macros/s/AKfycby4MkSWLY9BsuFB73FSGgoOC1m1IPf1q03MLLEzNTZP7JPcjC85_l1zJTeHQ2NC6QZWGQ/exec';
     const DEFAULT_AUTH_URL = 'https://script.google.com/macros/s/AKfycbwd1QzNACiolz6p1VJc_4_TYtrsXojE5TjwmqTf5ju6eKAUrJ-LBO4uaYgx81K9Ow/exec';
+
+    function formatSyncClock(ts) {
+      const d = ts ? new Date(ts) : new Date();
+      return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ' น.';
+    }
+    function loadSyncMeta() {
+      try {
+        const raw = localStorage.getItem(SYNC_META_KEY);
+        if (!raw) return { lastSyncedAt: 0, hasServerData: false };
+        const parsed = JSON.parse(raw);
+        return {
+          lastSyncedAt: Number(parsed && parsed.lastSyncedAt) || 0,
+          hasServerData: Boolean(parsed && parsed.hasServerData)
+        };
+      } catch (e) {
+        return { lastSyncedAt: 0, hasServerData: false };
+      }
+    }
+    function saveSyncMeta(meta) {
+      try {
+        localStorage.setItem(SYNC_META_KEY, JSON.stringify({
+          lastSyncedAt: Number(meta && meta.lastSyncedAt) || 0,
+          hasServerData: Boolean(meta && meta.hasServerData)
+        }));
+      } catch (e) {}
+    }
+    function getPayloadByteSize(obj) {
+      try {
+        const jsonStr = JSON.stringify(obj || {});
+        if (typeof Blob !== 'undefined') return new Blob([jsonStr]).size;
+        return jsonStr.length;
+      } catch (e) {
+        return 0;
+      }
+    }
+    function hasWarmServerCache() {
+      try {
+        return Boolean(localStorage.getItem(STORAGE_KEY));
+      } catch (e) {
+        return false;
+      }
+    }
 
     function getApiUrl() {
       try { return localStorage.getItem(API_URL_KEY) || DEFAULT_API_URL; } catch (e) { return DEFAULT_API_URL; }
@@ -1868,8 +1954,16 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       saveState();
     }
 
-    let syncState = { online: false, syncing: false, lastSync: '' };
-    let lastAutoSyncAt = Date.now();
+    const initialSyncMeta = loadSyncMeta();
+    let syncState = {
+      online: false,
+      syncing: false,
+      lastSync: initialSyncMeta.lastSyncedAt ? formatSyncClock(initialSyncMeta.lastSyncedAt) : '',
+      lastSyncedAt: initialSyncMeta.lastSyncedAt || 0,
+      hasServerData: Boolean(initialSyncMeta.hasServerData),
+      lastError: ''
+    };
+    let lastAutoSyncAt = initialSyncMeta.lastSyncedAt || Date.now();
 
 
     // =========================================================================
@@ -2075,26 +2169,83 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       return data;
     }
 
+    function updateOfflineBanner() {
+      const banner = document.getElementById('offlineBanner');
+      if (!banner) return;
+      const isOffline = typeof navigator !== 'undefined' && navigator.onLine === false;
+      const qLen = loadPendingQueue().filter(item => !activePostQueueIds.has(item.id)).length;
+      banner.textContent = qLen > 0
+        ? `ไม่มีการเชื่อมต่ออินเทอร์เน็ต กำลังแสดงข้อมูลที่บันทึกไว้ในเครื่อง (รอซิงค์ ${qLen} รายการ)`
+        : 'ไม่มีการเชื่อมต่ออินเทอร์เน็ต กำลังแสดงข้อมูลที่บันทึกไว้ในเครื่อง';
+      banner.classList.toggle('show', isOffline);
+    }
+
+    function applyKpiSkeleton(isLoading) {
+      if (!isLoading) return;
+      if (syncState.hasServerData || hasWarmServerCache()) return;
+      const qEl = document.getElementById('kpi-total-qty');
+      const dEl = document.getElementById('kpi-month-dead');
+      const pEl = document.getElementById('kpi-pending-count');
+      if (qEl) qEl.innerHTML = '<span class="waghor-skeleton h-7 w-16 align-middle"></span>';
+      if (dEl) dEl.innerHTML = '<span class="waghor-skeleton h-7 w-14 align-middle"></span>';
+      if (pEl) pEl.innerHTML = '<span class="waghor-skeleton h-7 w-10 align-middle"></span>';
+    }
+
     function updateSyncUI() {
       const dot = document.getElementById('sync-dot');
       const lbl = document.getElementById('sync-label');
       const mod = document.getElementById('modal-sync-status');
-      if (!dot || !lbl) return;
-      if (syncState.syncing) {
-        dot.className = 'w-2 h-2 rounded-full bg-sky-400 animate-pulse';
-        lbl.textContent = 'กำลังซิงก์...';
-      } else if (syncState.online) {
-        dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
-        lbl.textContent = 'เชื่อมชีตแล้ว';
-      } else {
-        dot.className = 'w-2 h-2 rounded-full bg-amber-400';
-        lbl.textContent = 'โหมดออฟไลน์';
+      const sub = document.getElementById('sync-status-sub');
+      const retryPill = document.getElementById('btn-sync-retry-pill');
+      const errBanner = document.getElementById('sync-error-banner');
+      const errBannerText = document.getElementById('sync-error-banner-text');
+      const clock = syncState.lastSyncedAt ? formatSyncClock(syncState.lastSyncedAt) : syncState.lastSync;
+
+      if (dot && lbl) {
+        if (syncState.syncing) {
+          dot.className = 'w-2 h-2 rounded-full bg-sky-400 animate-pulse shrink-0';
+          lbl.textContent = 'กำลังซิงก์...';
+        } else if (syncState.online) {
+          dot.className = 'w-2 h-2 rounded-full bg-emerald-400 shrink-0';
+          lbl.textContent = 'เชื่อมชีตแล้ว';
+        } else {
+          dot.className = 'w-2 h-2 rounded-full bg-amber-400 shrink-0';
+          lbl.textContent = 'โหมดออฟไลน์';
+        }
+      }
+      if (sub) {
+        if (syncState.syncing) {
+          sub.textContent = clock
+            ? `ข้อมูลแคชล่าสุด ${clock} · กำลังอัปเดต...`
+            : 'กำลังซิงก์ข้อมูลล่าสุด...';
+        } else if (syncState.online) {
+          sub.textContent = clock ? `ซิงค์ล่าสุด ${clock}` : 'กลุ่มพิพิธภัณฑ์สัตว์น้ำ';
+        } else if (syncState.lastError) {
+          sub.textContent = `${clock ? 'ข้อมูลแคชล่าสุด ' + clock : 'ข้อมูลในเครื่อง'} (ซิงค์ไม่สำเร็จ)`;
+        } else if (clock) {
+          sub.textContent = `ข้อมูลแคชล่าสุด ${clock}`;
+        } else {
+          sub.textContent = 'กลุ่มพิพิธภัณฑ์สัตว์น้ำ';
+        }
+      }
+      const showErrorControls = Boolean(!syncState.syncing && syncState.lastError);
+      if (retryPill) retryPill.classList.toggle('hidden', !showErrorControls);
+      if (errBanner) {
+        errBanner.classList.toggle('hidden', !showErrorControls);
+        if (showErrorControls && errBannerText) {
+          errBannerText.textContent = `${clock ? 'กำลังแสดงข้อมูลแคชล่าสุด ' + clock + ' · ' : ''}ซิงค์ไม่สำเร็จ (${syncState.lastError})`;
+        }
       }
       if (mod) {
-        mod.textContent = syncState.online
-          ? ('เชื่อมต่อแล้ว ' + (syncState.lastSync ? '(' + syncState.lastSync + ')' : ''))
-          : 'บันทึกในเครื่อง (ออฟไลน์)';
+        if (syncState.syncing && clock) {
+          mod.textContent = `ข้อมูลแคชล่าสุด ${clock} · กำลังอัปเดต...`;
+        } else {
+          mod.textContent = syncState.online
+            ? ('เชื่อมต่อแล้ว ' + (clock ? '(' + clock + ')' : ''))
+            : (clock ? `ข้อมูลแคชล่าสุด ${clock} (ออฟไลน์)` : 'บันทึกในเครื่อง (ออฟไลน์)');
+        }
       }
+      updateOfflineBanner();
     }
 
     const PENDING_QUEUE_KEY = 'waghor_aqualog_pending_v1';
@@ -2132,16 +2283,23 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       } catch (e) { return []; }
     }
     function savePendingQueue(q) {
-      try { localStorage.setItem(PENDING_QUEUE_KEY, JSON.stringify(q || [])); } catch (e) {}
+      try {
+        localStorage.setItem(PENDING_QUEUE_KEY, JSON.stringify(q || []));
+      } catch (e) {
+        showToast('พื้นที่จัดเก็บข้อมูลออฟไลน์ในเครื่องเต็ม กรุณาเชื่อมต่ออินเทอร์เน็ตแล้วซิงค์ข้อมูล', true);
+      }
       updatePendingQueueBanner();
     }
     function enqueuePending(action, payload, clientTxId) {
-      const q = loadPendingQueue();
       const txId = clientTxId || (payload && payload.client_tx_id) || generateClientTxId();
       const cleanPayload = { ...(payload || {}) };
       delete cleanPayload.sessionToken;
       delete cleanPayload.token;
       if (!cleanPayload.client_tx_id) cleanPayload.client_tx_id = txId;
+      if (getPayloadByteSize(cleanPayload) > OUTBOX_MAX_BYTES) {
+        return { tooLarge: true, client_tx_id: txId };
+      }
+      const q = loadPendingQueue();
       const entry = {
         id: 'Q-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
         client_tx_id: txId,
@@ -2162,13 +2320,20 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       const q = loadPendingQueue().filter(item => !activePostQueueIds.has(item.id));
       const banner = document.getElementById('pending-queue-banner');
       const txt = document.getElementById('pending-queue-text');
-      if (!banner || !txt) return;
-      if (q.length > 0) {
-        txt.textContent = `มีข้อมูลค้างส่งขึ้น Google Sheets จำนวน ${q.length} รายการ (เก็บไว้ในเครื่องแล้ว กดปุ่มเพื่อส่งขึ้นชีต)`;
-        banner.classList.remove('hidden');
-      } else {
-        banner.classList.add('hidden');
+      const flushBtn = document.getElementById('btn-flush-queue');
+      if (flushBtn) {
+        flushBtn.textContent = q.length > 0 ? `ซิงค์คิวค้าง (${q.length})` : 'ซิงค์คิวค้าง';
+        flushBtn.disabled = flushingQueue;
       }
+      if (banner && txt) {
+        if (q.length > 0) {
+          txt.textContent = `มีข้อมูลค้างส่งขึ้น Google Sheets จำนวน ${q.length} รายการ (เก็บไว้ในเครื่องแล้ว กดปุ่มเพื่อส่งขึ้นชีต)`;
+          banner.classList.remove('hidden');
+        } else {
+          banner.classList.add('hidden');
+        }
+      }
+      updateOfflineBanner();
     }
 
     async function sendRawCloudPost(action, payload) {
@@ -2381,7 +2546,9 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       activeSyncSilent = Boolean(silent);
 
       activeSyncCount++;
+      syncState.lastError = '';
       refreshSyncingState();
+      applyKpiSkeleton(true);
 
       activeSyncPromise = (async () => {
         let totalFlushed = 0;
@@ -2400,6 +2567,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
               }
             }
             if (qRes.remaining > 0) {
+              syncState.lastError = `มีคิวค้างส่ง ${qRes.remaining} รายการ`;
               if (!activeSyncSilent) {
                 const msg = totalRejected > 0
                   ? `ยังมีข้อมูลค้างส่ง ${qRes.remaining} รายการ และชีตปฏิเสธ ${totalRejected} รายการ: ${lastRejectMsg} จึงยกเลิกการดึงทับเพื่อกันข้อมูลหาย`
@@ -2431,9 +2599,14 @@ html[data-theme="dark"] .waka-pill-btn:hover,
               state = normalizeState({ ...json.data, activeStaffId: prevStaff });
               syncActiveStaffFromAuth(authUser);
               saveState();
+              const nowTs = Date.now();
               syncState.online = true;
-              syncState.lastSync = new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
-              lastAutoSyncAt = Date.now();
+              syncState.lastSyncedAt = nowTs;
+              syncState.hasServerData = true;
+              syncState.lastError = '';
+              syncState.lastSync = formatSyncClock(nowTs);
+              saveSyncMeta({ lastSyncedAt: nowTs, hasServerData: true });
+              lastAutoSyncAt = nowTs;
               renderAll();
               if (totalRejected > 0) {
                 if (totalFlushed > 0) {
@@ -2451,7 +2624,9 @@ html[data-theme="dark"] .waka-pill-btn:hover,
           return false;
         } catch (err) {
           syncState.online = false;
-          if (!activeSyncSilent) showToast('เชื่อมต่อชีตไม่สำเร็จ (' + (err && err.message ? err.message : 'Network') + ') กำลังใช้ข้อมูลในเครื่องชั่วคราว' + (totalRejected > 0 ? ' (และชีตปฏิเสธรายการค้าง: ' + lastRejectMsg + ')' : ''), true);
+          syncState.lastError = (err && err.message) ? err.message : 'Network';
+          renderHeaderAndKpis();
+          if (!activeSyncSilent) showToast('เชื่อมต่อชีตไม่สำเร็จ (' + syncState.lastError + ') กำลังใช้ข้อมูลในเครื่องชั่วคราว' + (totalRejected > 0 ? ' (และชีตปฏิเสธรายการค้าง: ' + lastRejectMsg + ')' : ''), true);
           return false;
         } finally {
           activeSyncCount = Math.max(0, activeSyncCount - 1);
@@ -2469,14 +2644,20 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       const txPayload = { ...(payload || {}), client_tx_id: clientTxId };
       const url = getApiUrl();
       if (!url) {
-        enqueuePending(action, txPayload, clientTxId);
+        const queued = enqueuePending(action, txPayload, clientTxId);
+        if (queued && queued.tooLarge) {
+          return { ok: false, offline: true, payloadTooLarge: true, queued: loadPendingQueue().length, errorMessage: 'ข้อมูลมีขนาดใหญ่เกิน 200 KB ไม่สามารถเก็บในคิวออฟไลน์ได้' };
+        }
         return { ok: false, offline: true, queued: loadPendingQueue().length };
       }
 
-      // Outbox-first persistence: enqueue BEFORE sending so mid-request reload/close never loses the write
+      // Outbox-first persistence: enqueue BEFORE sending (skip outbox if payload > 200 KB)
       const entry = enqueuePending(action, txPayload, clientTxId);
-      activePostQueueIds.add(entry.id);
-      updatePendingQueueBanner();
+      const isOutboxQueued = Boolean(entry && entry.id && !entry.tooLarge);
+      if (isOutboxQueued) {
+        activePostQueueIds.add(entry.id);
+        updatePendingQueueBanner();
+      }
 
       inFlightPosts++;
       refreshSyncingState();
@@ -2499,16 +2680,21 @@ html[data-theme="dark"] .waka-pill-btn:hover,
             json = await sendRawCloudPost(action, txPayload);
           }
           if (json && json.ok) {
-            removePendingByIds(new Set([entry.id]));
+            if (isOutboxQueued) removePendingByIds(new Set([entry.id]));
+            const nowTs = Date.now();
             syncState.online = true;
-            syncState.lastSync = new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
+            syncState.lastSyncedAt = nowTs;
+            syncState.hasServerData = true;
+            syncState.lastError = '';
+            syncState.lastSync = formatSyncClock(nowTs);
+            saveSyncMeta({ lastSyncedAt: nowTs, hasServerData: true });
             return { ok: true, data: json.data };
           }
           if (json && isAuthErrorCode(json.code)) {
             if (window.WaghorAuth && typeof window.WaghorAuth.forceRelogin === 'function') {
               window.WaghorAuth.forceRelogin(json.error || 'เซสชันหมดอายุ กรุณาเข้าสู่ระบบใหม่');
             }
-            const cnt = loadPendingQueue().filter(x => !activePostQueueIds.has(x.id) || x.id === entry.id).length;
+            const cnt = loadPendingQueue().filter(x => !activePostQueueIds.has(x.id) || (isOutboxQueued && x.id === entry.id)).length;
             return {
               ok: false,
               authError: true,
@@ -2518,15 +2704,25 @@ html[data-theme="dark"] .waka-pill-btn:hover,
             };
           }
           // Confirmed server business rejection -> remove outbox entry
-          removePendingByIds(new Set([entry.id]));
+          if (isOutboxQueued) removePendingByIds(new Set([entry.id]));
           return { ok: false, serverError: (json && json.error) || 'บันทึกไม่สำเร็จ' };
         } catch (err) {
-          // Network/transient failure -> keep entry queued in PENDING_QUEUE_KEY
+          // Network/transient failure -> keep entry queued in PENDING_QUEUE_KEY (unless > 200 KB)
           syncState.online = false;
-          const cnt = loadPendingQueue().filter(x => !activePostQueueIds.has(x.id) || x.id === entry.id).length;
+          if (!isOutboxQueued && entry && entry.tooLarge) {
+            showToast('ข้อมูลมีขนาดเกิน 200 KB ไม่สามารถเก็บในคิวออฟไลน์ได้ กรุณาเชื่อมต่ออินเทอร์เน็ตแล้วลองใหม่อีกครั้ง', true);
+            return {
+              ok: false,
+              offline: true,
+              payloadTooLarge: true,
+              queued: loadPendingQueue().length,
+              errorMessage: 'ข้อมูลมีขนาดเกิน 200 KB'
+            };
+          }
+          const cnt = loadPendingQueue().filter(x => !activePostQueueIds.has(x.id) || (isOutboxQueued && x.id === entry.id)).length;
           return { ok: false, offline: true, queued: cnt, errorMessage: err && err.message ? err.message : 'Network' };
         } finally {
-          activePostQueueIds.delete(entry.id);
+          if (isOutboxQueued) activePostQueueIds.delete(entry.id);
           inFlightPosts = Math.max(0, inFlightPosts - 1);
           if (submitBtn && ['recordDeath', 'recordMovement', 'createTransfer'].includes(action)) {
             submitBtn.disabled = false;
@@ -4056,7 +4252,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
               showToast(`บันทึกรับเข้าลงชีตแล้ว: ${sp.species_name_th} ${qty} ตัว`);
               syncFromCloud(true);
             }
-            else if (r.serverError) { showToast('ชีตปฏิเสธ: ' + r.serverError, true); syncFromCloud(true); }
+            else if (r.serverError) { showToast('ชีตปฏิเสธ: ' + r.serverError, true); syncFromCloud(true, { nocache: true }); }
             else { showToast(`ส่งรับเข้าลงชีตไม่สำเร็จ (${r.errorMessage || 'ออฟไลน์'}) เก็บเข้าคิวรอส่งอัตโนมัติแล้ว (${r.queued || 1} รายการ)`, true); }
           });
         } else {
@@ -4089,7 +4285,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
               showToast(`บันทึกย้ายออกลงชีตแล้ว: ${sp.species_name_th} ${qty} ตัว`);
               syncFromCloud(true);
             }
-            else if (r.serverError) { showToast('ชีตปฏิเสธ: ' + r.serverError, true); syncFromCloud(true); }
+            else if (r.serverError) { showToast('ชีตปฏิเสธ: ' + r.serverError, true); syncFromCloud(true, { nocache: true }); }
             else { showToast(`ส่งย้ายออกลงชีตไม่สำเร็จ (${r.errorMessage || 'ออฟไลน์'}) เก็บเข้าคิวรอส่งอัตโนมัติแล้ว (${r.queued || 1} รายการ)`, true); }
           });
         }
@@ -4134,7 +4330,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
             showToast(`ส่งคำขอย้ายลงชีตแล้ว: ไปตู้ ${destId} (รอปลายทางกดรับ)`);
             syncFromCloud(true);
           }
-          else if (r.serverError) { showToast('ชีตปฏิเสธ: ' + r.serverError, true); syncFromCloud(true); }
+          else if (r.serverError) { showToast('ชีตปฏิเสธ: ' + r.serverError, true); syncFromCloud(true, { nocache: true }); }
           else { showToast(`ส่งคำขอย้ายลงชีตไม่สำเร็จ (${r.errorMessage || 'ออฟไลน์'}) เก็บเข้าคิวรอส่งอัตโนมัติแล้ว (${r.queued || 1} รายการ)`, true); }
         });
       }
@@ -4269,7 +4465,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       renderAll();
       postToCloud('confirmTransfer', { move_id: moveId, received_by: state.activeStaffId }).then(r => {
         if (r.ok) { showToast(`ยืนยันรับเข้าลงชีตแล้ว: ตู้ ${escapeHtml(m.to_tank_id)}`); syncFromCloud(true); }
-        else if (r.serverError) { showToast('ชีตปฏิเสธ: ' + r.serverError, true); syncFromCloud(true); }
+        else if (r.serverError) { showToast('ชีตปฏิเสธ: ' + r.serverError, true); syncFromCloud(true, { nocache: true }); }
         else { showToast(`ยืนยันรับเข้าในเครื่องแล้ว: ตู้ ${escapeHtml(m.to_tank_id)} (ออฟไลน์)`); }
       });
     }
@@ -4297,7 +4493,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       renderAll();
       postToCloud('rejectTransfer', { move_id: moveId, received_by: state.activeStaffId }).then(r => {
         if (r.ok) { showToast(`ตีกลับรายการในชีตแล้ว: คืนตู้ ${escapeHtml(m.from_tank_id)}`); syncFromCloud(true); }
-        else if (r.serverError) { showToast('ชีตปฏิเสธ: ' + r.serverError, true); syncFromCloud(true); }
+        else if (r.serverError) { showToast('ชีตปฏิเสธ: ' + r.serverError, true); syncFromCloud(true, { nocache: true }); }
         else { showToast(`ตีกลับรายการในเครื่องแล้ว (ออฟไลน์)`); }
       });
     }
@@ -6263,7 +6459,7 @@ const THAI_SHORT_MONTHS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','�
         renderAll();
         postToCloud('editMortalityDetails', { death_id: id, death_date: deathDate, disposal_type: disposal, symptom, size_cm: m.size_cm, source_note: note }).then(r => {
           if (r.ok) { showToast('บันทึกการแก้ไขลงชีตแล้ว'); syncFromCloud(true); }
-          else if (r.serverError) { showToast('ชีตปฏิเสธ: ' + r.serverError, true); syncFromCloud(true); }
+          else if (r.serverError) { showToast('ชีตปฏิเสธ: ' + r.serverError, true); syncFromCloud(true, { nocache: true }); }
           else { showToast('บันทึกการแก้ไขในเครื่องแล้ว (ออฟไลน์)'); }
         });
       });
@@ -6284,7 +6480,7 @@ const THAI_SHORT_MONTHS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','�
             renderAll();
             postToCloud('cancelMortality', { death_id: id, cancelled_by: state.activeStaffId }).then(r => {
               if (r.ok) { showToast(`ยกเลิกรายการและคืนสต็อก ${m.qty} ตัว ลงชีตแล้ว`); syncFromCloud(true); }
-              else if (r.serverError) { showToast('ชีตปฏิเสธ: ' + r.serverError, true); syncFromCloud(true); }
+              else if (r.serverError) { showToast('ชีตปฏิเสธ: ' + r.serverError, true); syncFromCloud(true, { nocache: true }); }
               else { showToast(`ยกเลิกรายการในเครื่องแล้ว (ออฟไลน์)`); }
             });
           });
@@ -6318,7 +6514,7 @@ const THAI_SHORT_MONTHS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','�
             renderAll();
             postToCloud('cancelMovement', { move_id: id, cancelled_by: state.activeStaffId }).then(r => {
               if (r.ok) { showToast('ยกเลิกรายการและปรับคืนสต็อกในชีตแล้ว'); syncFromCloud(true); }
-              else if (r.serverError) { showToast('ชีตปฏิเสธ: ' + r.serverError, true); syncFromCloud(true); }
+              else if (r.serverError) { showToast('ชีตปฏิเสธ: ' + r.serverError, true); syncFromCloud(true, { nocache: true }); }
               else { showToast('ยกเลิกรายการในเครื่องแล้ว (ออฟไลน์)'); }
             });
           });
@@ -6418,7 +6614,7 @@ const THAI_SHORT_MONTHS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','�
             renderAll();
             postToCloud('lockMonth', { period_ym: ym, locked_by: state.activeStaffId }).then(r => {
               if (r.ok) { showToast(`ปิดยอดและล็อกเดือน ${toThaiMonthLabel(ym)} ลงชีตแล้ว`); syncFromCloud(true); }
-              else if (r.serverError) { showToast('ชีตปฏิเสธ: ' + r.serverError, true); syncFromCloud(true); }
+              else if (r.serverError) { showToast('ชีตปฏิเสธ: ' + r.serverError, true); syncFromCloud(true, { nocache: true }); }
               else { showToast(`ล็อกเดือน ${toThaiMonthLabel(ym)} ในเครื่องแล้ว (ออฟไลน์)`); }
             });
           }
@@ -6452,7 +6648,7 @@ const THAI_SHORT_MONTHS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','�
           renderAll();
           postToCloud('assignTankOwner', { tank_id: tid, owner_staff_id: sid }).then(r => {
             if (r.ok) { showToast(`บันทึกเจ้าของตู้ ${tid} ลงชีตแล้ว`); syncFromCloud(true); }
-            else if (r.serverError) { showToast('ชีตปฏิเสธ: ' + r.serverError, true); syncFromCloud(true); }
+            else if (r.serverError) { showToast('ชีตปฏิเสธ: ' + r.serverError, true); syncFromCloud(true, { nocache: true }); }
             else { showToast(`บันทึกเจ้าของตู้ ${tid} ในเครื่องแล้ว (${r.errorMessage || 'ออฟไลน์'})`); }
           });
         }
@@ -6521,7 +6717,7 @@ const THAI_SHORT_MONTHS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','�
             syncFromCloud(true);
           } else if (r.serverError) {
             showToast('ชีตปฏิเสธ: ' + r.serverError, true);
-            syncFromCloud(true);
+            syncFromCloud(true, { nocache: true });
           } else {
             showToast(`เพิ่มชนิดสัตว์น้ำ "${name}" (${newId}) ในเครื่องแล้ว (ออฟไลน์)`);
           }
@@ -6808,7 +7004,7 @@ const THAI_SHORT_MONTHS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','�
         updateDynamicRulesAndFifo();
         postToCloud('addSpecies', { species_name_th: name, water_type: water, pricing_unit: unit, reference_price: price, require_weight_on_death: isLarge }).then(r => {
           if (r.ok) { showToast(`เพิ่มชนิดใหม่ "${name}" ลงชีตแล้วและเลือกให้ทันที`); syncFromCloud(true); }
-          else if (r.serverError) { showToast('ชีตปฏิเสธ: ' + r.serverError, true); syncFromCloud(true); }
+          else if (r.serverError) { showToast('ชีตปฏิเสธ: ' + r.serverError, true); syncFromCloud(true, { nocache: true }); }
           else { showToast(`เพิ่มชนิดใหม่ "${name}" (${newId}) ในเครื่องแล้ว`); }
         });
       });
@@ -6961,7 +7157,7 @@ const THAI_SHORT_MONTHS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','�
           warranty_until: newWarranty
         }).then(r => {
           if (r.ok) { showToast('แยกล็อตและบันทึกลง Google Sheets เรียบร้อยแล้ว'); syncFromCloud(true); }
-          else if (r.serverError) { showToast('ชีตปฏิเสธ: ' + r.serverError, true); syncFromCloud(true); }
+          else if (r.serverError) { showToast('ชีตปฏิเสธ: ' + r.serverError, true); syncFromCloud(true, { nocache: true }); }
           else { showToast('บันทึกรายการแยกล็อตในเครื่องแล้ว (ออฟไลน์)'); }
         });
       });
@@ -7076,17 +7272,38 @@ const THAI_SHORT_MONTHS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','�
           warranty_until: newWarranty
         }).then(r => {
           if (r.ok) { showToast('อัปเดตข้อมูลล็อตลง Google Sheets เรียบร้อยแล้ว'); syncFromCloud(true); }
-          else if (r.serverError) { showToast('ชีตปฏิเสธ: ' + r.serverError, true); syncFromCloud(true); }
+          else if (r.serverError) { showToast('ชีตปฏิเสธ: ' + r.serverError, true); syncFromCloud(true, { nocache: true }); }
           else { showToast('บันทึกการแก้ไขล็อตในเครื่องแล้ว'); }
         });
       });
 
       updatePendingQueueBanner();
+      updateSyncUI();
       const flushBtn = document.getElementById('btn-flush-queue');
-      if (flushBtn) flushBtn.addEventListener('click', () => syncFromCloud(false));
-      window.addEventListener('online', () => {
-        if (getAuthToken() && loadPendingQueue().length > 0) syncFromCloud(false);
+      if (flushBtn) flushBtn.addEventListener('click', () => syncFromCloud(false, { nocache: true }));
+      const retryPillBtn = document.getElementById('btn-sync-retry-pill');
+      if (retryPillBtn) retryPillBtn.addEventListener('click', () => syncFromCloud(false, { nocache: true }));
+      const inlineRetryBtn = document.getElementById('btn-inline-retry-sync');
+      if (inlineRetryBtn) inlineRetryBtn.addEventListener('click', () => syncFromCloud(false, { nocache: true }));
+      window.addEventListener('offline', () => {
+        syncState.online = false;
+        updateSyncUI();
       });
+      window.addEventListener('online', () => {
+        updateOfflineBanner();
+        if (getAuthToken() && loadPendingQueue().length > 0) {
+          syncFromCloud(false, { nocache: true });
+        } else if (getAuthToken()) {
+          syncFromCloud(true);
+        }
+      });
+      if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js', { scope: './' }).catch((err) => {
+            console.warn('[AquaLog SW] register failed:', err);
+          });
+        });
+      }
       window.addEventListener('beforeunload', (e) => {
         if (inFlightPosts > 0 || loadPendingQueue().length > 0) {
           e.preventDefault();

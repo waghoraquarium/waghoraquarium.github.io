@@ -45,10 +45,36 @@
     ::-webkit-scrollbar-thumb:hover {
       background: #94a3b8;
     }
+    button, a, input, select, textarea { touch-action: pan-x pan-y; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid #1d4ed8;
+      outline-offset: 2px;
+    }
+    #offlineBanner {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: #991b1b;
+      color: #ffffff;
+      text-align: center;
+      padding: 8px 16px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    #offlineBanner.show { display: block; }
+    #driveRetryBtn {
+      background-color: #e11d48;
+      color: #ffffff;
+    }
+    #driveRetryBtn:hover:not(:disabled) {
+      background-color: #be123c;
+    }
   </style>
 <style id="waghor-no-zoom-css">*,*::before,*::after{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y;}html,body{touch-action:pan-x pan-y!important;-ms-touch-action:pan-x pan-y!important;}@supports (-webkit-touch-callout:none){input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:max(16px,1em)!important;}}</style><script id="waghor-no-zoom-js">(function(){var o={passive:false,capture:true};var p=function(e){if(e.cancelable!==false)e.preventDefault();};var t=function(e){if((e.touches&&e.touches.length>1)||(typeof e.scale==="number"&&e.scale!==1)){if(e.cancelable!==false)e.preventDefault();}};["gesturestart","gesturechange","gestureend"].forEach(function(ev){document.addEventListener(ev,p,o);window.addEventListener(ev,p,o);});document.addEventListener("touchstart",t,o);document.addEventListener("touchmove",t,o);})();</script>
 </head>
 <body class="min-h-screen flex flex-col">
+  <div id="offlineBanner" role="status" aria-live="polite">ออฟไลน์ — แปลงไฟล์ในเครื่องได้ตามปกติ (การเชื่อมต่อ Google Drive ต้องใช้อินเทอร์เน็ต)</div>
 
   <!-- Full-page drag overlay -->
   <div id="globalDropOverlay" class="fixed inset-0 z-50 hidden items-center justify-center bg-blue-600/15 backdrop-blur-sm border-4 border-dashed border-blue-500 m-3 rounded-3xl pointer-events-none">
@@ -436,6 +462,12 @@
           <div id="driveProgressWrap" class="hidden w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
             <div id="driveProgressBar" class="h-full bg-emerald-600 rounded-full transition-all duration-200" style="width: 0%"></div>
           </div>
+          <div id="driveRetryWrap" class="hidden pt-1">
+            <button id="driveRetryBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-semibold transition">
+              <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i>
+              <span id="driveRetryLabel">ลองใหม่อีกครั้ง</span>
+            </button>
+          </div>
         </div>
 
         <!-- Collapsible Setup Guide -->
@@ -531,7 +563,10 @@
         driveStatusText: document.getElementById('driveStatusText'),
         driveStatusCount: document.getElementById('driveStatusCount'),
         driveProgressWrap: document.getElementById('driveProgressWrap'),
-        driveProgressBar: document.getElementById('driveProgressBar')
+        driveProgressBar: document.getElementById('driveProgressBar'),
+        driveRetryWrap: document.getElementById('driveRetryWrap'),
+        driveRetryBtn: document.getElementById('driveRetryBtn'),
+        driveRetryLabel: document.getElementById('driveRetryLabel')
       };
 
       // --- Utilities ---
@@ -681,6 +716,11 @@
         const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
         try {
           return await fetch(url, controller ? { ...options, signal: controller.signal } : options);
+        } catch (err) {
+          if (err && err.name === 'AbortError') {
+            throw new Error('หมดเวลาเชื่อมต่อ Google Drive กรุณาลองใหม่อีกครั้ง');
+          }
+          throw err;
         } finally {
           if (timer) clearTimeout(timer);
         }
@@ -1443,7 +1483,8 @@
       const driveState = {
         activeTab: 'links',
         isFetching: false,
-        accessToken: null
+        accessToken: null,
+        lastRetryFn: null
       };
 
       function loadDriveConfig() {
@@ -1474,7 +1515,7 @@
         }
       }
 
-      function setDriveStatus(type, text, countText = '', progressPct = null) {
+      function setDriveStatus(type, text, countText = '', progressPct = null, retryLabel = '') {
         const styles = {
           info: 'bg-blue-50 border-blue-200 text-blue-800',
           success: 'bg-emerald-50 border-emerald-200 text-emerald-800',
@@ -1490,9 +1531,19 @@
         } else {
           els.driveProgressWrap.classList.add('hidden');
         }
+        const canRetry = Boolean(retryLabel && typeof driveState.lastRetryFn === 'function');
+        if (els.driveRetryWrap) {
+          els.driveRetryWrap.classList.toggle('hidden', !canRetry);
+        }
+        if (canRetry && els.driveRetryLabel) {
+          els.driveRetryLabel.textContent = retryLabel;
+          refreshIcons();
+        }
       }
 
       function clearDriveStatus() {
+        driveState.lastRetryFn = null;
+        if (els.driveRetryWrap) els.driveRetryWrap.classList.add('hidden');
         els.driveStatusBox.classList.add('hidden');
       }
 
@@ -1594,11 +1645,13 @@
 
       async function importDriveFileMetas(metas, authHeaders, apiKey) {
         if (!metas.length) {
+          driveState.lastRetryFn = null;
           setDriveStatus('warning', 'ไม่พบไฟล์ HEIC หรือไฟล์รูปภาพในลิงก์ที่ระบุ');
           return;
         }
         const downloadedFiles = [];
-        let failedCount = 0;
+        const failedMetas = [];
+        let lastErrMsg = '';
 
         for (let i = 0; i < metas.length; i++) {
           const meta = metas[i];
@@ -1608,21 +1661,49 @@
             const fileObj = await downloadDriveFileAsFileObject(meta, authHeaders, apiKey);
             downloadedFiles.push(fileObj);
           } catch (err) {
-            failedCount++;
+            failedMetas.push(meta);
+            lastErrMsg = (err && err.message) ? err.message : '';
           }
+        }
+
+        if (failedMetas.length > 0) {
+          driveState.lastRetryFn = async () => {
+            if (driveState.isFetching) return;
+            driveState.isFetching = true;
+            els.driveFetchLinksBtn.disabled = true;
+            els.driveOpenPickerBtn.disabled = true;
+            try {
+              await importDriveFileMetas(failedMetas, authHeaders, apiKey);
+            } finally {
+              driveState.isFetching = false;
+              els.driveFetchLinksBtn.disabled = false;
+              els.driveOpenPickerBtn.disabled = false;
+            }
+          };
+        } else {
+          driveState.lastRetryFn = null;
         }
 
         if (downloadedFiles.length > 0) {
           addFiles(downloadedFiles);
           setDriveStatus(
-            failedCount > 0 ? 'warning' : 'success',
-            `นำเข้าสำเร็จ ${downloadedFiles.length} ไฟล์${failedCount > 0 ? ` (ข้ามที่โหลดไม่ได้ ${failedCount} ไฟล์)` : ''}`,
+            failedMetas.length > 0 ? 'warning' : 'success',
+            `นำเข้าสำเร็จ ${downloadedFiles.length} ไฟล์${failedMetas.length > 0 ? ` (โหลดไม่ได้ ${failedMetas.length} ไฟล์)` : ''}`,
             'เสร็จสิ้น',
-            100
+            100,
+            failedMetas.length > 0 ? `ลองโหลดที่พลาดใหม่ (${failedMetas.length})` : ''
           );
-          setTimeout(() => closeDriveModal(), 900);
+          if (failedMetas.length === 0) {
+            setTimeout(() => closeDriveModal(), 900);
+          }
         } else {
-          setDriveStatus('error', 'ไม่สามารถดาวน์โหลดไฟล์จาก Google Drive ได้ กรุณาตรวจสอบสิทธิ์การแชร์หรือ API Key');
+          setDriveStatus(
+            'error',
+            lastErrMsg || 'ไม่สามารถดาวน์โหลดไฟล์จาก Google Drive ได้ กรุณาตรวจสอบสิทธิ์การแชร์หรือ API Key',
+            '',
+            null,
+            'ลองใหม่อีกครั้ง'
+          );
         }
       }
 
@@ -1678,7 +1759,8 @@
 
           await importDriveFileMetas(allMetas, {}, apiKey);
         } catch (err) {
-          setDriveStatus('error', err && err.message ? err.message : 'เกิดข้อผิดพลาดในการเชื่อมต่อ Google Drive');
+          driveState.lastRetryFn = () => handleFetchDriveLinks();
+          setDriveStatus('error', err && err.message ? err.message : 'เกิดข้อผิดพลาดในการเชื่อมต่อ Google Drive', '', null, 'ลองใหม่อีกครั้ง');
         } finally {
           driveState.isFetching = false;
           els.driveFetchLinksBtn.disabled = false;
@@ -1786,7 +1868,8 @@
 
           picker.setVisible(true);
         } catch (err) {
-          setDriveStatus('error', err && err.message ? err.message : 'ไม่สามารถเปิด Google Picker ได้');
+          driveState.lastRetryFn = () => handleOpenGooglePicker();
+          setDriveStatus('error', err && err.message ? err.message : 'ไม่สามารถเปิด Google Picker ได้', '', null, 'ลองใหม่อีกครั้ง');
           driveState.isFetching = false;
           els.driveOpenPickerBtn.disabled = false;
         }
@@ -1805,6 +1888,14 @@
       els.driveTabPickerBtn.addEventListener('click', () => switchDriveTab('picker'));
       els.driveFetchLinksBtn.addEventListener('click', handleFetchDriveLinks);
       els.driveOpenPickerBtn.addEventListener('click', handleOpenGooglePicker);
+      if (els.driveRetryBtn) {
+        els.driveRetryBtn.addEventListener('click', () => {
+          if (driveState.isFetching) return;
+          const retryFn = driveState.lastRetryFn;
+          driveState.lastRetryFn = null;
+          if (typeof retryFn === 'function') retryFn();
+        });
+      }
       window.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && !els.driveModal.classList.contains('hidden')) {
           closeDriveModal();
@@ -1819,6 +1910,22 @@
         document.addEventListener('DOMContentLoaded', refreshIcons, { once: true });
       }
       window.addEventListener('load', refreshIcons, { once: true });
+
+      const offlineBanner = document.getElementById('offlineBanner');
+      if (offlineBanner) {
+        const syncOfflineBanner = () => offlineBanner.classList.toggle('show', !navigator.onLine);
+        window.addEventListener('online', syncOfflineBanner);
+        window.addEventListener('offline', syncOfflineBanner);
+        syncOfflineBanner();
+      }
+
+      if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js', { scope: './' }).catch((err) => {
+            console.warn('[HEICtoJPG SW] register failed:', err);
+          });
+        });
+      }
     })();
   </script>
 

@@ -2421,12 +2421,116 @@ html[data-theme="dark"] .waka-pill-btn:hover,
 .waka-sr-only {
   position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap;
 }
+
+    /* ==================== PHASE 2: OFFLINE BANNER, SKELETON & RETRY ==================== */
+    #offlineBanner {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 9998;
+      background: #991B1B;
+      color: #FFFFFF;
+      text-align: center;
+      padding: 8px 16px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+    #offlineBanner.show { display: block; }
+
+    @keyframes waghorShimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    .waghor-skeleton {
+      display: inline-block;
+      border-radius: 0.5rem;
+      background: linear-gradient(90deg, rgba(148,163,184,0.18) 25%, rgba(148,163,184,0.34) 50%, rgba(148,163,184,0.18) 75%);
+      background-size: 200% 100%;
+      animation: waghorShimmer 1.35s ease-in-out infinite;
+    }
+    [data-theme="dark"] .waghor-skeleton {
+      background: linear-gradient(90deg, rgba(148,163,184,0.12) 25%, rgba(148,163,184,0.24) 50%, rgba(148,163,184,0.12) 75%);
+      background-size: 200% 100%;
+    }
+    .tank-media.is-loading {
+      background: linear-gradient(90deg, rgba(148,163,184,0.18) 25%, rgba(148,163,184,0.34) 50%, rgba(148,163,184,0.18) 75%);
+      background-size: 200% 100%;
+      animation: waghorShimmer 1.35s ease-in-out infinite;
+    }
+    .tank-media.is-loading img {
+      opacity: 0;
+    }
+    .tank-media img {
+      transition: opacity 220ms ease, transform 280ms var(--ease-out);
+    }
+    .waghor-sync-status-line {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.76rem;
+      color: var(--ink-secondary);
+      margin-top: 4px;
+    }
+    .waghor-sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+      background: #10B981;
+    }
+    .waghor-sync-dot.is-syncing {
+      background: #F59E0B;
+      animation: waghorDotPulse 1.2s ease-in-out infinite;
+    }
+    .waghor-sync-dot.is-error {
+      background: #94A3B8;
+    }
+    @keyframes waghorDotPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.82); }
+    }
+    .waghor-sync-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      font-family: var(--font-head);
+      font-size: 0.74rem;
+      font-weight: 600;
+      line-height: 1.3;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--accent-sky);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .waghor-sync-pill-btn:hover {
+      background: var(--accent-sky-soft);
+      border-color: var(--accent-sky);
+    }
+    .waghor-retry-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--r-md);
+      background: var(--danger-soft);
+      border: 1px solid rgba(220, 38, 38, 0.28);
+      color: var(--danger);
+      font-size: 0.84rem;
+    }
 </style>
   <link rel="stylesheet" href="../shared/splash/waghor_splash.css" />
   <script src="../shared/splash/waghor_splash.js"></script>
 <style id="waghor-no-zoom-css">*,*::before,*::after{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y;}html,body{touch-action:pan-x pan-y!important;-ms-touch-action:pan-x pan-y!important;}@supports (-webkit-touch-callout:none){input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:max(16px,1em)!important;}}</style><script id="waghor-no-zoom-js">(function(){var o={passive:false,capture:true};var p=function(e){if(e.cancelable!==false)e.preventDefault();};var t=function(e){if((e.touches&&e.touches.length>1)||(typeof e.scale==="number"&&e.scale!==1)){if(e.cancelable!==false)e.preventDefault();}};["gesturestart","gesturechange","gestureend"].forEach(function(ev){document.addEventListener(ev,p,o);window.addEventListener(ev,p,o);});document.addEventListener("touchstart",t,o);document.addEventListener("touchmove",t,o);})();</script>
 </head>
 <body>
+  <div id="offlineBanner" role="status" aria-live="polite">ไม่มีการเชื่อมต่ออินเทอร์เน็ต สามารถดูรายการตู้และแผนที่ในเครื่องได้</div>
   <a href="#mainContent" class="skip-link">ข้ามไปยังเนื้อหาหลัก</a>
 
   <!-- ==================== HEADER ==================== -->
@@ -2717,6 +2821,10 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         <p class="pdpa-box">
           <strong>ความเป็นส่วนตัว (PDPA):</strong> ระบบนี้ไม่เก็บข้อมูลระบุตัวตน (ชื่อ เบอร์โทร หรืออีเมล) ใช้เพียงรหัสสุ่มในอุปกรณ์เพื่อจำกัดสิทธิ์ 1 ครั้ง/วัน และนำข้อมูลไปพัฒนาพิพิธภัณฑ์สัตว์น้ำหว้ากอเท่านั้น กรุณาหลีกเลี่ยงการกรอกข้อมูลส่วนบุคคลในช่องข้อเสนอแนะ
         </p>
+        <div id="submitErrorBox" class="waghor-retry-box" style="display:none;" role="alert">
+          <span id="submitErrorText"></span>
+          <button type="button" id="btnRetrySubmitVote" class="waghor-sync-pill-btn">ลองส่งใหม่อีกครั้ง</button>
+        </div>
       </div>
       <div class="sheet-foot">
         <button type="button" id="btnResetSelections" class="btn btn-ghost">ล้างที่เลือก</button>
@@ -2793,6 +2901,11 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         <div>
           <h2 id="lbTitle">อันดับตู้จัดแสดงขวัญใจมหาชน</h2>
           <p id="lbSub">สรุป Top 5 ตู้ที่ได้รับคะแนนโหวตสูงสุดแยกตามโซน</p>
+          <div id="lbSyncStatus" class="waghor-sync-status-line" style="display:none;">
+            <span id="lbSyncDot" class="waghor-sync-dot"></span>
+            <span id="lbSyncText"></span>
+            <button type="button" id="btnLbSyncRetry" class="waghor-sync-pill-btn" style="display:none;">ลองซิงค์ใหม่</button>
+          </div>
         </div>
         <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
           <button type="button" id="btnRefreshLeaderboard" class="close-btn" aria-label="รีเฟรชผลโหวตล่าสุด" title="รีเฟรชผลโหวตล่าสุด">
@@ -2804,8 +2917,11 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         </div>
       </div>
       <div class="sheet-body">
-        <div id="lbLoading" style="display:none;text-align:center;padding:24px;color:var(--ink-secondary);">กำลังโหลดผลโหวตล่าสุด...</div>
-        <div id="lbError" style="display:none;padding:12px;border-radius:12px;background:var(--danger-soft);color:var(--danger);font-size:0.86rem;">ไม่สามารถเชื่อมต่อคะแนนล่าสุดจากเซิร์ฟเวอร์ได้ในขณะนี้</div>
+        <div id="lbLoading" style="display:none;text-align:center;padding:8px 0;color:var(--ink-secondary);font-size:0.84rem;">กำลังโหลดผลโหวตล่าสุด...</div>
+        <div id="lbError" class="waghor-retry-box" style="display:none;" role="alert">
+          <span id="lbErrorText">ไม่สามารถเชื่อมต่อคะแนนล่าสุดจากเซิร์ฟเวอร์ได้ในขณะนี้</span>
+          <button type="button" id="btnLbErrorRetry" class="waghor-sync-pill-btn">ลองซิงค์ใหม่</button>
+        </div>
         <div id="lbGrid" class="lb-grid">
           <div class="lb-col">
             <h3 style="color:var(--fresh);"><span class="dot dot-fresh" aria-hidden="true"></span>Top 5 โซนน้ำจืด</h3>
@@ -2880,6 +2996,11 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         </div>
 
         <!-- Spotlight: Monthly Best & All-Time Best -->
+        <div id="staffSyncStatusBar" class="waghor-sync-status-line" style="display:none;">
+          <span id="staffSyncDot" class="waghor-sync-dot"></span>
+          <span id="staffSyncText"></span>
+          <button type="button" id="btnStaffSyncRetry" class="waghor-sync-pill-btn" style="display:none;">ลองซิงค์ใหม่</button>
+        </div>
         <div class="staff-spotlight-grid">
           <div class="spotlight-card">
             <img id="spMonthImg" class="spotlight-thumb" src="" alt="" width="84" height="54" loading="lazy" style="display:none;" />
@@ -3010,7 +3131,8 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         CUSTOM_COORDS: "waghor_tank_custom_coords_v4_trimmed",
         DEVICE_ID: "waghor_aqua_device_id_v1",
         VOTED_DATE: "waghor_aqua_voted_date_v1",
-        LEADERBOARD_CACHE: "waghor_aquachoice_lb_v1"
+        LEADERBOARD_CACHE: "waghor_aquachoice_lb_v1",
+        SYNC_META: "waghor_aquachoice_sync_meta_v1"
       };
       const LEADERBOARD_TTL_MS = 60 * 1000;
 
@@ -3060,6 +3182,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         recentAlerts: [],
         staffFocusedTankId: "",
         offlineQueue: [],
+        pendingSubmitRecord: null,
         leaderboardData: null,
         leaderboardFetchedAt: 0,
         leaderboardInFlight: null,
@@ -3089,6 +3212,23 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         try {
           localStorage.setItem(key, JSON.stringify(val));
         } catch (e) {}
+      }
+
+      function formatSyncClock(ts) {
+        const d = ts ? new Date(ts) : new Date();
+        return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")} น.`;
+      }
+
+      function readSyncMeta() {
+        const raw = safeGetStorage(STORAGE_KEYS.SYNC_META, null);
+        return (raw && typeof raw === "object") ? raw : {};
+      }
+
+      function writeSyncMeta(patch) {
+        const cur = readSyncMeta();
+        const next = Object.assign({}, cur, patch || {});
+        safeSetStorage(STORAGE_KEYS.SYNC_META, next);
+        return next;
       }
 
       function getBangkokNowParts() {
@@ -3241,7 +3381,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
 
           return `
             <article class="tank-card ${isFav ? "is-fav" : ""} ${isFix ? "is-fix" : ""}" data-tank-id="${escapeHtml(t.id)}">
-              <div class="tank-media" data-action="detail" data-tank-id="${escapeHtml(t.id)}">
+              <div class="tank-media is-loading" data-action="detail" data-tank-id="${escapeHtml(t.id)}">
                 <img src="${escapeHtml(t.img)}" alt="${escapeHtml(t.name)}" width="640" height="360" ${loadAttr} decoding="async" />
                 <div class="tank-media-overlay"></div>
                 <div class="tank-badges-top">
@@ -3270,6 +3410,12 @@ html[data-theme="dark"] .waka-pill-btn:hover,
             </article>
           `;
         }).join("");
+        grid.querySelectorAll(".tank-media img").forEach(img => {
+          if (img.complete) {
+            const media = img.closest(".tank-media");
+            if (media) media.classList.remove("is-loading");
+          }
+        });
       }
 
       // ==================== RENDERING: MAP PINS ====================
@@ -3409,6 +3555,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
               : `เลือก ${tank.code} เป็นตู้ขวัญใจโซนน้ำเค็ม (เลือกได้โซนละ 1 ตู้)`);
           }
         }
+        state.pendingSubmitRecord = null;
         syncAllUI();
         if (state.activeDetailTankId === tank.id) refreshDetailButtons(tank);
       }
@@ -3498,6 +3645,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
           state.saltFixNote = note;
         }
         closeModal("fixModal");
+        state.pendingSubmitRecord = null;
         syncAllUI();
         if (state.activeDetailTankId === tank.id) refreshDetailButtons(tank);
         showToast(`บันทึกการแจ้งปรับปรุง ${tank.code} แล้ว`);
@@ -3516,6 +3664,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
           state.saltFixNote = "";
         }
         closeModal("fixModal");
+        state.pendingSubmitRecord = null;
         syncAllUI();
         if (state.activeDetailTankId === tank.id) refreshDetailButtons(tank);
         showToast("ลบรายการแจ้งปรับปรุงแล้ว");
@@ -3527,6 +3676,10 @@ html[data-theme="dark"] .waka-pill-btn:hover,
           openLeaderboardModal();
           return;
         }
+        const errBox = document.getElementById("submitErrorBox");
+        if (errBox) errBox.style.display = "none";
+        const confirmBtn = document.getElementById("btnConfirmSubmitVote");
+        if (confirmBtn && !state.isSubmitting) confirmBtn.textContent = "ส่งผลโหวตเลย";
         renderReviewList();
         openModal("submitModal");
       }
@@ -3566,6 +3719,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       }
 
       function resetAllSelections(silent) {
+        state.pendingSubmitRecord = null;
         state.freshBestId = null;
         state.freshFixId = null;
         state.freshFixTags = [];
@@ -3600,57 +3754,73 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         }
 
         const btn = document.getElementById("btnConfirmSubmitVote");
+        const errBox = document.getElementById("submitErrorBox");
+        const errText = document.getElementById("submitErrorText");
+        if (errBox) errBox.style.display = "none";
+
         state.isSubmitting = true;
         btn.disabled = true;
-        btn.textContent = "กำลังบันทึก...";
+        btn.textContent = "กำลังส่งผลโหวต...";
 
         const nowParts = getBangkokNowParts();
-        const fBest = getTankById(state.freshBestId);
-        const fFix = getTankById(state.freshFixId);
-        const sBest = getTankById(state.saltBestId);
-        const sFix = getTankById(state.saltFixId);
+        let record = state.pendingSubmitRecord;
+        if (!record) {
+          const fBest = getTankById(state.freshBestId);
+          const fFix = getTankById(state.freshFixId);
+          const sBest = getTankById(state.saltBestId);
+          const sFix = getTankById(state.saltFixId);
 
-        const record = {
-          id: "v_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-          timestamp: nowParts.timestamp,
-          yearMonth: nowParts.yearMonth,
-          voteDate: nowParts.voteDate,
-          deviceId: getOrCreateDeviceId(),
-          visitorGroup,
-          freshBestId: fBest ? fBest.id : "",
-          freshBestName: fBest ? fBest.name : "",
-          freshFixId: fFix ? fFix.id : "",
-          freshFixName: fFix ? fFix.name : "",
-          freshFixTags: fFix ? state.freshFixTags : [],
-          freshFixNote: fFix ? maskProfanity(state.freshFixNote) : "",
-          saltBestId: sBest ? sBest.id : "",
-          saltBestName: sBest ? sBest.name : "",
-          saltFixId: sFix ? sFix.id : "",
-          saltFixName: sFix ? sFix.name : "",
-          saltFixTags: sFix ? state.saltFixTags : [],
-          saltFixNote: sFix ? maskProfanity(state.saltFixNote) : "",
-          comment,
-          isTest: isAdminTestMode()
-        };
+          record = {
+            id: "v_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+            timestamp: nowParts.timestamp,
+            yearMonth: nowParts.yearMonth,
+            voteDate: nowParts.voteDate,
+            deviceId: getOrCreateDeviceId(),
+            visitorGroup,
+            freshBestId: fBest ? fBest.id : "",
+            freshBestName: fBest ? fBest.name : "",
+            freshFixId: fFix ? fFix.id : "",
+            freshFixName: fFix ? fFix.name : "",
+            freshFixTags: fFix ? state.freshFixTags : [],
+            freshFixNote: fFix ? maskProfanity(state.freshFixNote) : "",
+            saltBestId: sBest ? sBest.id : "",
+            saltBestName: sBest ? sBest.name : "",
+            saltFixId: sFix ? sFix.id : "",
+            saltFixName: sFix ? sFix.name : "",
+            saltFixTags: sFix ? state.saltFixTags : [],
+            saltFixNote: sFix ? maskProfanity(state.saltFixNote) : "",
+            comment,
+            isTest: isAdminTestMode()
+          };
+          state.pendingSubmitRecord = record;
+        }
 
+        let submitSucceeded = false;
         try {
-          const ctrl = new AbortController();
-          const timer = setTimeout(() => ctrl.abort(), 12000);
-          const res = await fetch(state.webhookUrl, {
+          if (typeof navigator !== "undefined" && navigator.onLine === false) {
+            throw new Error("ไม่มีการเชื่อมต่ออินเทอร์เน็ต กรุณาตรวจสอบสัญญาณแล้วลองใหม่อีกครั้ง");
+          }
+          const res = await fetchWithTimeout(state.webhookUrl, {
             method: "POST",
             headers: { "Content-Type": "text/plain;charset=utf-8" },
-            signal: ctrl.signal,
             body: JSON.stringify({
               action: "submit_tank_vote",
               isTest: isAdminTestMode(),
               adminToken: isAdminTestMode() ? getAdminToken() : "",
               payload: record
             })
-          });
-          clearTimeout(timer);
-          const data = res.ok ? await res.json() : { status: "error" };
+          }, 20000);
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          let data = null;
+          try {
+            data = await res.json();
+          } catch (_) {
+            throw new Error("การตอบกลับจากเซิร์ฟเวอร์ไม่สมบูรณ์ กรุณาลองใหม่อีกครั้ง");
+          }
 
           if (data && data.status === "duplicate") {
+            submitSucceeded = true;
+            state.pendingSubmitRecord = null;
             if (!isAdminTestMode()) safeSetStorage(STORAGE_KEYS.VOTED_DATE, nowParts.voteDate);
             closeModal("submitModal");
             syncAllUI();
@@ -3659,26 +3829,31 @@ html[data-theme="dark"] .waka-pill-btn:hover,
           }
 
           if (data && data.status === "ok") {
+            submitSucceeded = true;
+            state.pendingSubmitRecord = null;
             if (!isAdminTestMode()) safeSetStorage(STORAGE_KEYS.VOTED_DATE, nowParts.voteDate);
             closeModal("submitModal");
             resetAllSelections(true);
             openModal("thankYouModal");
+            fetchLeaderboardData({ force: true, timeoutMs: 10000 }).catch(() => {});
             return;
           }
-          throw new Error("server_error");
+          const serverErr = (data && data.error) ? String(data.error) : "server_error";
+          if (serverErr === "server_busy") {
+            throw new Error("เซิร์ฟเวอร์กำลังประมวลผลหนาแน่น กรุณากดลองใหม่อีกครั้ง");
+          }
+          throw new Error("ไม่สามารถบันทึกผลโหวตได้ (" + serverErr + ")");
         } catch (err) {
-          // Offline queue fallback
-          state.offlineQueue.push(record);
-          safeSetStorage(STORAGE_KEYS.OFFLINE_QUEUE, state.offlineQueue);
-          if (!isAdminTestMode()) safeSetStorage(STORAGE_KEYS.VOTED_DATE, nowParts.voteDate);
-          closeModal("submitModal");
-          resetAllSelections(true);
-          openModal("thankYouModal");
-          showToast("บันทึกไว้ในเครื่องแล้ว จะส่งอัตโนมัติเมื่อออนไลน์");
+          const msg = (err && err.name === "AbortError")
+            ? "การส่งผลโหวตใช้เวลานานเกินกำหนด กรุณากดลองส่งใหม่อีกครั้ง"
+            : ((err && err.message) ? err.message : "เชื่อมต่อเซิร์ฟเวอร์ไม่สำเร็จ กรุณาลองใหม่อีกครั้ง");
+          if (errText) errText.textContent = msg;
+          if (errBox) errBox.style.display = "flex";
+          showToast("ส่งผลโหวตไม่สำเร็จ กรุณาลองใหม่อีกครั้ง");
         } finally {
           state.isSubmitting = false;
           btn.disabled = false;
-          btn.textContent = "ส่งผลโหวตเลย";
+          btn.textContent = submitSucceeded ? "ส่งผลโหวตเลย" : "ลองส่งใหม่อีกครั้ง";
         }
       }
 
@@ -3702,7 +3877,52 @@ html[data-theme="dark"] .waka-pill-btn:hover,
             saltCounts: data.saltCounts || {}
           }
         });
+        writeSyncMeta({ leaderboardSyncedAt: ts });
         return ts;
+      }
+
+      function updateLeaderboardSyncUI(mode, ts) {
+        const wrap = document.getElementById("lbSyncStatus");
+        const dot = document.getElementById("lbSyncDot");
+        const text = document.getElementById("lbSyncText");
+        const retryBtn = document.getElementById("btnLbSyncRetry");
+        if (!wrap || !dot || !text) return;
+        const clock = ts ? formatSyncClock(ts) : "";
+        wrap.style.display = "inline-flex";
+        if (mode === "revalidating") {
+          dot.className = "waghor-sync-dot is-syncing";
+          text.textContent = clock ? `ข้อมูลแคชล่าสุด ${clock} · กำลังอัปเดต...` : "กำลังโหลดข้อมูลล่าสุด...";
+          if (retryBtn) retryBtn.style.display = "none";
+        } else if (mode === "fresh") {
+          dot.className = "waghor-sync-dot";
+          text.textContent = clock ? `ซิงค์ล่าสุด ${clock}` : "ข้อมูลล่าสุดพร้อมใช้งาน";
+          if (retryBtn) retryBtn.style.display = "none";
+        } else if (mode === "error") {
+          dot.className = "waghor-sync-dot is-error";
+          text.textContent = clock ? `ข้อมูลแคช ${clock} (ซิงค์ไม่สำเร็จ)` : "ซิงค์ไม่สำเร็จ";
+          if (retryBtn) retryBtn.style.display = "inline-flex";
+        } else {
+          wrap.style.display = "none";
+        }
+      }
+
+      function renderLeaderboardSkeleton(containerId) {
+        const el = document.getElementById(containerId);
+        if (!el) return;
+        el.innerHTML = Array.from({ length: 5 }, (_, idx) => {
+          const widthPct = [88, 76, 64, 54, 44][idx] || 50;
+          return `
+            <div class="lb-row" aria-hidden="true">
+              <div class="lb-row-top">
+                <span class="waghor-skeleton" style="height:14px;width:62%;"></span>
+                <span class="waghor-skeleton" style="height:14px;width:36px;"></span>
+              </div>
+              <div class="lb-bar-track">
+                <span class="waghor-skeleton" style="display:block;height:100%;width:${widthPct}%;border-radius:999px;"></span>
+              </div>
+            </div>
+          `;
+        }).join("");
       }
 
       function applyLeaderboardData(data) {
@@ -3717,7 +3937,13 @@ html[data-theme="dark"] .waka-pill-btn:hover,
 
       function hydrateLeaderboardFromCache() {
         const cached = readLeaderboardCache();
-        if (!cached) return false;
+        if (!cached) {
+          const meta = readSyncMeta();
+          if (meta && meta.leaderboardSyncedAt) {
+            state.leaderboardFetchedAt = Number(meta.leaderboardSyncedAt) || 0;
+          }
+          return false;
+        }
         state.leaderboardData = cached.data;
         state.leaderboardFetchedAt = cached.ts;
         applyLeaderboardData(cached.data);
@@ -3783,6 +4009,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         openModal("leaderboardModal");
         const loadingEl = document.getElementById("lbLoading");
         const errEl = document.getElementById("lbError");
+        const errTextEl = document.getElementById("lbErrorText");
         const gridEl = document.getElementById("lbGrid");
         const refreshBtn = document.getElementById("btnRefreshLeaderboard");
         errEl.style.display = "none";
@@ -3794,6 +4021,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         const isFresh = Boolean(state.leaderboardData && (Date.now() - state.leaderboardFetchedAt) < LEADERBOARD_TTL_MS);
         if (!force && isFresh) {
           applyLeaderboardData(state.leaderboardData);
+          updateLeaderboardSyncUI("fresh", state.leaderboardFetchedAt);
           loadingEl.style.display = "none";
           gridEl.style.opacity = "1";
           return;
@@ -3802,24 +4030,38 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         const hasCached = Boolean(state.leaderboardData);
         if (hasCached) {
           applyLeaderboardData(state.leaderboardData);
-          loadingEl.style.display = force ? "block" : "none";
-          gridEl.style.opacity = force ? "0.6" : "1";
+          updateLeaderboardSyncUI("revalidating", state.leaderboardFetchedAt);
+          loadingEl.style.display = "none";
+          gridEl.style.opacity = force ? "0.75" : "1";
         } else {
+          updateLeaderboardSyncUI("revalidating", 0);
           loadingEl.style.display = "block";
-          gridEl.style.opacity = "0.4";
+          gridEl.style.opacity = "1";
+          renderLeaderboardSkeleton("lbFreshList");
+          renderLeaderboardSkeleton("lbSaltList");
         }
         if (refreshBtn) refreshBtn.disabled = true;
 
         try {
-          await fetchLeaderboardData({ force, timeoutMs: 10000 });
+          await fetchLeaderboardData({ force, timeoutMs: 12000 });
           errEl.style.display = "none";
+          updateLeaderboardSyncUI("fresh", state.leaderboardFetchedAt);
         } catch (e) {
           if (!state.leaderboardData) {
-            errEl.style.display = "block";
+            if (errTextEl) {
+              errTextEl.textContent = (e && e.name === "AbortError")
+                ? "การเชื่อมต่อใช้เวลานานเกินกำหนด กรุณากดลองซิงค์ใหม่"
+                : "ไม่สามารถเชื่อมต่อคะแนนล่าสุดจากเซิร์ฟเวอร์ได้ในขณะนี้";
+            }
+            errEl.style.display = "flex";
+            updateLeaderboardSyncUI("error", 0);
             renderLeaderboardList("lbFreshList", {}, "var(--fresh)");
             renderLeaderboardList("lbSaltList", {}, "var(--salt)");
-          } else if (force) {
-            showToast("ไม่สามารถรีเฟรชคะแนนล่าสุดได้ กำลังแสดงข้อมูลที่บันทึกไว้");
+          } else {
+            updateLeaderboardSyncUI("error", state.leaderboardFetchedAt);
+            if (force) {
+              showToast("ไม่สามารถรีเฟรชคะแนนล่าสุดได้ กำลังแสดงข้อมูลที่บันทึกไว้");
+            }
           }
         } finally {
           loadingEl.style.display = "none";
@@ -4298,6 +4540,31 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         }).join("") : `<tr><td colspan="6" style="text-align:center;color:var(--ink-muted);padding:20px;">ไม่พบตู้ที่ตรงกับตัวกรอง</td></tr>`;
       }
 
+      function updateStaffSyncUI(mode, ts, errMsg) {
+        const bar = document.getElementById("staffSyncStatusBar");
+        const dot = document.getElementById("staffSyncDot");
+        const text = document.getElementById("staffSyncText");
+        const retryBtn = document.getElementById("btnStaffSyncRetry");
+        if (!bar || !dot || !text) return;
+        const clock = ts ? formatSyncClock(ts) : "";
+        bar.style.display = "inline-flex";
+        if (mode === "syncing") {
+          dot.className = "waghor-sync-dot is-syncing";
+          text.textContent = clock ? `ข้อมูลแคชล่าสุด ${clock} · กำลังอัปเดต...` : "กำลังดึงข้อมูลล่าสุดจาก Google Sheets...";
+          if (retryBtn) retryBtn.style.display = "none";
+        } else if (mode === "fresh") {
+          dot.className = "waghor-sync-dot";
+          text.textContent = clock ? `ซิงค์ข้อมูลเจ้าหน้าที่ล่าสุด ${clock}` : "ข้อมูลเจ้าหน้าที่พร้อมใช้งาน";
+          if (retryBtn) retryBtn.style.display = "none";
+        } else if (mode === "error") {
+          dot.className = "waghor-sync-dot is-error";
+          text.textContent = errMsg || "ซิงค์ข้อมูลเจ้าหน้าที่ไม่สำเร็จ";
+          if (retryBtn) retryBtn.style.display = "inline-flex";
+        } else {
+          bar.style.display = "none";
+        }
+      }
+
       async function refreshStaffVotesFromSheet() {
         const token = getAdminToken();
         if (!token) {
@@ -4305,8 +4572,10 @@ html[data-theme="dark"] .waka-pill-btn:hover,
           return;
         }
         const btn = document.getElementById("btnStaffRefresh");
+        const meta = readSyncMeta();
         btn.disabled = true;
         btn.textContent = "กำลังดึงข้อมูล...";
+        updateStaffSyncUI("syncing", meta.staffVotesSyncedAt || 0);
         try {
           const res = await fetchWithTimeout(state.webhookUrl, {
             method: "POST",
@@ -4317,14 +4586,20 @@ html[data-theme="dark"] .waka-pill-btn:hover,
           if (data && Array.isArray(data.items)) {
             state.votesList = data.items;
             state.recentAlerts = Array.isArray(data.recentAlerts) ? data.recentAlerts : [];
+            const nowTs = Date.now();
+            writeSyncMeta({ staffVotesSyncedAt: nowTs });
+            updateStaffSyncUI("fresh", nowTs);
             populateStaffMonths();
             renderStaffDashboard();
             showToast(`ดึงข้อมูลสำเร็จ (${data.items.length} รายการ)`);
           } else {
+            updateStaffSyncUI("error", meta.staffVotesSyncedAt || 0, "ไม่สามารถดึงข้อมูลได้ กรุณาตรวจสอบสิทธิ์หรือ URL");
             showToast("ไม่สามารถดึงข้อมูลได้ กรุณาตรวจสอบสิทธิ์หรือ URL");
           }
         } catch (e) {
-          showToast("เชื่อมต่อ Google Sheets ไม่สำเร็จ");
+          const msg = (e && e.name === "AbortError") ? "การเชื่อมต่อใช้เวลานานเกินกำหนด" : "เชื่อมต่อ Google Sheets ไม่สำเร็จ";
+          updateStaffSyncUI("error", meta.staffVotesSyncedAt || 0, msg);
+          showToast(msg);
         } finally {
           btn.disabled = false;
           btn.textContent = "ดึงข้อมูลล่าสุด";
@@ -4725,7 +5000,12 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         document.getElementById("btnBarSummary").addEventListener("click", openSubmitModal);
         document.getElementById("btnResetSelections").addEventListener("click", () => resetAllSelections(false));
         document.getElementById("btnConfirmSubmitVote").addEventListener("click", submitVote);
+        const btnRetrySubmit = document.getElementById("btnRetrySubmitVote");
+        if (btnRetrySubmit) btnRetrySubmit.addEventListener("click", submitVote);
+        const visitorGroupSel = document.getElementById("visitorGroupSelect");
+        if (visitorGroupSel) visitorGroupSel.addEventListener("change", () => { state.pendingSubmitRecord = null; });
         document.getElementById("visitorCommentInput").addEventListener("input", (e) => {
+          state.pendingSubmitRecord = null;
           document.getElementById("commentCount").textContent = `${e.target.value.length}/500`;
         });
         document.getElementById("reviewList").addEventListener("click", (e) => {
@@ -4736,9 +5016,23 @@ html[data-theme="dark"] .waka-pill-btn:hover,
           else if (k === "saltBest") state.saltBestId = null;
           else if (k === "freshFix") { state.freshFixId = null; state.freshFixTags = []; state.freshFixNote = ""; }
           else if (k === "saltFix") { state.saltFixId = null; state.saltFixTags = []; state.saltFixNote = ""; }
+          state.pendingSubmitRecord = null;
           renderReviewList();
           syncAllUI();
         });
+
+        // Tank image skeleton reveal on load/error (non-bubbling capture)
+        const tankGridEl = document.getElementById("tankGrid");
+        if (tankGridEl) {
+          const clearMediaLoading = (ev) => {
+            if (ev.target && ev.target.tagName === "IMG") {
+              const media = ev.target.closest(".tank-media");
+              if (media) media.classList.remove("is-loading");
+            }
+          };
+          tankGridEl.addEventListener("load", clearMediaLoading, true);
+          tankGridEl.addEventListener("error", clearMediaLoading, true);
+        }
 
         // Leaderboard & Thank You
         document.getElementById("btnOpenLeaderboard").addEventListener("click", openLeaderboardModal);
@@ -4750,6 +5044,14 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         const btnRefreshLb = document.getElementById("btnRefreshLeaderboard");
         if (btnRefreshLb) {
           btnRefreshLb.addEventListener("click", () => openLeaderboardModal({ force: true }));
+        }
+        const btnLbSyncRetry = document.getElementById("btnLbSyncRetry");
+        if (btnLbSyncRetry) {
+          btnLbSyncRetry.addEventListener("click", () => openLeaderboardModal({ force: true }));
+        }
+        const btnLbErrorRetry = document.getElementById("btnLbErrorRetry");
+        if (btnLbErrorRetry) {
+          btnLbErrorRetry.addEventListener("click", () => openLeaderboardModal({ force: true }));
         }
 
         // Staff
@@ -4774,6 +5076,8 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         document.getElementById("staffZoneFilter").addEventListener("change", renderStaffDashboard);
         document.getElementById("staffSearchInput").addEventListener("input", debounce(renderStaffDashboard, 250));
         document.getElementById("btnStaffRefresh").addEventListener("click", refreshStaffVotesFromSheet);
+        const btnStaffSyncRetry = document.getElementById("btnStaffSyncRetry");
+        if (btnStaffSyncRetry) btnStaffSyncRetry.addEventListener("click", refreshStaffVotesFromSheet);
         document.getElementById("btnStaffCopySummary").addEventListener("click", copyMonthlySummaryText);
         document.getElementById("btnSaveWebhook").addEventListener("click", () => {
           const url = document.getElementById("staffWebhookInput").value.trim();
@@ -5012,6 +5316,24 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       }
 
       init();
+
+      if ("serviceWorker" in navigator && (window.location.protocol === "https:" || window.location.hostname === "localhost")) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch((err) => {
+            console.warn("[AquaChoice SW] register failed:", err);
+          });
+        });
+      }
+    })();
+  </script>
+  <script>
+    (function () {
+      const b = document.getElementById("offlineBanner");
+      if (!b) return;
+      const sync = () => b.classList.toggle("show", !navigator.onLine);
+      window.addEventListener("online", sync);
+      window.addEventListener("offline", sync);
+      sync();
     })();
   </script>
 

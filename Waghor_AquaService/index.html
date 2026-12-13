@@ -3180,6 +3180,122 @@
       border-color: rgba(96, 165, 250, 0.4);
       color: #93C5FD;
     }
+
+    /* Phase 2: SWR Status, Skeleton Shimmer, Inline Retry & Outbox Pill */
+    @keyframes waghorShimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    .waghor-skeleton {
+      display: block;
+      border-radius: 8px;
+      background: linear-gradient(90deg, rgba(148, 163, 184, 0.18) 25%, rgba(148, 163, 184, 0.34) 50%, rgba(148, 163, 184, 0.18) 75%);
+      background-size: 200% 100%;
+      animation: waghorShimmer 1.35s ease-in-out infinite;
+    }
+    html[data-theme="dark"] .waghor-skeleton {
+      background: linear-gradient(90deg, rgba(148, 163, 184, 0.12) 25%, rgba(148, 163, 184, 0.25) 50%, rgba(148, 163, 184, 0.12) 75%);
+      background-size: 200% 100%;
+    }
+    .waghor-skeleton-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .waghor-skeleton-row {
+      height: 44px;
+      width: 100%;
+    }
+    .waghor-skeleton-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      width: 100%;
+    }
+    @media (min-width: 720px) {
+      .waghor-skeleton-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+    .waghor-skeleton-kpi {
+      height: 76px;
+      width: 100%;
+    }
+    .waghor-sync-note {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #1F2024;
+      background: rgba(255, 255, 255, 0.55);
+      border: 1px solid rgba(20, 21, 24, 0.18);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .waghor-sync-note:empty {
+      display: none;
+    }
+    .waghor-sync-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      min-height: 28px;
+      border-radius: 999px;
+      border: 1px solid #141518;
+      background: #141518;
+      color: #FACC15;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .waghor-sync-pill-btn:hover {
+      background: #272A30;
+    }
+    .waghor-sync-pill-btn.outbox {
+      background: #9A3412;
+      border-color: #7C2D12;
+      color: #FFFFFF;
+    }
+    .waghor-sync-pill-btn.outbox:hover {
+      background: #7C2D12;
+    }
+    .waghor-sync-pill-btn:disabled {
+      opacity: 0.65;
+      cursor: default;
+    }
+    .waghor-inline-retry-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: 10px;
+      padding: 6px 14px;
+      min-height: 36px;
+      border-radius: 8px;
+      border: 1px solid currentColor;
+      background: #FFFFFF;
+      color: var(--crit-ink);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    html[data-theme="dark"] .waghor-inline-retry-btn {
+      background: rgba(15, 23, 42, 0.85);
+      color: #FECACA;
+    }
+    @media print {
+      .waghor-sync-note,
+      .waghor-sync-pill-btn,
+      .waghor-inline-retry-btn {
+        display: none !important;
+      }
+    }
   </style>
   <link rel="stylesheet" href="../shared/splash/waghor_splash.css" />
   <script src="../shared/splash/waghor_splash.js"></script>
@@ -3253,6 +3369,9 @@
             <span class="conn-dot" id="headerConnDot" aria-hidden="true"></span>
             <span id="headerConnLabel">ONLINE</span>
           </span>
+          <span id="syncStatusNote" class="waghor-sync-note" aria-live="polite"></span>
+          <button id="syncRetryBtn" type="button" class="waghor-sync-pill-btn hidden">ลองซิงค์ใหม่</button>
+          <button id="outboxSyncBtn" type="button" class="waghor-sync-pill-btn outbox hidden"></button>
         </div>
         <div class="header-meta-right">
           <div id="waghorAuthBadge" aria-live="polite"></div>
@@ -3618,9 +3737,22 @@
         </div>
       </div>
 
-      <div id="myLoading" class="dash-loading hidden">
-        <span class="spinner-dark" aria-hidden="true"></span>
-        <span>กำลังดึงรายการแจ้งซ่อมที่ยังค้างของคุณ…</span>
+      <div id="myLoading" class="dash-loading hidden" style="flex-direction:column; align-items:stretch;">
+        <div style="display:flex; align-items:center; justify-content:center; gap:10px;">
+          <span class="spinner-dark" aria-hidden="true"></span>
+          <span>กำลังดึงรายการแจ้งซ่อมที่ยังค้างของคุณ…</span>
+        </div>
+        <div class="waghor-skeleton-wrap" aria-hidden="true">
+          <div class="waghor-skeleton-grid">
+            <span class="waghor-skeleton waghor-skeleton-kpi"></span>
+            <span class="waghor-skeleton waghor-skeleton-kpi"></span>
+            <span class="waghor-skeleton waghor-skeleton-kpi"></span>
+            <span class="waghor-skeleton waghor-skeleton-kpi"></span>
+          </div>
+          <span class="waghor-skeleton waghor-skeleton-row"></span>
+          <span class="waghor-skeleton waghor-skeleton-row"></span>
+          <span class="waghor-skeleton waghor-skeleton-row"></span>
+        </div>
       </div>
 
       <div id="myError" class="alert error"></div>
@@ -3729,9 +3861,17 @@
         </div>
       </div>
 
-      <div id="supportLoading" class="dash-loading hidden">
-        <span class="spinner-dark" aria-hidden="true"></span>
-        <span>กำลังดึงกระดานงานซ่อมล่าสุดจาก Google Sheets…</span>
+      <div id="supportLoading" class="dash-loading hidden" style="flex-direction:column; align-items:stretch;">
+        <div style="display:flex; align-items:center; justify-content:center; gap:10px;">
+          <span class="spinner-dark" aria-hidden="true"></span>
+          <span>กำลังดึงกระดานงานซ่อมล่าสุดจาก Google Sheets…</span>
+        </div>
+        <div class="waghor-skeleton-wrap" aria-hidden="true">
+          <span class="waghor-skeleton waghor-skeleton-row"></span>
+          <span class="waghor-skeleton waghor-skeleton-row"></span>
+          <span class="waghor-skeleton waghor-skeleton-row"></span>
+          <span class="waghor-skeleton waghor-skeleton-row"></span>
+        </div>
       </div>
 
       <div id="supportError" class="alert error"></div>
@@ -3787,9 +3927,21 @@
         </div>
       </div>
 
-      <div id="dashLoading" class="dash-loading hidden">
-        <span class="spinner-dark" aria-hidden="true"></span>
-        <span>กำลังดึงข้อมูลสรุปประจำเดือนจาก Google Sheets…</span>
+      <div id="dashLoading" class="dash-loading hidden" style="flex-direction:column; align-items:stretch;">
+        <div style="display:flex; align-items:center; justify-content:center; gap:10px;">
+          <span class="spinner-dark" aria-hidden="true"></span>
+          <span>กำลังดึงข้อมูลสรุปประจำเดือนจาก Google Sheets…</span>
+        </div>
+        <div class="waghor-skeleton-wrap" aria-hidden="true">
+          <div class="waghor-skeleton-grid">
+            <span class="waghor-skeleton waghor-skeleton-kpi"></span>
+            <span class="waghor-skeleton waghor-skeleton-kpi"></span>
+            <span class="waghor-skeleton waghor-skeleton-kpi"></span>
+            <span class="waghor-skeleton waghor-skeleton-kpi"></span>
+          </div>
+          <span class="waghor-skeleton waghor-skeleton-row"></span>
+          <span class="waghor-skeleton waghor-skeleton-row"></span>
+        </div>
       </div>
 
       <div id="dashError" class="alert error"></div>
@@ -4051,6 +4203,10 @@
     const STORAGE_KEY_NAME = 'waghor_repair_reporter_name';
     const STORAGE_KEY_REMEMBER = 'waghor_repair_remember';
     const STORAGE_KEY_STAFF_CACHE = 'waghor_aquaservice_staff_v1';
+    const STORAGE_KEY_SUMMARY_CACHE = 'waghor_aquaservice_summary_v1';
+    const STORAGE_KEY_SYNC_META = 'waghor_aquaservice_sync_meta_v1';
+    const STORAGE_KEY_OUTBOX = 'waghor_aquaservice_outbox_v1';
+    const OUTBOX_MAX_BYTES = 200 * 1024;
     const SUMMARY_CACHE_TTL_MS = 60 * 1000;
     const SUPPORT_STAFF_CACHE_TTL_MS = 10 * 60 * 1000;
 
@@ -4104,6 +4260,9 @@
     const sideInstallBtn = document.getElementById('sideInstallBtn');
     const headerTitle = document.getElementById('headerTitle');
     const headerSubtitle = document.getElementById('headerSubtitle');
+    const syncStatusNote = document.getElementById('syncStatusNote');
+    const syncRetryBtn = document.getElementById('syncRetryBtn');
+    const outboxSyncBtn = document.getElementById('outboxSyncBtn');
     const viewSwitchBtns = Array.from(document.querySelectorAll('[data-view-switch]'));
 
     const formPanel = document.getElementById('formPanel');
@@ -4593,7 +4752,7 @@
       });
     });
 
-    function invalidateSummaryCache() {
+    function invalidateSummaryCache(options = {}) {
       summaryResponseCache.clear();
       summaryInFlightMap.clear();
       allPendingCache = null;
@@ -4601,6 +4760,330 @@
       myLoadedOnce = false;
       supportLoadedOnce = false;
       dashLoadedOnce = false;
+      if (options && options.clearPersistent) {
+        try { localStorage.removeItem(STORAGE_KEY_SUMMARY_CACHE); } catch (_) {}
+      }
+    }
+
+    function formatSyncClock(ts) {
+      const d = ts ? new Date(ts) : new Date();
+      return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ' น.';
+    }
+
+    function loadSyncMeta() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_SYNC_META);
+        if (!raw) return { summary: {}, staff: 0 };
+        const parsed = JSON.parse(raw);
+        return {
+          summary: (parsed && parsed.summary && typeof parsed.summary === 'object') ? parsed.summary : {},
+          staff: Number(parsed && parsed.staff) || 0
+        };
+      } catch (_) {
+        return { summary: {}, staff: 0 };
+      }
+    }
+
+    function saveSyncMeta(meta) {
+      try {
+        localStorage.setItem(STORAGE_KEY_SYNC_META, JSON.stringify(meta || { summary: {}, staff: 0 }));
+      } catch (_) {}
+    }
+
+    function getSummarySyncTs(cacheKey) {
+      const meta = loadSyncMeta();
+      return Number(meta.summary && meta.summary[cacheKey]) || 0;
+    }
+
+    function setSummarySyncTs(cacheKey, ts) {
+      const meta = loadSyncMeta();
+      meta.summary[cacheKey] = Number(ts) || Date.now();
+      saveSyncMeta(meta);
+    }
+
+    function readCachedSummary(cacheKey) {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_SUMMARY_CACHE);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object') return null;
+        const entry = parsed[cacheKey];
+        return (entry && entry.data && entry.data.ok) ? entry.data : null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function writeCachedSummary(cacheKey, data) {
+      if (!data || !data.ok) return;
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_SUMMARY_CACHE);
+        const store = (raw ? JSON.parse(raw) : {}) || {};
+        store[cacheKey] = { ts: Date.now(), data };
+        const keys = Object.keys(store);
+        if (keys.length > 4) {
+          keys.sort((a, b) => (Number(store[a].ts) || 0) - (Number(store[b].ts) || 0));
+          while (keys.length > 4) {
+            const oldest = keys.shift();
+            if (oldest && oldest !== 'ALL|ALL') delete store[oldest];
+            else break;
+          }
+        }
+        localStorage.setItem(STORAGE_KEY_SUMMARY_CACHE, JSON.stringify(store));
+      } catch (_) {}
+    }
+
+    function getPayloadByteSize(obj) {
+      try {
+        const str = JSON.stringify(obj || {});
+        if (typeof Blob !== 'undefined') return new Blob([str]).size;
+        return str.length;
+      } catch (_) {
+        return 0;
+      }
+    }
+
+    function isNetworkOrTimeoutError(err) {
+      if (!err) return true;
+      if (err.isAuthError || err.isServerRejection) return false;
+      if (err.isNetworkError) return true;
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) return true;
+      const name = String(err.name || '');
+      const msg = String(err.message || '');
+      return name === 'TypeError' || name === 'AbortError' || /fetch|network|timeout|เวลานานเกินกำหนด|HTTP 5\d\d/i.test(msg);
+    }
+
+    let lastSyncRetryFn = null;
+    let isFlushingOutbox = false;
+
+    function updateSyncStatusUI({ syncing = false, cacheTs = 0, errorMsg = '' } = {}) {
+      if (syncStatusNote) {
+        if (syncing) {
+          syncStatusNote.textContent = cacheTs
+            ? `ข้อมูลแคชล่าสุด ${formatSyncClock(cacheTs)} · กำลังอัปเดต...`
+            : 'กำลังซิงก์ข้อมูลล่าสุด...';
+        } else if (errorMsg) {
+          syncStatusNote.textContent = cacheTs
+            ? `ข้อมูลแคชล่าสุด ${formatSyncClock(cacheTs)} (ซิงค์ไม่สำเร็จ)`
+            : 'ซิงค์ข้อมูลไม่สำเร็จ';
+        } else if (cacheTs) {
+          syncStatusNote.textContent = `ซิงค์ล่าสุด ${formatSyncClock(cacheTs)}`;
+        } else {
+          syncStatusNote.textContent = '';
+        }
+      }
+      if (syncRetryBtn) {
+        syncRetryBtn.classList.toggle('hidden', syncing || !errorMsg);
+      }
+    }
+
+    function showSectionError(errEl, msg, onRetry) {
+      if (!errEl) return;
+      errEl.textContent = '';
+      const txt = document.createElement('span');
+      txt.textContent = msg;
+      errEl.appendChild(txt);
+      if (typeof onRetry === 'function') {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'waghor-inline-retry-btn';
+        btn.textContent = 'ลองซิงค์ใหม่';
+        btn.addEventListener('click', onRetry);
+        errEl.appendChild(btn);
+      }
+      errEl.style.display = 'block';
+    }
+
+    function loadOutbox() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_OUTBOX);
+        if (!raw) return [];
+        const arr = JSON.parse(raw);
+        return Array.isArray(arr) ? arr : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveOutbox(queue) {
+      try {
+        localStorage.setItem(STORAGE_KEY_OUTBOX, JSON.stringify(Array.isArray(queue) ? queue : []));
+      } catch (_) {}
+      updateOutboxUI();
+    }
+
+    function updateOutboxUI() {
+      const queue = loadOutbox();
+      if (outboxSyncBtn) {
+        if (queue.length > 0) {
+          outboxSyncBtn.textContent = `ซิงค์คิวค้าง (${queue.length})`;
+          outboxSyncBtn.classList.remove('hidden');
+          outboxSyncBtn.disabled = isFlushingOutbox;
+        } else {
+          outboxSyncBtn.classList.add('hidden');
+        }
+      }
+      const b = document.getElementById('offlineBanner');
+      if (b) {
+        b.textContent = queue.length > 0
+          ? `ไม่มีการเชื่อมต่ออินเทอร์เน็ต กำลังแสดงข้อมูลในเครื่อง (มีรายการรอซิงค์ ${queue.length} รายการ)`
+          : 'ไม่มีการเชื่อมต่ออินเทอร์เน็ต ข้อมูลที่กรอกอาจยังไม่ถูกส่ง กรุณาตรวจสอบสัญญาณ';
+        b.classList.toggle('show', typeof navigator !== 'undefined' && navigator.onLine === false);
+      }
+    }
+
+    function enqueueOutbox(payload) {
+      if (getPayloadByteSize(payload) > OUTBOX_MAX_BYTES) {
+        return { ok: false, payloadTooLarge: true, queued: loadOutbox().length };
+      }
+      const queue = loadOutbox();
+      const entry = {
+        id: `OUT_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+        payload,
+        createdAt: Date.now()
+      };
+      queue.push(entry);
+      saveOutbox(queue);
+      return { ok: true, entry, queued: queue.length };
+    }
+
+    function applyOptimisticTicketMutation(payload) {
+      if (!Array.isArray(allPendingCache) || !payload) return null;
+      const snapshot = JSON.parse(JSON.stringify(allPendingCache));
+      const idx = allPendingCache.findIndex(
+        (it) => it && it.sheetName === payload.sheetName && Number(it.rowNumber) === Number(payload.rowNumber)
+      );
+      if (idx < 0) return snapshot;
+      const target = allPendingCache[idx];
+      const act = String(payload.action || '');
+      if (act === 'verifyCompletion') {
+        allPendingCache.splice(idx, 1);
+      } else if (act === 'rejectCompletion') {
+        target.statusRaw = 'ส่งกลับแก้ไข';
+        target.status = 'ส่งกลับแก้ไข';
+        if (payload.note) target.note = payload.note;
+      } else if (act === 'assignTicket') {
+        target.assigneeStaffId = payload.assigneeStaffId || '';
+        target.assigneeName = payload.assigneeName || '';
+        target.assignee = payload.assigneeName || '';
+        if (payload.note) target.note = payload.note;
+      } else if (act === 'claimTicket') {
+        const prof = getAuthProfile();
+        if (prof) {
+          target.assigneeStaffId = prof.staffId || '';
+          target.assigneeName = prof.fullName || '';
+          target.assignee = prof.fullName || '';
+        }
+      } else if (act === 'updateStatus') {
+        target.statusRaw = payload.newStatus || target.statusRaw;
+        target.status = payload.newStatus || target.status;
+        if (payload.note !== undefined && payload.note !== '') target.note = payload.note;
+      }
+      const cached = readCachedSummary('ALL|ALL');
+      if (cached && Array.isArray(cached.pending)) {
+        cached.pending = allPendingCache;
+        writeCachedSummary('ALL|ALL', cached);
+      }
+      updateMyTabBadge();
+      updateSupportTabBadge();
+      if (activeTab === 'my') renderMyPendingTable();
+      if (activeTab === 'support') renderSupportBoard();
+      return snapshot;
+    }
+
+    function rollbackTicketMutation(snapshot) {
+      if (!Array.isArray(snapshot)) return;
+      allPendingCache = snapshot;
+      const cached = readCachedSummary('ALL|ALL');
+      if (cached && Array.isArray(cached.pending)) {
+        cached.pending = snapshot;
+        writeCachedSummary('ALL|ALL', cached);
+      }
+      updateMyTabBadge();
+      updateSupportTabBadge();
+      if (activeTab === 'my') renderMyPendingTable();
+      if (activeTab === 'support') renderSupportBoard();
+    }
+
+    async function flushOutbox(opts) {
+      const silent = Boolean(opts && opts.silent);
+      if (isFlushingOutbox) return false;
+      const queue = loadOutbox();
+      if (!queue.length) {
+        updateOutboxUI();
+        return true;
+      }
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+        if (!silent) showMyToast('error', 'ยังไม่มีการเชื่อมต่ออินเทอร์เน็ต ไม่สามารถซิงค์คิวค้างได้');
+        return false;
+      }
+      isFlushingOutbox = true;
+      updateOutboxUI();
+      let flushedCount = 0;
+      let rejectedCount = 0;
+      let lastRejectMsg = '';
+      try {
+        const remaining = queue.slice();
+        while (remaining.length > 0) {
+          const item = remaining[0];
+          try {
+            await postApiAction(item.payload);
+            remaining.shift();
+            flushedCount++;
+            saveOutbox(remaining);
+          } catch (err) {
+            if (isNetworkOrTimeoutError(err)) {
+              if (!silent) {
+                const warnMsg = `การเชื่อมต่อขัดข้อง ยังเหลือคิวรอซิงค์ ${remaining.length} รายการ`;
+                if (activeTab === 'support') showSupportToast('error', warnMsg);
+                else showMyToast('error', warnMsg);
+              }
+              return false;
+            }
+            if (err && err.isAuthError) {
+              saveOutbox(remaining);
+              return false;
+            }
+            // Explicit server rejection -> drop invalid queued entry and notify user
+            remaining.shift();
+            rejectedCount++;
+            lastRejectMsg = (err && err.message) ? err.message : 'เซิร์ฟเวอร์ปฏิเสธคำขอ';
+            saveOutbox(remaining);
+          }
+        }
+        if (flushedCount > 0 || rejectedCount > 0) {
+          invalidateSummaryCache();
+          if (activeTab === 'my') loadMyPendingRepairs({ forceRefresh: true });
+          else if (activeTab === 'support') loadSupportBoard({ forceRefresh: true });
+          else if (activeTab === 'dash') loadMonthlySummary({ forceRefresh: true });
+        }
+        if (rejectedCount > 0) {
+          const errTxt = `ซิงค์คิวค้างแล้ว (${flushedCount} สำเร็จ, เซิร์ฟเวอร์ปฏิเสธ ${rejectedCount} รายการ: ${lastRejectMsg})`;
+          if (activeTab === 'support') showSupportToast('error', errTxt);
+          else showMyToast('error', errTxt);
+        } else if (flushedCount > 0) {
+          const okTxt = `ซิงค์รายการที่ค้างอยู่ ${flushedCount} รายการเรียบร้อยแล้ว`;
+          if (activeTab === 'support') showSupportToast('success', okTxt);
+          else showMyToast('success', okTxt);
+        }
+        return true;
+      } finally {
+        isFlushingOutbox = false;
+        updateOutboxUI();
+      }
+    }
+
+    if (syncRetryBtn) {
+      syncRetryBtn.addEventListener('click', () => {
+        if (typeof lastSyncRetryFn === 'function') lastSyncRetryFn();
+        else if (activeTab === 'my') loadMyPendingRepairs({ forceRefresh: true });
+        else if (activeTab === 'support') loadSupportBoard({ forceRefresh: true });
+        else if (activeTab === 'dash') loadMonthlySummary({ forceRefresh: true });
+        else loadStaffFromSheet(false);
+      });
+    }
+    if (outboxSyncBtn) {
+      outboxSyncBtn.addEventListener('click', () => flushOutbox({ silent: false }));
     }
 
     function handleAuthErrorIfNeeded(data) {
@@ -4645,20 +5128,38 @@
         if (window.WaghorAuth && typeof window.WaghorAuth.forceRelogin === 'function') {
           window.WaghorAuth.forceRelogin('ไม่พบเซสชันการเข้าสู่ระบบ กรุณาเข้าสู่ระบบใหม่');
         }
-        throw new Error('ไม่พบเซสชันการเข้าสู่ระบบ (Waghor SSO) กรุณาเข้าสู่ระบบใหม่');
+        const authErr = new Error('ไม่พบเซสชันการเข้าสู่ระบบ (Waghor SSO) กรุณาเข้าสู่ระบบใหม่');
+        authErr.isAuthError = true;
+        throw authErr;
       }
 
       const bodyObj = Object.assign({}, payload, { sessionToken: token });
-      const res = await fetchWithTimeout(WEB_APP_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(bodyObj)
-      }, 25000);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      let res;
+      try {
+        res = await fetchWithTimeout(WEB_APP_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(bodyObj)
+        }, 25000);
+      } catch (netErr) {
+        netErr.isNetworkError = true;
+        throw netErr;
+      }
+      if (!res.ok) {
+        const httpErr = new Error(`HTTP ${res.status}`);
+        httpErr.isNetworkError = res.status >= 500 || res.status === 429;
+        throw httpErr;
+      }
       const data = await res.json();
       if (!data || !data.ok) {
         handleAuthErrorIfNeeded(data);
-        throw new Error((data && data.error) ? String(data.error) : 'ดำเนินการไม่สำเร็จ');
+        const code = String((data && data.code) || '').trim().toUpperCase();
+        const rejectErr = new Error((data && data.error) ? String(data.error) : 'ดำเนินการไม่สำเร็จ');
+        rejectErr.isServerRejection = true;
+        if (code === 'AUTH_MISSING' || code === 'AUTH_INVALID' || code === 'AUTH_EXPIRED' || code === 'FORBIDDEN') {
+          rejectErr.isAuthError = true;
+        }
+        throw rejectErr;
       }
       return data;
     }
@@ -4692,6 +5193,8 @@
           throw new Error((data && data.error) ? data.error : 'ไม่สามารถโหลดข้อมูลสรุปได้');
         }
         summaryResponseCache.set(cacheKey, { ts: Date.now(), data });
+        writeCachedSummary(cacheKey, data);
+        setSummarySyncTs(cacheKey, Date.now());
         return data;
       })();
 
@@ -5188,7 +5691,10 @@
 
     async function loadStaffFromSheet(isInitialSync = false) {
       if (staffSheetInFlight) return staffSheetInFlight;
-      staffSyncNote.textContent = 'กำลังอัปเดตรายชื่อจาก Google Sheets…';
+      const staffMeta = loadSyncMeta();
+      staffSyncNote.textContent = staffMeta.staff
+        ? `ข้อมูลแคชล่าสุด ${formatSyncClock(staffMeta.staff)} · กำลังอัปเดต...`
+        : 'กำลังอัปเดตรายชื่อจาก Google Sheets…';
       if (isInitialSync && window.WaghorSplash) {
         window.WaghorSplash.start({ appName: 'AquaService' });
       }
@@ -5199,22 +5705,25 @@
           const data = await res.json();
           if (data && data.ok && Array.isArray(data.staff) && data.staff.length > 0) {
             writeCachedStaffList(data.staff);
+            const metaNow = loadSyncMeta();
+            metaNow.staff = Date.now();
+            saveSyncMeta(metaNow);
             const prevVal = reporterSelect.value === '__OTHER__'
               ? reporterCustom.value.trim()
               : (reporterSelect.value || (currentUserProfile ? currentUserProfile.fullName : ''));
             populateStaffOptions(data.staff, prevVal);
-            staffSyncNote.textContent = `ซิงก์รายชื่อเจ้าหน้าที่ล่าสุดแล้ว (${data.staff.length} คน)`;
+            staffSyncNote.textContent = `ซิงค์รายชื่อเจ้าหน้าที่ล่าสุด ${formatSyncClock(metaNow.staff)} (${data.staff.length} คน)`;
             if (isInitialSync && window.WaghorSplash) window.WaghorSplash.done();
             return;
           }
-          staffSyncNote.textContent = '';
+          staffSyncNote.textContent = staffMeta.staff ? `ข้อมูลแคชล่าสุด ${formatSyncClock(staffMeta.staff)}` : '';
           if (isInitialSync && window.WaghorSplash) {
             if (data && data.ok) window.WaghorSplash.done();
             else window.WaghorSplash.offline();
           }
         } catch (err) {
           console.warn('[AquaService] loadStaffFromSheet failed:', err);
-          staffSyncNote.textContent = '';
+          staffSyncNote.textContent = staffMeta.staff ? `ข้อมูลแคชล่าสุด ${formatSyncClock(staffMeta.staff)} (ออฟไลน์)` : '';
           if (isInitialSync && window.WaghorSplash) window.WaghorSplash.offline();
         }
       })();
@@ -5644,6 +6153,37 @@
         showImageWarning('');
         renderImageGrid();
       } catch (err) {
+        if (isNetworkOrTimeoutError(err)) {
+          const qRes = enqueueOutbox(payload);
+          if (qRes.ok) {
+            statusBox.className = 'alert success';
+            statusBox.textContent = `ไม่มีสัญญาณอินเทอร์เน็ต — บันทึกใบแจ้งซ่อมไว้ในคิวออฟไลน์แล้ว (${qRes.queued} รายการ) ระบบจะส่งให้อัตโนมัติเมื่อออนไลน์`;
+            scrollToStatus();
+            setActiveSourceRef_('');
+            hideDuplicateRefCard_();
+            formEl.reset();
+            const defaultName = (rememberMe.checked && reporterName)
+              ? reporterName
+              : (currentUserProfile ? currentUserProfile.fullName : '');
+            if (defaultName) {
+              if (selectedReporterVal === '__OTHER__' && rememberMe.checked) {
+                reporterSelect.value = '__OTHER__';
+                reporterCustom.value = defaultName;
+              } else {
+                populateStaffOptions(currentStaffList, defaultName);
+              }
+            }
+            syncConditionalFields();
+            attachedImages = [];
+            showImageWarning('');
+            renderImageGrid();
+            return;
+          }
+          if (qRes.payloadTooLarge) {
+            showError('การเชื่อมต่อขัดข้อง และข้อมูล/รูปภาพมีขนาดเกิน 200 KB ไม่สามารถเก็บในคิวออฟไลน์ได้ กรุณาเชื่อมต่ออินเทอร์เน็ตแล้วกดส่งใหม่อีกครั้ง');
+            return;
+          }
+        }
         showError(err && err.message ? err.message : String(err));
       } finally {
         setSubmitLoading(false);
@@ -6429,15 +6969,17 @@
         btnEl.textContent = 'กำลังบันทึก…';
       }
 
+      const actionPayload = {
+        action: mode === 'reject' ? 'rejectCompletion' : 'verifyCompletion',
+        sheetName: item.sheetName,
+        rowNumber: item.rowNumber,
+        expectedDetail: item.detail,
+        note: dialogResult.note || ''
+      };
+      const rollbackSnapshot = applyOptimisticTicketMutation(actionPayload);
+
       try {
-        const actionName = mode === 'reject' ? 'rejectCompletion' : 'verifyCompletion';
-        await postApiAction({
-          action: actionName,
-          sheetName: item.sheetName,
-          rowNumber: item.rowNumber,
-          expectedDetail: item.detail,
-          note: dialogResult.note || ''
-        });
+        await postApiAction(actionPayload);
 
         const msg = mode === 'reject'
           ? `ส่งกลับแก้ไข "${item.location}" และแจ้งเตือนทีมช่างเรียบร้อยแล้ว`
@@ -6446,6 +6988,14 @@
         invalidateSummaryCache();
         await loadMyPendingRepairs({ forceRefresh: true });
       } catch (err) {
+        if (isNetworkOrTimeoutError(err)) {
+          const qRes = enqueueOutbox(actionPayload);
+          if (qRes.ok) {
+            showMyToast('success', `ไม่มีอินเทอร์เน็ต — บันทึกรายการไว้ในคิวออฟไลน์แล้ว (รอซิงค์ ${qRes.queued} รายการ)`);
+            return;
+          }
+        }
+        rollbackTicketMutation(rollbackSnapshot);
         showMyToast('error', `ดำเนินการไม่สำเร็จ: ${err && err.message ? err.message : String(err)}`);
         if (btnEl) {
           btnEl.disabled = false;
@@ -6456,21 +7006,47 @@
 
     async function loadMyPendingRepairs(options = {}) {
       const forceRefresh = !!(options && options.forceRefresh);
-      myLoading.classList.remove('hidden');
+      const retryFn = () => loadMyPendingRepairs({ forceRefresh: true });
+      lastSyncRetryFn = retryFn;
+
+      const cacheKey = 'ALL|ALL';
+      const cached = readCachedSummary(cacheKey);
+      const cacheTs = getSummarySyncTs(cacheKey);
+      const hasWarm = Boolean(cached && Array.isArray(cached.pending));
+
       myError.style.display = 'none';
       myError.textContent = '';
-      myContent.classList.add('hidden');
+
+      if (hasWarm) {
+        allPendingCache = cached.pending;
+        myLoadedOnce = true;
+        updateSupportTabBadge();
+        renderMyPendingTable();
+        myContent.classList.remove('hidden');
+        myLoading.classList.add('hidden');
+      } else {
+        myLoading.classList.remove('hidden');
+        myContent.classList.add('hidden');
+      }
+
+      updateSyncStatusUI({ syncing: true, cacheTs });
 
       try {
-        const data = await fetchSummaryShared({ month: 'ALL', category: 'ALL', forceRefresh });
+        const data = await fetchSummaryShared({ month: 'ALL', category: 'ALL', forceRefresh: forceRefresh || hasWarm });
         allPendingCache = Array.isArray(data.pending) ? data.pending : [];
         myLoadedOnce = true;
         updateSupportTabBadge();
         renderMyPendingTable();
         myContent.classList.remove('hidden');
+        updateSyncStatusUI({ syncing: false, cacheTs: getSummarySyncTs(cacheKey) || Date.now() });
       } catch (err) {
-        myError.textContent = `ดึงรายการแจ้งซ่อมไม่สำเร็จ กรุณาลองรีเฟรชอีกครั้งหรือติดต่อผู้ดูแลระบบ`;
-        myError.style.display = 'block';
+        const errMsg = (err && err.message) ? err.message : 'Network';
+        updateSyncStatusUI({ syncing: false, cacheTs, errorMsg: errMsg });
+        if (!hasWarm) {
+          showSectionError(myError, 'ดึงรายการแจ้งซ่อมไม่สำเร็จ กรุณาลองใหม่อีกครั้ง', retryFn);
+        } else {
+          showMyToast('error', `ซิงค์ข้อมูลล่าสุดไม่สำเร็จ (${errMsg}) กำลังแสดงข้อมูลแคชล่าสุด`);
+        }
       } finally {
         myLoading.classList.add('hidden');
       }
@@ -6804,20 +7380,31 @@
         btnEl.textContent = 'กำลังมอบหมาย…';
       }
 
+      const actionPayload = {
+        action: 'assignTicket',
+        sheetName: item.sheetName,
+        rowNumber: item.rowNumber,
+        expectedDetail: item.detail,
+        assigneeStaffId: dialogResult.assigneeStaffId,
+        assigneeName: dialogResult.assigneeName,
+        note: dialogResult.note || ''
+      };
+      const rollbackSnapshot = applyOptimisticTicketMutation(actionPayload);
+
       try {
-        await postApiAction({
-          action: 'assignTicket',
-          sheetName: item.sheetName,
-          rowNumber: item.rowNumber,
-          expectedDetail: item.detail,
-          assigneeStaffId: dialogResult.assigneeStaffId,
-          assigneeName: dialogResult.assigneeName,
-          note: dialogResult.note || ''
-        });
+        await postApiAction(actionPayload);
         showSupportToast('success', `มอบหมายงาน "${item.location}" ให้ ${dialogResult.assigneeName} เรียบร้อยแล้ว`);
         invalidateSummaryCache();
         await loadSupportBoard({ forceRefresh: true });
       } catch (err) {
+        if (isNetworkOrTimeoutError(err)) {
+          const qRes = enqueueOutbox(actionPayload);
+          if (qRes.ok) {
+            showSupportToast('success', `ไม่มีอินเทอร์เน็ต — บันทึกการมอบหมายงานไว้ในคิวออฟไลน์แล้ว (รอซิงค์ ${qRes.queued} รายการ)`);
+            return;
+          }
+        }
+        rollbackTicketMutation(rollbackSnapshot);
         showSupportToast('error', `มอบหมายงานไม่สำเร็จ: ${err && err.message ? err.message : String(err)}`);
         if (btnEl) {
           btnEl.disabled = false;
@@ -6833,18 +7420,29 @@
         btnEl.textContent = 'กำลังรับงาน…';
       }
 
+      const actionPayload = {
+        action: 'claimTicket',
+        sheetName: item.sheetName,
+        rowNumber: item.rowNumber,
+        expectedDetail: item.detail,
+        note: ''
+      };
+      const rollbackSnapshot = applyOptimisticTicketMutation(actionPayload);
+
       try {
-        await postApiAction({
-          action: 'claimTicket',
-          sheetName: item.sheetName,
-          rowNumber: item.rowNumber,
-          expectedDetail: item.detail,
-          note: ''
-        });
+        await postApiAction(actionPayload);
         showSupportToast('success', `รับงานซ่อม "${item.location}" เรียบร้อยแล้ว`);
         invalidateSummaryCache();
         await loadSupportBoard({ forceRefresh: true });
       } catch (err) {
+        if (isNetworkOrTimeoutError(err)) {
+          const qRes = enqueueOutbox(actionPayload);
+          if (qRes.ok) {
+            showSupportToast('success', `ไม่มีอินเทอร์เน็ต — บันทึกการรับงานไว้ในคิวออฟไลน์แล้ว (รอซิงค์ ${qRes.queued} รายการ)`);
+            return;
+          }
+        }
+        rollbackTicketMutation(rollbackSnapshot);
         showSupportToast('error', `รับงานไม่สำเร็จ: ${err && err.message ? err.message : String(err)}`);
         if (btnEl) {
           btnEl.disabled = false;
@@ -6863,15 +7461,18 @@
         btnEl.textContent = 'กำลังบันทึก…';
       }
 
+      const actionPayload = {
+        action: 'updateStatus',
+        sheetName: item.sheetName,
+        rowNumber: item.rowNumber,
+        expectedDetail: item.detail,
+        newStatus: dialogResult.newStatus,
+        note: dialogResult.note || ''
+      };
+      const rollbackSnapshot = applyOptimisticTicketMutation(actionPayload);
+
       try {
-        await postApiAction({
-          action: 'updateStatus',
-          sheetName: item.sheetName,
-          rowNumber: item.rowNumber,
-          expectedDetail: item.detail,
-          newStatus: dialogResult.newStatus,
-          note: dialogResult.note || ''
-        });
+        await postApiAction(actionPayload);
         const msg = dialogResult.newStatus === WAITING_INSPECTION_STATUS
           ? `ส่งตรวจรับงาน "${item.location}" และแจ้งเตือนผู้แจ้งเรียบร้อยแล้ว`
           : `อัปเดตสถานะ "${item.location}" เป็น "${dialogResult.newStatus}" เรียบร้อยแล้ว`;
@@ -6885,6 +7486,16 @@
           await loadSupportBoard({ forceRefresh: true });
         }
       } catch (err) {
+        if (isNetworkOrTimeoutError(err)) {
+          const qRes = enqueueOutbox(actionPayload);
+          if (qRes.ok) {
+            const qMsg = `ไม่มีอินเทอร์เน็ต — บันทึกสถานะไว้ในคิวออฟไลน์แล้ว (รอซิงค์ ${qRes.queued} รายการ)`;
+            if (sourceView === 'my') showMyToast('success', qMsg);
+            else showSupportToast('success', qMsg);
+            return;
+          }
+        }
+        rollbackTicketMutation(rollbackSnapshot);
         const errMsg = `อัปเดตสถานะไม่สำเร็จ: ${err && err.message ? err.message : String(err)}`;
         if (sourceView === 'my') showMyToast('error', errMsg);
         else showSupportToast('error', errMsg);
@@ -6897,21 +7508,47 @@
 
     async function loadSupportBoard(options = {}) {
       const forceRefresh = !!(options && options.forceRefresh);
-      supportLoading.classList.remove('hidden');
+      const retryFn = () => loadSupportBoard({ forceRefresh: true });
+      lastSyncRetryFn = retryFn;
+
+      const cacheKey = 'ALL|ALL';
+      const cached = readCachedSummary(cacheKey);
+      const cacheTs = getSummarySyncTs(cacheKey);
+      const hasWarm = Boolean(cached && Array.isArray(cached.pending));
+
       supportError.style.display = 'none';
       supportError.textContent = '';
-      supportContent.classList.add('hidden');
+
+      if (hasWarm) {
+        allPendingCache = cached.pending;
+        supportLoadedOnce = true;
+        updateMyTabBadge();
+        renderSupportBoard();
+        supportContent.classList.remove('hidden');
+        supportLoading.classList.add('hidden');
+      } else {
+        supportLoading.classList.remove('hidden');
+        supportContent.classList.add('hidden');
+      }
+
+      updateSyncStatusUI({ syncing: true, cacheTs });
 
       try {
-        const data = await fetchSummaryShared({ month: 'ALL', category: 'ALL', forceRefresh });
+        const data = await fetchSummaryShared({ month: 'ALL', category: 'ALL', forceRefresh: forceRefresh || hasWarm });
         allPendingCache = Array.isArray(data.pending) ? data.pending : [];
         supportLoadedOnce = true;
         updateMyTabBadge();
         renderSupportBoard();
         supportContent.classList.remove('hidden');
+        updateSyncStatusUI({ syncing: false, cacheTs: getSummarySyncTs(cacheKey) || Date.now() });
       } catch (err) {
-        supportError.textContent = `ดึงกระดานงานซ่อมไม่สำเร็จ กรุณาลองรีเฟรชอีกครั้งหรือติดต่อผู้ดูแลระบบ`;
-        supportError.style.display = 'block';
+        const errMsg = (err && err.message) ? err.message : 'Network';
+        updateSyncStatusUI({ syncing: false, cacheTs, errorMsg: errMsg });
+        if (!hasWarm) {
+          showSectionError(supportError, 'ดึงกระดานงานซ่อมไม่สำเร็จ กรุณาลองใหม่อีกครั้ง', retryFn);
+        } else {
+          showSupportToast('error', `ซิงค์ข้อมูลล่าสุดไม่สำเร็จ (${errMsg}) กำลังแสดงข้อมูลแคชล่าสุด`);
+        }
       } finally {
         supportLoading.classList.add('hidden');
       }
@@ -7280,43 +7917,64 @@
       }
     }
 
+    function applyMonthlySummaryPayload(data) {
+      currentSummaryData = data;
+      dashLoadedOnce = true;
+      populateMonthSelect(data.availableMonths, data.month);
+
+      const k = data.kpis || {};
+      kpiPending.textContent = String(k.pendingCount || 0);
+      kpiDone.textContent = String(k.completedCount || 0);
+      kpiRate.textContent = `${k.completionRate || 0}% ของรอบรายงาน`;
+      kpiMaxScore.textContent = String(k.maxAgingScore || 0);
+      kpiAvgScore.textContent = String(k.avgAgingScore || 0);
+
+      const waitingSuffix = Number(k.waitingInspectionCount || 0) > 0
+        ? ` • รอตรวจรับ ${k.waitingInspectionCount} รายการ`
+        : '';
+      dashMetaNote.textContent =
+        `รอบรายงาน: ${data.monthLabel} • นับระยะเวลาค้างถึงวันที่ ${data.asOfDateStr} • แจ้งใหม่ในเดือนนี้ ${k.newInMonthCount || 0} รายการ${waitingSuffix}`;
+
+      renderSummaryTables();
+      dashContent.classList.remove('hidden');
+      scrollToDeepLinkMatchIfReady();
+    }
+
     async function loadMonthlySummary(options = {}) {
       const forceRefresh = !!(options && options.forceRefresh);
-      dashLoading.classList.remove('hidden');
-      dashError.style.display = 'none';
-      dashError.textContent = '';
-      dashContent.classList.add('hidden');
+      const retryFn = () => loadMonthlySummary({ forceRefresh: true });
+      lastSyncRetryFn = retryFn;
 
       const monthVal = dashMonth.value || 'ALL';
       const catVal = dashCategory.value || 'ALL';
+      const cacheKey = `${monthVal}|${catVal}`;
+      const cached = readCachedSummary(cacheKey);
+      const cacheTs = getSummarySyncTs(cacheKey);
+      const hasWarm = Boolean(cached && cached.ok);
+
+      dashError.style.display = 'none';
+      dashError.textContent = '';
+
+      if (hasWarm) {
+        applyMonthlySummaryPayload(cached);
+        dashLoading.classList.add('hidden');
+      } else {
+        dashLoading.classList.remove('hidden');
+        dashContent.classList.add('hidden');
+      }
+
+      updateSyncStatusUI({ syncing: true, cacheTs });
 
       try {
-        const data = await fetchSummaryShared({ month: monthVal, category: catVal, forceRefresh });
-
-        currentSummaryData = data;
-        dashLoadedOnce = true;
-
-        populateMonthSelect(data.availableMonths, data.month);
-
-        const k = data.kpis || {};
-        kpiPending.textContent = String(k.pendingCount || 0);
-        kpiDone.textContent = String(k.completedCount || 0);
-        kpiRate.textContent = `${k.completionRate || 0}% ของรอบรายงาน`;
-        kpiMaxScore.textContent = String(k.maxAgingScore || 0);
-        kpiAvgScore.textContent = String(k.avgAgingScore || 0);
-
-        const waitingSuffix = Number(k.waitingInspectionCount || 0) > 0
-          ? ` • รอตรวจรับ ${k.waitingInspectionCount} รายการ`
-          : '';
-        dashMetaNote.textContent =
-          `รอบรายงาน: ${data.monthLabel} • นับระยะเวลาค้างถึงวันที่ ${data.asOfDateStr} • แจ้งใหม่ในเดือนนี้ ${k.newInMonthCount || 0} รายการ${waitingSuffix}`;
-
-        renderSummaryTables();
-        dashContent.classList.remove('hidden');
-        scrollToDeepLinkMatchIfReady();
+        const data = await fetchSummaryShared({ month: monthVal, category: catVal, forceRefresh: forceRefresh || hasWarm });
+        applyMonthlySummaryPayload(data);
+        updateSyncStatusUI({ syncing: false, cacheTs: getSummarySyncTs(cacheKey) || Date.now() });
       } catch (err) {
-        dashError.textContent = `ดึงสรุปประจำเดือนไม่สำเร็จ กรุณาลองรีเฟรชอีกครั้งหรือติดต่อผู้ดูแลระบบ`;
-        dashError.style.display = 'block';
+        const errMsg = (err && err.message) ? err.message : 'Network';
+        updateSyncStatusUI({ syncing: false, cacheTs, errorMsg: errMsg });
+        if (!hasWarm) {
+          showSectionError(dashError, 'ดึงสรุปประจำเดือนไม่สำเร็จ กรุณาลองใหม่อีกครั้ง', retryFn);
+        }
       } finally {
         dashLoading.classList.add('hidden');
       }
@@ -7435,18 +8093,30 @@
     }
 
     function preloadBadgesInBackground() {
+      const cached = readCachedSummary('ALL|ALL');
+      if (!allPendingCache && cached && Array.isArray(cached.pending)) {
+        allPendingCache = cached.pending;
+      }
       if (allPendingCache) {
         updateMyTabBadge();
         updateSupportTabBadge();
-        return;
       }
-      fetchSummaryShared({ month: 'ALL', category: 'ALL' }).then((data) => {
+      const cacheTs = getSummarySyncTs('ALL|ALL');
+      if (cacheTs) {
+        updateSyncStatusUI({ syncing: true, cacheTs });
+      }
+      fetchSummaryShared({ month: 'ALL', category: 'ALL', forceRefresh: Boolean(cached) }).then((data) => {
         if (data && Array.isArray(data.pending)) {
           allPendingCache = data.pending;
           updateMyTabBadge();
           updateSupportTabBadge();
+          updateSyncStatusUI({ syncing: false, cacheTs: getSummarySyncTs('ALL|ALL') || Date.now() });
         }
-      }).catch(() => {});
+      }).catch((err) => {
+        if (cacheTs) {
+          updateSyncStatusUI({ syncing: false, cacheTs, errorMsg: (err && err.message) ? err.message : 'Network' });
+        }
+      });
     }
 
     function handleAuthenticated(profile) {
@@ -7471,6 +8141,10 @@
 
       if (currentViewConfig.canAssign) {
         fetchSupportStaffList(false).catch(() => {});
+      }
+      updateOutboxUI();
+      if (loadOutbox().length > 0 && navigator.onLine !== false) {
+        flushOutbox({ silent: true });
       }
     }
 
@@ -7788,11 +8462,28 @@
   <script>
     (function(){
       const b = document.getElementById('offlineBanner');
-      if (!b) return;
-      const sync = () => b.classList.toggle('show', !navigator.onLine);
-      window.addEventListener('online', sync);
+      const sync = () => {
+        if (typeof updateOutboxUI === 'function') {
+          updateOutboxUI();
+        } else if (b) {
+          b.classList.toggle('show', !navigator.onLine);
+        }
+      };
+      window.addEventListener('online', () => {
+        sync();
+        if (typeof flushOutbox === 'function' && typeof loadOutbox === 'function' && loadOutbox().length > 0) {
+          flushOutbox({ silent: true });
+        }
+      });
       window.addEventListener('offline', sync);
       sync();
+      if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js', { scope: './' }).catch((err) => {
+            console.warn('[AquaService SW] register failed:', err);
+          });
+        });
+      }
     })();
   </script>
 

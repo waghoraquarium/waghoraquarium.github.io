@@ -575,6 +575,21 @@ html[data-theme="dark"] .waka-pill-btn:hover,
   background: #FFF7ED !important;
   box-shadow: inset 0 0 0 2px #EA580C;
 }
+@keyframes waghorShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+.waghor-skeleton {
+  display: inline-block;
+  border-radius: 0.375rem;
+  background: linear-gradient(90deg, rgba(148,163,184,0.20) 25%, rgba(148,163,184,0.36) 50%, rgba(148,163,184,0.20) 75%);
+  background-size: 200% 100%;
+  animation: waghorShimmer 1.35s ease-in-out infinite;
+}
+[data-theme="dark"] .waghor-skeleton {
+  background: linear-gradient(90deg, rgba(148,163,184,0.12) 25%, rgba(148,163,184,0.26) 50%, rgba(148,163,184,0.12) 75%);
+  background-size: 200% 100%;
+}
 </style>
 <style id="waghor-no-zoom-css">*,*::before,*::after{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y;}html,body{touch-action:pan-x pan-y!important;-ms-touch-action:pan-x pan-y!important;}@supports (-webkit-touch-callout:none){input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:max(16px,1em)!important;}}</style><script id="waghor-no-zoom-js">(function(){var o={passive:false,capture:true};var p=function(e){if(e.cancelable!==false)e.preventDefault();};var t=function(e){if((e.touches&&e.touches.length>1)||(typeof e.scale==="number"&&e.scale!==1)){if(e.cancelable!==false)e.preventDefault();}};["gesturestart","gesturechange","gestureend"].forEach(function(ev){document.addEventListener(ev,p,o);window.addEventListener(ev,p,o);});document.addEventListener("touchstart",t,o);document.addEventListener("touchmove",t,o);})();</script>
 </head>
@@ -588,11 +603,15 @@ html[data-theme="dark"] .waka-pill-btn:hover,
           <img src="data:image/webp;base64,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" alt="Waghor AquaCare" width="40" height="40" class="w-10 h-10 object-contain shrink-0" />
           <div class="min-w-0">
             <h1 class="font-bold text-[15px] leading-tight tracking-tight truncate">Waghor AquaCare</h1>
-            <div id="sync-status-line" class="text-[11px] text-[#57606F] truncate">โหมดทดลอง (ข้อมูลโครงสร้างจาก AquaLog)</div>
+            <div class="flex items-center gap-1.5 min-w-0">
+              <div id="sync-status-line" class="text-[11px] text-[#57606F] truncate">โหมดทดลอง (ข้อมูลโครงสร้างจาก AquaLog)</div>
+              <button id="btn-sync-retry" type="button" class="hidden px-2 py-0.5 text-[10px] font-bold bg-[#EEF2FC] text-[#002FA7] border border-[#C9CDD6] hover:bg-[#DFE7FA] shrink-0">ลองซิงค์ใหม่</button>
+            </div>
           </div>
         </div>
 
         <div class="flex items-center gap-1.5 flex-wrap justify-end shrink-0">
+          <button id="btn-outbox-sync" type="button" class="hidden h-9 px-2.5 hairline-all bg-[#FFF7ED] border-[#EA580C] text-[#C2410C] text-xs font-bold items-center gap-1 shrink-0" title="ซิงค์ข้อมูลค้างส่งขึ้น Google Sheets">ซิงค์คิวค้าง (0)</button>
           <div id="header-staff-readonly" class="h-9 px-2.5 hairline-all bg-[#F7F7F8] text-xs font-semibold text-[#111318] flex items-center gap-1.5 max-w-[180px]" title="ผู้ใช้งานปัจจุบัน (ดูอย่างเดียว)">
             <i data-lucide="user" class="w-3.5 h-3.5 text-[#002FA7] shrink-0"></i>
             <span id="header-staff-name" class="truncate">กำลังตรวจสอบสิทธิ์...</span>
@@ -852,9 +871,11 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         DEMO_LOGS: 'waghor_aquacare_demo_logs_v1',
         DEMO_CUSTOM: 'waghor_aquacare_demo_custom_v1',
         LIVE_CACHE_PREFIX: 'waghor_aquacare_cache_v1_',
+        SYNC_META: 'waghor_aquacare_sync_meta_v1',
         OUTBOX: 'waghor_aquacare_outbox_v1',
         PENDING_DEEPLINK: 'aquacare_pending_deeplink'
       };
+      const OUTBOX_MAX_BYTES = 200 * 1024;
 
       function getAuthUrl() {
         const override = (typeof window.WAGHOR_AUTH_URL === 'string') ? window.WAGHOR_AUTH_URL.trim() : '';
@@ -972,9 +993,32 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         dailyFilter: 'all', // 'all' | 'pending_today'
         highlightTaskId: '',
         loadedMonths: {},
+        loadingMonth: '',
+        syncError: '',
+        syncMeta: {},
         isSaving: false,
         draft: null // active form draft
       };
+
+      function formatSyncClock(ts) {
+        const d = ts ? new Date(ts) : new Date();
+        return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ' น.';
+      }
+
+      function loadSyncMeta() {
+        try {
+          const raw = safeGetLS(STORAGE_KEYS.SYNC_META, '');
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') state.syncMeta = parsed;
+        } catch (_) {}
+      }
+
+      function saveSyncMeta() {
+        safeSetLS(STORAGE_KEYS.SYNC_META, JSON.stringify(state.syncMeta || {}));
+      }
+
+      loadSyncMeta();
 
       // =========================================================================
       // STORAGE & DATE HELPERS
@@ -1253,6 +1297,10 @@ html[data-theme="dark"] .waka-pill-btn:hover,
           });
         }
         state.loadedMonths[ym] = true;
+        state.loadingMonth = '';
+        state.syncError = '';
+        state.syncMeta[ym] = Date.now();
+        saveSyncMeta();
         writeMonthCache(ym, d.server_time || '');
       }
 
@@ -1270,12 +1318,39 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         }
       }
 
+      function updateOutboxPillUI() {
+        const btn = document.getElementById('btn-outbox-sync');
+        if (!btn) return;
+        const count = readOutbox().length;
+        if (count > 0) {
+          btn.textContent = 'ซิงค์คิวค้าง (' + count + ')';
+          btn.classList.remove('hidden');
+          btn.classList.add('flex');
+          btn.disabled = isFlushingOutbox;
+        } else {
+          btn.classList.add('hidden');
+          btn.classList.remove('flex');
+        }
+      }
+
       function writeOutbox(list) {
         safeSetLS(STORAGE_KEYS.OUTBOX, JSON.stringify(Array.isArray(list) ? list : []));
+        updateOutboxPillUI();
+      }
+
+      function isPayloadWithinOutboxLimit(item) {
+        try {
+          const str = JSON.stringify(item);
+          const bytes = typeof Blob !== 'undefined' ? new Blob([str]).size : str.length;
+          return bytes <= OUTBOX_MAX_BYTES;
+        } catch (_) {
+          return false;
+        }
       }
 
       function enqueueOutboxItem(item) {
-        if (!item || !item.log_date || !item.tank_id) return;
+        if (!item || !item.log_date || !item.tank_id) return false;
+        if (!isPayloadWithinOutboxLimit(item)) return false;
         const list = readOutbox();
         const key = item.log_date + '|' + item.tank_id;
         const existingIdx = list.findIndex(function (x) {
@@ -1294,46 +1369,91 @@ html[data-theme="dark"] .waka-pill-btn:hover,
           list.push(item);
         }
         writeOutbox(list);
+        return true;
       }
 
       let isFlushingOutbox = false;
       async function flushOutbox(silent) {
         if (isFlushingOutbox || !state.gasUrl) return false;
-        if (typeof navigator !== 'undefined' && navigator.onLine === false) return false;
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+          if (!silent) showToast('ยังไม่มีการเชื่อมต่ออินเทอร์เน็ต ไม่สามารถซิงค์คิวค้างได้', 'error');
+          return false;
+        }
         const queue = readOutbox();
-        if (!queue.length) return true;
+        if (!queue.length) {
+          updateOutboxPillUI();
+          return true;
+        }
         const sessionToken = getAuthTokenSafe();
         if (!sessionToken) return false;
 
         isFlushingOutbox = true;
+        updateOutboxPillUI();
+        let flushedCount = 0;
         try {
-          const res = await fetchWithTimeout(state.gasUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({
-              action: 'saveLogsBatch',
-              sessionToken: sessionToken,
-              payloads: queue
-            })
-          });
-          const json = await res.json();
-          if (!json || !json.ok) {
-            if (json && isAuthErrorCode(json.code) && window.WaghorAuth && typeof window.WaghorAuth.forceRelogin === 'function') {
-              window.WaghorAuth.forceRelogin(json.error || 'เซสชันหมดอายุ กรุณาเข้าสู่ระบบใหม่');
+          const remaining = queue.slice();
+          while (remaining.length > 0) {
+            const item = remaining[0];
+            let res;
+            try {
+              res = await fetchWithTimeout(state.gasUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({
+                  action: 'saveLogsBatch',
+                  sessionToken: sessionToken,
+                  payloads: [item]
+                })
+              });
+            } catch (_) {
+              if (!silent) showToast('การเชื่อมต่อขัดข้อง ยังเหลือคิวรอซิงค์ ' + remaining.length + ' รายการ', 'error');
+              return false;
             }
-            return false;
+            if (!res.ok) {
+              if (res.status >= 400 && res.status < 500) {
+                remaining.shift();
+                writeOutbox(remaining);
+                showToast('ซิงค์คิวค้างไม่สำเร็จ (HTTP ' + res.status + ')', 'error');
+              } else if (!silent) {
+                showToast('เซิร์ฟเวอร์ขัดข้องชั่วคราว ยังเหลือคิวรอซิงค์ ' + remaining.length + ' รายการ', 'error');
+              }
+              return false;
+            }
+            const json = await res.json();
+            if (!json || !json.ok) {
+              if (json && isAuthErrorCode(json.code)) {
+                if (window.WaghorAuth && typeof window.WaghorAuth.forceRelogin === 'function') {
+                  window.WaghorAuth.forceRelogin(json.error || 'เซสชันหมดอายุ กรุณาเข้าสู่ระบบใหม่');
+                }
+                showToast('ซิงค์คิวค้างหยุดชั่วคราว: กรุณาเข้าสู่ระบบใหม่', 'error');
+              } else {
+                remaining.shift();
+                writeOutbox(remaining);
+                showToast('ซิงค์คิวค้างไม่สำเร็จ: ' + ((json && json.error) || 'เซิร์ฟเวอร์ปฏิเสธคำขอ'), 'error');
+              }
+              return false;
+            }
+            remaining.shift();
+            flushedCount++;
+            writeOutbox(remaining);
+            const itemYm = String(item.period_ym || (item.log_date || '').slice(0, 7));
+            if (itemYm) {
+              state.syncMeta[itemYm] = Date.now();
+              saveSyncMeta();
+              writeMonthCache(itemYm);
+            }
           }
-          writeOutbox([]);
-          writeMonthCache(state.selectedDate.slice(0, 7));
-          updateSyncLabel('เชื่อมต่อ Google Sheets แล้ว');
-          if (!silent) {
-            showToast('ซิงก์ข้อมูลค้างส่งสำเร็จ ' + queue.length + ' รายการ');
+          if (flushedCount > 0) {
+            updateSyncLabel('เชื่อมต่อ AquaLog แล้ว • ซิงก์ล่าสุด ' + formatSyncClock(Date.now()));
+            if (!silent) {
+              showToast('ซิงค์ข้อมูลค้างส่งสำเร็จ ' + flushedCount + ' รายการ');
+            }
+            refreshUIAfterBackgroundSync();
           }
           return true;
-        } catch (_) {
-          return false;
         } finally {
           isFlushingOutbox = false;
+          updateOutboxPillUI();
         }
       }
 
@@ -1444,8 +1564,19 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         if (inFlightMonthLoads[inflightKey]) {
           return inFlightMonthLoads[inflightKey];
         }
+        state.loadingMonth = ym;
+        state.syncError = '';
+        updateSyncRetryUI();
+        if (!silent && !state.loadedMonths[ym] && state.staffId) {
+          renderAll();
+        }
         const task = (async function () {
-          if (!silent) updateSyncLabel('กำลังดึงข้อมูลจาก AquaLog...');
+          const cachedTs = state.syncMeta[ym] || 0;
+          if (!silent) {
+            updateSyncLabel(cachedTs && state.loadedMonths[ym]
+              ? ('ข้อมูลแคชล่าสุด ' + formatSyncClock(cachedTs) + ' · กำลังอัปเดต...')
+              : 'กำลังดึงข้อมูลจาก AquaLog...');
+          }
           try {
             let json;
             if (!nocache && prefetchedBootstrap && prefetchedBootstrap.ym === ym && prefetchedBootstrap.gasUrl === state.gasUrl) {
@@ -1461,15 +1592,19 @@ html[data-theme="dark"] .waka-pill-btn:hover,
             }
             const d = json.data || {};
             applyBootstrapData(ym, d);
-            updateSyncLabel('เชื่อมต่อ AquaLog แล้ว • ซิงก์ล่าสุด ' + (d.server_time ? d.server_time.slice(11, 16) : 'ตอนนี้'));
+            updateSyncRetryUI();
+            updateSyncLabel('เชื่อมต่อ AquaLog แล้ว • ซิงก์ล่าสุด ' + (d.server_time ? d.server_time.slice(11, 16) : formatSyncClock(state.syncMeta[ym])));
             return true;
           } catch (err) {
+            state.loadingMonth = '';
+            state.syncError = (err && err.message) ? err.message : 'ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้';
+            updateSyncRetryUI();
+            const cachedLabel = cachedTs ? ('ข้อมูลแคชล่าสุด ' + formatSyncClock(cachedTs)) : 'ข้อมูลในเครื่อง';
             if (!silent) {
-              updateSyncLabel('เชื่อมต่อไม่สำเร็จ กำลังใช้ข้อมูลสำรองในเครื่อง');
-              if (!state.tanks.length) loadDemoDataFromStorage();
-              showToast('โหลดข้อมูลออนไลน์ไม่สำเร็จ: ' + (err.message || err), 'error');
+              updateSyncLabel(state.loadedMonths[ym] ? (cachedLabel + ' (ซิงก์ไม่สำเร็จ)') : 'เชื่อมต่อไม่สำเร็จ (แตะลองซิงค์ใหม่)');
+              showToast('โหลดข้อมูลออนไลน์ไม่สำเร็จ: ' + state.syncError, 'error');
             } else {
-              updateSyncLabel('แสดงข้อมูลล่าสุดในเครื่อง (ออฟไลน์ชั่วคราว)');
+              updateSyncLabel(cachedLabel + ' (ซิงก์ไม่สำเร็จ)');
             }
             return false;
           } finally {
@@ -1483,8 +1618,12 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       async function loadMonthData(ym, force, opts) {
         if (!state.gasUrl) {
           loadDemoDataFromStorage();
+          state.loadedMonths[ym] = true;
+          state.loadingMonth = '';
+          state.syncError = '';
+          updateSyncRetryUI();
           updateSyncLabel('โหมดทดลอง (บันทึกในเครื่องนี้)');
-          return;
+          return true;
         }
         const nocache = !!(opts && opts.nocache);
         const silent = !!(opts && opts.silent);
@@ -1493,9 +1632,17 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         // Stale-While-Revalidate on non-forced month switches
         if (!force && hydrateFromMonthCache(ym)) {
           state.loadedMonths[ym] = true;
-          updateSyncLabel('แสดงข้อมูลในเครื่อง • กำลังอัปเดต...');
+          state.loadingMonth = '';
+          state.syncError = '';
+          updateSyncRetryUI();
+          const cachedMeta = readMonthCache(ym);
+          const cachedTs = state.syncMeta[ym] || (cachedMeta && cachedMeta.cachedAt) || 0;
+          updateSyncLabel(cachedTs
+            ? ('ข้อมูลแคชล่าสุด ' + formatSyncClock(cachedTs) + ' · กำลังอัปเดต...')
+            : 'แสดงข้อมูลในเครื่อง • กำลังอัปเดต...');
           fetchAndApplyMonthData(ym, { silent: true, nocache: false }).then(function (ok) {
             if (ok) refreshUIAfterBackgroundSync();
+            else if (state.staffId) renderAll();
           });
           return true;
         }
@@ -1512,6 +1659,14 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         const dateIso = state.selectedDate;
         const ym = dateIso.slice(0, 7);
         const key = dateIso + '|' + tank.tank_id;
+
+        const prevRecord = state.logs[key] ? JSON.parse(JSON.stringify(state.logs[key])) : null;
+        const prevCustom = state.customTasks[ym + '|' + tank.tank_id]
+          ? Object.assign({}, state.customTasks[ym + '|' + tank.tank_id])
+          : null;
+        const prevUrgentTasks = Array.isArray(state.urgentTasks)
+          ? JSON.parse(JSON.stringify(state.urgentTasks))
+          : [];
 
         const record = {
           log_key: key,
@@ -1532,6 +1687,14 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         const completedUrgentIds = Array.isArray(state.draft.completedUrgentIds)
           ? state.draft.completedUrgentIds.slice()
           : [];
+
+        const rollbackOptimistic = function () {
+          if (prevRecord) state.logs[key] = prevRecord;
+          else delete state.logs[key];
+          if (prevCustom) state.customTasks[ym + '|' + tank.tank_id] = prevCustom;
+          else delete state.customTasks[ym + '|' + tank.tank_id];
+          state.urgentTasks = prevUrgentTasks;
+        };
 
         state.logs[key] = record;
         state.customTasks[ym + '|' + tank.tank_id] = {
@@ -1560,6 +1723,12 @@ html[data-theme="dark"] .waka-pill-btn:hover,
           persistDemoData();
           showToast('บันทึก ' + tank.tank_id + ' เรียบร้อยแล้ว');
         } else if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+          if (!isPayloadWithinOutboxLimit(payloadItem)) {
+            rollbackOptimistic();
+            showToast('ข้อมูลมีขนาดใหญ่เกิน 200 KB ไม่สามารถเก็บเข้าคิวออฟไลน์ได้ กรุณาเชื่อมต่ออินเทอร์เน็ตแล้วลองใหม่', 'error');
+            renderTankForm();
+            return;
+          }
           enqueueOutboxItem(payloadItem);
           writeMonthCache(ym);
           updateSyncLabel('ออฟไลน์ • ค้างส่ง ' + readOutbox().length + ' รายการ');
@@ -1567,6 +1736,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         } else {
           const sessionToken = getAuthTokenSafe();
           if (!sessionToken) {
+            rollbackOptimistic();
             if (window.WaghorAuth && typeof window.WaghorAuth.forceRelogin === 'function') {
               window.WaghorAuth.forceRelogin('เซสชันหมดอายุ กรุณาเข้าสู่ระบบใหม่');
             }
@@ -1575,6 +1745,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
           }
           state.isSaving = true;
           renderTankForm();
+          let explicitReject = false;
           try {
             const res = await fetchWithTimeout(state.gasUrl, {
               method: 'POST',
@@ -1585,17 +1756,36 @@ html[data-theme="dark"] .waka-pill-btn:hover,
                 payloads: [payloadItem]
               })
             });
+            if (!res.ok) {
+              const httpErr = new Error('HTTP ' + res.status);
+              if (res.status >= 400 && res.status < 500) explicitReject = true;
+              throw httpErr;
+            }
             const json = await res.json();
             if (!json || !json.ok) {
+              explicitReject = true;
               if (json && isAuthErrorCode(json.code) && window.WaghorAuth && typeof window.WaghorAuth.forceRelogin === 'function') {
                 window.WaghorAuth.forceRelogin(json.error || 'เซสชันหมดอายุ กรุณาเข้าสู่ระบบใหม่');
               }
               throw new Error((json && json.error) || 'บันทึกไม่สำเร็จ');
             }
+            state.syncMeta[ym] = Date.now();
+            saveSyncMeta();
             writeMonthCache(ym);
+            updateSyncLabel('เชื่อมต่อ AquaLog แล้ว • ซิงก์ล่าสุด ' + formatSyncClock(state.syncMeta[ym]));
             const resolvedMsg = completedUrgentIds.length > 0 ? ' และปิดงานเร่งด่วนใน AquaCheck แล้ว' : '';
             showToast('บันทึก ' + tank.tank_id + ' ลงชีตเรียบร้อย' + resolvedMsg);
           } catch (err) {
+            if (explicitReject) {
+              rollbackOptimistic();
+              showToast('บันทึกลงชีตไม่สำเร็จ: ' + ((err && err.message) || 'เซิร์ฟเวอร์ปฏิเสธคำขอ'), 'error');
+              return;
+            }
+            if (!isPayloadWithinOutboxLimit(payloadItem)) {
+              rollbackOptimistic();
+              showToast('เชื่อมต่อขัดข้อง และข้อมูลเกิน 200 KB กรุณาลองบันทึกใหม่อีกครั้ง', 'error');
+              return;
+            }
             // หากส่งไม่สำเร็จจากสัญญาณขาดหาย ให้เก็บเข้า waghor_aquacare_outbox_v1 อัตโนมัติ
             enqueueOutboxItem(payloadItem);
             writeMonthCache(ym);
@@ -1603,7 +1793,11 @@ html[data-theme="dark"] .waka-pill-btn:hover,
             showToast('สัญญาณขัดข้อง — เก็บเข้าคิวออฟไลน์แล้ว (' + tank.tank_id + ')');
           } finally {
             state.isSaving = false;
+            if (explicitReject && state.activeTankId) {
+              renderTankForm();
+            }
           }
+          if (explicitReject) return;
         }
 
         if (goToNext) {
@@ -1622,6 +1816,42 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       function updateSyncLabel(text) {
         const el = document.getElementById('sync-status-line');
         if (el) el.textContent = text;
+      }
+
+      function updateSyncRetryUI() {
+        const btn = document.getElementById('btn-sync-retry');
+        if (btn) btn.classList.toggle('hidden', !state.syncError || !state.gasUrl);
+      }
+
+      function renderSkeletonCardsHtml(count) {
+        const items = [];
+        for (let i = 0; i < (count || 4); i++) {
+          items.push(
+            '<div class="bg-white hairline-all p-3.5 space-y-2.5" aria-busy="true">' +
+              '<div class="flex items-center justify-between gap-3">' +
+                '<div class="flex items-center gap-3 flex-1">' +
+                  '<span class="waghor-skeleton h-8 w-12"></span>' +
+                  '<div class="space-y-1.5 flex-1">' +
+                    '<span class="waghor-skeleton h-4 w-48 max-w-full block"></span>' +
+                    '<span class="waghor-skeleton h-3 w-32 block"></span>' +
+                  '</div>' +
+                '</div>' +
+                '<span class="waghor-skeleton h-5 w-14"></span>' +
+              '</div>' +
+            '</div>'
+          );
+        }
+        return '<div class="space-y-2.5">' + items.join('') + '</div>';
+      }
+
+      function renderMonthRetryCardHtml(ym, errMsg) {
+        return (
+          '<div class="bg-white hairline-all p-8 text-center space-y-3">' +
+            '<div class="text-sm font-bold text-[#C81E1E]">เชื่อมต่อข้อมูลเดือน ' + escapeHtml(ym) + ' ไม่สำเร็จ</div>' +
+            '<p class="text-xs text-[#57606F]">' + escapeHtml(errMsg || 'กรุณาตรวจสอบการเชื่อมต่ออินเทอร์เน็ตแล้วลองใหม่') + '</p>' +
+            '<button type="button" data-retry-month="' + escapeHtml(ym) + '" class="h-9 px-4 bg-[#002FA7] hover:bg-[#002380] text-white text-xs font-bold">ลองซิงค์ใหม่</button>' +
+          '</div>'
+        );
       }
 
       // =========================================================================
@@ -1681,6 +1911,16 @@ html[data-theme="dark"] .waka-pill-btn:hover,
 
       function renderTankList(myTanks) {
         const container = document.getElementById('daily-tank-list-panel');
+        const activeYm = state.selectedDate.slice(0, 7);
+
+        if (state.loadingMonth === activeYm && !state.loadedMonths[activeYm]) {
+          container.innerHTML = renderSkeletonCardsHtml(4);
+          return;
+        }
+        if (state.syncError && !state.loadedMonths[activeYm] && state.gasUrl) {
+          container.innerHTML = renderMonthRetryCardHtml(activeYm, state.syncError);
+          return;
+        }
 
         if (!myTanks.length) {
           container.innerHTML =
@@ -2173,6 +2413,15 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         });
 
         const wrap = document.getElementById('overview-table-wrap');
+        const ovYm = state.overviewDate.slice(0, 7);
+        if (state.loadingMonth === ovYm && !state.loadedMonths[ovYm]) {
+          wrap.innerHTML = renderSkeletonCardsHtml(4);
+          return;
+        }
+        if (state.syncError && !state.loadedMonths[ovYm] && state.gasUrl) {
+          wrap.innerHTML = renderMonthRetryCardHtml(ovYm, state.syncError);
+          return;
+        }
         if (!filtered.length) {
           wrap.innerHTML = '<div class="p-8 text-center text-sm text-[#57606F]">ไม่พบรายการตู้ที่ตรงตามเงื่อนไข</div>';
           return;
@@ -2252,6 +2501,17 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         const targetTanks = getExportTargetTanks();
         const previewEl = document.getElementById('export-preview-container');
         const printArea = document.getElementById('print-area');
+
+        if (state.loadingMonth === state.exportMonth && !state.loadedMonths[state.exportMonth]) {
+          previewEl.innerHTML = renderSkeletonCardsHtml(3);
+          printArea.innerHTML = '';
+          return;
+        }
+        if (state.syncError && !state.loadedMonths[state.exportMonth] && state.gasUrl) {
+          previewEl.innerHTML = renderMonthRetryCardHtml(state.exportMonth, state.syncError);
+          printArea.innerHTML = '';
+          return;
+        }
 
         if (!targetTanks.length) {
           previewEl.innerHTML = '<div class="bg-white hairline-all p-8 text-center text-sm text-[#57606F]">ยังไม่มีตู้ในขอบเขตที่เลือก กรุณาเลือกชื่อผู้ใช้งานหรือเปลี่ยนขอบเขตการส่งออก</div>';
@@ -2513,6 +2773,14 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         updateMatrixSaveButtons();
 
         const container = document.getElementById('matrix-grid-container');
+        if (state.loadingMonth === state.matrixMonth && !state.loadedMonths[state.matrixMonth]) {
+          container.innerHTML = renderSkeletonCardsHtml(3);
+          return;
+        }
+        if (state.syncError && !state.loadedMonths[state.matrixMonth] && state.gasUrl) {
+          container.innerHTML = renderMonthRetryCardHtml(state.matrixMonth, state.syncError);
+          return;
+        }
         if (!state.matrixTankId) {
           container.innerHTML = '<div class="bg-white hairline-all p-8 text-center text-sm text-[#57606F]">ยังไม่มีตู้จัดแสดงให้เลือก</div>';
           return;
@@ -2748,7 +3016,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         if (!datesToSave.length) return;
 
         let sessionToken = '';
-        if (state.gasUrl) {
+        if (state.gasUrl && (typeof navigator === 'undefined' || navigator.onLine !== false)) {
           sessionToken = getAuthTokenSafe() || '';
           if (!sessionToken) {
             if (window.WaghorAuth && typeof window.WaghorAuth.forceRelogin === 'function') {
@@ -2759,40 +3027,92 @@ html[data-theme="dark"] .waka-pill-btn:hover,
           }
         }
 
+        const prevLogsMap = {};
+        datesToSave.forEach(function (iso) {
+          const k = iso + '|' + tank.tank_id;
+          prevLogsMap[k] = state.logs[k] ? JSON.parse(JSON.stringify(state.logs[k])) : null;
+        });
+        const prevCustom = state.customTasks[ym + '|' + tank.tank_id]
+          ? Object.assign({}, state.customTasks[ym + '|' + tank.tank_id])
+          : null;
+
         state.isSaving = true;
         updateMatrixSaveButtons();
 
-        try {
-          const custom1Label = state.matrixCustom1.trim();
-          const custom2Label = state.matrixCustom2.trim();
-          state.customTasks[ym + '|' + tank.tank_id] = {
-            custom_1_label: custom1Label,
-            custom_2_label: custom2Label
+        const custom1Label = state.matrixCustom1.trim();
+        const custom2Label = state.matrixCustom2.trim();
+        state.customTasks[ym + '|' + tank.tank_id] = {
+          custom_1_label: custom1Label,
+          custom_2_label: custom2Label
+        };
+
+        const buildDayPayload = function (iso) {
+          const existing = getLogRecord(iso, tank.tank_id);
+          const dayData = normalizeDayData(state.matrixDraftLogs[iso]);
+          const key = iso + '|' + tank.tank_id;
+          const record = {
+            log_key: key,
+            log_date: iso,
+            period_ym: ym,
+            tank_id: tank.tank_id,
+            tank_name: tank.tank_name,
+            staff_id: actorId,
+            staff_name: actorName,
+            morning_done: isShiftComplete(dayData.morning),
+            afternoon_done: isShiftComplete(dayData.afternoon),
+            has_abnormal: hasAbnormal(dayData.morning) || hasAbnormal(dayData.afternoon),
+            note: existing ? (existing.note || '') : '',
+            data: dayData,
+            updated_at: new Date().toISOString()
           };
+          state.logs[key] = record;
+          return {
+            log_date: iso,
+            period_ym: ym,
+            tank_id: tank.tank_id,
+            tank_name: tank.tank_name,
+            staff_id: record.staff_id,
+            staff_name: record.staff_name,
+            note: record.note,
+            data: record.data,
+            custom_1_label: custom1Label,
+            custom_2_label: custom2Label,
+            completed_task_ids: []
+          };
+        };
+
+        try {
+          if (state.gasUrl && typeof navigator !== 'undefined' && navigator.onLine === false) {
+            let queuedCount = 0;
+            let oversized = false;
+            datesToSave.forEach(function (iso) {
+              const p = buildDayPayload(iso);
+              if (!enqueueOutboxItem(p)) oversized = true;
+              else {
+                queuedCount++;
+                delete state.matrixDirtyDates[iso];
+              }
+            });
+            if (oversized && queuedCount === 0) {
+              Object.keys(prevLogsMap).forEach(function (k) {
+                if (prevLogsMap[k]) state.logs[k] = prevLogsMap[k];
+                else delete state.logs[k];
+              });
+              if (prevCustom) state.customTasks[ym + '|' + tank.tank_id] = prevCustom;
+              else delete state.customTasks[ym + '|' + tank.tank_id];
+              showToast('ข้อมูลมีขนาดใหญ่เกิน 200 KB ไม่สามารถเก็บเข้าคิวออฟไลน์ได้', 'error');
+              return;
+            }
+            writeMonthCache(ym);
+            state.matrixCustomDirty = false;
+            updateSyncLabel('ออฟไลน์ • ค้างส่ง ' + readOutbox().length + ' รายการ');
+            showToast('บันทึกคิวออฟไลน์ ' + queuedCount + ' วันแล้ว (จะซิงก์เมื่อมีสัญญาณ)');
+            return;
+          }
 
           const BATCH_SIZE = 3;
           const saveOneDay = async function (iso) {
-            const existing = getLogRecord(iso, tank.tank_id);
-            const dayData = normalizeDayData(state.matrixDraftLogs[iso]);
-            const key = iso + '|' + tank.tank_id;
-
-            const record = {
-              log_key: key,
-              log_date: iso,
-              period_ym: ym,
-              tank_id: tank.tank_id,
-              tank_name: tank.tank_name,
-              staff_id: actorId,
-              staff_name: actorName,
-              morning_done: isShiftComplete(dayData.morning),
-              afternoon_done: isShiftComplete(dayData.afternoon),
-              has_abnormal: hasAbnormal(dayData.morning) || hasAbnormal(dayData.afternoon),
-              note: existing ? (existing.note || '') : '',
-              data: dayData,
-              updated_at: new Date().toISOString()
-            };
-            state.logs[key] = record;
-
+            const payloadItem = buildDayPayload(iso);
             if (state.gasUrl) {
               const res = await fetchWithTimeout(state.gasUrl, {
                 method: 'POST',
@@ -2800,26 +3120,22 @@ html[data-theme="dark"] .waka-pill-btn:hover,
                 body: JSON.stringify({
                   action: 'saveLog',
                   sessionToken: sessionToken,
-                  payload: {
-                    log_date: iso,
-                    period_ym: ym,
-                    tank_id: tank.tank_id,
-                    tank_name: tank.tank_name,
-                    staff_id: record.staff_id,
-                    staff_name: record.staff_name,
-                    note: record.note,
-                    data: record.data,
-                    custom_1_label: custom1Label,
-                    custom_2_label: custom2Label
-                  }
+                  payload: payloadItem
                 })
               });
+              if (!res.ok) {
+                const httpErr = new Error('HTTP ' + res.status);
+                if (res.status >= 400 && res.status < 500) httpErr.isServerReject = true;
+                throw httpErr;
+              }
               const json = await res.json();
               if (!json || !json.ok) {
                 if (json && isAuthErrorCode(json.code) && window.WaghorAuth && typeof window.WaghorAuth.forceRelogin === 'function') {
                   window.WaghorAuth.forceRelogin(json.error || 'เซสชันหมดอายุ กรุณาเข้าสู่ระบบใหม่');
                 }
-                throw new Error((json && json.error) || 'บันทึกไม่สำเร็จ');
+                const rejectErr = new Error((json && json.error) || 'บันทึกไม่สำเร็จ');
+                rejectErr.isServerReject = true;
+                throw rejectErr;
               }
             }
             delete state.matrixDirtyDates[iso];
@@ -2831,12 +3147,46 @@ html[data-theme="dark"] .waka-pill-btn:hover,
           }
 
           if (!state.gasUrl) persistDemoData();
-          else writeMonthCache(ym);
+          else {
+            state.syncMeta[ym] = Date.now();
+            saveSyncMeta();
+            writeMonthCache(ym);
+            updateSyncLabel('เชื่อมต่อ AquaLog แล้ว • ซิงก์ล่าสุด ' + formatSyncClock(state.syncMeta[ym]));
+          }
           state.matrixDirtyDates = {};
           state.matrixCustomDirty = false;
           showToast('บันทึกข้อมูล ' + datesToSave.length + ' วันเรียบร้อยแล้ว');
         } catch (err) {
-          showToast('บันทึกไม่สำเร็จ: ' + (err.message || err), 'error');
+          const remainingDirty = Object.keys(state.matrixDirtyDates).sort();
+          if (err && err.isServerReject) {
+            remainingDirty.forEach(function (iso) {
+              const k = iso + '|' + tank.tank_id;
+              if (prevLogsMap[k]) state.logs[k] = prevLogsMap[k];
+              else delete state.logs[k];
+            });
+            if (prevCustom) state.customTasks[ym + '|' + tank.tank_id] = prevCustom;
+            else delete state.customTasks[ym + '|' + tank.tank_id];
+            showToast('บันทึกลงชีตไม่สำเร็จ: ' + (err.message || err), 'error');
+          } else if (state.gasUrl && remainingDirty.length > 0) {
+            let queued = 0;
+            remainingDirty.forEach(function (iso) {
+              const p = buildDayPayload(iso);
+              if (enqueueOutboxItem(p)) {
+                queued++;
+                delete state.matrixDirtyDates[iso];
+              }
+            });
+            if (queued > 0) {
+              state.matrixCustomDirty = false;
+              writeMonthCache(ym);
+              updateSyncLabel('ค้างส่ง ' + readOutbox().length + ' รายการ (จะซิงก์อัตโนมัติ)');
+              showToast('สัญญาณขัดข้อง — เก็บเข้าคิวออฟไลน์แล้ว (' + queued + ' วัน)');
+            } else {
+              showToast('บันทึกไม่สำเร็จ: ' + (err.message || err), 'error');
+            }
+          } else {
+            showToast('บันทึกไม่สำเร็จ: ' + (err.message || err), 'error');
+          }
         } finally {
           state.isSaving = false;
           renderMatrixView();
@@ -3014,6 +3364,40 @@ html[data-theme="dark"] .waka-pill-btn:hover,
           });
         }
 
+        // Outbox pill, Retry button & delegated month retry
+        const btnOutboxSync = document.getElementById('btn-outbox-sync');
+        if (btnOutboxSync) {
+          btnOutboxSync.addEventListener('click', function () {
+            flushOutbox(false);
+          });
+        }
+        const retryCurrentMonth = async function (overrideYm) {
+          const targetYm = overrideYm || (state.activeTab === 'matrix'
+            ? state.matrixMonth
+            : state.activeTab === 'overview'
+              ? state.overviewDate.slice(0, 7)
+              : state.activeTab === 'export'
+                ? state.exportMonth
+                : state.selectedDate.slice(0, 7));
+          const ok = await loadMonthData(targetYm, true, { nocache: true });
+          if (state.activeTab === 'matrix') {
+            const hasDirty = Object.keys(state.matrixDirtyDates).length > 0 || state.matrixCustomDirty;
+            if (!hasDirty) initMatrixDraftForTank();
+          }
+          renderAll();
+          if (ok !== false) showToast('อัปเดตข้อมูลล่าสุดจากเซิร์ฟเวอร์แล้ว');
+        };
+        const btnSyncRetry = document.getElementById('btn-sync-retry');
+        if (btnSyncRetry) {
+          btnSyncRetry.addEventListener('click', function () { retryCurrentMonth(''); });
+        }
+        document.addEventListener('click', function (e) {
+          const retryEl = e.target.closest('[data-retry-month]');
+          if (retryEl) {
+            retryCurrentMonth(retryEl.getAttribute('data-retry-month') || '');
+          }
+        });
+
         // Modals
         document.getElementById('btn-open-settings').addEventListener('click', openSettingsModal);
         document.getElementById('btn-close-settings').addEventListener('click', closeSettingsModal);
@@ -3074,7 +3458,12 @@ html[data-theme="dark"] .waka-pill-btn:hover,
             state.loadedMonths[currentYm] = true;
             ensureCurrentStaff();
             bindStaticListeners();
-            updateSyncLabel('แสดงข้อมูลล่าสุดในเครื่อง • กำลังอัปเดต...');
+            const cachedMeta = readMonthCache(currentYm);
+            const cachedTs = state.syncMeta[currentYm] || (cachedMeta && cachedMeta.cachedAt) || 0;
+            updateSyncLabel(cachedTs
+              ? ('ข้อมูลแคชล่าสุด ' + formatSyncClock(cachedTs) + ' · กำลังอัปเดต...')
+              : 'แสดงข้อมูลล่าสุดในเครื่อง • กำลังอัปเดต...');
+            updateOutboxPillUI();
             renderAll();
             applyPendingDeepLink_();
             flushOutbox(true);
@@ -3082,6 +3471,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
             loadMonthData(currentYm, true, { silent: true, nocache: false }).then(function (ok) {
               ensureCurrentStaff();
               if (ok) refreshUIAfterBackgroundSync();
+              else renderAll();
             });
             return;
           }
@@ -3089,6 +3479,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
           const ok = await loadMonthData(currentYm, true, { silent: false, nocache: false });
           ensureCurrentStaff();
           bindStaticListeners();
+          updateOutboxPillUI();
           renderAll();
           applyPendingDeepLink_();
           flushOutbox(true);
@@ -3110,6 +3501,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
 
       function bootAquaCare() {
         if (window.lucide) lucide.createIcons();
+        updateOutboxPillUI();
         // จำพารามิเตอร์ Deep Link ลง sessionStorage ก่อน WaghorAuth.init() เผื่อเด้งไปหน้าล็อกอิน SSO
         capturePendingDeepLink_();
         window.addEventListener('online', function () {
@@ -3155,6 +3547,13 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       }
 
       window.addEventListener('DOMContentLoaded', bootAquaCare);
+      if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function (err) {
+            console.warn('[AquaCare SW] register failed:', err);
+          });
+        });
+      }
     })();
   </script>
 

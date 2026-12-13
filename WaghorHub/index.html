@@ -648,6 +648,52 @@
     @media (prefers-reduced-motion: reduce) {
       .action-refresh-btn.is-spinning svg, .action-skeleton { animation: none; }
     }
+    .action-error-empty {
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px dashed #F59E0B;
+      background: #FFFBEB;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .action-error-empty[hidden] { display: none; }
+    .action-error-empty-copy {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      flex: 1 1 200px;
+      font-size: .82rem;
+      color: #92400E;
+      line-height: 1.4;
+    }
+    .action-error-empty-copy svg { width: 18px; height: 18px; flex: none; color: #D97706; }
+    .action-retry-all-btn {
+      min-height: 36px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid #D97706;
+      background: #D97706;
+      color: #FFFFFF;
+      font-size: .78rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .action-retry-all-btn:hover:not(:disabled) { background: #B45309; border-color: #B45309; }
+    .action-retry-all-btn:disabled { opacity: .6; cursor: not-allowed; }
+    .action-err-chip.is-retry-all {
+      background: #FEF3C7;
+      border-color: #F59E0B;
+      color: #78350F;
+    }
 
     /* =========================================================================
        5) PINNED QUICK SHELF
@@ -1145,9 +1191,40 @@
 
     .inbox-toolbar {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 10px; flex-wrap: wrap;
+    }
+    .inbox-toolbar-title-wrap {
+      display: flex; flex-direction: column; gap: 2px; min-width: 0;
     }
     .inbox-toolbar-title { font-size: .82rem; font-weight: 600; color: var(--ink-2); }
+    .inbox-updated-at {
+      font-size: .72rem; font-weight: 500; color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .inbox-skeleton {
+      height: 76px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--border);
+      background: linear-gradient(90deg, #F1F5F9 25%, #E2E8F0 50%, #F1F5F9 75%);
+      background-size: 200% 100%;
+      animation: ac-shimmer 1.2s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .inbox-skeleton { animation: none; }
+    }
+    .inbox-error-box {
+      text-align: center; padding: 24px 16px; border-radius: var(--r-md);
+      background: #FFFBEB; border: 1px dashed #F59E0B;
+      color: #92400E; font-size: .84rem;
+      display: grid; gap: 10px; justify-items: center;
+    }
+    .inbox-error-box svg { width: 26px; height: 26px; color: #D97706; }
+    .inbox-retry-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 9px 12px; border-radius: var(--r-sm);
+      background: #FFFBEB; border: 1px solid #FDE68A;
+      color: #92400E; font-size: .76rem; font-weight: 600;
+    }
     .inbox-list { display: grid; gap: 8px; }
     .inbox-item {
       width: 100%; text-align: left;
@@ -1990,6 +2067,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         </div>
       </div>
       <div class="action-list" id="actionList" role="list"></div>
+      <div class="action-error-empty" id="actionErrorEmpty" hidden></div>
       <div class="action-errors" id="actionErrors" hidden></div>
     </section>
 
@@ -2099,7 +2177,10 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       </div>
 
       <div class="inbox-toolbar">
-        <span class="inbox-toolbar-title">กล่องแจ้งเตือนย้อนหลัง 3 วัน</span>
+        <div class="inbox-toolbar-title-wrap">
+          <span class="inbox-toolbar-title">กล่องแจ้งเตือนย้อนหลัง 3 วัน</span>
+          <span class="inbox-updated-at" id="inboxUpdatedAt"></span>
+        </div>
         <div class="inbox-status-actions">
           <button type="button" class="btn-mini" id="refreshInboxBtn" aria-label="รีเฟรชรายการ">
             <svg width="14" height="14"><use href="#i-refresh"/></svg> รีเฟรช
@@ -2242,6 +2323,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
     ghSyncWebAppUrl: "https://script.google.com/macros/s/AKfycbzlGz9xmsTA2YlW9znN8KjfatiZP9VH8nyIaJShiAAZZoKoVlSqDtSSwTTb5rTf5qZW/exec",
     actionCacheKey: "waghor_hub_action_cache_v1",
     actionCacheTtlMs: 30 * 60 * 1000,
+    actionCacheMaxStaleMs: 24 * 60 * 60 * 1000,
     actionTimeoutMs: 18000,
     actionMaxRetries: 1,
     actionRetryDelayMs: 1200,
@@ -3366,7 +3448,18 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         chip.classList.toggle("offline", !online);
         label.textContent = online ? "ออนไลน์" : "ออฟไลน์";
       };
-      window.addEventListener("online", () => { update(); toast("กลับมาออนไลน์แล้ว"); });
+      window.addEventListener("online", () => {
+        update();
+        toast("กลับมาออนไลน์แล้ว");
+        if (currentUser && currentUser.staffId) {
+          if (typeof refreshActionCenter === "function" && !actionState.loading) {
+            refreshActionCenter({ silent: true, nocache: false });
+          }
+          if (typeof refreshInbox === "function") {
+            refreshInbox({ silent: true });
+          }
+        }
+      });
       window.addEventListener("offline", () => { update(); toast("ขาดการเชื่อมต่อ กำลังทำงานในโหมดออฟไลน์"); });
       update();
     }
@@ -3655,7 +3748,11 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       subscribed: false,
       busy: false,
       unreadCount: 0,
-      items: []
+      items: [],
+      inboxLoading: false,
+      inboxError: "",
+      inboxLastFetchedAt: 0,
+      inboxFromCache: false
     };
 
     function isPushCapable() {
@@ -3827,14 +3924,79 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       }
     }
 
+    function updateInboxTimestampLabel() {
+      const elTime = $("#inboxUpdatedAt");
+      if (!elTime) return;
+      if (pushState.inboxLoading && !pushState.inboxLastFetchedAt) {
+        elTime.textContent = "กำลังโหลด...";
+      } else if (pushState.inboxLoading && pushState.inboxLastFetchedAt) {
+        elTime.textContent = `แคช ${formatActionRelativeTime(pushState.inboxLastFetchedAt)} · กำลังอัปเดต...`;
+      } else if (pushState.inboxError && pushState.inboxLastFetchedAt) {
+        elTime.textContent = `ข้อมูลแคช (${formatActionRelativeTime(pushState.inboxLastFetchedAt)}) · ซิงค์ไม่สำเร็จ`;
+      } else if (pushState.inboxLastFetchedAt) {
+        elTime.textContent = formatActionRelativeTime(pushState.inboxLastFetchedAt);
+      } else {
+        elTime.textContent = "";
+      }
+    }
+
     function renderInboxList() {
       const listEl = $("#inboxList");
       const markAllBtn = $("#markAllReadBtn");
+      const refreshBtn = $("#refreshInboxBtn");
       if (!listEl) return;
 
       const items = Array.isArray(pushState.items) ? pushState.items : [];
       if (markAllBtn) markAllBtn.hidden = !(pushState.unreadCount > 0 && items.length > 0);
+      if (refreshBtn) refreshBtn.disabled = pushState.inboxLoading;
+      updateInboxTimestampLabel();
       listEl.textContent = "";
+
+      if (pushState.inboxLoading && items.length === 0) {
+        for (let i = 0; i < 3; i++) {
+          const sk = document.createElement("div");
+          sk.className = "inbox-skeleton";
+          sk.setAttribute("aria-hidden", "true");
+          listEl.appendChild(sk);
+        }
+        return;
+      }
+
+      if (pushState.inboxError && items.length === 0) {
+        const errBox = document.createElement("div");
+        errBox.className = "inbox-error-box";
+        errBox.innerHTML = `<svg aria-hidden="true"><use href="#i-warn"/></svg>`;
+        const errTitle = document.createElement("strong");
+        errTitle.textContent = "ไม่สามารถโหลดรายการแจ้งเตือนได้";
+        const errMsg = document.createElement("div");
+        errMsg.textContent = pushState.inboxError;
+        const retryBtn = document.createElement("button");
+        retryBtn.type = "button";
+        retryBtn.id = "inboxRetryBtn";
+        retryBtn.className = "btn-mini primary";
+        retryBtn.innerHTML = `<svg width="14" height="14" aria-hidden="true"><use href="#i-refresh"/></svg> ลองโหลดใหม่`;
+        retryBtn.addEventListener("click", () => refreshInbox({ silent: false }));
+        errBox.appendChild(errTitle);
+        errBox.appendChild(errMsg);
+        errBox.appendChild(retryBtn);
+        listEl.appendChild(errBox);
+        return;
+      }
+
+      if (pushState.inboxError && items.length > 0) {
+        const banner = document.createElement("div");
+        banner.className = "inbox-retry-banner";
+        const txt = document.createElement("span");
+        txt.textContent = "กำลังแสดงข้อมูลแคช (ซิงค์ล่าสุดไม่สำเร็จ)";
+        const retryBtn = document.createElement("button");
+        retryBtn.type = "button";
+        retryBtn.className = "btn-mini";
+        retryBtn.textContent = "ลองใหม่";
+        retryBtn.addEventListener("click", () => refreshInbox({ silent: false }));
+        banner.appendChild(txt);
+        banner.appendChild(retryBtn);
+        listEl.appendChild(banner);
+      }
 
       if (items.length === 0) {
         const empty = document.createElement("div");
@@ -3923,9 +4085,10 @@ html[data-theme="dark"] .waka-pill-btn:hover,
             if (cached && Array.isArray(cached.items)) {
               pushState.items = cached.items;
               pushState.unreadCount = Number(cached.unreadCount || 0);
+              pushState.inboxLastFetchedAt = Number(cached.ts || 0);
+              pushState.inboxFromCache = true;
               syncOsBadge(pushState.unreadCount);
               updatePushUI();
-              renderInboxList();
             }
           }
         } catch (cacheErr) {
@@ -3933,6 +4096,9 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         }
       }
       if (_inboxInFlight) return _inboxInFlight;
+      pushState.inboxLoading = true;
+      pushState.inboxError = "";
+      renderInboxList();
       _inboxInFlight = (async () => {
         try {
           const url = `${HUB_CONFIG.pushGatewayUrl}/api/inbox?staff_id=${encodeURIComponent(currentUser.staffId)}`;
@@ -3940,25 +4106,31 @@ html[data-theme="dark"] .waka-pill-btn:hover,
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const data = await res.json();
           if (!data || !data.ok) throw new Error((data && data.error) || "Inbox error");
+          const nowTs = Date.now();
           pushState.items = Array.isArray(data.items) ? data.items : [];
           pushState.unreadCount = Number(data.unread_count || 0);
+          pushState.inboxError = "";
+          pushState.inboxLastFetchedAt = nowTs;
+          pushState.inboxFromCache = false;
           try {
             localStorage.setItem(cacheKey, JSON.stringify({
               items: pushState.items,
               unreadCount: pushState.unreadCount,
-              ts: Date.now()
+              ts: nowTs
             }));
           } catch (saveErr) {
             console.warn("Inbox cache save warning:", saveErr);
           }
           syncOsBadge(pushState.unreadCount);
           updatePushUI();
-          renderInboxList();
         } catch (err) {
           console.warn("Inbox refresh failed:", err);
+          pushState.inboxError = (err && err.message) ? err.message : "เชื่อมต่อเซิร์ฟเวอร์ไม่สำเร็จ";
           if (!opts.silent) toast("โหลดรายการแจ้งเตือนไม่สำเร็จ");
         } finally {
+          pushState.inboxLoading = false;
           _inboxInFlight = null;
+          renderInboxList();
         }
       })();
       return _inboxInFlight;
@@ -4353,11 +4525,16 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         const parsed = JSON.parse(raw);
         if (!parsed || String(parsed.staffId || "") !== String(staffId)) return null;
         const ts = Number(parsed.updatedAt || 0);
-        if (!Number.isFinite(ts) || (Date.now() - ts) >= HUB_CONFIG.actionCacheTtlMs) return null;
+        const maxStale = HUB_CONFIG.actionCacheMaxStaleMs || (24 * 60 * 60 * 1000);
+        if (!Number.isFinite(ts) || ts <= 0 || (Date.now() - ts) >= maxStale) return null;
         if (!Array.isArray(parsed.items)) return null;
         // Re-validate cached relative URLs (defense in depth)
         const safeItems = parsed.items.filter(it => it && sanitizeActionRelativePath(String(it.url || "")));
-        return { updatedAt: ts, items: safeItems };
+        return {
+          updatedAt: ts,
+          items: safeItems,
+          isStale: (Date.now() - ts) >= HUB_CONFIG.actionCacheTtlMs
+        };
       } catch {
         return null;
       }
@@ -4404,6 +4581,12 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       if (!timeEl) return;
       if (actionState.loading && !actionState.lastFetchedAt) {
         timeEl.textContent = "กำลังโหลด...";
+      } else if (actionState.loading && actionState.lastFetchedAt) {
+        timeEl.textContent = `แคช ${formatActionRelativeTime(actionState.lastFetchedAt)} · กำลังอัปเดต...`;
+      } else if (actionState.errors.length > 0 && actionState.lastFetchedAt) {
+        timeEl.textContent = `ข้อมูลแคช (${formatActionRelativeTime(actionState.lastFetchedAt)}) · ซิงค์ไม่ครบ`;
+      } else if (actionState.errors.length > 0 && !actionState.lastFetchedAt) {
+        timeEl.textContent = "เชื่อมต่อไม่สำเร็จ";
       } else {
         timeEl.textContent = formatActionRelativeTime(actionState.lastFetchedAt);
       }
@@ -4431,6 +4614,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       const totalPill = $("#actionTotalPill");
       const zeroLine = $("#actionZeroLine");
       const listEl = $("#actionList");
+      const errEmptyEl = $("#actionErrorEmpty");
       const errEl = $("#actionErrors");
       const refBtn = $("#actionRefreshBtn");
       if (!box || !listEl) return;
@@ -4459,6 +4643,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         if (titleWrap) titleWrap.hidden = false;
         if (totalPill) totalPill.hidden = true;
         if (zeroLine) zeroLine.hidden = true;
+        if (errEmptyEl) { errEmptyEl.hidden = true; errEmptyEl.textContent = ""; }
         if (errEl) { errEl.hidden = true; errEl.textContent = ""; }
         listEl.hidden = false;
         listEl.className = "action-skeleton-grid";
@@ -4492,6 +4677,36 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         totalPill.hidden = totalTasks <= 0;
         totalPill.textContent = `${totalTasks} รายการ`;
         totalPill.classList.toggle("is-urgent", hasUrgent);
+      }
+
+      if (errEmptyEl) {
+        errEmptyEl.textContent = "";
+        const showEmptyError = sortedItems.length === 0 && hasErrors && !actionState.loading;
+        errEmptyEl.hidden = !showEmptyError;
+        if (showEmptyError) {
+          const copyWrap = document.createElement("div");
+          copyWrap.className = "action-error-empty-copy";
+          copyWrap.innerHTML = `<svg aria-hidden="true"><use href="#i-warn"/></svg>`;
+          const msgSpan = document.createElement("span");
+          msgSpan.textContent = navigator.onLine === false
+            ? "ออฟไลน์ — ไม่สามารถดึงงานรอทำล่าสุดได้"
+            : "ไม่สามารถเชื่อมต่อข้อมูลงานรอทำได้ชั่วคราว";
+          copyWrap.appendChild(msgSpan);
+
+          const retryAllBtn = document.createElement("button");
+          retryAllBtn.type = "button";
+          retryAllBtn.id = "actionRetryAllBtn";
+          retryAllBtn.className = "action-retry-all-btn";
+          retryAllBtn.disabled = actionState.loading || actionState.retryingIds.size > 0;
+          retryAllBtn.innerHTML = `<svg width="14" height="14" aria-hidden="true"><use href="#i-refresh"/></svg> ลองโหลดใหม่`;
+          retryAllBtn.addEventListener("click", () => {
+            if (actionState.loading) return;
+            refreshActionCenter({ silent: false, nocache: true });
+          });
+
+          errEmptyEl.appendChild(copyWrap);
+          errEmptyEl.appendChild(retryAllBtn);
+        }
       }
 
       listEl.className = "action-list";
@@ -4552,6 +4767,21 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         errEl.textContent = "";
         errEl.hidden = !hasErrors;
         if (hasErrors) {
+          if (actionState.errors.length > 1 && sortedItems.length > 0) {
+            const retryAllChip = document.createElement("button");
+            retryAllChip.type = "button";
+            retryAllChip.className = "action-err-chip is-retry-all";
+            retryAllChip.disabled = actionState.loading || actionState.retryingIds.size > 0;
+            retryAllChip.innerHTML = `<svg aria-hidden="true"><use href="#i-refresh"/></svg>`;
+            const allSpan = document.createElement("span");
+            allSpan.textContent = "ลองใหม่ทั้งหมด";
+            retryAllChip.appendChild(allSpan);
+            retryAllChip.addEventListener("click", () => {
+              if (actionState.loading || actionState.retryingIds.size > 0) return;
+              refreshActionCenter({ silent: false, nocache: true, sourceIds: actionState.errors.map(e => e.id) });
+            });
+            errEl.appendChild(retryAllChip);
+          }
           actionState.errors.forEach(errInfo => {
             const isRetrying = actionState.retryingIds.has(errInfo.id);
             const chip = document.createElement("button");
@@ -4715,8 +4945,8 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         targetSources.forEach(src => actionState.retryingIds.delete(src.id));
       } else {
         actionState.loading = false;
-        actionState.hasData = true;
-        if (anySuccess || !actionState.lastFetchedAt) {
+        actionState.hasData = anySuccess || actionState.items.length > 0 || actionState.lastFetchedAt > 0;
+        if (anySuccess) {
           actionState.lastFetchedAt = Date.now();
           writeActionCache(staffIdSnapshot, actionState.items, actionState.lastFetchedAt);
         }
@@ -5105,6 +5335,10 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         clearActionCenterCache();
         pushState.items = [];
         pushState.unreadCount = 0;
+        pushState.inboxLoading = false;
+        pushState.inboxError = "";
+        pushState.inboxLastFetchedAt = 0;
+        pushState.inboxFromCache = false;
         syncOsBadge(0);
         updatePushUI();
         renderAuthorizedHub();
