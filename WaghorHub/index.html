@@ -1891,6 +1891,9 @@ html[data-theme="dark"] .waka-pill-btn:hover,
           <button class="icon-btn hide-in-standalone" id="openInstallGuide" aria-label="วิธีติดตั้งแอป" data-tip="วิธีติดตั้งลงมือถือ">
             <svg><use href="#i-download"/></svg>
           </button>
+          <button class="icon-btn" id="openSyncModalBtn" aria-label="ซิงก์เว็บขึ้น GitHub" data-tip="ซิงก์เว็บขึ้น GitHub (Admin)" hidden>
+            <svg><use href="#i-refresh"/></svg>
+          </button>
           <button class="icon-btn inbox-bell-btn" id="openInboxBtn" aria-label="การแจ้งเตือน" data-tip="กล่องแจ้งเตือน 3 วัน" hidden>
             <svg><use href="#i-bell"/></svg>
             <span class="inbox-badge" id="inboxBadge" hidden></span>
@@ -2137,6 +2140,34 @@ html[data-theme="dark"] .waka-pill-btn:hover,
     </div>
   </div>
 
+  <!-- ===================== ADMIN GITHUB SYNC MODAL ===================== -->
+  <div class="modal-backdrop" id="syncModal" aria-hidden="true" inert>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="syncModalTitle">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h2 id="syncModalTitle">ซิงก์เว็บขึ้น GitHub Pages</h2>
+        <button class="icon-btn" id="closeSyncModal" aria-label="ปิด"><svg><use href="#i-x"/></svg></button>
+      </div>
+      <div style="padding:14px 18px 20px;display:flex;flex-direction:column;gap:10px;">
+        <p style="margin:0;font-size:13px;color:var(--ink-soft);line-height:1.5;">
+          อัปเดตไฟล์จาก Google Drive ขึ้น <strong>waghoraquarium.github.io</strong> แบบ 1 Commit (เฉพาะ Admin)
+        </p>
+        <label for="syncWebAppUrlInput" style="font-size:12px;font-weight:700;color:var(--ink);">Web App URL (GoogleDriveSyncToGitHub)</label>
+        <input id="syncWebAppUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" style="width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:10px;font-size:13px;" />
+        <label for="syncSecretInput" style="font-size:12px;font-weight:700;color:var(--ink);">รหัสผ่านซิงก์ (SYNC_ADMIN_SECRET)</label>
+        <input id="syncSecretInput" type="password" placeholder="กรอกรหัสผ่านลับ..." autocomplete="current-password" style="width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;" />
+        <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-soft);cursor:pointer;">
+          <input id="syncRememberChk" type="checkbox" checked /> จำ URL และรหัสผ่านไว้ในเครื่องนี้
+        </label>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px;">
+          <button type="button" class="action-pair-btn is-primary" id="syncSmartBtn" style="width:100%;padding:11px;">🔄 ซิงก์เฉพาะไฟล์ที่เปลี่ยน</button>
+          <button type="button" class="btn-outline" id="syncForceBtn" style="width:100%;padding:10px;">🚀 บังคับ Deploy ทั้งหมด (Force)</button>
+        </div>
+        <div id="syncResultBox" hidden style="padding:10px 12px;border-radius:10px;font-size:12.5px;line-height:1.5;white-space:pre-line;background:#f8fafc;border:1px solid var(--border);"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- ===================== IN-APP BROWSER BANNER ===================== -->
   <div class="inapp-banner" id="inAppBanner" role="alert">
     <div class="ia-icon"><svg><use href="#i-warn"/></svg></div>
@@ -2207,6 +2238,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
     authUrl: "https://script.google.com/macros/s/AKfycbwd1QzNACiolz6p1VJc_4_TYtrsXojE5TjwmqTf5ju6eKAUrJ-LBO4uaYgx81K9Ow/exec",
     authUrlStorageKey: "waghor_sso_auth_url",
     pushGatewayUrl: "https://waghor-push-gateway.waghoraquarium.workers.dev",
+    ghSyncWebAppUrl: "https://script.google.com/macros/s/AKfycbzlGz9xmsTA2YlW9znN8KjfatiZP9VH8nyIaJShiAAZZoKoVlSqDtSSwTTb5rTf5qZW/exec",
     actionCacheKey: "waghor_hub_action_cache_v1",
     actionCacheTtlMs: 30 * 60 * 1000,
     actionTimeoutMs: 6000,
@@ -4677,6 +4709,122 @@ html[data-theme="dark"] .waka-pill-btn:hover,
     initServiceWorker();
     initPushAndInbox();
     initActionCenter();
+    initAdminSyncPanel();
+
+    function isSyncAdminUser(profile) {
+      return Boolean(profile && String(profile.staffId || "").trim().toUpperCase() === "STF002");
+    }
+
+    function initAdminSyncPanel() {
+      const openBtn = $("#openSyncModalBtn");
+      const modal = $("#syncModal");
+      const closeBtn = $("#closeSyncModal");
+      const urlInput = $("#syncWebAppUrlInput");
+      const secInput = $("#syncSecretInput");
+      const remChk = $("#syncRememberChk");
+      const smartBtn = $("#syncSmartBtn");
+      const forceBtn = $("#syncForceBtn");
+      const resultBox = $("#syncResultBox");
+      if (!openBtn || !modal) return;
+
+      const URL_KEY = "waghor_gh_sync_url";
+      const SEC_KEY = "waghor_gh_sync_secret";
+      try {
+        const savedUrl = safeGetStorage(localStorage, URL_KEY, "");
+        const savedSec = safeGetStorage(localStorage, SEC_KEY, "");
+        if (urlInput) urlInput.value = savedUrl || HUB_CONFIG.ghSyncWebAppUrl || "";
+        if (savedSec && secInput) secInput.value = savedSec;
+      } catch {}
+
+      function showSyncResult(type, msg) {
+        if (!resultBox) return;
+        resultBox.hidden = false;
+        resultBox.textContent = msg;
+        if (type === "ok") {
+          resultBox.style.background = "#ecfdf5";
+          resultBox.style.borderColor = "#a7f3d0";
+          resultBox.style.color = "#065f46";
+        } else if (type === "err") {
+          resultBox.style.background = "#fef2f2";
+          resultBox.style.borderColor = "#fecaca";
+          resultBox.style.color = "#991b1b";
+        } else {
+          resultBox.style.background = "#eff6ff";
+          resultBox.style.borderColor = "#bfdbfe";
+          resultBox.style.color = "#1e40af";
+        }
+      }
+
+      async function triggerHubSync(mode) {
+        if (!isSyncAdminUser(currentUser)) {
+          toast("เฉพาะผู้ดูแลระบบ (ADMIN) เท่านั้น");
+          return;
+        }
+        const endpoint = String((urlInput && urlInput.value) || "").trim();
+        const secret = String((secInput && secInput.value) || "").trim();
+        if (!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec/i.test(endpoint)) {
+          showSyncResult("err", "กรุณากรอก Web App URL ของ Apps Script (ขึ้นต้นด้วย https://script.google.com/macros/s/...)");
+          if (urlInput) urlInput.focus();
+          return;
+        }
+        if (!secret) {
+          showSyncResult("err", "กรุณากรอกรหัสผ่าน SYNC_ADMIN_SECRET");
+          if (secInput) secInput.focus();
+          return;
+        }
+        try {
+          if (remChk && remChk.checked) {
+            safeSetStorage(localStorage, URL_KEY, endpoint);
+            safeSetStorage(localStorage, SEC_KEY, secret);
+          } else {
+            localStorage.removeItem(URL_KEY);
+            localStorage.removeItem(SEC_KEY);
+          }
+        } catch {}
+
+        if (smartBtn) smartBtn.disabled = true;
+        if (forceBtn) forceBtn.disabled = true;
+        showSyncResult("info", mode === "force" ? "กำลังบังคับ Deploy ทั้งหมดขึ้น GitHub..." : "กำลังตรวจสอบและซิงก์ไฟล์ที่เปลี่ยน...");
+
+        try {
+          const resp = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ secret, mode })
+          });
+          const data = await resp.json();
+          if (!data || !data.ok) {
+            showSyncResult("err", "ไม่สำเร็จ: " + ((data && data.error) || `HTTP ${resp.status}`));
+            return;
+          }
+          if (data.skipped) {
+            showSyncResult("info", "ไม่มีไฟล์เปลี่ยนแปลงใน Google Drive (ข้ามการ Deploy)");
+          } else {
+            showSyncResult(
+              "ok",
+              `ซิงก์ขึ้น GitHub Pages สำเร็จ (1 Commit)!\nอัปเดต: ${data.uploadedCount} ไฟล์ | คงเดิม: ${data.reusedCount} ไฟล์ | ลบเก่า: ${data.removedCount} ไฟล์`
+            );
+            toast("ซิงก์ขึ้น GitHub Pages สำเร็จ!");
+          }
+        } catch (err) {
+          showSyncResult("err", "เชื่อมต่อไม่สำเร็จ: " + (err && err.message ? err.message : String(err)));
+        } finally {
+          if (smartBtn) smartBtn.disabled = false;
+          if (forceBtn) forceBtn.disabled = false;
+        }
+      }
+
+      openBtn.addEventListener("click", () => {
+        if (!isSyncAdminUser(currentUser)) return;
+        openModalEl(modal, urlInput && !urlInput.value ? urlInput : secInput);
+      });
+      if (closeBtn) closeBtn.addEventListener("click", () => closeModalEl(modal));
+      modal.addEventListener("click", e => {
+        if (e.target === modal) closeModalEl(modal);
+      });
+      if (smartBtn) smartBtn.addEventListener("click", () => triggerHubSync("smart"));
+      if (forceBtn) forceBtn.addEventListener("click", () => triggerHubSync("force"));
+    }
 
     function syncHeroProfileAndControls() {
       const metaEl = $("#heroUserMeta");
@@ -4684,6 +4832,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       const logoutBtn = $("#heroLogoutBtn");
       const pairEl = $("#hubActionPair");
       const statUnreadWrap = $("#statUnreadWrap");
+      const syncBtn = $("#openSyncModalBtn");
 
       if (currentUser) {
         const displayName = currentUser.fullName || currentUser.staffId || "เจ้าหน้าที่";
@@ -4696,12 +4845,14 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         if (logoutBtn) logoutBtn.hidden = false;
         if (pairEl) pairEl.hidden = false;
         if (statUnreadWrap) statUnreadWrap.hidden = false;
+        if (syncBtn) syncBtn.hidden = !isSyncAdminUser(currentUser);
       } else {
         if (metaEl) metaEl.hidden = true;
         if (titleEl) titleEl.textContent = "ศูนย์รวมระบบงานและบริการสำหรับเจ้าหน้าที่";
         if (logoutBtn) logoutBtn.hidden = true;
         if (pairEl) pairEl.hidden = true;
         if (statUnreadWrap) statUnreadWrap.hidden = true;
+        if (syncBtn) syncBtn.hidden = true;
       }
       syncQuickBioCard();
     }
