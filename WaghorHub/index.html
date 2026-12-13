@@ -2539,7 +2539,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       const trimmed = url.trim();
       if (!trimmed) return "";
       try {
-        const base = (typeof location !== "undefined" && location.href) ? location.href : "https://waghoraquarium.github.io/WaghorHub/";
+        const base = (typeof location !== "undefined" && location.href) ? location.href : "https://waghoraquarium.github.io/Waghor_Hub/";
         const parsed = new URL(trimmed, base);
         return (parsed.protocol === "https:" || parsed.protocol === "http:") ? parsed.href : "";
       } catch {
