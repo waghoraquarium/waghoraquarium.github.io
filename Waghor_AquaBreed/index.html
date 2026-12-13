@@ -1701,13 +1701,36 @@
   }
 
   /* ======================== API CLIENT ======================== */
+  function debounce(fn, delay = 250) {
+    let timer = null;
+    return function (...args) {
+      clearTimeout(timer);
+      timer = setTimeout(() => fn.apply(this, args), delay);
+    };
+  }
+
+  async function fetchWithTimeout(url, options = {}, timeoutMs = 25000) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      return await fetch(url, Object.assign({}, options, { signal: controller.signal }));
+    } catch (err) {
+      if (err && err.name === 'AbortError') {
+        throw new Error('เชื่อมต่อเซิร์ฟเวอร์หมดเวลา (เกิน ' + Math.round(timeoutMs / 1000) + ' วินาที) กรุณาลองใหม่อีกครั้ง');
+      }
+      throw err;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
   async function apiGet(action, params = {}) {
     const url = getApiUrl();
     if (!url) return null;
     const qs = new URLSearchParams(Object.assign({ action }, params));
     const tok = getSessionToken();
     if (tok) qs.set('sessionToken', tok);
-    const res = await fetch(`${url}?${qs.toString()}`);
+    const res = await fetchWithTimeout(`${url}?${qs.toString()}`, {}, 25000);
     const json = await res.json();
     if (!json.ok) throw new Error(json.error || 'ดึงข้อมูลไม่สำเร็จ');
     return json.data;
@@ -1721,11 +1744,11 @@
       sessionToken: getSessionToken(),
       client_tx_id: `${action}_${Date.now()}_${Math.random().toString(36).slice(2,8)}`
     });
-    const res = await fetch(url, {
+    const res = await fetchWithTimeout(url, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(payload)
-    });
+    }, 25000);
     const json = await res.json();
     if (!json.ok) {
       const err = new Error(json.error || 'บันทึกข้อมูลไม่สำเร็จ');
@@ -1735,7 +1758,18 @@
     return json.data;
   }
 
+  let _syncAllInFlight = null;
   async function syncAll() {
+    if (_syncAllInFlight) return _syncAllInFlight;
+    _syncAllInFlight = _syncAllImpl();
+    try {
+      return await _syncAllInFlight;
+    } finally {
+      _syncAllInFlight = null;
+    }
+  }
+
+  async function _syncAllImpl() {
     const dot = document.getElementById('sync-dot');
     const lbl = document.getElementById('sync-label');
     const url = getApiUrl();
@@ -4585,19 +4619,21 @@
   document.getElementById('death-qty').addEventListener('input', updateDeathFifoPreview);
   document.getElementById('trf-from-tank').addEventListener('change', () => refreshTankSpeciesSelect('trf-from-tank', 'trf-species', false));
   document.getElementById('prm-from-tank').addEventListener('change', () => refreshTankSpeciesSelect('prm-from-tank', 'prm-species', true));
-  document.getElementById('stock-search').addEventListener('input', renderStock);
+  document.getElementById('stock-search').addEventListener('input', debounce(renderStock, 250));
   document.getElementById('hist-month').addEventListener('change', renderHistory);
   document.getElementById('mort-month').addEventListener('change', renderMortalitySummary);
   document.getElementById('mort-thai-digits').addEventListener('change', renderMortalitySummary);
   document.getElementById('report-month').addEventListener('change', renderReportMemo);
-  ['memo-doc-no', 'memo-signer-name', 'memo-signer-pos'].forEach(id => document.getElementById(id).addEventListener('input', renderReportMemo));
+  const debouncedRenderReportMemo = debounce(renderReportMemo, 250);
+  ['memo-doc-no', 'memo-signer-name', 'memo-signer-pos'].forEach(id => document.getElementById(id).addEventListener('input', debouncedRenderReportMemo));
 
   ['plk-lab', 'plk-field', 'plk-other'].forEach(id => document.getElementById(id).addEventListener('input', updatePlkLiveSum));
   document.getElementById('alg-month').addEventListener('change', renderMassAlgaeList);
   document.getElementById('plk-month').addEventListener('change', renderPlanktonDailyTable);
   document.getElementById('plk-issue-month').addEventListener('change', renderPlanktonIssuesList);
   ['plk-report-month', 'report-plk-month'].forEach(id => document.getElementById(id).addEventListener('change', renderPlanktonReport));
-  ['plk-signer-name', 'plk-signer-pos'].forEach(id => document.getElementById(id).addEventListener('input', renderPlanktonReport));
+  const debouncedRenderPlanktonReport = debounce(renderPlanktonReport, 250);
+  ['plk-signer-name', 'plk-signer-pos'].forEach(id => document.getElementById(id).addEventListener('input', debouncedRenderPlanktonReport));
 
   document.getElementById('btn-cancel-alg-edit').addEventListener('click', resetAlgForm);
   document.getElementById('btn-cancel-feed-edit').addEventListener('click', resetFeedForm);
@@ -5429,9 +5465,11 @@
   });
   document.getElementById('techin-report-month').addEventListener('change', renderTechinReport);
   document.getElementById('report-techin-month').addEventListener('change', renderTechinReport);
-  document.getElementById('techin-signer-name').addEventListener('input', renderTechinReport);
-  document.getElementById('techin-signer-pos').addEventListener('input', renderTechinReport);
-  document.querySelectorAll('.techin-meta-inp').forEach(el => el.addEventListener('input', () => { saveTechinMeta(); renderTechinReport(); }));
+  const debouncedRenderTechinReport = debounce(renderTechinReport, 250);
+  const debouncedSaveAndRenderTechin = debounce(() => { saveTechinMeta(); renderTechinReport(); }, 250);
+  document.getElementById('techin-signer-name').addEventListener('input', debouncedRenderTechinReport);
+  document.getElementById('techin-signer-pos').addEventListener('input', debouncedRenderTechinReport);
+  document.querySelectorAll('.techin-meta-inp').forEach(el => el.addEventListener('input', debouncedSaveAndRenderTechin));
   document.getElementById('btn-techin-docx').addEventListener('click', () => exportTechinDocx('techin-report-month'));
   document.getElementById('btn-report-techin-docx').addEventListener('click', () => exportTechinDocx('report-techin-month'));
   document.getElementById('btn-techin-print').addEventListener('click', () => window.print());
@@ -5481,9 +5519,11 @@
   document.getElementById('feed-type').addEventListener('change', updateFeedFormLabels);
   document.getElementById('nat-report-month').addEventListener('change', renderNattaphonReport);
   document.getElementById('report-nat-month').addEventListener('change', renderNattaphonReport);
-  document.getElementById('nat-signer-name').addEventListener('input', renderNattaphonReport);
-  document.getElementById('nat-signer-pos').addEventListener('input', renderNattaphonReport);
-  document.querySelectorAll('.nat-meta-inp').forEach(el => el.addEventListener('input', () => { saveNatMeta(); renderNattaphonReport(); }));
+  const debouncedRenderNattaphonReport = debounce(renderNattaphonReport, 250);
+  const debouncedSaveAndRenderNat = debounce(() => { saveNatMeta(); renderNattaphonReport(); }, 250);
+  document.getElementById('nat-signer-name').addEventListener('input', debouncedRenderNattaphonReport);
+  document.getElementById('nat-signer-pos').addEventListener('input', debouncedRenderNattaphonReport);
+  document.querySelectorAll('.nat-meta-inp').forEach(el => el.addEventListener('input', debouncedSaveAndRenderNat));
   document.getElementById('btn-nat-docx').addEventListener('click', () => exportNattaphonDocx('nat-report-month'));
   document.getElementById('btn-report-nat-docx').addEventListener('click', () => exportNattaphonDocx('report-nat-month'));
   document.getElementById('btn-nat-print').addEventListener('click', () => window.print());

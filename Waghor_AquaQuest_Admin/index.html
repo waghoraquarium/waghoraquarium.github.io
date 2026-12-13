@@ -6295,6 +6295,18 @@ function openConnectedGoogleSheet(e){
   return false;
 }
 
+async function fetchWithTimeout(url, options={}, timeoutMs=20000){
+  const controller=typeof AbortController!=='undefined'?new AbortController():null;
+  const timer=controller?setTimeout(()=>controller.abort(),timeoutMs):null;
+  try{
+    return await fetch(url, controller?{...options,signal:controller.signal}:options);
+  }finally{
+    if(timer) clearTimeout(timer);
+  }
+}
+
+let _feedbackFetchInFlight=null;
+
 async function fetchFeedbackFromSheet(silent=false){
   const webhook=getActiveWebhookUrl();
   if(!webhook){
@@ -6306,117 +6318,117 @@ async function fetchFeedbackFromSheet(silent=false){
     }
     return;
   }
+  if(_feedbackFetchInFlight) return _feedbackFetchInFlight;
   const btn=document.getElementById('fbrFetchCloudBtn');
   if(btn){
     btn.disabled=true;
     btn.textContent=L('⏳ กำลังดึงข้อมูลจาก Sheet...','⏳ Loading from Sheet...');
   }
-  try{
-    const rawTok=(safeStorageGet('wk_admin_token')||'').trim();
-    const tok=encodeURIComponent(rawTok);
-    let data=null;
-    // 1) ลองดึงผ่าน GET แบบไม่ส่งคุกกี้ (แก้บั๊กล็อกอินหลายบัญชี Google แล้วขึ้น "ไม่สามารถเปิดไฟล์ได้ในเวลานี้")
+  _feedbackFetchInFlight=(async ()=>{
     try{
-      const res=await fetch(webhook+(webhook.includes('?')?'&':'?')+'action=list&token='+tok+'&t='+Date.now(),{
-        method:'GET',
-        credentials:'omit',
-        redirect:'follow'
-      });
-      data=await res.json();
-    }catch(e1){
-      // 2) หาก GET ติดบล็อก ให้ลองส่งผ่าน POST (action: 'list') แทน เพราะ POST ทำงานผ่านได้แล้ว
-      try{
-        const res2=await fetch(webhook,{
-          method:'POST',
-          credentials:'omit',
-          redirect:'follow',
-          headers:{'Content-Type':'text/plain;charset=utf-8'},
-          body:JSON.stringify({action:'list',token:rawTok})
-        });
-        data=await res2.json();
-      }catch(e2){}
-    }
-    if(data&&(data.error==='unauthorized'||data.error==='token_not_set')){
+      const rawTok=(safeStorageGet('wk_admin_token')||'').trim();
+      const tok=encodeURIComponent(rawTok);
+      const sep=webhook.includes('?')?'&':'?';
+      const ts=Date.now();
+
+      const fetchSheetAction=async (actionName)=>{
+        // 1) ลองดึงผ่าน GET แบบไม่ส่งคุกกี้ (แก้บั๊กล็อกอินหลายบัญชี Google แล้วขึ้น "ไม่สามารถเปิดไฟล์ได้ในเวลานี้")
+        try{
+          const res=await fetchWithTimeout(webhook+sep+'action='+actionName+'&token='+tok+'&t='+ts,{
+            method:'GET',
+            credentials:'omit',
+            redirect:'follow'
+          },20000);
+          return await res.json();
+        }catch(e1){
+          // 2) หาก GET ติดบล็อก ให้ลองส่งผ่าน POST แทน เพราะ POST ทำงานผ่านได้แล้ว
+          try{
+            const res2=await fetchWithTimeout(webhook,{
+              method:'POST',
+              credentials:'omit',
+              redirect:'follow',
+              headers:{'Content-Type':'text/plain;charset=utf-8'},
+              body:JSON.stringify({action:actionName,token:rawTok})
+            },20000);
+            return await res2.json();
+          }catch(e2){
+            if(actionName==='session_summary') console.error('fetch session_summary fallback failed',e2);
+            return null;
+          }
+        }
+      };
+
+      // ดึงข้อมูลแบบประเมินและตารางสรุปยอดผู้เล่นจริง (Play_Summary) พร้อมกันแบบขนาน
+      const [data, sData]=await Promise.all([
+        fetchSheetAction('list'),
+        fetchSheetAction('session_summary').catch(se=>{console.error('fetch session_summary error',se);return null;})
+      ]);
+
+      if(data&&(data.error==='unauthorized'||data.error==='token_not_set')){
+        populateFeedbackMonths();
+        renderFeedbackReport();
+        if(!silent){
+          sfx.bad();
+          const det=document.getElementById('fbrSetupDetails');
+          if(det) det.open=true;
+          toast(data.error==='token_not_set'
+            ? L('ใน Apps Script ยังไม่ได้ตั้งรหัส ADMIN_TOKEN (หรือคัดลอกโค้ดใหม่ไปวางแล้ว Deploy > New version)','Please update Apps Script code and Deploy > New version')
+            : L('รหัสลับ 🔑 ไม่ตรงกับ ADMIN_TOKEN ใน Apps Script','Admin token 🔑 does not match ADMIN_TOKEN in Apps Script'));
+        }
+        return;
+      }
+      const items = Array.isArray(data&&data.items) ? data.items : (Array.isArray(data&&data.data) ? data.data : (Array.isArray(data) ? data : null));
+      if(items){
+        cloudFeedbackCache=items;
+        if(sData && Array.isArray(sData.rows)){
+          cloudPlaySummaryCache = sData.rows.map(r=>{
+            const lbl=String(r[0]||'').replace(/^'/,'');
+            const isOld=r.length>=11;
+            return {
+              label: lbl,
+              month: /^\d{4}-\d{2}$/.test(lbl) ? lbl : '',
+              allTot: Number(isOld ? (r[7]||0) : (r[1]||0)),
+              allPass: Number(isOld ? (r[8]||0) : (r[2]||0)),
+              allFail: Number(isOld ? (r[9]||0) : (r[3]||0)),
+              rate: Number(isOld ? (r[10]||0) : (r[4]||0))
+            };
+          });
+        }
+        populateFeedbackMonths();
+        renderFeedbackReport();
+        if(!silent){
+          sfx.ok();
+          const totalMerged=fbMergeAllItems().length;
+          toast(L(`ดึงข้อมูลสำเร็จ (${totalMerged} รายการ) 📊`,`Synced ${totalMerged} entries 📊`));
+        }
+      }else{
+        populateFeedbackMonths();
+        renderFeedbackReport();
+        if(!silent){
+          const localCnt=fbReadHistory().length;
+          if(localCnt>0){
+            toast(L(`แสดงข้อมูลในเครื่อง ${localCnt} รายการ (หากต้องการดึงจากเครื่องอื่น ให้คัดลอกโค้ด Apps Script ใหม่ไป Deploy > New version)`,`Showing ${localCnt} local entries`));
+          }else{
+            toast(L('ยังไม่มีรายการส่งกลับจาก Sheet (ตรวจสอบว่ากด Deploy > New version ใน Apps Script แล้ว)','No list returned from Sheet yet (ensure Apps Script is deployed as New version)'));
+          }
+        }
+      }
+    }catch(err){
       populateFeedbackMonths();
       renderFeedbackReport();
       if(!silent){
         sfx.bad();
-        const det=document.getElementById('fbrSetupDetails');
-        if(det) det.open=true;
-        toast(data.error==='token_not_set'
-          ? L('ใน Apps Script ยังไม่ได้ตั้งรหัส ADMIN_TOKEN (หรือคัดลอกโค้ดใหม่ไปวางแล้ว Deploy > New version)','Please update Apps Script code and Deploy > New version')
-          : L('รหัสลับ 🔑 ไม่ตรงกับ ADMIN_TOKEN ใน Apps Script','Admin token 🔑 does not match ADMIN_TOKEN in Apps Script'));
+        toast(L('ไม่สามารถดึงข้อมูลจาก Sheet ได้ กรุณาตรวจสอบสิทธิ์ Web App (Anyone)','Could not fetch data. Check Web App access (Anyone).'));
       }
-      return;
-    }
-    const items = Array.isArray(data&&data.items) ? data.items : (Array.isArray(data&&data.data) ? data.data : (Array.isArray(data) ? data : null));
-    if(items){
-      cloudFeedbackCache=items;
-    // ดึงตารางสรุปยอดผู้เล่นจริง (Play_Summary) พร้อมกันด้วย ADMIN_TOKEN เดิม
-    try{
-      let sData=null;
-      try{
-        const sRes=await fetch(webhook+(webhook.includes('?')?'&':'?')+'action=session_summary&token='+tok+'&t='+Date.now(),{
-          method:'GET',credentials:'omit',redirect:'follow'
-        });
-        sData=await sRes.json();
-      }catch(se1){
-        try{
-          const sRes2=await fetch(webhook,{
-            method:'POST',credentials:'omit',redirect:'follow',
-            headers:{'Content-Type':'text/plain;charset=utf-8'},
-            body:JSON.stringify({action:'session_summary',token:rawTok})
-          });
-          sData=await sRes2.json();
-        }catch(se2){console.error('fetch session_summary fallback failed',se2);}
-      }
-      if(sData && Array.isArray(sData.rows)){
-        cloudPlaySummaryCache = sData.rows.map(r=>{
-          const lbl=String(r[0]||'').replace(/^'/,'');
-          const isOld=r.length>=11;
-          return {
-            label: lbl,
-            month: /^\d{4}-\d{2}$/.test(lbl) ? lbl : '',
-            allTot: Number(isOld ? (r[7]||0) : (r[1]||0)),
-            allPass: Number(isOld ? (r[8]||0) : (r[2]||0)),
-            allFail: Number(isOld ? (r[9]||0) : (r[3]||0)),
-            rate: Number(isOld ? (r[10]||0) : (r[4]||0))
-          };
-        });
-      }
-    }catch(se){console.error('fetch session_summary error',se);}
-    populateFeedbackMonths();
-    renderFeedbackReport();
-      if(!silent){
-        sfx.ok();
-        const totalMerged=fbMergeAllItems().length;
-        toast(L(`ดึงข้อมูลสำเร็จ (${totalMerged} รายการ) 📊`,`Synced ${totalMerged} entries 📊`));
-      }
-    }else{
-      populateFeedbackMonths();
-      renderFeedbackReport();
-      if(!silent){
-        const localCnt=fbReadHistory().length;
-        if(localCnt>0){
-          toast(L(`แสดงข้อมูลในเครื่อง ${localCnt} รายการ (หากต้องการดึงจากเครื่องอื่น ให้คัดลอกโค้ด Apps Script ใหม่ไป Deploy > New version)`,`Showing ${localCnt} local entries`));
-        }else{
-          toast(L('ยังไม่มีรายการส่งกลับจาก Sheet (ตรวจสอบว่ากด Deploy > New version ใน Apps Script แล้ว)','No list returned from Sheet yet (ensure Apps Script is deployed as New version)'));
-        }
+    }finally{
+      _feedbackFetchInFlight=null;
+      if(btn){
+        btn.disabled=false;
+        btn.textContent=L('🔄 ดึงข้อมูลล่าสุดจาก Sheet','🔄 Sync Latest Data from Sheet');
       }
     }
-  }catch(err){
-    populateFeedbackMonths();
-    renderFeedbackReport();
-    if(!silent){
-      sfx.bad();
-      toast(L('ไม่สามารถดึงข้อมูลจาก Sheet ได้ กรุณาตรวจสอบสิทธิ์ Web App (Anyone)','Could not fetch data. Check Web App access (Anyone).'));
-    }
-  }finally{
-    if(btn){
-      btn.disabled=false;
-      btn.textContent=L('🔄 ดึงข้อมูลล่าสุดจาก Sheet','🔄 Sync Latest Data from Sheet');
-    }
-  }
+  })();
+  return _feedbackFetchInFlight;
 }
 
 function getFilteredFeedback(){

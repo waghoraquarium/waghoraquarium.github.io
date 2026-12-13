@@ -1193,10 +1193,25 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         return true;
       }
 
+      function fetchWithTimeout(url, options, timeoutMs) {
+        const ms = timeoutMs || 25000;
+        const controller = new AbortController();
+        const timer = setTimeout(function () { controller.abort(); }, ms);
+        const opts = Object.assign({}, options || {}, { signal: controller.signal });
+        return fetch(url, opts).catch(function (err) {
+          if (err && err.name === 'AbortError') {
+            throw new Error('หมดเวลาเชื่อมต่อเซิร์ฟเวอร์ กรุณาลองใหม่อีกครั้ง');
+          }
+          throw err;
+        }).finally(function () {
+          clearTimeout(timer);
+        });
+      }
+
       function fetchBootstrapRaw(gasUrl, ym, nocache) {
         let url = gasUrl + (gasUrl.indexOf('?') === -1 ? '?' : '&') + 'action=bootstrap&ym=' + encodeURIComponent(ym);
         if (nocache) url += '&nocache=1';
-        return fetch(url, { method: 'GET', cache: 'no-store' }).then(function (res) {
+        return fetchWithTimeout(url, { method: 'GET', cache: 'no-store' }).then(function (res) {
           return res.json();
         });
       }
@@ -1292,7 +1307,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
 
         isFlushingOutbox = true;
         try {
-          const res = await fetch(state.gasUrl, {
+          const res = await fetchWithTimeout(state.gasUrl, {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify({
@@ -1420,37 +1435,49 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         renderAll();
       }
 
+      const inFlightMonthLoads = {};
+
       async function fetchAndApplyMonthData(ym, opts) {
         const silent = !!(opts && opts.silent);
         const nocache = !!(opts && opts.nocache);
-        if (!silent) updateSyncLabel('กำลังดึงข้อมูลจาก AquaLog...');
-        try {
-          let json;
-          if (!nocache && prefetchedBootstrap && prefetchedBootstrap.ym === ym && prefetchedBootstrap.gasUrl === state.gasUrl) {
-            const pref = prefetchedBootstrap;
-            prefetchedBootstrap = null;
-            json = await pref.promise;
-            if (json && json.__prefetchError) throw json.__prefetchError;
-          } else {
-            json = await fetchBootstrapRaw(state.gasUrl, ym, nocache);
-          }
-          if (!json || !json.ok) {
-            throw new Error((json && json.error) || 'ไม่สามารถโหลดข้อมูลได้');
-          }
-          const d = json.data || {};
-          applyBootstrapData(ym, d);
-          updateSyncLabel('เชื่อมต่อ AquaLog แล้ว • ซิงก์ล่าสุด ' + (d.server_time ? d.server_time.slice(11, 16) : 'ตอนนี้'));
-          return true;
-        } catch (err) {
-          if (!silent) {
-            updateSyncLabel('เชื่อมต่อไม่สำเร็จ กำลังใช้ข้อมูลสำรองในเครื่อง');
-            if (!state.tanks.length) loadDemoDataFromStorage();
-            showToast('โหลดข้อมูลออนไลน์ไม่สำเร็จ: ' + (err.message || err), 'error');
-          } else {
-            updateSyncLabel('แสดงข้อมูลล่าสุดในเครื่อง (ออฟไลน์ชั่วคราว)');
-          }
-          return false;
+        const inflightKey = String(ym || '') + (nocache ? ':nc' : '');
+        if (inFlightMonthLoads[inflightKey]) {
+          return inFlightMonthLoads[inflightKey];
         }
+        const task = (async function () {
+          if (!silent) updateSyncLabel('กำลังดึงข้อมูลจาก AquaLog...');
+          try {
+            let json;
+            if (!nocache && prefetchedBootstrap && prefetchedBootstrap.ym === ym && prefetchedBootstrap.gasUrl === state.gasUrl) {
+              const pref = prefetchedBootstrap;
+              prefetchedBootstrap = null;
+              json = await pref.promise;
+              if (json && json.__prefetchError) throw json.__prefetchError;
+            } else {
+              json = await fetchBootstrapRaw(state.gasUrl, ym, nocache);
+            }
+            if (!json || !json.ok) {
+              throw new Error((json && json.error) || 'ไม่สามารถโหลดข้อมูลได้');
+            }
+            const d = json.data || {};
+            applyBootstrapData(ym, d);
+            updateSyncLabel('เชื่อมต่อ AquaLog แล้ว • ซิงก์ล่าสุด ' + (d.server_time ? d.server_time.slice(11, 16) : 'ตอนนี้'));
+            return true;
+          } catch (err) {
+            if (!silent) {
+              updateSyncLabel('เชื่อมต่อไม่สำเร็จ กำลังใช้ข้อมูลสำรองในเครื่อง');
+              if (!state.tanks.length) loadDemoDataFromStorage();
+              showToast('โหลดข้อมูลออนไลน์ไม่สำเร็จ: ' + (err.message || err), 'error');
+            } else {
+              updateSyncLabel('แสดงข้อมูลล่าสุดในเครื่อง (ออฟไลน์ชั่วคราว)');
+            }
+            return false;
+          } finally {
+            delete inFlightMonthLoads[inflightKey];
+          }
+        })();
+        inFlightMonthLoads[inflightKey] = task;
+        return task;
       }
 
       async function loadMonthData(ym, force, opts) {
@@ -1549,7 +1576,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
           state.isSaving = true;
           renderTankForm();
           try {
-            const res = await fetch(state.gasUrl, {
+            const res = await fetchWithTimeout(state.gasUrl, {
               method: 'POST',
               headers: { 'Content-Type': 'text/plain;charset=utf-8' },
               body: JSON.stringify({
@@ -2767,7 +2794,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
             state.logs[key] = record;
 
             if (state.gasUrl) {
-              const res = await fetch(state.gasUrl, {
+              const res = await fetchWithTimeout(state.gasUrl, {
                 method: 'POST',
                 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                 body: JSON.stringify({

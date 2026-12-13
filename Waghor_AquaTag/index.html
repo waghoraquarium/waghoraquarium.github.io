@@ -2389,7 +2389,41 @@
       }
     }
 
+    function debounce(fn, delay = 250) {
+      let timer = null;
+      return function (...args) {
+        clearTimeout(timer);
+        timer = setTimeout(() => fn.apply(this, args), delay);
+      };
+    }
+
+    async function fetchWithTimeout(url, options = {}, timeoutMs = 15000) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        return await fetch(url, Object.assign({}, options, { signal: controller.signal }));
+      } catch (err) {
+        if (err && err.name === 'AbortError') {
+          throw new Error('เชื่อมต่อหมดเวลา (เกิน ' + Math.round(timeoutMs / 1000) + ' วินาที) กรุณาลองใหม่อีกครั้ง');
+        }
+        throw err;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    let _syncAquaLogInFlight = null;
     async function syncFromAquaLog(silent = false, options = {}) {
+      if (_syncAquaLogInFlight) return _syncAquaLogInFlight;
+      _syncAquaLogInFlight = _syncFromAquaLogImpl(silent, options);
+      try {
+        return await _syncAquaLogInFlight;
+      } finally {
+        _syncAquaLogInFlight = null;
+      }
+    }
+
+    async function _syncFromAquaLogImpl(silent = false, options = {}) {
       if (!state.gasUrl || !state.isCloudConnected) {
         if (!silent) {
           showToast('กรุณาเชื่อมต่อ Apps Script URL ใน "ตั้งค่า Cloud" ก่อนซิงค์ AquaLog', 'error');
@@ -2505,7 +2539,18 @@
       }
     }
 
+    let _cloudBootstrapInFlight = null;
     async function loadCloudBootstrap(isInitialSync = false, options = {}) {
+      if (_cloudBootstrapInFlight) return _cloudBootstrapInFlight;
+      _cloudBootstrapInFlight = _loadCloudBootstrapImpl(isInitialSync, options);
+      try {
+        return await _cloudBootstrapInFlight;
+      } finally {
+        _cloudBootstrapInFlight = null;
+      }
+    }
+
+    async function _loadCloudBootstrapImpl(isInitialSync = false, options = {}) {
       if (!state.gasUrl) {
         updateCloudBadge(false, 'โหมดออฟไลน์ / ตัวอย่าง');
         return;
@@ -2814,8 +2859,8 @@
         } else {
           // Direct public CORS-enabled APIs (works even in Demo / GitHub Pages offline mode!)
           const [inatRes, wikiRes] = await Promise.allSettled([
-            fetch('https://api.inaturalist.org/v1/taxa?q=' + encodeURIComponent(query) + '&per_page=6').then(r => r.json()),
-            fetch('https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=6&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=800&format=json&origin=*&gsrsearch=' + encodeURIComponent(query)).then(r => r.json())
+            fetchWithTimeout('https://api.inaturalist.org/v1/taxa?q=' + encodeURIComponent(query) + '&per_page=6', {}, 15000).then(r => r.json()),
+            fetchWithTimeout('https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=6&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=800&format=json&origin=*&gsrsearch=' + encodeURIComponent(query), {}, 15000).then(r => r.json())
           ]);
 
           if (inatRes.status === 'fulfilled' && inatRes.value && Array.isArray(inatRes.value.results)) {
@@ -2885,7 +2930,7 @@
           dataUri = res.dataUri;
         } else {
           // Try CORS fetch -> blob -> dataUri (works for Wikimedia Commons & CORS-enabled hosts)
-          const r = await fetch(ph.fullUrl, { mode: 'cors' });
+          const r = await fetchWithTimeout(ph.fullUrl, { mode: 'cors' }, 15000);
           if (!r.ok) throw new Error('HTTP ' + r.status);
           const blob = await r.blob();
           dataUri = await new Promise((resolve, reject) => {
@@ -4055,13 +4100,13 @@
         document.getElementById('btnSaveTankProfile').click();
       });
 
-      document.getElementById('tankSearchInput').addEventListener('input', () => {
+      document.getElementById('tankSearchInput').addEventListener('input', debounce(() => {
         renderTankControls();
-      });
+      }, 250));
 
-      document.getElementById('speciesSearchInput').addEventListener('input', () => {
+      document.getElementById('speciesSearchInput').addEventListener('input', debounce(() => {
         renderSpeciesList();
-      });
+      }, 250));
 
       document.getElementById('tankSelect').addEventListener('change', async e => {
         state.activeTankId = e.target.value;
@@ -4510,7 +4555,8 @@
       document.getElementById('btnAutoMatchDrive').addEventListener('click', runAutoMatchDrivePhotos);
       document.getElementById('btnAutoMatchDriveTop').addEventListener('click', runAutoMatchDrivePhotos);
       document.getElementById('btnBrowseDriveLib').addEventListener('click', openDriveLibraryBrowser);
-      document.getElementById('driveLibSearch').addEventListener('input', e => renderDriveLibList(e.target.value));
+      const debouncedDriveLibSearch = debounce(val => renderDriveLibList(val), 250);
+      document.getElementById('driveLibSearch').addEventListener('input', e => debouncedDriveLibSearch(e.target.value));
 
       // AI Draft
       document.getElementById('aiPhotoInput').addEventListener('change', async e => {
@@ -4853,7 +4899,7 @@
         const url = document.getElementById('gasUrlInput').value.trim();
         if (!url) { showToast('กรุณาวาง Apps Script URL ก่อน', 'error'); return; }
         try {
-          const r = await fetch(url + '?action=health');
+          const r = await fetchWithTimeout(url + '?action=health', {}, 15000);
           const j = await r.json();
           if (j.ok) showToast('เชื่อมต่อสำเร็จ: ' + j.service + ' v' + j.version, 'success');
           else throw new Error(j.error || 'ไม่ตอบสนอง');
