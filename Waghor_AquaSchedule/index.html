@@ -342,6 +342,41 @@
     body { padding-bottom: max(20px, env(safe-area-inset-bottom)); }
     #offlineBanner { display:none; position:sticky; top:0; z-index:9998; background:#991B1B; color:#FFFFFF; text-align:center; padding:8px 16px; font-size:0.85rem; font-weight:600; }
     #offlineBanner.show { display:block; }
+    @keyframes waghorShimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    .waghor-skeleton {
+      display: inline-block;
+      border-radius: 0.5rem;
+      background: linear-gradient(90deg, rgba(148,163,184,0.18) 25%, rgba(148,163,184,0.32) 50%, rgba(148,163,184,0.18) 75%);
+      background-size: 200% 100%;
+      animation: waghorShimmer 1.35s ease-in-out infinite;
+    }
+    [data-theme="dark"] .waghor-skeleton {
+      background: linear-gradient(90deg, rgba(148,163,184,0.12) 25%, rgba(148,163,184,0.24) 50%, rgba(148,163,184,0.12) 75%);
+      background-size: 200% 100%;
+    }
+    .waghor-sync-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.3;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-solid);
+      color: var(--blue-600);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .waghor-sync-pill-btn.outbox {
+      color: var(--orange-600);
+      border-color: rgba(249, 115, 22, 0.4);
+      background: var(--orange-soft);
+    }
   
 /* === WAGHOR FLOATING PILL BOTTOM NAV === */
 :is(a, button, input, select, textarea, [tabindex]) {
@@ -541,9 +576,11 @@ html[data-theme="dark"] .waka-pill-btn:hover,
           </div>
           <div class="min-w-0">
             <h1 class="text-base sm:text-lg font-bold tracking-tight truncate leading-tight">ตารางนำชม พิพิธภัณฑ์สัตว์น้ำหว้ากอ</h1>
-            <div class="flex items-center gap-2 text-xs" style="color: var(--ink-muted);">
-              <span id="syncStatusDot" class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>
+            <div class="flex items-center gap-2 text-xs flex-wrap" style="color: var(--ink-muted);">
+              <span id="syncStatusDot" class="inline-block w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
               <span id="syncStatusText" class="truncate">ข้อมูลชีต ตารางนำชม_หว้ากอ (พร้อมใช้งาน)</span>
+              <button id="syncRetryBtn" type="button" class="waghor-sync-pill-btn hidden">ลองซิงค์ใหม่</button>
+              <button id="outboxSyncBtn" type="button" class="waghor-sync-pill-btn outbox hidden"></button>
             </div>
           </div>
         </div>
@@ -3607,6 +3644,27 @@ function tourJsonResponse(obj) {
       const LAST_SHEET_KEY = 'waghor_tour_last_sheet_v1';
       const GAS_URL_KEY = 'waghor_tour_gas_url_v2';
       const THEME_KEY = 'waghor_tour_theme_v1';
+      const SYNC_META_KEY = 'waghor_tour_sync_meta_v1';
+      const OUTBOX_KEY = 'waghor_tour_outbox_v1';
+      const sheetLastSyncedAt = {};
+
+      function loadSyncMeta() {
+        try {
+          const raw = safeGetStorage(SYNC_META_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            Object.keys(parsed).forEach(k => {
+              const ts = Number(parsed[k]);
+              if (Number.isFinite(ts) && ts > 0) sheetLastSyncedAt[k] = ts;
+            });
+          }
+        } catch (_) {}
+      }
+
+      function saveSyncMeta() {
+        safeSetStorage(SYNC_META_KEY, JSON.stringify(sheetLastSyncedAt));
+      }
 
       function getCurrentMonthSheet() {
         const now = new Date();
@@ -3633,6 +3691,8 @@ function tourJsonResponse(obj) {
         staffPin: '',
         pendingDeleteId: null,
         gasUrl: '',
+        loadingSheet: '',
+        syncError: '',
         charts: { category: null, province: null, staff: null }
       };
 
@@ -3691,6 +3751,7 @@ function tourJsonResponse(obj) {
         if (savedTheme === 'dark' || savedTheme === 'light') {
           document.documentElement.setAttribute('data-theme', savedTheme);
         }
+        loadSyncMeta();
 
         try {
           const savedPin = (sessionStorage.getItem('waghor_tour_staff_pin') || '').trim();
@@ -4089,6 +4150,61 @@ function tourJsonResponse(obj) {
         }
 
         const totalInSheet = getCurrentRows().length;
+        if (state.loadingSheet === state.currentSheet && totalInSheet === 0) {
+          if (pastBar) pastBar.classList.add('hidden');
+          emptyState.classList.add('hidden');
+          document.getElementById('filteredCountText').textContent = `กำลังโหลดข้อมูลเดือน ${SHEET_LABELS[state.currentSheet] || state.currentSheet}...`;
+          tbody.innerHTML = Array.from({ length: 5 }).map(() => `
+            <tr class="border-b" style="border-color: var(--border);">
+              <td class="py-3.5 px-3.5"><span class="waghor-skeleton h-4 w-12"></span></td>
+              <td class="py-3.5 px-3"><span class="waghor-skeleton h-4 w-16"></span></td>
+              <td class="py-3.5 px-3"><span class="waghor-skeleton h-4 w-48 max-w-full"></span></td>
+              <td class="py-3.5 px-3"><span class="waghor-skeleton h-4 w-20"></span></td>
+              <td class="py-3.5 px-2.5 text-right"><span class="waghor-skeleton h-4 w-12"></span></td>
+              <td class="py-3.5 px-2.5 text-right"><span class="waghor-skeleton h-4 w-12"></span></td>
+              <td class="py-3.5 px-2.5 text-right"><span class="waghor-skeleton h-4 w-10"></span></td>
+              <td class="py-3.5 px-3 text-right"><span class="waghor-skeleton h-5 w-12"></span></td>
+              <td class="py-3.5 px-3"><span class="waghor-skeleton h-5 w-14 rounded-full"></span></td>
+              <td class="py-3.5 px-3"><span class="waghor-skeleton h-7 w-28 rounded-lg"></span></td>
+              <td class="py-3.5 px-3 text-right"><span class="waghor-skeleton h-7 w-20"></span></td>
+            </tr>`).join('');
+          mobileList.innerHTML = Array.from({ length: 3 }).map(() => `
+            <div class="glass-card rounded-2xl p-4 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="waghor-skeleton h-4 w-24"></span>
+                <span class="waghor-skeleton h-5 w-16 rounded-full"></span>
+              </div>
+              <span class="waghor-skeleton h-5 w-3/4 block"></span>
+              <div class="grid grid-cols-3 gap-2">
+                <span class="waghor-skeleton h-10 w-full rounded-xl"></span>
+                <span class="waghor-skeleton h-10 w-full rounded-xl"></span>
+                <span class="waghor-skeleton h-10 w-full rounded-xl"></span>
+              </div>
+            </div>`).join('');
+          return;
+        }
+
+        if (totalInSheet === 0 && state.syncError) {
+          if (pastBar) pastBar.classList.add('hidden');
+          emptyState.classList.add('hidden');
+          document.getElementById('filteredCountText').textContent = `ไม่สามารถซิงค์ข้อมูลแท็บ ${state.currentSheet} ได้`;
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="11" class="py-12 px-6 text-center space-y-3">
+                <p class="font-semibold text-base">เชื่อมต่อข้อมูลเดือน ${escapeHtml(SHEET_LABELS[state.currentSheet] || state.currentSheet)} ไม่สำเร็จ</p>
+                <p class="text-sm" style="color: var(--ink-muted);">${escapeHtml(state.syncError)}</p>
+                <button type="button" data-retry-sync class="btn-press px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white" style="background: var(--blue-600);">ลองซิงค์ใหม่</button>
+              </td>
+            </tr>`;
+          mobileList.innerHTML = `
+            <div class="glass-card rounded-2xl p-6 text-center space-y-3">
+              <p class="font-semibold text-sm">เชื่อมต่อข้อมูลไม่สำเร็จ</p>
+              <p class="text-xs" style="color: var(--ink-muted);">${escapeHtml(state.syncError)}</p>
+              <button type="button" data-retry-sync class="btn-press px-4 py-2 rounded-xl text-xs font-semibold text-white" style="background: var(--blue-600);">ลองซิงค์ใหม่</button>
+            </div>`;
+          return;
+        }
+
         document.getElementById('filteredCountText').textContent = shouldHidePast
           ? `แสดง ${formatNum(visibleRows.length)} คณะที่กำลังจะมาถึง (ซ่อนที่ผ่านแล้ว ${formatNum(pastCount)} · ทั้งหมด ${formatNum(totalInSheet)} คณะ · แท็บ ${state.currentSheet})`
           : `แสดง ${formatNum(visibleRows.length)} จากทั้งหมด ${formatNum(totalInSheet)} คณะ (แท็บ ${state.currentSheet})`;
@@ -4567,7 +4683,113 @@ function tourJsonResponse(obj) {
       // ============================================================
       let activeSyncSeq = 0;
       const SHEET_SYNC_TTL_MS = 60 * 1000;
-      const sheetLastSyncedAt = {};
+      let isFlushingOutbox = false;
+
+      function loadOutbox() {
+        try {
+          const raw = safeGetStorage(OUTBOX_KEY);
+          if (!raw) return [];
+          const arr = JSON.parse(raw);
+          return Array.isArray(arr) ? arr : [];
+        } catch (_) {
+          return [];
+        }
+      }
+
+      function saveOutbox(queue) {
+        safeSetStorage(OUTBOX_KEY, JSON.stringify(Array.isArray(queue) ? queue : []));
+        updateOutboxUI();
+      }
+
+      function updateOutboxUI() {
+        const queue = loadOutbox();
+        const btn = document.getElementById('outboxSyncBtn');
+        const banner = document.getElementById('offlineBanner');
+        if (btn) {
+          if (queue.length > 0) {
+            btn.textContent = `ซิงค์คิวค้าง (${queue.length})`;
+            btn.classList.remove('hidden');
+            btn.disabled = isFlushingOutbox;
+          } else {
+            btn.classList.add('hidden');
+          }
+        }
+        if (banner) {
+          banner.textContent = queue.length > 0
+            ? `ไม่มีการเชื่อมต่ออินเทอร์เน็ต กำลังแสดงข้อมูลในเครื่อง (มีรายการรอซิงค์ ${queue.length} รายการ)`
+            : 'ไม่มีการเชื่อมต่ออินเทอร์เน็ต กำลังแสดงข้อมูลที่บันทึกไว้ในเครื่อง';
+        }
+      }
+
+      function enqueueOutbox(entry) {
+        const queue = loadOutbox();
+        const itemKey = `${entry.sheet}|${entry.record && entry.record.id ? entry.record.id : ''}`;
+        const existingIdx = queue.findIndex(q => `${q.sheet}|${q.record && q.record.id ? q.record.id : ''}` === itemKey);
+        const item = {
+          id: entry.id || `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+          action: entry.action,
+          sheet: entry.sheet,
+          record: entry.record,
+          createdAt: entry.createdAt || Date.now()
+        };
+        if (existingIdx >= 0) {
+          queue[existingIdx] = item;
+        } else {
+          queue.push(item);
+        }
+        saveOutbox(queue);
+      }
+
+      async function flushOutbox(opts) {
+        const silent = Boolean(opts && opts.silent);
+        if (isFlushingOutbox) return false;
+        const queue = loadOutbox();
+        if (!queue.length) {
+          updateOutboxUI();
+          return true;
+        }
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+          if (!silent) showToast('ยังไม่มีการเชื่อมต่ออินเทอร์เน็ต ไม่สามารถส่งคิวค้างได้', 'warning');
+          return false;
+        }
+        isFlushingOutbox = true;
+        updateOutboxUI();
+        let flushedCount = 0;
+        try {
+          const remaining = queue.slice();
+          while (remaining.length > 0) {
+            const item = remaining[0];
+            const res = await pushToGas(item.action, item.record, item.sheet, { silentToast: true });
+            if (res.ok) {
+              remaining.shift();
+              flushedCount++;
+              saveOutbox(remaining);
+              sheetLastSyncedAt[item.sheet] = Date.now();
+              saveSyncMeta();
+            } else if (res.networkError) {
+              if (!silent) showToast('การเชื่อมต่อขัดข้อง ยังเหลือคิวรอซิงค์ ' + remaining.length + ' รายการ', 'warning');
+              return false;
+            } else {
+              saveOutbox(remaining);
+              if (res.pinError) {
+                showToast('ซิงค์คิวค้างหยุดชั่วคราว: กรุณายืนยันรหัส PIN ใหม่', 'error');
+                openPinModal();
+              } else {
+                showToast('ซิงค์คิวค้างไม่สำเร็จ: ' + (res.error || 'เซิร์ฟเวอร์ปฏิเสธคำขอ'), 'error');
+              }
+              return false;
+            }
+          }
+          if (flushedCount > 0) {
+            showToast(`ซิงค์ข้อมูลที่ค้างอยู่ ${flushedCount} รายการเรียบร้อยแล้ว`, 'success');
+            syncFromGas(state.currentSheet, { silent: true });
+          }
+          return true;
+        } finally {
+          isFlushingOutbox = false;
+          updateOutboxUI();
+        }
+      }
 
       function formatSyncClock(ts) {
         const now = ts ? new Date(ts) : new Date();
@@ -4619,18 +4841,30 @@ function tourJsonResponse(obj) {
         const statusText = document.getElementById('syncStatusText');
         const statusDot = document.getElementById('syncStatusDot');
         const fetchBtn = document.getElementById('fetchMonthBtn');
+        const retryBtn = document.getElementById('syncRetryBtn');
         const lastSynced = sheetLastSyncedAt[sheetToFetch] || 0;
+        const cachedRowsCount = Array.isArray(state.data[sheetToFetch]) ? state.data[sheetToFetch].length : 0;
         if (silent && lastSynced && (Date.now() - lastSynced) < SHEET_SYNC_TTL_MS) {
+          state.loadingSheet = '';
+          state.syncError = '';
+          if (retryBtn) retryBtn.classList.add('hidden');
           if (statusDot) statusDot.className = 'inline-block w-2 h-2 rounded-full bg-emerald-500';
           if (statusText) {
-            const count = Array.isArray(state.data[sheetToFetch]) ? state.data[sheetToFetch].length : 0;
-            statusText.textContent = `ซิงค์ล่าสุด ${formatSyncClock(lastSynced)} (${sheetToFetch} · ${count} คณะ)`;
+            statusText.textContent = `ซิงค์ล่าสุด ${formatSyncClock(lastSynced)} (${sheetToFetch} · ${cachedRowsCount} คณะ)`;
           }
           return true;
         }
-        statusText.textContent = `กำลังซิงค์เดือน ${SHEET_LABELS[sheetToFetch] || sheetToFetch}...`;
+        state.loadingSheet = sheetToFetch;
+        state.syncError = '';
+        if (retryBtn) retryBtn.classList.add('hidden');
+        statusText.textContent = (cachedRowsCount > 0 && lastSynced)
+          ? `ข้อมูลแคชล่าสุด ${formatSyncClock(lastSynced)} · กำลังอัปเดต...`
+          : `กำลังซิงค์เดือน ${SHEET_LABELS[sheetToFetch] || sheetToFetch}...`;
         if (statusDot) statusDot.className = 'inline-block w-2 h-2 rounded-full bg-amber-500 animate-pulse';
         if (fetchBtn) fetchBtn.disabled = true;
+        if (sheetToFetch === state.currentSheet && cachedRowsCount === 0) {
+          renderSchedule();
+        }
         const reqPromise = (async () => {
           try {
             const nocacheParam = silent ? '' : '&nocache=1';
@@ -4650,10 +4884,14 @@ function tourJsonResponse(obj) {
               state.staffRoster = json.staff;
               safeSetStorage(STAFF_ROSTER_KEY, JSON.stringify(state.staffRoster));
             }
+            state.loadingSheet = '';
+            state.syncError = '';
             sheetLastSyncedAt[sheetToFetch] = Date.now();
+            saveSyncMeta();
             saveState();
             renderAll();
             focusDeepLinkRow();
+            if (retryBtn) retryBtn.classList.add('hidden');
             if (statusDot) statusDot.className = 'inline-block w-2 h-2 rounded-full bg-emerald-500';
             statusText.textContent = `ซิงค์ล่าสุด ${formatSyncClock(sheetLastSyncedAt[sheetToFetch])} (${sheetToFetch} · ${state.data[sheetToFetch].length} คณะ)`;
             if (!silent) {
@@ -4662,10 +4900,17 @@ function tourJsonResponse(obj) {
             return true;
           } catch (err) {
             if (seq !== activeSyncSeq) return null;
+            state.loadingSheet = '';
+            state.syncError = (err && err.message) ? err.message : 'ไม่สามารถเชื่อมต่อได้';
             if (statusDot) statusDot.className = 'inline-block w-2 h-2 rounded-full bg-slate-400';
-            statusText.textContent = 'ข้อมูลในเครื่อง (กด "ดึงข้อมูลเฉพาะเดือนนี้" เพื่อลองซิงค์ใหม่)';
+            if (retryBtn) retryBtn.classList.remove('hidden');
+            const cachedLabel = lastSynced ? `ข้อมูลแคช ${formatSyncClock(lastSynced)}` : 'ข้อมูลในเครื่อง';
+            statusText.textContent = `${cachedLabel} (ซิงค์ไม่สำเร็จ)`;
+            if (sheetToFetch === state.currentSheet && getCurrentRows().length === 0) {
+              renderSchedule();
+            }
             if (!silent) {
-              showToast('เชื่อมต่อชีตไม่สำเร็จ: ' + err.message, 'error');
+              showToast('เชื่อมต่อชีตไม่สำเร็จ: ' + state.syncError, 'error');
             }
             return false;
           } finally {
@@ -4682,14 +4927,21 @@ function tourJsonResponse(obj) {
         }
       }
 
-      async function pushToGas(action, record) {
+      async function pushToGas(action, record, targetSheet, opts) {
         const url = state.gasUrl.trim();
+        const sheetName = (typeof targetSheet === 'string' && targetSheet) ? targetSheet : state.currentSheet;
+        const silentToast = Boolean(opts && opts.silentToast);
         if (!url || !isValidGasUrl(url)) return { ok: true, localOnly: true };
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+          const msg = 'ไม่มีการเชื่อมต่ออินเทอร์เน็ต';
+          if (!silentToast) showToast('บันทึกลง Google Sheets ไม่สำเร็จ: ' + msg, 'error');
+          return { ok: false, pinError: false, networkError: true, error: msg };
+        }
         try {
           const res = await fetchWithTimeout(url, {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ app: 'waghor_tour_web', action, sheet: state.currentSheet, record, staffPin: state.staffPin || '' })
+            body: JSON.stringify({ app: 'waghor_tour_web', action, sheet: sheetName, record, staffPin: state.staffPin || '' })
           }, 25000);
           if (!res.ok) throw new Error('HTTP ' + res.status);
           const text = await res.text();
@@ -4702,14 +4954,17 @@ function tourJsonResponse(obj) {
               state.isLocked = true;
               state.staffPin = '';
               try { sessionStorage.removeItem('waghor_tour_staff_pin'); } catch (_) {}
+              updateLockUI();
             }
-            showToast('บันทึกลง Google Sheets ไม่สำเร็จ: ' + errMsg, 'error');
-            return { ok: false, pinError: isPinErr, error: errMsg };
+            if (!silentToast) showToast('บันทึกลง Google Sheets ไม่สำเร็จ: ' + errMsg, 'error');
+            return { ok: false, pinError: isPinErr, networkError: false, error: errMsg };
           }
           return { ok: true };
         } catch (err) {
-          showToast('บันทึกลง Google Sheets ไม่สำเร็จ: ' + err.message, 'error');
-          return { ok: false, pinError: false, error: err.message };
+          const errMsg = (err && err.message) ? err.message : 'เชื่อมต่อไม่ได้';
+          const isHttpErr = /^HTTP \d+/.test(errMsg);
+          if (!silentToast) showToast('บันทึกลง Google Sheets ไม่สำเร็จ: ' + errMsg, 'error');
+          return { ok: false, pinError: false, networkError: !isHttpErr, error: errMsg };
         }
       }
 
@@ -4738,6 +4993,10 @@ function tourJsonResponse(obj) {
         sheetSel.addEventListener('change', (e) => handleMonthChange(e.target.value));
         schedMonthSel.addEventListener('change', (e) => handleMonthChange(e.target.value));
         document.getElementById('fetchMonthBtn').addEventListener('click', () => syncFromGas(state.currentSheet));
+        const syncRetryBtn = document.getElementById('syncRetryBtn');
+        if (syncRetryBtn) syncRetryBtn.addEventListener('click', () => syncFromGas(state.currentSheet));
+        const outboxSyncBtn = document.getElementById('outboxSyncBtn');
+        if (outboxSyncBtn) outboxSyncBtn.addEventListener('click', () => flushOutbox({ silent: false }));
 
         // Navigation tabs
         document.querySelectorAll('.tab-btn').forEach(btn => {
@@ -4916,30 +5175,45 @@ function tourJsonResponse(obj) {
           const idx = rows.findIndex(r => r.id === editId);
           if (idx < 0) return;
 
-          const submitBtn = e.target.querySelector('button[type="submit"]');
-          if (submitBtn) submitBtn.disabled = true;
-          record.rowNumber = rows[idx].rowNumber;
-          const result = await pushToGas('update', record);
-          if (submitBtn) submitBtn.disabled = false;
+          const targetSheet = state.currentSheet;
+          const prevRecord = Object.assign({}, rows[idx]);
+          record.rowNumber = prevRecord.rowNumber;
 
+          // Optimistic UI update immediately
+          rows[idx] = record;
+          recordStaffUsage(record.assignee);
+          saveState();
+          closeBookingModal();
+          renderAll();
+
+          const result = await pushToGas('update', record, targetSheet, { silentToast: true });
           if (result.ok) {
-            rows[idx] = record;
-            recordStaffUsage(record.assignee);
-            saveState();
-            closeBookingModal();
-            renderAll();
+            sheetLastSyncedAt[targetSheet] = Date.now();
+            saveSyncMeta();
             showToast('อัปเดตข้อมูลคณะเข้าชมเรียบร้อย', 'success');
+          } else if (result.networkError) {
+            enqueueOutbox({ action: 'update', sheet: targetSheet, record });
+            showToast('บันทึกไว้ในเครื่องแล้ว (รอซิงค์เมื่อออนไลน์)', 'warning');
           } else {
+            const currentRows = Array.isArray(state.data[targetSheet]) ? state.data[targetSheet] : [];
+            const rollbackIdx = currentRows.findIndex(r => r.id === editId);
+            if (rollbackIdx >= 0) currentRows[rollbackIdx] = prevRecord;
+            saveState();
             renderAll();
+            showToast('บันทึกลง Google Sheets ไม่สำเร็จ: ' + (result.error || 'เกิดข้อผิดพลาด'), 'error');
             if (result.pinError) {
-              closeBookingModal();
               openPinModal();
             }
           }
         });
 
-        // Delegated actions (Table, Mobile Cards, Calendar)
+        // Delegated actions (Table, Mobile Cards, Calendar, Retry)
         document.addEventListener('click', (e) => {
+          const retryTrigger = e.target.closest('[data-retry-sync]');
+          if (retryTrigger) {
+            syncFromGas(state.currentSheet);
+            return;
+          }
           const copyBtn = e.target.closest('[data-copy-line]');
           if (copyBtn) {
             const id = copyBtn.getAttribute('data-copy-line');
@@ -4967,57 +5241,72 @@ function tourJsonResponse(obj) {
           }
         });
 
-        // Inline Quick-Assign Staff Dropdown
+        // Inline Quick-Assign Staff Dropdown (Optimistic UI + Outbox)
         document.addEventListener('change', async (e) => {
           const sel = e.target.closest('[data-assign-id]');
           if (!sel) return;
           if (!requireUnlocked()) { renderSchedule(); return; }
           const id = sel.getAttribute('data-assign-id');
+          const targetSheet = state.currentSheet;
           const rec = getCurrentRows().find(r => r.id === id);
           if (!rec) return;
 
           const prevAssignee = rec.assignee;
           const nextAssignee = sel.value;
-          sel.disabled = true;
+          rec.assignee = nextAssignee;
+          recordStaffUsage(nextAssignee);
+          saveState();
+          renderAll();
+
           const updated = Object.assign({}, rec, { assignee: nextAssignee });
-          const result = await pushToGas('update', updated);
+          const result = await pushToGas('update', updated, targetSheet, { silentToast: true });
           if (result.ok) {
-            rec.assignee = nextAssignee;
-            recordStaffUsage(rec.assignee);
-            saveState();
-            renderAll();
-            showToast(`มอบหมาย "${rec.assignee || 'ยังไม่ระบุ'}" ให้ ${rec.org}`, 'success');
+            sheetLastSyncedAt[targetSheet] = Date.now();
+            saveSyncMeta();
+            showToast(`มอบหมาย "${nextAssignee || 'ยังไม่ระบุ'}" ให้ ${rec.org}`, 'success');
+          } else if (result.networkError) {
+            enqueueOutbox({ action: 'update', sheet: targetSheet, record: updated });
+            showToast(`บันทึกการมอบหมายในเครื่องแล้ว (รอซิงค์เมื่อออนไลน์)`, 'warning');
           } else {
             rec.assignee = prevAssignee;
+            saveState();
             renderAll();
+            showToast('มอบหมายไม่สำเร็จ: ' + (result.error || 'เกิดข้อผิดพลาด'), 'error');
             if (result.pinError) openPinModal();
           }
         });
 
-        // Delete Modal
+        // Delete Modal (Optimistic UI + Outbox)
         document.getElementById('cancelDeleteBtn').addEventListener('click', closeDeleteModal);
         document.getElementById('confirmDeleteBtn').addEventListener('click', async () => {
           if (!state.pendingDeleteId) return;
           if (!requireUnlocked()) { closeDeleteModal(); return; }
+          const targetSheet = state.currentSheet;
           const rows = getCurrentRows();
           const idx = rows.findIndex(r => r.id === state.pendingDeleteId);
           if (idx < 0) { closeDeleteModal(); return; }
 
-          const btn = document.getElementById('confirmDeleteBtn');
-          btn.disabled = true;
-          const target = rows[idx];
-          const result = await pushToGas('delete', target);
-          btn.disabled = false;
+          const target = Object.assign({}, rows[idx]);
+          rows.splice(idx, 1);
+          saveState();
+          closeDeleteModal();
+          renderAll();
 
+          const result = await pushToGas('delete', target, targetSheet, { silentToast: true });
           if (result.ok) {
-            rows.splice(idx, 1);
-            saveState();
-            closeDeleteModal();
-            renderAll();
+            sheetLastSyncedAt[targetSheet] = Date.now();
+            saveSyncMeta();
             showToast(`ลบคณะ "${target.org}" เรียบร้อยแล้ว`, 'success');
+          } else if (result.networkError) {
+            enqueueOutbox({ action: 'delete', sheet: targetSheet, record: target });
+            showToast(`ลบรายการ "${target.org}" ในเครื่องแล้ว (รอซิงค์เมื่อออนไลน์)`, 'warning');
           } else {
-            closeDeleteModal();
+            const currentRows = Array.isArray(state.data[targetSheet]) ? state.data[targetSheet] : [];
+            const insertAt = Math.min(idx, currentRows.length);
+            currentRows.splice(insertAt, 0, target);
+            saveState();
             renderAll();
+            showToast('ลบข้อมูลไม่สำเร็จ: ' + (result.error || 'เกิดข้อผิดพลาด'), 'error');
             if (result.pinError) openPinModal();
           }
         });
@@ -5207,6 +5496,10 @@ function tourJsonResponse(obj) {
       loadState();
       applyDeepLinkParams();
       bindEvents();
+      updateOutboxUI();
+      window.addEventListener('online', () => {
+        flushOutbox({ silent: true });
+      });
       clearSearchAutofill();
       renderAll();
       focusDeepLinkRow();
@@ -5229,6 +5522,13 @@ function tourJsonResponse(obj) {
         }
         if (window.lucide) window.lucide.createIcons();
       });
+      if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js', { scope: './' }).catch((err) => {
+            console.warn('[AquaSchedule SW] register failed:', err);
+          });
+        });
+      }
 
       function hasCachedRowsForSheet(sheetName) {
         const saved = safeGetStorage(STORAGE_KEY);
@@ -5243,6 +5543,9 @@ function tourJsonResponse(obj) {
 
       const initialGasUrl = state.gasUrl.trim();
       const hasWarmCache = hasCachedRowsForSheet(state.currentSheet);
+      if (loadOutbox().length > 0 && navigator.onLine !== false) {
+        flushOutbox({ silent: true });
+      }
       if (!hasWarmCache && initialGasUrl && isValidGasUrl(initialGasUrl) && window.WaghorSplash && typeof window.WaghorSplash.run === 'function') {
         window.WaghorSplash.run({
           appName: 'AquaSchedule',
