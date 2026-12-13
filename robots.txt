@@ -1,0 +1,9 @@
+User-agent: *
+Disallow: /WaghorHub/
+Disallow: /Waghor_AquaCheck/
+Disallow: /Waghor_AquaLog/
+Disallow: /Waghor_AquaService/
+Disallow: /AquaCare/
+Disallow: /Waghor_AquaSchedule/
+Allow: /Waghor_AquaChoice/
+Allow: /Waghor_AquaQuest/

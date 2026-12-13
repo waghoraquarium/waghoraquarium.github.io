@@ -1,0 +1,37 @@
+{
+  "id": "waghor-hub-portal",
+  "name": "Waghor Hub | ศูนย์รวมเว็บแอปพลิเคชัน หว้ากอ",
+  "short_name": "Waghor Hub",
+  "description": "Waghor Hub – ศูนย์รวมเว็บแอปพลิเคชัน สื่อการเรียนรู้ และระบบงาน อุทยานวิทยาศาสตร์พระจอมเกล้า ณ หว้ากอ จ.ประจวบคีรีขันธ์",
+  "start_url": "/WaghorHub/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F6F8FB",
+  "theme_color": "#0B1F3A",
+  "orientation": "any",
+  "categories": [
+    "productivity",
+    "education",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "/WaghorHub/icons/icon-192.png?v=5",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/WaghorHub/icons/icon-512.png?v=5",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/WaghorHub/icons/icon-512.png?v=5",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
