@@ -2205,13 +2205,13 @@ html[data-theme="dark"] .waka-pill-btn:hover,
           else reject(new Error('ไม่รองรับคำสั่ง: ' + action));
         });
       } else {
-        const res = await fetch(url, {
+        const res = await fetchWithTimeout(url, {
           method: 'POST',
           credentials: 'omit',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({ action, ...authPayload }),
           redirect: 'follow'
-        });
+        }, 25000);
         if (!res.ok) throw new Error('HTTP ' + res.status);
         json = await res.json();
       }
@@ -2286,25 +2286,57 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       return activeFlushPromise;
     }
 
+    function debounce(fn, ms = 250) {
+      let timer;
+      return (...args) => {
+        clearTimeout(timer);
+        timer = setTimeout(() => fn(...args), ms);
+      };
+    }
+
+    async function fetchWithTimeout(url, options = {}, timeoutMs = 25000) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+      try {
+        return await fetch(url, Object.assign({}, options, { signal: ctrl.signal }));
+      } catch (err) {
+        if (err && err.name === 'AbortError') {
+          throw new Error('หมดเวลาเชื่อมต่อเซิร์ฟเวอร์ กรุณาลองใหม่อีกครั้ง');
+        }
+        throw err;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    let _bootstrapInFlight = null;
     async function fetchBootstrapOnce(url, opts) {
       const nocache = Boolean(opts && opts.nocache);
-      if (window.google && window.google.script && window.google.script.run) {
-        return await new Promise((resolve, reject) => {
-          window.google.script.run
-            .withSuccessHandler(data => resolve({ ok: true, data }))
-            .withFailureHandler(err => reject(err))
-            .getBootstrapData({ forceRefresh: nocache });
-        });
+      if (!nocache && _bootstrapInFlight) return _bootstrapInFlight;
+      const task = (async () => {
+        if (window.google && window.google.script && window.google.script.run) {
+          return await new Promise((resolve, reject) => {
+            window.google.script.run
+              .withSuccessHandler(data => resolve({ ok: true, data }))
+              .withFailureHandler(err => reject(err))
+              .getBootstrapData({ forceRefresh: nocache });
+          });
+        }
+        const sep = url.includes('?') ? '&' : '?';
+        const res = await fetchWithTimeout(url + sep + 'action=getBootstrap' + (nocache ? '&nocache=1' : '') + '&_t=' + Date.now(), {
+          method: 'GET',
+          redirect: 'follow',
+          cache: 'no-store',
+          credentials: 'omit'
+        }, 25000);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return await res.json();
+      })();
+      if (!nocache) {
+        _bootstrapInFlight = task;
+        task.finally(() => { _bootstrapInFlight = null; });
       }
-      const sep = url.includes('?') ? '&' : '?';
-      const res = await fetch(url + sep + 'action=getBootstrap' + (nocache ? '&nocache=1' : '') + '&_t=' + Date.now(), {
-        method: 'GET',
-        redirect: 'follow',
-        cache: 'no-store',
-        credentials: 'omit'
-      });
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      return await res.json();
+      return task;
     }
 
     async function fetchMortalityAlertById(alertId) {
@@ -2324,12 +2356,12 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         } else if (url) {
           const sep = url.includes('?') ? '&' : '?';
           const tokenParam = sessionToken ? '&sessionToken=' + encodeURIComponent(sessionToken) : '';
-          const res = await fetch(url + sep + 'action=getMortalityAlert&alert_id=' + encodeURIComponent(cleanId) + tokenParam + '&_t=' + Date.now(), {
+          const res = await fetchWithTimeout(url + sep + 'action=getMortalityAlert&alert_id=' + encodeURIComponent(cleanId) + tokenParam + '&_t=' + Date.now(), {
             method: 'GET',
             redirect: 'follow',
             cache: 'no-store',
             credentials: 'omit'
-          });
+          }, 15000);
           if (res.ok) {
             const json = await res.json();
             if (json && json.ok && json.data && json.data.alert_id) return json.data;
@@ -6014,14 +6046,14 @@ const THAI_SHORT_MONTHS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','�
           }
         });
       });
-      document.getElementById('tank-search').addEventListener('input', () => {
+      document.getElementById('tank-search').addEventListener('input', debounce(() => {
         if (renderTankGrid(true)) {
           if (ui.recordMode === 'transfer') renderDestTankSelect();
           renderSpeciesDropdown({ resetSelection: true });
           updateDynamicRulesAndFifo();
           flashSpeciesSelect();
         }
-      });
+      }, 250));
       document.getElementById('tank-grid').addEventListener('click', e => {
         const tile = e.target.closest('.tank-tile');
         if (!tile) return;
@@ -6039,7 +6071,7 @@ const THAI_SHORT_MONTHS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','�
       });
 
       // Species search & select
-      document.getElementById('rec-species-search').addEventListener('input', () => { renderSpeciesDropdown(); updateDynamicRulesAndFifo(); });
+      document.getElementById('rec-species-search').addEventListener('input', debounce(() => { renderSpeciesDropdown(); updateDynamicRulesAndFifo(); }, 250));
       document.getElementById('rec-species').addEventListener('change', (e) => {
         if (e.target.value) {
           ui.requireManualSpeciesPick = false;
@@ -6159,7 +6191,7 @@ const THAI_SHORT_MONTHS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','�
       document.querySelectorAll('.invfilter-btn').forEach(btn => {
         btn.addEventListener('click', () => { ui.invFilter = btn.dataset.invfilter; renderTanksTab(); if (window.lucide) lucide.createIcons(); });
       });
-      document.getElementById('inv-search').addEventListener('input', () => { renderTanksTab(); if (window.lucide) lucide.createIcons(); });
+      document.getElementById('inv-search').addEventListener('input', debounce(() => { renderTanksTab(); if (window.lucide) lucide.createIcons(); }, 250));
       document.getElementById('inventory-tank-list').addEventListener('click', e => {
         const btn = e.target.closest('[data-toggle-tank]');
         if (!btn) return;
@@ -6297,7 +6329,7 @@ const THAI_SHORT_MONTHS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','�
         btn.addEventListener('click', () => { ui.logType = btn.dataset.logtype; renderLogsTab(); if (window.lucide) lucide.createIcons(); });
       });
       document.getElementById('log-month-filter').addEventListener('change', () => { renderLogsTab(); if (window.lucide) lucide.createIcons(); });
-      document.getElementById('log-search').addEventListener('input', () => { renderLogsTab(); if (window.lucide) lucide.createIcons(); });
+      document.getElementById('log-search').addEventListener('input', debounce(() => { renderLogsTab(); if (window.lucide) lucide.createIcons(); }, 250));
 
       // Monthly Mortality Summary Tab (12-Col Carcass Table + Summary)
       document.querySelectorAll('.mortview-btn').forEach(btn => {
@@ -6345,7 +6377,7 @@ const THAI_SHORT_MONTHS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','�
       document.querySelectorAll('.mortfilter-btn').forEach(btn => {
         btn.addEventListener('click', () => { ui.mortFilter = btn.dataset.mortfilter; renderMortalityTab(); if (window.lucide) lucide.createIcons(); });
       });
-      document.getElementById('mort-search').addEventListener('input', () => { renderMortalityTab(); if (window.lucide) lucide.createIcons(); });
+      document.getElementById('mort-search').addEventListener('input', debounce(() => { renderMortalityTab(); if (window.lucide) lucide.createIcons(); }, 250));
       document.getElementById('mort-sort').addEventListener('change', e => { ui.mortSort = e.target.value; renderMortalityTab(); if (window.lucide) lucide.createIcons(); });
       document.getElementById('mort-empty-jump').addEventListener('click', e => {
         const btn = e.target.closest('[data-mort-jump-month]');
