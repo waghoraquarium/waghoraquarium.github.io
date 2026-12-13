@@ -3724,6 +3724,24 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         return true;
       }
 
+      function debounce(fn, wait = 250) {
+        let timer = null;
+        return function (...args) {
+          clearTimeout(timer);
+          timer = setTimeout(() => fn.apply(this, args), wait);
+        };
+      }
+
+      async function fetchWithTimeout(url, options = {}, timeoutMs = 25000) {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+        try {
+          return await fetch(url, Object.assign({}, options, { signal: ctrl.signal }));
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
       async function fetchLeaderboardData({ force = false, timeoutMs = 10000 } = {}) {
         if (!state.webhookUrl) return null;
         const isFresh = state.leaderboardData && (Date.now() - state.leaderboardFetchedAt) < LEADERBOARD_TTL_MS;
@@ -3898,11 +3916,11 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         errEl.style.display = "none";
 
         try {
-          const res = await fetch(state.webhookUrl, {
+          const res = await fetchWithTimeout(state.webhookUrl, {
             method: "POST",
             headers: { "Content-Type": "text/plain;charset=utf-8" },
             body: JSON.stringify({ action: "list", token: pin })
-          });
+          }, 25000);
           const data = res.ok ? await res.json() : null;
           if (data && Array.isArray(data.items)) {
             sessionStorage.setItem(SESSION_KEYS.ADMIN_TOKEN, pin);
@@ -4290,11 +4308,11 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         btn.disabled = true;
         btn.textContent = "กำลังดึงข้อมูล...";
         try {
-          const res = await fetch(state.webhookUrl, {
+          const res = await fetchWithTimeout(state.webhookUrl, {
             method: "POST",
             headers: { "Content-Type": "text/plain;charset=utf-8" },
             body: JSON.stringify({ action: "list", token })
-          });
+          }, 25000);
           const data = res.ok ? await res.json() : null;
           if (data && Array.isArray(data.items)) {
             state.votesList = data.items;
@@ -4644,10 +4662,11 @@ html[data-theme="dark"] .waka-pill-btn:hover,
             clearBtn.classList.remove("is-visible");
           }
         });
+        const debouncedRenderTankCards = debounce(renderTankCards, 250);
         searchInput.addEventListener("input", () => {
           state.searchQuery = searchInput.value;
           clearBtn.classList.toggle("is-visible", state.searchQuery.length > 0);
-          renderTankCards();
+          debouncedRenderTankCards();
         });
         clearBtn.addEventListener("click", () => {
           searchInput.value = "";
@@ -4753,7 +4772,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         // Phase 2 Staff Dashboard Events
         document.getElementById("staffMonthFilter").addEventListener("change", renderStaffDashboard);
         document.getElementById("staffZoneFilter").addEventListener("change", renderStaffDashboard);
-        document.getElementById("staffSearchInput").addEventListener("input", renderStaffDashboard);
+        document.getElementById("staffSearchInput").addEventListener("input", debounce(renderStaffDashboard, 250));
         document.getElementById("btnStaffRefresh").addEventListener("click", refreshStaffVotesFromSheet);
         document.getElementById("btnStaffCopySummary").addEventListener("click", copyMonthlySummaryText);
         document.getElementById("btnSaveWebhook").addEventListener("click", () => {

@@ -5315,8 +5315,17 @@ $("#notes").addEventListener("input", e => {
   updateLivePreview();
 });
 
+function debounce(fn, wait = 250) {
+  let timer = null;
+  return function (...args) {
+    clearTimeout(timer);
+    timer = setTimeout(() => fn.apply(this, args), wait);
+  };
+}
+if (typeof window !== "undefined") window._wgDebounce = debounce;
+
 /* Asset Picker Modal Events */
-$("#asset-search").addEventListener("input", renderAssetPickerList);
+$("#asset-search").addEventListener("input", debounce(renderAssetPickerList, 250));
 $("#zone-pills").addEventListener("click", e => {
   const btn = e.target.closest("button[data-zone]");
   if (!btn) return;
@@ -6645,7 +6654,7 @@ function initMapModeEvents() {
     resetMortItemInputs_();
     renderMortalityModalBody_();
   });
-  document.getElementById("mort-species-search").addEventListener("input", renderMortalitySpeciesChips_);
+  document.getElementById("mort-species-search").addEventListener("input", (window._wgDebounce || ((fn) => fn))(renderMortalitySpeciesChips_, 250));
   document.getElementById("mort-species-grid").addEventListener("click", e => {
     const chip = e.target.closest("[data-mort-sp-id]");
     if (!chip) return;
@@ -6798,9 +6807,12 @@ function initMapModeEvents() {
     ntList.hidden = false;
   }
 
+  const debouncedNtAutocomplete = (window._wgDebounce || ((fn) => fn))((val) => {
+    renderNtAutocomplete(val);
+  }, 200);
   ntInput.addEventListener("input", () => {
     selectedNtCode = "";
-    renderNtAutocomplete(ntInput.value);
+    debouncedNtAutocomplete(ntInput.value);
   });
   ntInput.addEventListener("keydown", e => {
     if (e.key === "Enter") {

@@ -4574,6 +4574,31 @@ function tourJsonResponse(obj) {
         return String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0') + ' น.';
       }
 
+      function debounce(fn, wait = 250) {
+        let timer = null;
+        return function (...args) {
+          clearTimeout(timer);
+          timer = setTimeout(() => fn.apply(this, args), wait);
+        };
+      }
+
+      async function fetchWithTimeout(url, options = {}, timeoutMs = 25000) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+          return await fetch(url, Object.assign({}, options, { signal: controller.signal }));
+        } catch (err) {
+          if (err && err.name === 'AbortError') {
+            throw new Error('การเชื่อมต่อใช้เวลานานเกินกำหนด กรุณาลองใหม่อีกครั้ง');
+          }
+          throw err;
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      const syncInFlightMap = new Map();
+
       async function syncFromGas(targetSheet, opts) {
         const silent = Boolean(opts && opts.silent);
         const sheetToFetch = typeof targetSheet === 'string' && targetSheet ? targetSheet : state.currentSheet;
@@ -4585,6 +4610,10 @@ function tourJsonResponse(obj) {
             if (syncTabBtn) syncTabBtn.click();
           }
           return false;
+        }
+        const inFlightKey = `${sheetToFetch}|${silent ? '1' : '0'}`;
+        if (syncInFlightMap.has(inFlightKey)) {
+          return syncInFlightMap.get(inFlightKey);
         }
         const seq = ++activeSyncSeq;
         const statusText = document.getElementById('syncStatusText');
@@ -4602,44 +4631,54 @@ function tourJsonResponse(obj) {
         statusText.textContent = `กำลังซิงค์เดือน ${SHEET_LABELS[sheetToFetch] || sheetToFetch}...`;
         if (statusDot) statusDot.className = 'inline-block w-2 h-2 rounded-full bg-amber-500 animate-pulse';
         if (fetchBtn) fetchBtn.disabled = true;
-        try {
-          const nocacheParam = silent ? '' : '&nocache=1';
-          const res = await fetch(`${url}?sheet=${encodeURIComponent(sheetToFetch)}${nocacheParam}&_t=${Date.now()}`, { cache: 'no-store' });
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          const rawText = await res.text();
-          let json;
+        const reqPromise = (async () => {
           try {
-            json = JSON.parse(rawText);
-          } catch (_) {
-            throw new Error('สคริปต์ไม่ตอบกลับเป็น JSON (กรุณาตรวจ Deploy > New version และสิทธิ์ Anyone)');
+            const nocacheParam = silent ? '' : '&nocache=1';
+            const res = await fetchWithTimeout(`${url}?sheet=${encodeURIComponent(sheetToFetch)}${nocacheParam}&_t=${Date.now()}`, { cache: 'no-store' }, 25000);
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            const rawText = await res.text();
+            let json;
+            try {
+              json = JSON.parse(rawText);
+            } catch (_) {
+              throw new Error('สคริปต์ไม่ตอบกลับเป็น JSON (กรุณาตรวจ Deploy > New version และสิทธิ์ Anyone)');
+            }
+            if (!json.ok) throw new Error(json.error || 'เกิดข้อผิดพลาดจากสคริปต์');
+            if (seq !== activeSyncSeq) return;
+            state.data[sheetToFetch] = Array.isArray(json.rows) ? json.rows : [];
+            if (Array.isArray(json.staff) && json.staff.length) {
+              state.staffRoster = json.staff;
+              safeSetStorage(STAFF_ROSTER_KEY, JSON.stringify(state.staffRoster));
+            }
+            sheetLastSyncedAt[sheetToFetch] = Date.now();
+            saveState();
+            renderAll();
+            focusDeepLinkRow();
+            if (statusDot) statusDot.className = 'inline-block w-2 h-2 rounded-full bg-emerald-500';
+            statusText.textContent = `ซิงค์ล่าสุด ${formatSyncClock(sheetLastSyncedAt[sheetToFetch])} (${sheetToFetch} · ${state.data[sheetToFetch].length} คณะ)`;
+            if (!silent) {
+              showToast(`ดึงข้อมูลเดือน ${SHEET_LABELS[sheetToFetch] || sheetToFetch} เรียบร้อย (${state.data[sheetToFetch].length} คณะ)`, 'success');
+            }
+            return true;
+          } catch (err) {
+            if (seq !== activeSyncSeq) return null;
+            if (statusDot) statusDot.className = 'inline-block w-2 h-2 rounded-full bg-slate-400';
+            statusText.textContent = 'ข้อมูลในเครื่อง (กด "ดึงข้อมูลเฉพาะเดือนนี้" เพื่อลองซิงค์ใหม่)';
+            if (!silent) {
+              showToast('เชื่อมต่อชีตไม่สำเร็จ: ' + err.message, 'error');
+            }
+            return false;
+          } finally {
+            if (fetchBtn) fetchBtn.disabled = false;
           }
-          if (!json.ok) throw new Error(json.error || 'เกิดข้อผิดพลาดจากสคริปต์');
-          if (seq !== activeSyncSeq) return;
-          state.data[sheetToFetch] = Array.isArray(json.rows) ? json.rows : [];
-          if (Array.isArray(json.staff) && json.staff.length) {
-            state.staffRoster = json.staff;
-            safeSetStorage(STAFF_ROSTER_KEY, JSON.stringify(state.staffRoster));
-          }
-          sheetLastSyncedAt[sheetToFetch] = Date.now();
-          saveState();
-          renderAll();
-          focusDeepLinkRow();
-          if (statusDot) statusDot.className = 'inline-block w-2 h-2 rounded-full bg-emerald-500';
-          statusText.textContent = `ซิงค์ล่าสุด ${formatSyncClock(sheetLastSyncedAt[sheetToFetch])} (${sheetToFetch} · ${state.data[sheetToFetch].length} คณะ)`;
-          if (!silent) {
-            showToast(`ดึงข้อมูลเดือน ${SHEET_LABELS[sheetToFetch] || sheetToFetch} เรียบร้อย (${state.data[sheetToFetch].length} คณะ)`, 'success');
-          }
-          return true;
-        } catch (err) {
-          if (seq !== activeSyncSeq) return null;
-          if (statusDot) statusDot.className = 'inline-block w-2 h-2 rounded-full bg-slate-400';
-          statusText.textContent = 'ข้อมูลในเครื่อง (กด "ดึงข้อมูลเฉพาะเดือนนี้" เพื่อลองซิงค์ใหม่)';
-          if (!silent) {
-            showToast('เชื่อมต่อชีตไม่สำเร็จ: ' + err.message, 'error');
-          }
-          return false;
+        })();
+        syncInFlightMap.set(inFlightKey, reqPromise);
+        try {
+          return await reqPromise;
         } finally {
-          if (fetchBtn) fetchBtn.disabled = false;
+          if (syncInFlightMap.get(inFlightKey) === reqPromise) {
+            syncInFlightMap.delete(inFlightKey);
+          }
         }
       }
 
@@ -4647,11 +4686,11 @@ function tourJsonResponse(obj) {
         const url = state.gasUrl.trim();
         if (!url || !isValidGasUrl(url)) return { ok: true, localOnly: true };
         try {
-          const res = await fetch(url, {
+          const res = await fetchWithTimeout(url, {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify({ app: 'waghor_tour_web', action, sheet: state.currentSheet, record, staffPin: state.staffPin || '' })
-          });
+          }, 25000);
           if (!res.ok) throw new Error('HTTP ' + res.status);
           const text = await res.text();
           let json;
@@ -4763,11 +4802,11 @@ function tourJsonResponse(obj) {
           btn.disabled = true;
           btn.textContent = 'กำลังตรวจสอบ...';
           try {
-            const res = await fetch(url, {
+            const res = await fetchWithTimeout(url, {
               method: 'POST',
               headers: { 'Content-Type': 'text/plain;charset=utf-8' },
               body: JSON.stringify({ app: 'waghor_tour_web', action: 'verifyPin', staffPin: val })
-            });
+            }, 15000);
             const data = await res.json();
             if (data && data.ok) {
               state.staffPin = val;
@@ -4798,11 +4837,11 @@ function tourJsonResponse(obj) {
         };
         searchEl.addEventListener('pointerdown', unlockSearch);
         searchEl.addEventListener('focus', unlockSearch);
-        searchEl.addEventListener('input', (e) => {
+        searchEl.addEventListener('input', debounce((e) => {
           state.search = e.target.value;
           renderSchedule();
           if (window.lucide) window.lucide.createIcons();
-        });
+        }, 250));
         document.getElementById('filterSpeaker').addEventListener('change', (e) => {
           state.filterSpeaker = e.target.value;
           renderSchedule();

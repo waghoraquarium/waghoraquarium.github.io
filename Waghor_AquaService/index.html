@@ -4613,6 +4613,32 @@
       }
     }
 
+    function debounce(fn, wait = 250) {
+      let timer = null;
+      return function (...args) {
+        clearTimeout(timer);
+        timer = setTimeout(() => fn.apply(this, args), wait);
+      };
+    }
+
+    async function fetchWithTimeout(url, options = {}, timeoutMs = 25000) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        return await fetch(url, Object.assign({}, options, { signal: controller.signal }));
+      } catch (err) {
+        if (err && err.name === 'AbortError') {
+          throw new Error('การเชื่อมต่อใช้เวลานานเกินกำหนด กรุณาลองใหม่อีกครั้ง');
+        }
+        throw err;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    let supportStaffInFlight = null;
+    let staffSheetInFlight = null;
+
     async function postApiAction(payload) {
       const token = getAuthToken();
       if (!token) {
@@ -4623,11 +4649,11 @@
       }
 
       const bodyObj = Object.assign({}, payload, { sessionToken: token });
-      const res = await fetch(WEB_APP_URL, {
+      const res = await fetchWithTimeout(WEB_APP_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(bodyObj)
-      });
+      }, 25000);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       if (!data || !data.ok) {
@@ -4658,7 +4684,7 @@
       }
 
       const reqPromise = (async () => {
-        const res = await fetch(`${WEB_APP_URL}?${qs.toString()}`, { method: 'GET' });
+        const res = await fetchWithTimeout(`${WEB_APP_URL}?${qs.toString()}`, { method: 'GET' }, 25000);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
         if (!data || !data.ok) {
@@ -4683,25 +4709,38 @@
       if (!forceRefresh && Array.isArray(supportStaffCache) && (Date.now() - supportStaffCacheTs) < SUPPORT_STAFF_CACHE_TTL_MS) {
         return supportStaffCache;
       }
+      if (!forceRefresh && supportStaffInFlight) {
+        return supportStaffInFlight;
+      }
       const token = getAuthToken();
       if (!token) {
         throw new Error('กรุณาเข้าสู่ระบบก่อนดึงรายชื่อช่าง');
       }
       const qs = new URLSearchParams({ action: 'getSupportStaff', sessionToken: token });
       if (forceRefresh) qs.set('nocache', '1');
-      const res = await fetch(`${WEB_APP_URL}?${qs.toString()}`, { method: 'GET' });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = await res.json();
-      if (!data || !data.ok) {
-        handleAuthErrorIfNeeded(data);
-        throw new Error((data && data.error) ? data.error : 'ไม่สามารถดึงรายชื่อทีมช่างได้');
+      const reqPromise = (async () => {
+        const res = await fetchWithTimeout(`${WEB_APP_URL}?${qs.toString()}`, { method: 'GET' }, 25000);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (!data || !data.ok) {
+          handleAuthErrorIfNeeded(data);
+          throw new Error((data && data.error) ? data.error : 'ไม่สามารถดึงรายชื่อทีมช่างได้');
+        }
+        const list = Array.isArray(data.supportStaff)
+          ? data.supportStaff
+          : (Array.isArray(data.staff) ? data.staff : []);
+        supportStaffCache = list;
+        supportStaffCacheTs = Date.now();
+        return list;
+      })();
+      supportStaffInFlight = reqPromise;
+      try {
+        return await reqPromise;
+      } finally {
+        if (supportStaffInFlight === reqPromise) {
+          supportStaffInFlight = null;
+        }
       }
-      const list = Array.isArray(data.supportStaff)
-        ? data.supportStaff
-        : (Array.isArray(data.staff) ? data.staff : []);
-      supportStaffCache = list;
-      supportStaffCacheTs = Date.now();
-      return list;
     }
 
     const PENDING_DEEPLINK_STORAGE_KEY = 'aquaservice_pending_deeplink';
@@ -4829,13 +4868,15 @@
       if (!endpoint) return null;
       try {
         const qs = new URLSearchParams({ action: 'checkSourceRef', ref: cleanRef });
-        const res = await fetch(`${endpoint}?${qs.toString()}`, { method: 'GET', redirect: 'follow' });
+        const res = await fetchWithTimeout(`${endpoint}?${qs.toString()}`, { method: 'GET', redirect: 'follow' }, 12000);
         if (!res.ok) return null;
         const data = await res.json();
         if (data && data.ok && data.exists && data.ticket) {
           return data.ticket;
         }
-      } catch (_) {}
+      } catch (err) {
+        console.warn('[AquaService] checkExistingSourceRef_ failed:', err);
+      }
       return null;
     }
 
@@ -5146,32 +5187,44 @@
     }
 
     async function loadStaffFromSheet(isInitialSync = false) {
+      if (staffSheetInFlight) return staffSheetInFlight;
       staffSyncNote.textContent = 'กำลังอัปเดตรายชื่อจาก Google Sheets…';
       if (isInitialSync && window.WaghorSplash) {
         window.WaghorSplash.start({ appName: 'AquaService' });
       }
+      const reqPromise = (async () => {
+        try {
+          const res = await fetchWithTimeout(`${WEB_APP_URL}?action=getStaff`, { method: 'GET' }, 25000);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          if (data && data.ok && Array.isArray(data.staff) && data.staff.length > 0) {
+            writeCachedStaffList(data.staff);
+            const prevVal = reporterSelect.value === '__OTHER__'
+              ? reporterCustom.value.trim()
+              : (reporterSelect.value || (currentUserProfile ? currentUserProfile.fullName : ''));
+            populateStaffOptions(data.staff, prevVal);
+            staffSyncNote.textContent = `ซิงก์รายชื่อเจ้าหน้าที่ล่าสุดแล้ว (${data.staff.length} คน)`;
+            if (isInitialSync && window.WaghorSplash) window.WaghorSplash.done();
+            return;
+          }
+          staffSyncNote.textContent = '';
+          if (isInitialSync && window.WaghorSplash) {
+            if (data && data.ok) window.WaghorSplash.done();
+            else window.WaghorSplash.offline();
+          }
+        } catch (err) {
+          console.warn('[AquaService] loadStaffFromSheet failed:', err);
+          staffSyncNote.textContent = '';
+          if (isInitialSync && window.WaghorSplash) window.WaghorSplash.offline();
+        }
+      })();
+      staffSheetInFlight = reqPromise;
       try {
-        const res = await fetch(`${WEB_APP_URL}?action=getStaff`, { method: 'GET' });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        if (data && data.ok && Array.isArray(data.staff) && data.staff.length > 0) {
-          writeCachedStaffList(data.staff);
-          const prevVal = reporterSelect.value === '__OTHER__'
-            ? reporterCustom.value.trim()
-            : (reporterSelect.value || (currentUserProfile ? currentUserProfile.fullName : ''));
-          populateStaffOptions(data.staff, prevVal);
-          staffSyncNote.textContent = `ซิงก์รายชื่อเจ้าหน้าที่ล่าสุดแล้ว (${data.staff.length} คน)`;
-          if (isInitialSync && window.WaghorSplash) window.WaghorSplash.done();
-          return;
+        return await reqPromise;
+      } finally {
+        if (staffSheetInFlight === reqPromise) {
+          staffSheetInFlight = null;
         }
-        staffSyncNote.textContent = '';
-        if (isInitialSync && window.WaghorSplash) {
-          if (data && data.ok) window.WaghorSplash.done();
-          else window.WaghorSplash.offline();
-        }
-      } catch (_) {
-        staffSyncNote.textContent = '';
-        if (isInitialSync && window.WaghorSplash) window.WaghorSplash.offline();
       }
     }
 
@@ -6875,7 +6928,7 @@
 
     supportCategoryFilter.addEventListener('change', renderSupportBoard);
     supportStageFilter.addEventListener('change', renderSupportBoard);
-    supportSearch.addEventListener('input', renderSupportBoard);
+    supportSearch.addEventListener('input', debounce(renderSupportBoard, 250));
     supportRefreshBtn.addEventListener('click', () => {
       supportStaffCache = null;
       loadSupportBoard({ forceRefresh: true });
@@ -7272,7 +7325,7 @@
     dashMonth.addEventListener('change', () => loadMonthlySummary());
     dashCategory.addEventListener('change', () => loadMonthlySummary());
     dashRefreshBtn.addEventListener('click', () => loadMonthlySummary({ forceRefresh: true }));
-    dashSearch.addEventListener('input', renderSummaryTables);
+    dashSearch.addEventListener('input', debounce(renderSummaryTables, 250));
     dashPrintBtn.addEventListener('click', () => window.print());
 
     // ---------------- Deep-Link & SSO Auth Lifecycle ----------------
