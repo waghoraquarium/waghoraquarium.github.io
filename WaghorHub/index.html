@@ -644,6 +644,7 @@
     }
     .action-err-chip svg { width: 13px; height: 13px; flex: none; color: #D97706; }
     .action-err-chip:hover { background: #FEF3C7; }
+    .action-err-chip:disabled { opacity: .65; cursor: progress; }
     @media (prefers-reduced-motion: reduce) {
       .action-refresh-btn.is-spinning svg, .action-skeleton { animation: none; }
     }
@@ -2241,7 +2242,9 @@ html[data-theme="dark"] .waka-pill-btn:hover,
     ghSyncWebAppUrl: "https://script.google.com/macros/s/AKfycbzlGz9xmsTA2YlW9znN8KjfatiZP9VH8nyIaJShiAAZZoKoVlSqDtSSwTTb5rTf5qZW/exec",
     actionCacheKey: "waghor_hub_action_cache_v1",
     actionCacheTtlMs: 30 * 60 * 1000,
-    actionTimeoutMs: 6000,
+    actionTimeoutMs: 18000,
+    actionMaxRetries: 1,
+    actionRetryDelayMs: 1200,
     actionVisibilityStaleMs: 30 * 1000,
     actionSources: [
       {
@@ -4117,6 +4120,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       hasData: false,
       lastFetchedAt: 0,
       inFlightControllers: [],
+      retryingIds: new Set(),
       requestSeq: 0,
       timeTickId: null
     };
@@ -4321,6 +4325,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       actionState.requestSeq++;
       actionState.inFlightControllers.forEach(c => { try { c.abort(); } catch {} });
       actionState.inFlightControllers = [];
+      actionState.retryingIds.clear();
       actionState.items = [];
       actionState.errors = [];
       actionState.loading = false;
@@ -4494,49 +4499,91 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         errEl.hidden = !hasErrors;
         if (hasErrors) {
           actionState.errors.forEach(errInfo => {
+            const isRetrying = actionState.retryingIds.has(errInfo.id);
             const chip = document.createElement("button");
             chip.type = "button";
             chip.className = "action-err-chip";
+            chip.disabled = isRetrying || actionState.loading;
             chip.innerHTML = `<svg aria-hidden="true"><use href="#i-warn"/></svg>`;
             const span = document.createElement("span");
-            span.textContent = `${errInfo.label}: โหลดไม่สำเร็จ (แตะลองใหม่)`;
+            if (isRetrying) {
+              span.textContent = `${errInfo.label}: กำลังลองใหม่...`;
+            } else if (errInfo.reason === "timeout") {
+              span.textContent = `${errInfo.label}: ตอบสนองช้า (แตะลองใหม่)`;
+            } else {
+              span.textContent = `${errInfo.label}: โหลดไม่สำเร็จ (แตะลองใหม่)`;
+            }
             chip.appendChild(span);
-            chip.addEventListener("click", () => refreshActionCenter({ silent: false, nocache: true }));
+            chip.addEventListener("click", () => {
+              if (actionState.loading || actionState.retryingIds.has(errInfo.id)) return;
+              refreshActionCenter({ silent: false, nocache: false, sourceIds: [errInfo.id] });
+            });
             errEl.appendChild(chip);
           });
         }
       }
     }
 
-    async function fetchSingleActionSource(source, token, { nocache = false } = {}) {
-      const ctrl = new AbortController();
-      actionState.inFlightControllers.push(ctrl);
-      const timer = setTimeout(() => ctrl.abort(), HUB_CONFIG.actionTimeoutMs);
-      try {
-        const res = await fetch(source.url, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          signal: ctrl.signal,
-          body: JSON.stringify({
-            action: source.action,
-            sessionToken: token,
-            sso_token: token,
-            nocache: Boolean(nocache)
-          })
-        });
-        clearTimeout(timer);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        return { ok: true, source, items: normalizeActionItems(source, data) };
-      } catch (err) {
-        clearTimeout(timer);
-        return { ok: false, source, error: (err && err.name === "AbortError") ? "timeout" : String((err && err.message) || err) };
-      } finally {
-        actionState.inFlightControllers = actionState.inFlightControllers.filter(c => c !== ctrl);
-      }
+    function isRetriableActionError(reason) {
+      const r = String(reason || "").toLowerCase();
+      return r === "timeout"
+        || r === "network_error"
+        || r.includes("failed to fetch")
+        || r.includes("load failed")
+        || r.includes("networkerror")
+        || /http (429|500|502|503|504)/.test(r);
     }
 
-    async function refreshActionCenter({ silent = true, nocache = false } = {}) {
+    async function fetchSingleActionSource(source, token, { nocache = false, maxRetries = HUB_CONFIG.actionMaxRetries, isCancelled = null } = {}) {
+      const retries = Math.max(0, Number(maxRetries) || 0);
+      let lastError = "network_error";
+
+      for (let attempt = 0; attempt <= retries; attempt++) {
+        if (typeof isCancelled === "function" && isCancelled()) {
+          return { ok: false, source, error: "cancelled" };
+        }
+        if (attempt > 0) {
+          const delayMs = (HUB_CONFIG.actionRetryDelayMs || 1200) * attempt;
+          await new Promise(resolve => setTimeout(resolve, delayMs));
+          if (typeof isCancelled === "function" && isCancelled()) {
+            return { ok: false, source, error: "cancelled" };
+          }
+        }
+
+        const ctrl = new AbortController();
+        actionState.inFlightControllers.push(ctrl);
+        const timer = setTimeout(() => ctrl.abort(), HUB_CONFIG.actionTimeoutMs);
+        try {
+          const res = await fetch(source.url, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            signal: ctrl.signal,
+            body: JSON.stringify({
+              action: source.action,
+              sessionToken: token,
+              sso_token: token,
+              nocache: Boolean(nocache && attempt === 0)
+            })
+          });
+          clearTimeout(timer);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          return { ok: true, source, items: normalizeActionItems(source, data) };
+        } catch (err) {
+          clearTimeout(timer);
+          lastError = (err && err.name === "AbortError") ? "timeout" : String((err && err.message) || err);
+          console.error("[ActionCenter]", source.id, `attempt ${attempt + 1}/${retries + 1}:`, lastError);
+          if (attempt >= retries || !isRetriableActionError(lastError)) {
+            return { ok: false, source, error: lastError };
+          }
+        } finally {
+          actionState.inFlightControllers = actionState.inFlightControllers.filter(c => c !== ctrl);
+        }
+      }
+      return { ok: false, source, error: lastError };
+    }
+
+    async function refreshActionCenter({ silent = true, nocache = false, sourceIds = null } = {}) {
       if (!currentUser || !currentUser.staffId) return;
       if (applyActionPreviewData("full")) {
         if (!silent) toast("รีเฟรชข้อมูลพรีวิวเรียบร้อย");
@@ -4545,60 +4592,93 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       const token = getSsoSessionToken();
       if (!token) return;
 
-      const sources = getPermittedActionSources(currentUser);
-      if (sources.length === 0) {
+      const allSources = getPermittedActionSources(currentUser);
+      if (allSources.length === 0) {
         renderActionCenter();
         return;
       }
 
+      const isPartial = Array.isArray(sourceIds) && sourceIds.length > 0;
+      const targetSources = isPartial
+        ? allSources.filter(src => sourceIds.includes(src.id))
+        : allSources;
+      if (targetSources.length === 0) return;
+
       const staffIdSnapshot = currentUser.staffId;
-      const seq = ++actionState.requestSeq;
-      actionState.loading = true;
+      let seq = actionState.requestSeq;
+      if (isPartial) {
+        targetSources.forEach(src => actionState.retryingIds.add(src.id));
+      } else {
+        seq = ++actionState.requestSeq;
+        actionState.loading = true;
+        actionState.retryingIds.clear();
+      }
       renderActionCenter();
 
-      const settled = await Promise.allSettled(
-        sources.map(src => fetchSingleActionSource(src, token, { nocache }))
+      const isCancelled = () => (
+        !currentUser
+        || currentUser.staffId !== staffIdSnapshot
+        || seq !== actionState.requestSeq
       );
 
-      // Ignore stale responses if user logged out or a newer refresh started
-      if (seq !== actionState.requestSeq || !currentUser || currentUser.staffId !== staffIdSnapshot) {
-        return;
-      }
-
-      const nextItems = [];
-      const nextErrors = [];
       let anySuccess = false;
+      const failedSources = [];
 
-      settled.forEach((entry, idx) => {
-        const src = sources[idx];
-        if (entry.status === "fulfilled" && entry.value && entry.value.ok) {
-          anySuccess = true;
-          nextItems.push(...entry.value.items);
-        } else {
-          // Keep previously cached items for failed app only? No — surface clear fault isolation chip
-          nextErrors.push({
-            id: src.id,
-            label: src.label,
-            reason: (entry.status === "fulfilled" && entry.value) ? entry.value.error : "network_error"
-          });
+      // Progressive update: render each app as soon as it responds and preserve cached items for failed apps
+      await Promise.allSettled(
+        targetSources.map(async src => {
+          const result = await fetchSingleActionSource(src, token, { nocache, isCancelled });
+          if (isCancelled()) return;
+
+          if (result && result.ok) {
+            anySuccess = true;
+            actionState.items = [
+              ...actionState.items.filter(it => it.appId !== src.id),
+              ...result.items
+            ];
+            actionState.errors = actionState.errors.filter(e => e.id !== src.id);
+            actionState.hasData = true;
+            actionState.lastFetchedAt = Date.now();
+            writeActionCache(staffIdSnapshot, actionState.items, actionState.lastFetchedAt);
+          } else {
+            const reason = (result && result.error) ? result.error : "network_error";
+            failedSources.push({ id: src.id, label: src.label, reason });
+            actionState.errors = [
+              ...actionState.errors.filter(e => e.id !== src.id),
+              { id: src.id, label: src.label, reason }
+            ];
+          }
+          if (isPartial) {
+            actionState.retryingIds.delete(src.id);
+          }
+          renderActionCenter();
+        })
+      );
+
+      if (isCancelled()) return;
+
+      if (isPartial) {
+        targetSources.forEach(src => actionState.retryingIds.delete(src.id));
+      } else {
+        actionState.loading = false;
+        actionState.hasData = true;
+        if (anySuccess || !actionState.lastFetchedAt) {
+          actionState.lastFetchedAt = Date.now();
+          writeActionCache(staffIdSnapshot, actionState.items, actionState.lastFetchedAt);
         }
-      });
-
-      const nowTs = Date.now();
-      actionState.loading = false;
-      actionState.hasData = true;
-      actionState.errors = nextErrors;
-      if (anySuccess || !actionState.lastFetchedAt) {
-        actionState.items = nextItems;
-        actionState.lastFetchedAt = nowTs;
-        writeActionCache(staffIdSnapshot, nextItems, nowTs);
       }
 
       renderActionCenter();
       if (!silent) {
-        if (nextErrors.length === 0) toast("อัปเดตงานรอทำล่าสุดแล้ว");
-        else if (anySuccess) toast(`อัปเดตบางส่วนสำเร็จ (${nextErrors.length} แอปเชื่อมต่อไม่สำเร็จ)`);
-        else toast("ไม่สามารถโหลดรายการงานค้างได้ชั่วคราว");
+        if (isPartial) {
+          const lbl = targetSources.map(s => s.label).join(", ");
+          if (failedSources.length === 0) toast(`อัปเดต ${lbl} สำเร็จแล้ว`);
+          else toast(`${lbl} ยังเชื่อมต่อไม่สำเร็จ กรุณาลองใหม่ภายหลัง`);
+        } else {
+          if (failedSources.length === 0) toast("อัปเดตงานรอทำล่าสุดแล้ว");
+          else if (anySuccess) toast(`อัปเดตบางส่วนสำเร็จ (${failedSources.length} แอปเชื่อมต่อไม่สำเร็จ)`);
+          else toast("ไม่สามารถโหลดรายการงานค้างได้ชั่วคราว");
+        }
       }
     }
 
