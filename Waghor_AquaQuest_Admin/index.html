@@ -831,6 +831,20 @@ textarea.fb-input:focus{border-color:var(--aqua)}textarea.fb-input:focus-visible
 .ps-tbl td:first-child,.ps-tbl th:first-child{text-align:left}
 .ps-tbl tr.ps-sum-row td{background:#eef8f1;font-weight:700;color:var(--deep)}
 .ps-empty{text-align:center;font-size:.8rem;color:var(--muted);padding:10px 6px}
+.ps-mode-tabs{display:flex;gap:6px;background:#e6f2f8;padding:4px;border-radius:12px;margin-bottom:10px}
+.ps-mode-btn{flex:1;min-height:44px;border:none;border-radius:9px;background:transparent;color:var(--deep);font-family:Prompt,Sarabun,Thonburi,Tahoma,sans-serif;font-weight:700;font-size:.84rem;cursor:pointer;transition:all .18s ease}
+.ps-mode-btn.on{background:#fff;color:#1b6289;box-shadow:0 2px 6px rgba(15,76,117,.12)}
+.ps-day-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
+.ps-day-chip{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid #c5dce8;background:#fff;color:var(--deep);font-family:Prompt,Sarabun,Thonburi,Tahoma,sans-serif;font-weight:600;font-size:.82rem;cursor:pointer;transition:all .15s ease}
+.ps-day-chip.on{background:#1b6289;color:#fff;border-color:#1b6289}
+.ps-day-select{flex:1;min-width:165px;min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid #c5dce8;background:#fff;color:var(--deep);font-family:Prompt,Sarabun,Thonburi,Tahoma,sans-serif;font-size:16px;font-weight:600}
+.ps-col.clickable{cursor:pointer;border-radius:8px;padding:2px 4px;transition:background .15s ease}
+.ps-col.clickable:hover{background:#eef6fb}
+.ps-col.clickable.sel{background:#eaf5fc;outline:1.5px solid #2d7aa6}
+.ps-day-notice{background:#fff8e6;border:1px solid #f0d48a;color:#7a5600;border-radius:10px;padding:10px 12px;font-size:.8rem;line-height:1.45;margin-bottom:6px}
+.ps-tbl tr.ps-day-row{cursor:pointer}
+.ps-tbl tr.ps-day-row:hover td{background:#f2f9fd}
+.ps-tbl tr.ps-day-row.sel td{background:#e3f3fc;font-weight:700}
 .fb-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
 .fb-stat-box{background:#f0f8fb;border:1px solid #c5d9e4;border-radius:14px;padding:10px;text-align:center}
 .fb-stat-box b{display:block;font-family:Prompt,Sarabun,Thonburi,Tahoma,sans-serif;font-size:1.45rem;color:var(--deep)}
@@ -5950,6 +5964,10 @@ const SURVEY_CONFIG={
 let curFbStar=0;
 let cloudFeedbackCache=[];
 let cloudPlaySummaryCache=[]; // เก็บเฉพาะในหน่วยความจำชั่วคราวเมื่อผู้ดูแลกดดึงข้อมูลจาก Google Sheet เท่านั้น (ไม่ลง localStorage เครื่องผู้เล่น)
+let cloudPlayDailyCache=[];
+let cloudPlayDailySupported=false;
+let fbrPlayMode='monthly';
+let fbrSelectedDay='';
 let fbSubmitting=false;
 const FBR_SWR_CACHE_KEY='wk_admin_feedback_swr_v1';
 let fbrSwrCachedAt=0;
@@ -5989,6 +6007,15 @@ function loadFeedbackSwrCache(){
       cloudPlaySummaryCache=parsed.summary;
       loaded=true;
     }
+    if(Array.isArray(parsed.daily)){
+      cloudPlayDailyCache=parsed.daily;
+      loaded=true;
+    }
+    if(typeof parsed.dailySupported==='boolean'){
+      cloudPlayDailySupported=parsed.dailySupported;
+    }else if(Array.isArray(parsed.daily) && parsed.daily.length){
+      cloudPlayDailySupported=true;
+    }
     fbrSwrCachedAt=Number(parsed.savedAt)||0;
     return loaded;
   }catch(_){
@@ -6003,7 +6030,9 @@ function saveFeedbackSwrCache(webhook){
       savedAt,
       webhook,
       items:Array.isArray(cloudFeedbackCache)?cloudFeedbackCache:[],
-      summary:Array.isArray(cloudPlaySummaryCache)?cloudPlaySummaryCache:[]
+      summary:Array.isArray(cloudPlaySummaryCache)?cloudPlaySummaryCache:[],
+      daily:Array.isArray(cloudPlayDailyCache)?cloudPlayDailyCache:[],
+      dailySupported:!!cloudPlayDailySupported
     }));
   }catch(_){}
 }
@@ -6485,6 +6514,22 @@ async function fetchFeedbackFromSheet(silent=false){
             };
           });
         }
+        if(sData && Array.isArray(sData.dailyRows)){
+          cloudPlayDailySupported = true;
+          cloudPlayDailyCache = sData.dailyRows.map(r=>{
+            const d=String(r[0]||'').replace(/^'/,'').trim();
+            return {
+              date: d,
+              month: /^\d{4}-\d{2}-\d{2}$/.test(d) ? d.slice(0,7) : '',
+              allTot: Number(r[1]||0),
+              allPass: Number(r[2]||0),
+              allFail: Number(r[3]||0),
+              rate: Number(r[4]||0)
+            };
+          }).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x.date));
+        }else if(sData && !sData.error){
+          cloudPlayDailySupported = false;
+        }
         saveFeedbackSwrCache(webhook);
         populateFeedbackMonths();
         renderFeedbackReport();
@@ -6557,6 +6602,46 @@ function shortMonthLabel(ym){
   return LANG==='en' ? `${enM[idx]} ${m[1].slice(2)}` : `${thM[idx]} ${String(parseInt(m[1],10)+543).slice(2)}`;
 }
 
+function getLocalYmd(offsetDays=0){
+  const d=new Date();
+  d.setDate(d.getDate()+offsetDays);
+  const y=d.getFullYear();
+  const m=String(d.getMonth()+1).padStart(2,'0');
+  const day=String(d.getDate()).padStart(2,'0');
+  return `${y}-${m}-${day}`;
+}
+function shortDayLabel(ymd){
+  const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(ymd||''));
+  if(!m) return String(ymd||'');
+  const thM=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+  const enM=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const idx=Math.max(0,Math.min(11,parseInt(m[2],10)-1));
+  const day=parseInt(m[3],10);
+  return LANG==='en' ? `${day} ${enM[idx]}` : `${day} ${thM[idx]}`;
+}
+function formatThaiDayLabel(ymd, withTag=true){
+  const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(ymd||''));
+  if(!m) return String(ymd||'');
+  const thM=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+  const enM=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const idx=Math.max(0,Math.min(11,parseInt(m[2],10)-1));
+  const day=parseInt(m[3],10);
+  const yr=parseInt(m[1],10);
+  let base = LANG==='en' ? `${day} ${enM[idx]} ${yr}` : `${day} ${thM[idx]} ${yr+543}`;
+  if(withTag){
+    if(ymd===getLocalYmd(0)) base += LANG==='en' ? ' (Today)' : ' (วันนี้)';
+    else if(ymd===getLocalYmd(-1)) base += LANG==='en' ? ' (Yesterday)' : ' (เมื่อวาน)';
+  }
+  return base;
+}
+function setPlayStatsMode(mode){
+  fbrPlayMode = (mode==='daily' ? 'daily' : 'monthly');
+  renderPlaySummaryCharts();
+}
+function selectPlayStatsDay(ymd){
+  fbrSelectedDay = String(ymd||'').trim();
+  renderPlaySummaryCharts();
+}
 function renderPlaySummaryCharts(){
   const bodyEl=document.getElementById('fbrPlayBody');
   const badgeEl=document.getElementById('fbrPlayBadge');
@@ -6567,12 +6652,169 @@ function renderPlaySummaryCharts(){
   const ym=sel?sel.value:'all';
   if(badgeEl) badgeEl.textContent=ym==='all'?L('ทุกเดือนสะสม','All-Time Total'):formatMonthName(ym);
 
-  if(!cloudPlaySummaryCache || !cloudPlaySummaryCache.length){
+  const hasMonthly = Array.isArray(cloudPlaySummaryCache) && cloudPlaySummaryCache.length>0;
+  const hasDaily = Array.isArray(cloudPlayDailyCache) && cloudPlayDailyCache.length>0;
+  if(!hasMonthly && !hasDaily && !cloudPlayDailySupported){
     bodyEl.innerHTML=`<div class="ps-empty">${L('ยังไม่มีข้อมูลสถิติรอบเล่น — กดปุ่ม "🔄 ดึงข้อมูลล่าสุดจาก Sheet" (และตรวจสอบว่า Deploy Apps Script v2 เป็น New version แล้ว)','No play session data yet — tap "🔄 Sync Latest Data from Sheet" (ensure Apps Script v2 is deployed as New version).')}</div>`;
     return;
   }
 
-  const grandRow = cloudPlaySummaryCache.find(r=>!r.month) || cloudPlaySummaryCache[0];
+  const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const modeTabsHtml=`
+    <div class="ps-mode-tabs" role="tablist" aria-label="${L('เลือกมุมมองสถิติผู้เล่น','Select player stats view')}">
+      <button type="button" class="ps-mode-btn${fbrPlayMode==='monthly'?' on':''}" role="tab" aria-selected="${fbrPlayMode==='monthly'}" onclick="setPlayStatsMode('monthly')">📅 ${L('รายเดือน','Monthly')}</button>
+      <button type="button" class="ps-mode-btn${fbrPlayMode==='daily'?' on':''}" role="tab" aria-selected="${fbrPlayMode==='daily'}" onclick="setPlayStatsMode('daily')">📆 ${L('รายวัน','Daily')}</button>
+    </div>`;
+
+  if(fbrPlayMode==='daily'){
+    if(!cloudPlayDailySupported && !hasDaily){
+      if(badgeEl) badgeEl.textContent=L('รายวัน','Daily');
+      bodyEl.innerHTML=`${modeTabsHtml}
+        <div class="ps-day-notice">
+          <b>⚙️ ${L('อัปเดต Apps Script เพื่อเปิดใช้งานสถิติรายวัน','Update Apps Script to enable Daily Stats')}</b><br>
+          ${L('กดปุ่ม "📋 คัดลอกโค้ด Apps Script" ด้านล่าง นำไปวางทับโค้ดเดิมใน Google Apps Script แล้วกด <b>Deploy &gt; Manage deployments &gt; แก้ไข &gt; New version &gt; Deploy</b> จากนั้นกด "🔄 ดึงข้อมูลล่าสุดจาก Sheet" อีกครั้ง','Tap "📋 Copy Apps Script Code" below, replace the code in Google Apps Script, deploy a <b>New version</b>, then tap "🔄 Sync Latest Data from Sheet".')}
+        </div>`;
+      return;
+    }
+
+    const todayYmd=getLocalYmd(0);
+    const yestYmd=getLocalYmd(-1);
+    const scopedDays=(ym==='all' ? cloudPlayDailyCache : cloudPlayDailyCache.filter(x=>x.month===ym));
+    const dayMap=new Map(cloudPlayDailyCache.map(x=>[x.date,x]));
+
+    let activeDate=fbrSelectedDay;
+    const isExplicitQuick=(activeDate===todayYmd || activeDate===yestYmd);
+    if(!activeDate || (ym!=='all' && !isExplicitQuick && !activeDate.startsWith(ym+'-'))){
+      if(scopedDays.some(x=>x.date===todayYmd)) activeDate=todayYmd;
+      else if(scopedDays.length) activeDate=scopedDays[0].date;
+      else activeDate=todayYmd;
+      fbrSelectedDay=activeDate;
+    }
+
+    const active = dayMap.get(activeDate) || {date:activeDate,month:activeDate.slice(0,7),allTot:0,allPass:0,allFail:0,rate:0};
+    if(badgeEl) badgeEl.textContent=formatThaiDayLabel(activeDate, true);
+
+    const rate=Math.max(0,Math.min(100,Number(active.rate||0)));
+    const r=21, circ=2*Math.PI*r, dash=(rate/100)*circ;
+    const passPct=active.allTot?Math.round((active.allPass/active.allTot)*100):0;
+    const failPct=active.allTot?(100-passPct):0;
+
+    // Dropdown options: all scopedDays + activeDate if not in list
+    const optDates=[...scopedDays];
+    if(!optDates.some(x=>x.date===activeDate)){
+      optDates.unshift({date:activeDate,month:activeDate.slice(0,7),allTot:active.allTot,allPass:active.allPass,allFail:active.allFail,rate:active.rate});
+    }
+    const dayOptionsHtml=optDates.map(row=>{
+      const cntTxt=LANG==='en'?`(${row.allTot})`:`(${row.allTot} คน)`;
+      return `<option value="${esc(row.date)}"${row.date===activeDate?' selected':''}>${esc(formatThaiDayLabel(row.date,true))} — ${cntTxt}</option>`;
+    }).join('');
+
+    let dailyTrendHtml='';
+    if(scopedDays.length){
+      const recent=[...scopedDays].slice(0,14).reverse();
+      const maxTot=Math.max(1,...recent.map(x=>x.allTot));
+      dailyTrendHtml=`
+        <div class="ps-subhead">${L(`📈 ยอดผู้เล่นรายวัน (${recent.length} วันล่าสุด · แตะแท่งเพื่อเลือกวัน)`,`📈 Daily Plays (Last ${recent.length} Days · Tap a bar)`)}</div>
+        <div class="ps-trend">
+          ${recent.map(row=>{
+            const hTot=Math.max(6,Math.round((row.allTot/maxTot)*64));
+            const hPass=row.allTot?Math.round((row.allPass/row.allTot)*hTot):0;
+            const hFail=Math.max(0,hTot-hPass);
+            const isSel=(activeDate===row.date);
+            return `<div class="ps-col clickable${isSel?' sel':''}" onclick="selectPlayStatsDay('${esc(row.date)}')" title="${esc(formatThaiDayLabel(row.date,false))}: ${L('ผ่าน','Pass')} ${row.allPass} / ${L('ไม่ผ่าน','Fail')} ${row.allFail}">
+              <div class="ps-col-val">${row.allTot}</div>
+              <div class="ps-col-bar" style="height:${hTot}px">
+                <div style="height:${hPass}px;background:#27995f"></div>
+                <div style="height:${hFail}px;background:#e05a5a"></div>
+              </div>
+              <div class="ps-col-lbl">${esc(shortDayLabel(row.date))}</div>
+            </div>`;
+          }).join('')}
+        </div>`;
+    }
+
+    const sumTot=scopedDays.reduce((s,x)=>s+x.allTot,0);
+    const sumPass=scopedDays.reduce((s,x)=>s+x.allPass,0);
+    const sumFail=scopedDays.reduce((s,x)=>s+x.allFail,0);
+    const sumRate=sumTot?((sumPass/sumTot)*100):0;
+    const dayTableRows = (scopedDays.length ? `
+      <tr class="ps-sum-row">
+        <td>${ym==='all'?L(`รวม ${scopedDays.length} วัน`,`Total (${scopedDays.length}d)`):esc(formatMonthName(ym))}</td>
+        <td><b>${sumTot}</b></td>
+        <td style="color:#238654">${sumPass}</td>
+        <td style="color:#c94545">${sumFail}</td>
+        <td><b>${sumRate.toFixed(1)}%</b></td>
+      </tr>` : '') + scopedDays.map(row=>`
+      <tr class="ps-day-row${row.date===activeDate?' sel':''}" onclick="selectPlayStatsDay('${esc(row.date)}')">
+        <td>${esc(formatThaiDayLabel(row.date,true))}</td>
+        <td><b>${row.allTot}</b></td>
+        <td style="color:#238654">${row.allPass}</td>
+        <td style="color:#c94545">${row.allFail}</td>
+        <td><b>${Number(row.rate||0).toFixed(1)}%</b></td>
+      </tr>`).join('');
+
+    bodyEl.innerHTML=`
+      ${modeTabsHtml}
+      <div class="ps-day-bar">
+        <button type="button" class="ps-day-chip${activeDate===todayYmd?' on':''}" onclick="selectPlayStatsDay('${todayYmd}')">${L('วันนี้','Today')}</button>
+        <button type="button" class="ps-day-chip${activeDate===yestYmd?' on':''}" onclick="selectPlayStatsDay('${yestYmd}')">${L('เมื่อวาน','Yesterday')}</button>
+        <select class="ps-day-select" aria-label="${L('เลือกวันที่','Select date')}" onchange="selectPlayStatsDay(this.value)">${dayOptionsHtml}</select>
+      </div>
+
+      <div class="ps-kpi-grid">
+        <div class="ps-kpi"><b>${active.allTot}</b><small>${L('เริ่มเล่นทั้งหมด','Total Plays')}</small></div>
+        <div class="ps-kpi ok"><b>${active.allPass}</b><small>${L('ผ่านครบ 7 ด่าน','Passed (7/7)')}</small></div>
+        <div class="ps-kpi fail"><b>${active.allFail}</b><small>${L('ยังไม่ผ่าน','Not Passed')}</small></div>
+        <div class="ps-kpi">
+          <div class="ps-donut-wrap">
+            <svg viewBox="0 0 54 54" aria-hidden="true">
+              <circle cx="27" cy="27" r="${r}" fill="none" stroke="#f2d2d2" stroke-width="6"></circle>
+              <circle cx="27" cy="27" r="${r}" fill="none" stroke="#27995f" stroke-width="6" stroke-linecap="round" stroke-dasharray="${dash.toFixed(1)} ${circ.toFixed(1)}"></circle>
+            </svg>
+            <span class="ps-donut-pct">${rate.toFixed(0)}%</span>
+          </div>
+          <small>${L('อัตราผ่าน','Pass Rate')}</small>
+        </div>
+      </div>
+
+      <div class="ps-bar-card">
+        <div class="ps-bar-top">
+          <b>🎯 ${L('สัดส่วนผ่าน / ไม่ผ่าน','Pass vs Not Passed')}</b>
+          <span class="ps-bar-meta"><span style="color:#238654">${L('ผ่าน','Pass')} ${active.allPass} (${passPct}%)</span> · <span style="color:#c94545">${L('ไม่ผ่าน','Fail')} ${active.allFail} (${failPct}%)</span></span>
+        </div>
+        <div class="ps-stack">
+          <div class="ps-seg-ok" style="width:${active.allTot?passPct:0}%"></div>
+          <div class="ps-seg-fail" style="width:${active.allTot?failPct:0}%"></div>
+        </div>
+      </div>
+      <div class="ps-legend">
+        <span><i class="ps-dot" style="background:#27995f"></i>${L('ผ่านครบ 7 ด่าน','Passed all 7 stages')}</span>
+        <span><i class="ps-dot" style="background:#e05a5a"></i>${L('ยังไม่ผ่าน / ออกกลางคัน','Not passed / dropped off')}</span>
+      </div>
+
+      ${dailyTrendHtml || `<div class="ps-empty">${L('ยังไม่มีสถิติการเล่นในช่วงที่เลือก','No play records in the selected period')}</div>`}
+
+      ${scopedDays.length ? `
+      <details style="margin-top:8px">
+        <summary style="cursor:pointer;font-size:.78rem;font-weight:700;color:#2d7aa6;user-select:none">${L(`📋 ดูตารางตัวเลขรายวัน (${scopedDays.length} วัน)`,`📋 View Daily Table (${scopedDays.length} days)`)}</summary>
+        <div class="ps-tbl-wrap">
+          <table class="ps-tbl">
+            <thead><tr>
+              <th>${L('วันที่','Date')}</th>
+              <th>${L('เริ่มเล่น','Plays')}</th>
+              <th>${L('ผ่าน (7/7)','Passed')}</th>
+              <th>${L('ยังไม่ผ่าน','Fail')}</th>
+              <th>${L('อัตราผ่าน','Rate')}</th>
+            </tr></thead>
+            <tbody>${dayTableRows}</tbody>
+          </table>
+        </div>
+      </details>` : ''}
+    `;
+    return;
+  }
+
+  const grandRow = cloudPlaySummaryCache.find(r=>!r.month) || cloudPlaySummaryCache[0] || {label:'',month:'',allTot:0,allPass:0,allFail:0,rate:0};
   const monthlyRows = cloudPlaySummaryCache.filter(r=>!!r.month);
   const active = ym==='all'
     ? grandRow
@@ -6607,7 +6849,6 @@ function renderPlaySummaryCharts(){
       </div>`;
   }
 
-  const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const tableRows=[grandRow,...monthlyRows].filter(Boolean).map((row,i)=>`
     <tr class="${i===0?'ps-sum-row':''}">
       <td>${i===0?L('รวมสะสม','Total'):esc(shortMonthLabel(row.month||row.label))}</td>
@@ -6618,6 +6859,7 @@ function renderPlaySummaryCharts(){
     </tr>`).join('');
 
   bodyEl.innerHTML=`
+    ${modeTabsHtml}
     <div class="ps-kpi-grid">
       <div class="ps-kpi"><b>${active.allTot}</b><small>${L('เริ่มเล่นทั้งหมด','Total Plays')}</small></div>
       <div class="ps-kpi ok"><b>${active.allPass}</b><small>${L('ผ่านครบ 7 ด่าน','Passed (7/7)')}</small></div>
@@ -6848,9 +7090,43 @@ function copyGoogleAppsScriptCode(){
     "  if (token !== ADMIN_TOKEN) return json_({error: 'unauthorized'});",
     "  var ss = SpreadsheetApp.getActiveSpreadsheet();",
     "  var sumSheet = ss.getSheetByName('Play_Summary');",
-    "  if (!sumSheet || sumSheet.getLastRow() <= 1) return json_({rows: []});",
-    "  var values = sumSheet.getRange(1, 1, sumSheet.getLastRow(), sumSheet.getLastColumn()).getValues();",
-    "  return json_({headers: values[0], rows: values.slice(1)});",
+    "  var headers = [], rows = [];",
+    "  if (sumSheet && sumSheet.getLastRow() > 1) {",
+    "    var values = sumSheet.getRange(1, 1, sumSheet.getLastRow(), sumSheet.getLastColumn()).getValues();",
+    "    headers = values[0];",
+    "    rows = values.slice(1);",
+    "  }",
+    "  var dailyRows = [];",
+    "  var sessSheet = ss.getSheetByName('Play_Sessions');",
+    "  if (sessSheet && sessSheet.getLastRow() > 1) {",
+    "    var sVals = sessSheet.getRange(2, 1, sessSheet.getLastRow() - 1, 7).getValues();",
+    "    var byDay = {};",
+    "    for (var i = 0; i < sVals.length; i++) {",
+    "      var ver = String(sVals[i][4] || '').toLowerCase().trim();",
+    "      if (ver !== 'pass' && ver !== 'nopass') continue;",
+    "      var rawDt = sVals[i][1];",
+    "      var dayStr = '';",
+    "      if (Object.prototype.toString.call(rawDt) === '[object Date]' && !isNaN(rawDt.getTime())) {",
+    "        dayStr = Utilities.formatDate(rawDt, 'GMT+7', 'yyyy-MM-dd');",
+    "      } else {",
+    "        var dm = /^(\\d{4}-\\d{2}-\\d{2})/.exec(String(rawDt || '').replace(/^'/, '').trim());",
+    "        if (dm) dayStr = dm[1];",
+    "      }",
+    "      if (!dayStr) continue;",
+    "      if (!byDay[dayStr]) byDay[dayStr] = {tot: 0, pass: 0, fail: 0};",
+    "      var isPass = (String(sVals[i][5] || '').trim() === 'ผ่าน' || Number(sVals[i][6] || 0) >= 7);",
+    "      byDay[dayStr].tot++;",
+    "      if (isPass) byDay[dayStr].pass++; else byDay[dayStr].fail++;",
+    "    }",
+    "    var days = Object.keys(byDay).sort().reverse();",
+    "    for (var j = 0; j < days.length; j++) {",
+    "      var d = days[j];",
+    "      var b = byDay[d];",
+    "      var rate = b.tot > 0 ? Math.round((b.pass / b.tot) * 1000) / 10 : 0;",
+    "      dailyRows.push([d, b.tot, b.pass, b.fail, rate]);",
+    "    }",
+    "  }",
+    "  return json_({headers: headers, rows: rows, dailyRows: dailyRows});",
     "}",
     "",
     "function handlePlaySession_(ss, data) {",
