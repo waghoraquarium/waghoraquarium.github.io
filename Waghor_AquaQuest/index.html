@@ -1384,6 +1384,489 @@ body.anim-paused #startSwim .rays,body.anim-paused #startSwim .sbub,body.anim-pa
 }
 </style>
 <style id="waghor-no-zoom-css">*,*::before,*::after{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y;}html,body{touch-action:pan-x pan-y!important;-ms-touch-action:pan-x pan-y!important;}@supports (-webkit-touch-callout:none){input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:max(16px,1em)!important;}}</style><script id="waghor-no-zoom-js">(function(){var o={passive:false,capture:true};var p=function(e){if(e.cancelable!==false)e.preventDefault();};var t=function(e){if((e.touches&&e.touches.length>1)||(typeof e.scale==="number"&&e.scale!==1)){if(e.cancelable!==false)e.preventDefault();}};["gesturestart","gesturechange","gestureend"].forEach(function(ev){document.addEventListener(ev,p,o);window.addEventListener(ev,p,o);});document.addEventListener("touchstart",t,o);document.addEventListener("touchmove",t,o);})();</script>
+<style id="waghor-micro-ux-css">
+@keyframes wmi-spin{to{transform:rotate(360deg)}}
+@keyframes wmi-pop{0%{transform:scale(1)}45%{transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes wmi-countdown{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.wmi-btn-loading{position:relative;pointer-events:none;opacity:.78;padding-right:2.4em!important}
+.wmi-btn-loading[aria-busy="true"]{cursor:progress}
+.wmi-btn-loading::after{content:"";position:absolute;right:12px;top:50%;width:15px;height:15px;margin-top:-7.5px;border:2px solid currentColor;border-right-color:transparent;border-radius:999px;animation:wmi-spin .7s linear infinite}
+.wmi-copied{box-shadow:0 0 0 2px rgba(22,163,74,.38),0 4px 12px rgba(22,163,74,.2)!important}
+.wmi-pop{animation:wmi-pop 220ms cubic-bezier(.22,1,.36,1)}
+.wmi-invalid{border-color:#DC2626!important;box-shadow:0 0 0 3px rgba(220,38,38,.16)!important}
+.wmi-field-err{color:#DC2626;font-size:12px;font-weight:600;margin:4px 0 8px;line-height:1.35;display:block}
+.wmi-field-err[hidden],.wmi-field-err:empty{display:none}
+.wmi-toast-stack{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:2147482000;display:flex;flex-direction:column;gap:8px;width:min(92vw,420px);pointer-events:none}
+.wmi-toast{position:relative;overflow:hidden;pointer-events:auto;background:#0F172A;color:#F8FAFC;border:1px solid rgba(148,163,184,.28);border-radius:12px;padding:10px 12px 13px;box-shadow:0 12px 28px rgba(2,6,23,.42);display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13.5px;line-height:1.35}
+.wmi-toast-msg{flex:1;min-width:0}
+.wmi-toast-undo{min-height:36px;padding:4px 12px;border:0;border-radius:8px;background:#38BDF8;color:#0B1F3A;font-weight:700;font-size:13px;cursor:pointer;flex-shrink:0;touch-action: pan-x pan-y}
+.wmi-toast-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:#38BDF8;transform-origin:left;animation:wmi-countdown var(--wmi-toast-dur,5000ms) linear forwards}
+.wmi-ptr-indicator{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translate(-50%,-120%);z-index:2147481000;pointer-events:none;transition:transform 160ms ease,opacity 160ms ease;opacity:0;display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:#0F172A;color:#F8FAFC;font-size:12.5px;font-weight:700;box-shadow:0 8px 22px rgba(2,6,23,.32)}
+.wmi-ptr-indicator.is-pulling,.wmi-ptr-indicator.is-refreshing{opacity:1;transform:translate(-50%,0)}
+.wmi-ptr-spinner{width:14px;height:14px;border:2px solid #38BDF8;border-right-color:transparent;border-radius:999px;display:inline-block}
+.wmi-ptr-indicator.is-refreshing .wmi-ptr-spinner{animation:wmi-spin .7s linear infinite}
+[role="switch"]{cursor:pointer;touch-action: pan-x pan-y}
+:where([role="switch"]:focus-visible){outline:2.5px solid #0284C7;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){
+  .wmi-btn-loading::after,.wmi-ptr-indicator.is-refreshing .wmi-ptr-spinner{animation:none}
+  .wmi-pop,.wmi-toast-bar{animation:none}
+  .wmi-ptr-indicator{transition:none}
+}
+</style>
+<script id="waghor-micro-ux-js">
+(function () {
+  'use strict';
+  var copyStateMap = typeof WeakMap === 'function' ? new WeakMap() : null;
+  var activeUndo = null;
+  var toastStack = null;
+  var ptrIndicator = null;
+  var pagehideBound = false;
+  var errSeq = 0;
+
+  function cloneChildrenToFragment(el) {
+    var frag = document.createDocumentFragment();
+    var kids = el.childNodes;
+    for (var i = 0; i < kids.length; i++) {
+      frag.appendChild(kids[i].cloneNode(true));
+    }
+    return frag;
+  }
+
+  function replaceWithFragment(el, frag) {
+    var copy = frag.cloneNode(true);
+    while (el.firstChild) el.removeChild(el.firstChild);
+    el.appendChild(copy);
+  }
+
+  function fallbackCopyText(text) {
+    if (!document.body) return false;
+    var ta = document.createElement('textarea');
+    ta.value = String(text == null ? '' : text);
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-9999px';
+    ta.style.left = '-9999px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    var ok = false;
+    try { ok = !!document.execCommand('copy'); } catch (_) { ok = false; }
+    ta.remove();
+    return ok;
+  }
+
+  async function writeClipboard(text) {
+    var str = String(text == null ? '' : text);
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      try {
+        await navigator.clipboard.writeText(str);
+        return true;
+      } catch (_) {
+        return fallbackCopyText(str);
+      }
+    }
+    return fallbackCopyText(str);
+  }
+
+  async function copyWithFeedback(btnOrText, textOrBtn, opts) {
+    var btnEl = null;
+    var text = '';
+    if (btnOrText && typeof btnOrText === 'object' && btnOrText.nodeType === 1) {
+      btnEl = btnOrText;
+      text = textOrBtn == null ? '' : String(textOrBtn);
+    } else {
+      text = btnOrText == null ? '' : String(btnOrText);
+      if (textOrBtn && typeof textOrBtn === 'object' && textOrBtn.nodeType === 1) {
+        btnEl = textOrBtn;
+      }
+    }
+    var cfg = opts && typeof opts === 'object' ? opts : {};
+    var label = typeof cfg.label === 'string' && cfg.label ? cfg.label : '✓ คัดลอกแล้ว!';
+    var duration = typeof cfg.duration === 'number' && cfg.duration > 0 ? cfg.duration : 2000;
+    var ok = await writeClipboard(text);
+    if (!ok) {
+      if (typeof cfg.onError === 'function') { try { cfg.onError(); } catch (_) {} }
+      return false;
+    }
+    if (typeof cfg.onSuccess === 'function') { try { cfg.onSuccess(); } catch (_) {} }
+    if (btnEl) {
+      var prev = copyStateMap ? copyStateMap.get(btnEl) : btnEl._wmiCopyState;
+      var origFrag = prev && prev.origFrag ? prev.origFrag : cloneChildrenToFragment(btnEl);
+      if (prev && prev.timer) clearTimeout(prev.timer);
+      btnEl.textContent = label;
+      btnEl.classList.add('wmi-copied');
+      var timer = setTimeout(function () {
+        var cur = copyStateMap ? copyStateMap.get(btnEl) : btnEl._wmiCopyState;
+        if (cur && cur.origFrag) {
+          replaceWithFragment(btnEl, cur.origFrag);
+        }
+        btnEl.classList.remove('wmi-copied');
+        if (copyStateMap) copyStateMap.delete(btnEl);
+        else delete btnEl._wmiCopyState;
+      }, duration);
+      var rec = { timer: timer, origFrag: origFrag };
+      if (copyStateMap) copyStateMap.set(btnEl, rec);
+      else btnEl._wmiCopyState = rec;
+    }
+    return true;
+  }
+
+  async function withLoading(btn, asyncFn, opts) {
+    var cfg = opts && typeof opts === 'object' ? opts : {};
+    if (btn && (btn.disabled || btn.getAttribute('aria-busy') === 'true')) {
+      return undefined;
+    }
+    var origFrag = null;
+    if (btn) {
+      if (typeof cfg.loadingText === 'string' && cfg.loadingText) {
+        origFrag = cloneChildrenToFragment(btn);
+        btn.textContent = cfg.loadingText;
+      }
+      btn.disabled = true;
+      btn.setAttribute('aria-busy', 'true');
+      btn.classList.add('wmi-btn-loading');
+    }
+    try {
+      return await Promise.resolve().then(function () {
+        return typeof asyncFn === 'function' ? asyncFn() : asyncFn;
+      });
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        btn.removeAttribute('aria-busy');
+        btn.classList.remove('wmi-btn-loading');
+        if (origFrag) {
+          replaceWithFragment(btn, origFrag);
+        }
+      }
+    }
+  }
+
+  function bindInlineValidation(inputEl, validateFn, opts) {
+    if (!inputEl) {
+      return { validateNow: function () { return true; }, clear: function () {}, reset: function () {} };
+    }
+    var cfg = opts && typeof opts === 'object' ? opts : {};
+    var targetEl = cfg.targetEl || inputEl;
+    var errorEl = cfg.errorEl || null;
+    if (!errorEl) {
+      errorEl = document.createElement('span');
+      errorEl.className = 'wmi-field-err';
+      errorEl.setAttribute('role', 'alert');
+      errorEl.hidden = true;
+      errorEl.id = 'wmi-err-' + (++errSeq);
+      if (targetEl.parentNode) {
+        targetEl.parentNode.insertBefore(errorEl, targetEl.nextSibling);
+      }
+    }
+    if (errorEl.id && !targetEl.getAttribute('aria-describedby')) {
+      targetEl.setAttribute('aria-describedby', errorEl.id);
+    }
+    var touched = false;
+    var isNativeField = /^(INPUT|SELECT|TEXTAREA)$/.test(inputEl.tagName);
+
+    function getVal() {
+      if (typeof cfg.getValue === 'function') return String(cfg.getValue() || '');
+      return inputEl.value != null ? String(inputEl.value) : '';
+    }
+
+    function clearUi() {
+      targetEl.classList.remove('wmi-invalid');
+      targetEl.removeAttribute('aria-invalid');
+      errorEl.textContent = '';
+      errorEl.hidden = true;
+    }
+
+    function runValidation() {
+      var res = validateFn(getVal(), inputEl);
+      if (res === true || res === '' || res == null) {
+        clearUi();
+        return true;
+      }
+      var msg = typeof res === 'string' ? res : (cfg.defaultMsg || 'กรุณาตรวจสอบข้อมูล');
+      targetEl.classList.add('wmi-invalid');
+      targetEl.setAttribute('aria-invalid', 'true');
+      errorEl.textContent = msg;
+      errorEl.hidden = false;
+      return false;
+    }
+
+    if (isNativeField) {
+      inputEl.addEventListener('blur', function () {
+        touched = true;
+        runValidation();
+      });
+    } else {
+      inputEl.addEventListener('focusout', function (e) {
+        if (e.relatedTarget && inputEl.contains(e.relatedTarget)) return;
+        touched = true;
+        runValidation();
+      });
+    }
+
+    var onLive = function () {
+      if (touched || targetEl.classList.contains('wmi-invalid')) {
+        runValidation();
+      }
+    };
+    inputEl.addEventListener('input', onLive);
+    inputEl.addEventListener('change', onLive);
+
+    return {
+      validateNow: function () {
+        touched = true;
+        return runValidation();
+      },
+      clear: clearUi,
+      reset: function () {
+        touched = false;
+        clearUi();
+      }
+    };
+  }
+
+  function ensureToastStack() {
+    if (!document.body) return null;
+    if (toastStack && document.body.contains(toastStack)) return toastStack;
+    toastStack = document.createElement('div');
+    toastStack.className = 'wmi-toast-stack';
+    toastStack.setAttribute('aria-live', 'polite');
+    document.body.appendChild(toastStack);
+    return toastStack;
+  }
+
+  function flushPendingUndo() {
+    if (!activeUndo) return Promise.resolve();
+    var rec = activeUndo;
+    activeUndo = null;
+    clearTimeout(rec.timer);
+    if (rec.toastEl && rec.toastEl.parentNode) rec.toastEl.remove();
+    try {
+      return Promise.resolve(typeof rec.commit === 'function' ? rec.commit() : undefined);
+    } catch (_) {
+      return Promise.resolve();
+    }
+  }
+
+  function showUndoToast(message, onCommit, onUndo, opts) {
+    flushPendingUndo();
+    var cfg = opts && typeof opts === 'object' ? opts : {};
+    var duration = typeof cfg.duration === 'number' && cfg.duration > 0 ? cfg.duration : 5000;
+    var undoLabel = typeof cfg.undoLabel === 'string' && cfg.undoLabel ? cfg.undoLabel : 'ยกเลิก';
+
+    var stack = ensureToastStack();
+    if (!stack) {
+      return {
+        cancel: function () {},
+        commitNow: function () { return Promise.resolve(typeof onCommit === 'function' ? onCommit() : undefined); }
+      };
+    }
+
+    if (!pagehideBound) {
+      pagehideBound = true;
+      window.addEventListener('pagehide', function () { flushPendingUndo(); });
+    }
+
+    var toast = document.createElement('div');
+    toast.className = 'wmi-toast';
+    toast.setAttribute('role', 'status');
+    toast.style.setProperty('--wmi-toast-dur', duration + 'ms');
+
+    var msgEl = document.createElement('span');
+    msgEl.className = 'wmi-toast-msg';
+    msgEl.textContent = String(message || '');
+
+    var undoBtn = document.createElement('button');
+    undoBtn.type = 'button';
+    undoBtn.className = 'wmi-toast-undo';
+    undoBtn.textContent = undoLabel;
+
+    var bar = document.createElement('span');
+    bar.className = 'wmi-toast-bar';
+
+    toast.appendChild(msgEl);
+    toast.appendChild(undoBtn);
+    toast.appendChild(bar);
+    stack.appendChild(toast);
+
+    var rec = {
+      toastEl: toast,
+      commit: onCommit,
+      timer: setTimeout(function () {
+        if (activeUndo !== rec) return;
+        activeUndo = null;
+        if (toast.parentNode) toast.remove();
+        if (typeof onCommit === 'function') Promise.resolve(onCommit());
+      }, duration)
+    };
+    activeUndo = rec;
+
+    undoBtn.addEventListener('click', function () {
+      if (activeUndo !== rec) return;
+      activeUndo = null;
+      clearTimeout(rec.timer);
+      if (toast.parentNode) toast.remove();
+      if (typeof onUndo === 'function') onUndo();
+    });
+
+    return {
+      cancel: function () {
+        if (activeUndo !== rec) return;
+        activeUndo = null;
+        clearTimeout(rec.timer);
+        if (toast.parentNode) toast.remove();
+      },
+      commitNow: function () {
+        if (activeUndo !== rec) return Promise.resolve();
+        return flushPendingUndo();
+      }
+    };
+  }
+
+  function ensurePtrIndicator() {
+    if (!document.body) return null;
+    if (ptrIndicator && document.body.contains(ptrIndicator)) return ptrIndicator;
+    ptrIndicator = document.createElement('div');
+    ptrIndicator.className = 'wmi-ptr-indicator';
+    ptrIndicator.setAttribute('aria-live', 'polite');
+    var sp = document.createElement('span');
+    sp.className = 'wmi-ptr-spinner';
+    var lb = document.createElement('span');
+    lb.className = 'wmi-ptr-label';
+    lb.textContent = 'ดึงลงเพื่อรีเฟรช';
+    ptrIndicator.appendChild(sp);
+    ptrIndicator.appendChild(lb);
+    document.body.appendChild(ptrIndicator);
+    return ptrIndicator;
+  }
+
+  function hasBlockingModal() {
+    return !!document.querySelector('.modal-backdrop.open,.modal-backdrop.is-open,.modal.show,[aria-modal="true"]:not(.hidden):not([hidden]),.tank-sheet-backdrop.is-open,.mort-modal-backdrop.is-open');
+  }
+
+  function isIgnoredTouchTarget(target) {
+    if (!target || !target.closest) return false;
+    return !!target.closest('[data-no-ptr],#wg-eb-wrap,#wg-eb-hit,#waghor-pwa-hub-back,input,textarea,select,canvas,.aq-map-viewport,.map-viewport');
+  }
+
+  function attachPullToRefresh(containerOrOpts, onRefresh) {
+    var container = document;
+    var shouldIgnore = null;
+    var cb = onRefresh;
+    if (typeof containerOrOpts === 'function') {
+      cb = containerOrOpts;
+    } else if (containerOrOpts && containerOrOpts.nodeType === 1) {
+      container = containerOrOpts;
+    } else if (containerOrOpts && typeof containerOrOpts === 'object') {
+      if (containerOrOpts.container) container = containerOrOpts.container;
+      if (typeof containerOrOpts.shouldIgnore === 'function') shouldIgnore = containerOrOpts.shouldIgnore;
+    }
+    if (typeof cb !== 'function') return function () {};
+
+    var target = container === document ? document : container;
+    var active = false;
+    var refreshing = false;
+    var startX = 0;
+    var startY = 0;
+    var triggered = false;
+
+    function getScrollTop() {
+      var winY = window.scrollY || document.documentElement.scrollTop || 0;
+      var elY = container === document ? 0 : (container.scrollTop || 0);
+      return { winY: winY, elY: elY };
+    }
+
+    function onStart(e) {
+      if (refreshing || !e.touches || e.touches.length !== 1) return;
+      var t = e.touches[0];
+      if (t.clientX < 28) return;
+      var st = getScrollTop();
+      if (st.winY > 2 || st.elY > 0) return;
+      if (hasBlockingModal() || isIgnoredTouchTarget(e.target)) return;
+      if (shouldIgnore && shouldIgnore(e)) return;
+      active = true;
+      triggered = false;
+      startX = t.clientX;
+      startY = t.clientY;
+    }
+
+    function onMove(e) {
+      if (!active || refreshing || !e.touches || e.touches.length !== 1) return;
+      var t = e.touches[0];
+      var dx = t.clientX - startX;
+      var dy = t.clientY - startY;
+      if (!(dy > 0 && dy > Math.abs(dx) * 1.25)) {
+        if (Math.abs(dx) > 12 || dy < -8) {
+          active = false;
+          if (ptrIndicator) ptrIndicator.classList.remove('is-pulling');
+        }
+        return;
+      }
+      if (dy > 18) {
+        var ind = ensurePtrIndicator();
+        if (ind) {
+          ind.classList.add('is-pulling');
+          var lbl = ind.querySelector('.wmi-ptr-label');
+          triggered = dy >= 72;
+          if (lbl) lbl.textContent = triggered ? 'ปล่อยเพื่อรีเฟรช' : 'ดึงลงเพื่อรีเฟรช';
+        }
+      }
+    }
+
+    async function onEnd() {
+      if (!active) return;
+      active = false;
+      var ind = ptrIndicator;
+      if (!triggered || refreshing) {
+        if (ind) ind.classList.remove('is-pulling');
+        return;
+      }
+      triggered = false;
+      refreshing = true;
+      if (ind) {
+        ind.classList.remove('is-pulling');
+        ind.classList.add('is-refreshing');
+        var lbl = ind.querySelector('.wmi-ptr-label');
+        if (lbl) lbl.textContent = 'กำลังซิงก์ข้อมูล...';
+      }
+      try {
+        await Promise.resolve(cb());
+      } finally {
+        refreshing = false;
+        if (ind) ind.classList.remove('is-refreshing', 'is-pulling');
+      }
+    }
+
+    function onCancel() {
+      active = false;
+      triggered = false;
+      if (ptrIndicator && !refreshing) ptrIndicator.classList.remove('is-pulling');
+    }
+
+    target.addEventListener('touchstart', onStart, { passive: true });
+    target.addEventListener('touchmove', onMove, { passive: true });
+    target.addEventListener('touchend', onEnd, { passive: true });
+    target.addEventListener('touchcancel', onCancel, { passive: true });
+
+    return function detach() {
+      target.removeEventListener('touchstart', onStart);
+      target.removeEventListener('touchmove', onMove);
+      target.removeEventListener('touchend', onEnd);
+      target.removeEventListener('touchcancel', onCancel);
+    };
+  }
+
+  window.WaghorMicroUX = {
+    copyWithFeedback: copyWithFeedback,
+    withLoading: withLoading,
+    bindInlineValidation: bindInlineValidation,
+    showUndoToast: showUndoToast,
+    flushPendingUndo: flushPendingUndo,
+    attachPullToRefresh: attachPullToRefresh
+  };
+})();
+</script>
 </head>
 <body>
 <div id="wg-splash-overlay" class="noprint" role="presentation" aria-hidden="true">
@@ -1449,7 +1932,7 @@ body.anim-paused #startSwim .rays,body.anim-paused #startSwim .sbub,body.anim-pa
 <div class="bubbles" id="bubbles"></div>
 <div class="bgwave" aria-hidden="true"></div>
 <button class="lang-btn noprint" id="langBtn" onclick="toggleLang()" aria-label="Switch Language">🇹🇭 TH / 🇬🇧 EN</button>
-<button class="snd noprint" id="sndBtn" onclick="toggleSnd();syncSndNoteLang()"></button>
+<button class="snd noprint" id="sndBtn" role="switch" aria-checked="true" onclick="toggleSnd();syncSndNoteLang()"></button>
 <div class="wrap">
 
 <!-- ===== หน้าแผนที่พาสปอร์ต 7 ด่าน ===== -->
@@ -2169,8 +2652,11 @@ function toggleSnd(){
   if(SND){_primeEarshot();waves();sfx.pop()}else{_stopAmbience()}
 }
 function updSnd(){
-  document.getElementById('sndBtn').textContent=SND?'🔊':'🔇';
-  document.getElementById('sndBtn').setAttribute('aria-label',SND?'ปิดเสียง':'เปิดเสียง');
+  const sb=document.getElementById('sndBtn');
+  if(!sb)return;
+  sb.textContent=SND?'🔊':'🔇';
+  sb.setAttribute('aria-label',SND?'ปิดเสียง':'เปิดเสียง');
+  sb.setAttribute('aria-checked',SND?'true':'false');
   document.getElementById('sndNote').textContent=SND?'🔊 เกมนี้มีเสียงประกอบ · แตะปุ่มลำโพงมุมขวาบนเพื่อปิดเสียง':'🔇 ปิดเสียงอยู่ · แตะปุ่มลำโพงมุมขวาบนเพื่อเปิดเสียง';
 }
 const fx={
@@ -2307,7 +2793,10 @@ updSnd();
 function syncSndNoteLang(){
   const n=document.getElementById('sndNote');
   const sb=document.getElementById('sndBtn');
-  if(sb) sb.setAttribute('aria-label',LANG==='en'?(SND?'Mute sound':'Unmute sound'):(SND?'ปิดเสียง':'เปิดเสียง'));
+  if(sb){
+    sb.setAttribute('aria-label',LANG==='en'?(SND?'Mute sound':'Unmute sound'):(SND?'ปิดเสียง':'เปิดเสียง'));
+    sb.setAttribute('aria-checked',SND?'true':'false');
+  }
   if(!n)return;
   if(LANG==='en'){
     n.textContent=SND?'🔊 Sound: On (Tap 🔊 top-right to mute)':'🔇 Sound: Off (Tap 🔇 top-right to unmute)';
@@ -2593,10 +3082,10 @@ function renderStart(){
   if(typeof renderInAppModal==='function') renderInAppModal();
 }
 function enterApp(){sfx.tap();if(!S.sessionStarted){ensurePlaySessionId();S.sessionStarted=true;save();trackPlaySession('start',0);}go('viewMap');askName()}
-function askName(){if(!S.name)document.getElementById('nameModal').classList.add('show')}
+function askName(){if(!S.name){if(window._nmNameVal)window._nmNameVal.reset();document.getElementById('nameModal').classList.add('show')}}
 function saveName(){
   const n=document.getElementById('nmName').value.trim();
-  if(!n)return toast(L('กรุณาใส่ชื่อก่อนนะ','Please enter your name first'));
+  if(!n){if(window._nmNameVal)window._nmNameVal.validateNow();return toast(L('กรุณาใส่ชื่อก่อนนะ','Please enter your name first'))}
   S.name=n;if(!S.sessionStarted){ensurePlaySessionId();S.sessionStarted=true;}save();trackPlaySession('name',0);document.getElementById('nameModal').classList.remove('show');renderMap();renderStart();
 }
 
@@ -2620,6 +3109,7 @@ function openUnlock(id){
   const stEl=document.getElementById('qrScanStatus'); if(stEl) stEl.textContent='';
   const inp=document.getElementById('ulCode');
   if(inp){ inp.value=''; }
+  if(window._ulCodeVal) window._ulCodeVal.reset();
   wakaReset();
   document.getElementById('unlockModal').classList.add('show');
   /* Do not auto-focus backup PIN on mobile so QR scan stays primary */
@@ -2627,6 +3117,7 @@ function openUnlock(id){
 
 function closeModal(){
   stopQrScanner();
+  if(window._ulCodeVal) window._ulCodeVal.reset();
   document.getElementById('unlockModal').classList.remove('show');
 }
 
@@ -5972,6 +6463,14 @@ window.addEventListener('beforeunload',e=>{
   }
 });
 document.getElementById('ulCode').addEventListener('keydown',e=>{if(e.key==='Enter')tryUnlock()});
+(function(){
+  if(window.WaghorMicroUX&&typeof window.WaghorMicroUX.bindInlineValidation==='function'){
+    const nmEl=document.getElementById('nmName');
+    if(nmEl) window._nmNameVal=window.WaghorMicroUX.bindInlineValidation(nmEl,v=>String(v||'').trim().length>0||L('กรุณาใส่ชื่อผู้เล่นก่อนเริ่มผจญภัย','Please enter your name first'));
+    const ulEl=document.getElementById('ulCode');
+    if(ulEl) window._ulCodeVal=window.WaghorMicroUX.bindInlineValidation(ulEl,v=>/^\d{4}$/.test(String(v||'').trim())||L('กรุณากรอกรหัสตัวเลข 4 หลัก','Please enter a 4-digit numeric code'));
+  }
+})();
 
 (function(){
   /* ตรวจว่าเปิดนอกเบราว์เซอร์หลักหรือไม่ — เตือนเฉพาะเมื่อเจอหลักฐานจริง

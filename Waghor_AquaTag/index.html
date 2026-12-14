@@ -1422,6 +1422,669 @@
   </style>
   <link rel="stylesheet" href="../shared/splash/waghor_splash.css" />
   <script src="../shared/splash/waghor_splash.js"></script>
+  <style id="waghor-micro-ux-css">
+    .wmi-btn-loading {
+      position: relative;
+      pointer-events: none;
+      opacity: 0.78;
+    }
+    .wmi-btn-loading[aria-busy="true"] {
+      cursor: progress;
+    }
+    .wmi-btn-loading::after {
+      content: "";
+      display: inline-block;
+      width: 0.95em;
+      height: 0.95em;
+      margin-left: 8px;
+      vertical-align: -0.15em;
+      border: 2px solid currentColor;
+      border-right-color: transparent;
+      border-radius: 999px;
+      animation: wmi-spin 0.68s linear infinite;
+    }
+    @keyframes wmi-spin {
+      to { transform: rotate(360deg); }
+    }
+    .wmi-copied {
+      background-color: #059669 !important;
+      border-color: #059669 !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.28) !important;
+    }
+    @keyframes wmi-pop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+    .wmi-pop {
+      animation: wmi-pop 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .wmi-invalid {
+      border-color: #DC2626 !important;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.16) !important;
+    }
+    .wmi-field-err {
+      color: #DC2626;
+      font-size: 12px;
+      font-weight: 600;
+      margin-top: 4px;
+      line-height: 1.35;
+      display: block;
+    }
+    .wmi-field-err[hidden],
+    .wmi-field-err:empty {
+      display: none;
+    }
+    .wmi-toast-stack {
+      position: fixed;
+      left: 50%;
+      bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%);
+      z-index: 2147482000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      width: min(92vw, 440px);
+      pointer-events: none;
+    }
+    .wmi-toast {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px 14px;
+      border-radius: 14px;
+      background: #0F172A;
+      color: #F8FAFC;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      box-shadow: 0 14px 32px rgba(2, 8, 23, 0.42);
+      font-size: 13.5px;
+      line-height: 1.4;
+      pointer-events: auto;
+    }
+    .wmi-toast-msg {
+      flex: 1;
+      min-width: 0;
+      font-weight: 500;
+    }
+    .wmi-toast-undo {
+      flex-shrink: 0;
+      min-height: 36px;
+      padding: 4px 12px;
+      border: 0;
+      border-radius: 8px;
+      background: #38BDF8;
+      color: #0B1F3A;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: pan-x pan-y;
+    }
+    .wmi-toast-undo:hover {
+      background: #7DD3FC;
+    }
+    .wmi-toast-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      background: #38BDF8;
+      transform-origin: left;
+      transform: scaleX(1);
+      transition: transform linear;
+    }
+    .wmi-ptr-indicator {
+      position: fixed;
+      top: calc(10px + env(safe-area-inset-top, 0px));
+      left: 50%;
+      transform: translate(-50%, -120%);
+      z-index: 2147481000;
+      pointer-events: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: #0F172A;
+      color: #F8FAFC;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      box-shadow: 0 8px 24px rgba(2, 8, 23, 0.28);
+      font-size: 12.5px;
+      font-weight: 600;
+      opacity: 0;
+      transition: transform 160ms ease, opacity 160ms ease;
+    }
+    .wmi-ptr-indicator.is-pulling,
+    .wmi-ptr-indicator.is-refreshing {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+    .wmi-ptr-spinner {
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      border: 2px solid rgba(248, 250, 252, 0.35);
+      border-top-color: #38BDF8;
+      flex-shrink: 0;
+    }
+    .wmi-ptr-indicator.is-refreshing .wmi-ptr-spinner {
+      animation: wmi-spin 0.68s linear infinite;
+    }
+    [role="switch"] {
+      cursor: pointer;
+      touch-action: pan-x pan-y;
+    }
+    :where([role="switch"]):focus-visible {
+      outline: 2.5px solid #38BDF8;
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .wmi-btn-loading::after {
+        animation: none;
+        border-right-color: currentColor;
+        opacity: 0.7;
+      }
+      .wmi-pop {
+        animation: none;
+      }
+      .wmi-ptr-indicator.is-refreshing .wmi-ptr-spinner {
+        animation: none;
+      }
+    }
+  </style>
+  <script id="waghor-micro-ux-js">
+    (function () {
+      "use strict";
+      if (window.WaghorMicroUX) return;
+
+      const copyStates = new WeakMap();
+      let pendingUndo = null;
+      let pagehideBound = false;
+      let toastStackEl = null;
+
+      function cloneNodesFragment(el) {
+        const frag = document.createDocumentFragment();
+        const nodes = el.childNodes;
+        for (let i = 0; i < nodes.length; i++) {
+          frag.appendChild(nodes[i].cloneNode(true));
+        }
+        return frag;
+      }
+
+      function restoreNodesFromFragment(el, frag) {
+        if (!el || !frag) return;
+        while (el.firstChild) el.removeChild(el.firstChild);
+        el.appendChild(frag.cloneNode(true));
+      }
+
+      async function writeClipboard(text) {
+        if (typeof navigator !== "undefined" && navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          try {
+            await navigator.clipboard.writeText(text);
+            return true;
+          } catch (_) {
+            // Fallback below
+          }
+        }
+        try {
+          if (!document.body) return false;
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.left = "-9999px";
+          ta.style.top = "0";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          const ok = typeof document.execCommand === "function" ? Boolean(document.execCommand("copy")) : false;
+          ta.remove();
+          return ok;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      async function copyWithFeedback(btnOrText, textOrBtn, opts) {
+        let btnEl = null;
+        let text = "";
+        const options = opts || {};
+
+        if (btnOrText && typeof btnOrText === "object" && btnOrText.nodeType === 1) {
+          btnEl = btnOrText;
+          text = textOrBtn == null ? "" : String(textOrBtn);
+        } else if (btnOrText == null && typeof textOrBtn === "string") {
+          btnEl = null;
+          text = textOrBtn;
+        } else {
+          text = btnOrText == null ? "" : String(btnOrText);
+          if (textOrBtn && typeof textOrBtn === "object" && textOrBtn.nodeType === 1) {
+            btnEl = textOrBtn;
+          }
+        }
+
+        const label = options.label || "✓ คัดลอกแล้ว!";
+        const duration = typeof options.duration === "number" && options.duration > 0 ? options.duration : 2000;
+        const ok = await writeClipboard(text);
+
+        if (ok) {
+          if (btnEl) {
+            let st = copyStates.get(btnEl);
+            if (st && st.timer) {
+              clearTimeout(st.timer);
+            } else {
+              st = { frag: cloneNodesFragment(btnEl), timer: null };
+              copyStates.set(btnEl, st);
+            }
+            btnEl.textContent = label;
+            btnEl.classList.add("wmi-copied");
+            st.timer = setTimeout(() => {
+              const cur = copyStates.get(btnEl);
+              if (!cur) return;
+              restoreNodesFromFragment(btnEl, cur.frag);
+              btnEl.classList.remove("wmi-copied");
+              copyStates.delete(btnEl);
+            }, duration);
+          }
+          if (typeof options.onSuccess === "function") options.onSuccess();
+        } else if (typeof options.onError === "function") {
+          options.onError();
+        }
+        return ok;
+      }
+
+      async function withLoading(btn, asyncFn, opts) {
+        const options = opts || {};
+        if (btn && (btn.disabled || btn.getAttribute("aria-busy") === "true")) {
+          return undefined;
+        }
+        let frag = null;
+        if (btn) {
+          btn.disabled = true;
+          btn.setAttribute("aria-busy", "true");
+          btn.classList.add("wmi-btn-loading");
+          if (options.loadingText) {
+            frag = cloneNodesFragment(btn);
+            btn.textContent = String(options.loadingText);
+          }
+        }
+        try {
+          return await Promise.resolve().then(() => asyncFn());
+        } finally {
+          if (btn) {
+            btn.disabled = false;
+            btn.removeAttribute("aria-busy");
+            btn.classList.remove("wmi-btn-loading");
+            if (frag) {
+              restoreNodesFromFragment(btn, frag);
+            }
+          }
+        }
+      }
+
+      function bindInlineValidation(inputEl, validateFn, opts) {
+        if (!inputEl) {
+          return { validateNow: () => true, clear: () => {}, reset: () => {} };
+        }
+        const options = opts || {};
+        const targetEl = options.targetEl || inputEl;
+        let errorEl = options.errorEl || null;
+        if (!errorEl) {
+          errorEl = document.createElement("span");
+          errorEl.className = "wmi-field-err";
+          errorEl.setAttribute("role", "alert");
+          errorEl.hidden = true;
+          if (targetEl.parentNode) {
+            targetEl.parentNode.insertBefore(errorEl, targetEl.nextSibling);
+          }
+        }
+
+        let touched = false;
+        const getVal = () => {
+          if (typeof options.getValue === "function") return options.getValue();
+          return inputEl.value != null ? String(inputEl.value) : "";
+        };
+
+        const clearUI = () => {
+          targetEl.classList.remove("wmi-invalid");
+          inputEl.removeAttribute("aria-invalid");
+          if (errorEl) {
+            errorEl.textContent = "";
+            errorEl.hidden = true;
+          }
+        };
+
+        const runValidation = () => {
+          const res = validateFn(getVal(), inputEl);
+          const isValid = res === true || res === "" || res === null || res === undefined;
+          if (isValid) {
+            clearUI();
+            return true;
+          }
+          const msg = (typeof res === "string" && res.trim())
+            ? res
+            : (options.defaultMsg || "กรุณาตรวจสอบข้อมูลให้ถูกต้อง");
+          targetEl.classList.add("wmi-invalid");
+          inputEl.setAttribute("aria-invalid", "true");
+          if (errorEl) {
+            errorEl.textContent = msg;
+            errorEl.hidden = false;
+          }
+          return false;
+        };
+
+        const isFormControl = /^(INPUT|SELECT|TEXTAREA)$/.test(inputEl.tagName);
+        if (isFormControl) {
+          inputEl.addEventListener("blur", () => {
+            touched = true;
+            runValidation();
+          });
+        } else {
+          inputEl.addEventListener("focusout", (e) => {
+            if (e.relatedTarget && inputEl.contains(e.relatedTarget)) return;
+            touched = true;
+            runValidation();
+          });
+        }
+
+        const onLiveEdit = () => {
+          if (touched || targetEl.classList.contains("wmi-invalid")) {
+            runValidation();
+          }
+        };
+        inputEl.addEventListener("input", onLiveEdit);
+        inputEl.addEventListener("change", onLiveEdit);
+
+        return {
+          validateNow() {
+            touched = true;
+            return runValidation();
+          },
+          clear: clearUI,
+          reset() {
+            touched = false;
+            clearUI();
+          }
+        };
+      }
+
+      function ensureToastStack() {
+        if (!document.body) return null;
+        if (!toastStackEl || !toastStackEl.isConnected) {
+          toastStackEl = document.createElement("div");
+          toastStackEl.className = "wmi-toast-stack";
+          toastStackEl.setAttribute("aria-live", "polite");
+          document.body.appendChild(toastStackEl);
+        }
+        return toastStackEl;
+      }
+
+      function flushPendingUndo() {
+        if (!pendingUndo || pendingUndo.settled) return Promise.resolve();
+        const rec = pendingUndo;
+        rec.settled = true;
+        pendingUndo = null;
+        clearTimeout(rec.timer);
+        if (rec.toastEl && rec.toastEl.parentNode) {
+          rec.toastEl.parentNode.removeChild(rec.toastEl);
+        }
+        return Promise.resolve().then(() => (typeof rec.commitFn === "function" ? rec.commitFn() : undefined));
+      }
+
+      function showUndoToast(message, onCommit, onUndo, opts) {
+        flushPendingUndo();
+        const options = opts || {};
+        const duration = typeof options.duration === "number" && options.duration > 0 ? options.duration : 5000;
+        const undoLabel = options.undoLabel || "ยกเลิก";
+
+        if (!pagehideBound) {
+          pagehideBound = true;
+          window.addEventListener("pagehide", () => {
+            flushPendingUndo();
+          });
+        }
+
+        const stack = ensureToastStack();
+        const toastEl = document.createElement("div");
+        toastEl.className = "wmi-toast";
+        toastEl.setAttribute("role", "status");
+
+        const msgEl = document.createElement("span");
+        msgEl.className = "wmi-toast-msg";
+        msgEl.textContent = String(message || "");
+
+        const undoBtn = document.createElement("button");
+        undoBtn.type = "button";
+        undoBtn.className = "wmi-toast-undo";
+        undoBtn.textContent = undoLabel;
+
+        const barEl = document.createElement("span");
+        barEl.className = "wmi-toast-bar";
+        barEl.style.transitionDuration = duration + "ms";
+
+        toastEl.appendChild(msgEl);
+        toastEl.appendChild(undoBtn);
+        toastEl.appendChild(barEl);
+        if (stack) stack.appendChild(toastEl);
+
+        const rec = {
+          timer: null,
+          toastEl,
+          commitFn: onCommit,
+          settled: false
+        };
+        pendingUndo = rec;
+
+        const cleanupToast = () => {
+          if (toastEl.parentNode) toastEl.parentNode.removeChild(toastEl);
+        };
+
+        const cancel = () => {
+          if (rec.settled) return;
+          rec.settled = true;
+          if (pendingUndo === rec) pendingUndo = null;
+          clearTimeout(rec.timer);
+          cleanupToast();
+          if (typeof onUndo === "function") onUndo();
+        };
+
+        const commitNow = () => {
+          if (rec.settled) return Promise.resolve();
+          rec.settled = true;
+          if (pendingUndo === rec) pendingUndo = null;
+          clearTimeout(rec.timer);
+          cleanupToast();
+          return Promise.resolve().then(() => (typeof onCommit === "function" ? onCommit() : undefined));
+        };
+
+        undoBtn.addEventListener("click", cancel);
+        rec.timer = setTimeout(() => {
+          commitNow();
+        }, duration);
+
+        const raf = typeof requestAnimationFrame === "function" ? requestAnimationFrame : (fn) => setTimeout(fn, 16);
+        raf(() => {
+          raf(() => {
+            barEl.style.transform = "scaleX(0)";
+          });
+        });
+
+        return { cancel, commitNow };
+      }
+
+      function attachPullToRefresh(containerOrOpts, onRefresh) {
+        let container = null;
+        let shouldIgnore = null;
+        let refreshFn = onRefresh;
+
+        if (typeof containerOrOpts === "function") {
+          refreshFn = containerOrOpts;
+        } else if (containerOrOpts && containerOrOpts.nodeType === 1) {
+          container = containerOrOpts;
+        } else if (containerOrOpts && typeof containerOrOpts === "object") {
+          container = containerOrOpts.container || null;
+          shouldIgnore = containerOrOpts.shouldIgnore || null;
+        }
+        if (typeof refreshFn !== "function") return () => {};
+
+        let indicatorEl = null;
+        let labelEl = null;
+        const ensureIndicator = () => {
+          if (!document.body) return null;
+          if (!indicatorEl || !indicatorEl.isConnected) {
+            indicatorEl = document.createElement("div");
+            indicatorEl.className = "wmi-ptr-indicator";
+            indicatorEl.setAttribute("aria-live", "polite");
+            const spin = document.createElement("span");
+            spin.className = "wmi-ptr-spinner";
+            labelEl = document.createElement("span");
+            labelEl.textContent = "ดึงลงเพื่อรีเฟรช";
+            indicatorEl.appendChild(spin);
+            indicatorEl.appendChild(labelEl);
+            document.body.appendChild(indicatorEl);
+          }
+          return indicatorEl;
+        };
+
+        const excludeSelector = [
+          "[data-no-ptr]",
+          "#wg-eb-wrap",
+          "#wg-eb-hit",
+          "#waghor-pwa-hub-back",
+          ".modal-backdrop.open",
+          ".modal-backdrop.is-open",
+          ".modal.show",
+          ".tank-sheet-backdrop.is-open",
+          ".mort-modal-backdrop.is-open",
+          "input",
+          "textarea",
+          "select",
+          "canvas",
+          ".aq-map-viewport",
+          ".map-viewport"
+        ].join(", ");
+
+        const isModalOpen = () => Boolean(
+          document.querySelector(".modal-backdrop.open, .modal-backdrop.is-open, .modal.show, .tank-sheet-backdrop.is-open, .mort-modal-backdrop.is-open")
+        );
+
+        let tracking = false;
+        let refreshing = false;
+        let ready = false;
+        let startX = 0;
+        let startY = 0;
+
+        const resetVisual = () => {
+          if (indicatorEl) {
+            indicatorEl.classList.remove("is-pulling", "is-refreshing");
+          }
+          ready = false;
+        };
+
+        const targetNode = container || document;
+
+        const onTouchStart = (e) => {
+          if (refreshing || !e.touches || e.touches.length !== 1) return;
+          const winY = window.scrollY || document.documentElement.scrollTop || 0;
+          const contY = container ? (container.scrollTop || 0) : 0;
+          if (winY > 2 || contY > 0) return;
+
+          const touch = e.touches[0];
+          if (touch.clientX < 28) return;
+          if (isModalOpen()) return;
+
+          const tgt = e.target && e.target.nodeType === 1 ? e.target : null;
+          if (tgt) {
+            if (tgt.closest(excludeSelector)) return;
+            const ariaModal = tgt.closest("[aria-modal='true']");
+            if (ariaModal && !ariaModal.classList.contains("hidden") && !ariaModal.hasAttribute("hidden")) return;
+          }
+          if (typeof shouldIgnore === "function" && shouldIgnore(e)) return;
+
+          tracking = true;
+          ready = false;
+          startX = touch.clientX;
+          startY = touch.clientY;
+        };
+
+        const onTouchMove = (e) => {
+          if (!tracking || refreshing || !e.touches || e.touches.length !== 1) return;
+          const touch = e.touches[0];
+          const dx = touch.clientX - startX;
+          const dy = touch.clientY - startY;
+
+          if (dy <= 0 || dy <= Math.abs(dx) * 1.25) {
+            if (Math.abs(dx) > 10 || dy < -8) {
+              tracking = false;
+              resetVisual();
+            }
+            return;
+          }
+          if (dy > 18) {
+            const el = ensureIndicator();
+            if (el) {
+              el.classList.add("is-pulling");
+              el.classList.remove("is-refreshing");
+              ready = dy >= 72;
+              if (labelEl) labelEl.textContent = ready ? "ปล่อยเพื่อรีเฟรช" : "ดึงลงเพื่อรีเฟรช";
+            }
+          }
+        };
+
+        const onTouchEnd = async () => {
+          if (!tracking) return;
+          tracking = false;
+          if (!ready || refreshing) {
+            resetVisual();
+            return;
+          }
+          refreshing = true;
+          ready = false;
+          const el = ensureIndicator();
+          if (el) {
+            el.classList.remove("is-pulling");
+            el.classList.add("is-refreshing");
+            if (labelEl) labelEl.textContent = "กำลังซิงก์ข้อมูล...";
+          }
+          try {
+            await Promise.resolve(refreshFn());
+          } finally {
+            refreshing = false;
+            resetVisual();
+          }
+        };
+
+        targetNode.addEventListener("touchstart", onTouchStart, { passive: true });
+        targetNode.addEventListener("touchmove", onTouchMove, { passive: true });
+        targetNode.addEventListener("touchend", onTouchEnd, { passive: true });
+        targetNode.addEventListener("touchcancel", onTouchEnd, { passive: true });
+
+        return () => {
+          targetNode.removeEventListener("touchstart", onTouchStart);
+          targetNode.removeEventListener("touchmove", onTouchMove);
+          targetNode.removeEventListener("touchend", onTouchEnd);
+          targetNode.removeEventListener("touchcancel", onTouchEnd);
+        };
+      }
+
+      window.WaghorMicroUX = {
+        copyWithFeedback,
+        withLoading,
+        bindInlineValidation,
+        showUndoToast,
+        flushPendingUndo,
+        attachPullToRefresh
+      };
+    })();
+  </script>
 <style id="waghor-no-zoom-css">*,*::before,*::after{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y;}html,body{touch-action:pan-x pan-y!important;-ms-touch-action:pan-x pan-y!important;}@supports (-webkit-touch-callout:none){input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:max(16px,1em)!important;}}</style><script id="waghor-no-zoom-js">(function(){var o={passive:false,capture:true};var p=function(e){if(e.cancelable!==false)e.preventDefault();};var t=function(e){if((e.touches&&e.touches.length>1)||(typeof e.scale==="number"&&e.scale!==1)){if(e.cancelable!==false)e.preventDefault();}};["gesturestart","gesturechange","gestureend"].forEach(function(ev){document.addEventListener(ev,p,o);window.addEventListener(ev,p,o);});document.addEventListener("touchstart",t,o);document.addEventListener("touchmove",t,o);})();</script>
 </head>
 <body>
@@ -4109,6 +4772,10 @@
       document.getElementById('fDescCmp').value = sign.desc_compact || '';
       document.getElementById('fNotes').value = sign.notes || '';
       document.getElementById('fPhotoCredit').value = sign.photo_credit || '';
+      if (window._aquaTagValidators) {
+        if (window._aquaTagValidators.fThaiName) window._aquaTagValidators.fThaiName.reset();
+        if (window._aquaTagValidators.fSciName) window._aquaTagValidators.fSciName.reset();
+      }
 
       const z = Number(sign.photo_zoom) || 1;
       const px = Number(sign.photo_pan_x) || 0;
@@ -4320,7 +4987,6 @@
       const bar = document.getElementById('batchProgressBar');
       const fill = document.getElementById('batchProgressFill');
       const txt = document.getElementById('batchProgressText');
-      btn.disabled = true;
       bar.classList.add('show');
 
       try {
@@ -4358,7 +5024,6 @@
       } catch (err) {
         showToast('Batch Export ไม่สำเร็จ: ' + err.message, 'error');
       } finally {
-        btn.disabled = false;
         bar.classList.remove('show');
         fill.style.width = '0%';
         txt.textContent = '';
@@ -4408,6 +5073,10 @@
 
       document.getElementById('tankSelect').addEventListener('change', async e => {
         state.activeTankId = e.target.value;
+        if (window._aquaTagValidators) {
+          if (window._aquaTagValidators.widthCmInput) window._aquaTagValidators.widthCmInput.reset();
+          if (window._aquaTagValidators.heightCmInput) window._aquaTagValidators.heightCmInput.reset();
+        }
         ensureActiveSignInTank();
         const s = getActiveSign();
         if (s) await ensureSignImageLoaded(s);
@@ -4448,8 +5117,33 @@
           saveLocalState();
           renderTankControls();
           renderPreview();
+          if (window._aquaTagValidators) {
+            if (window._aquaTagValidators.widthCmInput) window._aquaTagValidators.widthCmInput.reset();
+            if (window._aquaTagValidators.heightCmInput) window._aquaTagValidators.heightCmInput.reset();
+          }
         });
       });
+
+      if (window.WaghorMicroUX && typeof window.WaghorMicroUX.bindInlineValidation === 'function') {
+        window._aquaTagValidators = {
+          widthCmInput: window.WaghorMicroUX.bindInlineValidation(
+            document.getElementById('widthCmInput'),
+            val => (val !== '' && Number(val) > 0) || 'กรุณาระบุความกว้างจอมากกว่า 0 cm'
+          ),
+          heightCmInput: window.WaghorMicroUX.bindInlineValidation(
+            document.getElementById('heightCmInput'),
+            val => (val !== '' && Number(val) > 0) || 'กรุณาระบุความสูงจอมากกว่า 0 cm'
+          ),
+          fThaiName: window.WaghorMicroUX.bindInlineValidation(
+            document.getElementById('fThaiName'),
+            val => (val.trim().length > 0) || 'กรุณาระบุชื่อสามัญภาษาไทย'
+          ),
+          fSciName: window.WaghorMicroUX.bindInlineValidation(
+            document.getElementById('fSciName'),
+            val => (val.trim().length > 0) || 'กรุณาระบุชื่อวิทยาศาสตร์'
+          )
+        };
+      }
 
       document.getElementById('btnSaveTankProfile').addEventListener('click', async () => {
         const tank = getActiveTank();
@@ -4967,7 +5661,7 @@
         }
       });
 
-      document.getElementById('btnRunAiDraft').addEventListener('click', async () => {
+      document.getElementById('btnRunAiDraft').addEventListener('click', async (e) => {
         const sign = getActiveSign();
         const statusBox = document.getElementById('aiStatusBox');
         const setAiStatus = (msg, bg, fg) => {
@@ -4994,58 +5688,55 @@
           return;
         }
         inputEl.value = query;
-        const btn = document.getElementById('btnRunAiDraft');
-        const origLabel = btn.textContent;
-        btn.disabled = true;
-        btn.textContent = 'กำลังให้ AI ร่างข้อมูล...';
-        let aiElapsedSec = 0;
-        setAiStatus('กำลังส่งข้อมูลให้ Gemini AI ตรวจสอบทางวิชาการ (ปกติ 5-15 วินาที)...', '#EFF6FF', '#1E40AF');
-        const aiElapsedTimer = setInterval(() => {
-          aiElapsedSec += 1;
-          setAiStatus(`กำลังส่งข้อมูลให้ Gemini AI ตรวจสอบทางวิชาการ (${aiElapsedSec} วินาที)...`, '#EFF6FF', '#1E40AF');
-        }, 1000);
-        showToast('กำลังให้ Gemini AI ตรวจสอบข้อมูลวิชาการ...');
-        try {
-          const res = await callGas('aiDraftSpecies', { query, imageBase64: state.aiPhotoBase64 }, 75000);
-          const d = res.draft || {};
-          Object.assign(sign, {
-            thai_name: d.thai_name || sign.thai_name,
-            eng_name: d.eng_name || sign.eng_name,
-            sci_name: d.sci_name || sign.sci_name,
-            habitat: d.habitat || sign.habitat,
-            diet: d.diet || sign.diet,
-            size: d.size || sign.size,
-            iucn: d.iucn || sign.iucn,
-            desc_standard: d.desc_standard || sign.desc_standard,
-            desc_compact: d.desc_compact || sign.desc_compact,
-            notes: d.notes || ''
-          });
-          if (d.suggested_ecosystem && ECOSYSTEMS[d.suggested_ecosystem]) {
-            sign.ecosystem_override = d.suggested_ecosystem;
+        const btn = e.currentTarget || document.getElementById('btnRunAiDraft');
+        await window.WaghorMicroUX.withLoading(btn, async () => {
+          let aiElapsedSec = 0;
+          setAiStatus('กำลังส่งข้อมูลให้ Gemini AI ตรวจสอบทางวิชาการ (ปกติ 5-15 วินาที)...', '#EFF6FF', '#1E40AF');
+          const aiElapsedTimer = setInterval(() => {
+            aiElapsedSec += 1;
+            setAiStatus(`กำลังส่งข้อมูลให้ Gemini AI ตรวจสอบทางวิชาการ (${aiElapsedSec} วินาที)...`, '#EFF6FF', '#1E40AF');
+          }, 1000);
+          showToast('กำลังให้ Gemini AI ตรวจสอบข้อมูลวิชาการ...');
+          try {
+            const res = await callGas('aiDraftSpecies', { query, imageBase64: state.aiPhotoBase64 }, 75000);
+            const d = res.draft || {};
+            Object.assign(sign, {
+              thai_name: d.thai_name || sign.thai_name,
+              eng_name: d.eng_name || sign.eng_name,
+              sci_name: d.sci_name || sign.sci_name,
+              habitat: d.habitat || sign.habitat,
+              diet: d.diet || sign.diet,
+              size: d.size || sign.size,
+              iucn: d.iucn || sign.iucn,
+              desc_standard: d.desc_standard || sign.desc_standard,
+              desc_compact: d.desc_compact || sign.desc_compact,
+              notes: d.notes || ''
+            });
+            if (d.suggested_ecosystem && ECOSYSTEMS[d.suggested_ecosystem]) {
+              sign.ecosystem_override = d.suggested_ecosystem;
+            }
+            state.aiPhotoBase64 = '';
+            saveLocalState();
+            renderAll();
+            setAiStatus('ร่างข้อมูล "' + (sign.thai_name || query) + '" ลงในป้ายเรียบร้อยแล้ว', '#ECFDF5', '#065F46');
+            showToast('AI ร่างข้อมูลป้ายเสร็จเรียบร้อย', 'success');
+          } catch (err) {
+            const msg = err && err.message ? err.message : 'เกิดข้อผิดพลาด';
+            if (/timeout|นานเกินกำหนด/i.test(msg)) {
+              statusBox.style.display = 'block';
+              statusBox.style.background = '#FFF1F2';
+              statusBox.style.color = '#9F1239';
+              statusBox.innerHTML = '❌ ' + escapeHtml(msg) + ' <button type="button" class="btn btn-outline btn-sm" id="btnRetryAiDraft" style="margin-left:8px;">ลองใหม่อีกครั้ง</button>';
+              const retryBtn = document.getElementById('btnRetryAiDraft');
+              if (retryBtn) retryBtn.addEventListener('click', () => btn.click());
+            } else {
+              setAiStatus('❌ ' + msg, '#FFF1F2', '#9F1239');
+            }
+            showToast('AI ไม่สามารถร่างข้อมูลได้: ' + msg, 'error');
+          } finally {
+            clearInterval(aiElapsedTimer);
           }
-          state.aiPhotoBase64 = '';
-          saveLocalState();
-          renderAll();
-          setAiStatus('ร่างข้อมูล "' + (sign.thai_name || query) + '" ลงในป้ายเรียบร้อยแล้ว', '#ECFDF5', '#065F46');
-          showToast('AI ร่างข้อมูลป้ายเสร็จเรียบร้อย', 'success');
-        } catch (err) {
-          const msg = err && err.message ? err.message : 'เกิดข้อผิดพลาด';
-          if (/timeout|นานเกินกำหนด/i.test(msg)) {
-            statusBox.style.display = 'block';
-            statusBox.style.background = '#FFF1F2';
-            statusBox.style.color = '#9F1239';
-            statusBox.innerHTML = '❌ ' + escapeHtml(msg) + ' <button type="button" class="btn btn-outline btn-sm" id="btnRetryAiDraft" style="margin-left:8px;">ลองใหม่อีกครั้ง</button>';
-            const retryBtn = document.getElementById('btnRetryAiDraft');
-            if (retryBtn) retryBtn.addEventListener('click', () => btn.click());
-          } else {
-            setAiStatus('❌ ' + msg, '#FFF1F2', '#9F1239');
-          }
-          showToast('AI ไม่สามารถร่างข้อมูลได้: ' + msg, 'error');
-        } finally {
-          clearInterval(aiElapsedTimer);
-          btn.disabled = false;
-          btn.textContent = origLabel;
-        }
+        }, { loadingText: 'กำลังให้ AI ร่างข้อมูล...' });
       });
 
       // Unified Smart Paste (Single Box in Tab 1 + Deduped Toast)
@@ -5137,8 +5828,8 @@
       });
 
       // Single Export & Fullscreen
-      document.getElementById('btnExportPng').addEventListener('click', () => exportSingleImage('png'));
-      document.getElementById('btnExportJpg').addEventListener('click', () => exportSingleImage('jpg'));
+      document.getElementById('btnExportPng').addEventListener('click', (e) => window.WaghorMicroUX.withLoading(e.currentTarget, () => exportSingleImage('png')));
+      document.getElementById('btnExportJpg').addEventListener('click', (e) => window.WaghorMicroUX.withLoading(e.currentTarget, () => exportSingleImage('jpg')));
       const stageWrapEl = document.getElementById('signStageWrap');
       const exitCssFs = () => {
         stageWrapEl.classList.remove('css-fullscreen');
@@ -5220,24 +5911,11 @@
         refreshCanvaModal();
       });
 
-      document.getElementById('btnCopyCanvaText').addEventListener('click', async () => {
+      document.getElementById('btnCopyCanvaText').addEventListener('click', async (e) => {
         const txt = document.getElementById('canvaPreviewPre').textContent;
-        try {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            await navigator.clipboard.writeText(txt);
-          } else {
-            throw new Error('fallback');
-          }
-          showToast('คัดลอกข้อความลงคลิปบอร์ดแล้ว พร้อมวางใน Canva', 'success');
-        } catch (e) {
-          const ta = document.createElement('textarea');
-          ta.value = txt;
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand('copy');
-          ta.remove();
-          showToast('คัดลอกข้อความลงคลิปบอร์ดแล้ว พร้อมวางใน Canva', 'success');
-        }
+        const ok = await window.WaghorMicroUX.copyWithFeedback(e.currentTarget, txt, { label: '✓ คัดลอกแล้ว!', duration: 2000 });
+        if (ok) showToast('คัดลอกข้อความลงคลิปบอร์ดแล้ว พร้อมวางใน Canva', 'success');
+        else showToast('ไม่สามารถคัดลอกข้อความได้', 'error');
       });
 
       // Batch Modal
@@ -5266,7 +5944,7 @@
         renderBatchList();
       });
 
-      document.getElementById('btnRunBatchZip').addEventListener('click', runBatchZipExport);
+      document.getElementById('btnRunBatchZip').addEventListener('click', (e) => window.WaghorMicroUX.withLoading(e.currentTarget, runBatchZipExport));
 
       // Cloud Settings & AquaLog Sync
       document.getElementById('btnOpenSettings').addEventListener('click', () => {
@@ -5305,7 +5983,7 @@
         }
       });
 
-      document.getElementById('btnSyncAquaLog').addEventListener('click', () => syncFromAquaLog(false, { force: true, nocache: 1 }));
+      document.getElementById('btnSyncAquaLog').addEventListener('click', (e) => window.WaghorMicroUX.withLoading(e.currentTarget, () => syncFromAquaLog(false, { force: true, nocache: 1 })));
       const btnCloudRetry = document.getElementById('btnCloudRetry');
       if (btnCloudRetry) btnCloudRetry.addEventListener('click', () => loadCloudBootstrap(false, { nocache: 1 }));
       const outboxSyncBtn = document.getElementById('outboxSyncBtn');
