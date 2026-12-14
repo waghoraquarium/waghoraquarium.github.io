@@ -1165,9 +1165,9 @@
       backdrop-filter: blur(2px);
       -webkit-backdrop-filter: blur(2px);
       color: var(--c-acc);
-      padding: clamp(24px, 6vh, 48px) clamp(18px, 5vw, 36px);
-      font: clamp(19px, 3.8vw, 24px)/1.52 var(--f-crt);
-      white-space: pre-wrap;
+      padding: clamp(20px, 5vh, 44px) clamp(14px, 4vw, 32px);
+      font: clamp(13px, 2.9vw, 17px)/1.55 var(--f-crt);
+      white-space: pre;
       text-shadow: 0 0 10px rgba(77, 255, 136, 0.45);
       cursor: pointer;
       touch-action: pan-x pan-y;
@@ -1183,8 +1183,10 @@
     }
 
     #bootText {
-      max-width: 720px;
-      letter-spacing: 0.03em;
+      max-width: 100%;
+      white-space: pre;
+      overflow-x: hidden;
+      letter-spacing: 0.02em;
     }
 
     .boot-auth-modal {
@@ -1272,56 +1274,6 @@
 
     .boot-auth-modal.show .boot-auth-bar-fill {
       width: 100%;
-    }
-
-    .boot-dl-wrap {
-      display: none;
-      margin-top: 14px;
-      width: min(100%, 520px);
-      background: rgba(5, 16, 11, 0.92);
-      border: 1px solid #286443;
-      padding: 12px 14px;
-      box-shadow: 0 0 18px rgba(77, 255, 136, 0.16);
-      font-family: var(--f-mono);
-    }
-
-    .boot-dl-wrap.active {
-      display: block;
-    }
-
-    .boot-dl-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      color: var(--c-acc);
-      margin-bottom: 8px;
-    }
-
-    .boot-dl-track {
-      height: 14px;
-      background: #03100a;
-      border: 1px solid #286443;
-      box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.85);
-      overflow: hidden;
-    }
-
-    .boot-dl-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #168043, #4dff88, #9dffbf);
-      box-shadow: 0 0 14px rgba(77, 255, 136, 0.8);
-    }
-
-    .boot-dl-meta {
-      margin-top: 7px;
-      display: flex;
-      justify-content: space-between;
-      font-size: 11px;
-      color: var(--c-green);
-      letter-spacing: 0.04em;
     }
 
     .boot-skip-hint {
@@ -2139,19 +2091,6 @@
   <!-- Terminal Boot Overlay (Keyboard-skippable) -->
   <div id="boot" role="dialog" aria-modal="true" aria-label="หน้าจอเริ่มต้นระบบ กด Enter, Space หรือ Escape เพื่อข้าม" tabindex="0">
         <div id="bootText"></div>
-    <div id="bootDlWrap" class="boot-dl-wrap" aria-live="polite">
-      <div class="boot-dl-head">
-        <span id="bootDlLabel">▸ DOWNLOADING BIO-CLUE PACKETS...</span>
-        <span id="bootDlPct">0%</span>
-      </div>
-      <div class="boot-dl-track">
-        <div id="bootDlFill" class="boot-dl-fill"></div>
-      </div>
-      <div class="boot-dl-meta">
-        <span id="bootDlBytes">0.0 / 12.4 MB</span>
-        <span id="bootDlHex">0x0000 // STREAMING</span>
-      </div>
-    </div>
     <button type="button" class="boot-skip-hint" id="btnSkipBoot">[SKIP / ENTER]</button>
   </div>
 
@@ -3707,20 +3646,13 @@
         }
 
         const bootLines = [
-          '=== WAGHOR MARINE LAB // SECURE SHELL v1.0 ===',
-          'root@waghor-os:~$ ./aquaseeker --init --bio-scan',
-          '[0.142] establishing encrypted reef link [10.42.88.1]... OK',
-          '[0.519] loading specimen cipher [0x7F4A -> 2 TARGETS]... OK',
-          '[0.984] calibrating optical sonar & TF.js vision... OK',
+          '=== WAGHOR LAB // SECURE SHELL v1.0 ===',
+          'root@waghor:~$ ./aquaseeker --bio-scan',
+          '[0.14] reef link [10.42.88.1]...... OK',
+          '[0.52] cipher [0x7F4A -> 2 TARGETS] OK',
+          '[0.98] sonar & TF.js vision........ OK',
           'DECRYPTING BIO-CLUE MATRIX:'
         ];
-
-        const dlWrap = document.getElementById('bootDlWrap');
-        const dlLabel = document.getElementById('bootDlLabel');
-        const dlPct = document.getElementById('bootDlPct');
-        const dlFill = document.getElementById('bootDlFill');
-        const dlBytes = document.getElementById('bootDlBytes');
-        const dlHex = document.getElementById('bootDlHex');
 
         let committed = '';
         bootText.textContent = '_';
@@ -3780,11 +3712,9 @@
 
         function runDecryptBar() {
           if (bootDismissed) return;
-          if (dlWrap) dlWrap.classList.add('active');
-          const durationMs = 3500; // 3.5 seconds download bar
+          const durationMs = 3500; // 3.5 seconds decrypt bar
           const startTime = performance.now();
           const totalBlocks = 18;
-          const totalMb = 12.4;
           const hexChars = '0123456789ABCDEF';
 
           bootBarInterval = setInterval(() => {
@@ -3799,20 +3729,14 @@
             const h3 = hexChars[Math.floor(Math.random() * 16)];
             const h4 = hexChars[Math.floor(Math.random() * 16)];
 
-            if (dlFill) dlFill.style.width = pct + '%';
-            if (dlPct) dlPct.textContent = pct + '%';
-            if (dlBytes) dlBytes.textContent = (totalMb * ratio).toFixed(1) + ' / ' + totalMb.toFixed(1) + ' MB';
-            if (dlHex) dlHex.textContent = `0x${h1}${h2}${h3}${h4} // ${pct < 100 ? 'DOWNLOADING' : 'COMPLETE'}`;
-
             bootText.textContent = committed + `[${bar}] ${String(pct).padStart(3, ' ')}%  0x${h1}${h2}${h3}${h4}`;
 
             if (ratio >= 1) {
               clearInterval(bootBarInterval);
               bootBarInterval = null;
-              if (dlLabel) dlLabel.textContent = '▸ BIO-CLUE PACKETS VERIFIED';
               committed += `[${'█'.repeat(totalBlocks)}] 100%  VERIFIED\n>> HANDSHAKE COMPLETE_`;
               bootText.textContent = committed;
-              bootTimers.push(setTimeout(showAuthPopupAndFinish, 350));
+              bootTimers.push(setTimeout(showAuthPopupAndFinish, 300));
             }
           }, 50);
         }
@@ -3820,12 +3744,12 @@
         function typeLine(lineIdx) {
           if (bootDismissed) return;
           if (lineIdx >= bootLines.length) {
-            bootTimers.push(setTimeout(runDecryptBar, 220));
+            bootTimers.push(setTimeout(runDecryptBar, 70));
             return;
           }
           const line = bootLines[lineIdx];
-          const charMs = 18;
-          const minLineMs = 850;
+          const charMs = 4; // crisp fast terminal typewriter
+          const minLineMs = 150;
           const lineStart = performance.now();
           let charIdx = 0;
 
@@ -3839,14 +3763,14 @@
               committed += line + '\n';
               bootText.textContent = committed + '_';
               const elapsed = performance.now() - lineStart;
-              const pauseMs = Math.max(200, minLineMs - elapsed);
+              const pauseMs = Math.max(40, minLineMs - elapsed);
               bootTimers.push(setTimeout(() => typeLine(lineIdx + 1), pauseMs));
             }
           }
           stepChar();
         }
 
-        bootTimers.push(setTimeout(() => typeLine(0), 200));
+        bootTimers.push(setTimeout(() => typeLine(0), 50));
 
         if (btnSkipBoot) {
           btnSkipBoot.addEventListener('click', (ev) => {
