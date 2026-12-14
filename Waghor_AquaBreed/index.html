@@ -1521,10 +1521,10 @@
   const DEMO_USERS = [
     { staffId:'STF011', fullName:'นางวันเพ็ญ ผ่องแผ้ว', position:'พนักงานราชการ ตำแหน่ง นักวิชาการประมง', role:'ADMIN', isAdmin:true, workScope:'wanpen', scopeLabel:'ปลาการ์ตูน & หมึกกระดอง (Admin)' },
     { staffId:'STF012', fullName:'นายเตชินท์ สว่างแวว', position:'นักวิชาการประมง', role:'STAFF', isAdmin:false, workScope:'techin', scopeLabel:'ปลาน้ำจืด & สาหร่าย Mass' },
-    { staffId:'STF004', fullName:'นายณัฐพล ร่มแก้ว', position:'นักวิชาการศึกษา', role:'STAFF', isAdmin:false, workScope:'nattaphon', scopeLabel:'พ่อแม่ปลาฉลาม, อาร์ทีเมีย & ตู้ปลาธรรมชาติ' },
-    { staffId:'STF014', fullName:'นางสาวกนิษฐา ลีธีระ', position:'นักวิชาการศึกษา', role:'STAFF', isAdmin:false, workScope:'kanittha', scopeLabel:'แพลงก์ตอนในแลป (Tetraselmis)' },
+    { staffId:'STF010', fullName:'นายณัฐพล ร่มแก้ว', position:'นักวิชาการศึกษา', role:'STAFF', isAdmin:false, workScope:'nattaphon', scopeLabel:'พ่อแม่ปลาฉลาม, อาร์ทีเมีย & ตู้ปลาธรรมชาติ' },
+    { staffId:'STF013', fullName:'นางสาวกนิษฐา ลีธีระ', position:'นักวิชาการศึกษา', role:'STAFF', isAdmin:false, workScope:'kanittha', scopeLabel:'แพลงก์ตอนในแลป (Tetraselmis)' },
     { staffId:'STF002', fullName:'นายนราธิป ลีธีระ', position:'นักวิชาการศึกษา', role:'ADMIN', isAdmin:true, workScope:'admin', scopeLabel:'ผู้ดูแลระบบ (Admin)' },
-    { staffId:'STF003', fullName:'นางสาวลัคนา', position:'ผู้ดูแลระบบ', role:'ADMIN', isAdmin:true, workScope:'admin', scopeLabel:'ผู้ดูแลระบบ (Admin)' }
+    { staffId:'STF009', fullName:'นางสาวลัคนา ชำนาญกุล', position:'ครู', role:'ADMIN', isAdmin:true, workScope:'admin', scopeLabel:'ผู้ดูแลระบบ (Admin)' }
   ];
 
   const SCOPE_MODES = {
@@ -1570,7 +1570,7 @@
     const owner = String(t.owner_staff_id || '').toUpperCase();
     const zone = String(t.zone || '');
     const name = String(t.tank_name || '');
-    if (tid === 'SW-NAT1' || owner === 'STF004' || tid === 'SW-SHARK' || name.includes('ฉลาม')) return 'nattaphon';
+    if (tid === 'SW-NAT1' || owner === 'STF010' || tid === 'SW-SHARK' || name.includes('ฉลาม')) return 'nattaphon';
     if (owner === 'SHARED') return 'shared';
     if (t.water_type === 'น้ำจืด' || tid.startsWith('FW-')) return 'techin';
     return 'wanpen';
@@ -1590,14 +1590,14 @@
       {tank_id:'SW-POND1',tank_name:'พ่อแม่พันธุ์ปลาการ์ตูน บ่อ 1',water_type:'น้ำเค็ม',zone:'พ่อแม่พันธุ์ปลาการ์ตูน',owner_staff_id:'STF011',work_scope:'wanpen',is_active:true},
       {tank_id:'SW-POND2',tank_name:'พ่อแม่พันธุ์ปลาการ์ตูน บ่อ 2',water_type:'น้ำเค็ม',zone:'พ่อแม่พันธุ์ปลาการ์ตูน',owner_staff_id:'STF011',work_scope:'wanpen',is_active:true},
       {tank_id:'SW-DAM2',tank_name:'พ่อแม่พันธุ์ปลาตระกูล Damsel บ่อ 2',water_type:'น้ำเค็ม',zone:'พ่อแม่พันธุ์น้ำเค็ม',owner_staff_id:'STF011',work_scope:'wanpen',is_active:true},
-      {tank_id:'SW-SHARK',tank_name:'บ่อปลาฉลามกบ',water_type:'น้ำเค็ม',zone:'พ่อแม่พันธุ์น้ำเค็ม',owner_staff_id:'STF004',work_scope:'nattaphon',is_active:true},
+      {tank_id:'SW-SHARK',tank_name:'บ่อปลาฉลามกบ',water_type:'น้ำเค็ม',zone:'พ่อแม่พันธุ์น้ำเค็ม',owner_staff_id:'STF010',work_scope:'nattaphon',is_active:true},
       {tank_id:'SW-CUT1',tank_name:'ถังไฟเบอร์กลาสลูกหมึก 1 (หมึกกระดองก้นไหม้)',water_type:'น้ำเค็ม',zone:'เพาะเลี้ยงหมึกกระดอง',owner_staff_id:'STF011',work_scope:'wanpen',is_active:true},
       {tank_id:'SW-CUT2',tank_name:'ถังไฟเบอร์กลาสลูกหมึก 2 (หมึกกระดองลายเสือ)',water_type:'น้ำเค็ม',zone:'เพาะเลี้ยงหมึกกระดอง',owner_staff_id:'STF011',work_scope:'wanpen',is_active:true},
       {tank_id:'SW-JUV2',tank_name:'ตู้ 2 (ลูกปลา)',water_type:'น้ำเค็ม',zone:'ตู้อนุบาลลูกปลา',owner_staff_id:'STF011',work_scope:'wanpen',is_active:true},
       {tank_id:'SW-JUV3',tank_name:'ตู้ 3 (ลูกปลา)',water_type:'น้ำเค็ม',zone:'ตู้อนุบาลลูกปลา',owner_staff_id:'STF011',work_scope:'wanpen',is_active:true},
       {tank_id:'SW-JUV4',tank_name:'ตู้ 4 (ลูกปลา)',water_type:'น้ำเค็ม',zone:'ตู้อนุบาลลูกปลา',owner_staff_id:'STF011',work_scope:'wanpen',is_active:true},
       {tank_id:'SW-JUV5',tank_name:'ตู้ 5 (ลูกปลา)',water_type:'น้ำเค็ม',zone:'ตู้อนุบาลลูกปลา',owner_staff_id:'STF011',work_scope:'wanpen',is_active:true},
-      {tank_id:'SW-NAT1',tank_name:'ตู้ปลาธรรมชาติ (บริจาค/จัดหา)',water_type:'น้ำเค็ม',zone:'อนุบาลพร้อมจัดแสดง',owner_staff_id:'STF004',work_scope:'nattaphon',is_active:true}
+      {tank_id:'SW-NAT1',tank_name:'ตู้ปลาธรรมชาติ (บริจาค/จัดหา)',water_type:'น้ำเค็ม',zone:'อนุบาลพร้อมจัดแสดง',owner_staff_id:'STF010',work_scope:'nattaphon',is_active:true}
     ],
     exhibit_tanks: [
       {tank_id:'A1',tank_name:'ตู้จัดแสดง A1',water_type:'น้ำจืด'},
@@ -1772,7 +1772,7 @@
   function canEditLotPrice() {
     if (!currentUser) return false;
     const staffId = String(currentUser.staffId || currentUser.staff_id || '').trim().toUpperCase();
-    return staffId === 'STF004';
+    return staffId === 'STF010';
   }
 
   /* ======================== API CLIENT ======================== */
@@ -5728,7 +5728,7 @@
     const l = state.lots.find(x => x.lot_id === lotId);
     if (!l || l.life_stage !== 'พ่อแม่พันธุ์') return;
     if (!canEditLotPrice()) {
-      showToast('สงวนสิทธิ์การแก้ไขราคาเฉพาะเจ้าหน้าที่ผู้รับผิดชอบ (STF004) เท่านั้น', true);
+      showToast('สงวนสิทธิ์การแก้ไขราคาเฉพาะเจ้าหน้าที่ผู้รับผิดชอบ (STF010) เท่านั้น', true);
       return;
     }
     const tk = state.tanks.find(t => t.tank_id === l.tank_id);
@@ -5789,7 +5789,7 @@
     e.preventDefault();
     if (!editingPriceLot) return;
     if (!canEditLotPrice()) {
-      showToast('สงวนสิทธิ์การแก้ไขราคาเฉพาะเจ้าหน้าที่ผู้รับผิดชอบ (STF004) เท่านั้น', true);
+      showToast('สงวนสิทธิ์การแก้ไขราคาเฉพาะเจ้าหน้าที่ผู้รับผิดชอบ (STF010) เท่านั้น', true);
       return;
     }
     const raw = document.getElementById('ep-new-cost').value;
