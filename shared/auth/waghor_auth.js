@@ -1025,119 +1025,94 @@
     return Promise.resolve(cloneProfile(profile));
   }
 
-  function createWaghorAquariumSceneSvg(doc) {
-    if (!doc || typeof doc.createElementNS !== 'function') return null;
-
-    function el(tag, attrs, parent) {
-      var node = doc.createElementNS(SVG_NS, tag);
-      if (attrs) {
-        var keys = Object.keys(attrs);
-        for (var i = 0; i < keys.length; i++) {
-          node.setAttribute(keys[i], String(attrs[keys[i]]));
-        }
+  function resolveHubAssetUrl(subpath) {
+    if (SCRIPT_SRC && typeof URL === 'function') {
+      try {
+        return new URL('../../WaghorHub/' + subpath, SCRIPT_SRC).href;
+      } catch (_) {
+        // Fallback to relative hubUrl path
       }
-      if (parent) parent.appendChild(node);
-      return node;
+    }
+    var base = (state.config && state.config.hubUrl) ? String(state.config.hubUrl) : DEFAULT_HUB_URL;
+    if (base.charAt(base.length - 1) !== '/') base += '/';
+    return base + subpath;
+  }
+
+  function createWaghorEcosystemOrbit(doc) {
+    var wrap = doc.createElement('div');
+    wrap.className = 'waghor-auth-orbit';
+    wrap.setAttribute('aria-hidden', 'true');
+
+    var outerRing = doc.createElement('div');
+    outerRing.className = 'waghor-auth-orbit-ring waghor-auth-orbit-ring--outer';
+    var innerRing = doc.createElement('div');
+    innerRing.className = 'waghor-auth-orbit-ring waghor-auth-orbit-ring--inner';
+    wrap.appendChild(outerRing);
+    wrap.appendChild(innerRing);
+
+    // Center WaghorHub Logo Medallion
+    var hub = doc.createElement('div');
+    hub.className = 'waghor-auth-orbit-hub';
+    var hubImg = doc.createElement('img');
+    hubImg.className = 'waghor-auth-orbit-hub-img';
+    hubImg.setAttribute('alt', 'Waghor Hub');
+    hubImg.setAttribute('width', '70');
+    hubImg.setAttribute('height', '70');
+    hubImg.setAttribute('decoding', 'async');
+    hubImg.addEventListener('error', function () {
+      if (hubImg.parentNode === hub) hub.removeChild(hubImg);
+      var fallback = createSvgShield(doc);
+      if (fallback) hub.appendChild(fallback);
+    });
+    hubImg.src = resolveBrandLogoUrl();
+    hub.appendChild(hubImg);
+    wrap.appendChild(hub);
+
+    // 6 Core Waghor App Icons orbiting evenly around the hub
+    var apps = [
+      { label: 'AquaLog', subpath: 'icons/app-fish-manager.png?v=1', angle: -90 },
+      { label: 'AquaCare', subpath: 'icons/app-aqua-care.png?v=1', angle: -30 },
+      { label: 'AquaBreed', subpath: 'icons/app-aqua-breed.png?v=2', angle: 30 },
+      { label: 'AquaCheck', subpath: 'icons/app-daily-check.png?v=5', angle: 90 },
+      { label: 'AquaSchedule', subpath: 'icons/app-schedule.png?v=5', angle: 150 },
+      { label: 'AquaTag', subpath: 'icons/app-aqua-tag.png?v=1', angle: 210 }
+    ];
+
+    var radius = 109;
+    for (var i = 0; i < apps.length; i++) {
+      var app = apps[i];
+      var rad = (app.angle * Math.PI) / 180;
+      var dx = Math.round(Math.cos(rad) * radius);
+      var dy = Math.round(Math.sin(rad) * radius);
+
+      var node = doc.createElement('div');
+      node.className = 'waghor-auth-orbit-node';
+      node.setAttribute('title', app.label);
+      node.style.transform = 'translate(' + dx + 'px, ' + dy + 'px)';
+
+      var inner = doc.createElement('div');
+      inner.className = 'waghor-auth-orbit-node-inner';
+      inner.style.animationDelay = (i * 0.45).toFixed(2) + 's';
+
+      var img = doc.createElement('img');
+      img.className = 'waghor-auth-orbit-node-img';
+      img.setAttribute('alt', app.label);
+      img.setAttribute('width', '36');
+      img.setAttribute('height', '36');
+      img.setAttribute('decoding', 'async');
+      img.src = resolveHubAssetUrl(app.subpath);
+      (function (n) {
+        img.addEventListener('error', function () {
+          n.style.display = 'none';
+        });
+      })(node);
+
+      inner.appendChild(img);
+      node.appendChild(inner);
+      wrap.appendChild(node);
     }
 
-    var svg = el('svg', {
-      'class': 'waghor-auth-scene-svg',
-      viewBox: '0 0 280 220',
-      fill: 'none',
-      'aria-hidden': 'true'
-    });
-
-    var defs = el('defs', null, svg);
-
-    var orbGrad = el('linearGradient', { id: 'waghorOrbGrad', x1: '0%', y1: '0%', x2: '100%', y2: '100%' }, defs);
-    el('stop', { offset: '0%', 'stop-color': '#dbeafe' }, orbGrad);
-    el('stop', { offset: '55%', 'stop-color': '#bae6fd' }, orbGrad);
-    el('stop', { offset: '100%', 'stop-color': '#e0f2fe' }, orbGrad);
-
-    var waterGrad = el('linearGradient', { id: 'waghorWaterGrad', x1: '0%', y1: '0%', x2: '0%', y2: '100%' }, defs);
-    el('stop', { offset: '0%', 'stop-color': '#0284c7' }, waterGrad);
-    el('stop', { offset: '100%', 'stop-color': '#0b1f3a' }, waterGrad);
-
-    var mantaGrad = el('linearGradient', { id: 'waghorMantaGrad', x1: '0%', y1: '0%', x2: '100%', y2: '100%' }, defs);
-    el('stop', { offset: '0%', 'stop-color': '#1d4ed8' }, mantaGrad);
-    el('stop', { offset: '100%', 'stop-color': '#0b1f3a' }, mantaGrad);
-
-    var coralGrad = el('linearGradient', { id: 'waghorCoralGrad', x1: '0%', y1: '0%', x2: '0%', y2: '100%' }, defs);
-    el('stop', { offset: '0%', 'stop-color': '#38bdf8' }, coralGrad);
-    el('stop', { offset: '100%', 'stop-color': '#1d4ed8' }, coralGrad);
-
-    var clip = el('clipPath', { id: 'waghorDomeClip' }, defs);
-    el('circle', { cx: '140', cy: '112', r: '88' }, clip);
-
-    // Outer soft halo rings
-    el('circle', { cx: '140', cy: '112', r: '96', fill: 'url(#waghorOrbGrad)', opacity: '0.55' }, svg);
-    el('circle', { cx: '140', cy: '112', r: '88', fill: 'url(#waghorWaterGrad)' }, svg);
-
-    // Clipped underwater aquarium dome
-    var dome = el('g', { 'clip-path': 'url(#waghorDomeClip)' }, svg);
-
-    // Light sunbeams from top
-    el('polygon', { points: '96,20 132,20 112,188 64,188', fill: '#7dd3fc', opacity: '0.14' }, dome);
-    el('polygon', { points: '150,20 184,20 202,188 158,188', fill: '#bae6fd', opacity: '0.12' }, dome);
-
-    // Subtle curved background reef hills
-    el('path', { d: 'M46 172 Q96 144 150 166 T240 162 L240 210 L46 210 Z', fill: '#071527', opacity: '0.68' }, dome);
-    el('path', { d: 'M44 186 Q118 164 178 182 T240 176 L240 212 L44 212 Z', fill: '#061224', opacity: '0.92' }, dome);
-
-    // Left & right stylized coral silhouettes
-    el('path', {
-      d: 'M78 186 C78 166 66 156 68 140 C69 132 76 132 77 140 C78 148 83 154 85 162 C87 150 94 140 99 144 C103 148 96 162 93 172 C98 166 105 164 107 169 C108 174 99 180 94 186 Z',
-      fill: 'url(#waghorCoralGrad)',
-      opacity: '0.9'
-    }, dome);
-    el('path', {
-      d: 'M198 186 C196 168 188 158 192 146 C195 140 201 144 201 153 C201 158 204 162 206 166 C209 154 217 146 221 151 C224 156 216 168 213 186 Z',
-      fill: '#0ea5e9',
-      opacity: '0.78'
-    }, dome);
-
-    // Graceful swimming manta ray (floating group)
-    var manta = el('g', { 'class': 'waghor-float-1' }, dome);
-    el('path', {
-      d: 'M102 104 C122 86 150 84 176 92 C164 102 162 114 176 122 C154 128 128 124 114 114 L92 128 L106 111 C99 109 98 106 102 104 Z',
-      fill: '#ffffff',
-      opacity: '0.95'
-    }, manta);
-    el('path', {
-      d: 'M108 106 C125 93 148 91 168 96 C158 104 157 112 167 118 C149 122 128 119 116 111 Z',
-      fill: 'url(#waghorMantaGrad)',
-      opacity: '0.28'
-    }, manta);
-
-    // Small school of fishes
-    var fishGroup = el('g', { 'class': 'waghor-float-2' }, dome);
-    el('path', { d: 'M176 74 C182 70 190 70 194 74 C190 78 182 78 176 74 Z M193 74 L199 70 L199 78 Z', fill: '#fde047', opacity: '0.95' }, fishGroup);
-    el('path', { d: 'M162 63 C166 60 172 60 175 63 C172 66 166 66 162 63 Z M174 63 L178 60 L178 66 Z', fill: '#7dd3fc', opacity: '0.9' }, fishGroup);
-    el('path', { d: 'M82 82 C87 79 93 79 97 82 C93 85 87 85 82 82 Z M83 82 L78 79 L78 85 Z', fill: '#38bdf8', opacity: '0.9' }, fishGroup);
-
-    // Rising glass bubbles inside dome
-    var bubblesIn = el('g', { 'class': 'waghor-float-3' }, dome);
-    el('circle', { cx: '104', cy: '142', r: '4.5', fill: '#e0f2fe', opacity: '0.75' }, bubblesIn);
-    el('circle', { cx: '115', cy: '126', r: '3', fill: '#ffffff', opacity: '0.8' }, bubblesIn);
-    el('circle', { cx: '184', cy: '132', r: '5', fill: '#bae6fd', opacity: '0.68' }, bubblesIn);
-    el('circle', { cx: '175', cy: '112', r: '2.8', fill: '#ffffff', opacity: '0.75' }, bubblesIn);
-
-    // Subtle glass dome rim highlight
-    el('circle', { cx: '140', cy: '112', r: '88', stroke: '#ffffff', 'stroke-width': '3', opacity: '0.85' }, svg);
-    el('path', { d: 'M82 66 A76 76 0 0 1 136 36', stroke: '#ffffff', 'stroke-width': '3.5', 'stroke-linecap': 'round', opacity: '0.55' }, svg);
-
-    // Floating external bubbles (echoing floating accents in the reference animation)
-    var extBubbles1 = el('g', { 'class': 'waghor-float-2' }, svg);
-    el('circle', { cx: '42', cy: '66', r: '10', fill: '#e0f2fe', stroke: '#7dd3fc', 'stroke-width': '1.5' }, extBubbles1);
-    el('circle', { cx: '39', cy: '63', r: '2.5', fill: '#ffffff' }, extBubbles1);
-    el('circle', { cx: '238', cy: '158', r: '8', fill: '#dbeafe', stroke: '#93c5fd', 'stroke-width': '1.5' }, extBubbles1);
-
-    var extBubbles2 = el('g', { 'class': 'waghor-float-3' }, svg);
-    el('circle', { cx: '236', cy: '58', r: '12', fill: '#eff6ff', stroke: '#38bdf8', 'stroke-width': '1.5' }, extBubbles2);
-    el('circle', { cx: '232', cy: '54', r: '3', fill: '#ffffff' }, extBubbles2);
-    el('circle', { cx: '52', cy: '166', r: '6.5', fill: '#bae6fd', opacity: '0.9' }, extBubbles2);
-
-    return svg;
+    return wrap;
   }
 
   function createLiquidSvgOverlay(doc) {
@@ -1536,8 +1511,8 @@
 
     var sceneWrap = doc.createElement('div');
     sceneWrap.className = 'waghor-auth-scene-wrap';
-    var sceneSvg = createWaghorAquariumSceneSvg(doc);
-    if (sceneSvg) sceneWrap.appendChild(sceneSvg);
+    var orbitEl = createWaghorEcosystemOrbit(doc);
+    if (orbitEl) sceneWrap.appendChild(orbitEl);
 
     var scenePill = doc.createElement('div');
     scenePill.className = 'waghor-auth-scene-pill';
@@ -1553,9 +1528,8 @@
     var brandFoot = doc.createElement('p');
     brandFoot.className = 'waghor-auth-brand-foot';
     var brandFootTitle = doc.createElement('strong');
-    brandFootTitle.textContent = 'อุทยานวิทยาศาสตร์พระจอมเกล้า ณ หว้ากอ';
+    brandFootTitle.textContent = 'อุทยานวิทยาศาสตร์พระจอมเกล้า ณ หว้ากอ จังหวัดประจวบคีรีขันธ์';
     brandFoot.appendChild(brandFootTitle);
-    brandFoot.appendChild(doc.createTextNode('Powered by Waghor Smart System'));
     brandPane.appendChild(brandFoot);
 
     // =========================================================================

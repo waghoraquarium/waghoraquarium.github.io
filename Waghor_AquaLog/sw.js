@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'waghor-aqualog-';
-const CACHE_NAME = 'waghor-aqualog-v1.0.1';
+const CACHE_NAME = 'waghor-aqualog-v1.0.2';
 
 const ASSETS_TO_CACHE = [
   './',
@@ -92,6 +92,30 @@ self.addEventListener('fetch', (event) => {
     return;
   }
   if (url.origin !== self.location.origin && !ALLOWED_CDN_ORIGINS.has(url.origin)) {
+    return;
+  }
+
+  if (url.pathname.includes('waghor_auth.')) {
+    event.respondWith(
+      caches.open(CACHE_NAME).then((cache) =>
+        cache.match(request).then((cached) => {
+          const networkPromise = fetch(request)
+            .then((response) => {
+              if (isCacheableResponse(response, url)) {
+                cache.put(request, response.clone()).catch(() => {});
+              }
+              return response;
+            })
+            .catch(() => null);
+
+          if (cached) {
+            event.waitUntil(networkPromise);
+            return cached;
+          }
+          return networkPromise.then((res) => res || offlineFallbackResponse(false));
+        })
+      )
+    );
     return;
   }
 
