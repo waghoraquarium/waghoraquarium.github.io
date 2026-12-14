@@ -1274,6 +1274,56 @@
       width: 100%;
     }
 
+    .boot-dl-wrap {
+      display: none;
+      margin-top: 14px;
+      width: min(100%, 520px);
+      background: rgba(5, 16, 11, 0.92);
+      border: 1px solid #286443;
+      padding: 12px 14px;
+      box-shadow: 0 0 18px rgba(77, 255, 136, 0.16);
+      font-family: var(--f-mono);
+    }
+
+    .boot-dl-wrap.active {
+      display: block;
+    }
+
+    .boot-dl-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--c-acc);
+      margin-bottom: 8px;
+    }
+
+    .boot-dl-track {
+      height: 14px;
+      background: #03100a;
+      border: 1px solid #286443;
+      box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.85);
+      overflow: hidden;
+    }
+
+    .boot-dl-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #168043, #4dff88, #9dffbf);
+      box-shadow: 0 0 14px rgba(77, 255, 136, 0.8);
+    }
+
+    .boot-dl-meta {
+      margin-top: 7px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--c-green);
+      letter-spacing: 0.04em;
+    }
+
     .boot-skip-hint {
       align-self: flex-start;
       margin-top: 16px;
@@ -2088,7 +2138,20 @@
 
   <!-- Terminal Boot Overlay (Keyboard-skippable) -->
   <div id="boot" role="dialog" aria-modal="true" aria-label="หน้าจอเริ่มต้นระบบ กด Enter, Space หรือ Escape เพื่อข้าม" tabindex="0">
-    <div id="bootText"></div>
+        <div id="bootText"></div>
+    <div id="bootDlWrap" class="boot-dl-wrap" aria-live="polite">
+      <div class="boot-dl-head">
+        <span id="bootDlLabel">▸ DOWNLOADING BIO-CLUE PACKETS...</span>
+        <span id="bootDlPct">0%</span>
+      </div>
+      <div class="boot-dl-track">
+        <div id="bootDlFill" class="boot-dl-fill"></div>
+      </div>
+      <div class="boot-dl-meta">
+        <span id="bootDlBytes">0.0 / 12.4 MB</span>
+        <span id="bootDlHex">0x0000 // STREAMING</span>
+      </div>
+    </div>
     <button type="button" class="boot-skip-hint" id="btnSkipBoot">[SKIP / ENTER]</button>
   </div>
 
@@ -3635,9 +3698,7 @@
         }
       }
 
-      if (motionQuery.matches) {
-        endBoot(true);
-      } else if (bootEl && bootText) {
+      if (bootEl && bootText) {
         document.addEventListener('keydown', onBootKeydown, true);
         if (btnSkipBoot && typeof btnSkipBoot.focus === 'function') {
           btnSkipBoot.focus({ preventScroll: true });
@@ -3653,6 +3714,13 @@
           '[0.984] calibrating optical sonar & TF.js vision... OK',
           'DECRYPTING BIO-CLUE MATRIX:'
         ];
+
+        const dlWrap = document.getElementById('bootDlWrap');
+        const dlLabel = document.getElementById('bootDlLabel');
+        const dlPct = document.getElementById('bootDlPct');
+        const dlFill = document.getElementById('bootDlFill');
+        const dlBytes = document.getElementById('bootDlBytes');
+        const dlHex = document.getElementById('bootDlHex');
 
         let committed = '';
         bootText.textContent = '_';
@@ -3699,10 +3767,9 @@
           modal.append(head, body);
           bootEl.appendChild(modal);
 
+          void modal.offsetWidth;
           requestAnimationFrame(() => {
-            requestAnimationFrame(() => {
-              if (!bootDismissed) modal.classList.add('show');
-            });
+            if (!bootDismissed) modal.classList.add('show');
           });
 
           // Hold login confirmation window for 2.0 seconds, then fade into app
@@ -3713,39 +3780,52 @@
 
         function runDecryptBar() {
           if (bootDismissed) return;
-          let pct = 0;
+          if (dlWrap) dlWrap.classList.add('active');
+          const durationMs = 3500; // 3.5 seconds download bar
+          const startTime = performance.now();
           const totalBlocks = 18;
+          const totalMb = 12.4;
           const hexChars = '0123456789ABCDEF';
+
           bootBarInterval = setInterval(() => {
             if (bootDismissed) return;
-            pct = Math.min(100, pct + 10);
-            const filled = Math.round((pct / 100) * totalBlocks);
+            const elapsed = performance.now() - startTime;
+            const ratio = Math.min(1, elapsed / durationMs);
+            const pct = Math.round(ratio * 100);
+            const filled = Math.round(ratio * totalBlocks);
             const bar = '█'.repeat(filled) + '░'.repeat(totalBlocks - filled);
             const h1 = hexChars[Math.floor(Math.random() * 16)];
             const h2 = hexChars[Math.floor(Math.random() * 16)];
             const h3 = hexChars[Math.floor(Math.random() * 16)];
             const h4 = hexChars[Math.floor(Math.random() * 16)];
-            const barLine = `[${bar}] ${String(pct).padStart(3, ' ')}%  0x${h1}${h2}${h3}${h4}`;
-            bootText.textContent = committed + barLine;
-            if (pct >= 100) {
+
+            if (dlFill) dlFill.style.width = pct + '%';
+            if (dlPct) dlPct.textContent = pct + '%';
+            if (dlBytes) dlBytes.textContent = (totalMb * ratio).toFixed(1) + ' / ' + totalMb.toFixed(1) + ' MB';
+            if (dlHex) dlHex.textContent = `0x${h1}${h2}${h3}${h4} // ${pct < 100 ? 'DOWNLOADING' : 'COMPLETE'}`;
+
+            bootText.textContent = committed + `[${bar}] ${String(pct).padStart(3, ' ')}%  0x${h1}${h2}${h3}${h4}`;
+
+            if (ratio >= 1) {
               clearInterval(bootBarInterval);
               bootBarInterval = null;
+              if (dlLabel) dlLabel.textContent = '▸ BIO-CLUE PACKETS VERIFIED';
               committed += `[${'█'.repeat(totalBlocks)}] 100%  VERIFIED\n>> HANDSHAKE COMPLETE_`;
               bootText.textContent = committed;
               bootTimers.push(setTimeout(showAuthPopupAndFinish, 350));
             }
-          }, 120);
+          }, 50);
         }
 
         function typeLine(lineIdx) {
           if (bootDismissed) return;
           if (lineIdx >= bootLines.length) {
-            bootTimers.push(setTimeout(runDecryptBar, 260));
+            bootTimers.push(setTimeout(runDecryptBar, 220));
             return;
           }
           const line = bootLines[lineIdx];
-          const charMs = 20; // crisp character-by-character typewriter
-          const minLineMs = 1150; // at least 1.15s per line
+          const charMs = 18;
+          const minLineMs = 850;
           const lineStart = performance.now();
           let charIdx = 0;
 
@@ -3759,16 +3839,15 @@
               committed += line + '\n';
               bootText.textContent = committed + '_';
               const elapsed = performance.now() - lineStart;
-              const pauseMs = Math.max(280, minLineMs - elapsed);
+              const pauseMs = Math.max(200, minLineMs - elapsed);
               bootTimers.push(setTimeout(() => typeLine(lineIdx + 1), pauseMs));
             }
           }
           stepChar();
         }
 
-        bootTimers.push(setTimeout(() => typeLine(0), 220));
+        bootTimers.push(setTimeout(() => typeLine(0), 200));
 
-        bootEl.addEventListener('click', () => endBoot(true));
         if (btnSkipBoot) {
           btnSkipBoot.addEventListener('click', (ev) => {
             ev.stopPropagation();
