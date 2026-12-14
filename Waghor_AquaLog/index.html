@@ -2891,6 +2891,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
     }
 
     function isCurrentUserOwnerOfAlert_(alert) {
+      if (isActiveUserAdmin()) return true;
       const ownerId = getAlertOwnerId_(alert);
       if (!ownerId) return true;
       const curId = String(state.activeStaffId || '').trim();
@@ -3198,6 +3199,33 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       return sub;
     }
     function getStaff(id) { return state.staff.find(s => s.staff_id === id); }
+    function isActiveUserAdmin() {
+      const authUser = typeof getAuthUser === 'function' ? getAuthUser() : null;
+      if (authUser && String(authUser.role || '').trim().toUpperCase() === 'ADMIN') return true;
+      const activeId = String(state.activeStaffId || '').trim();
+      if (!activeId) return false;
+      const st = getStaff(activeId);
+      return Boolean(st && String(st.role || '').trim().toUpperCase() === 'ADMIN');
+    }
+    function getTankOwnerLabel(tankId) {
+      const t = getTank(tankId);
+      const ownerId = t && t.owner_staff_id ? String(t.owner_staff_id).trim() : '';
+      if (!ownerId) return '';
+      const st = getStaff(ownerId);
+      return st ? st.full_name : ownerId;
+    }
+    function canEditTank(tankId) {
+      if (isActiveUserAdmin()) return true;
+      const t = getTank(tankId);
+      const ownerId = t && t.owner_staff_id ? String(t.owner_staff_id).trim() : '';
+      if (!ownerId) return true;
+      const activeId = String(state.activeStaffId || '').trim();
+      return Boolean(activeId && ownerId.toUpperCase() === activeId.toUpperCase());
+    }
+    function getTankPermErrorMsg(tankId, actionText) {
+      const ownerLabel = getTankOwnerLabel(tankId);
+      return `สงวนสิทธิ์เฉพาะเจ้าของตู้ ${tankId}${ownerLabel ? ' (' + ownerLabel + ')' : ''} หรือ ADMIN เท่านั้นที่${actionText || 'แก้ไขข้อมูลตู้นี้'}ได้`;
+    }
     function isLargeSpecies(id) {
       const sp = getSpecies(id);
       return state.largeSpeciesIds.includes(id) || (sp && sp.pricing_unit === 'PER_KG');
@@ -3710,12 +3738,14 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       const tanks = baseTanks.filter(t => !q || t.tank_id.toLowerCase().includes(q) || t.tank_name.toLowerCase().includes(q));
 
       let tankChanged = false;
-      if (autoSelectIfHidden && tanks.length > 0 && !tanks.some(t => t.tank_id === ui.selectedTankId)) {
-        ui.selectedTankId = tanks[0].tank_id;
-        tankChanged = true;
-      } else if (autoSelectIfHidden && tanks.length === 0 && ui.selectedTankId) {
-        ui.selectedTankId = '';
-        tankChanged = true;
+      const editableTanks = tanks.filter(t => canEditTank(t.tank_id));
+      const curEditable = Boolean(ui.selectedTankId && tanks.some(t => t.tank_id === ui.selectedTankId) && canEditTank(ui.selectedTankId));
+      if (!curEditable && (autoSelectIfHidden || (ui.selectedTankId && !canEditTank(ui.selectedTankId)))) {
+        const nextAuto = editableTanks.length > 0 ? editableTanks[0].tank_id : '';
+        if (ui.selectedTankId !== nextAuto) {
+          ui.selectedTankId = nextAuto;
+          tankChanged = true;
+        }
       }
 
       const grid = document.getElementById('tank-grid');
@@ -3726,16 +3756,23 @@ html[data-theme="dark"] .waka-pill-btn:hover,
 
       grid.innerHTML = tanks.map(t => {
         const qty = getTankTotalQty(t.tank_id);
-        const selected = t.tank_id === ui.selectedTankId;
+        const editable = canEditTank(t.tank_id);
+        const selected = editable && t.tank_id === ui.selectedTankId;
         const badgeColor = t.water_type === 'น้ำจืด' ? 'bg-emerald-100 text-emerald-700' : 'bg-sky-100 text-sky-700';
+        const ownerLabel = !editable ? getTankOwnerLabel(t.tank_id) : '';
+        const tileCls = selected
+          ? 'border-navy-900 bg-navy-900 text-white ring-2 ring-sky-400'
+          : editable
+            ? 'border-slate-200 bg-white hover:border-sky-400 text-slate-800'
+            : 'border-slate-200 bg-slate-50 text-slate-400 opacity-50 cursor-not-allowed';
         return `
-          <button type="button" data-tank="${escapeHtml(t.tank_id)}" class="tank-tile tap-target btn-press rounded-xl border p-2 text-left ${selected ? 'border-navy-900 bg-navy-900 text-white ring-2 ring-sky-400' : 'border-slate-200 bg-white hover:border-sky-400 text-slate-800'}">
+          <button type="button" data-tank="${escapeHtml(t.tank_id)}" ${!editable ? `aria-disabled="true" title="เฉพาะเจ้าของตู้ (${escapeHtml(ownerLabel || '-')}) หรือ ADMIN"` : ''} class="tank-tile tap-target btn-press rounded-xl border p-2 text-left ${tileCls}">
             <div class="flex items-center justify-between gap-1">
-              <span class="font-bold text-xs truncate">${escapeHtml(t.tank_id)}</span>
-              <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold ${selected ? 'bg-white/20 text-white' : badgeColor}">${t.water_type === 'น้ำจืด' ? 'จืด' : 'เค็ม'}</span>
+              <span class="font-bold text-xs truncate">${!editable ? '🔒 ' : ''}${escapeHtml(t.tank_id)}</span>
+              <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold ${selected ? 'bg-white/20 text-white' : editable ? badgeColor : 'bg-slate-200 text-slate-500'}">${t.water_type === 'น้ำจืด' ? 'จืด' : 'เค็ม'}</span>
             </div>
-            ${getTankSubtitle(t) ? `<div class="text-[10px] mt-0.5 truncate ${selected ? 'text-sky-100/90' : 'text-slate-500'}" title="${escapeHtml(t.tank_name)}">${escapeHtml(getTankSubtitle(t))}</div>` : ''}
-            <div class="text-[11px] mt-0.5 tabular-nums ${selected ? 'text-sky-200' : 'text-slate-500'}">${fmtNum(qty)} ตัว</div>
+            ${getTankSubtitle(t) ? `<div class="text-[10px] mt-0.5 truncate ${selected ? 'text-sky-100/90' : editable ? 'text-slate-500' : 'text-slate-400'}" title="${escapeHtml(t.tank_name)}">${escapeHtml(getTankSubtitle(t))}</div>` : ''}
+            <div class="text-[11px] mt-0.5 tabular-nums ${selected ? 'text-sky-200' : editable ? 'text-slate-500' : 'text-slate-400'}">${fmtNum(qty)} ตัว</div>
           </button>`;
       }).join('');
       return tankChanged;
@@ -4104,6 +4141,10 @@ html[data-theme="dark"] .waka-pill-btn:hover,
 
       let hasErr = false;
       if (!tankId) { setError('err-tank', 'กรุณาเลือกตู้จัดแสดง'); hasErr = true; }
+      else if (!canEditTank(tankId)) {
+        showToast(getTankPermErrorMsg(tankId, 'บันทึกรายการในตู้นี้'), true);
+        return;
+      }
       if (!spId || !sp) { setError('err-species', 'กรุณาเลือกชนิดสัตว์น้ำ'); hasErr = true; }
       if (!qty || qty < 1) { setError('err-qty', 'กรุณาระบุจำนวนตั้งแต่ 1 ตัวขึ้นไป'); hasErr = true; }
 
@@ -4340,9 +4381,12 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       const destTank = getTank(m.to_tank_id);
       const destOwnerId = destTank && destTank.owner_staff_id ? String(destTank.owner_staff_id).trim() : '';
       const activeId = String(state.activeStaffId || '').trim();
-      const isDestOwner = !destOwnerId || (Boolean(activeId) && destOwnerId === activeId);
-      const isSender = Boolean(activeId && String(m.created_by || '').trim() === activeId);
-      return { isDestOwner, isSender, destOwnerId };
+      const isAdmin = isActiveUserAdmin();
+      const isDestOwner = !destOwnerId || (Boolean(activeId) && destOwnerId.toUpperCase() === activeId.toUpperCase());
+      const isSender = Boolean(activeId && String(m.created_by || '').trim().toUpperCase() === activeId.toUpperCase());
+      const canConfirm = isDestOwner || isAdmin;
+      const canCancel = isSender || canEditTank(m.from_tank_id);
+      return { isDestOwner, isSender, isAdmin, canConfirm, canCancel, destOwnerId };
     }
 
     function renderTransfersTab() {
@@ -4370,8 +4414,8 @@ html[data-theme="dark"] .waka-pill-btn:hover,
           const destOwner = destTank && destTank.owner_staff_id ? getStaff(destTank.owner_staff_id) : null;
           const perm = canActOnTransfer(m);
           const cleanNote = String(m.note || '').replace(/\s*\|\s*LOTS:\[[\s\S]*$/, '').trim();
-          const cardTone = perm.isDestOwner ? 'border-amber-200 bg-amber-50/50' : 'border-slate-200 bg-slate-50/70';
-          const actionArea = perm.isDestOwner
+          const cardTone = perm.canConfirm ? 'border-amber-200 bg-amber-50/50' : 'border-slate-200 bg-slate-50/70';
+          const actionArea = perm.canConfirm
             ? `<div class="flex items-center gap-2">
                 <button type="button" data-accept-trf="${escapeHtml(m.move_id)}" class="tap-target flex-1 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold flex items-center justify-center gap-1.5 transition">
                   <i data-lucide="check" class="w-4 h-4"></i> ยืนยันรับเข้าตู้ ${escapeHtml(m.to_tank_id)}
@@ -4385,7 +4429,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
                   <i data-lucide="lock" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
                   <span>รอ <b>${escapeHtml(destOwner ? destOwner.full_name : perm.destOwnerId)}</b> (เจ้าของตู้ ${escapeHtml(m.to_tank_id)}) กดยืนยันรับเข้า</span>
                 </span>
-                ${perm.isSender ? `<button type="button" data-cancel-trf="${m.move_id}" class="px-3 py-1.5 rounded-lg border border-rose-200 bg-white text-rose-700 hover:bg-rose-50 text-xs font-semibold transition">ยกเลิก / ดึงกลับคืนตู้ ${escapeHtml(m.from_tank_id)}</button>` : ''}
+                ${perm.canCancel ? `<button type="button" data-cancel-trf="${escapeHtml(m.move_id)}" class="px-3 py-1.5 rounded-lg border border-rose-200 bg-white text-rose-700 hover:bg-rose-50 text-xs font-semibold transition">ยกเลิก / ดึงกลับคืนตู้ ${escapeHtml(m.from_tank_id)}</button>` : ''}
               </div>`;
           return `
             <div class="rounded-xl border ${cardTone} p-4 space-y-3 overflow-hidden">
@@ -4431,9 +4475,9 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       const m = state.movementLogs.find(x => x.move_id === moveId);
       if (!m || m.transfer_status !== 'PENDING_RECEIVE') return;
       const perm = canActOnTransfer(m);
-      if (!perm.isDestOwner) {
+      if (!perm.canConfirm) {
         const owner = getStaff(perm.destOwnerId);
-        showToast(`เฉพาะเจ้าของตู้ปลายทาง (${owner ? owner.full_name : perm.destOwnerId}) เท่านั้นที่กดรับเข้าได้`, true);
+        showToast(`เฉพาะเจ้าของตู้ปลายทาง (${owner ? owner.full_name : perm.destOwnerId}) หรือ ADMIN เท่านั้นที่กดรับเข้าได้`, true);
         return;
       }
       const destTank = getTank(m.to_tank_id);
@@ -4474,9 +4518,9 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       const m = state.movementLogs.find(x => x.move_id === moveId);
       if (!m || m.transfer_status !== 'PENDING_RECEIVE') return;
       const perm = canActOnTransfer(m);
-      if (!perm.isDestOwner && !(allowSenderCancel && perm.isSender)) {
+      if (!perm.canConfirm && !(allowSenderCancel && perm.canCancel)) {
         const owner = getStaff(perm.destOwnerId);
-        showToast(`เฉพาะเจ้าของตู้ปลายทาง (${owner ? owner.full_name : perm.destOwnerId}) เท่านั้นที่ตีกลับได้`, true);
+        showToast(`เฉพาะเจ้าของตู้ปลายทาง (${owner ? owner.full_name : perm.destOwnerId}) หรือ ADMIN เท่านั้นที่ตีกลับได้`, true);
         return;
       }
       (m.carried_lots || []).forEach(b => {
@@ -4551,6 +4595,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
           (m.from_tank_id === t.tank_id || m.to_tank_id === t.tank_id)
         );
         const owner = t.owner_staff_id ? getStaff(t.owner_staff_id) : null;
+        const editableTank = canEditTank(t.tank_id);
         const expanded = !!ui.expandedTanks[t.tank_id] || !!q;
         const wBadge = t.water_type === 'น้ำจืด' ? 'bg-emerald-100 text-emerald-700' : 'bg-sky-100 text-sky-700';
 
@@ -4614,7 +4659,11 @@ html[data-theme="dark"] .waka-pill-btn:hover,
                             <div class="font-semibold text-slate-800">${escapeHtml(sp.name)}</div>
                             ${sp.lots.length ? `<div class="mt-0.5 flex flex-wrap gap-1">${sp.lots.map(l => {
                               const inWar = l.warranty_until && l.warranty_until >= todayIso;
-                              return `<button type="button" data-edit-lot="${escapeHtml(l.lot_id)}" title="คลิกเพื่อแก้ไขวันรับเข้า ราคา หรือประกัน" class="btn-press inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-100 hover:bg-sky-50 hover:text-sky-800 border border-transparent hover:border-sky-200 text-[10px] text-slate-600 transition-colors">${fmtThaiDate(l.received_date)} • ${l.unit_cost > 0 ? fmtNum(l.unit_cost) + 'บ.' : '0บ.'} (${fmtNum(l.qty_remaining)})${inWar ? ' <b class="text-sky-700">ประกันถึง ' + fmtThaiDate(l.warranty_until) + '</b>' : ''} <span class="text-slate-400">✎</span></button>`;
+                              const warTag = inWar ? ' <b class="text-sky-700">ประกันถึง ' + fmtThaiDate(l.warranty_until) + '</b>' : '';
+                              if (!editableTank) {
+                                return `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-100 text-[10px] text-slate-600">${fmtThaiDate(l.received_date)} • ${l.unit_cost > 0 ? fmtNum(l.unit_cost) + 'บ.' : '0บ.'} (${fmtNum(l.qty_remaining)})${warTag}</span>`;
+                              }
+                              return `<button type="button" data-edit-lot="${escapeHtml(l.lot_id)}" title="คลิกเพื่อแก้ไขวันรับเข้า ราคา หรือประกัน" class="btn-press inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-100 hover:bg-sky-50 hover:text-sky-800 border border-transparent hover:border-sky-200 text-[10px] text-slate-600 transition-colors">${fmtThaiDate(l.received_date)} • ${l.unit_cost > 0 ? fmtNum(l.unit_cost) + 'บ.' : '0บ.'} (${fmtNum(l.qty_remaining)})${warTag} <span class="text-slate-400">✎</span></button>`;
                             }).join('')}</div>` : ''}
                           </td>
                           <td class="py-2 px-1.5 text-right text-slate-600">${fmtNum(sp.startEst)}</td>
@@ -4679,6 +4728,8 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         }
         box.innerHTML = rows.map(m => {
           const locked = isMonthLocked(m.death_date);
+          const editable = canEditTank(m.tank_id);
+          const ownerLabel = !editable ? getTankOwnerLabel(m.tank_id) : '';
           const cleanNote = String(m.source_note || '').split(' | LOTS:')[0].trim();
           return `
           <div class="card-surface rounded-xl p-3.5 space-y-2.5">
@@ -4698,7 +4749,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
               </div>
             </div>
             <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
-              ${locked ? `<span class="inline-flex items-center gap-1 text-[11px] text-slate-400 font-medium"><i data-lucide="lock" class="w-3 h-3"></i> ปิดยอดแล้ว (ห้ามแก้ไข)</span>` : `
+              ${locked ? `<span class="inline-flex items-center gap-1 text-[11px] text-slate-400 font-medium"><i data-lucide="lock" class="w-3 h-3"></i> ปิดยอดแล้ว (ห้ามแก้ไข)</span>` : !editable ? `<span class="inline-flex items-center gap-1 text-[11px] text-slate-400 font-medium"><i data-lucide="lock" class="w-3 h-3"></i> เฉพาะเจ้าของตู้${ownerLabel ? ' (' + escapeHtml(ownerLabel) + ')' : ''}</span>` : `
                 <button type="button" data-edit-death="${escapeHtml(m.death_id)}" class="btn-press px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs font-semibold inline-flex items-center gap-1">
                   <i data-lucide="pencil" class="w-3.5 h-3.5"></i> แก้ไขรายละเอียด
                 </button>
@@ -4721,6 +4772,13 @@ html[data-theme="dark"] .waka-pill-btn:hover,
           const locked = isMonthLocked(m.move_date);
           const cleanNote = String(m.note || '').split(' | LOTS:')[0].trim();
           const canCancel = !locked && !(m.direction === 'TRANSFER' && m.transfer_status === 'COMPLETED') && m.transfer_status !== 'REJECTED';
+          const isIntakeMove = m.direction === 'IN' || m.direction === 'HEALTH_RETURN';
+          const permTankId = isIntakeMove ? m.to_tank_id : m.from_tank_id;
+          const isPendingTrf = m.direction === 'TRANSFER' && m.transfer_status === 'PENDING_RECEIVE';
+          const canEditMove = isPendingTrf
+            ? (canEditTank(m.to_tank_id) || canEditTank(m.from_tank_id) || Boolean(state.activeStaffId && String(m.created_by || '').trim().toUpperCase() === String(state.activeStaffId).trim().toUpperCase()))
+            : canEditTank(permTankId);
+          const moveOwnerLabel = !canEditMove ? getTankOwnerLabel(permTankId) : '';
           const badge = m.direction === 'IN' || m.direction === 'HEALTH_RETURN'
             ? 'bg-emerald-100 text-emerald-700'
             : m.direction === 'TRANSFER' ? 'bg-sky-100 text-sky-700' : 'bg-amber-100 text-amber-800';
@@ -4741,7 +4799,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
                 </div>
               </div>
               <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
-                ${locked ? `<span class="inline-flex items-center gap-1 text-[11px] text-slate-400 font-medium"><i data-lucide="lock" class="w-3 h-3"></i> ปิดยอดแล้ว</span>` : canCancel ? `
+                ${locked ? `<span class="inline-flex items-center gap-1 text-[11px] text-slate-400 font-medium"><i data-lucide="lock" class="w-3 h-3"></i> ปิดยอดแล้ว</span>` : canCancel && !canEditMove ? `<span class="inline-flex items-center gap-1 text-[11px] text-slate-400 font-medium"><i data-lucide="lock" class="w-3 h-3"></i> เฉพาะเจ้าของตู้${moveOwnerLabel ? ' (' + escapeHtml(moveOwnerLabel) + ')' : ''}</span>` : canCancel ? `
                   <button type="button" data-cancel-move="${escapeHtml(m.move_id)}" class="btn-press px-3 py-1.5 rounded-lg border border-rose-200 text-rose-700 hover:bg-rose-50 text-xs font-semibold inline-flex items-center gap-1">
                     <i data-lucide="undo-2" class="w-3.5 h-3.5"></i> ยกเลิกคืนสต็อก
                   </button>` : `<span class="text-[11px] text-slate-400">${m.direction === 'TRANSFER' && m.transfer_status === 'COMPLETED' ? 'ย้ายสมบูรณ์แล้ว (หากผิดให้ย้ายกลับ)' : 'ยกเลิกแล้ว'}</span>`}
@@ -6255,6 +6313,10 @@ const THAI_SHORT_MONTHS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','�
         if (!tile) return;
         const nextTankId = String(tile.dataset.tank || '').trim();
         if (!nextTankId) return;
+        if (!canEditTank(nextTankId)) {
+          showToast(getTankPermErrorMsg(nextTankId, 'บันทึกรายการในตู้นี้'), true);
+          return;
+        }
         ui.selectedTankId = nextTankId;
         clearErrors();
         document.getElementById('rec-qty').value = 1;
@@ -6401,6 +6463,10 @@ const THAI_SHORT_MONTHS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','�
       function openEditDeathModal(deathId) {
         const m = state.mortalityLogs.find(x => x.death_id === deathId);
         if (!m || isMonthLocked(m.death_date)) return;
+        if (!canEditTank(m.tank_id)) {
+          showToast(getTankPermErrorMsg(m.tank_id, 'แก้ไขรายละเอียดซากของตู้นี้'), true);
+          return;
+        }
         document.getElementById('edit-death-id').value = m.death_id;
         document.getElementById('edit-death-subtitle').textContent = `${m.tank_id} • ${m.species_name_snapshot} (${m.qty} ตัว • ${m.death_date})`;
         document.getElementById('edit-death-date').value = m.death_date || '';
@@ -6445,6 +6511,10 @@ const THAI_SHORT_MONTHS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','�
 
         const m = state.mortalityLogs.find(x => x.death_id === id);
         if (!m) return;
+        if (!canEditTank(m.tank_id)) {
+          showToast(getTankPermErrorMsg(m.tank_id, 'แก้ไขรายละเอียดซากของตู้นี้'), true);
+          return;
+        }
         if (isMonthLocked(m.death_date) || isMonthLocked(deathDate)) {
           showToast('ไม่สามารถแก้ไขวันที่เข้า/ออกจากเดือนที่ปิดยอดล็อกแล้ว', true);
           return;
@@ -6473,6 +6543,10 @@ const THAI_SHORT_MONTHS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','�
           const id = cancelDeathBtn.dataset.cancelDeath;
           const m = state.mortalityLogs.find(x => x.death_id === id);
           if (!m) return;
+          if (!canEditTank(m.tank_id)) {
+            showToast(getTankPermErrorMsg(m.tank_id, 'ยกเลิกรายการซากของตู้นี้'), true);
+            return;
+          }
           openConfirm('ยกเลิกรายการซากและคืนสต็อก?', `ระบบจะคืน ${m.species_name_snapshot} จำนวน ${m.qty} ตัว กลับเข้าล็อตเดิมของตู้ ${m.tank_id}`, () => {
             restoreLocalLots(m.tank_id, m.species_id, m.fifo_breakdown, m.qty);
             state.mortalityLogs = state.mortalityLogs.filter(x => x.death_id !== id);
@@ -6492,9 +6566,19 @@ const THAI_SHORT_MONTHS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','�
           const id = cancelMoveBtn.dataset.cancelMove;
           const m = state.movementLogs.find(x => x.move_id === id);
           if (!m) return;
+          const isIntakeMove = m.direction === 'IN' || m.direction === 'HEALTH_RETURN';
+          const permTankId = isIntakeMove ? m.to_tank_id : m.from_tank_id;
+          const isPendingTrf = m.direction === 'TRANSFER' && m.transfer_status === 'PENDING_RECEIVE';
+          const canEditMove = isPendingTrf
+            ? (canEditTank(m.to_tank_id) || canEditTank(m.from_tank_id) || Boolean(state.activeStaffId && String(m.created_by || '').trim().toUpperCase() === String(state.activeStaffId).trim().toUpperCase()))
+            : canEditTank(permTankId);
+          if (!canEditMove) {
+            showToast(getTankPermErrorMsg(permTankId, 'ยกเลิกรายการของตู้นี้'), true);
+            return;
+          }
           openConfirm('ยกเลิกรายการรับเข้า-ย้ายออก?', `ต้องการยกเลิกรายการ ${m.species_name_snapshot} (${m.qty} ตัว) และปรับคืนสต็อกล็อตเดิมหรือไม่?`, () => {
             if (m.direction === 'TRANSFER' && m.transfer_status === 'PENDING_RECEIVE') {
-              rejectTransfer(id);
+              rejectTransfer(id, true);
               return;
             }
             if (m.direction === 'IN' || m.direction === 'HEALTH_RETURN') {
@@ -6838,6 +6922,7 @@ const THAI_SHORT_MONTHS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','�
         document.getElementById('sc-last-death').textContent = res.lastDeathDate ? `ล่าสุด ${fmtThaiDate(res.lastDeathDate)}` : 'ยังไม่เคยตาย';
 
         // Block 1: Simple Intake list (newest first)
+        const canEditScTank = canEditTank(tankId);
         const intakes = res.rows.filter(r => r.inQty > 0).slice().reverse();
         const totalIn = intakes.reduce((s, r) => s + r.inQty, 0);
         document.getElementById('sc-in-count').textContent = intakes.length ? `รวม ${fmtNum(totalIn)} ตัว (${intakes.length} ครั้ง)` : 'ยังไม่มีข้อมูล';
@@ -6850,7 +6935,7 @@ const THAI_SHORT_MONTHS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','�
                   <div class="text-xs text-slate-600 truncate">${escapeHtml(r.note)}</div>
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
-                  ${r.lot_id ? `<button type="button" data-edit-lot="${escapeHtml(r.lot_id)}" class="btn-press px-2 py-1 rounded-lg bg-white hover:bg-sky-50 text-sky-700 border border-sky-200 text-[11px] font-semibold">แก้ไขวัน</button>` : ''}
+                  ${r.lot_id && canEditScTank ? `<button type="button" data-edit-lot="${escapeHtml(r.lot_id)}" class="btn-press px-2 py-1 rounded-lg bg-white hover:bg-sky-50 text-sky-700 border border-sky-200 text-[11px] font-semibold">แก้ไขวัน</button>` : ''}
                   <span class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold tabular-nums">+${fmtNum(r.inQty)} ตัว</span>
                 </div>
               </div>`).join('');
@@ -7054,6 +7139,10 @@ const THAI_SHORT_MONTHS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','�
       function openEditLotModal(lotId) {
         const lot = state.lots.find(l => l.lot_id === lotId);
         if (!lot) return;
+        if (!canEditTank(lot.tank_id)) {
+          showToast(getTankPermErrorMsg(lot.tank_id, 'แก้ไขหรือแยกล็อตของตู้นี้'), true);
+          return;
+        }
         const sp = getSpecies(lot.species_id);
         const rem = Number(lot.qty_remaining || 0);
         document.getElementById('edit-lot-id').value = lot.lot_id;
@@ -7100,6 +7189,10 @@ const THAI_SHORT_MONTHS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','�
         const lotId = document.getElementById('edit-lot-id').value;
         const lot = state.lots.find(l => l.lot_id === lotId);
         if (!lot) return;
+        if (!canEditTank(lot.tank_id)) {
+          showToast(getTankPermErrorMsg(lot.tank_id, 'แยกล็อตของตู้นี้'), true);
+          return;
+        }
 
         const rem = Number(lot.qty_remaining || 0);
         const splitQty = Math.floor(Number(document.getElementById('split-lot-qty').value || 0));
@@ -7236,6 +7329,10 @@ const THAI_SHORT_MONTHS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','�
 
         const lot = state.lots.find(l => l.lot_id === lotId);
         if (!lot) return;
+        if (!canEditTank(lot.tank_id)) {
+          showToast(getTankPermErrorMsg(lot.tank_id, 'แก้ไขข้อมูลล็อตของตู้นี้'), true);
+          return;
+        }
 
         const oldDate = lot.received_date;
         lot.received_date = newDate;

@@ -1760,7 +1760,13 @@
   }
 
   function canWriteTank(tank) {
-    return tank ? canWriteScope(getTankScope(tank)) : false;
+    if (!currentUser || !tank) return false;
+    if (currentUser.isAdmin) return true;
+    const owner = String(tank.owner_staff_id || '').trim().toUpperCase();
+    const staffId = String(currentUser.staffId || currentUser.staff_id || '').trim().toUpperCase();
+    if (owner === 'SHARED') return true;
+    if (owner && staffId) return owner === staffId;
+    return canWriteScope(getTankScope(tank));
   }
 
   /* ======================== API CLIENT ======================== */
@@ -2520,6 +2526,7 @@
     const isSharedMode = activeLogMode === 'shared-tank' || scope === 'shared';
     const writableTanks = state.tanks.filter(t => {
       if (t.is_active === false) return false;
+      if (!canWriteTank(t)) return false;
       const ts = getTankScope(t);
       if (isSharedMode) return ts === 'shared';
       if (scope === 'all') return true;
@@ -3858,19 +3865,22 @@
       const isCross = m.direction === 'EXPORT_DISPLAY';
       const fromTk = state.tanks.find(t => t.tank_id === m.from_tank_id);
       const toTk = state.tanks.find(t => t.tank_id === m.to_tank_id);
-      const canAct = Boolean((currentUser && currentUser.isAdmin) || canWriteTank(fromTk) || canWriteTank(toTk));
+      const canConfirm = canWriteTank(toTk);
+      const canReject = canWriteTank(fromTk) || canWriteTank(toTk);
       const stBadge = m.transfer_status === 'PENDING_RECEIVE'
         ? `<span class="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">${isCross ? 'รอรับใน AquaLog' : 'รอยืนยันรับเข้า'}</span>`
         : m.transfer_status === 'COMPLETED'
           ? '<span class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">รับเข้าเรียบร้อย</span>'
           : '<span class="px-2 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800">ตีกลับ / คืนสต็อกแล้ว</span>';
       const actions = m.transfer_status === 'PENDING_RECEIVE'
-        ? (canAct
-            ? (isCross
+        ? (isCross
+            ? (canReject
                 ? `<button data-act="reject" data-id="${esc(m.move_id)}" class="trf-act tap-target px-3 py-1.5 rounded-xl border border-rose-300 text-rose-700 text-xs font-bold">ยกเลิกคำขอ (คืนสต็อก)</button>`
-                : `<button data-act="confirm" data-id="${esc(m.move_id)}" class="trf-act tap-target px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">ยืนยันรับเข้า</button>
-                   <button data-act="reject" data-id="${esc(m.move_id)}" class="trf-act tap-target px-3 py-1.5 rounded-xl border border-rose-300 text-rose-700 text-xs font-bold">ตีกลับ</button>`)
-            : '<span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-500 text-[11px] font-semibold">ดูอย่างเดียว</span>')
+                : '<span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-500 text-[11px] font-semibold">ดูอย่างเดียว</span>')
+            : ((canConfirm || canReject)
+                ? `${canConfirm ? `<button data-act="confirm" data-id="${esc(m.move_id)}" class="trf-act tap-target px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">ยืนยันรับเข้า</button>` : ''}
+                   ${canReject ? `<button data-act="reject" data-id="${esc(m.move_id)}" class="trf-act tap-target px-3 py-1.5 rounded-xl border border-rose-300 text-rose-700 text-xs font-bold">ตีกลับ</button>` : ''}`
+                : '<span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-500 text-[11px] font-semibold">ดูอย่างเดียว</span>'))
         : '';
       return `
         <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -3942,7 +3952,7 @@
                     : ''}</div>
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
-                  ${l.life_stage === 'พ่อแม่พันธุ์'
+                  ${editable && l.life_stage === 'พ่อแม่พันธุ์'
                     ? `<button type="button" data-lot="${esc(l.lot_id)}" class="btn-edit-lot-price px-2.5 py-1.5 rounded-lg text-[11px] font-bold border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 whitespace-nowrap" title="แก้ไขราคาพ่อแม่พันธุ์">แก้ไขราคา</button>`
                     : ''}
                   ${editable
@@ -5711,12 +5721,15 @@
   function openEditPriceModal(lotId) {
     const l = state.lots.find(x => x.lot_id === lotId);
     if (!l || l.life_stage !== 'พ่อแม่พันธุ์') return;
+    const tk = state.tanks.find(t => t.tank_id === l.tank_id);
+    if (!canWriteTank(tk)) {
+      showToast('เฉพาะแอดมินหรือเจ้าของตู้เท่านั้นที่แก้ไขราคาตู้นี้ได้', true);
+      return;
+    }
     editingPriceLot = l;
 
     const sp = state.species.find(s => s.species_id === l.species_id);
     editingPriceMasterRef = sp ? Number(sp.reference_price || 0) : 0;
-
-    const tk = state.tanks.find(t => t.tank_id === l.tank_id);
     document.getElementById('ep-lot-id').value = l.lot_id;
     document.getElementById('ep-species-name').textContent = l.species_name_snapshot || (sp ? sp.species_name_th : l.species_id);
     document.getElementById('ep-lot-meta').textContent = `${l.lot_id} • ${tk ? tk.tank_name : l.tank_id} • คงเหลือ ${fmtNum(l.qty_remaining)} ตัว`;
@@ -5729,7 +5742,8 @@
       x.lot_id !== l.lot_id &&
       x.species_id === l.species_id &&
       x.life_stage === 'พ่อแม่พันธุ์' &&
-      Number(x.unit_cost || 0) === 0
+      Number(x.unit_cost || 0) === 0 &&
+      canWriteTank(state.tanks.find(t => t.tank_id === x.tank_id))
     );
     const zeroWrap = document.getElementById('ep-apply-zero-wrap');
     const zeroCb = document.getElementById('ep-apply-zero');
@@ -5803,7 +5817,7 @@
           }
           if (applyZero) {
             state.lots.forEach(x => {
-              if (x.lot_id !== lotId && x.species_id === speciesId && x.life_stage === 'พ่อแม่พันธุ์' && Number(x.unit_cost || 0) === 0) {
+              if (x.lot_id !== lotId && x.species_id === speciesId && x.life_stage === 'พ่อแม่พันธุ์' && Number(x.unit_cost || 0) === 0 && canWriteTank(state.tanks.find(t => t.tank_id === x.tank_id))) {
                 x.unit_cost = newCost;
                 localCount++;
               }
@@ -5851,6 +5865,12 @@
     const btn = e.target.closest('.btn-toggle-ready');
     if (!btn) return;
     const lotId = btn.dataset.lot;
+    const lotObj = state.lots.find(x => x.lot_id === lotId);
+    const lotTk = lotObj ? state.tanks.find(t => t.tank_id === lotObj.tank_id) : null;
+    if (!canWriteTank(lotTk)) {
+      showToast('เฉพาะแอดมินหรือเจ้าของตู้เท่านั้นที่แก้ไขสถานะตู้นี้ได้', true);
+      return;
+    }
     const nextReady = btn.dataset.ready !== '1';
     btn.disabled = true;
     try {
