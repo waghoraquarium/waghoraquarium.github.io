@@ -1,17 +1,21 @@
 /* ==========================================================================
  * Waghor Aquarium Centralized SSO — Client Auth SDK Stylesheet
- * Light-mode Navy-Blue formal theme with strict .waghor-auth-* isolation.
- * Safe against Tailwind Preflight, global input/button resets, iOS PWA
- * safe-area insets, high z-index modals, and A4 print stylesheets.
+ * Liquid Morphing Split-Screen Edition (Deep Navy & Ocean Blue)
+ * Strict .waghor-auth-* isolation: safe against Tailwind Preflight, global
+ * input/button resets, iOS PWA safe-area insets, high z-index modals, and
+ * A4 print stylesheets.
  * ========================================================================== */
 
 :root {
-  --waghor-navy-950: #071527;
-  --waghor-navy-900: #0f2744;
-  --waghor-navy-800: #1e3a5f;
+  --waghor-navy-950: #061224;
+  --waghor-navy-900: #0b1f3a;
+  --waghor-navy-800: #132f54;
+  --waghor-navy-700: #1e3a5f;
   --waghor-accent: #1d4ed8;
-  --waghor-accent-hover: #1e40af;
-  --waghor-canvas: #f8fafc;
+  --waghor-accent-hover: #2563eb;
+  --waghor-cyan: #38bdf8;
+  --waghor-cyan-soft: #e0f2fe;
+  --waghor-canvas: #f6f8fb;
   --waghor-surface: #ffffff;
   --waghor-border: #cbd5e1;
   --waghor-border-light: #e2e8f0;
@@ -60,9 +64,12 @@ body.waghor-auth-locked {
     max(16px, env(safe-area-inset-right, 0px))
     max(16px, env(safe-area-inset-bottom, 0px))
     max(16px, env(safe-area-inset-left, 0px));
-  background: rgba(15, 39, 68, 0.78);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  background:
+    radial-gradient(circle at 14% 18%, rgba(29, 78, 216, 0.32) 0%, transparent 42%),
+    radial-gradient(circle at 86% 82%, rgba(14, 165, 233, 0.24) 0%, transparent 45%),
+    rgba(6, 18, 36, 0.86);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   overflow-y: auto;
   overscroll-behavior: contain;
   color: var(--waghor-ink);
@@ -71,7 +78,7 @@ body.waghor-auth-locked {
   text-align: left;
 }
 
-/* Modal Card */
+/* Standard Modal Card (used by Unauthorized Screen) */
 .waghor-auth-card {
   width: 100%;
   max-width: 420px;
@@ -80,16 +87,288 @@ body.waghor-auth-locked {
   background: var(--waghor-surface);
   border: 1px solid var(--waghor-border-light);
   border-radius: 22px;
-  box-shadow: 0 24px 56px rgba(7, 21, 39, 0.34);
+  box-shadow: 0 24px 56px rgba(6, 18, 36, 0.42);
   overflow: hidden;
   color: var(--waghor-ink);
 }
 
-/* Formal Navy-Blue Header */
+/* ==========================================================================
+ * Liquid Morphing Split-Screen Login Card
+ * ========================================================================== */
+.waghor-auth-card--liquid {
+  position: relative;
+  width: 100%;
+  max-width: 860px;
+  min-height: 540px;
+  margin: auto;
+  padding: 0;
+  border-radius: 28px;
+  border: 1px solid rgba(148, 197, 255, 0.2);
+  background: linear-gradient(155deg, #0b1f3a 0%, #102a4e 52%, #091a32 100%);
+  box-shadow:
+    0 32px 72px rgba(3, 10, 24, 0.58),
+    0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+  overflow: hidden;
+  color: #ffffff;
+  isolation: isolate;
+}
+
+/* Subtle decorative ambient orbs inside dark navy backdrop */
+.waghor-auth-card--liquid::before,
+.waghor-auth-card--liquid::after {
+  content: "";
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.waghor-auth-card--liquid::before {
+  width: 280px;
+  height: 280px;
+  top: -110px;
+  right: -80px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.16) 0%, transparent 70%);
+}
+
+.waghor-auth-card--liquid::after {
+  width: 240px;
+  height: 240px;
+  bottom: -95px;
+  left: -70px;
+  background: radial-gradient(circle, rgba(29, 78, 216, 0.2) 0%, transparent 70%);
+}
+
+/* Full-bleed SVG Liquid Wave Layer */
+.waghor-auth-liquid-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Two-Column Split Content Grid */
+.waghor-auth-split-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 540px;
+  width: 100%;
+}
+
+/* Brand & Underwater Illustration Pane (rides on the White Liquid side) */
+.waghor-auth-brand-pane {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 28px 34px 24px 30px;
+  color: var(--waghor-navy-900);
+  transition: opacity 0.28s ease, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Form & Auth Pane (rides on the Deep Navy side) */
+.waghor-auth-form-pane {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 34px 38px 30px 38px;
+  color: #ffffff;
+  transition: opacity 0.28s ease, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Swapped state: Brand moves Right, Form moves Left */
+.waghor-auth-card--liquid.waghor-auth-swapped .waghor-auth-brand-pane {
+  grid-column: 2;
+  grid-row: 1;
+  padding: 28px 30px 24px 38px;
+}
+
+.waghor-auth-card--liquid.waghor-auth-swapped .waghor-auth-form-pane {
+  grid-column: 1;
+  grid-row: 1;
+  padding: 34px 40px 30px 34px;
+}
+
+.waghor-auth-card--liquid:not(.waghor-auth-swapped) .waghor-auth-brand-pane {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.waghor-auth-card--liquid:not(.waghor-auth-swapped) .waghor-auth-form-pane {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+/* Brief content fade during the liquid sweep crossing */
+.waghor-auth-card--liquid.waghor-auth-morphing .waghor-auth-brand-pane,
+.waghor-auth-card--liquid.waghor-auth-morphing .waghor-auth-form-pane {
+  opacity: 0;
+  transform: scale(0.97);
+}
+
+/* Top Brand Header inside White Pane */
+.waghor-auth-liquid-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+}
+
+.waghor-auth-liquid-brand-name {
+  margin: 0;
+  padding: 0;
+  font-size: 16.5px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--waghor-navy-900);
+}
+
+.waghor-auth-liquid-brand-sub {
+  margin: 2px 0 0;
+  padding: 0;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #1d4ed8;
+}
+
+/* Center Underwater Vector Illustration */
+.waghor-auth-scene-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 10px 0;
+  padding: 0;
+}
+
+.waghor-auth-scene-svg {
+  width: 100%;
+  max-width: 270px;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+/* Gentle floating motion for bubbles & marine elements */
+@keyframes waghorFloatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes waghorFloatAlt {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px);
+  }
+  50% {
+    transform: translateY(-10px) translateX(3px);
+  }
+}
+
+@keyframes waghorPulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.38);
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgba(56, 189, 248, 0);
+  }
+}
+
+.waghor-float-1 {
+  animation: waghorFloatSlow 4.2s ease-in-out infinite;
+}
+
+.waghor-float-2 {
+  animation: waghorFloatAlt 5.4s ease-in-out infinite;
+}
+
+.waghor-float-3 {
+  animation: waghorFloatSlow 3.6s ease-in-out infinite 0.7s;
+}
+
+.waghor-auth-scene-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  background: rgba(29, 78, 216, 0.08);
+  border: 1px solid rgba(29, 78, 216, 0.16);
+  color: var(--waghor-navy-800);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.waghor-auth-scene-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: #0ea5e9;
+  flex: 0 0 7px;
+}
+
+/* Bottom Copyright inside White Pane */
+.waghor-auth-brand-foot {
+  margin: 0;
+  padding: 0;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: #64748b;
+}
+
+.waghor-auth-brand-foot strong {
+  display: block;
+  font-weight: 700;
+  color: var(--waghor-navy-800);
+}
+
+/* ==========================================================================
+ * Form Pane Typography & Controls (Dark Navy Side)
+ * ========================================================================== */
+.waghor-auth-form-head {
+  margin: 0 0 20px;
+  padding: 0;
+}
+
+.waghor-auth-card--liquid .waghor-auth-title {
+  margin: 0;
+  padding: 0;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: #ffffff;
+}
+
+.waghor-auth-card--liquid .waghor-auth-subtitle {
+  margin: 5px 0 0;
+  padding: 0;
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: #93c5fd;
+}
+
+/* Formal Navy-Blue Header (retained for Unauthorized Screen) */
 .waghor-auth-header {
   margin: 0;
   padding: 18px 22px 17px;
-  background: linear-gradient(135deg, #0B1F3A 0%, #1E3A5F 100%);
+  background: linear-gradient(135deg, #0b1f3a 0%, #1e3a5f 100%);
   color: #ffffff;
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
@@ -109,16 +388,16 @@ body.waghor-auth-locked {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 11px;
-  background: rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  background: linear-gradient(135deg, #0b1f3a 0%, #1d4ed8 100%);
   border: 1px solid rgba(255, 255, 255, 0.22);
   color: #ffffff;
 }
 
 .waghor-auth-brand-icon--logo {
-  flex: 0 0 46px;
-  width: 46px;
-  height: 46px;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   border-radius: 0;
   background: transparent;
@@ -133,7 +412,7 @@ body.waghor-auth-locked {
   height: 100%;
   object-fit: contain;
   border-radius: 0;
-  filter: drop-shadow(0 2px 6px rgba(7, 21, 39, 0.35));
+  filter: drop-shadow(0 3px 6px rgba(11, 31, 58, 0.24));
 }
 
 .waghor-auth-brand-icon--danger {
@@ -165,22 +444,22 @@ body.waghor-auth-locked {
   color: #cbd5e1;
 }
 
-/* Card Body */
+/* Card Body (Unauthorized screen) */
 .waghor-auth-body {
   margin: 0;
   padding: 22px 24px 24px;
   background: var(--waghor-surface);
 }
 
-/* Informational Reason Banner (e.g. session expired / forceRelogin reason) */
+/* Informational Reason Banner */
 .waghor-auth-reason {
   margin: 0 0 14px;
-  padding: 10px 12px;
-  border-radius: 10px;
-  border: 1px solid #bfdbfe;
-  background: #eff6ff;
-  color: var(--waghor-navy-900);
-  font-size: 13.5px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(56, 189, 248, 0.38);
+  background: rgba(14, 165, 233, 0.14);
+  color: #e0f2fe;
+  font-size: 13px;
   font-weight: 500;
   line-height: 1.45;
 }
@@ -188,12 +467,12 @@ body.waghor-auth-locked {
 /* Error Alert */
 .waghor-auth-error {
   margin: 0 0 14px;
-  padding: 10px 12px;
-  border-radius: 10px;
-  border: 1px solid var(--waghor-danger-border);
-  background: var(--waghor-danger-bg);
-  color: var(--waghor-danger);
-  font-size: 13.5px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(251, 113, 133, 0.45);
+  background: rgba(190, 18, 60, 0.22);
+  color: #ffe4e6;
+  font-size: 13px;
   font-weight: 600;
   line-height: 1.45;
 }
@@ -202,7 +481,7 @@ body.waghor-auth-locked {
   display: none !important;
 }
 
-/* Form Elements (explicitly overriding Tailwind Preflight & global app CSS) */
+/* Form Elements */
 .waghor-auth-form {
   display: block;
   margin: 0;
@@ -210,30 +489,31 @@ body.waghor-auth-locked {
 }
 
 .waghor-auth-field {
-  margin: 0 0 16px;
+  margin: 0 0 14px;
   padding: 0;
 }
 
 .waghor-auth-label {
   display: block;
-  margin: 0 0 6px;
+  margin: 0 0 6px 6px;
   padding: 0;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 600;
   line-height: 1.4;
-  color: var(--waghor-navy-900);
+  color: #dbeafe;
 }
 
+/* Pill-Shaped Dark Navy Inputs (16px floor prevents iOS zoom) */
 .waghor-auth-input {
   display: block;
   width: 100%;
-  min-height: 44px;
+  min-height: 46px;
   margin: 0;
-  padding: 10px 14px;
-  border: 1.5px solid var(--waghor-border);
-  border-radius: 12px;
-  background: #F6F8FB;
-  color: var(--waghor-ink);
+  padding: 11px 18px;
+  border: 1.5px solid rgba(148, 197, 255, 0.24);
+  border-radius: 9999px;
+  background: rgba(6, 18, 36, 0.52);
+  color: #ffffff;
   font-size: 16px;
   font-weight: 500;
   line-height: 1.4;
@@ -242,22 +522,23 @@ body.waghor-auth-locked {
   -webkit-appearance: none;
   user-select: text !important;
   -webkit-user-select: text !important;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
 }
 
 .waghor-auth-input::placeholder {
-  color: #94a3b8;
+  color: rgba(148, 163, 184, 0.78);
   opacity: 1;
 }
 
 .waghor-auth-input:focus {
-  border-color: var(--waghor-accent);
-  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.16);
+  border-color: var(--waghor-cyan);
+  background: rgba(6, 18, 36, 0.76);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22);
 }
 
 .waghor-auth-input:disabled {
-  background: #f1f5f9;
-  color: #64748b;
+  background: rgba(15, 23, 42, 0.45);
+  color: #94a3b8;
   cursor: not-allowed;
 }
 
@@ -271,22 +552,22 @@ body.waghor-auth-locked {
 }
 
 .waghor-auth-pin-wrap .waghor-auth-input {
-  padding-right: 52px;
+  padding-right: 60px;
 }
 
 .waghor-auth-pin-toggle {
   position: absolute;
-  right: 2px;
+  right: 4px;
   top: 50%;
   transform: translateY(-50%);
-  min-width: 44px;
+  min-width: 48px;
   min-height: 44px;
   margin: 0;
-  padding: 0 10px;
+  padding: 0 12px;
   border: none;
-  border-radius: 8px;
+  border-radius: 9999px;
   background: transparent;
-  color: var(--waghor-muted);
+  color: #93c5fd;
   font-size: 13px;
   font-weight: 600;
   line-height: 1;
@@ -294,16 +575,53 @@ body.waghor-auth-locked {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  transition: color 0.15s ease, background-color 0.15s ease;
 }
 
 .waghor-auth-pin-toggle:hover:not(:disabled) {
-  color: var(--waghor-navy-900);
-  background: #f1f5f9;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
 }
 
 .waghor-auth-pin-toggle:focus-visible {
-  outline: 2px solid var(--waghor-accent);
+  outline: 2px solid var(--waghor-cyan);
   outline-offset: 1px;
+}
+
+/* Subtle right-aligned link under PIN */
+.waghor-auth-inline-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin: -6px 4px 14px;
+  padding: 0;
+}
+
+.waghor-auth-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 36px;
+  padding: 4px 6px;
+  border: none;
+  background: transparent;
+  color: #7dd3fc;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.waghor-auth-text-link:hover:not(:disabled) {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.waghor-auth-text-link:focus-visible {
+  outline: 2px solid var(--waghor-cyan);
+  border-radius: 8px;
 }
 
 /* Action Buttons */
@@ -311,7 +629,7 @@ body.waghor-auth-locked {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  margin: 6px 0 0;
+  margin: 4px 0 0;
   padding: 0;
 }
 
@@ -321,43 +639,48 @@ body.waghor-auth-locked {
   justify-content: center;
   gap: 8px;
   width: 100%;
-  min-height: 44px;
+  min-height: 46px;
   margin: 0;
-  padding: 11px 16px;
+  padding: 11px 18px;
   border: 1.5px solid transparent;
-  border-radius: 10px;
+  border-radius: 9999px;
   font-size: 15.5px;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.3;
   text-decoration: none;
   text-align: center;
   cursor: pointer;
   appearance: none;
   -webkit-appearance: none;
-  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.12s ease, box-shadow 0.18s ease;
+}
+
+.waghor-auth-btn:active:not(:disabled) {
+  transform: scale(0.985);
 }
 
 .waghor-auth-btn:focus-visible {
-  outline: 2px solid var(--waghor-accent);
+  outline: 2px solid var(--waghor-cyan);
   outline-offset: 2px;
 }
 
 .waghor-auth-btn--primary {
-  border-radius: 13px;
-  background: var(--waghor-accent);
-  border-color: var(--waghor-navy-900);
+  background: linear-gradient(135deg, #2563eb 0%, #0284c7 100%);
+  border-color: rgba(125, 211, 252, 0.35);
   color: #ffffff;
+  box-shadow: 0 10px 24px rgba(2, 132, 199, 0.32);
 }
 
 .waghor-auth-btn--primary:hover:not(:disabled) {
-  background: var(--waghor-accent-hover);
-  border-color: var(--waghor-accent);
+  background: linear-gradient(135deg, #3b82f6 0%, #0ea5e9 100%);
+  box-shadow: 0 12px 28px rgba(14, 165, 233, 0.42);
 }
 
 .waghor-auth-btn--primary:disabled {
-  background: #64748b;
-  border-color: #64748b;
-  color: #f8fafc;
+  background: #475569;
+  border-color: #475569;
+  color: #e2e8f0;
+  box-shadow: none;
   cursor: wait;
 }
 
@@ -372,17 +695,199 @@ body.waghor-auth-locked {
   border-color: #94a3b8;
 }
 
+/* Mode Switch Button inside Dark Navy Pane */
+.waghor-auth-mode-switch-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 44px;
+  margin: 12px 0 0;
+  padding: 10px 16px;
+  border: 1px solid rgba(148, 197, 255, 0.24);
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #e0f2fe;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.waghor-auth-mode-switch-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.13);
+  border-color: rgba(125, 211, 252, 0.48);
+  color: #ffffff;
+}
+
+.waghor-auth-mode-switch-btn:focus-visible {
+  outline: 2px solid var(--waghor-cyan);
+  outline-offset: 2px;
+}
+
+.waghor-auth-mode-switch-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.waghor-auth-mode-switch-btn--back {
+  margin-top: 10px;
+}
+
+/* Footer Note inside Dark Navy Pane */
 .waghor-auth-footer-note {
-  margin: 14px 0 0;
-  padding: 12px 0 0;
-  border-top: 1px solid var(--waghor-border-light);
-  font-size: 12.5px;
-  line-height: 1.45;
-  color: var(--waghor-muted);
+  margin: 18px 0 0;
+  padding: 14px 0 0;
+  border-top: 1px solid rgba(148, 197, 255, 0.14);
+  font-size: 12px;
+  line-height: 1.5;
+  color: rgba(191, 219, 254, 0.78);
   text-align: center;
 }
 
-/* Unauthorized Screen */
+/* ==========================================================================
+ * Biometric-First Login Mode (Dark Navy Side)
+ * ========================================================================== */
+.waghor-auth-bio-wrap {
+  margin-bottom: 4px;
+}
+
+.waghor-auth-bio-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 4px;
+  padding: 6px 0 2px;
+}
+
+.waghor-auth-bio-hero-icon {
+  width: 72px;
+  height: 72px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 0 14px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.28) 0%, rgba(14, 165, 233, 0.22) 100%);
+  border: 1.5px solid rgba(125, 211, 252, 0.45);
+  color: #7dd3fc;
+  animation: waghorPulseGlow 2.8s ease-in-out infinite;
+}
+
+.waghor-auth-bio-account {
+  margin: 0 0 4px;
+  padding: 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #ffffff;
+}
+
+.waghor-auth-bio-sub {
+  margin: 0 0 20px;
+  padding: 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #bfdbfe;
+}
+
+.waghor-auth-bio-btn {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 18px;
+  border: 1.5px solid rgba(125, 211, 252, 0.35);
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #2563eb 0%, #0284c7 100%);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 15.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(2, 132, 199, 0.34);
+  transition: background 0.18s ease, transform 0.12s ease, box-shadow 0.18s ease;
+}
+
+.waghor-auth-bio-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #3b82f6 0%, #0ea5e9 100%);
+  box-shadow: 0 12px 28px rgba(14, 165, 233, 0.45);
+}
+
+.waghor-auth-bio-btn:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.waghor-auth-bio-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.waghor-auth-bio-btn--primary {
+  min-height: 50px;
+}
+
+/* ==========================================================================
+ * Help / Support Info Panel (Liquid Morph Alternate View)
+ * ========================================================================== */
+.waghor-auth-help-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+}
+
+.waghor-auth-help-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.waghor-auth-help-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 16px;
+  background: rgba(6, 18, 36, 0.48);
+  border: 1px solid rgba(148, 197, 255, 0.16);
+  font-size: 13px;
+  line-height: 1.5;
+  color: #dbeafe;
+}
+
+.waghor-auth-help-num {
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: rgba(56, 189, 248, 0.2);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  color: #7dd3fc;
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+}
+
+.waghor-auth-help-item strong {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+ * Unauthorized Screen (Preserved)
+ * ========================================================================== */
 .waghor-auth-unauth-box {
   margin: 0;
   padding: 4px 0 0;
@@ -430,7 +935,9 @@ body.waghor-auth-locked {
   color: var(--waghor-muted);
 }
 
-/* Compact User Badge (inline in header or floating) */
+/* ==========================================================================
+ * Compact User Badge (inline in header or floating — Preserved)
+ * ========================================================================== */
 .waghor-auth-floating {
   position: fixed;
   top: calc(env(safe-area-inset-top, 0px) + 12px);
@@ -524,18 +1031,82 @@ body.waghor-auth-locked {
   outline-offset: 2px;
 }
 
-/* Mobile & iOS PWA Standalone Adjustments */
-@media (max-width: 480px) {
-  .waghor-auth-card {
-    border-radius: 14px;
+.waghor-auth-badge-bio {
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #0f294a;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.waghor-auth-badge-bio-active {
+  border-color: #6ee7b7;
+  background: #ecfdf5;
+  color: #047857;
+}
+
+/* ==========================================================================
+ * Responsive Mobile & iOS PWA Layout (< 720px)
+ * Vertical Top-to-Bottom Liquid Wave Split
+ * ========================================================================== */
+@media (max-width: 719px) {
+  .waghor-auth-card--liquid {
+    max-width: 420px;
+    min-height: auto;
+    border-radius: 24px;
   }
 
-  .waghor-auth-header {
-    padding: 18px 18px 16px;
+  .waghor-auth-split-grid {
+    grid-template-columns: 1fr;
+    min-height: auto;
   }
 
-  .waghor-auth-body {
-    padding: 18px;
+  .waghor-auth-card--liquid:not(.waghor-auth-swapped) .waghor-auth-brand-pane,
+  .waghor-auth-card--liquid.waghor-auth-swapped .waghor-auth-brand-pane {
+    grid-column: 1;
+    grid-row: 1;
+    padding: 20px 22px 34px;
+    align-items: center;
+    text-align: center;
+  }
+
+  .waghor-auth-card--liquid:not(.waghor-auth-swapped) .waghor-auth-form-pane,
+  .waghor-auth-card--liquid.waghor-auth-swapped .waghor-auth-form-pane {
+    grid-column: 1;
+    grid-row: 2;
+    padding: 22px 22px 24px;
+  }
+
+  .waghor-auth-liquid-brand {
+    justify-content: center;
+    text-align: left;
+  }
+
+  .waghor-auth-scene-wrap {
+    margin: 8px 0 0;
+  }
+
+  .waghor-auth-scene-svg {
+    max-width: 150px;
+  }
+
+  .waghor-auth-scene-pill,
+  .waghor-auth-brand-foot {
+    display: none;
+  }
+
+  .waghor-auth-form-head {
+    margin-bottom: 16px;
+    text-align: center;
+  }
+
+  .waghor-auth-card--liquid .waghor-auth-title {
+    font-size: 22px;
   }
 
   .waghor-auth-badge {
@@ -574,176 +1145,17 @@ body.waghor-auth-locked {
 @media (prefers-reduced-motion: reduce) {
   .waghor-auth-overlay,
   .waghor-auth-card,
+  .waghor-auth-brand-pane,
+  .waghor-auth-form-pane,
   .waghor-auth-btn,
   .waghor-auth-input,
   .waghor-auth-badge,
-  .waghor-auth-badge-logout {
+  .waghor-auth-badge-logout,
+  .waghor-float-1,
+  .waghor-float-2,
+  .waghor-float-3,
+  .waghor-auth-bio-hero-icon {
     transition: none !important;
     animation: none !important;
   }
-}
-
-/* === Biometric (Face ID / Touch ID) Controls === */
-.waghor-auth-bio-wrap {
-  margin-bottom: 14px;
-}
-
-.waghor-auth-bio-btn {
-  width: 100%;
-  min-height: 46px;
-  padding: 10px 14px;
-  border: 1.5px solid #0B1F3A;
-  border-radius: 13px;
-  background: #EFF6FF;
-  color: #0B1F3A;
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-  box-shadow: none;
-  transition: opacity 0.15s ease, transform 0.1s ease;
-}
-
-.waghor-auth-bio-btn:hover:not(:disabled) {
-  background: #0B1F3A;
-  color: #ffffff;
-}
-
-.waghor-auth-bio-btn:disabled {
-  opacity: 0.65;
-  cursor: not-allowed;
-}
-
-.waghor-auth-bio-divider {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 12px;
-  color: #64748b;
-  font-size: 12px;
-}
-
-.waghor-auth-bio-divider::before,
-.waghor-auth-bio-divider::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: #e2e8f0;
-}
-
-.waghor-auth-badge-bio {
-  padding: 4px 9px;
-  border-radius: 999px;
-  border: 1px solid #cbd5e1;
-  background: #f8fafc;
-  color: #0f294a;
-  font-family: inherit;
-  font-size: 11px;
-  font-weight: 600;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.waghor-auth-badge-bio-active {
-  border-color: #6ee7b7;
-  background: #ecfdf5;
-  color: #047857;
-}
-
-/* === Biometric-First Login Mode === */
-.waghor-auth-bio-panel {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  margin-bottom: 4px;
-  padding: 6px 0 2px;
-}
-
-.waghor-auth-bio-hero-icon {
-  width: 64px;
-  height: 64px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 0 12px;
-  border-radius: 18px;
-  background: #EFF6FF;
-  border: 1.5px solid #BFDBFE;
-  color: #1D4ED8;
-}
-
-.waghor-auth-bio-account {
-  margin: 0 0 4px;
-  padding: 0;
-  font-size: 17px;
-  font-weight: 700;
-  line-height: 1.35;
-  color: var(--waghor-navy-900);
-}
-
-.waghor-auth-bio-sub {
-  margin: 0 0 18px;
-  padding: 0;
-  font-size: 13.5px;
-  line-height: 1.45;
-  color: var(--waghor-muted);
-}
-
-.waghor-auth-bio-btn--primary {
-  min-height: 50px;
-  padding: 12px 16px;
-  border: 1.5px solid var(--waghor-navy-900);
-  border-radius: 13px;
-  background: linear-gradient(135deg, #0B1F3A 0%, #1D4ED8 100%);
-  color: #ffffff;
-  font-size: 15.5px;
-  font-weight: 700;
-  box-shadow: 0 8px 20px rgba(29, 78, 216, 0.22);
-}
-
-.waghor-auth-bio-btn--primary:hover:not(:disabled) {
-  background: linear-gradient(135deg, #071527 0%, #1E40AF 100%);
-  color: #ffffff;
-}
-
-.waghor-auth-mode-switch-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  min-height: 44px;
-  margin: 12px 0 0;
-  padding: 10px 14px;
-  border: 1px solid var(--waghor-border);
-  border-radius: 12px;
-  background: var(--waghor-canvas);
-  color: var(--waghor-navy-900);
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.3;
-  cursor: pointer;
-  appearance: none;
-  -webkit-appearance: none;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
-}
-
-.waghor-auth-mode-switch-btn:hover:not(:disabled) {
-  background: #e2e8f0;
-  border-color: #94a3b8;
-}
-
-.waghor-auth-mode-switch-btn:focus-visible {
-  outline: 2px solid var(--waghor-accent);
-  outline-offset: 2px;
-}
-
-.waghor-auth-mode-switch-btn:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-.waghor-auth-mode-switch-btn--back {
-  margin-top: 10px;
 }

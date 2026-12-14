@@ -43,7 +43,8 @@
     skipNextAutoBiometric: false,
     badgeEl: null,
     keydownHandler: null,
-    keydownDoc: null
+    keydownDoc: null,
+    liquidCleanup: null
   };
 
   function createDefaultConfig() {
@@ -588,6 +589,14 @@
   }
 
   function removeLoginModal() {
+    if (typeof state.liquidCleanup === 'function') {
+      try {
+        state.liquidCleanup();
+      } catch (_) {
+        // Ignore animation cleanup errors
+      }
+      state.liquidCleanup = null;
+    }
     var doc = getDoc();
     if (!doc) return;
     removeElementNode(findNode(doc, 'waghor-auth-login-overlay', 'data-waghor-auth-modal'));
@@ -1016,6 +1025,431 @@
     return Promise.resolve(cloneProfile(profile));
   }
 
+  function createWaghorAquariumSceneSvg(doc) {
+    if (!doc || typeof doc.createElementNS !== 'function') return null;
+
+    function el(tag, attrs, parent) {
+      var node = doc.createElementNS(SVG_NS, tag);
+      if (attrs) {
+        var keys = Object.keys(attrs);
+        for (var i = 0; i < keys.length; i++) {
+          node.setAttribute(keys[i], String(attrs[keys[i]]));
+        }
+      }
+      if (parent) parent.appendChild(node);
+      return node;
+    }
+
+    var svg = el('svg', {
+      'class': 'waghor-auth-scene-svg',
+      viewBox: '0 0 280 220',
+      fill: 'none',
+      'aria-hidden': 'true'
+    });
+
+    var defs = el('defs', null, svg);
+
+    var orbGrad = el('linearGradient', { id: 'waghorOrbGrad', x1: '0%', y1: '0%', x2: '100%', y2: '100%' }, defs);
+    el('stop', { offset: '0%', 'stop-color': '#dbeafe' }, orbGrad);
+    el('stop', { offset: '55%', 'stop-color': '#bae6fd' }, orbGrad);
+    el('stop', { offset: '100%', 'stop-color': '#e0f2fe' }, orbGrad);
+
+    var waterGrad = el('linearGradient', { id: 'waghorWaterGrad', x1: '0%', y1: '0%', x2: '0%', y2: '100%' }, defs);
+    el('stop', { offset: '0%', 'stop-color': '#0284c7' }, waterGrad);
+    el('stop', { offset: '100%', 'stop-color': '#0b1f3a' }, waterGrad);
+
+    var mantaGrad = el('linearGradient', { id: 'waghorMantaGrad', x1: '0%', y1: '0%', x2: '100%', y2: '100%' }, defs);
+    el('stop', { offset: '0%', 'stop-color': '#1d4ed8' }, mantaGrad);
+    el('stop', { offset: '100%', 'stop-color': '#0b1f3a' }, mantaGrad);
+
+    var coralGrad = el('linearGradient', { id: 'waghorCoralGrad', x1: '0%', y1: '0%', x2: '0%', y2: '100%' }, defs);
+    el('stop', { offset: '0%', 'stop-color': '#38bdf8' }, coralGrad);
+    el('stop', { offset: '100%', 'stop-color': '#1d4ed8' }, coralGrad);
+
+    var clip = el('clipPath', { id: 'waghorDomeClip' }, defs);
+    el('circle', { cx: '140', cy: '112', r: '88' }, clip);
+
+    // Outer soft halo rings
+    el('circle', { cx: '140', cy: '112', r: '96', fill: 'url(#waghorOrbGrad)', opacity: '0.55' }, svg);
+    el('circle', { cx: '140', cy: '112', r: '88', fill: 'url(#waghorWaterGrad)' }, svg);
+
+    // Clipped underwater aquarium dome
+    var dome = el('g', { 'clip-path': 'url(#waghorDomeClip)' }, svg);
+
+    // Light sunbeams from top
+    el('polygon', { points: '96,20 132,20 112,188 64,188', fill: '#7dd3fc', opacity: '0.14' }, dome);
+    el('polygon', { points: '150,20 184,20 202,188 158,188', fill: '#bae6fd', opacity: '0.12' }, dome);
+
+    // Subtle curved background reef hills
+    el('path', { d: 'M46 172 Q96 144 150 166 T240 162 L240 210 L46 210 Z', fill: '#071527', opacity: '0.68' }, dome);
+    el('path', { d: 'M44 186 Q118 164 178 182 T240 176 L240 212 L44 212 Z', fill: '#061224', opacity: '0.92' }, dome);
+
+    // Left & right stylized coral silhouettes
+    el('path', {
+      d: 'M78 186 C78 166 66 156 68 140 C69 132 76 132 77 140 C78 148 83 154 85 162 C87 150 94 140 99 144 C103 148 96 162 93 172 C98 166 105 164 107 169 C108 174 99 180 94 186 Z',
+      fill: 'url(#waghorCoralGrad)',
+      opacity: '0.9'
+    }, dome);
+    el('path', {
+      d: 'M198 186 C196 168 188 158 192 146 C195 140 201 144 201 153 C201 158 204 162 206 166 C209 154 217 146 221 151 C224 156 216 168 213 186 Z',
+      fill: '#0ea5e9',
+      opacity: '0.78'
+    }, dome);
+
+    // Graceful swimming manta ray (floating group)
+    var manta = el('g', { 'class': 'waghor-float-1' }, dome);
+    el('path', {
+      d: 'M102 104 C122 86 150 84 176 92 C164 102 162 114 176 122 C154 128 128 124 114 114 L92 128 L106 111 C99 109 98 106 102 104 Z',
+      fill: '#ffffff',
+      opacity: '0.95'
+    }, manta);
+    el('path', {
+      d: 'M108 106 C125 93 148 91 168 96 C158 104 157 112 167 118 C149 122 128 119 116 111 Z',
+      fill: 'url(#waghorMantaGrad)',
+      opacity: '0.28'
+    }, manta);
+
+    // Small school of fishes
+    var fishGroup = el('g', { 'class': 'waghor-float-2' }, dome);
+    el('path', { d: 'M176 74 C182 70 190 70 194 74 C190 78 182 78 176 74 Z M193 74 L199 70 L199 78 Z', fill: '#fde047', opacity: '0.95' }, fishGroup);
+    el('path', { d: 'M162 63 C166 60 172 60 175 63 C172 66 166 66 162 63 Z M174 63 L178 60 L178 66 Z', fill: '#7dd3fc', opacity: '0.9' }, fishGroup);
+    el('path', { d: 'M82 82 C87 79 93 79 97 82 C93 85 87 85 82 82 Z M83 82 L78 79 L78 85 Z', fill: '#38bdf8', opacity: '0.9' }, fishGroup);
+
+    // Rising glass bubbles inside dome
+    var bubblesIn = el('g', { 'class': 'waghor-float-3' }, dome);
+    el('circle', { cx: '104', cy: '142', r: '4.5', fill: '#e0f2fe', opacity: '0.75' }, bubblesIn);
+    el('circle', { cx: '115', cy: '126', r: '3', fill: '#ffffff', opacity: '0.8' }, bubblesIn);
+    el('circle', { cx: '184', cy: '132', r: '5', fill: '#bae6fd', opacity: '0.68' }, bubblesIn);
+    el('circle', { cx: '175', cy: '112', r: '2.8', fill: '#ffffff', opacity: '0.75' }, bubblesIn);
+
+    // Subtle glass dome rim highlight
+    el('circle', { cx: '140', cy: '112', r: '88', stroke: '#ffffff', 'stroke-width': '3', opacity: '0.85' }, svg);
+    el('path', { d: 'M82 66 A76 76 0 0 1 136 36', stroke: '#ffffff', 'stroke-width': '3.5', 'stroke-linecap': 'round', opacity: '0.55' }, svg);
+
+    // Floating external bubbles (echoing floating accents in the reference animation)
+    var extBubbles1 = el('g', { 'class': 'waghor-float-2' }, svg);
+    el('circle', { cx: '42', cy: '66', r: '10', fill: '#e0f2fe', stroke: '#7dd3fc', 'stroke-width': '1.5' }, extBubbles1);
+    el('circle', { cx: '39', cy: '63', r: '2.5', fill: '#ffffff' }, extBubbles1);
+    el('circle', { cx: '238', cy: '158', r: '8', fill: '#dbeafe', stroke: '#93c5fd', 'stroke-width': '1.5' }, extBubbles1);
+
+    var extBubbles2 = el('g', { 'class': 'waghor-float-3' }, svg);
+    el('circle', { cx: '236', cy: '58', r: '12', fill: '#eff6ff', stroke: '#38bdf8', 'stroke-width': '1.5' }, extBubbles2);
+    el('circle', { cx: '232', cy: '54', r: '3', fill: '#ffffff' }, extBubbles2);
+    el('circle', { cx: '52', cy: '166', r: '6.5', fill: '#bae6fd', opacity: '0.9' }, extBubbles2);
+
+    return svg;
+  }
+
+  function createLiquidSvgOverlay(doc) {
+    if (!doc || typeof doc.createElementNS !== 'function') return null;
+
+    function el(tag, attrs, parent) {
+      var node = doc.createElementNS(SVG_NS, tag);
+      if (attrs) {
+        var keys = Object.keys(attrs);
+        for (var i = 0; i < keys.length; i++) {
+          node.setAttribute(keys[i], String(attrs[keys[i]]));
+        }
+      }
+      if (parent) parent.appendChild(node);
+      return node;
+    }
+
+    var svg = el('svg', {
+      'class': 'waghor-auth-liquid-svg',
+      viewBox: '0 0 1000 600',
+      preserveAspectRatio: 'none',
+      'aria-hidden': 'true'
+    });
+
+    var defs = el('defs', null, svg);
+    var whiteGrad = el('linearGradient', { id: 'waghorLiquidWhite', x1: '0%', y1: '0%', x2: '100%', y2: '100%' }, defs);
+    el('stop', { offset: '0%', 'stop-color': '#ffffff' }, whiteGrad);
+    el('stop', { offset: '60%', 'stop-color': '#f5faff' }, whiteGrad);
+    el('stop', { offset: '100%', 'stop-color': '#e0f2fe' }, whiteGrad);
+
+    var echoGrad = el('linearGradient', { id: 'waghorLiquidEcho', x1: '0%', y1: '0%', x2: '100%', y2: '100%' }, defs);
+    el('stop', { offset: '0%', 'stop-color': '#38bdf8', 'stop-opacity': '0.32' }, echoGrad);
+    el('stop', { offset: '100%', 'stop-color': '#1d4ed8', 'stop-opacity': '0.18' }, echoGrad);
+
+    var echoPath = el('path', { fill: 'url(#waghorLiquidEcho)' }, svg);
+    var mainPath = el('path', { fill: 'url(#waghorLiquidWhite)' }, svg);
+
+    return {
+      svg: svg,
+      mainPath: mainPath,
+      echoPath: echoPath
+    };
+  }
+
+  function attachLiquidWaveEngine(card, brandPane, liquidParts) {
+    var g = getGlobal();
+    var reducedMotion = false;
+    try {
+      if (g && typeof g.matchMedia === 'function') {
+        reducedMotion = g.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      }
+    } catch (_) {
+      reducedMotion = false;
+    }
+
+    var isSwapped = false;
+    var anim = null;
+    var rafId = null;
+    var destroyed = false;
+    var startTime = (g && g.performance && typeof g.performance.now === 'function')
+      ? g.performance.now()
+      : Date.now();
+
+    function nowMs() {
+      return (g && g.performance && typeof g.performance.now === 'function')
+        ? g.performance.now()
+        : Date.now();
+    }
+
+    function easeInOutCubic(t) {
+      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    }
+
+    function isMobileViewport() {
+      if (card && card.clientWidth && card.clientWidth > 0) {
+        return card.clientWidth < 680;
+      }
+      return Boolean(g && g.innerWidth && g.innerWidth < 720);
+    }
+
+    // 2-harmonic sine row offsets (inspired by the liquid morphing wave algorithm)
+    function rowOffset(normY, tSec, phaseA, phaseB, amp) {
+      var w1 = Math.sin(normY * Math.PI * 2.1 + tSec * 1.9 + phaseA);
+      var w2 = Math.sin(normY * Math.PI * 4.3 - tSec * 1.25 + phaseB) * 0.45;
+      var belly = Math.sin(normY * Math.PI) * 0.65 + 0.35;
+      return (w1 + w2) * amp * belly;
+    }
+
+    function buildDesktopPath(leftBase, rightBase, tSec, amp, phaseOffset) {
+      var W = 1000;
+      var H = 600;
+      var steps = 28;
+      var d = '';
+      var i, normY, y, x;
+
+      // Top-left to bottom-left along leftBase (if > 0, apply wave)
+      var leftWave = leftBase > 1 && leftBase < W - 1;
+      var rightWave = rightBase > 1 && rightBase < W - 1;
+
+      var x0 = leftWave
+        ? Math.max(0, Math.min(W, leftBase + rowOffset(0, tSec, phaseOffset, phaseOffset * 1.4, amp)))
+        : leftBase;
+      d += 'M ' + x0.toFixed(1) + ' 0 ';
+
+      var xr0 = rightWave
+        ? Math.max(0, Math.min(W, rightBase + rowOffset(0, tSec, phaseOffset + 0.9, phaseOffset * 1.7, amp)))
+        : rightBase;
+      d += 'L ' + xr0.toFixed(1) + ' 0 ';
+
+      if (rightWave) {
+        for (i = 1; i <= steps; i++) {
+          normY = i / steps;
+          y = normY * H;
+          x = Math.max(0, Math.min(W, rightBase + rowOffset(normY, tSec, phaseOffset + 0.9, phaseOffset * 1.7, amp)));
+          d += 'L ' + x.toFixed(1) + ' ' + y.toFixed(1) + ' ';
+        }
+      } else {
+        d += 'L ' + rightBase.toFixed(1) + ' ' + H + ' ';
+      }
+
+      if (leftWave) {
+        for (i = steps; i >= 0; i--) {
+          normY = i / steps;
+          y = normY * H;
+          x = Math.max(0, Math.min(W, leftBase + rowOffset(normY, tSec, phaseOffset, phaseOffset * 1.4, amp)));
+          d += 'L ' + x.toFixed(1) + ' ' + y.toFixed(1) + ' ';
+        }
+      } else {
+        d += 'L ' + leftBase.toFixed(1) + ' ' + H + ' ';
+      }
+
+      d += 'Z';
+      return d;
+    }
+
+    function buildMobilePath(splitY, tSec, amp, phaseOffset) {
+      var W = 1000;
+      var steps = 24;
+      var d = 'M 0 0 L ' + W + ' 0 ';
+      var i, normX, x, y;
+      for (i = steps; i >= 0; i--) {
+        normX = i / steps;
+        x = normX * W;
+        var w1 = Math.sin(normX * Math.PI * 2.2 + tSec * 2.1 + phaseOffset);
+        var w2 = Math.sin(normX * Math.PI * 4.0 - tSec * 1.4 + phaseOffset * 1.5) * 0.4;
+        y = Math.max(40, Math.min(585, splitY + (w1 + w2) * amp));
+        d += 'L ' + x.toFixed(1) + ' ' + y.toFixed(1) + ' ';
+      }
+      d += 'Z';
+      return d;
+    }
+
+    function renderFrame(ts) {
+      if (destroyed) return;
+      var tSec = (ts - startTime) / 1000;
+      var mobile = isMobileViewport();
+
+      var morphProgress = 0;
+      var morphActive = false;
+
+      if (anim) {
+        var elapsed = ts - anim.startTs;
+        var rawP = Math.max(0, Math.min(1, elapsed / anim.duration));
+        morphProgress = rawP;
+        morphActive = true;
+
+        if (!anim.swappedMidway && rawP >= 0.48) {
+          anim.swappedMidway = true;
+          isSwapped = anim.targetSwapped;
+          setClassFlag(card, 'waghor-auth-swapped', isSwapped);
+          if (typeof anim.onMidpoint === 'function') {
+            anim.onMidpoint();
+          }
+        }
+
+        if (rawP >= 0.72 && anim.morphClassActive) {
+          anim.morphClassActive = false;
+          setClassFlag(card, 'waghor-auth-morphing', false);
+        }
+
+        if (rawP >= 1) {
+          anim = null;
+          morphActive = false;
+        }
+      }
+
+      if (mobile) {
+        var cardH = (card && card.clientHeight) ? card.clientHeight : 600;
+        var brandH = (brandPane && brandPane.offsetHeight) ? brandPane.offsetHeight : 210;
+        var baseSplitY = Math.max(150, Math.min(340, (brandH / cardH) * 600 - 12));
+        var pulse = morphActive ? Math.sin(morphProgress * Math.PI) : 0;
+        var currentSplitY = baseSplitY + pulse * 190;
+        var mAmp = reducedMotion ? 8 : (11 + pulse * 26);
+
+        liquidParts.mainPath.setAttribute('d', buildMobilePath(currentSplitY, tSec, mAmp, 0));
+        liquidParts.echoPath.setAttribute('d', buildMobilePath(currentSplitY + 14 + pulse * 22, tSec + 0.45, mAmp * 1.12, 1.3));
+      } else {
+        var leftEdge, rightEdge, amp, echoLeft, echoRight;
+        if (!morphActive) {
+          amp = reducedMotion ? 10 : 14;
+          if (!isSwapped) {
+            leftEdge = 0;
+            rightEdge = 485;
+            echoLeft = 0;
+            echoRight = 508;
+          } else {
+            leftEdge = 515;
+            rightEdge = 1000;
+            echoLeft = 492;
+            echoRight = 1000;
+          }
+        } else {
+          var bell = Math.sin(morphProgress * Math.PI);
+          amp = 16 + bell * 56;
+          var goingRight = anim && anim.targetSwapped;
+          if (goingRight) {
+            if (morphProgress < 0.5) {
+              var p1 = easeInOutCubic(morphProgress / 0.5);
+              leftEdge = 0;
+              rightEdge = 485 + p1 * 565;
+              echoLeft = 0;
+              echoRight = Math.min(1000, rightEdge + 36);
+            } else {
+              var p2 = easeInOutCubic((morphProgress - 0.5) / 0.5);
+              leftEdge = -40 + p2 * 555;
+              rightEdge = 1000;
+              echoLeft = Math.max(0, leftEdge - 36);
+              echoRight = 1000;
+            }
+          } else {
+            if (morphProgress < 0.5) {
+              var q1 = easeInOutCubic(morphProgress / 0.5);
+              leftEdge = 515 - q1 * 565;
+              rightEdge = 1000;
+              echoLeft = Math.max(0, leftEdge - 36);
+              echoRight = 1000;
+            } else {
+              var q2 = easeInOutCubic((morphProgress - 0.5) / 0.5);
+              leftEdge = 0;
+              rightEdge = 1040 - q2 * 555;
+              echoLeft = 0;
+              echoRight = Math.min(1000, rightEdge + 36);
+            }
+          }
+          leftEdge = Math.max(0, Math.min(1000, leftEdge));
+          rightEdge = Math.max(0, Math.min(1000, rightEdge));
+        }
+
+        liquidParts.mainPath.setAttribute('d', buildDesktopPath(leftEdge, rightEdge, tSec, amp, 0));
+        liquidParts.echoPath.setAttribute('d', buildDesktopPath(echoLeft, echoRight, tSec + 0.5, amp * 1.15, 1.25));
+      }
+
+      if (!reducedMotion && g && typeof g.requestAnimationFrame === 'function') {
+        rafId = g.requestAnimationFrame(renderFrame);
+      } else if (morphActive && g && typeof g.requestAnimationFrame === 'function') {
+        rafId = g.requestAnimationFrame(renderFrame);
+      } else {
+        rafId = null;
+      }
+    }
+
+    function morphTo(targetSwapped, onMidpoint) {
+      if (reducedMotion || !g || typeof g.requestAnimationFrame !== 'function') {
+        isSwapped = Boolean(targetSwapped);
+        setClassFlag(card, 'waghor-auth-swapped', isSwapped);
+        if (typeof onMidpoint === 'function') onMidpoint();
+        renderFrame(nowMs());
+        return;
+      }
+
+      setClassFlag(card, 'waghor-auth-morphing', true);
+      anim = {
+        startTs: nowMs(),
+        duration: 740,
+        targetSwapped: Boolean(targetSwapped),
+        onMidpoint: onMidpoint,
+        swappedMidway: false,
+        morphClassActive: true
+      };
+      if (!rafId) {
+        rafId = g.requestAnimationFrame(renderFrame);
+      }
+    }
+
+    function onResize() {
+      if (destroyed) return;
+      renderFrame(nowMs());
+    }
+
+    if (g && typeof g.addEventListener === 'function') {
+      g.addEventListener('resize', onResize);
+    }
+
+    // Kick off initial render
+    renderFrame(nowMs());
+
+    return {
+      morphTo: morphTo,
+      isSwapped: function () { return isSwapped; },
+      destroy: function () {
+        destroyed = true;
+        if (rafId && g && typeof g.cancelAnimationFrame === 'function') {
+          g.cancelAnimationFrame(rafId);
+        }
+        rafId = null;
+        if (g && typeof g.removeEventListener === 'function') {
+          g.removeEventListener('resize', onResize);
+        }
+      }
+    };
+  }
+
   function renderLoginModal(reason, options) {
     var doc = getDoc();
     state.isSubmitting = false;
@@ -1068,42 +1502,93 @@
     });
 
     var card = doc.createElement('div');
-    card.className = 'waghor-auth-card';
+    card.className = 'waghor-auth-card waghor-auth-card--liquid';
 
-    var header = doc.createElement('div');
-    header.className = 'waghor-auth-header';
-    var brandRow = doc.createElement('div');
-    brandRow.className = 'waghor-auth-brand-row';
+    var liquidParts = createLiquidSvgOverlay(doc);
+    if (liquidParts && liquidParts.svg) {
+      card.appendChild(liquidParts.svg);
+    }
+
+    var splitGrid = doc.createElement('div');
+    splitGrid.className = 'waghor-auth-split-grid';
+
+    // =========================================================================
+    // BRAND / ILLUSTRATION PANE (White Liquid Side)
+    // =========================================================================
+    var brandPane = doc.createElement('div');
+    brandPane.className = 'waghor-auth-brand-pane';
+
+    var brandTop = doc.createElement('div');
+    brandTop.className = 'waghor-auth-liquid-brand';
     var iconBox = createBrandIcon(doc);
-    var titleWrap = doc.createElement('div');
+    var brandTextWrap = doc.createElement('div');
+    var brandName = doc.createElement('p');
+    brandName.className = 'waghor-auth-liquid-brand-name';
+    brandName.textContent = 'พิพิธภัณฑ์สัตว์น้ำหว้ากอ';
+    var brandSub = doc.createElement('p');
+    brandSub.className = 'waghor-auth-liquid-brand-sub';
+    brandSub.textContent = 'Waghor Central SSO';
+    brandTextWrap.appendChild(brandName);
+    brandTextWrap.appendChild(brandSub);
+    brandTop.appendChild(iconBox);
+    brandTop.appendChild(brandTextWrap);
+    brandPane.appendChild(brandTop);
+
+    var sceneWrap = doc.createElement('div');
+    sceneWrap.className = 'waghor-auth-scene-wrap';
+    var sceneSvg = createWaghorAquariumSceneSvg(doc);
+    if (sceneSvg) sceneWrap.appendChild(sceneSvg);
+
+    var scenePill = doc.createElement('div');
+    scenePill.className = 'waghor-auth-scene-pill';
+    var sceneDot = doc.createElement('span');
+    sceneDot.className = 'waghor-auth-scene-dot';
+    var scenePillText = doc.createElement('span');
+    scenePillText.textContent = 'ยืนยันตัวตนครั้งเดียว ใช้งานได้ทุกแอป';
+    scenePill.appendChild(sceneDot);
+    scenePill.appendChild(scenePillText);
+    sceneWrap.appendChild(scenePill);
+    brandPane.appendChild(sceneWrap);
+
+    var brandFoot = doc.createElement('p');
+    brandFoot.className = 'waghor-auth-brand-foot';
+    var brandFootTitle = doc.createElement('strong');
+    brandFootTitle.textContent = 'อุทยานวิทยาศาสตร์พระจอมเกล้า ณ หว้ากอ';
+    brandFoot.appendChild(brandFootTitle);
+    brandFoot.appendChild(doc.createTextNode('Powered by Waghor Smart System'));
+    brandPane.appendChild(brandFoot);
+
+    // =========================================================================
+    // FORM / AUTH PANE (Deep Navy Side)
+    // =========================================================================
+    var formPane = doc.createElement('div');
+    formPane.className = 'waghor-auth-form-pane';
+
+    var formHead = doc.createElement('div');
+    formHead.className = 'waghor-auth-form-head';
     var title = doc.createElement('h2');
     title.id = 'waghor-auth-login-title';
     title.className = 'waghor-auth-title';
-    title.textContent = 'เข้าสู่ระบบยืนยันตัวตนกลาง';
+    title.textContent = 'เข้าสู่ระบบ';
     var subtitle = doc.createElement('p');
     subtitle.className = 'waghor-auth-subtitle';
-    subtitle.textContent = 'พิพิธภัณฑ์สัตว์น้ำหว้ากอ (Waghor SSO)';
-    titleWrap.appendChild(title);
-    titleWrap.appendChild(subtitle);
-    brandRow.appendChild(iconBox);
-    brandRow.appendChild(titleWrap);
-    header.appendChild(brandRow);
-
-    var body = doc.createElement('div');
-    body.className = 'waghor-auth-body';
+    subtitle.textContent = 'ระบบยืนยันตัวตนกลาง พิพิธภัณฑ์สัตว์น้ำหว้ากอ';
+    formHead.appendChild(title);
+    formHead.appendChild(subtitle);
+    formPane.appendChild(formHead);
 
     var reasonEl = doc.createElement('div');
     reasonEl.id = 'waghor-auth-reason';
     reasonEl.className = reason ? 'waghor-auth-reason' : 'waghor-auth-reason waghor-auth-hidden';
     reasonEl.textContent = reason ? String(reason) : '';
-    body.appendChild(reasonEl);
+    formPane.appendChild(reasonEl);
 
     var errorEl = doc.createElement('div');
     errorEl.id = 'waghor-auth-error';
     errorEl.className = 'waghor-auth-error waghor-auth-hidden';
     errorEl.setAttribute('role', 'alert');
     errorEl.setAttribute('aria-live', 'assertive');
-    body.appendChild(errorEl);
+    formPane.appendChild(errorEl);
 
     var savedPk = isBiometricSupported() ? readStoredPasskey() : null;
     var hasBiometric = Boolean(savedPk && savedPk.credentialId);
@@ -1116,6 +1601,30 @@
     var bioLabel = 'สแกน Face ID / สแกนนิ้ว';
     var switchToPinBtn = null;
     var switchToBioBtn = null;
+    var liquidEngine = null;
+
+    function showError(message) {
+      errorEl.textContent = message || THAI_MESSAGES.NETWORK_ERROR;
+      setClassFlag(errorEl, 'waghor-auth-hidden', false);
+    }
+
+    function clearError() {
+      errorEl.textContent = '';
+      setClassFlag(errorEl, 'waghor-auth-hidden', true);
+    }
+
+    function updateHeadCopy(mode) {
+      if (mode === 'bio') {
+        title.textContent = 'สแกนยืนยันตัวตน';
+        subtitle.textContent = 'เข้าสู่ระบบอย่างรวดเร็วด้วย Face ID หรือสแกนนิ้ว';
+      } else if (mode === 'help') {
+        title.textContent = 'ช่วยเหลือการเข้าใช้งาน';
+        subtitle.textContent = 'วิธีเข้าสู่ระบบและติดต่อขอรับรหัส PIN';
+      } else {
+        title.textContent = 'เข้าสู่ระบบ';
+        subtitle.textContent = 'กรอกชื่อหรือรหัสพนักงานพร้อมรหัส PIN';
+      }
+    }
 
     function triggerBiometricLogin(isAuto) {
       if (!bioLoginBtn || state.isSubmitting) return;
@@ -1123,8 +1632,7 @@
       bioLoginBtn.disabled = true;
       bioLoginBtn.textContent = 'กำลังสแกนยืนยันตัวตน...';
       if (switchToPinBtn) switchToPinBtn.disabled = true;
-      errorEl.textContent = '';
-      setClassFlag(errorEl, 'waghor-auth-hidden', true);
+      clearError();
       var loginEpoch = state.authEpoch;
       var loginResetGen = state.resetGeneration;
 
@@ -1152,19 +1660,20 @@
           return;
         }
 
-        errorEl.textContent = (err && err.message) ? err.message : 'สแกนไม่ผ่าน กรุณาลองใหม่หรือใช้รหัส PIN';
-        setClassFlag(errorEl, 'waghor-auth-hidden', false);
+        showError((err && err.message) ? err.message : 'สแกนไม่ผ่าน กรุณาลองใหม่หรือใช้รหัส PIN');
 
         // If passkey was revoked/cleared by server, switch to PIN form automatically
         if (!readStoredPasskey() && bioWrap && form) {
           setClassFlag(bioWrap, 'waghor-auth-hidden', true);
           setClassFlag(form, 'waghor-auth-hidden', false);
           if (switchToBioBtn) setClassFlag(switchToBioBtn, 'waghor-auth-hidden', true);
+          updateHeadCopy('pin');
         }
       });
     }
 
     if (hasBiometric) {
+      updateHeadCopy('bio');
       bioWrap = doc.createElement('div');
       bioWrap.id = 'waghor-auth-bio-panel';
       bioWrap.className = 'waghor-auth-bio-wrap waghor-auth-bio-panel';
@@ -1206,9 +1715,14 @@
       switchToPinBtn.textContent = 'เข้าสู่ระบบด้วยรหัสพนักงาน / PIN';
       bioWrap.appendChild(switchToPinBtn);
 
-      body.appendChild(bioWrap);
+      formPane.appendChild(bioWrap);
+    } else {
+      updateHeadCopy('pin');
     }
 
+    // =========================================================================
+    // PIN LOGIN FORM
+    // =========================================================================
     var form = doc.createElement('form');
     form.id = 'waghor-auth-login-form';
     form.className = 'waghor-auth-form';
@@ -1271,6 +1785,15 @@
     pinField.appendChild(pinLabel);
     pinField.appendChild(pinWrap);
 
+    var helpLinkRow = doc.createElement('div');
+    helpLinkRow.className = 'waghor-auth-inline-row';
+    var openHelpBtn = doc.createElement('button');
+    openHelpBtn.type = 'button';
+    openHelpBtn.id = 'waghor-auth-open-help-btn';
+    openHelpBtn.className = 'waghor-auth-text-link';
+    openHelpBtn.textContent = 'ลืมรหัส PIN หรือวิธีใช้งาน?';
+    helpLinkRow.appendChild(openHelpBtn);
+
     var actions = doc.createElement('div');
     actions.className = 'waghor-auth-actions';
     var submitBtn = doc.createElement('button');
@@ -1280,23 +1803,49 @@
     submitBtn.textContent = 'เข้าสู่ระบบ';
     actions.appendChild(submitBtn);
 
-    var footerNote = doc.createElement('p');
-    footerNote.className = 'waghor-auth-footer-note';
-    footerNote.textContent = 'กรุณาเข้าสู่ระบบเพื่อใช้งานแอปพลิเคชันภายในพิพิธภัณฑ์สัตว์น้ำหว้ากอ';
-
     form.appendChild(staffField);
     form.appendChild(pinField);
+    form.appendChild(helpLinkRow);
     form.appendChild(actions);
 
-    function showError(message) {
-      errorEl.textContent = message || THAI_MESSAGES.NETWORK_ERROR;
-      setClassFlag(errorEl, 'waghor-auth-hidden', false);
-    }
+    // =========================================================================
+    // HELP / SUPPORT PANEL (Liquid Morph Alternate Panel)
+    // =========================================================================
+    var helpPanel = doc.createElement('div');
+    helpPanel.id = 'waghor-auth-help-panel';
+    helpPanel.className = 'waghor-auth-help-panel waghor-auth-hidden';
 
-    function clearError() {
-      errorEl.textContent = '';
-      setClassFlag(errorEl, 'waghor-auth-hidden', true);
+    var helpList = doc.createElement('ul');
+    helpList.className = 'waghor-auth-help-list';
+
+    var helpItems = [
+      ['1', 'ชื่อผู้ใช้: ', 'กรอกชื่อจริงภาษาไทย (ไม่ต้องใส่คำนำหน้า) เช่น นราธิป หรือรหัสพนักงาน เช่น STF002'],
+      ['2', 'เปิดใช้ Face ID / สแกนนิ้ว: ', 'เมื่อเข้าสู่ระบบสำเร็จ สามารถผูก Passkey ได้จากปุ่มบนหน้าจอ WaghorHub เพื่อสแกนเข้าใช้ครั้งถัดไปได้ทันที'],
+      ['3', 'ลืมรหัส PIN / ขอสิทธิ์แอปเพิ่ม: ', 'ติดต่อ งานส่งเสริมวิชาการ และพัฒนาสื่อ กลุ่มพิพิธภัณฑ์สัตว์น้ำ เพื่อรีเซ็ตรหัส PIN หรือปรับสิทธิ์']
+    ];
+    for (var hi = 0; hi < helpItems.length; hi++) {
+      var li = doc.createElement('li');
+      li.className = 'waghor-auth-help-item';
+      var num = doc.createElement('span');
+      num.className = 'waghor-auth-help-num';
+      num.textContent = helpItems[hi][0];
+      var txt = doc.createElement('div');
+      var strong = doc.createElement('strong');
+      strong.textContent = helpItems[hi][1];
+      txt.appendChild(strong);
+      txt.appendChild(doc.createTextNode(helpItems[hi][2]));
+      li.appendChild(num);
+      li.appendChild(txt);
+      helpList.appendChild(li);
     }
+    helpPanel.appendChild(helpList);
+
+    var backFromHelpBtn = doc.createElement('button');
+    backFromHelpBtn.type = 'button';
+    backFromHelpBtn.id = 'waghor-auth-help-back-btn';
+    backFromHelpBtn.className = 'waghor-auth-mode-switch-btn';
+    backFromHelpBtn.textContent = 'กลับไปหน้าเข้าสู่ระบบ';
+    helpPanel.appendChild(backFromHelpBtn);
 
     function setLoading(loading) {
       state.isSubmitting = loading;
@@ -1304,6 +1853,8 @@
       pinInput.disabled = loading;
       pinToggle.disabled = loading;
       submitBtn.disabled = loading;
+      openHelpBtn.disabled = loading;
+      if (switchToBioBtn) switchToBioBtn.disabled = loading;
       submitBtn.textContent = loading ? 'กำลังตรวจสอบ...' : 'เข้าสู่ระบบ';
     }
 
@@ -1373,6 +1924,29 @@
       });
     });
 
+    function switchModeWithLiquid(targetMode, targetSwapped, focusEl) {
+      if (state.isSubmitting) return;
+      clearError();
+      function applyView() {
+        if (bioWrap) setClassFlag(bioWrap, 'waghor-auth-hidden', targetMode !== 'bio');
+        setClassFlag(form, 'waghor-auth-hidden', targetMode !== 'pin');
+        setClassFlag(helpPanel, 'waghor-auth-hidden', targetMode !== 'help');
+        updateHeadCopy(targetMode);
+        if (focusEl && typeof focusEl.focus === 'function') {
+          try {
+            focusEl.focus();
+          } catch (_) {
+            // Ignore focus errors in mock/headless DOM
+          }
+        }
+      }
+      if (liquidEngine) {
+        liquidEngine.morphTo(targetSwapped, applyView);
+      } else {
+        applyView();
+      }
+    }
+
     if (hasBiometric) {
       setClassFlag(form, 'waghor-auth-hidden', true);
 
@@ -1382,38 +1956,56 @@
       switchToBioBtn.className = 'waghor-auth-mode-switch-btn waghor-auth-mode-switch-btn--back';
       switchToBioBtn.textContent = 'กลับไปสแกน Face ID / สแกนนิ้ว';
       switchToBioBtn.addEventListener('click', function () {
-        if (state.isSubmitting) return;
-        clearError();
-        setClassFlag(form, 'waghor-auth-hidden', true);
-        if (bioWrap) setClassFlag(bioWrap, 'waghor-auth-hidden', false);
+        switchModeWithLiquid('bio', false, null);
       });
       form.appendChild(switchToBioBtn);
 
       if (switchToPinBtn) {
         switchToPinBtn.addEventListener('click', function () {
-          if (state.isSubmitting) return;
-          clearError();
-          if (bioWrap) setClassFlag(bioWrap, 'waghor-auth-hidden', true);
-          setClassFlag(form, 'waghor-auth-hidden', false);
-          if (typeof staffInput.focus === 'function') {
-            try {
-              staffInput.focus();
-            } catch (_) {
-              // Ignore focus errors in mock/headless DOM
-            }
-          }
+          switchModeWithLiquid('pin', true, staffInput);
         });
       }
     }
 
-    body.appendChild(form);
-    body.appendChild(footerNote);
-    card.appendChild(header);
-    card.appendChild(body);
+    openHelpBtn.addEventListener('click', function () {
+      var nextSwapped = liquidEngine ? !liquidEngine.isSwapped() : true;
+      switchModeWithLiquid('help', nextSwapped, null);
+    });
+
+    backFromHelpBtn.addEventListener('click', function () {
+      var returnMode = hasBiometric ? 'pin' : 'pin';
+      var returnSwapped = hasBiometric ? true : false;
+      if (liquidEngine && liquidEngine.isSwapped() === returnSwapped) {
+        returnSwapped = !returnSwapped;
+      }
+      switchModeWithLiquid(returnMode, returnSwapped, staffInput);
+    });
+
+    var footerNote = doc.createElement('p');
+    footerNote.className = 'waghor-auth-footer-note';
+    footerNote.textContent = 'กรุณาเข้าสู่ระบบเพื่อใช้งานแอปพลิเคชันภายในพิพิธภัณฑ์สัตว์น้ำหว้ากอ';
+
+    formPane.appendChild(form);
+    formPane.appendChild(helpPanel);
+    formPane.appendChild(footerNote);
+
+    splitGrid.appendChild(brandPane);
+    splitGrid.appendChild(formPane);
+    card.appendChild(splitGrid);
     overlay.appendChild(card);
 
     doc.body.appendChild(overlay);
     lockBodyScroll();
+
+    if (liquidParts && liquidParts.mainPath && liquidParts.echoPath) {
+      liquidEngine = attachLiquidWaveEngine(card, brandPane, liquidParts);
+      state.liquidCleanup = function () {
+        if (liquidEngine) {
+          liquidEngine.destroy();
+          liquidEngine = null;
+        }
+      };
+    }
 
     if (!hasBiometric && typeof staffInput.focus === 'function') {
       try {
