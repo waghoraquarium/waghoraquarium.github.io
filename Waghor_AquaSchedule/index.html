@@ -1098,6 +1098,12 @@ html[data-theme="dark"] .waka-pill-btn:hover,
           </div>
         </div>
 
+        <div>
+          <label for="fieldPdfUrl" class="block text-xs font-semibold mb-1" style="color: var(--ink-secondary);">ลิงก์เอกสาร PDF (Google Drive / URL)</label>
+          <input id="fieldPdfUrl" type="url" class="input-surface w-full rounded-xl px-3.5 text-base font-mono-num" style="font-size: 16px;" placeholder="https://drive.google.com/file/d/..." />
+          <p class="text-[11px] mt-1" style="color: var(--ink-muted);">วางลิงก์ไฟล์ PDF จาก Google Drive (ตั้งสิทธิ์แชร์แบบดูได้) เพื่อแสดงปุ่มเปิดดูเอกสารในตาราง</p>
+        </div>
+
         <div class="pt-3 border-t flex items-center justify-end gap-2" style="border-color: var(--border);">
           <button id="cancelModalBtn" type="button" class="btn-press px-4 rounded-xl border text-sm font-medium" style="background: var(--surface-2); border-color: var(--border); color: var(--ink-secondary);">ยกเลิก</button>
           <button type="submit" class="btn-press px-5 rounded-xl text-sm font-semibold text-white" style="background: linear-gradient(135deg, #1D4ED8, #0EA5E9);">บันทึกข้อมูล</button>
@@ -3788,6 +3794,18 @@ function tourJsonResponse(obj) {
         return /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(url.trim());
       }
 
+      function sanitizePdfUrl(url) {
+        const s = String(url == null ? '' : url).trim();
+        if (!s) return '';
+        try {
+          const parsed = new URL(s);
+          if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+            return parsed.href;
+          }
+        } catch (_) {}
+        return '';
+      }
+
       function safeCsvCell(val) {
         let s = String(val == null ? '' : val).replace(/"/g, '""');
         if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
@@ -4288,6 +4306,7 @@ function tourJsonResponse(obj) {
               </td>
               <td class="py-3 px-3 text-right">
                 <div class="inline-flex items-center gap-1">
+                  ${sanitizePdfUrl(r.pdfUrl) ? `<a href="${escapeHtml(sanitizePdfUrl(r.pdfUrl))}" target="_blank" rel="noopener noreferrer" class="btn-compact w-8 h-8 rounded-lg flex items-center justify-center" style="background: var(--orange-soft); color: var(--orange-600);" title="เปิดดูเอกสาร PDF" aria-label="เปิดดูเอกสาร PDF ของ ${escapeHtml(r.org)}"><i data-lucide="file-text" class="w-3.5 h-3.5"></i></a>` : ''}
                   <button type="button" data-copy-line="${escapeHtml(r.id)}" class="btn-compact w-8 h-8 rounded-lg flex items-center justify-center" style="background: var(--emerald-soft); color: var(--emerald-600);" title="คัดลอกแจ้งเตือน LINE" aria-label="คัดลอกแจ้งเตือน LINE">
                     <i data-lucide="message-square-share" class="w-3.5 h-3.5"></i>
                   </button>
@@ -4348,7 +4367,8 @@ function tourJsonResponse(obj) {
                 <select data-assign-id="${escapeHtml(r.id)}" ${state.isLocked ? 'disabled' : ''} class="w-full sm:w-auto rounded-lg px-2.5 py-2 text-xs font-medium border cursor-pointer disabled:opacity-60" style="background: var(--surface-solid); border-color: var(--border-strong); color: var(--ink);" aria-label="เลือกวิทยากรผู้รับผิดชอบ">
                   ${buildStaffOptionsHtml(r.assignee)}
                 </select>
-                <div class="flex items-center gap-1.5">
+                <div class="flex items-center flex-wrap gap-1.5">
+                  ${sanitizePdfUrl(r.pdfUrl) ? `<a href="${escapeHtml(sanitizePdfUrl(r.pdfUrl))}" target="_blank" rel="noopener noreferrer" class="btn-compact px-2.5 rounded-lg text-xs font-semibold flex items-center gap-1" style="background: var(--orange-soft); color: var(--orange-600);" aria-label="เปิดดูเอกสาร PDF ของ ${escapeHtml(r.org)}"><i data-lucide="file-text" class="w-3.5 h-3.5"></i><span>PDF</span></a>` : ''}
                   <button type="button" data-copy-line="${escapeHtml(r.id)}" class="btn-compact px-2.5 rounded-lg text-xs font-semibold flex items-center gap-1" style="background: var(--emerald-soft); color: var(--emerald-600);">
                     <i data-lucide="copy" class="w-3.5 h-3.5"></i><span>LINE</span>
                   </button>
@@ -4634,6 +4654,8 @@ function tourJsonResponse(obj) {
         const assigneeSel = document.getElementById('fieldAssignee');
         assigneeSel.innerHTML = buildStaffOptionsHtml(record ? (record.assignee || '') : '');
         assigneeSel.value = record ? (record.assignee || '') : '';
+        const pdfInput = document.getElementById('fieldPdfUrl');
+        if (pdfInput) pdfInput.value = record ? (record.pdfUrl || '') : '';
         updateFormTotalPreview();
         modal.classList.remove('hidden');
         document.getElementById('fieldOrg').focus();
@@ -5163,8 +5185,18 @@ function tourJsonResponse(obj) {
             is: Math.max(0, Number(document.getElementById('fieldInformalStudent').value) || 0),
             gen: Math.max(0, Number(document.getElementById('fieldGeneral').value) || 0),
             speaker: document.getElementById('fieldSpeaker').value === 'ไม่ขอ' ? 'ไม่ขอ' : 'ขอ',
-            assignee: document.getElementById('fieldAssignee').value.trim()
+            assignee: document.getElementById('fieldAssignee').value.trim(),
+            pdfUrl: ''
           };
+          const rawPdfUrl = (document.getElementById('fieldPdfUrl')?.value || '').trim();
+          if (rawPdfUrl) {
+            const safePdfUrl = sanitizePdfUrl(rawPdfUrl);
+            if (!safePdfUrl) {
+              showToast('ลิงก์เอกสาร PDF ต้องขึ้นต้นด้วย https:// หรือ http://', 'error');
+              return;
+            }
+            record.pdfUrl = safePdfUrl;
+          }
           if (!record.org) {
             showToast('กรุณากรอกชื่อหน่วยงานหรือโรงเรียน', 'error');
             return;
