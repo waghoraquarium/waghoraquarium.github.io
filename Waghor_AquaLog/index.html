@@ -3725,8 +3725,8 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         b.className = `tfilter-btn px-2.5 py-1 rounded-md text-xs font-medium ${active ? 'bg-navy-900 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}`;
       });
 
-      const baseTanks = state.tanks.filter(t => {
-        if (t.tank_type !== 'DISPLAY' || !t.is_active) return false;
+      const myEditableDisplayTanks = state.tanks.filter(t => t.tank_type === 'DISPLAY' && t.is_active && canEditTank(t.tank_id));
+      const baseTanks = myEditableDisplayTanks.filter(t => {
         if (ui.tankFilter === 'น้ำจืด' && t.water_type !== 'น้ำจืด') return false;
         if (ui.tankFilter === 'น้ำเค็ม' && t.water_type !== 'น้ำเค็ม') return false;
         if (ui.tankFilter === 'MINE' && (!state.activeStaffId || t.owner_staff_id !== state.activeStaffId)) return false;
@@ -3738,10 +3738,9 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       const tanks = baseTanks.filter(t => !q || t.tank_id.toLowerCase().includes(q) || t.tank_name.toLowerCase().includes(q));
 
       let tankChanged = false;
-      const editableTanks = tanks.filter(t => canEditTank(t.tank_id));
-      const curEditable = Boolean(ui.selectedTankId && tanks.some(t => t.tank_id === ui.selectedTankId) && canEditTank(ui.selectedTankId));
-      if (!curEditable && (autoSelectIfHidden || (ui.selectedTankId && !canEditTank(ui.selectedTankId)))) {
-        const nextAuto = editableTanks.length > 0 ? editableTanks[0].tank_id : '';
+      const curVisibleAndEditable = Boolean(ui.selectedTankId && tanks.some(t => t.tank_id === ui.selectedTankId) && canEditTank(ui.selectedTankId));
+      if (!curVisibleAndEditable && (autoSelectIfHidden || !ui.selectedTankId || !canEditTank(ui.selectedTankId))) {
+        const nextAuto = tanks.length > 0 ? tanks[0].tank_id : '';
         if (ui.selectedTankId !== nextAuto) {
           ui.selectedTankId = nextAuto;
           tankChanged = true;
@@ -3750,7 +3749,10 @@ html[data-theme="dark"] .waka-pill-btn:hover,
 
       const grid = document.getElementById('tank-grid');
       if (tanks.length === 0) {
-        grid.innerHTML = `<div class="col-span-full text-center py-4 text-xs text-slate-500">ไม่พบตู้ตามเงื่อนไข (หากเลือก "ตู้ของฉัน" กรุณาผูกเจ้าของตู้ในเมนูตั้งค่าก่อน)</div>`;
+        const emptyMsg = !isActiveUserAdmin() && myEditableDisplayTanks.length === 0
+          ? 'ยังไม่มีตู้ในความรับผิดชอบของคุณ (กรุณาติดต่อแอดมินเพื่อกำหนดเจ้าของตู้)'
+          : 'ไม่พบตู้ตามเงื่อนไขที่เลือก';
+        grid.innerHTML = `<div class="col-span-full text-center py-4 text-xs text-slate-500">${emptyMsg}</div>`;
         return tankChanged;
       }
 
