@@ -3201,7 +3201,9 @@ html[data-theme="dark"] .waka-pill-btn:hover,
     function getStaff(id) { return state.staff.find(s => s.staff_id === id); }
     function isActiveUserAdmin() {
       const authUser = typeof getAuthUser === 'function' ? getAuthUser() : null;
-      if (authUser && String(authUser.role || '').trim().toUpperCase() === 'ADMIN') return true;
+      if (authUser && String(authUser.role || '').trim()) {
+        return String(authUser.role).trim().toUpperCase() === 'ADMIN';
+      }
       const activeId = String(state.activeStaffId || '').trim();
       if (!activeId) return false;
       const st = getStaff(activeId);
