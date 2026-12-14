@@ -1178,6 +1178,71 @@
       pointer-events: none;
     }
 
+    .boot-body {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      max-width: 560px;
+      width: 100%;
+    }
+    .boot-progress-wrap {
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      border: 1px solid #1f5c38;
+      background: rgba(5, 18, 11, 0.9);
+      padding: 12px 14px;
+    }
+    .boot-progress-wrap.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .boot-progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      line-height: 1.4;
+      color: var(--c-acc);
+      margin-bottom: 8px;
+      letter-spacing: 0.04em;
+    }
+    .boot-progress-pct {
+      font-weight: 700;
+      color: #00FF41;
+      font-variant-numeric: tabular-nums;
+    }
+    .boot-progress-track {
+      position: relative;
+      width: 100%;
+      height: 14px;
+      background: #021208;
+      border: 1px solid #2b6845;
+      overflow: hidden;
+    }
+    .boot-progress-fill {
+      position: relative;
+      height: 100%;
+      width: 0%;
+      background: repeating-linear-gradient(
+        90deg,
+        #00FF41 0px,
+        #00FF41 10px,
+        #064e23 10px,
+        #064e23 13px
+      );
+      box-shadow: 0 0 12px rgba(0, 255, 65, 0.55);
+      transition: width 0.08s linear;
+    }
+    .boot-progress-sub {
+      margin-top: 6px;
+      font-size: 12px;
+      line-height: 1.4;
+      color: #7ee8a2;
+      opacity: 0.85;
+    }
+
     .boot-skip-hint {
       align-self: flex-start;
       margin-top: 16px;
@@ -1992,7 +2057,19 @@
 
   <!-- Terminal Boot Overlay (Keyboard-skippable) -->
   <div id="boot" role="dialog" aria-modal="true" aria-label="หน้าจอเริ่มต้นระบบ กด Enter, Space หรือ Escape เพื่อข้าม" tabindex="0">
-    <div id="bootText"></div>
+    <div class="boot-body">
+      <div id="bootText"></div>
+      <div class="boot-progress-wrap" id="bootProgressWrap" aria-hidden="true">
+        <div class="boot-progress-head">
+          <span id="bootProgressLabel">DOWNLOADING BIO-SCANNER ASSETS…</span>
+          <span class="boot-progress-pct" id="bootProgressPct">0%</span>
+        </div>
+        <div class="boot-progress-track">
+          <div class="boot-progress-fill" id="bootProgressFill"></div>
+        </div>
+        <div class="boot-progress-sub" id="bootProgressSub">initializing neural weights &amp; matrix HUD…</div>
+      </div>
+    </div>
     <button type="button" class="boot-skip-hint" id="btnSkipBoot">[SKIP / ENTER]</button>
   </div>
 
@@ -3506,7 +3583,13 @@
         }
       }
 
+      const bootProgressWrap = document.getElementById('bootProgressWrap');
+      const bootProgressFill = document.getElementById('bootProgressFill');
+      const bootProgressPct = document.getElementById('bootProgressPct');
+      const bootProgressLabel = document.getElementById('bootProgressLabel');
+      const bootProgressSub = document.getElementById('bootProgressSub');
       let bootHoldTimer = null;
+      let bootBarRaf = null;
 
       function endBoot(immediate) {
         if (bootDismissed) return;
@@ -3518,6 +3601,10 @@
         if (bootHoldTimer) {
           clearTimeout(bootHoldTimer);
           bootHoldTimer = null;
+        }
+        if (bootBarRaf) {
+          cancelAnimationFrame(bootBarRaf);
+          bootBarRaf = null;
         }
         document.removeEventListener('keydown', onBootKeydown, true);
         const removeNode = () => {
@@ -3535,6 +3622,53 @@
           bootEl.classList.add('boot-fade-out');
           setTimeout(removeNode, 340);
         }
+      }
+
+      function startDownloadProgress() {
+        if (bootDismissed) return;
+        if (!bootProgressWrap || !bootProgressFill || !bootProgressPct) {
+          bootHoldTimer = setTimeout(() => endBoot(false), 500);
+          return;
+        }
+        bootProgressWrap.classList.add('is-visible');
+        bootProgressWrap.setAttribute('aria-hidden', 'false');
+        const durationMs = motionQuery.matches ? 3000 : 3800;
+        const startTs = performance.now();
+        const stages = [
+          [0,   'DOWNLOADING BIO-SCANNER ASSETS…',   'fetching optical species signatures…'],
+          [32,  'LOADING NEURAL CLASSIFIER…',        'warming up on-device AI reticle…'],
+          [68,  'SYNCING WAGHOR MARINE DATABASE…',   'verifying mission packets & certificates…'],
+          [94,  'FINALIZING MATRIX TERMINAL HUD…',   'arming bio-scanner interface…'],
+          [100, 'DOWNLOAD COMPLETE — SYSTEM READY',  'launching Waghor AquaSeeker…']
+        ];
+
+        function tick(now) {
+          if (bootDismissed) return;
+          const elapsed = now - startTs;
+          const t = Math.min(1, elapsed / durationMs);
+          // Slight ease-in-out curve for natural download feel
+          const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+          const pct = Math.min(100, Math.round(eased * 100));
+
+          bootProgressFill.style.width = pct + '%';
+          bootProgressPct.textContent = pct + '%';
+
+          for (let s = stages.length - 1; s >= 0; s--) {
+            if (pct >= stages[s][0]) {
+              if (bootProgressLabel) bootProgressLabel.textContent = stages[s][1];
+              if (bootProgressSub) bootProgressSub.textContent = stages[s][2];
+              break;
+            }
+          }
+
+          if (t < 1) {
+            bootBarRaf = requestAnimationFrame(tick);
+          } else {
+            bootBarRaf = null;
+            bootHoldTimer = setTimeout(() => endBoot(false), 380);
+          }
+        }
+        bootBarRaf = requestAnimationFrame(tick);
       }
 
       if (bootEl && bootText) {
@@ -3558,14 +3692,14 @@
 
         // Print first line immediately so screen is never blank on open
         bootText.textContent = lines[idx++] + '\n';
-        const lineIntervalMs = motionQuery.matches ? 260 : 420;
+        const lineIntervalMs = motionQuery.matches ? 240 : 380;
         bootTimer = setInterval(() => {
           if (idx < lines.length) {
             bootText.textContent += lines[idx++] + '\n';
           } else {
             clearInterval(bootTimer);
             bootTimer = null;
-            bootHoldTimer = setTimeout(() => endBoot(false), motionQuery.matches ? 400 : 700);
+            startDownloadProgress();
           }
         }, lineIntervalMs);
 
