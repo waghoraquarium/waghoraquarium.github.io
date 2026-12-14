@@ -1154,93 +1154,124 @@
       pointer-events: none;
     }
 
-    /* Terminal Boot Overlay */
+    /* Terminal Boot Overlay (Movie-Hacker ~3.2s Sequence) */
     #boot {
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: radial-gradient(ellipse at 50% 0%, rgba(30, 130, 73, 0.22), transparent 55%), #050b0b;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(30, 130, 73, 0.26), transparent 56%),
+        rgba(4, 10, 9, 0.92);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
       color: var(--c-acc);
-      padding: 48px 24px;
-      font: 18px/1.7 var(--f-mono);
+      padding: clamp(24px, 6vh, 48px) clamp(18px, 5vw, 36px);
+      font: clamp(19px, 3.8vw, 24px)/1.52 var(--f-crt);
       white-space: pre-wrap;
-      text-shadow: 0 0 12px rgba(77, 255, 136, 0.35);
+      text-shadow: 0 0 10px rgba(77, 255, 136, 0.45);
       cursor: pointer;
       touch-action: pan-x pan-y;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      opacity: 1;
-      transition: opacity 0.32s ease;
+      transition: opacity 0.28s ease;
     }
-    #boot.boot-fade-out {
+
+    #boot.fading {
       opacity: 0;
       pointer-events: none;
     }
 
-    .boot-body {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-      max-width: 560px;
-      width: 100%;
+    #bootText {
+      max-width: 720px;
+      letter-spacing: 0.03em;
     }
-    .boot-progress-wrap {
+
+    .boot-auth-modal {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -48%) scale(0.96);
+      width: min(90vw, 410px);
+      background: linear-gradient(150deg, rgba(12, 30, 22, 0.97), rgba(5, 13, 10, 0.98));
+      border: 1px solid var(--c-acc);
+      box-shadow: 0 0 36px rgba(77, 255, 136, 0.34), inset 0 0 24px rgba(77, 255, 136, 0.08);
+      padding: 0;
       opacity: 0;
-      transform: translateY(6px);
-      transition: opacity 0.25s ease, transform 0.25s ease;
-      border: 1px solid #1f5c38;
-      background: rgba(5, 18, 11, 0.9);
-      padding: 12px 14px;
+      pointer-events: none;
+      transition: opacity 0.24s ease, transform 0.24s ease;
+      font-family: var(--f-mono);
+      z-index: 105;
     }
-    .boot-progress-wrap.is-visible {
+
+    .boot-auth-modal.show {
       opacity: 1;
-      transform: translateY(0);
+      transform: translate(-50%, -50%) scale(1);
     }
-    .boot-progress-head {
+
+    .boot-auth-head {
+      background: #0c2619;
+      border-bottom: 1px solid #286443;
+      padding: 10px 14px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--c-green);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      font-size: 13px;
-      line-height: 1.4;
+    }
+
+    .boot-auth-body {
+      padding: 18px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .boot-auth-badge {
+      font-family: var(--f-crt);
+      font-size: 34px;
+      line-height: 1;
+      letter-spacing: 0.08em;
       color: var(--c-acc);
-      margin-bottom: 8px;
-      letter-spacing: 0.04em;
+      text-shadow: 0 0 16px rgba(77, 255, 136, 0.65);
     }
-    .boot-progress-pct {
-      font-weight: 700;
-      color: #00FF41;
-      font-variant-numeric: tabular-nums;
+
+    .boot-auth-meta {
+      font-size: 12px;
+      line-height: 1.65;
+      color: var(--c-text);
+      background: #050d0a;
+      border: 1px solid #1b4936;
+      border-left: 2px solid var(--c-acc);
+      padding: 9px 11px;
+      white-space: pre;
     }
-    .boot-progress-track {
-      position: relative;
-      width: 100%;
-      height: 14px;
-      background: #021208;
-      border: 1px solid #2b6845;
+
+    .boot-auth-sub {
+      font-family: var(--f-body);
+      font-size: 13px;
+      color: var(--c-green);
+    }
+
+    .boot-auth-bar {
+      height: 6px;
+      background: #03100a;
+      border: 1px solid #1c4b33;
       overflow: hidden;
     }
-    .boot-progress-fill {
-      position: relative;
+
+    .boot-auth-bar-fill {
       height: 100%;
       width: 0%;
-      background: repeating-linear-gradient(
-        90deg,
-        #00FF41 0px,
-        #00FF41 10px,
-        #064e23 10px,
-        #064e23 13px
-      );
-      box-shadow: 0 0 12px rgba(0, 255, 65, 0.55);
-      transition: width 0.08s linear;
+      background: linear-gradient(90deg, #1d9c56, var(--c-acc));
+      box-shadow: 0 0 12px rgba(77, 255, 136, 0.7);
+      transition: width 1.95s linear;
     }
-    .boot-progress-sub {
-      margin-top: 6px;
-      font-size: 12px;
-      line-height: 1.4;
-      color: #7ee8a2;
-      opacity: 0.85;
+
+    .boot-auth-modal.show .boot-auth-bar-fill {
+      width: 100%;
     }
 
     .boot-skip-hint {
@@ -2057,19 +2088,7 @@
 
   <!-- Terminal Boot Overlay (Keyboard-skippable) -->
   <div id="boot" role="dialog" aria-modal="true" aria-label="หน้าจอเริ่มต้นระบบ กด Enter, Space หรือ Escape เพื่อข้าม" tabindex="0">
-    <div class="boot-body">
-      <div id="bootText"></div>
-      <div class="boot-progress-wrap" id="bootProgressWrap" aria-hidden="true">
-        <div class="boot-progress-head">
-          <span id="bootProgressLabel">DOWNLOADING BIO-SCANNER ASSETS…</span>
-          <span class="boot-progress-pct" id="bootProgressPct">0%</span>
-        </div>
-        <div class="boot-progress-track">
-          <div class="boot-progress-fill" id="bootProgressFill"></div>
-        </div>
-        <div class="boot-progress-sub" id="bootProgressSub">initializing neural weights &amp; matrix HUD…</div>
-      </div>
-    </div>
+    <div id="bootText"></div>
     <button type="button" class="boot-skip-hint" id="btnSkipBoot">[SKIP / ENTER]</button>
   </div>
 
@@ -3572,42 +3591,34 @@
       const rainCanvas = document.getElementById('rain');
       const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-      // Boot sequence (keyboard-skippable immediately, silent)
-      let bootTimer = null;
+      // Boot sequence (~3.2s movie-hacker terminal, keyboard-skippable immediately, silent)
+      const bootTimers = [];
+      let bootBarInterval = null;
       let bootDismissed = false;
 
       function onBootKeydown(ev) {
         if (ev.key === 'Escape' || ev.key === 'Enter' || ev.key === ' ') {
           ev.preventDefault();
-          endBoot();
+          endBoot(true);
         }
       }
 
-      const bootProgressWrap = document.getElementById('bootProgressWrap');
-      const bootProgressFill = document.getElementById('bootProgressFill');
-      const bootProgressPct = document.getElementById('bootProgressPct');
-      const bootProgressLabel = document.getElementById('bootProgressLabel');
-      const bootProgressSub = document.getElementById('bootProgressSub');
-      let bootHoldTimer = null;
-      let bootBarRaf = null;
+      function clearBootTimers() {
+        while (bootTimers.length) {
+          clearTimeout(bootTimers.pop());
+        }
+        if (bootBarInterval) {
+          clearInterval(bootBarInterval);
+          bootBarInterval = null;
+        }
+      }
 
       function endBoot(immediate) {
         if (bootDismissed) return;
         bootDismissed = true;
-        if (bootTimer) {
-          clearInterval(bootTimer);
-          bootTimer = null;
-        }
-        if (bootHoldTimer) {
-          clearTimeout(bootHoldTimer);
-          bootHoldTimer = null;
-        }
-        if (bootBarRaf) {
-          cancelAnimationFrame(bootBarRaf);
-          bootBarRaf = null;
-        }
+        clearBootTimers();
         document.removeEventListener('keydown', onBootKeydown, true);
-        const removeNode = () => {
+        const finalize = () => {
           if (bootEl && bootEl.parentNode) {
             bootEl.remove();
           }
@@ -3617,72 +3628,16 @@
           }
         };
         if (immediate || !bootEl) {
-          removeNode();
+          finalize();
         } else {
-          bootEl.classList.add('boot-fade-out');
-          setTimeout(removeNode, 340);
+          bootEl.classList.add('fading');
+          setTimeout(finalize, 260);
         }
       }
 
-      function startDownloadProgress() {
-        if (bootDismissed) return;
-        if (!bootProgressWrap || !bootProgressFill || !bootProgressPct) {
-          bootHoldTimer = setTimeout(() => endBoot(false), 500);
-          return;
-        }
-        bootProgressWrap.classList.add('is-visible');
-        bootProgressWrap.setAttribute('aria-hidden', 'false');
-        const durationMs = motionQuery.matches ? 3000 : 3800;
-        const startTs = performance.now();
-        const stages = [
-          [0,   'DOWNLOADING BIO-SCANNER ASSETS…',   'fetching optical species signatures…'],
-          [32,  'LOADING NEURAL CLASSIFIER…',        'warming up on-device AI reticle…'],
-          [68,  'SYNCING WAGHOR MARINE DATABASE…',   'verifying mission packets & certificates…'],
-          [94,  'FINALIZING MATRIX TERMINAL HUD…',   'arming bio-scanner interface…'],
-          [100, 'DOWNLOAD COMPLETE — SYSTEM READY',  'launching Waghor AquaSeeker…']
-        ];
-
-        function tick(now) {
-          if (bootDismissed) return;
-          const elapsed = now - startTs;
-          const t = Math.min(1, elapsed / durationMs);
-          // Slight ease-in-out curve for natural download feel
-          const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-          const pct = Math.min(100, Math.round(eased * 100));
-
-          bootProgressFill.style.width = pct + '%';
-          bootProgressPct.textContent = pct + '%';
-
-          for (let s = stages.length - 1; s >= 0; s--) {
-            if (pct >= stages[s][0]) {
-              if (bootProgressLabel) bootProgressLabel.textContent = stages[s][1];
-              if (bootProgressSub) bootProgressSub.textContent = stages[s][2];
-              break;
-            }
-          }
-
-          if (t < 1) {
-            bootBarRaf = requestAnimationFrame(tick);
-          } else {
-            bootBarRaf = null;
-            bootHoldTimer = setTimeout(() => endBoot(false), 380);
-          }
-        }
-        bootBarRaf = requestAnimationFrame(tick);
-      }
-
-      if (bootEl && bootText) {
-        const lines = [
-          '> WAGHOR AQUASEEKER OS v2.0 [BETA]',
-          '> initializing matrix terminal kernel… OK',
-          '> connecting marine bio-database… OK',
-          '> loading species optical signatures… OK',
-          '> calibrating bio-scanner reticle… OK',
-          '> syncing Waghor Aquarium telemetry… OK',
-          '> security clearance: FIELD AGENT',
-          '> ACCESS GRANTED — MISSION READY_'
-        ];
-        let idx = 0;
+      if (motionQuery.matches) {
+        endBoot(true);
+      } else if (bootEl && bootText) {
         document.addEventListener('keydown', onBootKeydown, true);
         if (btnSkipBoot && typeof btnSkipBoot.focus === 'function') {
           btnSkipBoot.focus({ preventScroll: true });
@@ -3690,18 +3645,128 @@
           bootEl.focus({ preventScroll: true });
         }
 
-        // Print first line immediately so screen is never blank on open
-        bootText.textContent = lines[idx++] + '\n';
-        const lineIntervalMs = motionQuery.matches ? 240 : 380;
-        bootTimer = setInterval(() => {
-          if (idx < lines.length) {
-            bootText.textContent += lines[idx++] + '\n';
-          } else {
-            clearInterval(bootTimer);
-            bootTimer = null;
-            startDownloadProgress();
+        const bootLines = [
+          '=== WAGHOR MARINE LAB // SECURE SHELL v1.0 ===',
+          'root@waghor-os:~$ ./aquaseeker --init --bio-scan',
+          '[0.142] establishing encrypted reef link [10.42.88.1]... OK',
+          '[0.519] loading specimen cipher [0x7F4A -> 2 TARGETS]... OK',
+          '[0.984] calibrating optical sonar & TF.js vision... OK',
+          'DECRYPTING BIO-CLUE MATRIX:'
+        ];
+
+        let committed = '';
+        bootText.textContent = '_';
+
+        function showAuthPopupAndFinish() {
+          if (bootDismissed) return;
+          const modal = document.createElement('div');
+          modal.className = 'boot-auth-modal';
+          modal.setAttribute('aria-live', 'polite');
+
+          const head = document.createElement('div');
+          head.className = 'boot-auth-head';
+          const headL = document.createElement('span');
+          headL.textContent = '▸ SYSTEM AUTHENTICATION';
+          const headR = document.createElement('span');
+          headR.textContent = 'VERIFIED';
+          head.append(headL, headR);
+
+          const body = document.createElement('div');
+          body.className = 'boot-auth-body';
+
+          const badge = document.createElement('div');
+          badge.className = 'boot-auth-badge';
+          badge.textContent = 'ACCESS GRANTED';
+
+          const meta = document.createElement('div');
+          meta.className = 'boot-auth-meta';
+          meta.textContent =
+            'USER    : MARINE_EXPLORER [GUEST]\n' +
+            'NODE    : WAGHOR-AQUARIUM-LAB\n' +
+            'SESSION : LOGGED IN // ENCRYPTED';
+
+          const sub = document.createElement('div');
+          sub.className = 'boot-auth-sub';
+          sub.textContent = 'เข้าสู่ระบบสำเร็จ กำลังเปิดโปรแกรมสแกนสัตว์น้ำ…';
+
+          const bar = document.createElement('div');
+          bar.className = 'boot-auth-bar';
+          const fill = document.createElement('div');
+          fill.className = 'boot-auth-bar-fill';
+          bar.appendChild(fill);
+
+          body.append(badge, meta, sub, bar);
+          modal.append(head, body);
+          bootEl.appendChild(modal);
+
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              if (!bootDismissed) modal.classList.add('show');
+            });
+          });
+
+          // Hold login confirmation window for 2.0 seconds, then fade into app
+          bootTimers.push(setTimeout(() => {
+            endBoot(false);
+          }, 2050));
+        }
+
+        function runDecryptBar() {
+          if (bootDismissed) return;
+          let pct = 0;
+          const totalBlocks = 18;
+          const hexChars = '0123456789ABCDEF';
+          bootBarInterval = setInterval(() => {
+            if (bootDismissed) return;
+            pct = Math.min(100, pct + 10);
+            const filled = Math.round((pct / 100) * totalBlocks);
+            const bar = '█'.repeat(filled) + '░'.repeat(totalBlocks - filled);
+            const h1 = hexChars[Math.floor(Math.random() * 16)];
+            const h2 = hexChars[Math.floor(Math.random() * 16)];
+            const h3 = hexChars[Math.floor(Math.random() * 16)];
+            const h4 = hexChars[Math.floor(Math.random() * 16)];
+            const barLine = `[${bar}] ${String(pct).padStart(3, ' ')}%  0x${h1}${h2}${h3}${h4}`;
+            bootText.textContent = committed + barLine;
+            if (pct >= 100) {
+              clearInterval(bootBarInterval);
+              bootBarInterval = null;
+              committed += `[${'█'.repeat(totalBlocks)}] 100%  VERIFIED\n>> HANDSHAKE COMPLETE_`;
+              bootText.textContent = committed;
+              bootTimers.push(setTimeout(showAuthPopupAndFinish, 350));
+            }
+          }, 120);
+        }
+
+        function typeLine(lineIdx) {
+          if (bootDismissed) return;
+          if (lineIdx >= bootLines.length) {
+            bootTimers.push(setTimeout(runDecryptBar, 260));
+            return;
           }
-        }, lineIntervalMs);
+          const line = bootLines[lineIdx];
+          const charMs = 20; // crisp character-by-character typewriter
+          const minLineMs = 1150; // at least 1.15s per line
+          const lineStart = performance.now();
+          let charIdx = 0;
+
+          function stepChar() {
+            if (bootDismissed) return;
+            charIdx++;
+            bootText.textContent = committed + line.slice(0, charIdx) + '_';
+            if (charIdx < line.length) {
+              bootTimers.push(setTimeout(stepChar, charMs));
+            } else {
+              committed += line + '\n';
+              bootText.textContent = committed + '_';
+              const elapsed = performance.now() - lineStart;
+              const pauseMs = Math.max(280, minLineMs - elapsed);
+              bootTimers.push(setTimeout(() => typeLine(lineIdx + 1), pauseMs));
+            }
+          }
+          stepChar();
+        }
+
+        bootTimers.push(setTimeout(() => typeLine(0), 220));
 
         bootEl.addEventListener('click', () => endBoot(true));
         if (btnSkipBoot) {
