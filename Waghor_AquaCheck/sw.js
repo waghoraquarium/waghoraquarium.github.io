@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'waghor-aquacheck-';
-const CACHE_NAME = 'waghor-aquacheck-v1.1.0';
+const CACHE_NAME = 'waghor-aquacheck-v1.2.0';
 const NAV_NETWORK_TIMEOUT_MS = 4000;
 
 const ASSETS_TO_CACHE = [
@@ -9,6 +9,8 @@ const ASSETS_TO_CACHE = [
   './app-daily-check.png',
   '../shared/splash/waghor_splash.css',
   '../shared/splash/waghor_splash.js',
+  '../shared/auth/waghor_auth.css',
+  '../shared/auth/waghor_auth.js',
   'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap'
 ];
 

@@ -22,6 +22,8 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../shared/splash/waghor_splash.css" />
 <script src="../shared/splash/waghor_splash.js"></script>
+<link rel="stylesheet" href="../shared/auth/waghor_auth.css" />
+<script src="../shared/auth/waghor_auth.js"></script>
 <style>
 :root {
   /* พื้นหลังและพื้นผิว */
@@ -3309,6 +3311,81 @@ input:focus, select:focus, textarea:focus {
   flex-wrap: wrap;
   gap: 8px;
 }
+/* SSO Inspector Card */
+.sso-inspector-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.sso-inspector-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1 1 200px;
+}
+.sso-inspector-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(0, 47, 167, 0.1);
+  color: var(--sw-accent, #002FA7);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-weight: 700;
+}
+.sso-inspector-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--sw-ink, #09090B);
+  line-height: 1.3;
+  word-break: break-word;
+}
+.sso-inspector-meta {
+  font-size: 0.8rem;
+  color: var(--sw-muted, #52525B);
+  margin-top: 2px;
+}
+.sso-badge-slot {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.as-prompt-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 12px 0 16px;
+}
+.as-prompt-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--sw-bg, #F7F7F8);
+  border: 1px solid var(--sw-rule, #E4E4E7);
+}
+.as-prompt-item-info {
+  min-width: 0;
+  flex: 1;
+}
+.as-prompt-item-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--sw-ink, #09090B);
+}
+.as-prompt-item-desc {
+  font-size: 0.8rem;
+  color: var(--sw-muted, #52525B);
+  margin-top: 2px;
+}
+
 .res-badge {
   display: inline-flex;
   align-items: center;
@@ -4082,30 +4159,24 @@ input:focus, select:focus, textarea:focus {
   <section id="check" role="tabpanel" aria-labelledby="t1">
     <div class="section-head first">
       <h2><span class="section-num">00</span> ผู้ตรวจเช็ค</h2>
-      <span class="section-meta" id="staff-meta">ทำเนียบ 12 ท่าน</span>
+      <span class="section-meta" id="staff-meta">กำลังตรวจสอบ Waghor SSO...</span>
     </div>
     <div class="panel">
-      <div class="staff-grid">
-        <div>
-          <label class="field-label" for="staff-select">เลือกชื่อเจ้าหน้าที่ (จากทำเนียบกลาง)</label>
-          <select id="staff-select" aria-label="เลือกชื่อเจ้าหน้าที่"></select>
-        </div>
-        <div>
-          <label class="field-label" for="insp">หรือพิมพ์ชื่อผู้ตรวจเช็ค</label>
-          <div class="input-wrap">
-            <span class="input-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-            </span>
-            <input type="text" id="insp" placeholder="พิมพ์ชื่อผู้ปฏิบัติงาน" autocomplete="name" aria-describedby="insp-error">
-            <button type="button" class="clear-btn" id="clear-insp" aria-label="ล้างชื่อผู้ตรวจเช็ค" hidden>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-            </button>
+      <div class="sso-inspector-card">
+        <div class="sso-inspector-info">
+          <span class="sso-inspector-avatar" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </span>
+          <div>
+            <div class="sso-inspector-name" id="sso-inspector-name">กำลังเข้าสู่ระบบ...</div>
+            <div class="sso-inspector-meta" id="sso-inspector-meta">ยืนยันตัวตนอัตโนมัติผ่าน Waghor SSO</div>
           </div>
         </div>
+        <div id="waghor-user-badge" class="sso-badge-slot"></div>
       </div>
       <p class="field-error" id="insp-error" role="alert" hidden>
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
-        <span>กรุณาเลือกหรือระบุชื่อผู้ตรวจเช็คก่อนบันทึกหรือส่งรายงาน</span>
+        <span>กรุณาเข้าสู่ระบบผ่าน Waghor SSO ก่อนบันทึกหรือส่งรายงาน</span>
       </p>
     </div>
 
@@ -4209,7 +4280,7 @@ input:focus, select:focus, textarea:focus {
         <div class="nontank-route-bar">
           <label class="route-toggle-row" for="nontank-aquaservice-toggle">
             <span>ส่งเปิดใบแจ้งซ่อมต่อใน AquaService เมื่อบันทึก</span>
-            <input type="checkbox" id="nontank-aquaservice-toggle" checked>
+            <input type="checkbox" id="nontank-aquaservice-toggle">
           </label>
         </div>
       </div>
@@ -4408,6 +4479,19 @@ input:focus, select:focus, textarea:focus {
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <!-- Reset Confirmation Modal -->
+
+<!-- AquaService Open Ticket Prompt Modal -->
+<div class="modal-backdrop" id="aquaservice-prompt-modal" role="dialog" aria-modal="true" aria-labelledby="as-prompt-title" hidden>
+  <div class="modal-card">
+    <h3 id="as-prompt-title" style="margin:0 0 6px;font-size:1.05rem;font-weight:700;color:var(--sw-ink,#09090B)">ต้องการไปเปิดใบแจ้งซ่อมใน AquaService เลยไหม?</h3>
+    <p style="margin:0;font-size:0.86rem;color:var(--sw-muted,#52525B)">บันทึกผลตรวจขึ้น Google Sheet เรียบร้อยแล้ว รายการที่คุณเปิดสวิตช์แจ้งซ่อมพร้อมส่งต่อไปยัง AquaService:</p>
+    <div id="as-prompt-list" class="as-prompt-list"></div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px">
+      <button type="button" class="btn btn-secondary" id="as-prompt-close" style="min-height:44px">ยังไม่เปิดตอนนี้</button>
+    </div>
+  </div>
+</div>
+
 <div class="modal-backdrop" id="reset-modal" hidden>
   <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc">
     <div class="modal-head">
@@ -4733,6 +4817,8 @@ const $ = s => document.querySelector(s);
 let st = fresh();
 let masterAssets = DEFAULT_ASSETS.slice();
 let masterStaff = DEFAULT_STAFF.slice();
+const WAGHOR_AUTH_URL = "https://script.google.com/macros/s/AKfycbwd1QzNACiolz6p1VJc_4_TYtrsXojE5TjwmqTf5ju6eKAUrJ-LBO4uaYgx81K9Ow/exec";
+let currentSsoUser = null;
 let tankSpeciesCache = { updatedAt: "", tanks: {}, aliasMap: {} };
 let swOfflineReady = false;
 let netUnreachable = false;
@@ -4967,14 +5053,21 @@ function getAssetByCode(code) {
 }
 
 function renderStaffDropdown() {
-  const sel = $("#staff-select");
-  const cur = st.insp.trim();
-  const opts = ['<option value="">-- เลือกรายชื่อเจ้าหน้าที่ --</option>'].concat(
-    masterStaff.map(p => `<option value="${esc(p.name)}" ${p.name === cur ? "selected" : ""}>${esc(p.name)}</option>`)
-  );
-  sel.innerHTML = opts.join("");
-  $("#staff-meta").textContent = `ทำเนียบ ${masterStaff.length} ท่าน`;
-  $("#notes-meta").textContent = `ทำเนียบสื่อ ${masterAssets.length} จุด`;
+  const nameEl = $("#sso-inspector-name");
+  const metaEl = $("#sso-inspector-meta");
+  const staffMetaEl = $("#staff-meta");
+  const cur = (st.insp || "").trim();
+  if (nameEl) nameEl.textContent = cur || "กำลังเข้าสู่ระบบ...";
+  if (metaEl) {
+    if (currentSsoUser) {
+      const parts = [currentSsoUser.staffId, currentSsoUser.role].filter(Boolean);
+      metaEl.textContent = parts.length ? `Waghor SSO • ${parts.join(" • ")}` : "ยืนยันตัวตนผ่าน Waghor SSO แล้ว";
+    } else {
+      metaEl.textContent = cur ? "ยืนยันตัวตนผ่าน Waghor SSO แล้ว" : "กรุณาเข้าสู่ระบบผ่าน Waghor SSO";
+    }
+  }
+  if (staffMetaEl) staffMetaEl.textContent = cur ? "Waghor SSO" : "รอเข้าสู่ระบบ";
+  if ($("#notes-meta")) $("#notes-meta").textContent = `ทำเนียบสื่อ ${masterAssets.length} จุด`;
 }
 
 function renderMainAssetTags() {
@@ -4997,15 +5090,11 @@ function syncMainChips() {
 }
 
 function syncInspControls() {
-  const val = $("#insp").value;
-  $("#clear-insp").hidden = !val.length;
-  if (val.trim()) {
-    $("#insp").setAttribute("aria-invalid", "false");
+  const val = String(st.insp || "").trim();
+  if (val && $("#insp-error")) {
     $("#insp-error").hidden = true;
   }
-  const sel = $("#staff-select");
-  const match = masterStaff.some(p => p.name === val.trim());
-  sel.value = match ? val.trim() : "";
+  renderStaffDropdown();
 }
 
 function renderNodeStrip() {
@@ -5078,7 +5167,7 @@ function render() {
       </div>`;
   }).join("");
 
-  $("#insp").value = st.insp;
+  if ($("#insp")) $("#insp").value = st.insp;
   $("#notes").value = st.notes;
   renderStaffDropdown();
   renderMainAssetTags();
@@ -5446,21 +5535,45 @@ function collectRoutePayloads_(s) {
   };
 }
 
+function closeAquaServicePromptModal_() {
+  const modal = document.getElementById("aquaservice-prompt-modal");
+  if (modal) modal.hidden = true;
+}
+
 function showAquaServiceSyncBanner_(links) {
   const banner = document.getElementById("aquaservice-sync-banner");
   const box = document.getElementById("aquaservice-banner-links");
-  if (!banner || !box) return;
+  const modal = document.getElementById("aquaservice-prompt-modal");
+  const listEl = document.getElementById("as-prompt-list");
   if (!Array.isArray(links) || !links.length) {
-    banner.hidden = true;
-    box.innerHTML = "";
+    if (banner) banner.hidden = true;
+    if (box) box.innerHTML = "";
+    if (modal) modal.hidden = true;
+    if (listEl) listEl.innerHTML = "";
     return;
   }
-  box.innerHTML = links.map(item => `
-    <a class="btn btn-primary btn-sm" href="${esc(item.url)}" target="_blank" rel="noopener">
-      ไปเปิดใบแจ้งซ่อมเลย (${esc(item.assetName)})
-    </a>
-  `).join("");
-  banner.hidden = false;
+  if (banner && box) {
+    box.innerHTML = links.map(item => `
+      <a class="btn btn-primary btn-sm" href="${esc(item.url)}" target="_blank" rel="noopener">
+        ไปเปิดใบแจ้งซ่อมเลย (${esc(item.assetName)})
+      </a>
+    `).join("");
+    banner.hidden = false;
+  }
+  if (modal && listEl) {
+    listEl.innerHTML = links.map(item => `
+      <div class="as-prompt-item">
+        <div class="as-prompt-item-info">
+          <div class="as-prompt-item-title">${esc(item.assetName || "จุดแจ้งซ่อม")}</div>
+          ${item.desc ? `<div class="as-prompt-item-desc">${esc(item.desc)}</div>` : ""}
+        </div>
+        <a class="btn btn-primary btn-sm" href="${esc(item.url)}" target="_blank" rel="noopener" style="min-height:44px;display:inline-flex;align-items:center;flex-shrink:0">
+          แจ้งซ่อมเลย
+        </a>
+      </div>
+    `).join("");
+    modal.hidden = false;
+  }
 }
 
 function recordToPayload(rec) {
@@ -6008,12 +6121,21 @@ async function pullBootBundle(silent, opts) {
 }
 
 function persist() {
+  if (window.WaghorAuth && typeof window.WaghorAuth.getUser === "function") {
+    const u = window.WaghorAuth.getUser();
+    if (u && (u.fullName || u.staffId)) {
+      currentSsoUser = u;
+      st.insp = String(u.fullName || u.staffId).trim();
+      renderStaffDropdown();
+    }
+  }
   if (!st.insp.trim()) {
-    $("#insp").setAttribute("aria-invalid", "true");
-    $("#insp-error").hidden = false;
-    $("#insp").focus();
+    if ($("#insp-error")) $("#insp-error").hidden = false;
     window.scrollTo({ top: 0, behavior: "smooth" });
-    toast("กรุณาเลือกหรือกรอกชื่อผู้ตรวจเช็คก่อน");
+    toast("กรุณาเข้าสู่ระบบผ่าน Waghor SSO ก่อนบันทึกผลตรวจ");
+    if (window.WaghorAuth && typeof window.WaghorAuth.forceRelogin === "function") {
+      window.WaghorAuth.forceRelogin("กรุณาเข้าสู่ระบบก่อนบันทึกผลตรวจ");
+    }
     return null;
   }
   const now = new Date();
@@ -6044,6 +6166,9 @@ function persist() {
       const all = load(KH, []).map(r => accepted.has(r.id) ? Object.assign({}, r, { syncStatus: "synced" }) : r);
       store(KH, all);
       updateSyncUI();
+      if (data && Array.isArray(data.aquaServiceLinks) && data.aquaServiceLinks.length > 0) {
+        showAquaServiceSyncBanner_(data.aquaServiceLinks);
+      }
       if (!$("#hist").hidden) renderHist();
       toast("ซิงก์ข้อมูลขนาดใหญ่ขึ้น Google Sheet สำเร็จ");
     }).catch(err => {
@@ -6161,30 +6286,17 @@ $("#node-strip").addEventListener("click", e => {
   }
 });
 
-$("#staff-select").addEventListener("change", e => {
-  if (!e.target.value) return;
-  st.insp = e.target.value;
-  $("#insp").value = st.insp;
-  syncInspControls();
-  draft();
-  updateLivePreview();
-});
-
-$("#insp").addEventListener("input", e => {
-  st.insp = e.target.value;
-  syncInspControls();
-  draft();
-  updateLivePreview();
-});
-
-$("#clear-insp").addEventListener("click", () => {
-  st.insp = "";
-  $("#insp").value = "";
-  syncInspControls();
-  draft();
-  updateLivePreview();
-  $("#insp").focus();
-});
+// Inspector identity is automatically managed by Waghor Central SSO
+const asPromptCloseBtn = $("#as-prompt-close");
+if (asPromptCloseBtn) {
+  asPromptCloseBtn.addEventListener("click", closeAquaServicePromptModal_);
+}
+const asPromptModal = $("#aquaservice-prompt-modal");
+if (asPromptModal) {
+  asPromptModal.addEventListener("click", e => {
+    if (e.target === asPromptModal) closeAquaServicePromptModal_();
+  });
+}
 
 $("#groups").addEventListener("click", e => {
   const listMortBtn = e.target.closest("button[data-open-list-mort]");
@@ -7437,9 +7549,9 @@ function pushCurrentMortSelectionToDraft_(silentIfEmpty) {
 
 function isTankCleaningIssue_(cats, note) {
   const arr = Array.isArray(cats) ? cats : Array.from(cats || []);
-  if (arr.includes("glass")) return true;
+  if (arr.includes("glass") || arr.includes("water")) return true;
   const txt = String(note || "");
-  return /คราบนิ้วมือ|คราบน้ำ|คราบเกลือ|ตะไคร่|กระจกขุ่น/.test(txt);
+  return /คราบนิ้วมือ|คราบน้ำ|คราบเกลือ|ตะไคร่|กระจกขุ่น|น้ำขุ่น|มีฟองอากาศ|สกิมเมอร์ล้น|ระดับน้ำลด/.test(txt);
 }
 
 function isTankEquipmentIssue_(cats, note) {
@@ -7469,7 +7581,7 @@ function renderTankActionStrip_() {
   acBadge.hidden = !showAquaCare;
   asWrap.hidden = !showAquaService;
   if (showAquaService && !asToggle.dataset.userTouched) {
-    asToggle.checked = modalSelectedCats.has("light") || modalSelectedCats.has("sign");
+    asToggle.checked = false;
   }
   if (!showAquaService) {
     asToggle.checked = false;
@@ -7587,8 +7699,9 @@ function addNonTankIssue(label, assetCode) {
     id: "NT-" + Date.now() + "-" + Math.floor(Math.random() * 1000),
     assetCode: assetCode || "",
     label: clean,
-    sendToAquaService: asToggle ? Boolean(asToggle.checked) : true
+    sendToAquaService: asToggle ? Boolean(asToggle.checked) : false
   });
+  if (asToggle) asToggle.checked = false;
   syncMapToChecklist();
   store(KD, { day: dKey(new Date()), st });
   render();
@@ -7963,6 +8076,44 @@ function initMapModeEvents() {
 }
 
 initMapModeEvents();
+
+function applySsoUser_(user) {
+  currentSsoUser = user || null;
+  const fullName = user && (user.fullName || user.staffId) ? String(user.fullName || user.staffId).trim() : "";
+  if (fullName) {
+    st.insp = fullName;
+    if ($("#insp-error")) $("#insp-error").hidden = true;
+    draft();
+  }
+  renderStaffDropdown();
+  updateLivePreview();
+}
+
+function initWaghorSso_() {
+  if (!window.WaghorAuth || typeof window.WaghorAuth.init !== "function") {
+    console.error("[AquaCheck] WaghorAuth SDK not loaded");
+    renderStaffDropdown();
+    return;
+  }
+  window.WaghorAuth.init({
+    authUrl: WAGHOR_AUTH_URL,
+    appKey: null,
+    requireLogin: true,
+    hubUrl: "../WaghorHub/index.html",
+    badgeContainer: "#waghor-user-badge",
+    onAuthenticated: function (user) {
+      applySsoUser_(user);
+    },
+    onLogout: function () {
+      currentSsoUser = null;
+      st.insp = "";
+      renderStaffDropdown();
+      updateLivePreview();
+    }
+  });
+}
+initWaghorSso_();
+
 if (window.WaghorMicroUX && typeof window.WaghorMicroUX.attachPullToRefresh === "function") {
   window.WaghorMicroUX.attachPullToRefresh(() => syncPendingToCloud(false));
 }
