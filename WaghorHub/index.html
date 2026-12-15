@@ -3537,11 +3537,8 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       $("#supportLink").href = HUB_CONFIG.supportUrl;
       document.title = `${HUB_CONFIG.name} | ${HUB_CONFIG.subtitle}`;
 
-      const h = new Date().getHours();
-      const greet = h < 12 ? "สวัสดีตอนเช้า ทีมพิพิธภัณฑ์สัตว์น้ำหว้ากอ"
-        : h < 17 ? "สวัสดีตอนบ่าย ทีมพิพิธภัณฑ์สัตว์น้ำหว้ากอ"
-        : "สวัสดีตอนเย็น ทีมพิพิธภัณฑ์สัตว์น้ำหว้ากอ";
-      $("#heroGreeting").textContent = greet;
+      const greetEl = $("#heroGreeting");
+      if (greetEl) greetEl.textContent = `${getTimeGreetingPrefix()} ทีมพิพิธภัณฑ์สัตว์น้ำหว้ากอ`;
 
       // Graceful Logo loading (real Logo.png -> icon-192.png?v=3 -> SVG wave)
       const logoImg = $("#brandLogoImg");
@@ -5908,29 +5905,51 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       if (forceBtn) forceBtn.addEventListener("click", () => triggerHubSync("force"));
     }
 
+    function getTimeGreetingPrefix() {
+      const h = new Date().getHours();
+      return h < 12 ? "สวัสดีตอนเช้า" : h < 17 ? "สวัสดีตอนบ่าย" : "สวัสดีตอนเย็น";
+    }
+
     function syncHeroProfileAndControls() {
       const metaEl = $("#heroUserMeta");
+      const greetEl = $("#heroGreeting");
       const titleEl = $("#heroTitle");
+      const leadEl = $("#heroLead");
       const logoutBtn = $("#heroLogoutBtn");
       const pairEl = $("#hubActionPair");
       const statUnreadWrap = $("#statUnreadWrap");
       const syncBtn = $("#openSyncModalBtn");
+      const timeGreet = getTimeGreetingPrefix();
 
       if (currentUser) {
         const displayName = currentUser.fullName || currentUser.staffId || "เจ้าหน้าที่";
         const metaParts = [currentUser.staffId, currentUser.role].filter(Boolean);
+        const isSup = isSupportOnlyAccount(currentUser);
         if (metaEl) {
           metaEl.textContent = metaParts.join(" · ");
           metaEl.hidden = metaParts.length === 0;
         }
+        if (greetEl) {
+          greetEl.textContent = isSup
+            ? `${timeGreet} ทีมช่างและงานสนับสนุน หว้ากอ`
+            : `${timeGreet} ทีมพิพิธภัณฑ์สัตว์น้ำหว้ากอ`;
+        }
         if (titleEl) titleEl.textContent = `สวัสดี, ${displayName}`;
+        if (leadEl) {
+          const dept = String(currentUser.department || "").trim();
+          leadEl.textContent = isSup
+            ? `${dept || "งานซ่อมบำรุงและสนับสนุน"} · ${HUB_CONFIG.subtitle}`
+            : `กลุ่มพิพิธภัณฑ์สัตว์น้ำ ${HUB_CONFIG.subtitle}`;
+        }
         if (logoutBtn) logoutBtn.hidden = false;
         if (pairEl) pairEl.hidden = false;
         if (statUnreadWrap) statUnreadWrap.hidden = false;
         if (syncBtn) syncBtn.hidden = !isSyncAdminUser(currentUser);
       } else {
         if (metaEl) metaEl.hidden = true;
+        if (greetEl) greetEl.textContent = `${timeGreet} ทีมพิพิธภัณฑ์สัตว์น้ำหว้ากอ`;
         if (titleEl) titleEl.textContent = "ศูนย์รวมระบบงานและบริการสำหรับเจ้าหน้าที่";
+        if (leadEl) leadEl.textContent = `กลุ่มพิพิธภัณฑ์สัตว์น้ำ ${HUB_CONFIG.subtitle}`;
         if (logoutBtn) logoutBtn.hidden = true;
         if (pairEl) pairEl.hidden = true;
         if (statUnreadWrap) statUnreadWrap.hidden = true;
