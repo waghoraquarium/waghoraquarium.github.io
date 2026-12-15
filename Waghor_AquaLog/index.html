@@ -2807,6 +2807,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
               <option value="จัดซื้อ">จัดซื้อ</option>
               <option value="รับบริจาค">รับบริจาค</option>
               <option value="จัดหา">จัดหา (เช่น จับจากธรรมชาติ)</option>
+              <option value="เพาะเลี้ยง">เพาะเลี้ยง</option>
             </select>
             <input id="edit-lot-source-custom" type="text" aria-label="ระบุแหล่งที่มาของล็อตเมื่อแก้ไข" placeholder="ระบุแหล่งที่มา..." class="hidden mt-1.5 tap-target w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
           </div>
@@ -2850,6 +2851,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
               <option value="จัดซื้อ">จัดซื้อ</option>
               <option value="รับบริจาค">รับบริจาค</option>
               <option value="จัดหา">จัดหา (เช่น จับจากธรรมชาติ)</option>
+              <option value="เพาะเลี้ยง">เพาะเลี้ยง</option>
             </select>
             <input id="split-lot-source-custom" type="text" aria-label="ระบุแหล่งที่มาของล็อตที่แยก" placeholder="ระบุแหล่งที่มา..." class="hidden mt-1.5 tap-target w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
           </div>
@@ -5884,7 +5886,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
     // === Mortality Intake Date & Lifespan Before Death Resolver ===
     const KNOWN_LOT_SOURCE_LABELS = new Set([
       'ยกมา', 'จัดซื้อ', 'จัดหา', 'บริจาค', 'รับบริจาค',
-      'เพาะพันธุ์', 'จับธรรมชาติ', 'เคลมประกัน', 'รับเข้า', 'ตู้จัดแสดง'
+      'เพาะเลี้ยง', 'เพาะพันธุ์', 'จับธรรมชาติ', 'เคลมประกัน', 'รับเข้า', 'ตู้จัดแสดง'
     ]);
 
     function parseCleanMortalityNote(rawNote) {
@@ -9785,7 +9787,8 @@ const THAI_SHORT_MONTHS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','�
         const cus = document.getElementById(customId);
         let v = String(val || '').trim();
         if (v === 'บริจาค') v = 'รับบริจาค';
-        if (v === 'จับธรรมชาติ' || v === 'เพาะพันธุ์') v = 'จัดหา';
+        if (v === 'จับธรรมชาติ') v = 'จัดหา';
+        if (v === 'เพาะพันธุ์') v = 'เพาะเลี้ยง';
         const hasOpt = Array.from(sel.options).some(o => o.value === v);
         sel.value = hasOpt ? v : '';
         if (cus) {
