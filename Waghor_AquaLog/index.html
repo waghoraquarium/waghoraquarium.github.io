@@ -2805,12 +2805,8 @@ html[data-theme="dark"] .waka-pill-btn:hover,
             <select id="edit-lot-source" class="tap-target w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-500">
               <option value="">-- เลือกแหล่งที่มา --</option>
               <option value="จัดซื้อ">จัดซื้อ</option>
-              <option value="ยกมา">ยกมา</option>
-              <option value="เพาะพันธุ์">เพาะพันธุ์</option>
               <option value="รับบริจาค">รับบริจาค</option>
-              <option value="เคลมประกัน">เคลมประกัน</option>
-              <option value="จับธรรมชาติ">จับธรรมชาติ</option>
-              <option value="__CUSTOM__">อื่นๆ (ระบุเอง)...</option>
+              <option value="จัดหา">จัดหา (เช่น จับจากธรรมชาติ)</option>
             </select>
             <input id="edit-lot-source-custom" type="text" aria-label="ระบุแหล่งที่มาของล็อตเมื่อแก้ไข" placeholder="ระบุแหล่งที่มา..." class="hidden mt-1.5 tap-target w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
           </div>
@@ -2852,12 +2848,8 @@ html[data-theme="dark"] .waka-pill-btn:hover,
             <select id="split-lot-source" class="tap-target w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-500">
               <option value="">-- เลือกแหล่งที่มา --</option>
               <option value="จัดซื้อ">จัดซื้อ</option>
-              <option value="ยกมา">ยกมา</option>
-              <option value="เพาะพันธุ์">เพาะพันธุ์</option>
               <option value="รับบริจาค">รับบริจาค</option>
-              <option value="เคลมประกัน">เคลมประกัน</option>
-              <option value="จับธรรมชาติ">จับธรรมชาติ</option>
-              <option value="__CUSTOM__">อื่นๆ (ระบุเอง)...</option>
+              <option value="จัดหา">จัดหา (เช่น จับจากธรรมชาติ)</option>
             </select>
             <input id="split-lot-source-custom" type="text" aria-label="ระบุแหล่งที่มาของล็อตที่แยก" placeholder="ระบุแหล่งที่มา..." class="hidden mt-1.5 tap-target w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
           </div>
@@ -5803,7 +5795,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
           const locked = isMonthLocked(m.death_date);
           const editable = canEditTank(m.tank_id);
           const ownerLabel = !editable ? getTankOwnerLabel(m.tank_id) : '';
-          const cleanNote = String(m.source_note || '').split(' | LOTS:')[0].trim();
+          const cleanNote = resolveMortalityDisplayNote(m);
           return `
           <div class="card-surface rounded-xl p-3.5 space-y-2.5">
             <div class="flex items-start justify-between gap-3">
@@ -5890,8 +5882,110 @@ html[data-theme="dark"] .waka-pill-btn:hover,
     }
 
     // === Mortality Intake Date & Lifespan Before Death Resolver ===
+    const KNOWN_LOT_SOURCE_LABELS = new Set([
+      'ยกมา', 'จัดซื้อ', 'จัดหา', 'บริจาค', 'รับบริจาค',
+      'เพาะพันธุ์', 'จับธรรมชาติ', 'เคลมประกัน', 'รับเข้า', 'ตู้จัดแสดง'
+    ]);
+
     function parseCleanMortalityNote(rawNote) {
       return String(rawNote || '').split(' | LOTS:')[0].trim();
+    }
+
+    function resolveMortalityDisplayNote(m, precomputedIntake) {
+      const rawClean = parseCleanMortalityNote(m && m.source_note);
+      const intake = precomputedIntake || resolveMortalityIntakeInfo(m);
+      const liveSources = Array.from(new Set(
+        (intake && Array.isArray(intake.entries) ? intake.entries : [])
+          .map(e => String(e.source_type || '').trim())
+          .filter(Boolean)
+      ));
+      const liveSourceText = liveSources.join(' / ');
+      if (!liveSourceText) return rawClean;
+
+      const warrantyPrefix = '[ตายในประกัน - เคลมร้าน]';
+      const hasWarranty = rawClean.startsWith(warrantyPrefix);
+      const bodyNote = (hasWarranty ? rawClean.slice(warrantyPrefix.length) : rawClean).trim();
+      const prefixOut = hasWarranty ? `${warrantyPrefix} ` : '';
+
+      if (!bodyNote) return prefixOut + liveSourceText;
+
+      const knownLabels = new Set(KNOWN_LOT_SOURCE_LABELS);
+      parseLotsFromMortality(m).forEach(b => {
+        const s = String((b && b.source_type) || '').trim();
+        if (s) knownLabels.add(s);
+      });
+      liveSources.forEach(s => knownLabels.add(s));
+
+      const tokens = bodyNote.split('/').map(s => s.trim()).filter(Boolean);
+      const isPureSourceLabel = knownLabels.has(bodyNote) || (tokens.length > 0 && tokens.every(t => knownLabels.has(t)));
+      if (isPureSourceLabel) {
+        return prefixOut + liveSourceText;
+      }
+      if (bodyNote.startsWith(liveSourceText)) {
+        return prefixOut + bodyNote;
+      }
+      return `${prefixOut}${liveSourceText} (${bodyNote})`;
+    }
+
+    function syncLocalMortalitySourceForLot(lotId, tankId, speciesId, oldDate, oldSource, newSource) {
+      const cleanOld = String(oldSource || '').trim();
+      const cleanNew = String(newSource || '').trim();
+      if (!cleanNew || cleanNew === cleanOld) return;
+      const warrantyPrefix = '[ตายในประกัน - เคลมร้าน]';
+
+      state.mortalityLogs.forEach(m => {
+        const raw = String(m.source_note || '');
+        const marker = ' | LOTS:';
+        const markerIdx = raw.indexOf(marker);
+        let matched = false;
+        let syncedSourceText = cleanNew;
+
+        if (markerIdx !== -1) {
+          try {
+            const arr = JSON.parse(raw.slice(markerIdx + marker.length).trim());
+            if (Array.isArray(arr)) {
+              arr.forEach(item => {
+                if (String((item && item.lot_id) || '').trim() === lotId) {
+                  item.source_type = cleanNew;
+                  matched = true;
+                }
+              });
+              if (matched) {
+                const uniq = Array.from(new Set(arr.map(x => String((x && x.source_type) || '').trim()).filter(Boolean)));
+                if (uniq.length > 0) syncedSourceText = uniq.join(' / ');
+                const prefixRaw = raw.slice(0, markerIdx).trim();
+                const hasWarranty = prefixRaw.startsWith(warrantyPrefix);
+                const body = (hasWarranty ? prefixRaw.slice(warrantyPrefix.length) : prefixRaw).trim();
+                const known = new Set(KNOWN_LOT_SOURCE_LABELS);
+                if (cleanOld) known.add(cleanOld);
+                const tokens = body.split('/').map(s => s.trim()).filter(Boolean);
+                const shouldReplace = !body || known.has(body) || (tokens.length > 0 && tokens.every(t => known.has(t)));
+                const nextBody = shouldReplace ? syncedSourceText : body;
+                const nextPrefix = (hasWarranty ? `${warrantyPrefix} ` : '') + nextBody;
+                m.source_note = `${nextPrefix}${marker}${JSON.stringify(arr)}`;
+                if (Array.isArray(m.fifo_breakdown)) {
+                  m.fifo_breakdown.forEach(b => {
+                    if (String((b && b.lot_id) || '').trim() === lotId) b.source_type = cleanNew;
+                  });
+                }
+              }
+            }
+          } catch (e) {
+            console.error('syncLocalMortalitySourceForLot parse error:', e);
+          }
+        } else if (
+          m.tank_id === tankId &&
+          m.species_id === speciesId &&
+          (!oldDate || String(m.death_date || '').slice(0, 10) >= oldDate)
+        ) {
+          const prefixRaw = raw.trim();
+          const hasWarranty = prefixRaw.startsWith(warrantyPrefix);
+          const body = (hasWarranty ? prefixRaw.slice(warrantyPrefix.length) : prefixRaw).trim();
+          if (!body || (cleanOld && body === cleanOld)) {
+            m.source_note = (hasWarranty ? `${warrantyPrefix} ` : '') + cleanNew;
+          }
+        }
+      });
     }
 
     function parseLotsFromMortality(m) {
@@ -6296,13 +6390,6 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         if (!String(m.death_date || '').startsWith(ym)) return false;
         const wt = getMortalityWaterType(m);
         if (waterFilter && waterFilter !== 'ALL' && wt !== waterFilter) return false;
-        if (q) {
-          const hay = [
-            m.species_name_snapshot, m.species_id, m.tank_id,
-            m.symptom, m.source_note, m.disposal_type
-          ].map(x => String(x || '').toLowerCase()).join(' ');
-          if (!hay.includes(q)) return false;
-        }
         return true;
       }).map(m => {
         const qty = Number(m.qty || 0);
@@ -6314,6 +6401,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         const weightVal = m.weight_g !== '' && m.weight_g !== null && m.weight_g !== undefined && Number(m.weight_g) > 0 ? Number(m.weight_g) : '';
         const spName = m.species_name_snapshot || (getSpecies(m.species_id) ? getSpecies(m.species_id).species_name_th : m.species_id) || '-';
         const intake = resolveMortalityIntakeInfo(m);
+        const displayNote = resolveMortalityDisplayNote(m, intake);
         return {
           death_id: m.death_id || '',
           death_date: String(m.death_date || ''),
@@ -6337,8 +6425,16 @@ html[data-theme="dark"] .waka-pill-btn:hover,
           weight_g: weightVal,
           unit_cost: unitCost,
           total_loss: totalLoss,
-          note: parseCleanMortalityNote(m.source_note)
+          note: displayNote,
+          _search_disposal: String(m.disposal_type || '')
         };
+      }).filter(r => {
+        if (!q) return true;
+        const hay = [
+          r.species_name, r.species_id, r.tank_id,
+          r.symptom, r.note, r._search_disposal
+        ].map(x => String(x || '').toLowerCase()).join(' ');
+        return hay.includes(q);
       });
 
       rows.sort((a, b) => {
@@ -9687,16 +9783,14 @@ const THAI_SHORT_MONTHS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','�
       function setLotSourceControl(selectId, customId, val) {
         const sel = document.getElementById(selectId);
         const cus = document.getElementById(customId);
-        const v = String(val || '').trim();
-        const hasOpt = Array.from(sel.options).some(o => o.value === v && o.value !== '__CUSTOM__');
-        if (!v || hasOpt) {
-          sel.value = v;
+        let v = String(val || '').trim();
+        if (v === 'บริจาค') v = 'รับบริจาค';
+        if (v === 'จับธรรมชาติ' || v === 'เพาะพันธุ์') v = 'จัดหา';
+        const hasOpt = Array.from(sel.options).some(o => o.value === v);
+        sel.value = hasOpt ? v : '';
+        if (cus) {
           cus.value = '';
           cus.classList.add('hidden');
-        } else {
-          sel.value = '__CUSTOM__';
-          cus.value = v;
-          cus.classList.remove('hidden');
         }
       }
       function readLotSourceControl(selectId, customId) {
@@ -9751,6 +9845,7 @@ const THAI_SHORT_MONTHS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','�
         }
 
         const oldDate = lot.received_date;
+        const oldSource = lot.source_type || '';
         lot.received_date = newDate;
         lot.unit_cost = newCost;
         if (newSource) lot.source_type = newSource;
@@ -9771,6 +9866,11 @@ const THAI_SHORT_MONTHS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','�
           if (newSource) matchedMov.category = newSource;
         }
 
+        // Sync linked mortality logs locally so Carcass Table & History reflect immediately
+        if (newSource && newSource !== oldSource) {
+          syncLocalMortalitySourceForLot(lotId, lot.tank_id, lot.species_id, oldDate, oldSource, newSource);
+        }
+
         saveState();
         document.getElementById('modal-edit-lot').classList.add('hidden');
         renderAll();
@@ -9784,7 +9884,13 @@ const THAI_SHORT_MONTHS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','�
           source_type: newSource || lot.source_type,
           warranty_until: newWarranty
         }).then(r => {
-          if (r.ok) { showToast('อัปเดตข้อมูลล็อตลง Google Sheets เรียบร้อยแล้ว'); syncFromCloud(true); }
+          if (r.ok) {
+            const syncCnt = Number(r.data && r.data.synced_mortality_count || 0);
+            showToast(syncCnt > 0
+              ? `อัปเดตล็อตและซิงก์แหล่งที่มาในประวัติซาก ${syncCnt} รายการแล้ว`
+              : 'อัปเดตข้อมูลล็อตลง Google Sheets เรียบร้อยแล้ว');
+            syncFromCloud(true);
+          }
           else if (r.serverError) { showToast('ชีตปฏิเสธ: ' + r.serverError, true); syncFromCloud(true, { nocache: true }); }
           else { showToast('บันทึกการแก้ไขล็อตในเครื่องแล้ว'); }
         });
