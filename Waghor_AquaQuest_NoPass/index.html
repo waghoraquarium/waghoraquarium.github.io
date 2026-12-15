@@ -947,24 +947,20 @@ header.top{padding:26px 0 4px}
 .s45-evo-timer{height:4px;background:rgba(255,255,255,.18);border-radius:99px;margin-top:12px;overflow:hidden}
 .s45-evo-timer i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ffd569,#35d07f);transform-origin:left;animation:s45EvoBar 3.4s linear forwards}
 @keyframes s45EvoBar{0%{transform:scaleX(1)}100%{transform:scaleX(0)}}
-#s45PadWrap{display:flex;align-items:center;justify-content:center;gap:14px;background:rgba(18,70,107,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1.5px solid rgba(255,255,255,.28);border-radius:22px;padding:8px 16px;box-shadow:0 6px 20px rgba(0,0,0,.22);touch-action:none;user-select:none;flex-shrink:0;position:relative;z-index:25;margin:0 auto}
-#s45JoyBase{position:relative;width:96px;height:96px;border-radius:50%;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.3);box-shadow:inset 0 2px 10px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;touch-action:none;cursor:grab;flex-shrink:0;transition:border-color .2s,background-color .2s,box-shadow .2s}
-#s45JoyBase::before{content:"";position:absolute;width:62px;height:62px;border-radius:50%;border:1px dashed rgba(255,255,255,.18);pointer-events:none}
-#s45JoyBase.active{border-color:rgba(244,185,66,.75);background:rgba(244,185,66,.08);box-shadow:0 0 16px rgba(244,185,66,.25),inset 0 2px 10px rgba(0,0,0,.25)}
-.s45-joy-tick{position:absolute;background:rgba(255,255,255,.32);border-radius:2px;pointer-events:none}
-.s45-joy-tick.u,.s45-joy-tick.d{width:2px;height:6px;left:50%;transform:translateX(-50%)}
-.s45-joy-tick.u{top:5px}
-.s45-joy-tick.d{bottom:5px}
-.s45-joy-tick.l,.s45-joy-tick.r{width:6px;height:2px;top:50%;transform:translateY(-50%)}
-.s45-joy-tick.l{left:5px}
-.s45-joy-tick.r{right:5px}
-#s45JoyKnob{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.94);box-shadow:0 4px 14px rgba(0,0,0,.32),0 0 0 1px rgba(255,255,255,.6);pointer-events:none;will-change:transform;transition:transform .08s ease-out,background-color .15s,box-shadow .15s;display:flex;align-items:center;justify-content:center}
-#s45JoyKnob::after{content:"";width:12px;height:12px;border-radius:50%;background:#1f8ac0;opacity:.68;transition: background-color .15s, border-color .15s, color .15s, transform .15s, opacity .15s}
-#s45JoyBase.active #s45JoyKnob{transition:none;background:#fff;box-shadow:0 4px 18px rgba(244,185,66,.45),0 0 0 2px #f4b942}
-#s45JoyBase.active #s45JoyKnob::after{background:#f4b942;opacity:1;transform:scale(1.15)}
-#s45PadInfo{display:flex;flex-direction:column;gap:3px;color:#e6f6ff;font-family:Prompt,Sarabun,Thonburi,Tahoma,sans-serif;max-width:180px}
-#s45PadInfo b{font-size:.88rem;font-weight:700;color:#fff;letter-spacing:.2px}
-#s45PadInfo span{font-size:.76rem;color:rgba(230,246,255,.85);line-height:1.3;font-family:'Sarabun'}
+#s45FloatJoy{position:absolute;left:0;top:0;width:116px;height:116px;margin-left:-58px;margin-top:-58px;pointer-events:none;z-index:12;opacity:0;transform:scale(.82);transition:opacity .16s ease,transform .16s ease;will-change:transform,opacity}
+#s45FloatJoy.active{opacity:1;transform:scale(1);transition:opacity .06s ease,transform .08s ease-out}
+#s45JoyBase{position:relative;width:116px;height:116px;border-radius:50%;background:rgba(10,44,72,.30);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);border:2px solid rgba(255,255,255,.52);box-shadow:0 4px 18px rgba(0,0,0,.22),inset 0 0 12px rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;pointer-events:none}
+#s45JoyBase::before{content:"";position:absolute;width:72px;height:72px;border-radius:50%;border:1.5px dashed rgba(255,255,255,.24);pointer-events:none}
+#s45FloatJoy.active #s45JoyBase{border-color:rgba(244,185,66,.88);background:rgba(12,52,84,.36);box-shadow:0 0 20px rgba(244,185,66,.32),inset 0 0 14px rgba(244,185,66,.14)}
+.s45-joy-tick{position:absolute;background:rgba(255,255,255,.45);border-radius:2px;pointer-events:none}
+.s45-joy-tick.u,.s45-joy-tick.d{width:2px;height:7px;left:50%;transform:translateX(-50%)}
+.s45-joy-tick.u{top:6px}
+.s45-joy-tick.d{bottom:6px}
+.s45-joy-tick.l,.s45-joy-tick.r{width:7px;height:2px;top:50%;transform:translateY(-50%)}
+.s45-joy-tick.l{left:6px}
+.s45-joy-tick.r{right:6px}
+#s45JoyKnob{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.94);box-shadow:0 4px 16px rgba(244,185,66,.48),0 0 0 2.5px #f4b942;pointer-events:none;will-change:transform;display:flex;align-items:center;justify-content:center}
+#s45JoyKnob::after{content:"";width:14px;height:14px;border-radius:50%;background:#f4b942;box-shadow:0 0 8px rgba(244,185,66,.7)}
 .s45-seg{display:flex;gap:8px;margin:10px 0 4px}
 .s45-seg button{flex:1;border:2px solid #b9cfdc;background:#fff;border-radius:14px;padding:9px 6px;font-family:Prompt,Sarabun,Thonburi,Tahoma,sans-serif;font-weight:700;font-size:.9rem;color:var(--deep);cursor:pointer}
 .s45-seg button.on{border-color:#f4b942;background:#fff2c9}
@@ -1729,7 +1725,7 @@ body.anim-paused #startSwim .rays,body.anim-paused #startSwim .sbub,body.anim-pa
 
   function isIgnoredTouchTarget(target) {
     if (!target || !target.closest) return false;
-    return !!target.closest('[data-no-ptr],#wg-eb-wrap,#wg-eb-hit,#waghor-pwa-hub-back,input,textarea,select,canvas,.aq-map-viewport,.map-viewport');
+    return !!target.closest('[data-no-ptr],#wg-eb-wrap,#wg-eb-hit,#waghor-pwa-hub-back,#s45Arena,#s45App,input,textarea,select,canvas,.aq-map-viewport,.map-viewport');
   }
 
   function attachPullToRefresh(containerOrOpts, onRefresh) {
@@ -4024,18 +4020,18 @@ function game4(id){
       apexTime:18,
       apexGoal:5,
       need:4,
-      playerMax:190,
-      predSpeed:[92,112,132],
-      predTurn:2.4,
+      playerMax:225,
+      predSpeed:[90,110,130],
+      predTurn:2.3,
       respawn:.9,
       spawnFood:200,
-      predSense:270,
-      preySpeed:[26,28,48],
-      fleeSpeed:150,
+      predSense:250,
+      preySpeed:[26,28,46],
+      fleeSpeed:120,
       invul:1.5,
       evoTime:3.4,
-      accel:12,
-      dead:.12,
+      accel:24,
+      dead:.07,
       hitLoss:2
     };
     const SZ_BASE=[44,52,64,84],SZ=SZ_BASE.slice();
@@ -4144,7 +4140,7 @@ function game4(id){
             <div><div class="s45-ent s45-pred" style="width:${pr.w}px;height:${pr.h}px"><img src="${ch2.lv[2].s.src}" alt=""><i class="ring"></i></div>${L('หนี!!! ⚠️','Run!!! ⚠️')}</div>
           </div>
           <p style="font-size:.84rem;color:var(--muted);margin:4px 0">${L(`กินครบ ${CFG.need} ตัว = วิวัฒนาการ · โดนชนเสียพลังงาน/ลดขั้น (ไม่ Game Over)`,`Eat ${CFG.need} = evolve · Hits cost energy/step (no game over)`)}</p>
-          <p style="font-size:.86rem;color:var(--deep);font-weight:700;margin:8px 0 2px">🕹️ ${L('วิธีบังคับ: ลากจอยสติ๊กด้านล่างเพื่อบังคับทิศทางว่ายน้ำ','Control: Use the bottom joystick pad to swim')}</p>
+          <p style="font-size:.86rem;color:var(--deep);font-weight:700;margin:8px 0 2px">🕹️ ${L('วิธีบังคับ: แตะแล้วลากนิ้วตรงไหนก็ได้บนบ่อน้ำ จอยสติ๊กจะลอยตามนิ้วทันที!','Control: Touch & drag anywhere on the pond — the floating joystick follows your thumb!')}</p>
         </div>
         <button class="btn full" id="s45GoBtn">${L('🌊 เริ่มว่ายน้ำพาร์ทที่ 2!','🌊 Start Part 2!')}</button>
       </div>`;
@@ -4198,7 +4194,7 @@ function game4(id){
         if(!bgmTimer){bgmTimer=setInterval(scheduleBgm,25);G.timers.push(bgmTimer)}
       }
 
-      root().innerHTML=`<div id="s45App" class="${ctlMode==='drag'?'ctl-drag':''}">
+      root().innerHTML=`<div id="s45App">
         <div id="s45Top">
           <div id="s45Rd"></div>
           ${pauseControlsHTML()}
@@ -4206,36 +4202,34 @@ function game4(id){
         <div id="s45Lad"></div>
         <div id="s45Bar"><i id="s45Barf"></i></div>
         <div id="s45ArenaWrap">
-          <div id="s45Arena" data-c="0">
+          <div id="s45Arena" data-c="0" role="application" aria-label="Swimming Arena">
             <div id="s45Hint"><b>🕹️</b><span id="s45HintTx"></span></div>
             <div id="s45Lbl"></div>
             <div id="s45EvoFx"></div>
             <div id="s45Flash"></div>
             <div id="s45Vig"></div>
             <div id="s45Burst"></div>
-          </div>
-        </div>
-        <div id="s45PadWrap">
-          <div id="s45JoyBase" role="group" aria-label="Control Pad">
-            <span class="s45-joy-tick u"></span>
-            <span class="s45-joy-tick d"></span>
-            <span class="s45-joy-tick l"></span>
-            <span class="s45-joy-tick r"></span>
-            <div id="s45JoyKnob"></div>
-          </div>
-          <div id="s45PadInfo">
-            <b id="s45PadTitle">แป้นบังคับทิศทาง</b>
-            <span id="s45PadSub">วางนิ้วลากบนแป้นเพื่อบังคับว่ายน้ำ</span>
+            <div id="s45FloatJoy" aria-hidden="true">
+              <div id="s45JoyBase">
+                <span class="s45-joy-tick u"></span>
+                <span class="s45-joy-tick d"></span>
+                <span class="s45-joy-tick l"></span>
+                <span class="s45-joy-tick r"></span>
+                <div id="s45JoyKnob"></div>
+              </div>
+            </div>
           </div>
         </div>
       </div>`;
 
       const arena=document.getElementById('s45Arena');
-      const padWrap=document.getElementById('s45PadWrap');
+      const floatJoy=document.getElementById('s45FloatJoy');
       const joyBase=document.getElementById('s45JoyBase');
       const joyKnob=document.getElementById('s45JoyKnob');
-      const JOY_MAX_R=34;
+      const JOY_MAX_R=46;
+      const JOY_LEASH_R=66;
       let joyOriginX=0,joyOriginY=0;
+      const keysDown={u:false,d:false,l:false,r:false};
 
       function makeEl(cls,sp,S,emoji){
         const b=emoji?{w:S,h:S}:boxOf(sp,S);
@@ -4301,14 +4295,13 @@ function game4(id){
         if(!wrap||!arena||!appEl)return;
         const maxVisW=Math.max(260,Math.min(wrap.clientWidth||innerWidth-32, innerWidth-32, 500));
         const W=maxVisW;
-        const usedH=(topEl?topEl.offsetHeight:40)+(ladEl?ladEl.offsetHeight:54)+(barEl?barEl.offsetHeight:10)+(padWrap?padWrap.offsetHeight:114)+78;
-        const availH=Math.max(170,Math.min(wrap.clientHeight||(innerHeight-usedH), innerHeight-usedH, 480));
-        const H=Math.max(170,availH);
+        const usedH=(topEl?topEl.offsetHeight:40)+(ladEl?ladEl.offsetHeight:54)+(barEl?barEl.offsetHeight:10)+42;
+        const availH=Math.max(220,Math.min(wrap.clientHeight||(innerHeight-usedH), innerHeight-usedH, 640));
+        const H=Math.max(220,availH);
         E.W=W;E.H=H;
         arena.style.width=W+'px';
         arena.style.height=H+'px';
-        if(padWrap){padWrap.style.width=W+'px';padWrap.style.margin='0 auto'}
-        const sc=Math.max(.72,Math.min(1,H/460));
+        const sc=Math.max(.78,Math.min(1,H/480));
         SZ.forEach((_,i)=>SZ[i]=SZ_BASE[i]*sc);
       }
       function clampAll(){
@@ -4333,11 +4326,8 @@ function game4(id){
         const n=E.apex?CFG.apexGoal:CFG.need,f=E.apex?E.apexEaten:P.prog;
         document.getElementById('s45Dots').innerHTML=Array.from({length:n},(_,i)=>`<i class="${i<f?'f':''}"></i>`).join('');
         const htx=document.getElementById('s45HintTx'),hb=document.querySelector('#s45Hint b');
-        if(htx)htx.textContent=ctlMode==='joy'?L('ลากแป้นบังคับด้านล่างเพื่อว่ายน้ำ','Drag the control pad below to swim'):L('ลากนิ้วบนกระดานเพื่อว่าย','Drag on the board to swim');
-        if(hb)hb.textContent=ctlMode==='joy'?'🕹️':'👆';
-        const pt=document.getElementById('s45PadTitle'),ps=document.getElementById('s45PadSub');
-        if(pt)pt.textContent=L('แป้นบังคับทิศทาง','Control Pad');
-        if(ps)ps.textContent=L('วางนิ้วลากบนแป้นเพื่อบังคับว่ายน้ำ','Drag thumb on pad to steer');
+        if(htx)htx.textContent=L('แตะลากตรงไหนก็ได้ในบ่อ เพื่อว่ายน้ำ','Touch & drag anywhere on the pond to swim');
+        if(hb)hb.textContent='🕹️';
         const bar=document.getElementById('s45Bar');
         if(bar)bar.className=E.apex?'apex':'';
         updateBar();
@@ -4364,7 +4354,7 @@ function game4(id){
         E.joy.active=false;E.joy.vx=0;E.joy.vy=0;E.joy.pid=null;
         E.P.tx=E.P.x;E.P.ty=E.P.y;
         if(joyKnob)joyKnob.style.transform='translate3d(0,0,0)';
-        if(joyBase)joyBase.classList.remove('active');
+        if(floatJoy)floatJoy.classList.remove('active');
       }
       function startRound(c){
         stopBGM();
@@ -4523,18 +4513,24 @@ function game4(id){
         if(E.started){
           const pm=CFG.playerMax;
           let tvx=0,tvy=0;
-          if(E.joy.active&&ctlMode==='joy'){
+          const kx=(keysDown.r?1:0)-(keysDown.l?1:0);
+          const ky=(keysDown.d?1:0)-(keysDown.u?1:0);
+          if(E.joy.active){
             const m=Math.hypot(E.joy.vx,E.joy.vy);
-            if(m>CFG.dead){const k=Math.min(1,(m-CFG.dead)/(1-CFG.dead));tvx=E.joy.vx/m*k*pm;tvy=E.joy.vy/m*k*pm}
+            if(m>CFG.dead){
+              const k=Math.pow(Math.min(1,(m-CFG.dead)/(1-CFG.dead)),1.2);
+              tvx=E.joy.vx/m*k*pm;
+              tvy=E.joy.vy/m*k*pm;
+            }
+          }else if(kx||ky){
+            const km=Math.hypot(kx,ky);
+            tvx=(kx/km)*pm;tvy=(ky/km)*pm;
           }
           const aa=1-Math.exp(-dt*CFG.accel);
           P.jvx+=(tvx-P.jvx)*aa;P.jvy+=(tvy-P.jvy)*aa;
-          if(Math.hypot(P.jvx,P.jvy)>4){
+          if(Math.hypot(P.jvx,P.jvy)>3){
             P.x+=P.jvx*dt;P.y+=P.jvy*dt;P.tx=P.x;P.ty=P.y;
-            if(Math.abs(P.jvx)>25){P.face=P.jvx>0?1:-1;setFlip(P.el,P.sp,P.face)}
-          }else if(ctlMode==='drag'){
-            const dx=P.tx-P.x,dy=P.ty-P.y,d=Math.hypot(dx,dy);
-            if(d>3){const sp=Math.min(d*7,pm),st=Math.min(d,sp*dt);P.x+=dx/d*st;P.y+=dy/d*st;if(Math.abs(dx)>6){P.face=dx>0?1:-1;setFlip(P.el,P.sp,P.face)}}
+            if(Math.abs(P.jvx)>18){P.face=P.jvx>0?1:-1;setFlip(P.el,P.sp,P.face)}
           }
           P.x=Math.max(P.w/3,Math.min(E.W-P.w/3,P.x));P.y=Math.max(P.h/3,Math.min(E.H-P.h/3,P.y));
           E.T-=dt;
@@ -4551,7 +4547,7 @@ function game4(id){
             if(e.stun>0){e.stun-=dt;turn(e,Math.atan2(-dy,-dx),6*dt);moveEnt(e,e.sp0*1.3,dt)}
             else{
               if(e.calm>0)e.calm-=dt;
-              if(E.started&&e.calm<=0&&d<CFG.predSense)turn(e,Math.atan2(dy,dx),CFG.predTurn*dt);else wander(e,dt);
+              const senseR=Math.min(CFG.predSense,Math.min(E.W,E.H)*.68);if(E.started&&e.calm<=0&&d<senseR)turn(e,Math.atan2(dy,dx),CFG.predTurn*dt);else wander(e,dt);
               moveEnt(e,e.sp0,dt);
             }
           }else if(e.kind==='prey'){
@@ -4568,7 +4564,7 @@ function game4(id){
         if(!E.started)return;
         for(const e of E.ents){
           if(!e.vis)continue;
-          const rr=e.r+(e.kind==='pred'?P.r*.85:P.r);
+          const rr=e.kind==='pred'?(e.r*.80+P.r*.78):(e.r+P.r*1.18);
           const dx=P.x-e.x,dy=P.y-e.y;
           if(dx*dx+dy*dy<rr*rr){
             if(e.kind==='pred'){if(P.inv<=0){hit(e,dx,dy);break}}
@@ -4579,7 +4575,7 @@ function game4(id){
       function render(ts){
         const P=E.P;
         if(P.el){
-          P.el.el.style.transform=`translate3d(${P.x-P.w/2}px,${P.y-P.h/2}px,0)`;
+          const tilt=Math.max(-14,Math.min(14,(P.jvy/CFG.playerMax)*14*(P.face||1)));P.el.el.style.transform=`translate3d(${P.x-P.w/2}px,${P.y-P.h/2}px,0) rotate(${tilt.toFixed(1)}deg)`;
           P.el.el.style.opacity=(E.evoT<=0&&P.inv>0&&(Math.floor(ts/110)%2))?.35:1;
         }
         const vv=Math.round(E.vig*10)/10;
@@ -4594,9 +4590,25 @@ function game4(id){
         update(dt);render(ts);
       }
 
+      function positionFloatJoy(clientX,clientY){
+        const r=arena.getBoundingClientRect();
+        const pad=58;
+        const lx=Math.max(pad,Math.min(r.width-pad,clientX-r.left));
+        const ly=Math.max(pad,Math.min(r.height-pad,clientY-r.top));
+        floatJoy.style.left=lx+'px';
+        floatJoy.style.top=ly+'px';
+      }
       function updateJoyFromEvent(e){
-        const dx=e.clientX-joyOriginX,dy=e.clientY-joyOriginY;
-        const dist=Math.hypot(dx,dy);
+        let dx=e.clientX-joyOriginX,dy=e.clientY-joyOriginY;
+        let dist=Math.hypot(dx,dy);
+        if(dist>JOY_LEASH_R){
+          const pull=dist-JOY_LEASH_R;
+          joyOriginX+=(dx/dist)*pull;
+          joyOriginY+=(dy/dist)*pull;
+          positionFloatJoy(joyOriginX,joyOriginY);
+          dx=e.clientX-joyOriginX;dy=e.clientY-joyOriginY;
+          dist=Math.hypot(dx,dy);
+        }
         const clamped=Math.min(dist,JOY_MAX_R);
         const nx=dist>0?(dx/dist)*clamped:0;
         const ny=dist>0?(dy/dist)*clamped:0;
@@ -4604,36 +4616,51 @@ function game4(id){
         E.joy.vx=nx/JOY_MAX_R;
         E.joy.vy=ny/JOY_MAX_R;
       }
-      padWrap.addEventListener('pointerdown',e=>{
-        if(E.mode!=='play'||G.paused)return;
-        e.preventDefault();
-        try{padWrap.setPointerCapture(e.pointerId)}catch(_){}
+      function beginPlayIfNeeded(){
         if(!E.started){E.started=true;const hEl=document.getElementById('s45Hint');if(hEl)hEl.style.display='none';ctx();startBGM();waves()}
-        const r=joyBase.getBoundingClientRect();
-        const cx=r.left+r.width/2,cy=r.top+r.height/2;
-        if(Math.hypot(e.clientX-cx,e.clientY-cy)<=r.width*0.7){
-          joyOriginX=cx;joyOriginY=cy;
-        }else{
-          joyOriginX=e.clientX;joyOriginY=e.clientY;
-        }
+      }
+      arena.addEventListener('pointerdown',e=>{
+        if(E.mode!=='play'||G.paused)return;
+        if(e.target&&e.target.closest('button'))return;
+        e.preventDefault();
+        try{arena.setPointerCapture(e.pointerId)}catch(_){}
+        beginPlayIfNeeded();
+        joyOriginX=e.clientX;joyOriginY=e.clientY;
+        positionFloatJoy(joyOriginX,joyOriginY);
         E.joy.active=true;E.joy.pid=e.pointerId;
-        joyBase.classList.add('active');
+        floatJoy.classList.add('active');
         updateJoyFromEvent(e);
       });
-      padWrap.addEventListener('pointermove',e=>{
+      arena.addEventListener('pointermove',e=>{
         if(!E.joy.active||e.pointerId!==E.joy.pid)return;
         if(E.mode!=='play'||G.paused)return;
+        e.preventDefault();
         updateJoyFromEvent(e);
       });
-      padWrap.addEventListener('pointerup',e=>{if(e.pointerId===E.joy.pid)resetJoy()});
-      padWrap.addEventListener('pointercancel',e=>{if(e.pointerId===E.joy.pid)resetJoy()});
+      arena.addEventListener('pointerup',e=>{if(e.pointerId===E.joy.pid)resetJoy()});
+      arena.addEventListener('pointercancel',e=>{if(e.pointerId===E.joy.pid)resetJoy()});
+
+      const onKey=(down)=>ev=>{
+        if(E.mode!=='play'||G.paused)return;
+        const k=ev.key;
+        if(k==='ArrowUp'||k==='w'||k==='W'){keysDown.u=down}
+        else if(k==='ArrowDown'||k==='s'||k==='S'){keysDown.d=down}
+        else if(k==='ArrowLeft'||k==='a'||k==='A'){keysDown.l=down}
+        else if(k==='ArrowRight'||k==='d'||k==='D'){keysDown.r=down}
+        else return;
+        if(down){ev.preventDefault();beginPlayIfNeeded()}
+      };
+      const onKd=onKey(true),onKu=onKey(false);
+      addEventListener('keydown',onKd);
+      addEventListener('keyup',onKu);
+      G.cleanups.push(()=>{removeEventListener('keydown',onKd);removeEventListener('keyup',onKu)});
 
       const onRs=()=>{sizeArena();clampAll()};
       addEventListener('resize',onRs);
       G.cleanups.push(()=>removeEventListener('resize',onRs));
 
       G.onPauseRender=(psEl)=>{
-        psEl.innerHTML=`<div style="margin-bottom:6px">${L('หยุดเวลาชั่วคราวแล้ว · บังคับทิศทางด้วยจอยสติ๊กด้านล่าง','Timer paused · Steer using the bottom joystick pad')}</div><button type="button" class="btn ghost full" id="s45RestartRdBtn" style="margin-top:8px;min-height:40px;padding:8px">${L('🔁 เริ่มรอบวิวัฒนาการนี้ใหม่ (พาร์ท 2)','🔁 Restart Current Evolution Round (Part 2)')}</button>`;
+        psEl.innerHTML=`<div style="margin-bottom:6px">${L('หยุดเวลาชั่วคราวแล้ว · แตะลากตรงไหนก็ได้บนบ่อน้ำเพื่อบังคับทิศทาง','Timer paused · Touch & drag anywhere on the pond to steer')}</div><button type="button" class="btn ghost full" id="s45RestartRdBtn" style="margin-top:8px;min-height:40px;padding:8px">${L('🔁 เริ่มรอบวิวัฒนาการนี้ใหม่ (พาร์ท 2)','🔁 Restart Current Evolution Round (Part 2)')}</button>`;
         const rrBtn=document.getElementById('s45RestartRdBtn');
         if(rrBtn)rrBtn.onclick=()=>{
           sfx.tap();
