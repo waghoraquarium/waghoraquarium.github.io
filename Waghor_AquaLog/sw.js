@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'waghor-aqualog-';
-const CACHE_NAME = 'waghor-aqualog-v1.0.2';
+const CACHE_NAME = 'waghor-aqualog-v1.0.3';
 
 const ASSETS_TO_CACHE = [
   './',

@@ -168,39 +168,147 @@
       }
     }
 
+    @page { size: A4 portrait; margin: 1.27cm; }
+    @page a4_portrait { size: A4 portrait; margin: 1.27cm; }
+    @page a4_landscape { size: A4 landscape; margin: 1cm 1.27cm; }
+
+    /* Official Memo typography preview */
+    .memo-official-doc {
+      font-family: 'TH SarabunPSK', 'TH Sarabun New', 'Sarabun', sans-serif;
+    }
+
     @media print {
       .no-print { display: none !important; }
       body {
         background: #FFFFFF !important;
         padding-bottom: 0 !important;
+        margin: 0 !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
-      #memo-print-area, #mortality-print-area .print-card {
+      main#main-content {
+        max-width: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      body.print-bundle #tab-report,
+      body.print-bundle #report-panel-memo,
+      body.print-bundle #report-panel-movement,
+      body.print-bundle #report-panel-carcass {
+        display: block !important;
+      }
+      body.print-bundle #report-panel-memo,
+      body.print-bundle #report-panel-movement,
+      body.print-bundle #report-panel-carcass {
+        margin-top: 0 !important;
+      }
+      body.print-bundle #carcass-table-print-area {
+        display: block !important;
+      }
+      body.print-bundle #mortality-print-area {
+        display: none !important;
+      }
+      body.print-single-memo #report-panel-movement,
+      body.print-single-memo #report-panel-carcass,
+      body.print-single-movement #report-panel-memo,
+      body.print-single-movement #report-panel-carcass,
+      body.print-single-carcass #report-panel-memo,
+      body.print-single-carcass #report-panel-movement {
+        display: none !important;
+      }
+      #report-print-memo {
+        page: a4_portrait;
+      }
+      body.print-bundle #report-print-memo {
+        break-after: page;
+        page-break-after: always;
+      }
+      #report-print-movement {
+        page: a4_landscape;
+      }
+      body.print-bundle #report-print-movement {
+        break-after: page;
+        page-break-after: always;
+      }
+      #report-print-carcass {
+        page: a4_portrait;
+      }
+      #memo-print-area {
         box-shadow: none !important;
-        border-color: #CBD5E1 !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        font-size: 16pt !important;
+        line-height: 1.28 !important;
       }
-      #mortality-print-area .print-break-avoid,
-      #carcass-table-print-area .print-break-avoid {
-        break-inside: avoid;
-        page-break-inside: avoid;
+      #memo-print-area .memo-title-txt {
+        font-size: 22pt !important;
       }
+      #memo-print-area .memo-garuda-img {
+        width: 42.5pt !important;
+        height: 42.5pt !important;
+      }
+      #memo-print-area .memo-indent {
+        text-indent: 2.5cm !important;
+        text-align: justify;
+      }
+      #memo-print-area table.memo-official-table {
+        font-size: 13pt !important;
+      }
+      #memo-print-area table.memo-official-table th,
+      #memo-print-area table.memo-official-table td {
+        border: 1px solid #000000 !important;
+        padding: 3pt 4pt !important;
+      }
+      #memo-print-area #memo-price-summary {
+        font-size: 14.5pt !important;
+      }
+      #movement-table-print-area,
       #carcass-table-print-area {
         box-shadow: none !important;
         border: none !important;
         padding: 0 !important;
+        margin: 0 !important;
+      }
+      #movement-table-print-area .overflow-x-auto,
+      #carcass-table-print-area .overflow-x-auto {
+        overflow: visible !important;
+      }
+      #movement-official-table {
+        min-width: 0 !important;
+        width: 100% !important;
+        font-size: 9.5px !important;
+        border-collapse: collapse !important;
+      }
+      #movement-official-table th,
+      #movement-official-table td {
+        border: 1px solid #000000 !important;
+        padding: 2.5px 3px !important;
+      }
+      #movement-official-table thead,
+      #carcass-official-table thead {
+        display: table-header-group;
+      }
+      #mortality-print-area .print-card {
+        box-shadow: none !important;
+        border-color: #CBD5E1 !important;
+      }
+      #mortality-print-area .print-break-avoid,
+      #carcass-table-print-area .print-break-avoid,
+      #movement-table-print-area .print-break-avoid {
+        break-inside: avoid;
+        page-break-inside: avoid;
       }
       #carcass-official-table {
-        font-size: 11px !important;
+        min-width: 0 !important;
+        width: 100% !important;
+        font-size: 10px !important;
         border-collapse: collapse !important;
       }
       #carcass-official-table th,
       #carcass-official-table td {
-        border: 1px solid #334155 !important;
-        padding: 3px 5px !important;
-      }
-      #carcass-official-table thead {
-        display: table-header-group;
+        border: 1px solid #000000 !important;
+        padding: 2.5px 3.5px !important;
       }
     }
   </style>
@@ -497,7 +605,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
   left: 50% !important;
   bottom: calc(86px + env(safe-area-inset-bottom, 0px)) !important;
   transform: translateX(-50%) !important;
-  width: min(calc(100% - 32px), 340px) !important;
+  width: min(calc(100% - 32px), 240px) !important;
   padding: 8px !important;
   border-radius: 20px !important;
   background: var(--waka-pill-bg, rgba(255, 255, 255, 0.94)) !important;
@@ -507,7 +615,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
   box-shadow: 0 16px 40px rgba(11, 31, 58, 0.22) !important;
   z-index: 46 !important;
   display: grid !important;
-  grid-template-columns: repeat(3, 1fr) !important;
+  grid-template-columns: repeat(2, 1fr) !important;
   gap: 6px !important;
 }
 .waka-more-menu[hidden] {
@@ -1291,11 +1399,8 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         <button data-tab="logs" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2 transition">
           <i data-lucide="clipboard-list" class="w-4 h-4"></i> ประวัติรายวัน
         </button>
-        <button data-tab="mortality" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2 transition">
-          <i data-lucide="bar-chart-3" class="w-4 h-4"></i> สรุปการตาย
-        </button>
         <button data-tab="report" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2 transition">
-          <i data-lucide="file-text" class="w-4 h-4"></i> สรุปรายเดือน & บันทึกข้อความ
+          <i data-lucide="file-text" class="w-4 h-4"></i> สรุปรายเดือน & รายงาน
         </button>
       </div>
     </nav>
@@ -1719,357 +1824,567 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       <div id="logs-container" class="space-y-2"></div>
     </section>
 
-    <!-- TAB 5: MONTHLY MORTALITY SUMMARY (สรุปการตายประจำเดือน & ตารางรายการซาก 12 คอลัมน์) -->
-    <section id="tab-mortality" class="tab-panel hidden space-y-4">
-      <!-- Controls -->
+    <!-- TAB 5: UNIFIED MONTHLY REPORT (สรุปรายเดือน: บันทึกข้อความ + รายการย้าย + รายการซาก) -->
+    <section id="tab-report" class="tab-panel hidden space-y-4">
+      <!-- Top Unified Monthly Controls -->
       <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-3 no-print">
-        <!-- View Mode Switcher -->
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
-          <div class="inline-flex rounded-xl bg-slate-100 p-1 gap-1">
-            <button type="button" data-mortview="carcass" class="mortview-btn tap-target px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-navy-900 text-white flex items-center gap-1.5 transition">
-              <i data-lucide="table" class="w-4 h-4"></i> ตารางรายการซาก (12 คอลัมน์)
-            </button>
-            <button type="button" data-mortview="summary" class="mortview-btn tap-target px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-1.5 transition">
-              <i data-lucide="bar-chart-3" class="w-4 h-4"></i> สรุปรวมตามชนิด + กราฟ
-            </button>
-          </div>
-          <div id="carcass-numeral-wrap" class="flex flex-wrap items-center gap-2">
-            <button id="btn-toggle-carcass-tenure" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-600 text-white flex items-center gap-1 transition" title="สลับการแสดงคอลัมน์วันรับเข้าและอายุการเลี้ยงก่อนตาย (ปิดเมื่อต้องการแบบฟอร์ม 12 คอลัมน์มาตรฐาน)">
-              <i data-lucide="calendar-clock" class="w-3.5 h-3.5"></i>
-              <span id="carcass-tenure-toggle-label">วันรับเข้า/ระยะเวลาจัดแสดง: แสดง</span>
-            </button>
-            <div class="flex items-center gap-1.5">
-              <span class="text-xs font-semibold text-slate-500">ตัวเลข:</span>
-              <button type="button" data-carcassnum="th" class="carcassnum-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-sky-600 text-white">เลขไทย (๑๒๓)</button>
-              <button type="button" data-carcassnum="ar" class="carcassnum-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600">อารบิก (123)</button>
-            </div>
-          </div>
-        </div>
-
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div class="flex flex-wrap items-center gap-2.5">
-            <label for="mort-month-select" class="text-sm font-semibold text-slate-700">เลือกเดือน:</label>
-            <select id="mort-month-select" class="tap-target rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-semibold bg-white"></select>
-            <div class="flex items-center gap-1">
-              <button type="button" data-mortfilter="ALL" class="mortfilter-btn tap-target px-3 py-1.5 rounded-xl text-xs font-semibold bg-navy-900 text-white">ทั้งหมด</button>
-              <button type="button" data-mortfilter="น้ำจืด" class="mortfilter-btn tap-target px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600">น้ำจืด</button>
-              <button type="button" data-mortfilter="น้ำเค็ม" class="mortfilter-btn tap-target px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600">น้ำเค็ม</button>
-            </div>
+            <label for="report-month-select" class="text-sm font-semibold text-slate-700">เลือกเดือนรายงาน:</label>
+            <select id="report-month-select" class="tap-target rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-semibold bg-white">
+              <option value="2026-11">พฤศจิกายน 2569</option>
+              <option value="2026-10">ตุลาคม 2569 (ปิดยอดแล้ว)</option>
+            </select>
+            <span id="report-lock-badge" class="px-2.5 py-1 rounded-full text-xs font-bold"></span>
           </div>
 
-          <!-- Action Buttons: Carcass 12-Col Mode -->
-          <div id="carcass-actions-bar" class="flex flex-wrap items-center gap-2">
-            <button id="btn-export-carcass-xls" type="button" class="tap-target btn-press px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition">
-              <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> ส่งออก Excel (.xls)
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-lock-month" type="button" class="tap-target btn-press px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-navy-950 font-bold text-xs sm:text-sm flex items-center gap-1.5 transition">
+              <i data-lucide="lock" class="w-4 h-4"></i>
+              <span id="lock-btn-text">ปิดยอด & ล็อกเดือน</span>
             </button>
-            <button id="btn-export-carcass-csv" type="button" class="tap-target btn-press px-3.5 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition">
-              <i data-lucide="download" class="w-4 h-4"></i> ส่งออก CSV
+            <button id="btn-export-full-doc" type="button" class="tap-target btn-press px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition" title="ส่งออกทั้ง 3 ส่วน (บันทึกข้อความ + รายการรับเข้า-ย้ายออก แนวนอน + รายการซาก) เป็นไฟล์ Word (.doc) เดียว ขนาด A4">
+              <i data-lucide="file-down" class="w-4 h-4"></i> ส่งออก Word ทั้งชุด (.doc)
             </button>
-            <button id="btn-copy-carcass-table" type="button" class="tap-target btn-press px-3.5 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition">
-              <i data-lucide="copy" class="w-4 h-4"></i> คัดลอกตาราง
+            <button id="btn-export-full-xls" type="button" class="tap-target btn-press px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition" title="ส่งออกทั้ง 3 แท็บ (ปะหน้า + ย้าย แนวนอน + ซาก) เป็นไฟล์ Excel (.xls) เดียว ขนาด A4">
+              <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> ส่งออก Excel ทั้งชุด (.xls)
             </button>
-            <button id="btn-print-carcass" type="button" class="tap-target btn-press px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition">
-              <i data-lucide="printer" class="w-4 h-4"></i> พิมพ์ตาราง A4
-            </button>
-          </div>
-
-          <!-- Action Buttons: Summary Mode -->
-          <div id="mort-summary-actions-bar" class="hidden flex flex-wrap items-center gap-2">
-            <button id="btn-copy-mort-table" type="button" class="tap-target btn-press px-3.5 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition">
-              <i data-lucide="copy" class="w-4 h-4"></i> คัดลอกตาราง
-            </button>
-            <button id="btn-export-mort-csv" type="button" class="tap-target btn-press px-3.5 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition">
-              <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> ส่งออก CSV
-            </button>
-            <button id="btn-print-mort" type="button" class="tap-target btn-press px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition">
-              <i data-lucide="printer" class="w-4 h-4"></i> พิมพ์สรุปการตาย
+            <button id="btn-print-full-report" type="button" class="tap-target btn-press px-3.5 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition" title="พิมพ์หรือบันทึก PDF ทั้งชุดในไฟล์เดียว (A4 แนวตั้ง + แนวนอน)">
+              <i data-lucide="printer" class="w-4 h-4"></i> พิมพ์ทั้งชุด (A4)
             </button>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-          <div class="relative sm:col-span-2">
-            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5"></i>
-            <input id="mort-search" type="text" aria-label="ค้นหารายการซากตามชนิดปลา รหัสตู้ อาการ หรือหมายเหตุ" placeholder="ค้นหาชื่อชนิดปลา, รหัสตู้, อาการ, หรือหมายเหตุ..." class="tap-target w-full rounded-xl border border-slate-300 pl-10 pr-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
-          </div>
-          <select id="mort-sort" aria-label="เรียงลำดับสรุปการตาย" class="hidden tap-target rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white font-medium">
-            <option value="qty_desc">เรียง: ตายมากสุดก่อน</option>
-            <option value="value_desc">เรียง: มูลค่าสูงสุดก่อน</option>
-            <option value="days_asc">เรียง: ระยะเวลาจัดแสดงสั้นสุดก่อน</option>
-            <option value="days_desc">เรียง: ระยะเวลาจัดแสดงนานสุดก่อน</option>
-            <option value="name_asc">เรียง: ตามชื่อชนิด (ก-ฮ)</option>
-          </select>
-          <select id="carcass-sort" aria-label="เรียงลำดับตารางรายการซาก" class="tap-target rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white font-medium">
-            <option value="date_asc">เรียงตามวันที่ (เก่าไปใหม่ ตามแบบฟอร์ม)</option>
-            <option value="date_desc">เรียงตามวันที่ (ใหม่ไปเก่า)</option>
-            <option value="days_asc">เรียง: ระยะเวลาจัดแสดงสั้นสุดก่อน</option>
-            <option value="days_desc">เรียง: ระยะเวลาจัดแสดงนานสุดก่อน</option>
-            <option value="tank_asc">เรียง: ตามรหัสตู้</option>
-            <option value="species_asc">เรียง: ตามชื่อชนิด (ก-ฮ)</option>
-          </select>
-        </div>
-
-      </div>
-
-      <!-- VIEW A: OFFICIAL 12-COLUMN CARCASS INSPECTION TABLE (ตารางรายการซาก 12 คอลัมน์) -->
-      <div id="carcass-table-print-area" class="card-surface rounded-2xl p-4 sm:p-6 space-y-4">
-        <div class="text-center space-y-1">
-          <h2 class="text-base sm:text-lg font-bold text-navy-900">
-            รายการซากสัตว์น้ำกลุ่มพิพิธภัณฑ์สัตว์น้ำ ประจำเดือน <span id="carcass-period-title" class="text-sky-700"></span>
-          </h2>
-          <p id="carcass-filter-subtitle" class="text-xs text-slate-500 no-print"></p>
-        </div>
-
-        <div class="overflow-x-auto">
-          <table id="carcass-official-table" class="w-full text-xs border-collapse border border-slate-400 min-w-[920px]">
-            <thead id="carcass-table-head">
-              <tr class="bg-slate-100 text-slate-900 text-center">
-                <th class="border border-slate-400 py-2 px-1.5 font-bold whitespace-nowrap">วัน/เดือน/ปี</th>
-                <th class="border border-slate-400 py-2 px-1.5 font-bold whitespace-nowrap">ตู้</th>
-                <th class="border border-slate-400 py-2 px-2 font-bold text-left">ชนิดซากสัตว์น้ำ</th>
-                <th class="carcass-tenure-col border border-slate-400 py-2 px-1.5 font-bold whitespace-nowrap bg-sky-50 text-sky-900">วันรับเข้า</th>
-                <th class="carcass-tenure-col border border-slate-400 py-2 px-1.5 font-bold whitespace-nowrap bg-sky-50 text-sky-900">ระยะเวลาที่จัดแสดง<br/>(วัน)</th>
-                <th class="border border-slate-400 py-2 px-2 font-bold">อาการที่พบ</th>
-                <th class="border border-slate-400 py-2 px-1.5 font-bold">เก็บซาก<br/>(ตัว)</th>
-                <th class="border border-slate-400 py-2 px-1.5 font-bold">ไม่เก็บซาก<br/>(ตัว)</th>
-                <th class="border border-slate-400 py-2 px-1.5 font-bold">รวม<br/>(ตัว)</th>
-                <th class="border border-slate-400 py-2 px-1.5 font-bold">ขนาด<br/>(ซม.)</th>
-                <th class="border border-slate-400 py-2 px-1.5 font-bold">น้ำหนัก<br/>(กรัม)</th>
-                <th class="border border-slate-400 py-2 px-1.5 font-bold">ราคา/หน่วย<br/>(บาท)</th>
-                <th class="border border-slate-400 py-2 px-1.5 font-bold">ราคารวม<br/>(บาท)</th>
-                <th class="border border-slate-400 py-2 px-2 font-bold">หมายเหตุ</th>
-              </tr>
-            </thead>
-            <tbody id="carcass-table-body" class="tabular-nums"></tbody>
-            <tfoot id="carcass-table-foot" class="bg-slate-50 font-bold text-slate-900 tabular-nums"></tfoot>
-          </table>
-          <div id="carcass-empty-state" class="hidden py-8 text-center space-y-2.5">
-            <p class="text-sm font-semibold text-slate-600">ไม่มีรายการซากสัตว์น้ำในเดือน/เงื่อนไขที่เลือก</p>
-            <div id="carcass-empty-jump" class="no-print"></div>
-          </div>
-        </div>
-
-        <!-- 4-Line Summary -->
-        <div id="carcass-footer-block" class="pt-2 space-y-3 print-break-avoid">
-          <div class="space-y-1.5 text-xs sm:text-sm text-slate-900 max-w-md">
-            <div class="font-bold">สรุปซากสัตว์น้ำประจำเดือน <span id="carcass-sum-month"></span></div>
-            <div class="grid grid-cols-12 gap-1">
-              <span class="col-span-5" id="carcass-sum-l1-label">๑. สัตว์น้ำตายทั้งหมด</span>
-              <span class="col-span-3 text-right font-bold tabular-nums" id="carcass-sum-species"></span>
-              <span class="col-span-4 text-right font-bold tabular-nums" id="carcass-sum-total-qty"></span>
-            </div>
-            <div class="grid grid-cols-12 gap-1">
-              <span class="col-span-8" id="carcass-sum-l2-label">๒. เก็บซาก</span>
-              <span class="col-span-4 text-right font-bold tabular-nums" id="carcass-sum-kept"></span>
-            </div>
-            <div class="grid grid-cols-12 gap-1">
-              <span class="col-span-8" id="carcass-sum-l3-label">๓. ไม่เก็บซาก</span>
-              <span class="col-span-4 text-right font-bold tabular-nums" id="carcass-sum-unkept"></span>
-            </div>
-            <div class="grid grid-cols-12 gap-1">
-              <span class="col-span-5" id="carcass-sum-l4-label">๔. รวมมูลค่าซากสัตว์น้ำ</span>
-              <span class="col-span-7 text-right font-bold tabular-nums" id="carcass-sum-value"></span>
-            </div>
+        <!-- Sub-Tab Switcher & Water Filter -->
+        <div class="flex flex-wrap items-center justify-between gap-2.5 pt-2.5 border-t border-slate-100">
+          <div class="inline-flex flex-wrap rounded-xl bg-slate-100 p-1 gap-1" role="tablist" aria-label="หัวข้อย่อยสรุปรายเดือน">
+            <button type="button" data-reportsub="memo" class="report-subtab-btn tap-target px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-navy-900 text-white flex items-center gap-1.5 transition">
+              <i data-lucide="file-text" class="w-4 h-4"></i>
+              <span>สรุปยอด & บันทึกข้อความ</span>
+            </button>
+            <button type="button" data-reportsub="movement" class="report-subtab-btn tap-target px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-1.5 transition">
+              <i data-lucide="arrow-left-right" class="w-4 h-4"></i>
+              <span>รายการรับเข้า-ย้ายออก</span>
+              <span id="badge-report-move-count" class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-sky-100 text-sky-800 tabular-nums">0</span>
+            </button>
+            <button type="button" data-reportsub="carcass" class="report-subtab-btn tap-target px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-1.5 transition">
+              <i data-lucide="skull" class="w-4 h-4"></i>
+              <span>รายการซาก & สรุปการตาย</span>
+              <span id="badge-report-carcass-count" class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800 tabular-nums">0</span>
+            </button>
+            <button type="button" data-reportsub="all" class="report-subtab-btn tap-target px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-1.5 transition">
+              <i data-lucide="layers" class="w-4 h-4"></i>
+              <span>ดูทั้งชุด (3 ส่วน)</span>
+            </button>
           </div>
 
+          <div id="report-water-filter-wrap" class="flex items-center gap-1">
+            <span class="text-xs font-semibold text-slate-500 mr-1">กรองน้ำ (ย้าย/ซาก):</span>
+            <button type="button" data-mortfilter="ALL" class="mortfilter-btn tap-target px-3 py-1.5 rounded-xl text-xs font-semibold bg-navy-900 text-white">ทั้งหมด</button>
+            <button type="button" data-mortfilter="น้ำจืด" class="mortfilter-btn tap-target px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600">น้ำจืด</button>
+            <button type="button" data-mortfilter="น้ำเค็ม" class="mortfilter-btn tap-target px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600">น้ำเค็ม</button>
+          </div>
         </div>
       </div>
 
-      <!-- VIEW B: Printable Mortality Summary Report (สรุปรวมตามชนิด + กราฟ) -->
-      <div id="mortality-print-area" class="hidden space-y-4">
-        <!-- Print & Screen Header -->
-        <div class="card-surface print-card rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 class="text-base sm:text-lg font-bold text-navy-900">
-              สรุปรายชื่อสัตว์น้ำที่ตาย ประจำเดือน <span id="mort-period-title" class="text-sky-700"></span>
-            </h2>
-            <p class="text-xs text-slate-500 mt-0.5">
-              กลุ่มพิพิธภัณฑ์สัตว์น้ำ อุทยานวิทยาศาสตร์พระจอมเกล้า ณ หว้ากอ • ประเภท: <span id="mort-filter-subtitle" class="font-semibold text-slate-700">ทั้งหมด</span>
+      <!-- SUB-PANEL 1: SUMMARY & OFFICIAL MEMO (สรุปยอด & บันทึกข้อความ - A4 แนวตั้ง) -->
+      <div id="report-panel-memo" class="space-y-4">
+        <!-- Quick Live Summary Table -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-3 no-print">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-base font-bold text-navy-900">1. ตารางสรุปยอดสัตว์น้ำประจำเดือน (ปะหน้า)</h2>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="btn-copy-memo" type="button" class="tap-target btn-press px-3 py-1.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-semibold text-xs flex items-center gap-1.5 transition">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i> คัดลอกบันทึกข้อความ
+              </button>
+              <button id="btn-export-memo-doc" type="button" class="tap-target btn-press px-3 py-1.5 rounded-xl border border-sky-300 bg-sky-50 hover:bg-sky-100 text-sky-800 font-semibold text-xs flex items-center gap-1.5 transition">
+                <i data-lucide="file-down" class="w-3.5 h-3.5"></i> Word เฉพาะปะหน้า (.doc)
+              </button>
+              <button id="btn-print-memo" type="button" class="tap-target btn-press px-3 py-1.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-xs flex items-center gap-1.5 transition">
+                <i data-lucide="printer" class="w-3.5 h-3.5"></i> พิมพ์หน้านี้ (A4)
+              </button>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm border-collapse min-w-[640px]">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 border-y border-slate-200">
+                  <th class="py-2.5 px-2 text-left font-bold">รายการ</th>
+                  <th class="py-2.5 px-2 text-right font-bold">เดิม (ชนิด/ตัว)</th>
+                  <th class="py-2.5 px-2 text-right font-bold">เพิ่ม</th>
+                  <th class="py-2.5 px-2 text-right font-bold">ส่งออก</th>
+                  <th class="py-2.5 px-2 text-right font-bold">เก็บซาก</th>
+                  <th class="py-2.5 px-2 text-right font-bold">ไม่เก็บ</th>
+                  <th class="py-2.5 px-2 text-right font-bold text-rose-700">รวมตาย</th>
+                  <th class="py-2.5 px-2 text-right font-bold">คงเหลือ (ชนิด/ตัว)</th>
+                  <th class="py-2.5 px-2 text-right font-bold">% ตาย</th>
+                  <th class="py-2.5 px-2 text-right font-bold">มูลค่า (บาท)</th>
+                </tr>
+              </thead>
+              <tbody id="report-table-body" class="divide-y divide-slate-100 tabular-nums"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Official Thai Government Memo Preview (Updated Format per บันทึกข้อความ_สรุปสัตว์น้ำ_2026-11.docx) -->
+        <div id="report-print-memo">
+          <article id="memo-print-area" class="memo-official-doc bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs space-y-3 text-slate-900 leading-snug">
+            <div class="relative flex items-center justify-center min-h-16 pb-1">
+              <img id="memo-garuda-img" class="memo-garuda-img object-contain" alt="ตราครุฑ" style="position:absolute;left:0;top:0;width:54px;height:54px;" />
+              <h2 class="memo-title-txt text-2xl font-bold tracking-wide text-center">บันทึกข้อความ</h2>
+            </div>
+            <div class="text-sm sm:text-base space-y-1">
+              <p><span class="font-bold">ส่วนราชการ</span> กลุ่มพิพิธภัณฑ์สัตว์น้ำ อุทยานวิทยาศาสตร์พระจอมเกล้า ณ หว้ากอ จังหวัดประจวบคีรีขันธ์</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-1 sm:gap-4 items-baseline">
+                <p><span class="font-bold">ที่</span> กพ ......................./<span id="memo-doc-year">2569</span></p>
+                <p><span class="font-bold">วันที่</span> ........ <span id="memo-date-text"></span></p>
+              </div>
+              <p><span class="font-bold">เรื่อง</span> สรุปรายงานผลการปฏิบัติงานจัดหาและจัดแสดง ประจำเดือน <span id="memo-month-title" class="font-normal"></span></p>
+              <p class="pt-1"><span class="font-bold">เรียน</span> หัวหน้ากลุ่มพิพิธภัณฑ์สัตว์น้ำ</p>
+            </div>
+            <p class="memo-indent text-sm sm:text-base" style="text-indent:2.5rem;">
+              ตามที่มอบหมายให้งานจัดหาและจัดแสดง กลุ่มพิพิธภัณฑ์สัตว์น้ำ ปฏิบัติหน้าที่ดูแล รักษาและอนุบาลสัตว์น้ำในตู้จัดแสดง ตู้อนุบาล ตลอดจนจัดเก็บซากสัตว์น้ำที่ตายและส่งทำลายนั้น งานจัดหาและจัดแสดง ได้จัดทำประวัติสัตว์น้ำที่มีอยู่ในตู้แสดงทั้งหมด เพื่อรายงานผลการปฏิบัติงานดังกล่าว และนำไปใช้เป็นข้อมูลในการวางแผนการจัดหาและจัดแสดงต่อไป
             </p>
-          </div>
-          <span id="mort-tank-count-pill" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200 tabular-nums">พบ 0 ตู้</span>
-        </div>
-
-        <!-- 4-Card Summary Strip -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 print-break-avoid">
-          <div class="card-surface print-card rounded-2xl p-3 sm:p-4 border-l-4 border-l-navy-900">
-            <div class="text-xs text-slate-600 font-semibold">ชนิดที่ตาย</div>
-            <div id="mort-kpi-species" class="text-lg sm:text-2xl font-bold text-navy-900 mt-1 tabular-nums">0 ชนิด</div>
-            <div id="mort-kpi-species-sub" class="text-[11px] sm:text-xs text-slate-500 mt-0.5 tabular-nums">น้ำจืด 0 • น้ำเค็ม 0</div>
-          </div>
-          <div class="card-surface print-card rounded-2xl p-3 sm:p-4 border-l-4 border-l-rose-600">
-            <div class="text-xs text-slate-600 font-semibold">จำนวนที่ตายรวม</div>
-            <div id="mort-kpi-qty" class="text-lg sm:text-2xl font-bold text-rose-700 mt-1 tabular-nums">0 ตัว</div>
-            <div id="mort-kpi-qty-sub" class="text-[11px] sm:text-xs text-slate-500 mt-0.5 tabular-nums">เก็บซาก 0 • ไม่เก็บ 0</div>
-          </div>
-          <div class="card-surface print-card rounded-2xl p-3 sm:p-4 border-l-4 border-l-amber-500">
-            <div class="text-xs text-slate-600 font-semibold">มูลค่าความเสียหายรวม</div>
-            <div id="mort-kpi-value" class="text-lg sm:text-2xl font-bold text-amber-700 mt-1 tabular-nums">0 บาท</div>
-            <div id="mort-kpi-value-sub" class="text-[11px] sm:text-xs text-slate-500 mt-0.5 tabular-nums">ตามต้นทุนล็อต FIFO</div>
-          </div>
-          <div class="card-surface print-card rounded-2xl p-3 sm:p-4 border-l-4 border-l-sky-600">
-            <div class="text-xs text-slate-600 font-semibold">ระยะเวลาที่จัดแสดงเฉลี่ย</div>
-            <div id="mort-kpi-avg-days" class="text-lg sm:text-2xl font-bold text-sky-700 mt-1 tabular-nums">-</div>
-            <div id="mort-kpi-avg-days-sub" class="text-[11px] sm:text-xs text-slate-500 mt-0.5 tabular-nums">สั้นสุด - • นานสุด -</div>
-          </div>
-        </div>
-
-        <!-- Main Mortality Summary Table -->
-        <div class="card-surface print-card rounded-2xl p-4 sm:p-5 overflow-x-auto">
-          <table class="w-full text-xs sm:text-sm border-collapse min-w-[740px]">
-            <thead>
-              <tr class="bg-slate-100 text-slate-700 border-y border-slate-200">
-                <th class="py-2.5 px-2 text-center font-bold w-12">ที่</th>
-                <th class="py-2.5 px-2 text-left font-bold">ชื่อชนิดสัตว์น้ำ</th>
-                <th class="py-2.5 px-2 text-left font-bold">ตู้ที่ตาย</th>
-                <th class="py-2.5 px-2 text-left font-bold text-sky-800 whitespace-nowrap">วันรับเข้า</th>
-                <th class="py-2.5 px-2 text-center font-bold text-sky-800 whitespace-nowrap">ระยะเวลาที่จัดแสดง</th>
-                <th class="py-2.5 px-2 text-right font-bold text-rose-700 w-24">จำนวน (ตัว)</th>
-                <th class="py-2.5 px-2 text-right font-bold w-28">มูลค่า (บาท)</th>
-              </tr>
-            </thead>
-            <tbody id="mort-table-body" class="divide-y divide-slate-100 tabular-nums"></tbody>
-            <tfoot id="mort-table-foot" class="border-t-2 border-slate-300 bg-sky-50/70 font-bold text-navy-900 tabular-nums"></tfoot>
-          </table>
-          <div id="mort-empty-state" class="hidden py-8 text-center space-y-2.5">
-            <p class="text-sm font-semibold text-slate-600">ไม่มีรายการสัตว์น้ำตายในเดือน/เงื่อนไขที่เลือก</p>
-            <div id="mort-empty-jump" class="no-print"></div>
-          </div>
-        </div>
-
-        <!-- Supporting Charts -->
-        <div id="mort-charts-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div class="card-surface print-card print-break-avoid rounded-2xl p-4 sm:p-5 space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-sm font-bold text-navy-900">อันดับชนิดสัตว์น้ำที่ตายมากที่สุด (10 อันดับ)</h3>
-              <span class="text-[11px] text-slate-500">ตัว / บาท</span>
+            <p class="memo-indent text-sm sm:text-base" style="text-indent:2.5rem;">
+              โดยมีรายละเอียดดังนี้
+            </p>
+            <div class="overflow-x-auto my-2">
+              <table class="memo-official-table w-full text-xs sm:text-sm border-collapse border border-slate-800 tabular-nums">
+                <thead>
+                  <tr class="bg-slate-200/80 text-slate-900">
+                    <th rowspan="2" class="border border-slate-800 px-1.5 py-1.5 text-center font-bold w-10">ที่</th>
+                    <th rowspan="2" class="border border-slate-800 px-2 py-1.5 text-center font-bold min-w-[160px]">รายการ</th>
+                    <th colspan="2" class="border border-slate-800 px-1.5 py-1 text-center font-bold">จำนวนเดิม</th>
+                    <th class="border border-slate-800 px-1.5 py-1 text-center font-bold whitespace-nowrap">เพิ่ม</th>
+                    <th class="border border-slate-800 px-1.5 py-1 text-center font-bold whitespace-nowrap">ส่งออก</th>
+                    <th class="border border-slate-800 px-1.5 py-1 text-center font-bold whitespace-nowrap">เก็บซาก</th>
+                    <th class="border border-slate-800 px-1.5 py-1 text-center font-bold whitespace-nowrap">ไม่เก็บซาก</th>
+                    <th class="border border-slate-800 px-1.5 py-1 text-center font-bold whitespace-nowrap">รวมตาย</th>
+                    <th colspan="2" class="border border-slate-800 px-1.5 py-1 text-center font-bold">คงเหลือ</th>
+                    <th rowspan="2" class="border border-slate-800 px-1.5 py-1.5 text-center font-bold leading-tight">ร้อยละ<br><span class="text-[10px] font-normal">(การตายของจำนวนสัตว์น้ำ)</span></th>
+                  </tr>
+                  <tr class="bg-slate-200/80 text-slate-900">
+                    <th class="border border-slate-800 px-1.5 py-1 text-center font-semibold whitespace-nowrap">ชนิด</th>
+                    <th class="border border-slate-800 px-1.5 py-1 text-center font-semibold whitespace-nowrap">(ตัว)</th>
+                    <th class="border border-slate-800 px-1.5 py-1 text-center font-semibold whitespace-nowrap">(ตัว)</th>
+                    <th class="border border-slate-800 px-1.5 py-1 text-center font-semibold whitespace-nowrap">(ตัว)</th>
+                    <th class="border border-slate-800 px-1.5 py-1 text-center font-semibold whitespace-nowrap">(ตัว)</th>
+                    <th class="border border-slate-800 px-1.5 py-1 text-center font-semibold whitespace-nowrap">(ตัว)</th>
+                    <th class="border border-slate-800 px-1.5 py-1 text-center font-semibold whitespace-nowrap">(ตัว)</th>
+                    <th class="border border-slate-800 px-1.5 py-1 text-center font-semibold whitespace-nowrap">ชนิด</th>
+                    <th class="border border-slate-800 px-1.5 py-1 text-center font-semibold whitespace-nowrap">(ตัว)</th>
+                  </tr>
+                </thead>
+                <tbody id="memo-official-table-body"></tbody>
+              </table>
+              <div id="memo-price-summary" class="mt-2 max-w-md mx-auto text-xs sm:text-sm space-y-1 tabular-nums"></div>
             </div>
-            <div id="mort-water-share" class="space-y-1.5"></div>
-            <div id="mort-chart-species" class="space-y-2 pt-1"></div>
-          </div>
-          <div class="card-surface print-card print-break-avoid rounded-2xl p-4 sm:p-5 space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-sm font-bold text-navy-900">จำนวนสัตว์น้ำที่ตายแยกตามตู้จัดแสดง (10 อันดับ)</h3>
-              <span class="text-[11px] text-slate-500">ตัว / จำนวนชนิด</span>
+            <p id="memo-comparison-para" class="memo-indent text-sm sm:text-base" style="text-indent:2.5rem;"></p>
+            <p class="memo-indent text-sm sm:text-base" style="text-indent:2.5rem;">
+              ในการนี้ งานจัดหาและจัดแสดง ได้เก็บซากสัตว์น้ำที่ตายไว้ในตู้แช่ห้องเตรียมอาหาร เพื่อรอทำลายซากต่อไป
+            </p>
+            <p class="memo-indent text-sm sm:text-base pt-1" style="text-indent:2.5rem;">จึงเรียนมาเพื่อโปรดพิจารณา</p>
+            <div class="pt-6 text-center text-sm sm:text-base space-y-0.5 max-w-xs ml-auto">
+              <p>(<span id="memo-signer-name">-</span>)</p>
+              <p>พนักงานราชการ</p>
+              <p>ตำแหน่ง <span id="memo-signer-pos">-</span></p>
             </div>
-            <div id="mort-chart-tanks" class="space-y-2"></div>
+          </article>
+        </div>
+      </div>
+
+      <!-- SUB-PANEL 2: MONTHLY MOVEMENT TABLE (รายการสัตว์น้ำรับเข้า - ย้ายออก ประจำเดือน ตามแท็บ "ย้าย" - A4 แนวนอน) -->
+      <div id="report-panel-movement" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-3 no-print">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold text-navy-900">2. รายการสัตว์น้ำรับเข้า - ย้ายออก ภายในตู้จัดแสดง (แท็บ "ย้าย")</h2>
+              <p class="text-xs text-slate-500">จัดรูปแบบ 19 คอลัมน์ตามแบบฟอร์ม Excel (หน้ากระดาษแนวนอน A4 Landscape สำหรับพิมพ์และส่งออก)</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="text-xs font-semibold text-slate-500">ตัวเลข:</span>
+              <button type="button" data-movenum="ar" class="movenum-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-sky-600 text-white">อารบิก (123)</button>
+              <button type="button" data-movenum="th" class="movenum-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600">เลขไทย (๑๒๓)</button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2.5">
+            <div class="relative flex-1 min-w-[220px]">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5"></i>
+              <input id="move-report-search" type="text" aria-label="ค้นหารายการรับเข้า-ย้ายออก" placeholder="ค้นหาชื่อชนิดสัตว์น้ำ, รหัสตู้, แหล่งที่มา, หรือหมายเหตุ..." class="tap-target w-full rounded-xl border border-slate-300 pl-10 pr-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="btn-export-move-xls" type="button" class="tap-target btn-press px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs flex items-center gap-1.5 transition">
+                <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Excel เฉพาะย้าย (.xls)
+              </button>
+              <button id="btn-export-move-csv" type="button" class="tap-target btn-press px-3 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-xs flex items-center gap-1.5 transition">
+                <i data-lucide="download" class="w-4 h-4"></i> ส่งออก CSV
+              </button>
+              <button id="btn-copy-move-table" type="button" class="tap-target btn-press px-3 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-semibold text-xs flex items-center gap-1.5 transition">
+                <i data-lucide="copy" class="w-4 h-4"></i> คัดลอกตาราง
+              </button>
+              <button id="btn-print-move" type="button" class="tap-target btn-press px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs flex items-center gap-1.5 transition">
+                <i data-lucide="printer" class="w-4 h-4"></i> พิมพ์หน้านี้ (A4 แนวนอน)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="report-print-movement">
+          <div id="movement-table-print-area" class="card-surface rounded-2xl p-4 sm:p-6 space-y-4">
+            <div class="text-center space-y-1">
+              <h2 class="text-base sm:text-lg font-bold text-navy-900">
+                รายการสัตว์น้ำรับเข้า - ย้ายออก ภายในตู้จัดแสดง ประจำเดือน <span id="move-period-title" class="text-sky-700"></span>
+              </h2>
+              <p id="move-filter-subtitle" class="text-xs text-slate-500 no-print"></p>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table id="movement-official-table" class="w-full text-xs border-collapse border border-slate-800" style="min-width:1060px;">
+                <thead>
+                  <tr class="bg-slate-200/80 text-slate-900 text-center">
+                    <th rowspan="3" class="border border-slate-800 py-1.5 px-1.5 font-bold whitespace-nowrap">วัน/เดือน/ปี</th>
+                    <th rowspan="3" class="border border-slate-800 py-1.5 px-1.5 font-bold leading-tight">ตู้จัดแสดง/<br/>ตู้อนุบาล</th>
+                    <th rowspan="3" class="border border-slate-800 py-1.5 px-2 font-bold text-left" style="min-width:130px;">ชนิดสัตว์น้ำ</th>
+                    <th colspan="12" class="border border-slate-800 py-1 px-1 font-bold">จำนวน(ตัว)</th>
+                    <th rowspan="3" class="border border-slate-800 py-1.5 px-1.5 font-bold whitespace-nowrap">รวม</th>
+                    <th rowspan="3" class="border border-slate-800 py-1.5 px-1.5 font-bold leading-tight">ราคา/หน่วย<br/>(บาท)</th>
+                    <th rowspan="3" class="border border-slate-800 py-1.5 px-1.5 font-bold leading-tight">ราคา<br/>(บาท)</th>
+                    <th rowspan="3" class="border border-slate-800 py-1.5 px-2 font-bold" style="min-width:110px;">หมายเหตุ</th>
+                  </tr>
+                  <tr class="bg-slate-200/80 text-slate-900 text-center">
+                    <th colspan="6" class="border border-slate-800 py-1 px-1 font-bold">รับเข้า</th>
+                    <th colspan="4" class="border border-slate-800 py-1 px-1 font-bold">ย้ายออก</th>
+                    <th colspan="2" class="border border-slate-800 py-1 px-1 font-bold">งานสุขภาพ</th>
+                  </tr>
+                  <tr class="bg-slate-100 text-slate-900 text-center text-[11px]">
+                    <th class="border border-slate-800 py-1 px-1 font-semibold whitespace-nowrap">จัดซื้อ</th>
+                    <th class="border border-slate-800 py-1 px-1 font-semibold whitespace-nowrap">จัดหา</th>
+                    <th class="border border-slate-800 py-1 px-1 font-semibold whitespace-nowrap">บริจาค</th>
+                    <th class="border border-slate-800 py-1 px-1 font-semibold whitespace-nowrap">ตู้อนุบาล</th>
+                    <th class="border border-slate-800 py-1 px-1 font-semibold whitespace-nowrap">ตู้จัดแสดง</th>
+                    <th class="border border-slate-800 py-1 px-1 font-semibold whitespace-nowrap">เพาะเลี้ยง</th>
+                    <th class="border border-slate-800 py-1 px-1 font-semibold whitespace-nowrap">ตู้อนุบาล</th>
+                    <th class="border border-slate-800 py-1 px-1 font-semibold whitespace-nowrap">ตู้จัดแสดง</th>
+                    <th class="border border-slate-800 py-1 px-1 font-semibold whitespace-nowrap">รักษา</th>
+                    <th class="border border-slate-800 py-1 px-1 font-semibold whitespace-nowrap">เพาะเลี้ยง</th>
+                    <th class="border border-slate-800 py-1 px-1 font-semibold whitespace-nowrap">ส่ง</th>
+                    <th class="border border-slate-800 py-1 px-1 font-semibold whitespace-nowrap">รับคืน</th>
+                  </tr>
+                </thead>
+                <tbody id="movement-table-body" class="tabular-nums"></tbody>
+                <tfoot id="movement-table-foot" class="bg-slate-100 font-bold text-slate-900 tabular-nums"></tfoot>
+              </table>
+              <div id="movement-empty-state" class="hidden py-8 text-center space-y-2.5">
+                <p class="text-sm font-semibold text-slate-600">ไม่มีรายการสัตว์น้ำรับเข้า-ย้ายออก ในเดือน/เงื่อนไขที่เลือก</p>
+                <div id="movement-empty-jump" class="no-print"></div>
+              </div>
+            </div>
+
+            <!-- Official Movement Summary Footer (Rows 10-17 of Excel tab "ย้าย") -->
+            <div id="movement-footer-block" class="pt-2 space-y-3 print-break-avoid text-xs sm:text-sm text-slate-900">
+              <div class="font-bold">
+                สัตว์น้ำรับเข้า - ย้ายออก ภายในตู้จัดแสดงพิพิธภัณฑ์สัตว์น้ำหว้ากอ รวมทั้งสิ้น
+                <span id="move-sum-species" class="mx-1 text-sky-800 tabular-nums">0</span> ชนิด
+                <span id="move-sum-total" class="mx-1 text-sky-800 tabular-nums">0</span> ตัว
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl">
+                <div class="space-y-1">
+                  <div class="font-bold">1. สัตว์น้ำรับเข้า</div>
+                  <div class="grid grid-cols-12 gap-1 pl-2">
+                    <span class="col-span-6">จัดซื้อ</span>
+                    <span class="col-span-2 text-right">จำนวน</span>
+                    <span class="col-span-2 text-right font-bold tabular-nums" id="move-in-buy">0</span>
+                    <span class="col-span-2">ตัว</span>
+                  </div>
+                  <div class="grid grid-cols-12 gap-1 pl-2">
+                    <span class="col-span-6">จัดหา</span>
+                    <span class="col-span-2 text-right">จำนวน</span>
+                    <span class="col-span-2 text-right font-bold tabular-nums" id="move-in-procure">0</span>
+                    <span class="col-span-2">ตัว</span>
+                  </div>
+                  <div class="grid grid-cols-12 gap-1 pl-2">
+                    <span class="col-span-6">บริจาค</span>
+                    <span class="col-span-2 text-right">จำนวน</span>
+                    <span class="col-span-2 text-right font-bold tabular-nums" id="move-in-donate">0</span>
+                    <span class="col-span-2">ตัว</span>
+                  </div>
+                  <div class="grid grid-cols-12 gap-1 pl-2">
+                    <span class="col-span-6">ตู้อนุบาล</span>
+                    <span class="col-span-2 text-right">จำนวน</span>
+                    <span class="col-span-2 text-right font-bold tabular-nums" id="move-in-nursery">0</span>
+                    <span class="col-span-2">ตัว</span>
+                  </div>
+                  <div class="grid grid-cols-12 gap-1 pl-2">
+                    <span class="col-span-6">ตู้จัดแสดง</span>
+                    <span class="col-span-2 text-right">จำนวน</span>
+                    <span class="col-span-2 text-right font-bold tabular-nums" id="move-in-display">0</span>
+                    <span class="col-span-2">ตัว</span>
+                  </div>
+                  <div class="grid grid-cols-12 gap-1 pl-2">
+                    <span class="col-span-6">งานเพาะเลี้ยง</span>
+                    <span class="col-span-2 text-right">จำนวน</span>
+                    <span class="col-span-2 text-right font-bold tabular-nums" id="move-in-breed">0</span>
+                    <span class="col-span-2">ตัว</span>
+                  </div>
+                </div>
+                <div class="space-y-1">
+                  <div class="font-bold">2. สัตว์น้ำย้ายออก</div>
+                  <div class="grid grid-cols-12 gap-1 pl-2">
+                    <span class="col-span-6">ตู้อนุบาล</span>
+                    <span class="col-span-2 text-right">จำนวน</span>
+                    <span class="col-span-2 text-right font-bold tabular-nums" id="move-out-nursery">0</span>
+                    <span class="col-span-2">ตัว</span>
+                  </div>
+                  <div class="grid grid-cols-12 gap-1 pl-2">
+                    <span class="col-span-6">ตู้จัดแสดง</span>
+                    <span class="col-span-2 text-right">จำนวน</span>
+                    <span class="col-span-2 text-right font-bold tabular-nums" id="move-out-display">0</span>
+                    <span class="col-span-2">ตัว</span>
+                  </div>
+                  <div class="grid grid-cols-12 gap-1 pl-2">
+                    <span class="col-span-6">รักษา</span>
+                    <span class="col-span-2 text-right">จำนวน</span>
+                    <span class="col-span-2 text-right font-bold tabular-nums" id="move-out-treat">0</span>
+                    <span class="col-span-2">ตัว</span>
+                  </div>
+                  <div class="grid grid-cols-12 gap-1 pl-2">
+                    <span class="col-span-6">เพาะเลี้ยง</span>
+                    <span class="col-span-2 text-right">จำนวน</span>
+                    <span class="col-span-2 text-right font-bold tabular-nums" id="move-out-breed">0</span>
+                    <span class="col-span-2">ตัว</span>
+                  </div>
+                  <div id="move-health-summary" class="hidden pt-1.5 text-xs text-slate-600 font-medium"></div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
-    </section>
 
-    <!-- TAB 6: MONTHLY REPORT & GOVERNMENT MEMO (สรุปเดือน & บันทึกข้อความ) -->
-    <section id="tab-report" class="tab-panel hidden space-y-4">
-      <!-- Report Controls -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs flex flex-wrap items-center justify-between gap-3 no-print">
-        <div class="flex items-center gap-3">
-          <label for="report-month-select" class="text-sm font-semibold text-slate-700">เลือกเดือนรายงาน:</label>
-          <select id="report-month-select" class="tap-target rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-semibold bg-white">
-            <option value="2026-11">พฤศจิกายน 2569</option>
-            <option value="2026-10">ตุลาคม 2569 (ปิดยอดแล้ว)</option>
-          </select>
-        </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <button id="btn-lock-month" type="button" class="tap-target px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-navy-950 font-bold text-sm flex items-center gap-1.5 transition">
-            <i data-lucide="lock" class="w-4 h-4"></i>
-            <span id="lock-btn-text">ปิดยอด & ล็อกเดือน</span>
-          </button>
-          <button id="btn-copy-memo" type="button" class="tap-target px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-semibold text-sm flex items-center gap-1.5 transition">
-            <i data-lucide="copy" class="w-4 h-4"></i> คัดลอกบันทึกข้อความ
-          </button>
-          <button id="btn-export-memo-doc" type="button" class="tap-target px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-sm flex items-center gap-1.5 transition">
-            <i data-lucide="file-down" class="w-4 h-4"></i> ส่งออก Word (.doc)
-          </button>
-          <button id="btn-print-memo" type="button" class="tap-target px-3.5 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-sm flex items-center gap-1.5 transition">
-            <i data-lucide="printer" class="w-4 h-4"></i> พิมพ์
-          </button>
-        </div>
-      </div>
-
-      <!-- Summary Table -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs overflow-x-auto no-print">
-        <div class="flex items-center justify-between mb-3">
-          <h2 class="text-base font-bold text-navy-900">ตารางสรุปยอดสัตว์น้ำประจำเดือน</h2>
-          <span id="report-lock-badge" class="px-2.5 py-1 rounded-full text-xs font-bold"></span>
-        </div>
-        <table class="w-full text-xs sm:text-sm border-collapse min-w-[640px]">
-          <thead>
-            <tr class="bg-slate-100 text-slate-700 border-y border-slate-200">
-              <th class="py-2.5 px-2 text-left font-bold">รายการ</th>
-              <th class="py-2.5 px-2 text-right font-bold">เดิม (ชนิด/ตัว)</th>
-              <th class="py-2.5 px-2 text-right font-bold">เพิ่ม</th>
-              <th class="py-2.5 px-2 text-right font-bold">ส่งออก</th>
-              <th class="py-2.5 px-2 text-right font-bold">เก็บซาก</th>
-              <th class="py-2.5 px-2 text-right font-bold">ไม่เก็บ</th>
-              <th class="py-2.5 px-2 text-right font-bold text-rose-700">รวมตาย</th>
-              <th class="py-2.5 px-2 text-right font-bold">คงเหลือ (ชนิด/ตัว)</th>
-              <th class="py-2.5 px-2 text-right font-bold">% ตาย</th>
-              <th class="py-2.5 px-2 text-right font-bold">มูลค่า (บาท)</th>
-            </tr>
-          </thead>
-          <tbody id="report-table-body" class="divide-y divide-slate-100 tabular-nums"></tbody>
-        </table>
-      </div>
-
-      <!-- Official Thai Government Memo Preview -->
-      <article id="memo-print-area" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs space-y-4 text-slate-900 leading-relaxed">
-        <div class="text-center border-b border-slate-200 pb-3">
-          <h2 class="text-xl font-bold tracking-wide">บันทึกข้อความ</h2>
-        </div>
-        <div class="text-sm space-y-1">
-          <p><span class="font-bold">ส่วนราชการ</span> กลุ่มพิพิธภัณฑ์สัตว์น้ำ อุทยานวิทยาศาสตร์พระจอมเกล้า ณ หว้ากอ จังหวัดประจวบคีรีขันธ์</p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1 sm:gap-4 items-baseline">
-            <p><span class="font-bold">ที่</span> กพ ......................./<span id="memo-doc-year">2569</span></p>
-            <p><span class="font-bold">วันที่</span> ........ <span id="memo-date-text"></span></p>
+      <!-- SUB-PANEL 3: CARCASS & MORTALITY SUMMARY (รายการซาก & สรุปการตาย - A4 แนวตั้ง) -->
+      <div id="report-panel-carcass" class="hidden space-y-4">
+        <!-- Carcass & Mortality Controls -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-3 no-print">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
+            <div class="inline-flex rounded-xl bg-slate-100 p-1 gap-1">
+              <button type="button" data-mortview="carcass" class="mortview-btn tap-target px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-navy-900 text-white flex items-center gap-1.5 transition">
+                <i data-lucide="table" class="w-4 h-4"></i> ตารางรายการซาก (12 คอลัมน์)
+              </button>
+              <button type="button" data-mortview="summary" class="mortview-btn tap-target px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-1.5 transition">
+                <i data-lucide="bar-chart-3" class="w-4 h-4"></i> สรุปรวมตามชนิด + กราฟ
+              </button>
+            </div>
+            <div id="carcass-numeral-wrap" class="flex flex-wrap items-center gap-2">
+              <button id="btn-toggle-carcass-tenure" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-600 text-white flex items-center gap-1 transition" title="สลับการแสดงคอลัมน์วันรับเข้าและอายุการเลี้ยงก่อนตาย (ปิดเมื่อต้องการแบบฟอร์ม 12 คอลัมน์มาตรฐาน)">
+                <i data-lucide="calendar-clock" class="w-3.5 h-3.5"></i>
+                <span id="carcass-tenure-toggle-label">วันรับเข้า/ระยะเวลาจัดแสดง: แสดง</span>
+              </button>
+              <div class="flex items-center gap-1.5">
+                <span class="text-xs font-semibold text-slate-500">ตัวเลข:</span>
+                <button type="button" data-carcassnum="th" class="carcassnum-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-sky-600 text-white">เลขไทย (๑๒๓)</button>
+                <button type="button" data-carcassnum="ar" class="carcassnum-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600">อารบิก (123)</button>
+              </div>
+            </div>
           </div>
-          <p><span class="font-bold">เรื่อง</span> สรุปรายงานผลการปฏิบัติงานจัดหาและจัดแสดง ประจำเดือน <span id="memo-month-title" class="font-semibold"></span></p>
-          <p class="pt-1"><span class="font-bold">เรียน</span> หัวหน้ากลุ่มพิพิธภัณฑ์สัตว์น้ำ</p>
+
+          <div class="flex flex-wrap items-center justify-between gap-2.5">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 flex-1 min-w-[260px]">
+              <div class="relative sm:col-span-2">
+                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5"></i>
+                <input id="mort-search" type="text" aria-label="ค้นหารายการซากตามชนิดปลา รหัสตู้ อาการ หรือหมายเหตุ" placeholder="ค้นหาชื่อชนิดปลา, รหัสตู้, อาการ, หรือหมายเหตุ..." class="tap-target w-full rounded-xl border border-slate-300 pl-10 pr-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
+              </div>
+              <select id="mort-sort" aria-label="เรียงลำดับสรุปการตาย" class="hidden tap-target rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white font-medium">
+                <option value="qty_desc">เรียง: ตายมากสุดก่อน</option>
+                <option value="value_desc">เรียง: มูลค่าสูงสุดก่อน</option>
+                <option value="days_asc">เรียง: ระยะเวลาจัดแสดงสั้นสุดก่อน</option>
+                <option value="days_desc">เรียง: ระยะเวลาจัดแสดงนานสุดก่อน</option>
+                <option value="name_asc">เรียง: ตามชื่อชนิด (ก-ฮ)</option>
+              </select>
+              <select id="carcass-sort" aria-label="เรียงลำดับตารางรายการซาก" class="tap-target rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white font-medium">
+                <option value="date_asc">เรียงตามวันที่ (เก่าไปใหม่ ตามแบบฟอร์ม)</option>
+                <option value="date_desc">เรียงตามวันที่ (ใหม่ไปเก่า)</option>
+                <option value="days_asc">เรียง: ระยะเวลาจัดแสดงสั้นสุดก่อน</option>
+                <option value="days_desc">เรียง: ระยะเวลาจัดแสดงนานสุดก่อน</option>
+                <option value="tank_asc">เรียง: ตามรหัสตู้</option>
+                <option value="species_asc">เรียง: ตามชื่อชนิด (ก-ฮ)</option>
+              </select>
+            </div>
+
+            <!-- Action Buttons: Carcass 12-Col Mode -->
+            <div id="carcass-actions-bar" class="flex flex-wrap items-center gap-2">
+              <button id="btn-export-carcass-xls" type="button" class="tap-target btn-press px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs flex items-center gap-1.5 transition">
+                <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Excel เฉพาะซาก (.xls)
+              </button>
+              <button id="btn-export-carcass-csv" type="button" class="tap-target btn-press px-3 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-xs flex items-center gap-1.5 transition">
+                <i data-lucide="download" class="w-4 h-4"></i> ส่งออก CSV
+              </button>
+              <button id="btn-copy-carcass-table" type="button" class="tap-target btn-press px-3 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-semibold text-xs flex items-center gap-1.5 transition">
+                <i data-lucide="copy" class="w-4 h-4"></i> คัดลอกตาราง
+              </button>
+              <button id="btn-print-carcass" type="button" class="tap-target btn-press px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs flex items-center gap-1.5 transition">
+                <i data-lucide="printer" class="w-4 h-4"></i> พิมพ์หน้านี้ (A4)
+              </button>
+            </div>
+
+            <!-- Action Buttons: Summary Mode -->
+            <div id="mort-summary-actions-bar" class="hidden flex flex-wrap items-center gap-2">
+              <button id="btn-copy-mort-table" type="button" class="tap-target btn-press px-3 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-semibold text-xs flex items-center gap-1.5 transition">
+                <i data-lucide="copy" class="w-4 h-4"></i> คัดลอกตาราง
+              </button>
+              <button id="btn-export-mort-csv" type="button" class="tap-target btn-press px-3 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-xs flex items-center gap-1.5 transition">
+                <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> ส่งออก CSV
+              </button>
+              <button id="btn-print-mort" type="button" class="tap-target btn-press px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs flex items-center gap-1.5 transition">
+                <i data-lucide="printer" class="w-4 h-4"></i> พิมพ์สรุปการตาย (A4)
+              </button>
+            </div>
+          </div>
         </div>
-        <p class="text-sm indent-8">
-          ตามที่มอบหมายให้งานจัดหาและจัดแสดง กลุ่มพิพิธภัณฑ์สัตว์น้ำ ปฏิบัติหน้าที่ดูแล รักษาและอนุบาลสัตว์น้ำในตู้จัดแสดง ตู้อนุบาล ตลอดจนจัดเก็บซากสัตว์น้ำที่ตายและส่งทำลายนั้น งานจัดหาและจัดแสดง ได้จัดทำประวัติสัตว์น้ำที่มีอยู่ในตู้แสดงทั้งหมด เพื่อรายงานผลการปฏิบัติงานดังกล่าว และนำไปใช้เป็นข้อมูลในการวางแผนการจัดหาและจัดแสดงต่อไป โดยมีรายละเอียดดังนี้
-        </p>
-        <div class="overflow-x-auto my-3">
-          <table class="w-full text-xs sm:text-sm border-collapse border border-slate-800 tabular-nums">
-            <thead>
-              <tr class="bg-slate-200/80 text-slate-900">
-                <th rowspan="2" class="border border-slate-800 px-1.5 py-1.5 text-center font-bold w-10">ที่</th>
-                <th rowspan="2" class="border border-slate-800 px-2 py-1.5 text-center font-bold min-w-[160px]">รายการ</th>
-                <th colspan="2" class="border border-slate-800 px-1.5 py-1 text-center font-bold">จำนวนเดิม</th>
-                <th class="border border-slate-800 px-1.5 py-1 text-center font-bold">เพิ่ม</th>
-                <th class="border border-slate-800 px-1.5 py-1 text-center font-bold">ส่งออก</th>
-                <th class="border border-slate-800 px-1.5 py-1 text-center font-bold">เก็บซาก</th>
-                <th class="border border-slate-800 px-1.5 py-1 text-center font-bold">ไม่เก็บซาก</th>
-                <th class="border border-slate-800 px-1.5 py-1 text-center font-bold">รวมตาย</th>
-                <th colspan="2" class="border border-slate-800 px-1.5 py-1 text-center font-bold">คงเหลือ</th>
-                <th rowspan="2" class="border border-slate-800 px-1.5 py-1.5 text-center font-bold leading-tight">ร้อยละ<br><span class="text-[10px] font-normal">(การตายของจำนวนสัตว์น้ำ)</span></th>
-              </tr>
-              <tr class="bg-slate-200/80 text-slate-900">
-                <th class="border border-slate-800 px-1.5 py-1 text-center font-semibold">ชนิด</th>
-                <th class="border border-slate-800 px-1.5 py-1 text-center font-semibold">(ตัว)</th>
-                <th class="border border-slate-800 px-1.5 py-1 text-center font-semibold">(ตัว)</th>
-                <th class="border border-slate-800 px-1.5 py-1 text-center font-semibold">(ตัว)</th>
-                <th class="border border-slate-800 px-1.5 py-1 text-center font-semibold">(ตัว)</th>
-                <th class="border border-slate-800 px-1.5 py-1 text-center font-semibold">(ตัว)</th>
-                <th class="border border-slate-800 px-1.5 py-1 text-center font-semibold">(ตัว)</th>
-                <th class="border border-slate-800 px-1.5 py-1 text-center font-semibold">ชนิด</th>
-                <th class="border border-slate-800 px-1.5 py-1 text-center font-semibold">(ตัว)</th>
-              </tr>
-            </thead>
-            <tbody id="memo-official-table-body"></tbody>
-          </table>
-          <div id="memo-price-summary" class="mt-2 max-w-md mx-auto text-xs sm:text-sm space-y-1 tabular-nums"></div>
+
+        <div id="report-print-carcass" class="space-y-4">
+          <!-- VIEW A: OFFICIAL 12-COLUMN CARCASS INSPECTION TABLE -->
+          <div id="carcass-table-print-area" class="card-surface rounded-2xl p-4 sm:p-6 space-y-4">
+            <div class="text-center space-y-1">
+              <h2 class="text-base sm:text-lg font-bold text-navy-900">
+                รายการซากสัตว์น้ำกลุ่มพิพิธภัณฑ์สัตว์น้ำ ประจำเดือน <span id="carcass-period-title" class="text-sky-700"></span>
+              </h2>
+              <p id="carcass-filter-subtitle" class="text-xs text-slate-500 no-print"></p>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table id="carcass-official-table" class="w-full text-xs border-collapse border border-slate-400 min-w-[920px]">
+                <thead id="carcass-table-head">
+                  <tr class="bg-slate-100 text-slate-900 text-center">
+                    <th class="border border-slate-400 py-2 px-1.5 font-bold whitespace-nowrap">วัน/เดือน/ปี</th>
+                    <th class="border border-slate-400 py-2 px-1.5 font-bold whitespace-nowrap">ตู้</th>
+                    <th class="border border-slate-400 py-2 px-2 font-bold text-left">ชนิดซากสัตว์น้ำ</th>
+                    <th class="carcass-tenure-col border border-slate-400 py-2 px-1.5 font-bold whitespace-nowrap bg-sky-50 text-sky-900">วันรับเข้า</th>
+                    <th class="carcass-tenure-col border border-slate-400 py-2 px-1.5 font-bold whitespace-nowrap bg-sky-50 text-sky-900">ระยะเวลาที่จัดแสดง<br/>(วัน)</th>
+                    <th class="border border-slate-400 py-2 px-2 font-bold">อาการที่พบ</th>
+                    <th class="border border-slate-400 py-2 px-1.5 font-bold">เก็บซาก<br/>(ตัว)</th>
+                    <th class="border border-slate-400 py-2 px-1.5 font-bold">ไม่เก็บซาก<br/>(ตัว)</th>
+                    <th class="border border-slate-400 py-2 px-1.5 font-bold">รวม<br/>(ตัว)</th>
+                    <th class="border border-slate-400 py-2 px-1.5 font-bold">ขนาด<br/>(ซม.)</th>
+                    <th class="border border-slate-400 py-2 px-1.5 font-bold">น้ำหนัก<br/>(กรัม)</th>
+                    <th class="border border-slate-400 py-2 px-1.5 font-bold">ราคา/หน่วย<br/>(บาท)</th>
+                    <th class="border border-slate-400 py-2 px-1.5 font-bold">ราคารวม<br/>(บาท)</th>
+                    <th class="border border-slate-400 py-2 px-2 font-bold">หมายเหตุ</th>
+                  </tr>
+                </thead>
+                <tbody id="carcass-table-body" class="tabular-nums"></tbody>
+                <tfoot id="carcass-table-foot" class="bg-slate-50 font-bold text-slate-900 tabular-nums"></tfoot>
+              </table>
+              <div id="carcass-empty-state" class="hidden py-8 text-center space-y-2.5">
+                <p class="text-sm font-semibold text-slate-600">ไม่มีรายการซากสัตว์น้ำในเดือน/เงื่อนไขที่เลือก</p>
+                <div id="carcass-empty-jump" class="no-print"></div>
+              </div>
+            </div>
+
+            <!-- 4-Line Summary -->
+            <div id="carcass-footer-block" class="pt-2 space-y-3 print-break-avoid">
+              <div class="space-y-1.5 text-xs sm:text-sm text-slate-900 max-w-md">
+                <div class="font-bold">สรุปซากสัตว์น้ำประจำเดือน <span id="carcass-sum-month"></span></div>
+                <div class="grid grid-cols-12 gap-1">
+                  <span class="col-span-5" id="carcass-sum-l1-label">๑. สัตว์น้ำตายทั้งหมด</span>
+                  <span class="col-span-3 text-right font-bold tabular-nums" id="carcass-sum-species"></span>
+                  <span class="col-span-4 text-right font-bold tabular-nums" id="carcass-sum-total-qty"></span>
+                </div>
+                <div class="grid grid-cols-12 gap-1">
+                  <span class="col-span-8" id="carcass-sum-l2-label">๒. เก็บซาก</span>
+                  <span class="col-span-4 text-right font-bold tabular-nums" id="carcass-sum-kept"></span>
+                </div>
+                <div class="grid grid-cols-12 gap-1">
+                  <span class="col-span-8" id="carcass-sum-l3-label">๓. ไม่เก็บซาก</span>
+                  <span class="col-span-4 text-right font-bold tabular-nums" id="carcass-sum-unkept"></span>
+                </div>
+                <div class="grid grid-cols-12 gap-1">
+                  <span class="col-span-5" id="carcass-sum-l4-label">๔. รวมมูลค่าซากสัตว์น้ำ</span>
+                  <span class="col-span-7 text-right font-bold tabular-nums" id="carcass-sum-value"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- VIEW B: Printable Mortality Summary Report (สรุปรวมตามชนิด + กราฟ) -->
+          <div id="mortality-print-area" class="hidden space-y-4">
+            <div class="card-surface print-card rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-base sm:text-lg font-bold text-navy-900">
+                  สรุปรายชื่อสัตว์น้ำที่ตาย ประจำเดือน <span id="mort-period-title" class="text-sky-700"></span>
+                </h2>
+                <p class="text-xs text-slate-500 mt-0.5">
+                  กลุ่มพิพิธภัณฑ์สัตว์น้ำ อุทยานวิทยาศาสตร์พระจอมเกล้า ณ หว้ากอ • ประเภท: <span id="mort-filter-subtitle" class="font-semibold text-slate-700">ทั้งหมด</span>
+                </p>
+              </div>
+              <span id="mort-tank-count-pill" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200 tabular-nums">พบ 0 ตู้</span>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 print-break-avoid">
+              <div class="card-surface print-card rounded-2xl p-3 sm:p-4 border-l-4 border-l-navy-900">
+                <div class="text-xs text-slate-600 font-semibold">ชนิดที่ตาย</div>
+                <div id="mort-kpi-species" class="text-lg sm:text-2xl font-bold text-navy-900 mt-1 tabular-nums">0 ชนิด</div>
+                <div id="mort-kpi-species-sub" class="text-[11px] sm:text-xs text-slate-500 mt-0.5 tabular-nums">น้ำจืด 0 • น้ำเค็ม 0</div>
+              </div>
+              <div class="card-surface print-card rounded-2xl p-3 sm:p-4 border-l-4 border-l-rose-600">
+                <div class="text-xs text-slate-600 font-semibold">จำนวนที่ตายรวม</div>
+                <div id="mort-kpi-qty" class="text-lg sm:text-2xl font-bold text-rose-700 mt-1 tabular-nums">0 ตัว</div>
+                <div id="mort-kpi-qty-sub" class="text-[11px] sm:text-xs text-slate-500 mt-0.5 tabular-nums">เก็บซาก 0 • ไม่เก็บ 0</div>
+              </div>
+              <div class="card-surface print-card rounded-2xl p-3 sm:p-4 border-l-4 border-l-amber-500">
+                <div class="text-xs text-slate-600 font-semibold">มูลค่าความเสียหายรวม</div>
+                <div id="mort-kpi-value" class="text-lg sm:text-2xl font-bold text-amber-700 mt-1 tabular-nums">0 บาท</div>
+                <div id="mort-kpi-value-sub" class="text-[11px] sm:text-xs text-slate-500 mt-0.5 tabular-nums">ตามต้นทุนล็อต FIFO</div>
+              </div>
+              <div class="card-surface print-card rounded-2xl p-3 sm:p-4 border-l-4 border-l-sky-600">
+                <div class="text-xs text-slate-600 font-semibold">ระยะเวลาที่จัดแสดงเฉลี่ย</div>
+                <div id="mort-kpi-avg-days" class="text-lg sm:text-2xl font-bold text-sky-700 mt-1 tabular-nums">-</div>
+                <div id="mort-kpi-avg-days-sub" class="text-[11px] sm:text-xs text-slate-500 mt-0.5 tabular-nums">สั้นสุด - • นานสุด -</div>
+              </div>
+            </div>
+
+            <div class="card-surface print-card rounded-2xl p-4 sm:p-5 overflow-x-auto">
+              <table class="w-full text-xs sm:text-sm border-collapse min-w-[740px]">
+                <thead>
+                  <tr class="bg-slate-100 text-slate-700 border-y border-slate-200">
+                    <th class="py-2.5 px-2 text-center font-bold w-12">ที่</th>
+                    <th class="py-2.5 px-2 text-left font-bold">ชื่อชนิดสัตว์น้ำ</th>
+                    <th class="py-2.5 px-2 text-left font-bold">ตู้ที่ตาย</th>
+                    <th class="py-2.5 px-2 text-left font-bold text-sky-800 whitespace-nowrap">วันรับเข้า</th>
+                    <th class="py-2.5 px-2 text-center font-bold text-sky-800 whitespace-nowrap">ระยะเวลาที่จัดแสดง</th>
+                    <th class="py-2.5 px-2 text-right font-bold text-rose-700 w-24">จำนวน (ตัว)</th>
+                    <th class="py-2.5 px-2 text-right font-bold w-28">มูลค่า (บาท)</th>
+                  </tr>
+                </thead>
+                <tbody id="mort-table-body" class="divide-y divide-slate-100 tabular-nums"></tbody>
+                <tfoot id="mort-table-foot" class="border-t-2 border-slate-300 bg-sky-50/70 font-bold text-navy-900 tabular-nums"></tfoot>
+              </table>
+              <div id="mort-empty-state" class="hidden py-8 text-center space-y-2.5">
+                <p class="text-sm font-semibold text-slate-600">ไม่มีรายการสัตว์น้ำตายในเดือน/เงื่อนไขที่เลือก</p>
+                <div id="mort-empty-jump" class="no-print"></div>
+              </div>
+            </div>
+
+            <div id="mort-charts-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <div class="card-surface print-card print-break-avoid rounded-2xl p-4 sm:p-5 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="text-sm font-bold text-navy-900">อันดับชนิดสัตว์น้ำที่ตายมากที่สุด (10 อันดับ)</h3>
+                  <span class="text-[11px] text-slate-500">ตัว / บาท</span>
+                </div>
+                <div id="mort-water-share" class="space-y-1.5"></div>
+                <div id="mort-chart-species" class="space-y-2 pt-1"></div>
+              </div>
+              <div class="card-surface print-card print-break-avoid rounded-2xl p-4 sm:p-5 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="text-sm font-bold text-navy-900">จำนวนสัตว์น้ำที่ตายแยกตามตู้จัดแสดง (10 อันดับ)</h3>
+                  <span class="text-[11px] text-slate-500">ตัว / จำนวนชนิด</span>
+                </div>
+                <div id="mort-chart-tanks" class="space-y-2"></div>
+              </div>
+            </div>
+          </div>
         </div>
-        <p id="memo-comparison-para" class="text-sm indent-8"></p>
-        <p class="text-sm indent-8">
-          ในการนี้ งานจัดหาและจัดแสดง ได้เก็บซากสัตว์น้ำที่ตายไว้ในตู้แช่ห้องเตรียมอาหาร เพื่อรอทำลายซากต่อไป
-        </p>
-        <p class="text-sm indent-8 pt-1">จึงเรียนมาเพื่อโปรดพิจารณา</p>
-        <div class="pt-6 text-center text-sm space-y-0.5 max-w-xs ml-auto">
-          <p>(<span id="memo-signer-name">-</span>)</p>
-          <p>พนักงานราชการ</p>
-          <p>ตำแหน่ง <span id="memo-signer-pos">-</span></p>
-        </div>
-      </article>
+      </div>
     </section>
 
     <footer class="pt-2 pb-4 text-center text-xs text-slate-400 no-print">
@@ -2091,19 +2406,15 @@ html[data-theme="dark"] .waka-pill-btn:hover,
     </div>
   </div>
 
-  <!-- Mobile Bottom Navigation (6 items) -->
+  <!-- Mobile Bottom Navigation (5 items) -->
   <div id="wakaMoreMenu" class="waka-more-menu no-print" hidden>
     <button type="button" data-tab="logs" class="mnav-btn waka-pill-btn">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg>
       <span>ประวัติ</span>
     </button>
-    <button type="button" data-tab="mortality" class="mnav-btn waka-pill-btn">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
-      <span>สรุปตาย</span>
-    </button>
     <button type="button" data-tab="report" class="mnav-btn waka-pill-btn">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
-      <span>รายงาน</span>
+      <span>สรุปรายเดือน</span>
     </button>
   </div>
   <nav class="md:hidden waka-pill-nav no-print" aria-label="เมนูหลักมือถือ">
@@ -3499,6 +3810,8 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       selectedSymptom: '',
       invFilter: 'ALL',
       logType: 'mortality',
+      reportSubTab: 'memo',
+      moveThaiNum: false,
       mortView: 'carcass',
       mortFilter: 'ALL',
       mortSort: 'qty_desc',
@@ -3853,7 +4166,14 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       clearPendingDeepLink_();
 
       if (dl.tab === 'mortality_summary' || dl.tab === 'mortality') {
-        ui.activeTab = 'mortality';
+        ui.activeTab = 'report';
+        ui.reportSubTab = 'carcass';
+        renderAll();
+        return;
+      }
+      if (dl.tab === 'report' || dl.tab === 'movement') {
+        ui.activeTab = 'report';
+        ui.reportSubTab = dl.tab === 'movement' ? 'movement' : 'memo';
         renderAll();
         return;
       }
@@ -4251,7 +4571,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         ).join('');
         logSel.value = Array.from(logSel.options).some(o => o.value === prev) ? prev : 'ALL';
       }
-      ['report-month-select', 'mort-month-select'].forEach(id => {
+      ['report-month-select'].forEach(id => {
         const sel = document.getElementById(id);
         if (!sel) return;
         const prev = sel.value;
@@ -4275,7 +4595,10 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       if (ui.activeTab === 'transfers') renderTransfersTab();
       if (ui.activeTab === 'tanks') renderTanksTab();
       if (ui.activeTab === 'logs') renderLogsTab();
-      if (ui.activeTab === 'mortality') renderMortalityTab();
+      if (ui.activeTab === 'mortality') {
+        ui.activeTab = 'report';
+        ui.reportSubTab = 'carcass';
+      }
       if (ui.activeTab === 'report') renderReportTab();
       if (window.lucide) lucide.createIcons();
     }
@@ -4351,7 +4674,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       if (_moreMenu) _moreMenu.setAttribute('hidden', '');
       if (_moreBtn) {
         _moreBtn.setAttribute('aria-expanded', 'false');
-        _moreBtn.classList.toggle('active', ['logs', 'mortality', 'report'].includes(ui.activeTab));
+        _moreBtn.classList.toggle('active', ['logs', 'report'].includes(ui.activeTab));
       }
     }
 
@@ -6309,7 +6632,912 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       showToast(`ส่งออกไฟล์ Excel รายการซากสัตว์น้ำ ${toThaiMonthLabel(data.ym)} แล้ว`);
     }
 
-    function renderMortalityTab() {
+    const GARUDA_DATA_URI = 'data:image/png;base64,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';
+
+    function fmtMoveDigits(val) {
+      const s = String(val == null ? '' : val);
+      return ui.moveThaiNum ? toThaiDigits(s) : s;
+    }
+
+    function getMovementWaterType(m, tankId) {
+      const sp = getSpecies(m.species_id);
+      if (sp && sp.water_type) return sp.water_type;
+      const t = getTank(tankId || m.to_tank_id || m.from_tank_id);
+      return (t && t.water_type && t.water_type !== 'ทั้งหมด') ? t.water_type : 'น้ำเค็ม';
+    }
+
+    function resolveMovementUnitAndTotal(m) {
+      const qty = Number(m.qty || 0);
+      const isPerKg = m.pricing_unit === 'PER_KG';
+      let unitCost = Number(m.unit_cost || 0);
+      let carriedTotal = 0;
+      if (Array.isArray(m.carried_lots) && m.carried_lots.length > 0) {
+        carriedTotal = m.carried_lots.reduce((s, b) => {
+          const c = Number(b.cost || 0);
+          if (c > 0) return s + c;
+          if (b.pricing_unit !== 'PER_KG' && Number(b.unit_cost || 0) > 0) {
+            return s + (Number(b.qty_deducted || 0) * Number(b.unit_cost || 0));
+          }
+          return s;
+        }, 0);
+        if (!unitCost && m.carried_lots[0]) unitCost = Number(m.carried_lots[0].unit_cost || 0);
+      }
+      const totalPrice = carriedTotal > 0
+        ? Math.round(carriedTotal * 100) / 100
+        : (!isPerKg && unitCost > 0 ? Math.round(qty * unitCost * 100) / 100 : 0);
+      return { unitCost, totalPrice, isPerKg };
+    }
+
+    function computeMovementReportRows(ym, waterFilter, searchQuery) {
+      const q = String(searchQuery || '').trim().toLowerCase();
+      const rows = [];
+
+      const pushRow = (m, rowTankId, colKey, noteText, subOrder) => {
+        const wt = getMovementWaterType(m, rowTankId);
+        if (waterFilter && waterFilter !== 'ALL' && wt !== waterFilter) return;
+        const spName = m.species_name_snapshot || (getSpecies(m.species_id) ? getSpecies(m.species_id).species_name_th : m.species_id) || '-';
+        const cleanNote = String(noteText || '').split(' | LOTS:')[0].trim();
+        if (q) {
+          const hay = [
+            spName, m.species_id, rowTankId, m.from_tank_id, m.to_tank_id,
+            m.category, cleanNote, m.direction
+          ].map(x => String(x || '').toLowerCase()).join(' ');
+          if (!hay.includes(q)) return;
+        }
+        const qty = Number(m.qty || 0);
+        const { unitCost, totalPrice, isPerKg } = resolveMovementUnitAndTotal(m);
+        const cols = {
+          in_buy: 0, in_procure: 0, in_donate: 0, in_nursery: 0, in_display: 0, in_breed: 0,
+          out_nursery: 0, out_display: 0, out_treat: 0, out_breed: 0,
+          health_out: 0, health_return: 0
+        };
+        if (Object.prototype.hasOwnProperty.call(cols, colKey)) cols[colKey] = qty;
+        rows.push({
+          move_id: m.move_id || '',
+          subOrder: subOrder || 0,
+          move_date: String(m.move_date || ''),
+          date_th: fmtThaiDate(m.move_date),
+          tank_id: String(rowTankId || '-'),
+          species_id: String(m.species_id || ''),
+          species_name: spName,
+          water_type: wt,
+          ...cols,
+          total_qty: qty,
+          unit_cost: unitCost,
+          is_per_kg: isPerKg,
+          total_price: totalPrice,
+          note: cleanNote
+        });
+      };
+
+      state.movementLogs.forEach(m => {
+        if (!String(m.move_date || '').startsWith(ym)) return;
+        if (m.transfer_status === 'REJECTED') return;
+        const dir = m.direction;
+        const cat = String(m.category || '').trim();
+        const rawNote = String(m.note || '').split(' | LOTS:')[0].trim();
+
+        if (dir === 'TRANSFER') {
+          if (m.transfer_status !== 'COMPLETED') return;
+          pushRow(m, m.to_tank_id, 'in_display', rawNote || `รับย้ายจาก ${m.from_tank_id || '-'}`, 1);
+          pushRow(m, m.from_tank_id, 'out_display', rawNote || `ย้ายไป ${m.to_tank_id || '-'}`, 2);
+          return;
+        }
+        if (dir === 'IN') {
+          let colKey = 'in_procure';
+          let noteText = rawNote;
+          if (cat === 'จัดซื้อ') colKey = 'in_buy';
+          else if (cat === 'จัดหา') colKey = 'in_procure';
+          else if (cat === 'เคลมประกัน') {
+            colKey = 'in_procure';
+            if (!noteText.includes('เคลม')) noteText = noteText ? `เคลมประกัน • ${noteText}` : 'เคลมประกัน';
+          } else if (cat === 'บริจาค') colKey = 'in_donate';
+          else if (cat === 'ตู้อนุบาล') colKey = 'in_nursery';
+          else if (cat === 'ตู้จัดแสดง') colKey = 'in_display';
+          else if (cat === 'เพาะเลี้ยง') colKey = 'in_breed';
+          pushRow(m, m.to_tank_id || m.from_tank_id, colKey, noteText, 0);
+          return;
+        }
+        if (dir === 'OUT') {
+          let colKey = 'out_display';
+          if (cat === 'ตู้อนุบาล') colKey = 'out_nursery';
+          else if (cat === 'ตู้จัดแสดง') colKey = 'out_display';
+          else if (cat === 'รักษา') colKey = 'out_treat';
+          else if (cat === 'เพาะเลี้ยง') colKey = 'out_breed';
+          pushRow(m, m.from_tank_id, colKey, rawNote, 0);
+          return;
+        }
+        if (dir === 'HEALTH_OUT') {
+          pushRow(m, m.from_tank_id, 'health_out', rawNote || 'ส่งงานสุขภาพ', 0);
+          return;
+        }
+        if (dir === 'HEALTH_RETURN') {
+          pushRow(m, m.to_tank_id, 'health_return', rawNote || 'รับคืนจากงานสุขภาพ', 0);
+        }
+      });
+
+      rows.sort((a, b) => a.move_date.localeCompare(b.move_date) || a.move_id.localeCompare(b.move_id) || (a.subOrder - b.subOrder));
+
+      const speciesSet = new Set(rows.map(r => r.species_id || r.species_name));
+      const totals = {
+        speciesCount: speciesSet.size,
+        in_buy: 0, in_procure: 0, in_donate: 0, in_nursery: 0, in_display: 0, in_breed: 0,
+        out_nursery: 0, out_display: 0, out_treat: 0, out_breed: 0,
+        health_out: 0, health_return: 0,
+        total_qty: 0, total_price: 0
+      };
+      const numKeys = ['in_buy','in_procure','in_donate','in_nursery','in_display','in_breed','out_nursery','out_display','out_treat','out_breed','health_out','health_return','total_qty'];
+      rows.forEach(r => {
+        numKeys.forEach(k => { totals[k] += Number(r[k] || 0); });
+        totals.total_price += Number(r.total_price || 0);
+      });
+      totals.total_price = Math.round(totals.total_price * 100) / 100;
+
+      return { ym, rows, totals };
+    }
+
+    function renderMovementTable(ym, q) {
+      document.querySelectorAll('.movenum-btn').forEach(b => {
+        const active = (b.dataset.movenum === 'th') === ui.moveThaiNum;
+        b.className = `movenum-btn px-2.5 py-1 rounded-lg text-xs font-semibold ${active ? 'bg-sky-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}`;
+      });
+
+      const dFmt = v => fmtMoveDigits(v);
+      const data = computeMovementReportRows(ym, ui.mortFilter, q);
+      const mLabel = dFmt(toThaiMonthLabel(ym));
+      document.getElementById('move-period-title').textContent = mLabel;
+      document.getElementById('move-filter-subtitle').textContent = `ประเภท: ${ui.mortFilter === 'ALL' ? 'ทั้งหมด (น้ำจืด + น้ำเค็ม)' : ui.mortFilter} • ทั้งหมด ${fmtNum(data.rows.length)} รายการ`;
+
+      const tbody = document.getElementById('movement-table-body');
+      const tfoot = document.getElementById('movement-table-foot');
+      const emptyEl = document.getElementById('movement-empty-state');
+      const jumpEl = document.getElementById('movement-empty-jump');
+      const footerBlock = document.getElementById('movement-footer-block');
+
+      if (data.rows.length === 0) {
+        tbody.innerHTML = '';
+        tfoot.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+        footerBlock.classList.add('hidden');
+        const countsByMonth = {};
+        state.movementLogs.forEach(m => {
+          if (m.transfer_status === 'REJECTED') return;
+          if (m.direction === 'TRANSFER' && m.transfer_status !== 'COMPLETED') return;
+          const mYm = String(m.move_date || '').slice(0, 7);
+          if (mYm && mYm !== ym) countsByMonth[mYm] = (countsByMonth[mYm] || 0) + Number(m.qty || 0);
+        });
+        const altMonth = Object.keys(countsByMonth).sort((a, b) => b.localeCompare(a))[0];
+        if (altMonth && !q && ui.mortFilter === 'ALL') {
+          jumpEl.innerHTML = `<button type="button" data-move-jump-month="${escapeHtml(altMonth)}" class="tap-target px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold">ดูข้อมูลเดือน ${escapeHtml(toThaiMonthLabel(altMonth))} (${fmtNum(countsByMonth[altMonth])} ตัว)</button>`;
+        } else {
+          jumpEl.innerHTML = '';
+        }
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      footerBlock.classList.remove('hidden');
+
+      const qtyCell = v => v > 0 ? escapeHtml(dFmt(fmtNum(v))) : '';
+      tbody.innerHTML = data.rows.map(r => `
+        <tr class="hover:bg-slate-50/80">
+          <td class="border border-slate-800 py-1 px-1.5 text-center whitespace-nowrap">${escapeHtml(dFmt(r.date_th))}</td>
+          <td class="border border-slate-800 py-1 px-1.5 text-center whitespace-nowrap font-medium">${escapeHtml(dFmt(r.tank_id))}</td>
+          <td class="border border-slate-800 py-1 px-2 text-left text-slate-900">${escapeHtml(r.species_name)}</td>
+          <td class="border border-slate-800 py-1 px-1 text-center">${qtyCell(r.in_buy)}</td>
+          <td class="border border-slate-800 py-1 px-1 text-center">${qtyCell(r.in_procure)}</td>
+          <td class="border border-slate-800 py-1 px-1 text-center">${qtyCell(r.in_donate)}</td>
+          <td class="border border-slate-800 py-1 px-1 text-center">${qtyCell(r.in_nursery)}</td>
+          <td class="border border-slate-800 py-1 px-1 text-center">${qtyCell(r.in_display)}</td>
+          <td class="border border-slate-800 py-1 px-1 text-center">${qtyCell(r.in_breed)}</td>
+          <td class="border border-slate-800 py-1 px-1 text-center">${qtyCell(r.out_nursery)}</td>
+          <td class="border border-slate-800 py-1 px-1 text-center">${qtyCell(r.out_display)}</td>
+          <td class="border border-slate-800 py-1 px-1 text-center">${qtyCell(r.out_treat)}</td>
+          <td class="border border-slate-800 py-1 px-1 text-center">${qtyCell(r.out_breed)}</td>
+          <td class="border border-slate-800 py-1 px-1 text-center">${qtyCell(r.health_out)}</td>
+          <td class="border border-slate-800 py-1 px-1 text-center">${qtyCell(r.health_return)}</td>
+          <td class="border border-slate-800 py-1 px-1.5 text-center font-semibold">${escapeHtml(dFmt(fmtNum(r.total_qty)))}</td>
+          <td class="border border-slate-800 py-1 px-1.5 text-right">${r.unit_cost > 0 ? escapeHtml(dFmt(fmtMoney(r.unit_cost)) + (r.is_per_kg ? '/กก.' : '')) : ''}</td>
+          <td class="border border-slate-800 py-1 px-1.5 text-right">${r.total_price > 0 ? escapeHtml(dFmt(fmtMoney(r.total_price))) : ''}</td>
+          <td class="border border-slate-800 py-1 px-2 text-left text-slate-700">${escapeHtml(r.note)}</td>
+        </tr>`).join('');
+
+      const t = data.totals;
+      tfoot.innerHTML = `
+        <tr>
+          <td colspan="2" class="border border-slate-800 py-1.5 px-2 text-center">รวม</td>
+          <td class="border border-slate-800 py-1.5 px-2 text-center">${escapeHtml(dFmt(fmtNum(t.speciesCount)))} ชนิด</td>
+          <td class="border border-slate-800 py-1.5 px-1 text-center">${qtyCell(t.in_buy)}</td>
+          <td class="border border-slate-800 py-1.5 px-1 text-center">${qtyCell(t.in_procure)}</td>
+          <td class="border border-slate-800 py-1.5 px-1 text-center">${qtyCell(t.in_donate)}</td>
+          <td class="border border-slate-800 py-1.5 px-1 text-center">${qtyCell(t.in_nursery)}</td>
+          <td class="border border-slate-800 py-1.5 px-1 text-center">${qtyCell(t.in_display)}</td>
+          <td class="border border-slate-800 py-1.5 px-1 text-center">${qtyCell(t.in_breed)}</td>
+          <td class="border border-slate-800 py-1.5 px-1 text-center">${qtyCell(t.out_nursery)}</td>
+          <td class="border border-slate-800 py-1.5 px-1 text-center">${qtyCell(t.out_display)}</td>
+          <td class="border border-slate-800 py-1.5 px-1 text-center">${qtyCell(t.out_treat)}</td>
+          <td class="border border-slate-800 py-1.5 px-1 text-center">${qtyCell(t.out_breed)}</td>
+          <td class="border border-slate-800 py-1.5 px-1 text-center">${qtyCell(t.health_out)}</td>
+          <td class="border border-slate-800 py-1.5 px-1 text-center">${qtyCell(t.health_return)}</td>
+          <td class="border border-slate-800 py-1.5 px-1.5 text-center">${escapeHtml(dFmt(fmtNum(t.total_qty)))}</td>
+          <td class="border border-slate-800 py-1.5 px-1.5"></td>
+          <td class="border border-slate-800 py-1.5 px-1.5 text-right">${t.total_price > 0 ? escapeHtml(dFmt(fmtMoney(t.total_price))) : ''}</td>
+          <td class="border border-slate-800 py-1.5 px-2"></td>
+        </tr>`;
+
+      document.getElementById('move-sum-species').textContent = dFmt(fmtNum(t.speciesCount));
+      document.getElementById('move-sum-total').textContent = dFmt(fmtNum(t.total_qty));
+      document.getElementById('move-in-buy').textContent = dFmt(fmtNum(t.in_buy));
+      document.getElementById('move-in-procure').textContent = dFmt(fmtNum(t.in_procure));
+      document.getElementById('move-in-donate').textContent = dFmt(fmtNum(t.in_donate));
+      document.getElementById('move-in-nursery').textContent = dFmt(fmtNum(t.in_nursery));
+      document.getElementById('move-in-display').textContent = dFmt(fmtNum(t.in_display));
+      document.getElementById('move-in-breed').textContent = dFmt(fmtNum(t.in_breed));
+      document.getElementById('move-out-nursery').textContent = dFmt(fmtNum(t.out_nursery));
+      document.getElementById('move-out-display').textContent = dFmt(fmtNum(t.out_display));
+      document.getElementById('move-out-treat').textContent = dFmt(fmtNum(t.out_treat));
+      document.getElementById('move-out-breed').textContent = dFmt(fmtNum(t.out_breed));
+
+      const healthSumEl = document.getElementById('move-health-summary');
+      if (t.health_out > 0 || t.health_return > 0) {
+        healthSumEl.classList.remove('hidden');
+        healthSumEl.textContent = `งานสุขภาพ: ส่งรักษา ${dFmt(fmtNum(t.health_out))} ตัว • รับคืน ${dFmt(fmtNum(t.health_return))} ตัว`;
+      } else {
+        healthSumEl.classList.add('hidden');
+        healthSumEl.textContent = '';
+      }
+    }
+
+    function buildMovementTsv(data) {
+      const dFmt = v => fmtMoveDigits(v);
+      const mLabel = dFmt(toThaiMonthLabel(data.ym));
+      const title = `รายการสัตว์น้ำรับเข้า - ย้ายออก ภายในตู้จัดแสดง ประจำเดือน ${mLabel}`;
+      const header = [
+        'วัน/เดือน/ปี', 'ตู้จัดแสดง/ตู้อนุบาล', 'ชนิดสัตว์น้ำ',
+        'รับเข้า:จัดซื้อ', 'รับเข้า:จัดหา', 'รับเข้า:บริจาค', 'รับเข้า:ตู้อนุบาล', 'รับเข้า:ตู้จัดแสดง', 'รับเข้า:เพาะเลี้ยง',
+        'ย้ายออก:ตู้อนุบาล', 'ย้ายออก:ตู้จัดแสดง', 'ย้ายออก:รักษา', 'ย้ายออก:เพาะเลี้ยง',
+        'งานสุขภาพ:ส่ง', 'งานสุขภาพ:รับคืน',
+        'รวม', 'ราคา/หน่วย (บาท)', 'ราคา (บาท)', 'หมายเหตุ'
+      ].join('\t');
+      const vCell = v => v > 0 ? dFmt(v) : '';
+      const body = data.rows.map(r => [
+        dFmt(r.date_th), dFmt(r.tank_id), r.species_name,
+        vCell(r.in_buy), vCell(r.in_procure), vCell(r.in_donate), vCell(r.in_nursery), vCell(r.in_display), vCell(r.in_breed),
+        vCell(r.out_nursery), vCell(r.out_display), vCell(r.out_treat), vCell(r.out_breed),
+        vCell(r.health_out), vCell(r.health_return),
+        dFmt(r.total_qty),
+        r.unit_cost > 0 ? dFmt(r.unit_cost) + (r.is_per_kg ? '/กก.' : '') : '',
+        r.total_price > 0 ? dFmt(r.total_price) : '',
+        r.note
+      ].join('\t')).join('\n');
+      const t = data.totals;
+      const foot = [
+        'รวม', '', `${dFmt(t.speciesCount)} ชนิด`,
+        vCell(t.in_buy), vCell(t.in_procure), vCell(t.in_donate), vCell(t.in_nursery), vCell(t.in_display), vCell(t.in_breed),
+        vCell(t.out_nursery), vCell(t.out_display), vCell(t.out_treat), vCell(t.out_breed),
+        vCell(t.health_out), vCell(t.health_return),
+        dFmt(t.total_qty), '', t.total_price > 0 ? dFmt(t.total_price) : '', ''
+      ].join('\t');
+      const sumLines = [
+        `สัตว์น้ำรับเข้า - ย้ายออก ภายในตู้จัดแสดงพิพิธภัณฑ์สัตว์น้ำหว้ากอ รวมทั้งสิ้น\t${dFmt(t.speciesCount)} ชนิด\t${dFmt(t.total_qty)} ตัว`,
+        `1. สัตว์น้ำรับเข้า\tจัดซื้อ ${dFmt(t.in_buy)}\tจัดหา ${dFmt(t.in_procure)}\tบริจาค ${dFmt(t.in_donate)}\tตู้อนุบาล ${dFmt(t.in_nursery)}\tตู้จัดแสดง ${dFmt(t.in_display)}\tงานเพาะเลี้ยง ${dFmt(t.in_breed)}`,
+        `2. สัตว์น้ำย้ายออก\tตู้อนุบาล ${dFmt(t.out_nursery)}\tตู้จัดแสดง ${dFmt(t.out_display)}\tรักษา ${dFmt(t.out_treat)}\tเพาะเลี้ยง ${dFmt(t.out_breed)}`
+      ];
+      if (t.health_out > 0 || t.health_return > 0) {
+        sumLines.push(`3. งานสุขภาพ\tส่ง ${dFmt(t.health_out)}\tรับคืน ${dFmt(t.health_return)}`);
+      }
+      return `${title}\n${header}\n${body}\n${foot}\n\n${sumLines.join('\n')}`;
+    }
+
+    function exportMovementCsv(data) {
+      const dFmt = v => fmtMoveDigits(v);
+      const cols = [
+        'วัน/เดือน/ปี', 'ตู้จัดแสดง/ตู้อนุบาล', 'ชนิดสัตว์น้ำ',
+        'รับเข้า_จัดซื้อ', 'รับเข้า_จัดหา', 'รับเข้า_บริจาค', 'รับเข้า_ตู้อนุบาล', 'รับเข้า_ตู้จัดแสดง', 'รับเข้า_เพาะเลี้ยง',
+        'ย้ายออก_ตู้อนุบาล', 'ย้ายออก_ตู้จัดแสดง', 'ย้ายออก_รักษา', 'ย้ายออก_เพาะเลี้ยง',
+        'งานสุขภาพ_ส่ง', 'งานสุขภาพ_รับคืน',
+        'รวม', 'ราคา/หน่วย (บาท)', 'ราคา (บาท)', 'หมายเหตุ'
+      ];
+      const header = cols.map(csvSafeCell).join(',') + '\n';
+      const vCell = v => v > 0 ? csvSafeCell(dFmt(v)) : '';
+      const body = data.rows.map(r => [
+        csvSafeCell(dFmt(r.date_th)), csvSafeCell(dFmt(r.tank_id)), csvSafeCell(r.species_name),
+        vCell(r.in_buy), vCell(r.in_procure), vCell(r.in_donate), vCell(r.in_nursery), vCell(r.in_display), vCell(r.in_breed),
+        vCell(r.out_nursery), vCell(r.out_display), vCell(r.out_treat), vCell(r.out_breed),
+        vCell(r.health_out), vCell(r.health_return),
+        csvSafeCell(dFmt(r.total_qty)),
+        r.unit_cost > 0 ? csvSafeCell(dFmt(r.unit_cost) + (r.is_per_kg ? '/กก.' : '')) : '',
+        r.total_price > 0 ? csvSafeCell(dFmt(r.total_price)) : '',
+        csvSafeCell(r.note)
+      ].join(',')).join('\n');
+      const t = data.totals;
+      const footer = [
+        csvSafeCell('รวม'), '', csvSafeCell(`${dFmt(t.speciesCount)} ชนิด`),
+        vCell(t.in_buy), vCell(t.in_procure), vCell(t.in_donate), vCell(t.in_nursery), vCell(t.in_display), vCell(t.in_breed),
+        vCell(t.out_nursery), vCell(t.out_display), vCell(t.out_treat), vCell(t.out_breed),
+        vCell(t.health_out), vCell(t.health_return),
+        csvSafeCell(dFmt(t.total_qty)), '', t.total_price > 0 ? csvSafeCell(dFmt(t.total_price)) : '', ''
+      ].join(',');
+      downloadFile(`รายการรับเข้าย้ายออก_${data.ym}.csv`, '\uFEFF' + header + body + '\n' + footer, 'text/csv;charset=utf-8');
+      showToast(`ส่งออกไฟล์ CSV รายการรับเข้า-ย้ายออก ${toThaiMonthLabel(data.ym)} แล้ว`);
+    }
+
+    function escapeXml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&apos;');
+    }
+
+    function xmlCell(value, styleId, type, extraAttrs) {
+      const attrs = [];
+      if (styleId) attrs.push(`ss:StyleID="${styleId}"`);
+      if (extraAttrs) attrs.push(extraAttrs);
+      const t = type || 'String';
+      const valStr = value === null || value === undefined ? '' : String(value);
+      return `<Cell${attrs.length ? ' ' + attrs.join(' ') : ''}><Data ss:Type="${t}">${escapeXml(valStr)}</Data></Cell>`;
+    }
+
+    function xmlEmptyCell(styleId, extraAttrs) {
+      const attrs = [];
+      if (styleId) attrs.push(`ss:StyleID="${styleId}"`);
+      if (extraAttrs) attrs.push(extraAttrs);
+      return `<Cell${attrs.length ? ' ' + attrs.join(' ') : ''}/>`;
+    }
+
+    function xmlNumOrStrCell(numVal, useThai, styleId, emptyWhenZero, fmtFn) {
+      const n = Number(numVal || 0);
+      if (emptyWhenZero && n === 0) return xmlEmptyCell(styleId);
+      if (useThai) {
+        return xmlCell(toThaiDigits(fmtFn ? fmtFn(n) : String(n)), styleId, 'String');
+      }
+      return xmlCell(n, styleId, 'Number');
+    }
+
+    function buildSpreadsheetMlWorkbook(worksheetsXml) {
+      return `<?xml version="1.0" encoding="UTF-8"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+  xmlns:o="urn:schemas-microsoft-com:office:office"
+  xmlns:x="urn:schemas-microsoft-com:office:excel"
+  xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"
+  xmlns:html="http://www.w3.org/TR/REC-html40">
+  <Styles>
+    <Style ss:ID="Default" ss:Name="Normal">
+      <Alignment ss:Vertical="Center"/>
+      <Borders/>
+      <Font ss:FontName="TH SarabunPSK" ss:Size="14" ss:Color="#000000"/>
+    </Style>
+    <Style ss:ID="Title">
+      <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+      <Font ss:FontName="TH SarabunPSK" ss:Size="18" ss:Bold="1" ss:Color="#000000"/>
+    </Style>
+    <Style ss:ID="MemoHead">
+      <Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+      <Font ss:FontName="TH SarabunPSK" ss:Size="16" ss:Color="#000000"/>
+    </Style>
+    <Style ss:ID="MemoBody">
+      <Alignment ss:Horizontal="Left" ss:Vertical="Top" ss:WrapText="1"/>
+      <Font ss:FontName="TH SarabunPSK" ss:Size="15" ss:Color="#000000"/>
+    </Style>
+    <Style ss:ID="MemoSign">
+      <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+      <Font ss:FontName="TH SarabunPSK" ss:Size="15" ss:Color="#000000"/>
+    </Style>
+    <Style ss:ID="Header">
+      <Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/>
+      <Borders>
+        <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+        <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+        <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+        <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+      </Borders>
+      <Font ss:FontName="TH SarabunPSK" ss:Size="13" ss:Bold="1" ss:Color="#000000"/>
+      <Interior ss:Color="#E2E8F0" ss:Pattern="Solid"/>
+    </Style>
+    <Style ss:ID="HeaderTenure">
+      <Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/>
+      <Borders>
+        <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+        <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+        <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+        <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+      </Borders>
+      <Font ss:FontName="TH SarabunPSK" ss:Size="13" ss:Bold="1" ss:Color="#0C4A6E"/>
+      <Interior ss:Color="#E0F2FE" ss:Pattern="Solid"/>
+    </Style>
+    <Style ss:ID="CellCenter">
+      <Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/>
+      <Borders>
+        <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+        <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+        <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+        <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+      </Borders>
+    </Style>
+    <Style ss:ID="CellLeft">
+      <Alignment ss:Horizontal="Left" ss:Vertical="Center" ss:WrapText="1"/>
+      <Borders>
+        <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+        <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+        <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+        <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+      </Borders>
+    </Style>
+    <Style ss:ID="CellNum">
+      <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+      <Borders>
+        <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+        <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+        <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+        <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+      </Borders>
+      <NumberFormat ss:Format="#,##0"/>
+    </Style>
+    <Style ss:ID="CellRightNum">
+      <Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
+      <Borders>
+        <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+        <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+        <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+        <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+      </Borders>
+      <NumberFormat ss:Format="#,##0"/>
+    </Style>
+    <Style ss:ID="CellMoney">
+      <Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
+      <Borders>
+        <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+        <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+        <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+        <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+      </Borders>
+      <NumberFormat ss:Format="#,##0.##"/>
+    </Style>
+    <Style ss:ID="CellPct">
+      <Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
+      <Borders>
+        <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+        <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+        <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+        <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+      </Borders>
+      <NumberFormat ss:Format="0.00"/>
+    </Style>
+    <Style ss:ID="TotalCenter">
+      <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+      <Borders>
+        <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+        <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+        <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+        <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+      </Borders>
+      <Font ss:FontName="TH SarabunPSK" ss:Size="14" ss:Bold="1" ss:Color="#000000"/>
+      <Interior ss:Color="#E2E8F0" ss:Pattern="Solid"/>
+    </Style>
+    <Style ss:ID="TotalNum">
+      <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+      <Borders>
+        <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+        <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+        <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+        <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+      </Borders>
+      <Font ss:FontName="TH SarabunPSK" ss:Size="14" ss:Bold="1" ss:Color="#000000"/>
+      <Interior ss:Color="#E2E8F0" ss:Pattern="Solid"/>
+      <NumberFormat ss:Format="#,##0"/>
+    </Style>
+    <Style ss:ID="TotalRightNum">
+      <Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
+      <Borders>
+        <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+        <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+        <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+        <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+      </Borders>
+      <Font ss:FontName="TH SarabunPSK" ss:Size="14" ss:Bold="1" ss:Color="#000000"/>
+      <Interior ss:Color="#E2E8F0" ss:Pattern="Solid"/>
+      <NumberFormat ss:Format="#,##0"/>
+    </Style>
+    <Style ss:ID="TotalMoney">
+      <Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
+      <Borders>
+        <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+        <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+        <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+        <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+      </Borders>
+      <Font ss:FontName="TH SarabunPSK" ss:Size="14" ss:Bold="1" ss:Color="#000000"/>
+      <Interior ss:Color="#E2E8F0" ss:Pattern="Solid"/>
+      <NumberFormat ss:Format="#,##0.##"/>
+    </Style>
+    <Style ss:ID="TotalPct">
+      <Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
+      <Borders>
+        <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+        <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+        <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+        <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+      </Borders>
+      <Font ss:FontName="TH SarabunPSK" ss:Size="14" ss:Bold="1" ss:Color="#000000"/>
+      <Interior ss:Color="#E2E8F0" ss:Pattern="Solid"/>
+      <NumberFormat ss:Format="0.00"/>
+    </Style>
+    <Style ss:ID="PlainBold">
+      <Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+      <Font ss:FontName="TH SarabunPSK" ss:Size="14" ss:Bold="1" ss:Color="#000000"/>
+    </Style>
+    <Style ss:ID="PlainRight">
+      <Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
+      <Font ss:FontName="TH SarabunPSK" ss:Size="14" ss:Color="#000000"/>
+      <NumberFormat ss:Format="#,##0.##"/>
+    </Style>
+    <Style ss:ID="PlainRightBold">
+      <Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
+      <Font ss:FontName="TH SarabunPSK" ss:Size="14" ss:Bold="1" ss:Color="#000000"/>
+      <NumberFormat ss:Format="#,##0.##"/>
+    </Style>
+  </Styles>
+${worksheetsXml}
+</Workbook>`;
+    }
+
+    function buildMemoXmlWorksheet(ym) {
+      const data = computeMonthlyData(ym);
+      const mLabel = toThaiMonthLabel(ym);
+      const [ymYear, ymMonth] = String(ym || '').split('-').map(Number);
+      const nextDate = (ymYear && ymMonth) ? new Date(ymYear, ymMonth, 1) : new Date();
+      const nextYm = `${nextDate.getFullYear()}-${String(nextDate.getMonth() + 1).padStart(2, '0')}`;
+      const docYear = nextDate.getFullYear() + 543;
+      const dateLabel = toThaiMonthLabel(nextYm);
+      const compText = buildMemoComparisonText(ym, data);
+      const signer = getActiveSignerInfo();
+      const staffName = signer.fullName || '-';
+      const staffPos = signer.position || '-';
+
+      const colWidths = [28, 130, 38, 42, 42, 45, 45, 52, 45, 38, 42, 65];
+      const colsXml = colWidths.map(w => `      <Column ss:AutoFitWidth="0" ss:Width="${w}"/>`).join('\n');
+
+      const makeDataRow = (seq, label, d, isTotal) => {
+        const sTxt = isTotal ? 'TotalCenter' : 'CellCenter';
+        const sLeft = isTotal ? 'TotalCenter' : 'CellLeft';
+        const sNumC = isTotal ? 'TotalNum' : 'CellNum';
+        const sNumR = isTotal ? 'TotalRightNum' : 'CellRightNum';
+        const sPct = isTotal ? 'TotalPct' : 'CellPct';
+        return `<Row ss:Height="20">
+        ${isTotal ? xmlCell('รวม', 'TotalCenter', 'String', 'ss:MergeAcross="1"') : xmlCell(seq, sTxt, 'Number') + xmlCell(label, sLeft, 'String')}
+        ${xmlCell(d.species_start, sNumC, 'Number')}
+        ${xmlCell(d.qty_start, sNumR, 'Number')}
+        ${xmlCell(d.qty_in, sNumR, 'Number')}
+        ${xmlCell(d.qty_out, sNumR, 'Number')}
+        ${xmlCell(d.qty_dead_kept, sNumR, 'Number')}
+        ${xmlCell(d.qty_dead_unkept, sNumR, 'Number')}
+        ${xmlCell(d.qty_dead_total, sNumR, 'Number')}
+        ${xmlCell(d.species_end, sNumC, 'Number')}
+        ${xmlCell(d.qty_end, sNumR, 'Number')}
+        ${xmlCell(Number(d.mortality_rate_pct || 0), sPct, 'Number')}
+      </Row>`;
+      };
+
+      return `  <Worksheet ss:Name="ปะหน้า">
+    <Table>
+${colsXml}
+      <Row ss:Height="28">${xmlCell('บันทึกข้อความ', 'Title', 'String', 'ss:MergeAcross="11"')}</Row>
+      <Row ss:Height="22">${xmlCell('ส่วนราชการ กลุ่มพิพิธภัณฑ์สัตว์น้ำ อุทยานวิทยาศาสตร์พระจอมเกล้า ณ หว้ากอ จังหวัดประจวบคีรีขันธ์', 'MemoHead', 'String', 'ss:MergeAcross="11"')}</Row>
+      <Row ss:Height="22">${xmlCell(`ที่ กพ ......................./${docYear}`, 'MemoHead', 'String', 'ss:MergeAcross="5"')}${xmlCell(`วันที่ ........ ${dateLabel}`, 'MemoHead', 'String', 'ss:MergeAcross="5"')}</Row>
+      <Row ss:Height="22">${xmlCell(`เรื่อง สรุปรายงานผลการปฏิบัติงานจัดหาและจัดแสดง ประจำเดือน ${mLabel}`, 'MemoHead', 'String', 'ss:MergeAcross="11"')}</Row>
+      <Row ss:Height="22">${xmlCell('เรียน หัวหน้ากลุ่มพิพิธภัณฑ์สัตว์น้ำ', 'MemoHead', 'String', 'ss:MergeAcross="11"')}</Row>
+      <Row ss:Height="10"/>
+      <Row ss:Height="54">${xmlCell('        ตามที่มอบหมายให้งานจัดหาและจัดแสดง กลุ่มพิพิธภัณฑ์สัตว์น้ำ ปฏิบัติหน้าที่ดูแล รักษาและอนุบาลสัตว์น้ำในตู้จัดแสดง ตู้อนุบาล ตลอดจนจัดเก็บซากสัตว์น้ำที่ตายและส่งทำลายนั้น งานจัดหาและจัดแสดง ได้จัดทำประวัติสัตว์น้ำที่มีอยู่ในตู้แสดงทั้งหมด เพื่อรายงานผลการปฏิบัติงานดังกล่าว และนำไปใช้เป็นข้อมูลในการวางแผนการจัดหาและจัดแสดงต่อไป', 'MemoBody', 'String', 'ss:MergeAcross="11"')}</Row>
+      <Row ss:Height="22">${xmlCell('        โดยมีรายละเอียดดังนี้', 'MemoHead', 'String', 'ss:MergeAcross="11"')}</Row>
+      <Row ss:Height="22">
+        ${xmlCell('ที่', 'Header', 'String', 'ss:MergeDown="1"')}
+        ${xmlCell('รายการ', 'Header', 'String', 'ss:MergeDown="1"')}
+        ${xmlCell('จำนวนเดิม', 'Header', 'String', 'ss:MergeAcross="1"')}
+        ${xmlCell('เพิ่ม', 'Header', 'String')}
+        ${xmlCell('ส่งออก', 'Header', 'String')}
+        ${xmlCell('เก็บซาก', 'Header', 'String')}
+        ${xmlCell('ไม่เก็บซาก', 'Header', 'String')}
+        ${xmlCell('รวมตาย', 'Header', 'String')}
+        ${xmlCell('คงเหลือ', 'Header', 'String', 'ss:MergeAcross="1"')}
+        ${xmlCell('ร้อยละ (การตายของจำนวนสัตว์น้ำ)', 'Header', 'String', 'ss:MergeDown="1"')}
+      </Row>
+      <Row ss:Height="20">
+        ${xmlCell('ชนิด', 'Header', 'String', 'ss:Index="3"')}
+        ${xmlCell('(ตัว)', 'Header', 'String')}
+        ${xmlCell('(ตัว)', 'Header', 'String')}
+        ${xmlCell('(ตัว)', 'Header', 'String')}
+        ${xmlCell('(ตัว)', 'Header', 'String')}
+        ${xmlCell('(ตัว)', 'Header', 'String')}
+        ${xmlCell('(ตัว)', 'Header', 'String')}
+        ${xmlCell('ชนิด', 'Header', 'String')}
+        ${xmlCell('(ตัว)', 'Header', 'String')}
+      </Row>
+      ${makeDataRow(1, 'สัตว์น้ำจืดในตู้จัดแสดงทั้งหมด', data.fw, false)}
+      ${makeDataRow(2, 'สัตว์น้ำเค็มในตู้จัดแสดงทั้งหมด', data.sw, false)}
+      ${makeDataRow('', 'รวม', data.all, true)}
+      <Row ss:Height="10"/>
+      <Row ss:Height="20">${xmlCell('ราคาซากสัตว์น้ำจืด', 'Default', 'String', 'ss:Index="2" ss:MergeAcross="1"')}${xmlCell(data.fw.qty_dead_total, 'PlainRightBold', 'Number')}${xmlCell('ตัว', 'Default', 'String')}${xmlCell('เป็นเงิน', 'PlainRight', 'String')}${xmlCell(data.fw.total_loss_baht, 'PlainRightBold', 'Number', 'ss:MergeAcross="1"')}${xmlCell('บาท', 'Default', 'String')}</Row>
+      <Row ss:Height="20">${xmlCell('ราคาซากสัตว์น้ำเค็ม', 'Default', 'String', 'ss:Index="2" ss:MergeAcross="1"')}${xmlCell(data.sw.qty_dead_total, 'PlainRightBold', 'Number')}${xmlCell('ตัว', 'Default', 'String')}${xmlCell('เป็นเงิน', 'PlainRight', 'String')}${xmlCell(data.sw.total_loss_baht, 'PlainRightBold', 'Number', 'ss:MergeAcross="1"')}${xmlCell('บาท', 'Default', 'String')}</Row>
+      <Row ss:Height="20">${xmlCell('สัตว์น้ำตาย จำนวน', 'PlainBold', 'String', 'ss:Index="2" ss:MergeAcross="1"')}${xmlCell(data.all.qty_dead_total, 'PlainRightBold', 'Number')}${xmlCell('ตัว', 'PlainBold', 'String')}${xmlCell('รวม', 'PlainRightBold', 'String')}${xmlCell(data.all.total_loss_baht, 'PlainRightBold', 'Number', 'ss:MergeAcross="1"')}${xmlCell('บาท', 'PlainBold', 'String')}</Row>
+      <Row ss:Height="10"/>
+      <Row ss:Height="44">${xmlCell('        ' + compText, 'MemoBody', 'String', 'ss:MergeAcross="11"')}</Row>
+      <Row ss:Height="24">${xmlCell('        ในการนี้ งานจัดหาและจัดแสดง ได้เก็บซากสัตว์น้ำที่ตายไว้ในตู้แช่ห้องเตรียมอาหาร เพื่อรอทำลายซากต่อไป', 'MemoBody', 'String', 'ss:MergeAcross="11"')}</Row>
+      <Row ss:Height="22">${xmlCell('        จึงเรียนมาเพื่อโปรดพิจารณา', 'MemoHead', 'String', 'ss:MergeAcross="11"')}</Row>
+      <Row ss:Height="20"/>
+      <Row ss:Height="20">${xmlCell(`(${staffName})`, 'MemoSign', 'String', 'ss:Index="7" ss:MergeAcross="5"')}</Row>
+      <Row ss:Height="20">${xmlCell('พนักงานราชการ', 'MemoSign', 'String', 'ss:Index="7" ss:MergeAcross="5"')}</Row>
+      <Row ss:Height="20">${xmlCell(`ตำแหน่ง ${staffPos}`, 'MemoSign', 'String', 'ss:Index="7" ss:MergeAcross="5"')}</Row>
+    </Table>
+    <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
+      <PageSetup>
+        <Layout x:Orientation="Portrait"/>
+        <Header x:Margin="0.3"/>
+        <Footer x:Margin="0.3"/>
+        <PageMargins x:Bottom="0.5" x:Left="0.5" x:Right="0.5" x:Top="0.5"/>
+      </PageSetup>
+      <FitToPage/>
+      <Print>
+        <ValidPrinterInfo/>
+        <PaperSizeIndex>9</PaperSizeIndex>
+        <FitWidth>1</FitWidth>
+        <FitHeight>0</FitHeight>
+        <HorizontalResolution>600</HorizontalResolution>
+        <VerticalResolution>600</VerticalResolution>
+      </Print>
+    </WorksheetOptions>
+  </Worksheet>`;
+    }
+
+    function buildMovementXmlWorksheet(data) {
+      const useThai = !!ui.moveThaiNum;
+      const dFmt = v => fmtMoveDigits(v);
+      const mLabel = dFmt(toThaiMonthLabel(data.ym));
+      const colWidths = [58, 62, 125, 36, 36, 36, 44, 48, 44, 44, 48, 36, 44, 34, 38, 42, 54, 58, 120];
+      const colsXml = colWidths.map(w => `      <Column ss:AutoFitWidth="0" ss:Width="${w}"/>`).join('\n');
+
+      const bodyRowsXml = data.rows.length > 0
+        ? data.rows.map(r => {
+            const qCell = val => xmlNumOrStrCell(val, useThai, 'CellNum', true, fmtNum);
+            const unitStr = r.unit_cost > 0 ? (r.is_per_kg ? `${dFmt(fmtMoney(r.unit_cost))}/กก.` : null) : '';
+            const unitCell = r.unit_cost > 0
+              ? (unitStr ? xmlCell(unitStr, 'CellMoney', 'String') : xmlNumOrStrCell(r.unit_cost, useThai, 'CellMoney', false, fmtMoney))
+              : xmlEmptyCell('CellMoney');
+            const priceCell = r.total_price > 0
+              ? xmlNumOrStrCell(r.total_price, useThai, 'CellMoney', false, fmtMoney)
+              : xmlEmptyCell('CellMoney');
+            return `      <Row ss:Height="19">
+        ${xmlCell(dFmt(r.date_th), 'CellCenter', 'String')}
+        ${xmlCell(dFmt(r.tank_id), 'CellCenter', 'String')}
+        ${xmlCell(r.species_name, 'CellLeft', 'String')}
+        ${qCell(r.in_buy)}
+        ${qCell(r.in_procure)}
+        ${qCell(r.in_donate)}
+        ${qCell(r.in_nursery)}
+        ${qCell(r.in_display)}
+        ${qCell(r.in_breed)}
+        ${qCell(r.out_nursery)}
+        ${qCell(r.out_display)}
+        ${qCell(r.out_treat)}
+        ${qCell(r.out_breed)}
+        ${qCell(r.health_out)}
+        ${qCell(r.health_return)}
+        ${xmlNumOrStrCell(r.total_qty, useThai, 'CellNum', false, fmtNum)}
+        ${unitCell}
+        ${priceCell}
+        ${xmlCell(r.note, 'CellLeft', 'String')}
+      </Row>`;
+          }).join('\n')
+        : `      <Row ss:Height="24">${xmlCell('ไม่มีรายการสัตว์น้ำรับเข้า-ย้ายออกในเดือนที่เลือก', 'CellCenter', 'String', 'ss:MergeAcross="18"')}</Row>`;
+
+      const t = data.totals;
+      const totCell = val => xmlNumOrStrCell(val, useThai, 'TotalNum', true, fmtNum);
+      const spFootText = `${dFmt(fmtNum(t.speciesCount))} ชนิด`;
+
+      return `  <Worksheet ss:Name="ย้าย">
+    <Table>
+${colsXml}
+      <Row ss:Height="26">${xmlCell(`รายการสัตว์น้ำรับเข้า - ย้ายออก ภายในตู้จัดแสดง ประจำเดือน ${mLabel}`, 'Title', 'String', 'ss:MergeAcross="18"')}</Row>
+      <Row ss:Height="20">
+        ${xmlCell('วัน/เดือน/ปี', 'Header', 'String', 'ss:MergeDown="2"')}
+        ${xmlCell('ตู้จัดแสดง/ตู้อนุบาล', 'Header', 'String', 'ss:MergeDown="2"')}
+        ${xmlCell('ชนิดสัตว์น้ำ', 'Header', 'String', 'ss:MergeDown="2"')}
+        ${xmlCell('จำนวน(ตัว)', 'Header', 'String', 'ss:MergeAcross="11"')}
+        ${xmlCell('รวม', 'Header', 'String', 'ss:MergeDown="2"')}
+        ${xmlCell('ราคา/หน่วย (บาท)', 'Header', 'String', 'ss:MergeDown="2"')}
+        ${xmlCell('ราคา (บาท)', 'Header', 'String', 'ss:MergeDown="2"')}
+        ${xmlCell('หมายเหตุ', 'Header', 'String', 'ss:MergeDown="2"')}
+      </Row>
+      <Row ss:Height="19">
+        ${xmlCell('รับเข้า', 'Header', 'String', 'ss:Index="4" ss:MergeAcross="5"')}
+        ${xmlCell('ย้ายออก', 'Header', 'String', 'ss:MergeAcross="3"')}
+        ${xmlCell('งานสุขภาพ', 'Header', 'String', 'ss:MergeAcross="1"')}
+      </Row>
+      <Row ss:Height="20">
+        ${xmlCell('จัดซื้อ', 'Header', 'String', 'ss:Index="4"')}
+        ${xmlCell('จัดหา', 'Header', 'String')}
+        ${xmlCell('บริจาค', 'Header', 'String')}
+        ${xmlCell('ตู้อนุบาล', 'Header', 'String')}
+        ${xmlCell('ตู้จัดแสดง', 'Header', 'String')}
+        ${xmlCell('เพาะเลี้ยง', 'Header', 'String')}
+        ${xmlCell('ตู้อนุบาล', 'Header', 'String')}
+        ${xmlCell('ตู้จัดแสดง', 'Header', 'String')}
+        ${xmlCell('รักษา', 'Header', 'String')}
+        ${xmlCell('เพาะเลี้ยง', 'Header', 'String')}
+        ${xmlCell('ส่ง', 'Header', 'String')}
+        ${xmlCell('รับคืน', 'Header', 'String')}
+      </Row>
+${bodyRowsXml}
+      <Row ss:Height="20">
+        ${xmlCell('รวม', 'TotalCenter', 'String', 'ss:MergeAcross="1"')}
+        ${xmlCell(spFootText, 'TotalCenter', 'String')}
+        ${totCell(t.in_buy)}
+        ${totCell(t.in_procure)}
+        ${totCell(t.in_donate)}
+        ${totCell(t.in_nursery)}
+        ${totCell(t.in_display)}
+        ${totCell(t.in_breed)}
+        ${totCell(t.out_nursery)}
+        ${totCell(t.out_display)}
+        ${totCell(t.out_treat)}
+        ${totCell(t.out_breed)}
+        ${totCell(t.health_out)}
+        ${totCell(t.health_return)}
+        ${xmlNumOrStrCell(t.total_qty, useThai, 'TotalNum', false, fmtNum)}
+        ${xmlEmptyCell('TotalCenter')}
+        ${t.total_price > 0 ? xmlNumOrStrCell(t.total_price, useThai, 'TotalMoney', false, fmtMoney) : xmlEmptyCell('TotalMoney')}
+        ${xmlEmptyCell('TotalCenter')}
+      </Row>
+      <Row ss:Height="10"/>
+      <Row ss:Height="20">${xmlCell('สัตว์น้ำรับเข้า - ย้ายออก ภายในตู้จัดแสดงพิพิธภัณฑ์สัตว์น้ำหว้ากอ รวมทั้งสิ้น', 'PlainBold', 'String', 'ss:MergeAcross="5"')}${xmlNumOrStrCell(t.speciesCount, useThai, 'PlainRightBold', false, fmtNum)}${xmlCell('ชนิด', 'PlainBold', 'String')}${xmlNumOrStrCell(t.total_qty, useThai, 'PlainRightBold', false, fmtNum)}${xmlCell('ตัว', 'PlainBold', 'String')}</Row>
+      <Row ss:Height="20">${xmlCell(dFmt('1. สัตว์น้ำรับเข้า'), 'PlainBold', 'String', 'ss:MergeAcross="4"')}${xmlCell(dFmt('2. สัตว์น้ำย้ายออก'), 'PlainBold', 'String', 'ss:Index="7" ss:MergeAcross="4"')}</Row>
+      <Row ss:Height="19">${xmlCell('จัดซื้อ', 'Default', 'String', 'ss:MergeAcross="1"')}${xmlCell('จำนวน', 'PlainRight', 'String')}${xmlNumOrStrCell(t.in_buy, useThai, 'PlainRightBold', false, fmtNum)}${xmlCell('ตัว', 'Default', 'String')}${xmlCell('ตู้อนุบาล', 'Default', 'String', 'ss:Index="7" ss:MergeAcross="1"')}${xmlCell('จำนวน', 'PlainRight', 'String')}${xmlNumOrStrCell(t.out_nursery, useThai, 'PlainRightBold', false, fmtNum)}${xmlCell('ตัว', 'Default', 'String')}</Row>
+      <Row ss:Height="19">${xmlCell('จัดหา', 'Default', 'String', 'ss:MergeAcross="1"')}${xmlCell('จำนวน', 'PlainRight', 'String')}${xmlNumOrStrCell(t.in_procure, useThai, 'PlainRightBold', false, fmtNum)}${xmlCell('ตัว', 'Default', 'String')}${xmlCell('ตู้จัดแสดง', 'Default', 'String', 'ss:Index="7" ss:MergeAcross="1"')}${xmlCell('จำนวน', 'PlainRight', 'String')}${xmlNumOrStrCell(t.out_display, useThai, 'PlainRightBold', false, fmtNum)}${xmlCell('ตัว', 'Default', 'String')}</Row>
+      <Row ss:Height="19">${xmlCell('บริจาค', 'Default', 'String', 'ss:MergeAcross="1"')}${xmlCell('จำนวน', 'PlainRight', 'String')}${xmlNumOrStrCell(t.in_donate, useThai, 'PlainRightBold', false, fmtNum)}${xmlCell('ตัว', 'Default', 'String')}${xmlCell('รักษา', 'Default', 'String', 'ss:Index="7" ss:MergeAcross="1"')}${xmlCell('จำนวน', 'PlainRight', 'String')}${xmlNumOrStrCell(t.out_treat, useThai, 'PlainRightBold', false, fmtNum)}${xmlCell('ตัว', 'Default', 'String')}</Row>
+      <Row ss:Height="19">${xmlCell('ตู้อนุบาล', 'Default', 'String', 'ss:MergeAcross="1"')}${xmlCell('จำนวน', 'PlainRight', 'String')}${xmlNumOrStrCell(t.in_nursery, useThai, 'PlainRightBold', false, fmtNum)}${xmlCell('ตัว', 'Default', 'String')}${xmlCell('เพาะเลี้ยง', 'Default', 'String', 'ss:Index="7" ss:MergeAcross="1"')}${xmlCell('จำนวน', 'PlainRight', 'String')}${xmlNumOrStrCell(t.out_breed, useThai, 'PlainRightBold', false, fmtNum)}${xmlCell('ตัว', 'Default', 'String')}</Row>
+      <Row ss:Height="19">${xmlCell('ตู้จัดแสดง', 'Default', 'String', 'ss:MergeAcross="1"')}${xmlCell('จำนวน', 'PlainRight', 'String')}${xmlNumOrStrCell(t.in_display, useThai, 'PlainRightBold', false, fmtNum)}${xmlCell('ตัว', 'Default', 'String')}</Row>
+      <Row ss:Height="19">${xmlCell('งานเพาะเลี้ยง', 'Default', 'String', 'ss:MergeAcross="1"')}${xmlCell('จำนวน', 'PlainRight', 'String')}${xmlNumOrStrCell(t.in_breed, useThai, 'PlainRightBold', false, fmtNum)}${xmlCell('ตัว', 'Default', 'String')}</Row>
+      ${(t.health_out > 0 || t.health_return > 0) ? `<Row ss:Height="19">${xmlCell(dFmt('3. งานสุขภาพ'), 'PlainBold', 'String', 'ss:MergeAcross="1"')}${xmlCell('ส่งรักษา', 'PlainRight', 'String')}${xmlNumOrStrCell(t.health_out, useThai, 'PlainRightBold', false, fmtNum)}${xmlCell('ตัว', 'Default', 'String')}${xmlCell('รับคืน', 'PlainRight', 'String')}${xmlNumOrStrCell(t.health_return, useThai, 'PlainRightBold', false, fmtNum)}${xmlCell('ตัว', 'Default', 'String')}</Row>` : ''}
+    </Table>
+    <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
+      <PageSetup>
+        <Layout x:Orientation="Landscape"/>
+        <Header x:Margin="0.3"/>
+        <Footer x:Margin="0.3"/>
+        <PageMargins x:Bottom="0.4" x:Left="0.5" x:Right="0.5" x:Top="0.4"/>
+      </PageSetup>
+      <FitToPage/>
+      <Print>
+        <ValidPrinterInfo/>
+        <PaperSizeIndex>9</PaperSizeIndex>
+        <FitWidth>1</FitWidth>
+        <FitHeight>0</FitHeight>
+        <HorizontalResolution>600</HorizontalResolution>
+        <VerticalResolution>600</VerticalResolution>
+      </Print>
+    </WorksheetOptions>
+  </Worksheet>`;
+    }
+
+    function buildCarcassXmlWorksheet(data) {
+      const useThai = !!ui.carcassThaiNum;
+      const dFmt = v => fmtCarcassDigits(v);
+      const showTenure = !!ui.carcassShowTenure;
+      const totalCols = showTenure ? 14 : 12;
+      const mLabel = dFmt(toThaiMonthLabel(data.ym));
+      const colWidths = showTenure
+        ? [56, 46, 115, 56, 66, 75, 42, 46, 40, 42, 46, 52, 56, 95]
+        : [58, 48, 125, 85, 45, 48, 42, 44, 48, 56, 60, 105];
+      const colsXml = colWidths.map(w => `      <Column ss:AutoFitWidth="0" ss:Width="${w}"/>`).join('\n');
+
+      const bodyRowsXml = data.rows.length > 0
+        ? data.rows.map(r => {
+            const tenureXml = showTenure
+              ? `${xmlCell(dFmt(r.received_date_text), 'CellCenter', 'String')}${xmlCell(dFmt(r.days_text), 'CellCenter', 'String')}`
+              : '';
+            return `      <Row ss:Height="19">
+        ${xmlCell(dFmt(r.date_th), 'CellCenter', 'String')}
+        ${xmlCell(dFmt(r.tank_id), 'CellCenter', 'String')}
+        ${xmlCell(r.species_name, 'CellLeft', 'String')}
+        ${tenureXml}
+        ${xmlCell(r.symptom, 'CellCenter', 'String')}
+        ${xmlNumOrStrCell(r.kept, useThai, 'CellNum', true, fmtNum)}
+        ${xmlNumOrStrCell(r.unkept, useThai, 'CellNum', true, fmtNum)}
+        ${xmlNumOrStrCell(r.qty, useThai, 'CellNum', false, fmtNum)}
+        ${r.size_cm !== '' ? xmlNumOrStrCell(r.size_cm, useThai, 'CellNum', false, v => v) : xmlEmptyCell('CellCenter')}
+        ${r.weight_g !== '' ? xmlNumOrStrCell(r.weight_g, useThai, 'CellNum', false, fmtNum) : xmlEmptyCell('CellCenter')}
+        ${r.unit_cost > 0 ? xmlNumOrStrCell(r.unit_cost, useThai, 'CellMoney', false, fmtMoney) : xmlEmptyCell('CellMoney')}
+        ${r.total_loss > 0 ? xmlNumOrStrCell(r.total_loss, useThai, 'CellMoney', false, fmtMoney) : xmlEmptyCell('CellMoney')}
+        ${xmlCell(r.note, 'CellCenter', 'String')}
+      </Row>`;
+          }).join('\n')
+        : `      <Row ss:Height="24">${xmlCell('ไม่มีรายการซากสัตว์น้ำในเดือนที่เลือก', 'CellCenter', 'String', `ss:MergeAcross="${totalCols - 1}"`)}</Row>`;
+
+      const t = data.totals;
+      return `  <Worksheet ss:Name="ซาก">
+    <Table>
+${colsXml}
+      <Row ss:Height="26">${xmlCell(`รายการซากสัตว์น้ำกลุ่มพิพิธภัณฑ์สัตว์น้ำ ประจำเดือน ${mLabel}`, 'Title', 'String', `ss:MergeAcross="${totalCols - 1}"`)}</Row>
+      <Row ss:Height="26">
+        ${xmlCell('วัน/เดือน/ปี', 'Header', 'String')}
+        ${xmlCell('ตู้', 'Header', 'String')}
+        ${xmlCell('ชนิดซากสัตว์น้ำ', 'Header', 'String')}
+        ${showTenure ? xmlCell('วันรับเข้า', 'HeaderTenure', 'String') + xmlCell('ระยะเวลาที่จัดแสดง (วัน)', 'HeaderTenure', 'String') : ''}
+        ${xmlCell('อาการที่พบ', 'Header', 'String')}
+        ${xmlCell('เก็บซาก (ตัว)', 'Header', 'String')}
+        ${xmlCell('ไม่เก็บซาก (ตัว)', 'Header', 'String')}
+        ${xmlCell('รวม (ตัว)', 'Header', 'String')}
+        ${xmlCell('ขนาด (ซม.)', 'Header', 'String')}
+        ${xmlCell('น้ำหนัก (กรัม)', 'Header', 'String')}
+        ${xmlCell('ราคา/หน่วย (บาท)', 'Header', 'String')}
+        ${xmlCell('ราคารวม (บาท)', 'Header', 'String')}
+        ${xmlCell('หมายเหตุ', 'Header', 'String')}
+      </Row>
+${bodyRowsXml}
+      <Row ss:Height="20">
+        ${xmlCell('รวม', 'TotalCenter', 'String', 'ss:MergeAcross="1"')}
+        ${xmlNumOrStrCell(t.speciesCount, useThai, 'TotalNum', false, fmtNum)}
+        ${showTenure ? xmlEmptyCell('TotalCenter') + xmlEmptyCell('TotalCenter') : ''}
+        ${xmlEmptyCell('TotalCenter')}
+        ${xmlNumOrStrCell(t.kept, useThai, 'TotalNum', false, fmtNum)}
+        ${xmlNumOrStrCell(t.unkept, useThai, 'TotalNum', false, fmtNum)}
+        ${xmlNumOrStrCell(t.qty, useThai, 'TotalNum', false, fmtNum)}
+        ${xmlEmptyCell('TotalCenter')}
+        ${xmlEmptyCell('TotalCenter')}
+        ${xmlEmptyCell('TotalCenter')}
+        ${xmlNumOrStrCell(t.value, useThai, 'TotalMoney', false, fmtMoney)}
+        ${xmlEmptyCell('TotalCenter')}
+      </Row>
+      <Row ss:Height="10"/>
+      <Row ss:Height="20">${xmlCell(`สรุปซากสัตว์น้ำประจำเดือน ${mLabel}`, 'PlainBold', 'String', `ss:MergeAcross="${totalCols - 1}"`)}</Row>
+      <Row ss:Height="20">${xmlCell(`${dFmt('1.')} สัตว์น้ำตายทั้งหมด`, 'Default', 'String', 'ss:MergeAcross="2"')}${xmlNumOrStrCell(t.speciesCount, useThai, 'PlainRightBold', false, fmtNum)}${xmlCell('ชนิด', 'Default', 'String')}${xmlNumOrStrCell(t.qty, useThai, 'PlainRightBold', false, fmtNum)}${xmlCell('ตัว', 'Default', 'String')}</Row>
+      <Row ss:Height="20">${xmlCell(`${dFmt('2.')} เก็บซาก`, 'Default', 'String', 'ss:MergeAcross="4"')}${xmlNumOrStrCell(t.kept, useThai, 'PlainRightBold', false, fmtNum)}${xmlCell('ตัว', 'Default', 'String')}</Row>
+      <Row ss:Height="20">${xmlCell(`${dFmt('3.')} ไม่เก็บซาก`, 'Default', 'String', 'ss:MergeAcross="4"')}${xmlNumOrStrCell(t.unkept, useThai, 'PlainRightBold', false, fmtNum)}${xmlCell('ตัว', 'Default', 'String')}</Row>
+      <Row ss:Height="20">${xmlCell(`${dFmt('4.')} รวมมูลค่าซากสัตว์น้ำ`, 'Default', 'String', 'ss:MergeAcross="2"')}${xmlNumOrStrCell(t.value, useThai, 'PlainRightBold', false, fmtMoney)}${xmlCell('บาท', 'Default', 'String')}</Row>
+    </Table>
+    <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
+      <PageSetup>
+        <Layout x:Orientation="Portrait"/>
+        <Header x:Margin="0.3"/>
+        <Footer x:Margin="0.3"/>
+        <PageMargins x:Bottom="0.5" x:Left="0.5" x:Right="0.5" x:Top="0.5"/>
+      </PageSetup>
+      <FitToPage/>
+      <Print>
+        <ValidPrinterInfo/>
+        <PaperSizeIndex>9</PaperSizeIndex>
+        <FitWidth>1</FitWidth>
+        <FitHeight>0</FitHeight>
+        <HorizontalResolution>600</HorizontalResolution>
+        <VerticalResolution>600</VerticalResolution>
+      </Print>
+    </WorksheetOptions>
+  </Worksheet>`;
+    }
+
+    function exportMovementExcel(data) {
+      const xml = buildSpreadsheetMlWorkbook(buildMovementXmlWorksheet(data));
+      downloadFile(`รายการรับเข้าย้ายออก_${data.ym}.xls`, xml, 'application/vnd.ms-excel;charset=utf-8');
+      showToast(`ส่งออกไฟล์ Excel รายการรับเข้า-ย้ายออก ${toThaiMonthLabel(data.ym)} (A4 แนวนอน) แล้ว`);
+    }
+
+    function exportFullReportExcel(ym) {
+      const moveData = computeMovementReportRows(ym, 'ALL', '');
+      const carcassData = computeCarcassRows(ym, 'ALL', '', ui.carcassSort);
+      const xml = buildSpreadsheetMlWorkbook([
+        buildMemoXmlWorksheet(ym),
+        buildMovementXmlWorksheet(moveData),
+        buildCarcassXmlWorksheet(carcassData)
+      ].join('\n'));
+      downloadFile(`รายงานสรุปสัตว์น้ำประจำเดือน_${ym}.xls`, xml, 'application/vnd.ms-excel;charset=utf-8');
+      showToast(`ส่งออกไฟล์ Excel ทั้งชุด (ปะหน้า + ย้าย แนวนอน + ซาก) ${toThaiMonthLabel(ym)} แล้ว`);
+    }
+
+    function renderCarcassSection(ymArg) {
       const isCarcass = ui.mortView === 'carcass';
       document.querySelectorAll('.mortview-btn').forEach(b => {
         const active = b.dataset.mortview === ui.mortView;
@@ -6323,8 +7551,8 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       document.getElementById('mort-sort').classList.toggle('hidden', isCarcass);
       document.getElementById('carcass-numeral-wrap').classList.toggle('hidden', !isCarcass);
 
-      const monthSel = document.getElementById('mort-month-select');
-      const ym = (monthSel && monthSel.value) || getTodayIso().slice(0, 7);
+      const monthSel = document.getElementById('report-month-select');
+      const ym = ymArg || (monthSel && monthSel.value) || getTodayIso().slice(0, 7);
       const q = document.getElementById('mort-search').value;
       renderCarcassTable(ym, q);
       const sortEl = document.getElementById('mort-sort');
@@ -6464,14 +7692,33 @@ html[data-theme="dark"] .waka-pill-btn:hover,
 
     function buildMemoComparisonText(ym, data) {
       const mLabel = toThaiMonthLabel(ym);
-      const prev = ym === '2026-11' ? state.monthlySnapshots.find(s => s.period_ym === '2026-10' && s.water_type === 'รวม') : null;
+      const [yNum, mNum] = String(ym || '').split('-').map(Number);
+      let prevYm = '';
+      let prevDate = null;
+      if (yNum && mNum) {
+        prevDate = new Date(yNum, mNum - 2, 1);
+        prevYm = `${prevDate.getFullYear()}-${String(prevDate.getMonth() + 1).padStart(2, '0')}`;
+      }
+      let prev = prevYm ? state.monthlySnapshots.find(s => s.period_ym === prevYm && s.water_type === 'รวม') : null;
+      if (!prev && prevYm) {
+        const hasPrevActivity = state.mortalityLogs.some(x => String(x.death_date || '').startsWith(prevYm))
+          || state.movementLogs.some(x => String(x.move_date || '').startsWith(prevYm));
+        if (hasPrevActivity) prev = computeMonthlyData(prevYm).all;
+      }
       if (!prev) {
         return `เดือน${mLabel} มีสัตว์น้ำตายจำนวนทั้งสิ้น ${fmtNum(data.all.qty_dead_total)} ตัว คิดเป็นร้อยละ ${data.all.mortality_rate_pct.toFixed(2)} ของสัตว์น้ำทั้งหมด และยอดเงินของสัตว์น้ำที่ตายเป็นเงินทั้งสิ้น ${fmtMoney(data.all.total_loss_baht)} บาท`;
       }
-      const diffQty = data.all.qty_dead_total - prev.qty_dead_total;
-      const diffBaht = data.all.total_loss_baht - prev.total_loss_baht;
-      const qWord = diffQty <= 0 ? `ลดลงจากเดือนตุลาคม จำนวน ${fmtNum(Math.abs(diffQty))} ตัว` : `เพิ่มขึ้นจากเดือนตุลาคม จำนวน ${fmtNum(diffQty)} ตัว`;
-      const bWord = diffBaht <= 0 ? `ลดลงจากเดือนตุลาคม เป็นเงิน ${fmtMoney(Math.abs(diffBaht))} บาท` : `เพิ่มขึ้นจากเดือนตุลาคม เป็นเงิน ${fmtMoney(diffBaht)} บาท`;
+      const prevName = (prevDate && prevDate.getFullYear() === yNum)
+        ? (THAI_MONTHS[prevDate.getMonth()] || toThaiMonthLabel(prevYm))
+        : toThaiMonthLabel(prevYm);
+      const diffQty = data.all.qty_dead_total - Number(prev.qty_dead_total || 0);
+      const diffBaht = Math.round((data.all.total_loss_baht - Number(prev.total_loss_baht || 0)) * 100) / 100;
+      const qWord = diffQty === 0
+        ? `เท่ากับเดือน${prevName}`
+        : (diffQty < 0 ? `ลดลงจากเดือน${prevName} จำนวน ${fmtNum(Math.abs(diffQty))} ตัว` : `เพิ่มขึ้นจากเดือน${prevName} จำนวน ${fmtNum(diffQty)} ตัว`);
+      const bWord = diffBaht === 0
+        ? `เท่ากับเดือน${prevName}`
+        : (diffBaht < 0 ? `ลดลงจากเดือน${prevName} เป็นเงิน ${fmtMoney(Math.abs(diffBaht))} บาท` : `เพิ่มขึ้นจากเดือน${prevName} เป็นเงิน ${fmtMoney(diffBaht)} บาท`);
       return `เดือน${mLabel} มีสัตว์น้ำตายจำนวนทั้งสิ้น ${fmtNum(data.all.qty_dead_total)} ตัว คิดเป็นร้อยละ ${data.all.mortality_rate_pct.toFixed(2)} ของสัตว์น้ำทั้งหมด มีอัตราการตาย${qWord} และยอดเงินของสัตว์น้ำที่ตายเป็นเงินทั้งสิ้น ${fmtMoney(data.all.total_loss_baht)} บาท ${bWord}`;
     }
 
@@ -6484,7 +7731,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       return `บันทึกข้อความ\nส่วนราชการ กลุ่มพิพิธภัณฑ์สัตว์น้ำ อุทยานวิทยาศาสตร์พระจอมเกล้า ณ หว้ากอ จังหวัดประจวบคีรีขันธ์\nเรื่อง สรุปรายงานผลการปฏิบัติงานจัดหาและจัดแสดง ประจำเดือน ${mLabel}\nเรียน หัวหน้ากลุ่มพิพิธภัณฑ์สัตว์น้ำ\n\n1. สัตว์น้ำจืดในตู้จัดแสดงทั้งหมด: เดิม ${data.fw.species_start} ชนิด ${fmtNum(data.fw.qty_start)} ตัว | เพิ่ม ${fmtNum(data.fw.qty_in)} | ส่งออก ${fmtNum(data.fw.qty_out)} | ตาย ${fmtNum(data.fw.qty_dead_total)} ตัว (เก็บ ${fmtNum(data.fw.qty_dead_kept)} / ไม่เก็บ ${fmtNum(data.fw.qty_dead_unkept)}) | คงเหลือ ${data.fw.species_end} ชนิด ${fmtNum(data.fw.qty_end)} ตัว (${data.fw.mortality_rate_pct.toFixed(2)}%) มูลค่าซาก ${fmtMoney(data.fw.total_loss_baht)} บาท\n2. สัตว์น้ำเค็มในตู้จัดแสดงทั้งหมด: เดิม ${data.sw.species_start} ชนิด ${fmtNum(data.sw.qty_start)} ตัว | เพิ่ม ${fmtNum(data.sw.qty_in)} | ส่งออก ${fmtNum(data.sw.qty_out)} | ตาย ${fmtNum(data.sw.qty_dead_total)} ตัว (เก็บ ${fmtNum(data.sw.qty_dead_kept)} / ไม่เก็บ ${fmtNum(data.sw.qty_dead_unkept)}) | คงเหลือ ${data.sw.species_end} ชนิด ${fmtNum(data.sw.qty_end)} ตัว (${data.sw.mortality_rate_pct.toFixed(2)}%) มูลค่าซาก ${fmtMoney(data.sw.total_loss_baht)} บาท\nรวมทั้งหมด: คงเหลือ ${data.all.species_end} ชนิด ${fmtNum(data.all.qty_end)} ตัว | ตายรวม ${fmtNum(data.all.qty_dead_total)} ตัว (${data.all.mortality_rate_pct.toFixed(2)}%) | รวมมูลค่าซาก ${fmtMoney(data.all.total_loss_baht)} บาท\n\n${compLine}\n\nในการนี้ งานจัดหาและจัดแสดง ได้เก็บซากสัตว์น้ำที่ตายไว้ในตู้แช่ห้องเตรียมอาหาร เพื่อรอทำลายซากต่อไป\nจึงเรียนมาเพื่อโปรดพิจารณา\n(${signerName})\nตำแหน่ง ${signerPos}`;
     }
 
-    function exportMemoDoc(ym) {
+    function buildMemoWordSectionHtml(ym) {
       const data = computeMonthlyData(ym);
       const mLabel = toThaiMonthLabel(ym);
       const [ymYear, ymMonth] = String(ym || '').split('-').map(Number);
@@ -6497,28 +7744,16 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       const staffName = escapeHtml(signer.fullName || '-');
       const staffPos = escapeHtml(signer.position || '-');
 
-      const docHtml = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
-<head>
-<meta charset="utf-8">
-<title>บันทึกข้อความ ${escapeHtml(mLabel)}</title>
-<style>
-  @page { size: A4; margin: 2cm 2cm 2cm 2.5cm; }
-  body { font-family: 'TH Sarabun New', 'TH SarabunPSK', 'Sarabun', sans-serif; font-size: 16pt; line-height: 1.3; color: #000000; }
-  p { margin: 0 0 6pt 0; }
-  .title { text-align: center; font-size: 22pt; font-weight: bold; margin-bottom: 10pt; }
-  .indent { text-indent: 2.5cm; text-align: justify; }
-  table.meta { width: 100%; border-collapse: collapse; margin-bottom: 8pt; }
-  table.meta td { padding: 1pt 0; vertical-align: top; }
-  table.data { width: 100%; border-collapse: collapse; margin: 8pt 0; font-size: 13.5pt; }
-  table.data th, table.data td { border: 1px solid #000000; padding: 3pt 4pt; }
-  table.data th { background-color: #e2e8f0; text-align: center; font-weight: bold; }
-  table.price { width: 70%; margin: 6pt auto 10pt auto; border-collapse: collapse; font-size: 15pt; }
-  table.price td { padding: 2pt 4pt; }
-  table.sign { width: 100%; border-collapse: collapse; margin-top: 24pt; }
-</style>
-</head>
-<body>
-  <div class="title">บันทึกข้อความ</div>
+      return `
+  <table class="header-tbl">
+    <tr>
+      <td style="width:58pt;vertical-align:top;padding:0;">
+        <img src="${GARUDA_DATA_URI}" width="57" height="57" style="width:42.5pt;height:42.5pt;display:block;" alt="ตราครุฑ" />
+      </td>
+      <td style="text-align:center;vertical-align:bottom;font-size:22pt;font-weight:bold;padding-bottom:2pt;">บันทึกข้อความ</td>
+      <td style="width:58pt;"></td>
+    </tr>
+  </table>
   <table class="meta">
     <tr><td colspan="2"><b>ส่วนราชการ</b> กลุ่มพิพิธภัณฑ์สัตว์น้ำ อุทยานวิทยาศาสตร์พระจอมเกล้า ณ หว้ากอ จังหวัดประจวบคีรีขันธ์</td></tr>
     <tr>
@@ -6529,7 +7764,8 @@ html[data-theme="dark"] .waka-pill-btn:hover,
     <tr><td colspan="2" style="padding-top:4pt;"><b>เรียน</b> หัวหน้ากลุ่มพิพิธภัณฑ์สัตว์น้ำ</td></tr>
   </table>
 
-  <p class="indent">ตามที่มอบหมายให้งานจัดหาและจัดแสดง กลุ่มพิพิธภัณฑ์สัตว์น้ำ ปฏิบัติหน้าที่ดูแล รักษาและอนุบาลสัตว์น้ำในตู้จัดแสดง ตู้อนุบาล ตลอดจนจัดเก็บซากสัตว์น้ำที่ตายและส่งทำลายนั้น งานจัดหาและจัดแสดง ได้จัดทำประวัติสัตว์น้ำที่มีอยู่ในตู้แสดงทั้งหมด เพื่อรายงานผลการปฏิบัติงานดังกล่าว และนำไปใช้เป็นข้อมูลในการวางแผนการจัดหาและจัดแสดงต่อไป โดยมีรายละเอียดดังนี้</p>
+  <p class="indent">ตามที่มอบหมายให้งานจัดหาและจัดแสดง กลุ่มพิพิธภัณฑ์สัตว์น้ำ ปฏิบัติหน้าที่ดูแล รักษาและอนุบาลสัตว์น้ำในตู้จัดแสดง ตู้อนุบาล ตลอดจนจัดเก็บซากสัตว์น้ำที่ตายและส่งทำลายนั้น งานจัดหาและจัดแสดง ได้จัดทำประวัติสัตว์น้ำที่มีอยู่ในตู้แสดงทั้งหมด เพื่อรายงานผลการปฏิบัติงานดังกล่าว และนำไปใช้เป็นข้อมูลในการวางแผนการจัดหาและจัดแสดงต่อไป</p>
+  <p class="indent">โดยมีรายละเอียดดังนี้</p>
 
   <table class="data">
     <thead>
@@ -6631,7 +7867,209 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         <p>ตำแหน่ง ${staffPos}</p>
       </td>
     </tr>
+  </table>`;
+    }
+
+    function buildMovementWordSectionHtml(ym) {
+      const dFmt = v => fmtMoveDigits(v);
+      const data = computeMovementReportRows(ym, 'ALL', '');
+      const mLabel = dFmt(toThaiMonthLabel(ym));
+      const qtyCell = v => v > 0 ? escapeHtml(dFmt(fmtNum(v))) : '';
+      const rowsHtml = data.rows.length > 0
+        ? data.rows.map(r => `
+          <tr>
+            <td style="text-align:center;white-space:nowrap;">${escapeHtml(dFmt(r.date_th))}</td>
+            <td style="text-align:center;white-space:nowrap;">${escapeHtml(dFmt(r.tank_id))}</td>
+            <td style="text-align:left;">${escapeHtml(r.species_name)}</td>
+            <td style="text-align:center;">${qtyCell(r.in_buy)}</td>
+            <td style="text-align:center;">${qtyCell(r.in_procure)}</td>
+            <td style="text-align:center;">${qtyCell(r.in_donate)}</td>
+            <td style="text-align:center;">${qtyCell(r.in_nursery)}</td>
+            <td style="text-align:center;">${qtyCell(r.in_display)}</td>
+            <td style="text-align:center;">${qtyCell(r.in_breed)}</td>
+            <td style="text-align:center;">${qtyCell(r.out_nursery)}</td>
+            <td style="text-align:center;">${qtyCell(r.out_display)}</td>
+            <td style="text-align:center;">${qtyCell(r.out_treat)}</td>
+            <td style="text-align:center;">${qtyCell(r.out_breed)}</td>
+            <td style="text-align:center;">${qtyCell(r.health_out)}</td>
+            <td style="text-align:center;">${qtyCell(r.health_return)}</td>
+            <td style="text-align:center;font-weight:bold;">${escapeHtml(dFmt(fmtNum(r.total_qty)))}</td>
+            <td style="text-align:right;">${r.unit_cost > 0 ? escapeHtml(dFmt(fmtMoney(r.unit_cost)) + (r.is_per_kg ? '/กก.' : '')) : ''}</td>
+            <td style="text-align:right;">${r.total_price > 0 ? escapeHtml(dFmt(fmtMoney(r.total_price))) : ''}</td>
+            <td style="text-align:left;">${escapeHtml(r.note)}</td>
+          </tr>`).join('')
+        : `<tr><td colspan="19" style="text-align:center;padding:10pt;">ไม่มีรายการสัตว์น้ำรับเข้า-ย้ายออกในเดือนนี้</td></tr>`;
+
+      const t = data.totals;
+      return `
+  <div class="sec-title">รายการสัตว์น้ำรับเข้า - ย้ายออก ภายในตู้จัดแสดง ประจำเดือน ${escapeHtml(mLabel)}</div>
+  <table class="mov-tbl">
+    <thead>
+      <tr>
+        <th rowspan="3">วัน/เดือน/ปี</th>
+        <th rowspan="3">ตู้จัดแสดง/<br/>ตู้อนุบาล</th>
+        <th rowspan="3" style="text-align:left;min-width:90pt;">ชนิดสัตว์น้ำ</th>
+        <th colspan="12">จำนวน(ตัว)</th>
+        <th rowspan="3">รวม</th>
+        <th rowspan="3">ราคา/หน่วย<br/>(บาท)</th>
+        <th rowspan="3">ราคา<br/>(บาท)</th>
+        <th rowspan="3">หมายเหตุ</th>
+      </tr>
+      <tr>
+        <th colspan="6">รับเข้า</th>
+        <th colspan="4">ย้ายออก</th>
+        <th colspan="2">งานสุขภาพ</th>
+      </tr>
+      <tr>
+        <th>จัดซื้อ</th><th>จัดหา</th><th>บริจาค</th><th>ตู้อนุบาล</th><th>ตู้จัดแสดง</th><th>เพาะเลี้ยง</th>
+        <th>ตู้อนุบาล</th><th>ตู้จัดแสดง</th><th>รักษา</th><th>เพาะเลี้ยง</th>
+        <th>ส่ง</th><th>รับคืน</th>
+      </tr>
+    </thead>
+    <tbody>${rowsHtml}</tbody>
+    <tfoot>
+      <tr style="background-color:#e2e8f0;font-weight:bold;">
+        <td colspan="2" style="text-align:center;">รวม</td>
+        <td style="text-align:center;">${escapeHtml(dFmt(fmtNum(t.speciesCount)))} ชนิด</td>
+        <td style="text-align:center;">${qtyCell(t.in_buy)}</td>
+        <td style="text-align:center;">${qtyCell(t.in_procure)}</td>
+        <td style="text-align:center;">${qtyCell(t.in_donate)}</td>
+        <td style="text-align:center;">${qtyCell(t.in_nursery)}</td>
+        <td style="text-align:center;">${qtyCell(t.in_display)}</td>
+        <td style="text-align:center;">${qtyCell(t.in_breed)}</td>
+        <td style="text-align:center;">${qtyCell(t.out_nursery)}</td>
+        <td style="text-align:center;">${qtyCell(t.out_display)}</td>
+        <td style="text-align:center;">${qtyCell(t.out_treat)}</td>
+        <td style="text-align:center;">${qtyCell(t.out_breed)}</td>
+        <td style="text-align:center;">${qtyCell(t.health_out)}</td>
+        <td style="text-align:center;">${qtyCell(t.health_return)}</td>
+        <td style="text-align:center;">${escapeHtml(dFmt(fmtNum(t.total_qty)))}</td>
+        <td></td>
+        <td style="text-align:right;">${t.total_price > 0 ? escapeHtml(dFmt(fmtMoney(t.total_price))) : ''}</td>
+        <td></td>
+      </tr>
+    </tfoot>
   </table>
+  <p style="font-weight:bold;margin-top:8pt;font-size:13pt;">สัตว์น้ำรับเข้า - ย้ายออก ภายในตู้จัดแสดงพิพิธภัณฑ์สัตว์น้ำหว้ากอ รวมทั้งสิ้น ${escapeHtml(dFmt(fmtNum(t.speciesCount)))} ชนิด ${escapeHtml(dFmt(fmtNum(t.total_qty)))} ตัว</p>
+  <table class="sum-cols">
+    <tr>
+      <td style="width:48%;vertical-align:top;">
+        <table class="noborder-sm">
+          <tr><td colspan="4"><b>${escapeHtml(dFmt('1. สัตว์น้ำรับเข้า'))}</b></td></tr>
+          <tr><td style="width:100pt;">จัดซื้อ</td><td>จำนวน</td><td style="text-align:right;font-weight:bold;">${escapeHtml(dFmt(fmtNum(t.in_buy)))}</td><td>ตัว</td></tr>
+          <tr><td>จัดหา</td><td>จำนวน</td><td style="text-align:right;font-weight:bold;">${escapeHtml(dFmt(fmtNum(t.in_procure)))}</td><td>ตัว</td></tr>
+          <tr><td>บริจาค</td><td>จำนวน</td><td style="text-align:right;font-weight:bold;">${escapeHtml(dFmt(fmtNum(t.in_donate)))}</td><td>ตัว</td></tr>
+          <tr><td>ตู้อนุบาล</td><td>จำนวน</td><td style="text-align:right;font-weight:bold;">${escapeHtml(dFmt(fmtNum(t.in_nursery)))}</td><td>ตัว</td></tr>
+          <tr><td>ตู้จัดแสดง</td><td>จำนวน</td><td style="text-align:right;font-weight:bold;">${escapeHtml(dFmt(fmtNum(t.in_display)))}</td><td>ตัว</td></tr>
+          <tr><td>งานเพาะเลี้ยง</td><td>จำนวน</td><td style="text-align:right;font-weight:bold;">${escapeHtml(dFmt(fmtNum(t.in_breed)))}</td><td>ตัว</td></tr>
+        </table>
+      </td>
+      <td style="width:4%;"></td>
+      <td style="width:48%;vertical-align:top;">
+        <table class="noborder-sm">
+          <tr><td colspan="4"><b>${escapeHtml(dFmt('2. สัตว์น้ำย้ายออก'))}</b></td></tr>
+          <tr><td style="width:100pt;">ตู้อนุบาล</td><td>จำนวน</td><td style="text-align:right;font-weight:bold;">${escapeHtml(dFmt(fmtNum(t.out_nursery)))}</td><td>ตัว</td></tr>
+          <tr><td>ตู้จัดแสดง</td><td>จำนวน</td><td style="text-align:right;font-weight:bold;">${escapeHtml(dFmt(fmtNum(t.out_display)))}</td><td>ตัว</td></tr>
+          <tr><td>รักษา</td><td>จำนวน</td><td style="text-align:right;font-weight:bold;">${escapeHtml(dFmt(fmtNum(t.out_treat)))}</td><td>ตัว</td></tr>
+          <tr><td>เพาะเลี้ยง</td><td>จำนวน</td><td style="text-align:right;font-weight:bold;">${escapeHtml(dFmt(fmtNum(t.out_breed)))}</td><td>ตัว</td></tr>
+          ${(t.health_out > 0 || t.health_return > 0) ? `<tr><td colspan="4" style="padding-top:4pt;">งานสุขภาพ: ส่งรักษา <b>${escapeHtml(dFmt(fmtNum(t.health_out)))}</b> ตัว • รับคืน <b>${escapeHtml(dFmt(fmtNum(t.health_return)))}</b> ตัว</td></tr>` : ''}
+        </table>
+      </td>
+    </tr>
+  </table>`;
+    }
+
+    function buildCarcassWordSectionHtml(ym) {
+      const dFmt = v => fmtCarcassDigits(v);
+      const showTenure = !!ui.carcassShowTenure;
+      const totalCols = showTenure ? 14 : 12;
+      const data = computeCarcassRows(ym, 'ALL', '', ui.carcassSort);
+      const mLabel = dFmt(toThaiMonthLabel(ym));
+      const rowsHtml = data.rows.length > 0
+        ? data.rows.map(r => `
+          <tr>
+            <td style="text-align:center;white-space:nowrap;">${escapeHtml(dFmt(r.date_th))}</td>
+            <td style="text-align:center;white-space:nowrap;">${escapeHtml(dFmt(r.tank_id))}</td>
+            <td style="text-align:left;">${escapeHtml(r.species_name)}</td>${showTenure ? `
+            <td style="text-align:center;white-space:nowrap;">${escapeHtml(dFmt(r.received_date_text))}</td>
+            <td style="text-align:center;white-space:nowrap;">${escapeHtml(dFmt(r.days_text))}</td>` : ''}
+            <td style="text-align:center;">${escapeHtml(r.symptom)}</td>
+            <td style="text-align:center;">${r.kept > 0 ? escapeHtml(dFmt(fmtNum(r.kept))) : ''}</td>
+            <td style="text-align:center;">${r.unkept > 0 ? escapeHtml(dFmt(fmtNum(r.unkept))) : ''}</td>
+            <td style="text-align:center;font-weight:bold;">${escapeHtml(dFmt(fmtNum(r.qty)))}</td>
+            <td style="text-align:center;">${r.size_cm !== '' ? escapeHtml(dFmt(r.size_cm)) : ''}</td>
+            <td style="text-align:center;">${r.weight_g !== '' ? escapeHtml(dFmt(fmtNum(r.weight_g))) : ''}</td>
+            <td style="text-align:right;">${r.unit_cost > 0 ? escapeHtml(dFmt(fmtMoney(r.unit_cost))) : ''}</td>
+            <td style="text-align:right;">${r.total_loss > 0 ? escapeHtml(dFmt(fmtMoney(r.total_loss))) : ''}</td>
+            <td style="text-align:center;">${escapeHtml(r.note)}</td>
+          </tr>`).join('')
+        : `<tr><td colspan="${totalCols}" style="text-align:center;padding:10pt;">ไม่มีรายการซากสัตว์น้ำในเดือนนี้</td></tr>`;
+
+      const t = data.totals;
+      return `
+  <div class="sec-title">รายการซากสัตว์น้ำกลุ่มพิพิธภัณฑ์สัตว์น้ำ ประจำเดือน ${escapeHtml(mLabel)}</div>
+  <table class="carc-tbl">
+    <thead>
+      <tr>
+        <th>วัน/เดือน/ปี</th><th>ตู้</th><th style="text-align:left;">ชนิดซากสัตว์น้ำ</th>${showTenure ? '<th>วันรับเข้า</th><th>ระยะเวลาที่จัดแสดง<br/>(วัน)</th>' : ''}<th>อาการที่พบ</th>
+        <th>เก็บซาก<br/>(ตัว)</th><th>ไม่เก็บซาก<br/>(ตัว)</th><th>รวม<br/>(ตัว)</th>
+        <th>ขนาด<br/>(ซม.)</th><th>น้ำหนัก<br/>(กรัม)</th><th>ราคา/หน่วย<br/>(บาท)</th><th>ราคารวม<br/>(บาท)</th><th>หมายเหตุ</th>
+      </tr>
+    </thead>
+    <tbody>${rowsHtml}</tbody>
+    <tfoot>
+      <tr style="background-color:#e2e8f0;font-weight:bold;">
+        <td colspan="2" style="text-align:center;">รวม</td>
+        <td style="text-align:center;">${escapeHtml(dFmt(fmtNum(t.speciesCount)))}</td>${showTenure ? '<td></td><td></td>' : ''}
+        <td></td>
+        <td style="text-align:center;">${escapeHtml(dFmt(fmtNum(t.kept)))}</td>
+        <td style="text-align:center;">${escapeHtml(dFmt(fmtNum(t.unkept)))}</td>
+        <td style="text-align:center;">${escapeHtml(dFmt(fmtNum(t.qty)))}</td>
+        <td></td><td></td><td></td>
+        <td style="text-align:right;">${escapeHtml(dFmt(fmtMoney(t.value)))}</td>
+        <td></td>
+      </tr>
+    </tfoot>
+  </table>
+  <table class="noborder-sm" style="margin-top:8pt;width:65%;">
+    <tr><td colspan="5"><b>สรุปซากสัตว์น้ำประจำเดือน ${escapeHtml(mLabel)}</b></td></tr>
+    <tr><td style="width:130pt;">${escapeHtml(dFmt('1.'))} สัตว์น้ำตายทั้งหมด</td><td style="text-align:right;font-weight:bold;">${escapeHtml(dFmt(fmtNum(t.speciesCount)))}</td><td>ชนิด</td><td style="text-align:right;font-weight:bold;">${escapeHtml(dFmt(fmtNum(t.qty)))}</td><td>ตัว</td></tr>
+    <tr><td>${escapeHtml(dFmt('2.'))} เก็บซาก</td><td></td><td></td><td style="text-align:right;font-weight:bold;">${escapeHtml(dFmt(fmtNum(t.kept)))}</td><td>ตัว</td></tr>
+    <tr><td>${escapeHtml(dFmt('3.'))} ไม่เก็บซาก</td><td></td><td></td><td style="text-align:right;font-weight:bold;">${escapeHtml(dFmt(fmtNum(t.unkept)))}</td><td>ตัว</td></tr>
+    <tr><td>${escapeHtml(dFmt('4.'))} รวมมูลค่าซากสัตว์น้ำ</td><td></td><td></td><td style="text-align:right;font-weight:bold;">${escapeHtml(dFmt(fmtMoney(t.value)))}</td><td>บาท</td></tr>
+  </table>`;
+    }
+
+    function getMemoWordCss_() {
+      return `
+  body { font-family: 'TH SarabunPSK', 'TH Sarabun New', 'Sarabun', sans-serif; font-size: 16pt; line-height: 1.25; color: #000000; }
+  p { margin: 0 0 4pt 0; }
+  table.header-tbl { width: 100%; border-collapse: collapse; margin-bottom: 4pt; }
+  .indent { text-indent: 2.5cm; text-align: justify; }
+  table.meta { width: 100%; border-collapse: collapse; margin-bottom: 6pt; }
+  table.meta td { padding: 1pt 0; vertical-align: top; }
+  table.data { width: 100%; border-collapse: collapse; margin: 6pt 0; font-size: 13.5pt; }
+  table.data th, table.data td { border: 1px solid #000000; padding: 3pt 4pt; }
+  table.data th { background-color: #e2e8f0; text-align: center; font-weight: bold; }
+  table.price { width: 70%; margin: 6pt auto 8pt auto; border-collapse: collapse; font-size: 15pt; }
+  table.price td { padding: 2pt 4pt; }
+  table.sign { width: 100%; border-collapse: collapse; margin-top: 22pt; }`;
+    }
+
+    function exportMemoDoc(ym) {
+      const mLabel = toThaiMonthLabel(ym);
+      const docHtml = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="utf-8">
+<title>บันทึกข้อความ ${escapeHtml(mLabel)}</title>
+<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]-->
+<style>
+  @page { size: 21cm 29.7cm; mso-page-orientation: portrait; margin: 1.27cm; }
+  ${getMemoWordCss_()}
+</style>
+</head>
+<body>
+${buildMemoWordSectionHtml(ym)}
 </body>
 </html>`;
 
@@ -6639,10 +8077,111 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       showToast(`ส่งออกไฟล์ Word บันทึกข้อความ ${mLabel} แล้ว`);
     }
 
+    function exportFullReportDoc(ym) {
+      const mLabel = toThaiMonthLabel(ym);
+      const docHtml = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="utf-8">
+<title>รายงานสรุปสัตว์น้ำประจำเดือน ${escapeHtml(mLabel)}</title>
+<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]-->
+<style>
+  @page Section1 { size: 21cm 29.7cm; mso-page-orientation: portrait; margin: 1.27cm; }
+  div.Section1 { page: Section1; }
+  @page Section2 { size: 29.7cm 21cm; mso-page-orientation: landscape; margin: 1cm 1.27cm; }
+  div.Section2 { page: Section2; }
+  @page Section3 { size: 21cm 29.7cm; mso-page-orientation: portrait; margin: 1.27cm; }
+  div.Section3 { page: Section3; }
+  ${getMemoWordCss_()}
+  .sec-title { text-align: center; font-size: 16pt; font-weight: bold; margin-bottom: 8pt; }
+  table.mov-tbl, table.carc-tbl { width: 100%; border-collapse: collapse; font-size: 10.5pt; }
+  table.mov-tbl th, table.mov-tbl td, table.carc-tbl th, table.carc-tbl td { border: 1px solid #000000; padding: 2pt 3pt; vertical-align: middle; }
+  table.mov-tbl th, table.carc-tbl th { background-color: #e2e8f0; text-align: center; font-weight: bold; }
+  table.sum-cols { width: 100%; border-collapse: collapse; margin-top: 6pt; }
+  table.noborder-sm { width: 100%; border-collapse: collapse; font-size: 13pt; }
+  table.noborder-sm td { border: none; padding: 1.5pt 3pt; }
+</style>
+</head>
+<body>
+<div class="Section1">
+${buildMemoWordSectionHtml(ym)}
+</div>
+<br clear="all" style="page-break-before:always;mso-break-type:section-break" />
+<div class="Section2">
+${buildMovementWordSectionHtml(ym)}
+</div>
+<br clear="all" style="page-break-before:always;mso-break-type:section-break" />
+<div class="Section3">
+${buildCarcassWordSectionHtml(ym)}
+</div>
+</body>
+</html>`;
+
+      downloadFile(`รายงานสรุปสัตว์น้ำประจำเดือน_${ym}.doc`, '\uFEFF' + docHtml, 'application/msword;charset=utf-8');
+      showToast(`ส่งออกไฟล์ Word ทั้งชุด (ปะหน้า แนวตั้ง + ย้าย แนวนอน + ซาก แนวตั้ง) ${mLabel} แล้ว`);
+    }
+
+    function triggerPrintReport(mode, section) {
+      renderReportTab();
+      const body = document.body;
+      const cleanupClasses = ['print-bundle', 'print-single-memo', 'print-single-movement', 'print-single-carcass'];
+      const oldStyle = document.getElementById('print-single-orientation-style');
+      if (oldStyle) oldStyle.remove();
+      body.classList.remove(...cleanupClasses);
+
+      if (mode === 'bundle') {
+        body.classList.add('print-bundle');
+      } else if (section) {
+        body.classList.add(`print-single-${section}`);
+        if (section === 'movement') {
+          const st = document.createElement('style');
+          st.id = 'print-single-orientation-style';
+          st.textContent = '@page { size: A4 landscape; margin: 1cm 1.27cm; }';
+          document.head.appendChild(st);
+        }
+      }
+
+      const cleanup = () => {
+        body.classList.remove(...cleanupClasses);
+        const st = document.getElementById('print-single-orientation-style');
+        if (st) st.remove();
+      };
+      window.addEventListener('afterprint', cleanup, { once: true });
+      setTimeout(() => {
+        window.print();
+        setTimeout(cleanup, 1000);
+      }, 40);
+    }
+
     function renderReportTab() {
-      const ym = document.getElementById('report-month-select').value;
+      const garudaEl = document.getElementById('memo-garuda-img');
+      if (garudaEl && !garudaEl.getAttribute('src')) garudaEl.src = GARUDA_DATA_URI;
+
+      const subTab = ui.reportSubTab || 'memo';
+      document.querySelectorAll('.report-subtab-btn').forEach(b => {
+        const active = b.dataset.reportsub === subTab;
+        b.className = `report-subtab-btn tap-target px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition ${active ? 'bg-navy-900 text-white' : 'text-slate-600 hover:text-slate-900'}`;
+      });
+      const showMemo = subTab === 'memo' || subTab === 'all';
+      const showMove = subTab === 'movement' || subTab === 'all';
+      const showCarcass = subTab === 'carcass' || subTab === 'all';
+      document.getElementById('report-panel-memo').classList.toggle('hidden', !showMemo);
+      document.getElementById('report-panel-movement').classList.toggle('hidden', !showMove);
+      document.getElementById('report-panel-carcass').classList.toggle('hidden', !showCarcass);
+      const wfWrap = document.getElementById('report-water-filter-wrap');
+      if (wfWrap) wfWrap.classList.toggle('hidden', subTab === 'memo');
+
+      const ym = document.getElementById('report-month-select').value || getTodayIso().slice(0, 7);
       const data = computeMonthlyData(ym);
       const mLabel = toThaiMonthLabel(ym);
+
+      const moveQ = (document.getElementById('move-report-search') || {}).value || '';
+      const mortQ = (document.getElementById('mort-search') || {}).value || '';
+      const movePreviewData = computeMovementReportRows(ym, ui.mortFilter, moveQ);
+      const carcassPreviewData = computeCarcassRows(ym, ui.mortFilter, mortQ, ui.carcassSort);
+      const badgeMove = document.getElementById('badge-report-move-count');
+      const badgeCarcass = document.getElementById('badge-report-carcass-count');
+      if (badgeMove) badgeMove.textContent = fmtNum(movePreviewData.rows.length);
+      if (badgeCarcass) badgeCarcass.textContent = fmtNum(carcassPreviewData.rows.length);
 
       const lockBadge = document.getElementById('report-lock-badge');
       const lockBtn = document.getElementById('btn-lock-month');
@@ -6755,6 +8294,9 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       const signer = getActiveSignerInfo();
       document.getElementById('memo-signer-name').textContent = signer.fullName || '-';
       document.getElementById('memo-signer-pos').textContent = signer.position || '-';
+
+      renderMovementTable(ym, moveQ);
+      renderCarcassSection(ym);
     }
 
     function normalizeSpeciesName(name) {
@@ -7391,77 +8933,121 @@ const THAI_SHORT_MONTHS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','�
       document.getElementById('log-month-filter').addEventListener('change', () => { renderLogsTab(); if (window.lucide) lucide.createIcons(); });
       document.getElementById('log-search').addEventListener('input', debounce(() => { renderLogsTab(); if (window.lucide) lucide.createIcons(); }, 250));
 
-      // Monthly Mortality Summary Tab (12-Col Carcass Table + Summary)
+      // Unified Monthly Report Sub-Tabs, Movement, Carcass & Exports
+      document.querySelectorAll('.report-subtab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          ui.reportSubTab = btn.dataset.reportsub || 'memo';
+          renderReportTab();
+          if (window.lucide) lucide.createIcons();
+        });
+      });
+
+      document.querySelectorAll('.movenum-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          ui.moveThaiNum = btn.dataset.movenum === 'th';
+          renderReportTab();
+        });
+      });
+      document.getElementById('move-report-search').addEventListener('input', debounce(() => {
+        renderReportTab();
+        if (window.lucide) lucide.createIcons();
+      }, 250));
+      document.getElementById('movement-empty-jump').addEventListener('click', e => {
+        const btn = e.target.closest('[data-move-jump-month]');
+        if (!btn) return;
+        document.getElementById('report-month-select').value = btn.dataset.moveJumpMonth;
+        renderReportTab();
+        if (window.lucide) lucide.createIcons();
+      });
+      document.getElementById('btn-export-move-xls').addEventListener('click', () => {
+        const ym = document.getElementById('report-month-select').value;
+        const data = computeMovementReportRows(ym, ui.mortFilter, document.getElementById('move-report-search').value);
+        if (data.rows.length === 0) { showToast('ไม่มีข้อมูลสำหรับส่งออก Excel', true); return; }
+        exportMovementExcel(data);
+      });
+      document.getElementById('btn-export-move-csv').addEventListener('click', () => {
+        const ym = document.getElementById('report-month-select').value;
+        const data = computeMovementReportRows(ym, ui.mortFilter, document.getElementById('move-report-search').value);
+        if (data.rows.length === 0) { showToast('ไม่มีข้อมูลสำหรับส่งออก CSV', true); return; }
+        exportMovementCsv(data);
+      });
+      document.getElementById('btn-copy-move-table').addEventListener('click', (e) => {
+        const ym = document.getElementById('report-month-select').value;
+        const data = computeMovementReportRows(ym, ui.mortFilter, document.getElementById('move-report-search').value);
+        if (data.rows.length === 0) { showToast('ไม่มีข้อมูลตารางสำหรับคัดลอก', true); return; }
+        copyText(buildMovementTsv(data), 'คัดลอกตารางรายการรับเข้า-ย้ายออกแล้ว', e.currentTarget);
+      });
+      document.getElementById('btn-print-move').addEventListener('click', () => triggerPrintReport('single', 'movement'));
+
       document.querySelectorAll('.mortview-btn').forEach(btn => {
-        btn.addEventListener('click', () => { ui.mortView = btn.dataset.mortview; renderMortalityTab(); if (window.lucide) lucide.createIcons(); });
+        btn.addEventListener('click', () => { ui.mortView = btn.dataset.mortview; renderReportTab(); if (window.lucide) lucide.createIcons(); });
       });
       document.querySelectorAll('.carcassnum-btn').forEach(btn => {
-        btn.addEventListener('click', () => { ui.carcassThaiNum = btn.dataset.carcassnum === 'th'; renderMortalityTab(); });
+        btn.addEventListener('click', () => { ui.carcassThaiNum = btn.dataset.carcassnum === 'th'; renderReportTab(); });
       });
       const btnToggleTenure = document.getElementById('btn-toggle-carcass-tenure');
       if (btnToggleTenure) {
         btnToggleTenure.addEventListener('click', () => {
           ui.carcassShowTenure = !ui.carcassShowTenure;
-          renderMortalityTab();
+          renderReportTab();
           if (window.lucide) lucide.createIcons();
         });
       }
-      document.getElementById('carcass-sort').addEventListener('change', e => { ui.carcassSort = e.target.value; renderMortalityTab(); });
+      document.getElementById('carcass-sort').addEventListener('change', e => { ui.carcassSort = e.target.value; renderReportTab(); });
       document.getElementById('carcass-empty-jump').addEventListener('click', e => {
         const btn = e.target.closest('[data-mort-jump-month]');
         if (!btn) return;
-        document.getElementById('mort-month-select').value = btn.dataset.mortJumpMonth;
-        renderMortalityTab();
+        document.getElementById('report-month-select').value = btn.dataset.mortJumpMonth;
+        renderReportTab();
         if (window.lucide) lucide.createIcons();
       });
       document.getElementById('btn-export-carcass-xls').addEventListener('click', () => {
-        const ym = document.getElementById('mort-month-select').value;
+        const ym = document.getElementById('report-month-select').value;
         const data = computeCarcassRows(ym, ui.mortFilter, document.getElementById('mort-search').value, ui.carcassSort);
         if (data.rows.length === 0) { showToast('ไม่มีข้อมูลสำหรับส่งออก Excel', true); return; }
         exportCarcassExcel(data);
       });
       document.getElementById('btn-export-carcass-csv').addEventListener('click', () => {
-        const ym = document.getElementById('mort-month-select').value;
+        const ym = document.getElementById('report-month-select').value;
         const data = computeCarcassRows(ym, ui.mortFilter, document.getElementById('mort-search').value, ui.carcassSort);
         if (data.rows.length === 0) { showToast('ไม่มีข้อมูลสำหรับส่งออก CSV', true); return; }
         exportCarcassCsv(data);
       });
       document.getElementById('btn-copy-carcass-table').addEventListener('click', (e) => {
-        const ym = document.getElementById('mort-month-select').value;
+        const ym = document.getElementById('report-month-select').value;
         const data = computeCarcassRows(ym, ui.mortFilter, document.getElementById('mort-search').value, ui.carcassSort);
         if (data.rows.length === 0) { showToast('ไม่มีข้อมูลตารางสำหรับคัดลอก', true); return; }
         copyText(buildCarcassTsv(data), 'คัดลอกตารางรายการซาก (12 คอลัมน์) แล้ว', e.currentTarget);
       });
-      document.getElementById('btn-print-carcass').addEventListener('click', () => window.print());
-      document.getElementById('mort-month-select').addEventListener('change', () => { renderMortalityTab(); if (window.lucide) lucide.createIcons(); });
+      document.getElementById('btn-print-carcass').addEventListener('click', () => triggerPrintReport('single', 'carcass'));
       document.querySelectorAll('.mortfilter-btn').forEach(btn => {
-        btn.addEventListener('click', () => { ui.mortFilter = btn.dataset.mortfilter; renderMortalityTab(); if (window.lucide) lucide.createIcons(); });
+        btn.addEventListener('click', () => { ui.mortFilter = btn.dataset.mortfilter; renderReportTab(); if (window.lucide) lucide.createIcons(); });
       });
-      document.getElementById('mort-search').addEventListener('input', debounce(() => { renderMortalityTab(); if (window.lucide) lucide.createIcons(); }, 250));
-      document.getElementById('mort-sort').addEventListener('change', e => { ui.mortSort = e.target.value; renderMortalityTab(); if (window.lucide) lucide.createIcons(); });
+      document.getElementById('mort-search').addEventListener('input', debounce(() => { renderReportTab(); if (window.lucide) lucide.createIcons(); }, 250));
+      document.getElementById('mort-sort').addEventListener('change', e => { ui.mortSort = e.target.value; renderReportTab(); if (window.lucide) lucide.createIcons(); });
       document.getElementById('mort-empty-jump').addEventListener('click', e => {
         const btn = e.target.closest('[data-mort-jump-month]');
         if (!btn) return;
-        document.getElementById('mort-month-select').value = btn.dataset.mortJumpMonth;
-        renderMortalityTab();
+        document.getElementById('report-month-select').value = btn.dataset.mortJumpMonth;
+        renderReportTab();
         if (window.lucide) lucide.createIcons();
       });
       document.getElementById('btn-copy-mort-table').addEventListener('click', (e) => {
-        const ym = document.getElementById('mort-month-select').value;
+        const ym = document.getElementById('report-month-select').value;
         const summary = computeMonthlyMortalitySummary(ym, ui.mortFilter, document.getElementById('mort-search').value, ui.mortSort);
         if (summary.speciesRows.length === 0) { showToast('ไม่มีข้อมูลตารางสำหรับคัดลอก', true); return; }
         copyText(buildMortalityTableTsv(summary), 'คัดลอกตารางสรุปการตายแล้ว', e.currentTarget);
       });
       document.getElementById('btn-export-mort-csv').addEventListener('click', () => {
-        const ym = document.getElementById('mort-month-select').value;
+        const ym = document.getElementById('report-month-select').value;
         const summary = computeMonthlyMortalitySummary(ym, ui.mortFilter, document.getElementById('mort-search').value, ui.mortSort);
         if (summary.speciesRows.length === 0) { showToast('ไม่มีข้อมูลสำหรับส่งออก CSV', true); return; }
         exportMortalityCsv(summary);
       });
-      document.getElementById('btn-print-mort').addEventListener('click', () => window.print());
+      document.getElementById('btn-print-mort').addEventListener('click', () => triggerPrintReport('single', 'carcass'));
 
-      // Report & Lock Month
-      document.getElementById('report-month-select').addEventListener('change', () => renderReportTab());
+      // Report, Lock Month & Unified Exports
+      document.getElementById('report-month-select').addEventListener('change', () => { renderReportTab(); if (window.lucide) lucide.createIcons(); });
       document.getElementById('btn-lock-month').addEventListener('click', () => {
         const ym = document.getElementById('report-month-select').value;
         const data = computeMonthlyData(ym);
@@ -7492,7 +9078,16 @@ const THAI_SHORT_MONTHS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','�
         const ym = document.getElementById('report-month-select').value;
         exportMemoDoc(ym);
       });
-      document.getElementById('btn-print-memo').addEventListener('click', () => window.print());
+      document.getElementById('btn-print-memo').addEventListener('click', () => triggerPrintReport('single', 'memo'));
+      document.getElementById('btn-export-full-doc').addEventListener('click', () => {
+        const ym = document.getElementById('report-month-select').value;
+        exportFullReportDoc(ym);
+      });
+      document.getElementById('btn-export-full-xls').addEventListener('click', () => {
+        const ym = document.getElementById('report-month-select').value;
+        exportFullReportExcel(ym);
+      });
+      document.getElementById('btn-print-full-report').addEventListener('click', () => triggerPrintReport('bundle'));
 
       // Settings Modal
       document.getElementById('btn-open-staff').addEventListener('click', openSettingsModal);
