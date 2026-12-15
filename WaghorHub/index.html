@@ -3263,11 +3263,28 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       return HUB_CONFIG.authUrl;
     }
 
+    function isSupportOnlyAccount(user) {
+      if (!user || typeof user !== "object") return false;
+      const role = String(user.role || "").trim().toUpperCase();
+      const staffId = String(user.staffId || "").trim().toUpperCase();
+      return (
+        role === "SUPPORT_HEAD" ||
+        role === "SUPPORT" ||
+        role === "TECHNICIAN" ||
+        role === "TECH_LEAD" ||
+        role === "SUPERVISOR" ||
+        staffId.startsWith("SUP")
+      );
+    }
+
     function getPermittedApps() {
       if (!currentUser) return [];
       const perms = (currentUser && currentUser.permissions && typeof currentUser.permissions === "object")
         ? currentUser.permissions
         : {};
+      if (isSupportOnlyAccount(currentUser)) {
+        return APPS_DATA.filter(app => app.id === "maintenance-request" && (!app.permKey || perms[app.permKey] === true));
+      }
       return APPS_DATA.filter(app => !app.permKey || perms[app.permKey] === true);
     }
 
@@ -3694,7 +3711,15 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       const permittedApps = getPermittedApps();
       const permittedFavs = getPermittedFavorites();
       el.filterBar.textContent = "";
-      CATEGORIES.forEach(cat => {
+      const hideEmptyCats = isSupportOnlyAccount(currentUser);
+      const visibleCategories = CATEGORIES.filter(cat => {
+        if (!hideEmptyCats || cat.id === "all" || cat.id === "favorite") return true;
+        return permittedApps.some(a => a.category === cat.id);
+      });
+      if (!visibleCategories.some(c => c.id === state.category)) {
+        state.category = "all";
+      }
+      visibleCategories.forEach(cat => {
         let count = 0;
         if (cat.id === "all") count = permittedApps.length;
         else if (cat.id === "favorite") count = permittedFavs.length;
@@ -5088,6 +5113,9 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       const perms = (profile.permissions && typeof profile.permissions === "object")
         ? profile.permissions
         : {};
+      if (isSupportOnlyAccount(profile)) {
+        return (HUB_CONFIG.actionSources || []).filter(src => src.id === "aquaservice" && (!src.permKey || perms[src.permKey] === true));
+      }
       return (HUB_CONFIG.actionSources || []).filter(src => !src.permKey || perms[src.permKey] === true);
     }
 
