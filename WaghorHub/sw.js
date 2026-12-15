@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'waghor-hub-';
-const CACHE_NAME = 'waghor-hub-v2.1.19-gh1-c6f5fd4f';
+const CACHE_NAME = 'waghor-hub-v2.1.20-gh1-638bb3ac';
 const PUSH_GATEWAY_URL = 'https://waghor-push-gateway.waghoraquarium.workers.dev';
 const ASSETS_TO_CACHE = [
   './',

@@ -3707,15 +3707,14 @@ html[data-theme="dark"] .waka-pill-btn:hover,
     function renderFilters() {
       const permittedApps = getPermittedApps();
       const permittedFavs = getPermittedFavorites();
-      el.filterBar.textContent = "";
-      const hideEmptyCats = isSupportOnlyAccount(currentUser);
-      const visibleCategories = CATEGORIES.filter(cat => {
-        if (!hideEmptyCats || cat.id === "all" || cat.id === "favorite") return true;
-        return permittedApps.some(a => a.category === cat.id);
-      });
-      if (!visibleCategories.some(c => c.id === state.category)) {
+      const isSup = isSupportOnlyAccount(currentUser);
+      const visibleCategories = isSup
+        ? CATEGORIES.filter(cat => cat.id === "all" || cat.id === "favorite" || permittedApps.some(a => a.category === cat.id))
+        : CATEGORIES;
+      if (isSup && !visibleCategories.some(cat => cat.id === state.category)) {
         state.category = "all";
       }
+      el.filterBar.textContent = "";
       visibleCategories.forEach(cat => {
         let count = 0;
         if (cat.id === "all") count = permittedApps.length;
@@ -4460,7 +4459,8 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       inboxLoading: false,
       inboxError: "",
       inboxLastFetchedAt: 0,
-      inboxFromCache: false
+      inboxFromCache: false,
+      lastEnableError: ""
     };
 
     function isPushCapable() {
@@ -4576,6 +4576,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         enableBtn.hidden = true;
         disableBtn.hidden = true;
       } else if (pushState.subscribed && perm === "granted") {
+        pushState.lastEnableError = "";
         pill.classList.add("is-on");
         titleEl.textContent = "เปิดรับแจ้งเตือนบนเครื่องนี้แล้ว";
         descEl.textContent = `บัญชี: ${currentUser.fullName || currentUser.staffId}`;
@@ -4583,8 +4584,11 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         disableBtn.hidden = false;
       } else {
         pill.classList.add("is-warn");
-        titleEl.textContent = "ยังไม่ได้เปิดรับแจ้งเตือนบนเครื่องนี้";
-        descEl.textContent = "แตะปุ่มเพื่อรับแจ้งเตือนงานแจ้งซ่อม ตารางนำชม และตรวจตู้ปลาทันที";
+        titleEl.textContent = pushState.lastEnableError
+          ? "เปิดรับแจ้งเตือนไม่สำเร็จ"
+          : "ยังไม่ได้เปิดรับแจ้งเตือนบนเครื่องนี้";
+        descEl.textContent = pushState.lastEnableError
+          || "แตะปุ่มเพื่อรับแจ้งเตือนงานแจ้งซ่อม ตารางนำชม และตรวจตู้ปลาทันที";
         enableBtn.hidden = false;
         disableBtn.hidden = true;
       }
@@ -4624,9 +4628,14 @@ html[data-theme="dark"] .waka-pill-btn:hover,
           qBtn.textContent = "เปิดรับแจ้งเตือนแล้ว ✓";
           qBtn.setAttribute("aria-checked", "true");
         } else {
-          qState.textContent = "ปิดอยู่";
+          if (pushState.lastEnableError) {
+            qState.classList.add("is-warn");
+            qState.textContent = "เปิดไม่สำเร็จ";
+          } else {
+            qState.textContent = "ปิดอยู่";
+          }
           qBtn.classList.add("is-primary");
-          qBtn.textContent = pushState.busy ? "กำลังเปิด..." : "เปิดแจ้งเตือน";
+          qBtn.textContent = pushState.busy ? "กำลังเปิด..." : (pushState.lastEnableError ? "ลองเปิดอีกครั้ง" : "เปิดแจ้งเตือน");
           qBtn.setAttribute("aria-checked", "false");
         }
       }
@@ -4920,6 +4929,40 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       }
     }
 
+    function formatPushErrorDetail(step, err) {
+      const name = (err && err.name) ? String(err.name) : "Error";
+      const msg = (err && err.message) ? String(err.message) : String(err || "");
+      const isTimeout = name === "AbortError" || /timeout|timed out/i.test(msg);
+      const isNetwork = name === "TypeError" || /failed to fetch|networkerror|load failed/i.test(msg);
+      const code = msg && msg !== name ? `${name}: ${msg}` : name;
+
+      if (step === "vapid") {
+        if (isTimeout || isNetwork) {
+          return `เชื่อมต่อ Push Gateway ไม่ได้ (เน็ตมือถืออาจบล็อก *.workers.dev ลองสลับเป็น Wi-Fi) [${isTimeout ? "Timeout" : "Network"}]`;
+        }
+        return `ดึง VAPID key ไม่สำเร็จ [${code}]`;
+      }
+      if (step === "sw") {
+        return `Service Worker ไม่พร้อมทำงาน (ลองปิดแอปแล้วเปิดใหม่) [${code}]`;
+      }
+      if (step === "subscribe") {
+        if (name === "AbortError" || /push service error/i.test(msg)) {
+          return `เบราว์เซอร์/FCM ปฏิเสธการลงทะเบียน (เช็คว่าเปิดผ่าน Chrome ปกติ ไม่ใช่ LINE/Incognito และมี Google Play Services) [${name}]`;
+        }
+        if (name === "NotAllowedError") {
+          return `ระบบไม่อนุญาตให้สร้างสิทธิ์ Push (ตรวจสอบการตั้งค่าแจ้งเตือนของ Chrome/โหมดไม่ระบุตัวตน) [${name}]`;
+        }
+        return `ลงทะเบียน Push บนอุปกรณ์ไม่สำเร็จ [${code}]`;
+      }
+      if (step === "gateway") {
+        if (isTimeout || isNetwork) {
+          return `ส่งข้อมูลอุปกรณ์ไป Push Gateway ไม่สำเร็จ (เน็ตมือถืออาจบล็อก *.workers.dev ลองสลับเป็น Wi-Fi) [${isTimeout ? "Timeout" : "Network"}]`;
+        }
+        return `บันทึกอุปกรณ์เข้าเซิร์ฟเวอร์ไม่สำเร็จ [${code}]`;
+      }
+      return `เปิดรับแจ้งเตือนไม่สำเร็จ (${step}) [${code}]`;
+    }
+
     async function enablePushNotifications() {
       if (!currentUser || !currentUser.staffId || pushState.busy) return;
       if (isIOS && !isStandalone) {
@@ -4933,19 +4976,32 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       }
 
       pushState.busy = true;
+      pushState.lastEnableError = "";
       updatePushUI();
+      let step = "permission";
       try {
         const permission = await Notification.requestPermission();
         if (permission !== "granted") {
           toast("ไม่ได้รับอนุญาตแจ้งเตือน");
           return;
         }
+
+        step = "vapid";
         const keyRes = await fetchWithTimeout(`${HUB_CONFIG.pushGatewayUrl}/api/vapid-public-key`, {}, 10000);
         if (!keyRes.ok) throw new Error(`VAPID key HTTP ${keyRes.status}`);
         const { publicKey } = await keyRes.json();
         if (!publicKey) throw new Error("Missing VAPID publicKey");
 
-        const reg = await navigator.serviceWorker.ready;
+        step = "sw";
+        let swTimeoutId;
+        const reg = await Promise.race([
+          navigator.serviceWorker.ready,
+          new Promise((_, reject) => {
+            swTimeoutId = setTimeout(() => reject(new Error("SW ready timeout")), 8000);
+          })
+        ]).finally(() => clearTimeout(swTimeoutId));
+
+        step = "subscribe";
         let sub = await reg.pushManager.getSubscription();
         if (!sub) {
           sub = await reg.pushManager.subscribe({
@@ -4953,13 +5009,18 @@ html[data-theme="dark"] .waka-pill-btn:hover,
             applicationServerKey: urlBase64ToUint8Array(publicKey)
           });
         }
+
+        step = "gateway";
         await sendSubscriptionToGateway(sub, currentUser);
         pushState.subscribed = true;
+        pushState.lastEnableError = "";
         safeSetStorage(localStorage, "push-optin-dismissed", "0");
         toast("เปิดรับการแจ้งเตือนเรียบร้อยแล้ว");
       } catch (err) {
-        console.warn("Enable push failed:", err);
-        toast("เปิดรับแจ้งเตือนไม่สำเร็จ กรุณาลองใหม่");
+        const detail = formatPushErrorDetail(step, err);
+        pushState.lastEnableError = detail;
+        console.error("Enable push failed at step:", step, err);
+        toast(detail, 6000);
       } finally {
         pushState.busy = false;
         updatePushUI();
@@ -6076,6 +6137,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         pushState.inboxError = "";
         pushState.inboxLastFetchedAt = 0;
         pushState.inboxFromCache = false;
+        pushState.lastEnableError = "";
         syncOsBadge(0);
         updatePushUI();
         renderAuthorizedHub();
