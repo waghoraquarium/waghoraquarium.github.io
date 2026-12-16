@@ -251,14 +251,15 @@
       margin-bottom: 10px;
     }
     .hero-greeting {
-      display: inline-flex; align-items: center; gap: 6px;
-      min-height: 28px; padding: 5px 12px; border-radius: var(--r-pill);
+      display: inline-flex; align-items: center; gap: 5px;
+      min-height: 28px; padding: 4px 10px; border-radius: var(--r-pill);
       background: rgba(255, 255, 255, .16);
       border: 1px solid rgba(255, 255, 255, .18);
-      font-size: .78rem; font-weight: 500; line-height: 1.3;
+      font-size: clamp(.68rem, 2.9vw, .78rem); font-weight: 500; line-height: 1.3;
+      white-space: nowrap; max-width: 100%;
       margin: 0;
     }
-    .hero-greeting svg { width: 14px; height: 14px; }
+    .hero-greeting svg { width: 14px; height: 14px; flex-shrink: 0; }
     .hero-title {
       font-family: var(--font-head);
       font-size: clamp(1.4rem, 4.2vw, 2rem);
@@ -388,8 +389,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
+      gap: 8px;
+      margin-bottom: 4px;
     }
     .action-center.is-zero .action-center-head {
       margin-bottom: 0;
@@ -399,7 +400,7 @@
       align-items: center;
       gap: 8px;
       min-width: 0;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
     }
     .action-center-title {
       margin: 0;
@@ -408,6 +409,7 @@
       font-weight: 700;
       color: var(--ink);
       letter-spacing: -.01em;
+      white-space: nowrap;
     }
     .action-total-pill {
       display: inline-flex;
@@ -424,6 +426,8 @@
       font-size: .74rem;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .action-total-pill.is-urgent {
       background: #FEF2F2;
@@ -460,13 +464,22 @@
       flex-shrink: 0;
     }
     .action-updated-at {
+      display: block;
+      margin-bottom: 10px;
       font-size: .72rem;
       font-weight: 500;
       color: var(--muted);
-      white-space: nowrap;
+      white-space: normal;
+      line-height: 1.4;
       font-variant-numeric: tabular-nums;
     }
+    .action-updated-at:empty {
+      display: none;
+      margin-bottom: 0;
+    }
     .action-center.is-zero .action-updated-at {
+      margin-top: 4px;
+      margin-bottom: 0;
       color: #047857;
     }
     .action-refresh-btn {
@@ -2844,12 +2857,12 @@ html[data-theme="dark"] .waka-pill-btn:hover,
           <span>วันนี้ไม่มีงานค้าง — เยี่ยมมาก</span>
         </div>
         <div class="action-center-meta">
-          <span class="action-updated-at" id="actionUpdatedAt"></span>
           <button type="button" class="action-refresh-btn" id="actionRefreshBtn" aria-label="รีเฟรชงานค้างล่าสุด" title="รีเฟรชงานค้างล่าสุด">
             <svg aria-hidden="true"><use href="#i-refresh"/></svg>
           </button>
         </div>
       </div>
+      <div class="action-updated-at" id="actionUpdatedAt"></div>
       <div class="action-list" id="actionList" role="list"></div>
       <div class="action-error-empty" id="actionErrorEmpty" hidden></div>
       <div class="action-errors" id="actionErrors" hidden></div>
