@@ -16,8 +16,8 @@
   <link rel="preconnect" href="https://script.google.com" />
   <link rel="preconnect" href="https://script.googleusercontent.com" />
   <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../shared/auth/waghor_auth.css" />
-  <script src="../shared/auth/waghor_auth.js"></script>
+  <link rel="stylesheet" href="../shared/auth/waghor_auth.css?v=20261216" />
+  <script src="../shared/auth/waghor_auth.js?v=20261216"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
   <style>
     :root {
@@ -1448,8 +1448,8 @@
       50% { opacity: 0.45; transform: scale(0.8); }
     }
   </style>
-  <link rel="stylesheet" href="../shared/splash/waghor_splash.css" />
-  <script src="../shared/splash/waghor_splash.js"></script>
+  <link rel="stylesheet" href="../shared/splash/waghor_splash.css?v=20261216" />
+  <script src="../shared/splash/waghor_splash.js?v=20261216"></script>
   <style id="waghor-micro-ux-css">
     .wmi-btn-loading {
       position: relative;
@@ -2685,12 +2685,6 @@
           <span class="hint">URL จากการ Deploy ไฟล์ Code.gs ใน Google Sheet Waghor_AquaTag_DB (เว้นว่างเพื่อใช้โหมดออฟไลน์)</span>
         </div>
 
-        <div class="field">
-          <label for="staffTokenInput">รหัสยืนยันเจ้าหน้าที่ (Staff Token)</label>
-          <input id="staffTokenInput" type="password" inputmode="numeric" autocomplete="off" placeholder="กรอกรหัส PIN เจ้าหน้าที่ (4 หลัก)" />
-          <span class="hint">ระบบจะจำรหัสเฉพาะช่วงที่เปิดหน้านี้ (sessionStorage) เพื่อความปลอดภัยบนเครื่องส่วนกลาง</span>
-        </div>
-
         <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px;">
           <button class="btn btn-primary btn-sm" id="btnSaveGasUrl" type="button">บันทึกและเชื่อมต่อ</button>
           <button class="btn btn-outline btn-sm" id="btnTestGasUrl" type="button">ทดสอบการเชื่อมต่อ</button>
@@ -2784,7 +2778,6 @@
     const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbzjUQlXXtkxpf9E_a_rgR5p-GYMOBC0Z9RCQBZfQzimddHoD7r68vTIq5Opfq83KCmH/exec'; // Live Waghor_AquaTag_DB Apps Script Web App URL
     const STORAGE_KEY = 'waghor_aquatag_state_v1';
     const GAS_URL_KEY = 'waghor_aquatag_gas_url';
-    const STAFF_TOKEN_KEY = 'waghor_aquatag_staff_token';
     const AQUALOG_SYNC_TS_KEY = 'waghor_aquatag_aqualog_sync_ts';
     const AQUALOG_SYNC_COOLDOWN_MS = 10 * 60 * 1000; // 10 minutes
     const SYNC_META_KEY = 'waghor_aquatag_sync_meta_v1';
@@ -2929,7 +2922,6 @@
     // =========================================================================
     const state = {
       gasUrl: DEFAULT_GAS_URL,
-      staffToken: '',
       isCloudConnected: false,
       hydratedFromLocal: false,
       tanks: [],
@@ -3203,7 +3195,7 @@
             }
             saveOutbox(remaining);
             if (err && err.isAuthError) {
-              showToast('ซิงค์คิวค้างหยุดชั่วคราว: กรุณากรอก Staff Token ใหม่', 'error');
+              showToast('ซิงค์คิวค้างหยุดชั่วคราว: เซสชัน SSO หมดอายุ กรุณาเข้าสู่ระบบใหม่', 'error');
             } else {
               showToast('ซิงค์คิวค้างไม่สำเร็จ: ' + (err && err.message ? err.message : 'เซิร์ฟเวอร์ปฏิเสธคำขอ'), 'error');
             }
@@ -3275,9 +3267,6 @@
     function loadLocalState() {
       try {
         const savedUrl = localStorage.getItem(GAS_URL_KEY);
-        try { state.staffToken = sessionStorage.getItem(STAFF_TOKEN_KEY) || ''; } catch (e) {}
-        const tokInput = document.getElementById('staffTokenInput');
-        if (tokInput && state.staffToken) tokInput.value = state.staffToken;
         if (savedUrl) state.gasUrl = savedUrl;
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
@@ -3353,6 +3342,31 @@
     // =========================================================================
     // CLOUD API CLIENT (Google Apps Script)
     // =========================================================================
+    const SSO_PROTECTED_ACTIONS = new Set([
+      'verifyAuth', 'saveTankProfile', 'saveSign', 'deleteSign',
+      'aiDraftSpecies', 'fetchExternalImageBase64', 'autoMatchDrivePhotos'
+    ]);
+
+    function getActiveSsoToken() {
+      if (window.WaghorAuth && typeof window.WaghorAuth.getToken === 'function') {
+        return String(window.WaghorAuth.getToken() || '').trim();
+      }
+      return '';
+    }
+
+    function triggerSsoAuth(reason) {
+      const msg = reason || 'เซสชันหมดอายุ กรุณาเข้าสู่ระบบผ่าน Waghor Central SSO';
+      if (window.WaghorAuth) {
+        if (typeof window.WaghorAuth.requireAuth === 'function') {
+          window.WaghorAuth.requireAuth(msg);
+          return;
+        }
+        if (typeof window.WaghorAuth.forceRelogin === 'function') {
+          window.WaghorAuth.forceRelogin(msg);
+        }
+      }
+    }
+
     async function callGas(action, payload = {}, timeoutMs = 45000) {
       if (!state.gasUrl) {
         const noUrlErr = new Error('ยังไม่ได้ตั้งค่า Apps Script URL');
@@ -3364,13 +3378,21 @@
         offErr.isNetworkError = true;
         throw offErr;
       }
+      const sessionToken = getActiveSsoToken();
+      if (SSO_PROTECTED_ACTIONS.has(action) && !sessionToken) {
+        triggerSsoAuth('ไม่พบเซสชัน SSO กรุณาเข้าสู่ระบบผ่าน Waghor Central SSO');
+        const authErr = new Error('ไม่พบเซสชัน SSO กรุณาเข้าสู่ระบบผ่าน Waghor Central SSO');
+        authErr.isAuthError = true;
+        authErr.isServerRejection = true;
+        throw authErr;
+      }
       const ctrl = new AbortController();
       const timer = setTimeout(() => ctrl.abort(), timeoutMs);
       try {
         const resp = await fetch(state.gasUrl, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action, staffToken: state.staffToken || '', sessionToken: (window.WaghorAuth && typeof window.WaghorAuth.getToken === 'function' ? window.WaghorAuth.getToken() : ''), ...payload }),
+          body: JSON.stringify({ action, sessionToken, ...payload }),
           signal: ctrl.signal
         });
         if (!resp.ok) {
@@ -3381,13 +3403,16 @@
         }
         const data = await resp.json();
         if (!data.ok) {
-          if (data.authRequired) {
-            openModal('settingsModal');
-            const tokEl = document.getElementById('staffTokenInput');
-            if (tokEl) setTimeout(() => tokEl.focus(), 120);
+          const isAuthFail = Boolean(
+            data.authRequired ||
+            data.code === 'AUTH_INVALID' ||
+            (typeof data.code === 'string' && data.code.startsWith('AUTH_'))
+          );
+          if (isAuthFail) {
+            triggerSsoAuth(data.error || 'เซสชัน SSO หมดอายุ กรุณาเข้าสู่ระบบใหม่');
           }
           const srvErr = new Error(data.error || 'เกิดข้อผิดพลาดจาก Apps Script');
-          srvErr.isAuthError = Boolean(data.authRequired);
+          srvErr.isAuthError = isAuthFail;
           srvErr.isServerRejection = true;
           throw srvErr;
         }
@@ -5427,7 +5452,7 @@
               );
             }
           } else {
-            // Rollback optimistic clean state on server/PIN rejection
+            // Rollback optimistic clean state on server/SSO rejection
             sign._dirty = prevDirty || true;
             updateDirtyIndicator();
             renderSpeciesList();
@@ -5487,7 +5512,7 @@
               showToast('ไม่สามารถลบป้ายได้ กรุณาลองใหม่อีกครั้ง', 'error');
             }
           } else {
-            // Rollback on server/PIN error
+            // Rollback on server/SSO error
             state.signs.splice(Math.max(0, prevIndex), 0, snapshot);
             state.activeSignId = prevActiveSignId;
             saveLocalState();
@@ -6069,12 +6094,6 @@
         }
         state.gasUrl = url;
         try { localStorage.setItem(GAS_URL_KEY, url); } catch (e) {}
-        const tokVal = ($('staffTokenInput') ? $('staffTokenInput').value.trim() : '');
-        state.staffToken = tokVal;
-        try {
-          if (tokVal) sessionStorage.setItem(STAFF_TOKEN_KEY, tokVal);
-          else sessionStorage.removeItem(STAFF_TOKEN_KEY);
-        } catch (e) {}
         closeModal('settingsModal');
         await loadCloudBootstrap(false, { nocache: 1 });
       });
