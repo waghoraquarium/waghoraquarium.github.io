@@ -12,7 +12,9 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self';">
   <title>ใบแจ้งซ่อม/แจ้งติดตั้ง - หว้ากอ</title>
+  <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="../WaghorHub/icons/app-maintenance.png?v=2">
+  <script>(function(){try{var t=localStorage.getItem("waghor_theme");if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t);}}catch(_){}})();</script>
   <link rel="apple-touch-startup-image" href="/WaghorHub/icons/splash-waghor.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -286,7 +288,7 @@
       }
       .side-brand-code {
         font-family: var(--font-mono);
-        font-size: 10.5px;
+        font-size: 12px;
         font-weight: 700;
         letter-spacing: 0.08em;
         color: #FACC15;
@@ -359,7 +361,7 @@
         background: #DC2626;
         color: #FFFFFF;
         font-family: var(--font-mono);
-        font-size: 11.5px;
+        font-size: 12px;
         font-weight: 700;
         font-variant-numeric: tabular-nums;
         display: inline-flex;
@@ -380,7 +382,7 @@
       }
       .side-meta-label {
         font-family: var(--font-mono);
-        font-size: 10.5px;
+        font-size: 12px;
         letter-spacing: 0.06em;
         color: var(--cyan);
         margin-bottom: 6px;
@@ -403,7 +405,7 @@
       }
       .side-user-kicker {
         font-family: var(--font-mono);
-        font-size: 10px;
+        font-size: 12px;
         font-weight: 700;
         letter-spacing: 0.08em;
         color: var(--cyan);
@@ -416,7 +418,7 @@
         word-break: break-word;
       }
       .side-user-meta {
-        font-size: 11.5px;
+        font-size: 12px;
         color: #94A3B8;
         line-height: 1.35;
       }
@@ -438,7 +440,7 @@
         background: transparent;
         color: #CBD5E1;
         font-family: var(--font-sans);
-        font-size: 11.5px;
+        font-size: 12px;
         font-weight: 700;
         cursor: pointer;
         text-align: center;
@@ -669,7 +671,7 @@
     #waghorAuthBadge .waghor-auth-badge-role {
       color: #FACC15;
       font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.04em;
     }
@@ -786,7 +788,7 @@
       background: #141518;
       color: #FACC15;
       font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.04em;
       width: fit-content;
@@ -923,7 +925,7 @@
       align-items: center;
       gap: 8px;
       font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.08em;
       color: #FACC15;
@@ -937,7 +939,7 @@
       align-items: center;
       gap: 7px;
       font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.06em;
       color: #FFFFFF;
@@ -1034,7 +1036,7 @@
     }
     .stepper-num {
       font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 700;
       width: 26px;
       height: 26px;
@@ -1081,7 +1083,7 @@
         align-items: flex-start;
         padding: 8px 9px;
         gap: 5px;
-        font-size: 11.5px;
+        font-size: 12px;
       }
     }
 
@@ -1444,7 +1446,7 @@
       background: rgba(7, 21, 39, 0.82);
       color: #FFFFFF;
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 600;
       padding: 2px 7px;
       border-radius: 6px;
@@ -1735,7 +1737,7 @@
     }
     .live-spec-kicker {
       font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.08em;
       color: #111214;
@@ -1752,7 +1754,7 @@
     }
     .live-spec-status {
       font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 700;
       padding: 3px 8px;
       border-radius: 6px;
@@ -1785,7 +1787,7 @@
     }
     .spec-key {
       font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-size: 12px;
       letter-spacing: 0.06em;
       color: #94A3B8;
       text-transform: uppercase;
@@ -1824,7 +1826,7 @@
     }
     .mobile-live-tag {
       font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 700;
       color: #FACC15;
       background: #141518;
@@ -2033,7 +2035,7 @@
     }
     .chart-sub-pill {
       font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 600;
       color: var(--ink-muted);
       background: var(--surface-subtle);
@@ -2939,7 +2941,7 @@
       justify-content: center !important;
       gap: 2px !important;
       font-family: inherit !important;
-      font-size: 10.5px !important;
+      font-size: 12px !important;
       font-weight: 600 !important;
       line-height: 1.1 !important;
       color: var(--waka-pill-ink, #475569) !important;
@@ -3040,15 +3042,116 @@
        ===================================================================== */
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-      }
       .waka-pill-btn,
-      .waka-pill-mascot img {
+      .waka-pill-mascot img,
+      .cat-card,
+      .stepper-step,
+      .radio-item,
+      .btn,
+      .btn-secondary,
+      .wizard-btn-prev,
+      .modal-dialog,
+      .kpi-card,
+      .theme-toggle-btn {
         transition: none !important;
+        animation: none !important;
       }
+      .conn-dot,
+      .waghor-skeleton {
+        animation: none !important;
+      }
+    }
+
+    /* Compact Dark Mode Toggle & Draft Auto-Save Bar & Proxy Reporter Toggle */
+    .theme-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 10px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border, #E2DFD7);
+      background: var(--surface, #FFFFFF);
+      color: var(--ink, #18181B);
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+    }
+    .theme-toggle-btn:hover {
+      background: var(--surface-subtle, #F3F1EC);
+    }
+    .theme-toggle-btn:focus-visible {
+      outline: 2.5px solid var(--accent, #F59E0B);
+      outline-offset: 2px;
+    }
+    .draft-status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 0 0 14px 0;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border, #E2DFD7);
+      background: var(--surface-subtle, #F3F1EC);
+      font-size: 13px;
+      color: var(--ink-muted, #52525B);
+    }
+    .draft-status-bar.hidden { display: none !important; }
+    .draft-status-text {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+    }
+    .draft-clear-btn {
+      min-height: 34px;
+      padding: 4px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border, #D6D3CB);
+      background: var(--surface, #FFFFFF);
+      color: var(--ink, #18181B);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .draft-clear-btn:hover {
+      border-color: #DC2626;
+      color: #DC2626;
+    }
+    .reporter-sso-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border, #E2DFD7);
+      background: var(--surface-subtle, #F3F1EC);
+      margin-bottom: 8px;
+    }
+    .reporter-sso-summary.hidden { display: none !important; }
+    .reporter-sso-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink, #18181B);
+    }
+    .reporter-proxy-toggle {
+      min-height: 34px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border, #D6D3CB);
+      background: var(--surface, #FFFFFF);
+      color: var(--ink-muted, #52525B);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .reporter-proxy-toggle[aria-pressed="true"] {
+      border-color: var(--accent, #F59E0B);
+      color: var(--ink, #18181B);
     }
 
     /* =====================================================================
@@ -3224,7 +3327,7 @@
       width: 100%;
     }
     .waghor-sync-note {
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 600;
       color: #1F2024;
       background: rgba(255, 255, 255, 0.55);
@@ -3249,7 +3352,7 @@
       border: 1px solid #141518;
       background: #141518;
       color: #FACC15;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 700;
       line-height: 1.2;
       white-space: nowrap;
@@ -4015,14 +4118,14 @@
     <header class="header">
       <div class="header-meta-bar">
         <div class="header-meta-left">
-          <span class="sys-code-badge">AQUASERVICE // WAGHOR</span>
+          <span class="sys-code-badge">ระบบแจ้งซ่อม • หว้ากอ</span>
           <span class="conn-pill" aria-live="polite">
             <span class="conn-dot" id="headerConnDot" aria-hidden="true"></span>
             <span id="headerConnLabel">ONLINE</span>
           </span>
           <span id="syncStatusNote" class="waghor-sync-note" aria-live="polite"></span>
           <button id="syncRetryBtn" type="button" class="waghor-sync-pill-btn hidden">ลองซิงค์ใหม่</button>
-          <button id="outboxSyncBtn" type="button" class="waghor-sync-pill-btn outbox hidden"></button>
+          <button id="outboxSyncBtn" type="button" class="waghor-sync-pill-btn outbox hidden" aria-label="ซิงก์ใบแจ้งซ่อมค้างส่ง"></button>
         </div>
         <div class="header-meta-right">
           <div id="waghorAuthBadge" aria-live="polite"></div>
@@ -4034,6 +4137,10 @@
           <p id="headerSubtitle">กลุ่มสนับสนุนและบริการ อุทยานวิทยาศาสตร์พระจอมเกล้า ณ หว้ากอ จังหวัดประจวบคีรีขันธ์</p>
         </div>
         <div class="header-actions-cluster">
+          <button type="button" id="themeToggleBtn" class="theme-toggle-btn" aria-label="สลับโหมดมืด/สว่าง" aria-pressed="false" title="สลับโหมดมืด/สว่าง">
+            <svg id="themeIconSun" class="hidden" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            <svg id="themeIconMoon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </button>
           <button type="button" id="supportInstallBtn" class="support-install-btn hidden" aria-label="ติดตั้งแอป AquaService ลงหน้าจอโฮม">
             <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><path d="M12 7v7"/><path d="m9 11 3 3 3-3"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
             <span>ติดตั้งแอป</span>
@@ -4068,7 +4175,7 @@
 
           <!-- Compact Mobile Live Summary Strip -->
           <div class="mobile-live-strip" aria-live="polite">
-            <span class="mobile-live-tag">SPEC //</span>
+            <span class="mobile-live-tag">สรุปใบแจ้งซ่อม</span>
             <span class="mobile-live-text" id="previewMobileSummary">อาคารฯ • พิพิธภัณฑ์สัตว์น้ำ • แจ้งซ่อม</span>
           </div>
 
@@ -4082,6 +4189,11 @@
             <div class="aquacheck-ref-actions">
               <button type="button" id="duplicateRefViewBtn" class="btn" style="padding:8px 14px; font-size:13px;">ดูสถานะใบแจ้งซ่อมเดิม</button>
             </div>
+          </div>
+
+          <div id="draftStatusBar" class="draft-status-bar hidden" role="status" aria-live="polite">
+            <span class="draft-status-text" id="draftStatusText">บันทึกร่างอัตโนมัติแล้ว</span>
+            <button type="button" id="clearDraftBtn" class="draft-clear-btn">ล้างร่าง</button>
           </div>
 
           <form id="repairForm" novalidate>
@@ -4272,6 +4384,10 @@
               <div class="row">
                 <div class="field">
                   <label for="reporterSelect">ชื่อผู้แจ้ง <span class="req" aria-hidden="true">*</span></label>
+                  <div id="reporterSsoSummary" class="reporter-sso-summary hidden">
+                    <span id="reporterSsoName" class="reporter-sso-name">—</span>
+                    <button type="button" id="reporterProxyToggle" class="reporter-proxy-toggle" aria-pressed="false">แจ้งแทนผู้อื่น</button>
+                  </div>
                   <select id="reporterSelect" name="reporterSelect" required>
                     <option value="" disabled selected>-- เลือกชื่อผู้แจ้ง --</option>
                   </select>
@@ -4300,7 +4416,7 @@
               </div>
 
               <div class="field">
-                <label class="remember-label" for="rememberMe">
+                <label class="remember-label" id="rememberMeWrap" for="rememberMe">
                   <input type="checkbox" id="rememberMe" checked>
                   จำชื่อผู้แจ้งที่เลือกไว้ในเครื่องนี้
                 </label>
@@ -4330,36 +4446,36 @@
         <aside class="live-preview-aside" aria-label="ตัวอย่างข้อมูลใบแจ้งซ่อมแบบเรียลไทม์">
           <div class="live-spec-card">
             <div class="live-spec-head">
-              <span class="live-spec-kicker">LIVE SPEC</span>
-              <span class="live-spec-status" id="previewReadiness">DRAFT // 0/3 ขั้นตอน</span>
+              <span class="live-spec-kicker">สรุปใบแจ้งซ่อม</span>
+              <span class="live-spec-status" id="previewReadiness">ร่าง 0/3 ขั้นตอน</span>
             </div>
             <div class="live-spec-body">
               <div class="spec-row">
-                <span class="spec-key">DEPARTMENT // หมวดงาน</span>
+                <span class="spec-key">หน่วยงานรับผิดชอบ</span>
                 <span class="spec-val" id="previewCategory">งานอาคารสถานที่</span>
               </div>
               <div class="spec-row">
-                <span class="spec-key">REQUEST TYPE // ประเภท</span>
+                <span class="spec-key">ประเภทการแจ้ง</span>
                 <span class="spec-val" id="previewType">แจ้งซ่อม</span>
               </div>
               <div class="spec-row">
-                <span class="spec-key">BUILDING // อาคาร</span>
+                <span class="spec-key">อาคาร</span>
                 <span class="spec-val" id="previewBuilding">พิพิธภัณฑ์สัตว์น้ำ</span>
               </div>
               <div class="spec-row">
-                <span class="spec-key">LOCATION // สถานที่ / ตู้</span>
+                <span class="spec-key">สถานที่ / ตู้จัดแสดง</span>
                 <span class="spec-val is-empty" id="previewLocation">รอระบุสถานที่ / ตู้จัดแสดง</span>
               </div>
               <div class="spec-row">
-                <span class="spec-key">SUBJECT // หัวข้อเอกสาร</span>
+                <span class="spec-key">หัวข้อเอกสาร</span>
                 <span class="spec-val is-empty" id="previewSubject">อัตโนมัติตามประเภทการแจ้ง</span>
               </div>
               <div class="spec-row">
-                <span class="spec-key">ATTACHMENTS // ภาพประกอบ</span>
+                <span class="spec-key">ภาพประกอบ</span>
                 <span class="spec-val mono" id="previewImages">0 รูป (แนบเพิ่มได้)</span>
               </div>
               <div class="spec-row">
-                <span class="spec-key">REPORTER // ผู้แจ้ง</span>
+                <span class="spec-key">ผู้แจ้ง</span>
                 <span class="spec-val is-empty" id="previewReporter">รอเลือกชื่อผู้แจ้ง</span>
               </div>
             </div>
@@ -4689,6 +4805,8 @@
       </div>
     </section>
 
+    </main>
+
     <!-- Waka Floating Pill Navigation (Dynamic per active view, preserving น้องวากะ mascot) -->
     <nav class="waka-pill-nav" id="wakaPillNav" aria-label="เมนูหลัก">
       <button type="button" class="nav-tab waka-pill-btn active" id="tabFormBtn" aria-controls="formPanel" aria-current="page">
@@ -4712,12 +4830,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg>
         <span>สรุปผล</span>
       </button>
-      <button type="button" class="waka-pill-btn" id="tabTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
-        <span>บนสุด</span>
-      </button>
     </nav>
-    </main>
   </div>
 
   <footer class="footer-credit">
@@ -4824,7 +4937,7 @@
         <button type="button" id="installGuideCloseBtn" class="modal-close" aria-label="ปิดหน้าต่าง">&times;</button>
       </div>
       <div class="modal-body">
-        <div class="install-platform-badge" id="installPlatformBadge">PLATFORM // AUTO</div>
+        <div class="install-platform-badge" id="installPlatformBadge">ตรวจจับอุปกรณ์อัตโนมัติ</div>
         <div id="installInAppAlert" class="install-inapp-alert hidden" role="alert">
           คุณกำลังเปิดผ่านเบราว์เซอร์ภายในแอป (LINE / Facebook) กรุณากดเมนูมุมขวาบนแล้วเลือก "เปิดในเบราว์เซอร์เริ่มต้น (Safari / Chrome)" ก่อนทำการติดตั้งแอป
         </div>
@@ -5130,6 +5243,7 @@
         if (headerViewSwitcher) headerViewSwitcher.classList.add('hidden');
         if (sideViewSwitcher) sideViewSwitcher.classList.add('hidden');
         if (ssoVerifiedMeta) ssoVerifiedMeta.textContent = 'กรุณาเข้าสู่ระบบผ่าน Waghor SSO';
+        if (typeof window.__aquaSyncSsoReporterUI === 'function') window.__aquaSyncSsoReporterUI(null);
         return;
       }
 
@@ -5140,7 +5254,7 @@
 
       if (sideUserBox) {
         sideUserBox.classList.remove('hidden');
-        if (sideUserRole) sideUserRole.textContent = staffId ? `${role} // ${staffId}` : role;
+        if (sideUserRole) sideUserRole.textContent = staffId ? `${role} • ${staffId}` : role;
         if (sideUserName) sideUserName.textContent = fullName || 'ผู้ใช้งาน';
         if (sideUserDept) sideUserDept.textContent = dept || 'พิพิธภัณฑ์สัตว์น้ำหว้ากอ';
       }
@@ -5152,6 +5266,7 @@
         ssoVerifiedMeta.textContent = parts.join(' ');
       }
 
+      if (typeof window.__aquaSyncSsoReporterUI === 'function') window.__aquaSyncSsoReporterUI(profile);
       const showSwitcher = Boolean(currentViewConfig && currentViewConfig.canSwitchView);
       if (headerViewSwitcher) headerViewSwitcher.classList.toggle('hidden', !showSwitcher);
       if (sideViewSwitcher) sideViewSwitcher.classList.toggle('hidden', !showSwitcher);
@@ -5268,10 +5383,10 @@
       }
 
       const labels = {
-        inapp: 'IN-APP BROWSER // เปิดใน Safari หรือ Chrome ก่อน',
-        ios: 'iOS // SAFARI',
-        android: 'ANDROID // CHROME',
-        desktop: 'DESKTOP // CHROME หรือ EDGE'
+        inapp: 'เบราว์เซอร์ในแอป • เปิดใน Safari หรือ Chrome ก่อน',
+        ios: 'iPhone / iPad • Safari',
+        android: 'Android • Chrome',
+        desktop: 'คอมพิวเตอร์ • Chrome หรือ Edge'
       };
       if (badgeEl) {
         badgeEl.textContent = labels[platformKey] || labels.android;
@@ -6785,6 +6900,7 @@
             showDuplicateRefCard_(res.existing, activeSourceRef);
             return;
           }
+          if (typeof window.__aquaClearDraft === 'function') window.__aquaClearDraft();
           showSuccess(res);
           setActiveSourceRef_('');
           hideDuplicateRefCard_();
@@ -6812,6 +6928,7 @@
             if (qRes.ok) {
               statusBox.className = 'alert success';
               statusBox.textContent = `ไม่มีสัญญาณอินเทอร์เน็ต — บันทึกใบแจ้งซ่อมไว้ในคิวออฟไลน์แล้ว (${qRes.queued} รายการ) ระบบจะส่งให้อัตโนมัติเมื่อออนไลน์`;
+              if (typeof window.__aquaClearDraft === 'function') window.__aquaClearDraft();
               scrollToStatus();
               setActiveSourceRef_('');
               hideDuplicateRefCard_();
@@ -8998,7 +9115,7 @@
         const doneCount = [step1Done, step2Done, step3Done].filter(Boolean).length;
 
         if (pvReadiness) {
-          pvReadiness.textContent = doneCount === 3 ? 'READY // พร้อมส่งใบแจ้ง' : `DRAFT // ${doneCount}/3 ขั้นตอน`;
+          pvReadiness.textContent = doneCount === 3 ? 'พร้อมส่งใบแจ้ง' : `ร่าง ${doneCount}/3 ขั้นตอน`;
           pvReadiness.classList.toggle('is-ready', doneCount === 3);
         }
         if (pvMobileText) {
@@ -9146,6 +9263,224 @@
     })();
   </script>
 
+<script id="aquaservice-upgrade-js">
+    (function () {
+      'use strict';
+
+      // 1. Dark Mode Toggle synced with waghor_theme
+      var THEME_KEY = 'waghor_theme';
+      var themeBtn = document.getElementById('themeToggleBtn');
+      var iconSun = document.getElementById('themeIconSun');
+      var iconMoon = document.getElementById('themeIconMoon');
+
+      function applyTheme(theme) {
+        var isDark = theme === 'dark';
+        document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+        if (themeBtn) {
+          themeBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+          themeBtn.setAttribute('title', isDark ? 'เปลี่ยนเป็นโหมดสว่าง' : 'เปลี่ยนเป็นโหมดมืด');
+        }
+        if (iconSun) iconSun.classList.toggle('hidden', !isDark);
+        if (iconMoon) iconMoon.classList.toggle('hidden', isDark);
+      }
+
+      var initialTheme = 'light';
+      try {
+        var savedTheme = localStorage.getItem(THEME_KEY);
+        if (savedTheme === 'dark' || savedTheme === 'light') {
+          initialTheme = savedTheme;
+        } else if (document.documentElement.getAttribute('data-theme') === 'dark') {
+          initialTheme = 'dark';
+        }
+      } catch (_) {}
+      applyTheme(initialTheme);
+
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          try { localStorage.setItem(THEME_KEY, next); } catch (_) {}
+          applyTheme(next);
+        });
+      }
+      window.addEventListener('storage', function (e) {
+        if (e.key === THEME_KEY && (e.newValue === 'dark' || e.newValue === 'light')) {
+          applyTheme(e.newValue);
+        }
+      });
+
+      // 2. SSO Reporter Auto-select + Hide #rememberMe + Subtle "แจ้งแทนผู้อื่น" Toggle
+      var proxyMode = false;
+      var activeSsoName = '';
+      var reporterSsoSummary = document.getElementById('reporterSsoSummary');
+      var reporterSsoName = document.getElementById('reporterSsoName');
+      var reporterProxyToggle = document.getElementById('reporterProxyToggle');
+      var reporterSelectEl = document.getElementById('reporterSelect');
+      var reporterCustomEl = document.getElementById('reporterCustom');
+      var rememberMeWrap = document.getElementById('rememberMeWrap');
+
+      function updateReporterVisibility() {
+        var hasSso = Boolean(activeSsoName);
+        if (rememberMeWrap) rememberMeWrap.classList.toggle('hidden', hasSso);
+        if (reporterSsoSummary) reporterSsoSummary.classList.toggle('hidden', !hasSso);
+        if (reporterSsoName && hasSso) reporterSsoName.textContent = activeSsoName;
+        if (reporterProxyToggle) {
+          reporterProxyToggle.setAttribute('aria-pressed', proxyMode ? 'true' : 'false');
+          reporterProxyToggle.textContent = proxyMode ? 'ใช้ชื่อฉันตาม SSO' : 'แจ้งแทนผู้อื่น';
+        }
+        if (reporterSelectEl) {
+          reporterSelectEl.classList.toggle('hidden', hasSso && !proxyMode);
+        }
+        if (reporterCustomEl && hasSso && !proxyMode) {
+          reporterCustomEl.classList.add('hidden');
+        }
+      }
+
+      window.__aquaSyncSsoReporterUI = function (profile) {
+        activeSsoName = (profile && profile.fullName) ? String(profile.fullName).trim() : '';
+        if (!activeSsoName) {
+          proxyMode = false;
+        }
+        updateReporterVisibility();
+      };
+
+      if (reporterProxyToggle) {
+        reporterProxyToggle.addEventListener('click', function () {
+          proxyMode = !proxyMode;
+          if (!proxyMode && activeSsoName && reporterSelectEl) {
+            for (var i = 0; i < reporterSelectEl.options.length; i++) {
+              if (reporterSelectEl.options[i].value === activeSsoName) {
+                reporterSelectEl.value = activeSsoName;
+                break;
+              }
+            }
+            reporterSelectEl.dispatchEvent(new Event('change', { bubbles: true }));
+          }
+          updateReporterVisibility();
+          if (proxyMode && reporterSelectEl) reporterSelectEl.focus();
+        });
+      }
+
+      // 3. Draft Auto-save (waghor_aquaservice_draft_v1) on #repairForm Steps 1-3
+      var DRAFT_KEY = 'waghor_aquaservice_draft_v1';
+      var formEl = document.getElementById('repairForm');
+      var draftBar = document.getElementById('draftStatusBar');
+      var draftText = document.getElementById('draftStatusText');
+      var clearDraftBtn = document.getElementById('clearDraftBtn');
+      var catEl = document.getElementById('category');
+      var bldEl = document.getElementById('buildingSelect');
+      var locEl = document.getElementById('location');
+      var subjEl = document.getElementById('subject');
+      var detEl = document.getElementById('detail');
+
+      function hasMeaningfulDraft(d) {
+        if (!d || typeof d !== 'object') return false;
+        return Boolean(
+          (d.location && d.location.trim()) ||
+          (d.subject && d.subject.trim()) ||
+          (d.detail && d.detail.trim()) ||
+          (d.category && d.category !== 'งานอาคารสถานที่') ||
+          (d.requestType && d.requestType !== 'แจ้งซ่อม') ||
+          (d.buildingSelect && d.buildingSelect !== 'พิพิธภัณฑ์สัตว์น้ำ')
+        );
+      }
+
+      function readFormDraft() {
+        var checkedType = document.querySelector('input[name="requestType"]:checked');
+        return {
+          category: catEl ? catEl.value : '',
+          requestType: checkedType ? checkedType.value : 'แจ้งซ่อม',
+          buildingSelect: bldEl ? bldEl.value : '',
+          location: locEl ? locEl.value : '',
+          subject: subjEl ? subjEl.value : '',
+          detail: detEl ? detEl.value : '',
+          savedAt: Date.now()
+        };
+      }
+
+      function saveDraft() {
+        var d = readFormDraft();
+        try {
+          if (hasMeaningfulDraft(d)) {
+            localStorage.setItem(DRAFT_KEY, JSON.stringify(d));
+            if (draftBar) draftBar.classList.remove('hidden');
+            if (draftText) draftText.textContent = 'บันทึกร่างอัตโนมัติในเครื่องแล้ว';
+          } else {
+            localStorage.removeItem(DRAFT_KEY);
+            if (draftBar) draftBar.classList.add('hidden');
+          }
+        } catch (_) {}
+      }
+
+      function clearDraft(resetFields) {
+        try { localStorage.removeItem(DRAFT_KEY); } catch (_) {}
+        if (draftBar) draftBar.classList.add('hidden');
+        if (resetFields && formEl) {
+          if (catEl) { catEl.value = 'งานอาคารสถานที่'; catEl.dispatchEvent(new Event('change', { bubbles: true })); }
+          var defaultRadio = document.querySelector('input[name="requestType"][value="แจ้งซ่อม"]');
+          if (defaultRadio) { defaultRadio.checked = true; defaultRadio.dispatchEvent(new Event('change', { bubbles: true })); }
+          if (bldEl) { bldEl.value = 'พิพิธภัณฑ์สัตว์น้ำ'; bldEl.dispatchEvent(new Event('change', { bubbles: true })); }
+          if (locEl) locEl.value = '';
+          if (subjEl) subjEl.value = '';
+          if (detEl) detEl.value = '';
+          if (typeof window.__aquaUpdateLiveSpec === 'function') window.__aquaUpdateLiveSpec();
+        }
+      }
+      window.__aquaClearDraft = function () { clearDraft(false); };
+
+      function restoreDraft() {
+        try {
+          var raw = localStorage.getItem(DRAFT_KEY);
+          if (!raw) return;
+          var d = JSON.parse(raw);
+          if (!hasMeaningfulDraft(d)) return;
+          if (catEl && d.category) {
+            catEl.value = d.category;
+            catEl.dispatchEvent(new Event('change', { bubbles: true }));
+          }
+          if (d.requestType) {
+            var radios = document.querySelectorAll('input[name="requestType"]');
+            radios.forEach(function (r) {
+              if (r.value === d.requestType) {
+                r.checked = true;
+                r.dispatchEvent(new Event('change', { bubbles: true }));
+              }
+            });
+          }
+          if (bldEl && d.buildingSelect) {
+            bldEl.value = d.buildingSelect;
+            bldEl.dispatchEvent(new Event('change', { bubbles: true }));
+          }
+          if (locEl && typeof d.location === 'string') locEl.value = d.location;
+          if (subjEl && typeof d.subject === 'string') subjEl.value = d.subject;
+          if (detEl && typeof d.detail === 'string') detEl.value = d.detail;
+          if (draftBar) draftBar.classList.remove('hidden');
+          if (draftText) draftText.textContent = 'กู้คืนร่างใบแจ้งซ่อมล่าสุดแล้ว';
+          if (typeof window.__aquaUpdateLiveSpec === 'function') window.__aquaUpdateLiveSpec();
+        } catch (_) {}
+      }
+
+      if (formEl) {
+        var draftTimer = null;
+        var scheduleSave = function () {
+          clearTimeout(draftTimer);
+          draftTimer = setTimeout(saveDraft, 250);
+        };
+        ['input', 'change'].forEach(function (evt) {
+          formEl.addEventListener(evt, scheduleSave);
+        });
+      }
+      if (clearDraftBtn) {
+        clearDraftBtn.addEventListener('click', function () {
+          clearDraft(true);
+        });
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', restoreDraft);
+      } else {
+        setTimeout(restoreDraft, 0);
+      }
+    })();
+  </script>
 
 <style id="waghor-edge-back-css">#wg-eb-wrap{position:fixed;left:0;top:64%;transform:translateY(-50%);z-index:2147483000;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}#wg-eb-hit{padding:18px 22px 18px 0;display:flex;align-items:center;cursor:ew-resize}#wg-eb-bar{width:8px;height:55px;border-radius:0 999px 999px 0;opacity:0.05;transition:width .24s cubic-bezier(.22,1,.36,1),opacity .42s ease,box-shadow .28s ease}#wg-eb-bar.wg-awake{width:9px;opacity:0.88}#wg-eb-pill{position:fixed;left:12px;top:64%;transform:translateY(-50%);z-index:2147483001;display:none;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;font:700 13px/1 system-ui,-apple-system,"Noto Sans Thai",sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.32);-webkit-tap-highlight-color:transparent}#wg-eb-pill.wg-show{display:inline-flex}#wg-eb-svg{position:fixed;inset:0;width:100vw;height:100vh;z-index:2147482999;pointer-events:none;display:none}#wg-eb-badge{position:fixed;z-index:2147483002;pointer-events:none;display:none;align-items:center;gap:3px;font:700 12px/1 system-ui,-apple-system,"Noto Sans Thai",sans-serif}@media (hover:hover) and (pointer:fine){#wg-eb-hit:hover #wg-eb-bar{width:9px;opacity:0.88}}@media print{#wg-eb-wrap,#wg-eb-pill,#wg-eb-svg,#wg-eb-badge{display:none!important}}</style><script id="waghor-edge-back-js">(function(){try{var isStandalone=(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||window.navigator.standalone===true;if(!isStandalone||document.getElementById("wg-eb-wrap"))return;var CFG={sleepOp:0.05,sleepW:8,awakeOp:0.88,awakeW:9,h:55,topPct:64,threshold:48,delay:1500,glow:true,key:"waghor_edge_back_top"};var isLightBg=function(){try{var bg=window.getComputedStyle(document.body).backgroundColor;if(!bg||bg==="transparent"||bg==="rgba(0, 0, 0, 0)")bg=window.getComputedStyle(document.documentElement).backgroundColor;var m=String(bg||"").match(/\d+/g);if(!m||m.length<3)return false;return((+m[0]*299+ +m[1]*587+ +m[2]*114)/1000)>165;}catch(e){return false;}};var mount=function(){if(document.getElementById("wg-eb-wrap")||!document.body)return;try{var sv=Number(localStorage.getItem(CFG.key));if(sv>=20&&sv<=82)CFG.topPct=sv;}catch(e){}var light=isLightBg();var barCol=light?"#0f172a":"#38bdf8";var txtCol=light?"#ffffff":"#082f49";var glowCss=light?"0 0 10px rgba(15,23,42,.38)":"0 0 12px rgba(56,189,248,.68)";var wrap=document.createElement("div");wrap.id="wg-eb-wrap";wrap.style.top=CFG.topPct+"%";var hit=document.createElement("div");hit.id="wg-eb-hit";var bar=document.createElement("div");bar.id="wg-eb-bar";bar.style.backgroundColor=barCol;bar.style.height=CFG.h+"px";hit.appendChild(bar);wrap.appendChild(hit);var pill=document.createElement("a");pill.id="wg-eb-pill";pill.href="../WaghorHub/";pill.style.top=CFG.topPct+"%";pill.style.backgroundColor=barCol;pill.style.color=txtCol;pill.setAttribute("aria-label","กลับหน้าหลัก Waghor Hub");pill.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 19l-7-7 7-7"/></svg><span>Waghor Hub</span>';var ns="http://www.w3.org/2000/svg";var svg=document.createElementNS(ns,"svg");svg.id="wg-eb-svg";var path=document.createElementNS(ns,"path");svg.appendChild(path);var badge=document.createElement("div");badge.id="wg-eb-badge";badge.style.color=txtCol;badge.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 19l-7-7 7-7"/></svg><span id="wg-eb-lbl" style="display:none">Hub</span>';document.body.appendChild(svg);document.body.appendChild(wrap);document.body.appendChild(pill);document.body.appendChild(badge);var lbl=document.getElementById("wg-eb-lbl");var timer=null;var awake=false;var tapOpen=false;var hovering=false;var hidePill=function(){tapOpen=false;pill.classList.remove("wg-show");};var sleep=function(){awake=false;clearTimeout(timer);bar.classList.remove("wg-awake");bar.style.width=CFG.sleepW+"px";bar.style.opacity=String(CFG.sleepOp);bar.style.boxShadow="none";};var wake=function(hold){awake=true;bar.classList.add("wg-awake");bar.style.width=CFG.awakeW+"px";bar.style.opacity=String(CFG.awakeOp);bar.style.boxShadow=CFG.glow?glowCss:"none";clearTimeout(timer);if(!hold)timer=setTimeout(sleep,CFG.delay);};var clearCurve=function(){svg.style.display="none";badge.style.display="none";path.setAttribute("d","");};var drawCurve=function(dist,cy){var vh=window.innerHeight||700;var vw=window.innerWidth||390;svg.setAttribute("viewBox","0 0 "+vw+" "+vh);var d=Math.max(0,Math.min(dist,128));var w=Math.min(d*0.78,86);var hh=62+d*0.36;var ty=Math.max(40,cy-hh);var by=Math.min(vh-40,cy+hh);path.setAttribute("d","M 0 "+ty+" C 0 "+(cy-hh*0.45)+", "+w+" "+(cy-hh*0.32)+", "+w+" "+cy+" C "+w+" "+(cy+hh*0.32)+", 0 "+(cy+hh*0.45)+", 0 "+by+" Z");path.setAttribute("fill",barCol);path.setAttribute("fill-opacity",d>=CFG.threshold?"0.96":"0.78");svg.style.display="block";badge.style.display="flex";badge.style.left=Math.max(6,w-46)+"px";badge.style.top=(cy-9)+"px";badge.style.opacity=d>12?"1":"0";if(lbl)lbl.style.display=d>=CFG.threshold?"inline":"none";};var st={on:false,mode:null,sx:0,sy:0,sTop:CFG.topPct,dx:0,cy:0};hit.addEventListener("pointerdown",function(e){e.preventDefault();st={on:true,mode:null,sx:e.clientX,sy:e.clientY,sTop:CFG.topPct,dx:0,cy:e.clientY};try{hit.setPointerCapture(e.pointerId);}catch(err){}});hit.addEventListener("pointermove",function(e){if(!st.on)return;var dx=e.clientX-st.sx;var dy=e.clientY-st.sy;if(!st.mode&&(Math.abs(dx)>7||Math.abs(dy)>7)){if(dx>7&&Math.abs(dx)>=Math.abs(dy)){st.mode="pull";hidePill();clearTimeout(timer);bar.style.opacity="0";}else if(Math.abs(dy)>Math.abs(dx)){st.mode="move";hidePill();clearTimeout(timer);wake();}}if(st.mode==="pull"){st.dx=Math.max(0,dx);drawCurve(st.dx,st.cy);}else if(st.mode==="move"){var vh=window.innerHeight||700;CFG.topPct=Math.round(Math.max(20,Math.min(82,st.sTop+(dy/vh)*100)));wrap.style.top=CFG.topPct+"%";pill.style.top=CFG.topPct+"%";}});var endDrag=function(){if(!st.on)return;var m=st.mode;var d=st.dx;st.on=false;clearCurve();if(m==="pull"){if(d>=CFG.threshold){window.location.href="../WaghorHub/";return;}wake();}else if(m==="move"){try{localStorage.setItem(CFG.key,String(CFG.topPct));}catch(e){}wake();}else{tapOpen=!tapOpen;pill.classList.toggle("wg-show",tapOpen);if(tapOpen)wake();else sleep();}};hit.addEventListener("pointerup",endDrag);hit.addEventListener("pointercancel",endDrag);var canHover=window.matchMedia&&window.matchMedia("(hover: hover) and (pointer: fine)").matches;if(canHover){var lastEdgeTs=0;hit.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse"){hovering=true;wake(true);}});hit.addEventListener("pointerleave",function(e){if(e.pointerType==="mouse"){hovering=false;if(!st.on&&!tapOpen){clearTimeout(timer);timer=setTimeout(sleep,CFG.delay);}}});document.addEventListener("pointermove",function(e){if(e.pointerType!=="mouse"||st.on||hovering)return;if(e.clientX<=18){var now=Date.now();if(!awake||now-lastEdgeTs>400){lastEdgeTs=now;wake(false);}}},{passive:true});}document.addEventListener("pointerdown",function(e){if(tapOpen&&!pill.contains(e.target)&&!wrap.contains(e.target))hidePill();},true);var lastWinY=window.scrollY||0;var scMap=typeof WeakMap==="function"?new WeakMap():null;var onScroll=function(ev){var t=ev&&ev.target;var y=0;var prev=0;if(!t||t===document||t===window){y=window.scrollY||document.documentElement.scrollTop||0;prev=lastWinY;lastWinY=Math.max(0,y);}else if(typeof t.scrollTop==="number"){y=t.scrollTop;prev=scMap?(scMap.get(t)||0):0;if(scMap)scMap.set(t,Math.max(0,y));}else return;if(y>prev+8){if(tapOpen)hidePill();if(awake&&!hovering)sleep();}else if(y<prev-8){wake(false);}};window.addEventListener("scroll",onScroll,{passive:true});document.addEventListener("scroll",onScroll,{passive:true,capture:true});sleep();};if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",mount);}else{mount();}}catch(e){}})();</script>
 </body>

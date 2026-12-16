@@ -9,7 +9,10 @@
 
   <!-- ===== Theme Color (Waghor Navy Blue) ===== -->
   <meta name="theme-color" content="#0B1F3A" />
-  <meta name="color-scheme" content="light" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    (function(){try{var t=localStorage.getItem('waghor_theme');if(t==='dark'||t==='light'){document.documentElement.dataset.theme=t;}}catch(e){}})();
+  </script>
 
   <!-- ===== Security Headers ===== -->
   <meta name="referrer" content="strict-origin-when-cross-origin" />
@@ -191,7 +194,7 @@
     .header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; flex-wrap: nowrap; justify-content: flex-end; }
     @media (max-width: 480px) {
       .status-chip .status-label { display: none; }
-      .status-chip { width: 32px; height: 32px; padding: 0; justify-content: center; }
+      .status-chip { min-width: 44px; min-height: 44px; width: 44px; height: 44px; padding: 0; justify-content: center; }
     }
     .status-chip {
       display: inline-flex; align-items: center; gap: 6px;
@@ -788,7 +791,7 @@
     }
     .search-input::placeholder { color: var(--muted); }
     .search-input:focus {
-      outline: none; border-color: var(--teal-900);
+      outline: 2px solid transparent; outline-offset: 2px; border-color: var(--teal-900);
       box-shadow: 0 0 0 4px rgba(29,78,216,.12);
     }
     .search-input::-webkit-search-cancel-button { display: none; }
@@ -1302,12 +1305,23 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: .01ms !important;
-        transition-delay: 0s !important;
-        scroll-behavior: auto !important;
+      html { scroll-behavior: auto !important; }
+      .hero-copy > *,
+      .hero-bubble,
+      .hero-plane-mid,
+      .hero-plane-front,
+      .app-card,
+      .pinned-chip,
+      .sheet {
+        animation: none !important;
+      }
+      .app-card,
+      .icon-btn,
+      .hero-logout-btn,
+      .action-pair-btn,
+      .chip {
+        transition-property: opacity, background-color, border-color, color !important;
+        transition-duration: 140ms !important;
       }
     }
   
@@ -1527,7 +1541,6 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       background: linear-gradient(90deg, #0284C7, #1D4ED8, #38BDF8);
       transform-origin: left center;
       transform: scaleX(var(--page-p));
-      will-change: transform;
     }
 
     /* 1) Option 3 Living Ocean 4-Plane Layered Hero */
@@ -1540,7 +1553,6 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       box-shadow: 0 16px 40px rgba(7, 21, 39, .24);
       transform-origin: center top;
       transform: scale(calc(1 - var(--hero-p) * 0.025)) translate3d(0, calc(var(--hero-p) * -6px), 0);
-      will-change: transform;
     }
     @media (min-width: 768px) {
       .hero { padding: 34px 36px 38px; }
@@ -1554,7 +1566,6 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         radial-gradient(ellipse 65% 55% at var(--mx) var(--my), rgba(56, 189, 248, .28) 0%, transparent 62%),
         conic-gradient(from 195deg at 75% -10%, transparent 0deg, rgba(125, 211, 252, .14) 16deg, transparent 34deg, rgba(96, 165, 250, .12) 52deg, transparent 74deg);
       transform: translate3d(0, calc(var(--hero-p) * -36px), 0) scale(calc(1 + var(--hero-p) * 0.05));
-      will-change: transform;
     }
     .hero-plane-far::after {
       content: "";
@@ -1563,7 +1574,6 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       background:
         conic-gradient(from 170deg at 30% -15%, transparent 0deg, rgba(186, 230, 253, .11) 14deg, transparent 30deg, rgba(56, 189, 248, .09) 48deg, transparent 68deg);
       animation: scCausticDrift 28s ease-in-out infinite alternate;
-      will-change: transform, opacity;
     }
     @keyframes scCausticDrift {
       0%   { transform: translate3d(-3%, 0, 0) scale(1); opacity: .75; }
@@ -1579,7 +1589,6 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       pointer-events: none;
       opacity: .24;
       transform: translate3d(0, calc(var(--hero-p) * -18px), 0);
-      will-change: transform;
     }
     .hero-plane-mid svg {
       width: 100%;
@@ -1597,7 +1606,6 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       z-index: 2;
       pointer-events: none;
       transform: translate3d(0, calc(var(--hero-p) * -48px), 0);
-      will-change: transform;
     }
     .hero-bubble {
       position: absolute;
@@ -1606,7 +1614,6 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       background: radial-gradient(circle at 32% 30%, rgba(255, 255, 255, .62), rgba(186, 230, 253, .18));
       border: 1px solid rgba(255, 255, 255, .36);
       animation: scBubbleFloat var(--bdur, 11s) linear var(--bdel, 0s) infinite;
-      will-change: transform, opacity;
     }
     @keyframes scBubbleFloat {
       0%   { transform: translate3d(0, 0, 0) scale(.82); opacity: 0; }
@@ -1624,7 +1631,6 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       z-index: 4;
       pointer-events: none;
       transform: translate3d(0, calc(var(--hero-p) * 14px), 0);
-      will-change: transform;
     }
     .hero-plane-front svg { width: 100%; height: 100%; display: block; }
 
@@ -1668,7 +1674,6 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         transform 520ms var(--sc-spring),
         width 520ms var(--sc-spring),
         opacity 280ms var(--sc-ease-out);
-      will-change: transform, width;
     }
     .filter-bar.sc-has-pill .sc-filter-pill { opacity: 1; }
     .filter-bar.sc-has-pill .chip { position: relative; z-index: 1; }
@@ -1682,7 +1687,6 @@ html[data-theme="dark"] .waka-pill-btn:hover,
     /* Breathing Waka 3D Mascot + Spring Tap Bounce */
     .waka-pill-mascot img {
       animation: scWakaFloat 6.2s ease-in-out infinite;
-      will-change: transform;
     }
     @keyframes scWakaFloat {
       0%, 100% { transform: translate3d(0, -25px, 0); }
@@ -1765,7 +1769,6 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         box-shadow var(--dur) var(--ease),
         border-color var(--dur),
         transform 240ms var(--sc-ease-out);
-      will-change: transform;
     }
     @media (hover: hover) and (pointer: fine) {
       .app-card:hover .app-icon {
@@ -1859,6 +1862,120 @@ html[data-theme="dark"] .waka-pill-btn:hover,
     @media print {
       #wg-splash-overlay { display: none !important; }
     }
+  
+    /* === Dark Mode (synced with waghor_theme) === */
+    html[data-theme="dark"] {
+      --canvas: #071222;
+      --surface: #0F1E36;
+      --surface-2: #162847;
+      --surface-hover: #1C3257;
+      --border: rgba(148, 163, 184, 0.22);
+      --border-strong: rgba(148, 163, 184, 0.38);
+      --teal-100: rgba(56, 189, 248, 0.16);
+      --coral-50: rgba(59, 130, 246, 0.18);
+      --ink: #F1F5F9;
+      --ink-2: #CBD5E1;
+      --muted: #94A3B8;
+      --live-fg: #6EE7B7;
+      --live-bg: rgba(16, 185, 129, 0.16);
+      --new-fg: #7DD3FC;
+      --new-bg: rgba(14, 165, 233, 0.18);
+      --staff-fg: #FDBA74;
+      --staff-bg: rgba(249, 115, 22, 0.18);
+    }
+    html[data-theme="dark"] body { background: var(--canvas); color: var(--ink); }
+    html[data-theme="dark"] .app-header {
+      background: rgba(7, 18, 34, 0.88);
+      border-bottom-color: var(--border);
+    }
+    html[data-theme="dark"] .app-card,
+    html[data-theme="dark"] .action-pair-card,
+    html[data-theme="dark"] .action-center,
+    html[data-theme="dark"] .pinned-shelf,
+    html[data-theme="dark"] .sheet,
+    html[data-theme="dark"] .install-banner {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--ink);
+    }
+    html[data-theme="dark"] .chip {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--ink-2);
+    }
+    html[data-theme="dark"] .chip[aria-selected="true"] {
+      background: #1D4ED8;
+      border-color: #3B82F6;
+      color: #FFFFFF;
+    }
+    html[data-theme="dark"] .search-input {
+      background: var(--surface);
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+    html[data-theme="dark"] .search-input:focus {
+      border-color: #38BDF8;
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.2);
+    }
+    html[data-theme="dark"] .icon-btn {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--ink);
+    }
+    html[data-theme="dark"] .icon-btn:hover { background: var(--surface-2); }
+    html[data-theme="dark"] .theme-icon-sun { display: block; }
+    html[data-theme="dark"] .theme-icon-moon { display: none; }
+    html:not([data-theme="dark"]) .theme-icon-sun { display: none; }
+    html:not([data-theme="dark"]) .theme-icon-moon { display: block; }
+
+    /* 2-tap logout confirming state */
+    .hero-logout-btn.is-confirming {
+      background: #BE123C;
+      border-color: #FDA4AF;
+      color: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(251, 113, 133, 0.35);
+    }
+
+    /* Tighter mobile #heroStage so #appGrid surfaces sooner */
+    @media (max-width: 640px) {
+      #heroStage.hero {
+        margin: 10px 0 12px;
+        padding: 14px 16px;
+        gap: 10px;
+        border-radius: 20px;
+      }
+      #heroStage .hero-badges { margin-bottom: 6px; }
+      #heroStage .hero-title { font-size: 1.25rem; }
+      #heroStage .hero-lead { margin-top: 4px; font-size: .82rem; line-height: 1.4; }
+      #heroStage .hero-stats { gap: 8px; }
+      #heroStage .hero-stat { padding: 6px 12px; min-width: 76px; border-radius: 12px; }
+      #heroStage .hero-stat dd { font-size: 1.15rem; }
+      .hub-action-pair { margin: -2px 0 12px; gap: 8px; }
+    }
+
+    /* Standalone pill nav badge for swapped Inbox button */
+    .waka-pill-btn { position: relative; }
+    .waka-pill-badge {
+      position: absolute;
+      top: 4px;
+      right: calc(50% - 20px);
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: #E11D48;
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 17px;
+      text-align: center;
+      box-shadow: 0 0 0 2px #FFFFFF;
+    }
+    html[data-theme="dark"] .waka-pill-badge {
+      box-shadow: 0 0 0 2px #0F1E36;
+    }
+    .waka-pill-badge[hidden] { display: none !important; }
+
   </style>
   <style id="waghor-micro-ux-css">
     .wmi-btn-loading {
@@ -2629,6 +2746,10 @@ html[data-theme="dark"] .waka-pill-btn:hover,
           <span class="status-chip" id="netStatus" role="status" aria-live="polite">
             <span class="status-dot"></span><span class="status-label">ออนไลน์</span>
           </span>
+          <button type="button" class="icon-btn" id="themeToggleBtn" role="switch" aria-checked="false" aria-label="สลับโหมดสว่างและมืด" data-tip="โหมดมืด / สว่าง" data-waghor-theme-toggle>
+            <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
           <button class="icon-btn hide-in-standalone" id="openInstallGuide" aria-label="วิธีติดตั้งแอป" data-tip="วิธีติดตั้งลงมือถือ">
             <svg><use href="#i-download"/></svg>
           </button>
@@ -2743,17 +2864,6 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       </div>
       <button class="btn-small" id="installBannerBtn">ติดตั้ง</button>
       <button class="btn-ghost-x" id="installBannerClose" aria-label="ปิด"><svg><use href="#i-x"/></svg></button>
-    </div>
-
-    <!-- Push Opt-In Banner -->
-    <div class="push-optin-banner" id="pushOptInBanner" role="region" aria-label="เปิดรับการแจ้งเตือน">
-      <div class="ib-icon"><svg><use href="#i-bell"/></svg></div>
-      <div class="ib-text">
-        <strong>เปิดรับแจ้งเตือนงานสำคัญ</strong>
-        <span>รับแจ้งเตือนแจ้งซ่อม ตารางคณะเข้าชม และตรวจตู้ปลาทันทีบนมือถือ</span>
-      </div>
-      <button class="btn-small" id="pushOptInBannerBtn">เปิดแจ้งเตือน</button>
-      <button class="btn-ghost-x" id="pushOptInBannerClose" aria-label="ปิด"><svg><use href="#i-x"/></svg></button>
     </div>
 
     <!-- Pinned Quick Shelf -->
@@ -3033,13 +3143,10 @@ html[data-theme="dark"] .waka-pill-btn:hover,
 
   /** หมวดหมู่แอปพลิเคชัน (ใช้ SVG Icon แทน Emoji) */
   const CATEGORIES = [
-    { id: "all",        label: "ทั้งหมด", icon: "i-grid" },
-    { id: "favorite",   label: "ที่ใช้บ่อย", icon: "i-star" },
-    { id: "operations", label: "บริการ & แจ้งซ่อม", icon: "i-wrench" },
-    { id: "exhibit",    label: "จัดการนิทรรศการ & สัตว์น้ำ", icon: "i-fish" },
-    { id: "schedule",   label: "ตารางนำชม & สถิติ", icon: "i-calendar" },
-    { id: "saraban",    label: "งานสารบรรณ", icon: "i-doc" },
-    { id: "tools",      label: "เครื่องมือช่วยงาน", icon: "i-image" }
+    { id: "all",     label: "ทั้งหมด",             icon: "i-grid",   match: null },
+    { id: "exhibit", label: "งานตู้ & สัตว์น้ำ",    icon: "i-fish",   match: ["exhibit"] },
+    { id: "service", label: "นำชม & ซ่อม",          icon: "i-wrench", match: ["operations", "schedule"] },
+    { id: "office",  label: "สารบรรณ & เครื่องมือ", icon: "i-doc",    match: ["saraban", "tools"] }
   ];
 
   /** รูปแบบ Badge */
@@ -3306,7 +3413,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
     /* ---------- Utils & Security ---------- */
     const normalize = (str = "") => String(str).toLowerCase().normalize("NFC").trim();
     const debounce = (fn, ms = 100) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
-    const catLabel = id => (CATEGORIES.find(c => c.id === id) || {}).label || id;
+    const catLabel = id => (CATEGORIES.find(c => c.id === id || (Array.isArray(c.match) && c.match.includes(id))) || {}).label || id;
 
     function resolveSafeHttpUrl(url) {
       if (typeof url !== "string") return "";
@@ -3708,18 +3815,22 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       const permittedApps = getPermittedApps();
       const permittedFavs = getPermittedFavorites();
       const isSup = isSupportOnlyAccount(currentUser);
+      const appMatchesCat = (app, cat) => {
+        if (!cat || cat.id === "all") return true;
+        if (Array.isArray(cat.match)) return cat.match.includes(app.category);
+        return app.category === cat.id;
+      };
       const visibleCategories = isSup
-        ? CATEGORIES.filter(cat => cat.id === "all" || cat.id === "favorite" || permittedApps.some(a => a.category === cat.id))
+        ? CATEGORIES.filter(cat => cat.id === "all" || permittedApps.some(a => appMatchesCat(a, cat)))
         : CATEGORIES;
-      if (isSup && !visibleCategories.some(cat => cat.id === state.category)) {
+      if (!visibleCategories.some(cat => cat.id === state.category) && state.category !== "favorite") {
         state.category = "all";
       }
       el.filterBar.textContent = "";
       visibleCategories.forEach(cat => {
         let count = 0;
         if (cat.id === "all") count = permittedApps.length;
-        else if (cat.id === "favorite") count = permittedFavs.length;
-        else count = permittedApps.filter(a => a.category === cat.id).length;
+        else count = permittedApps.filter(a => appMatchesCat(a, cat)).length;
 
         const isSelected = cat.id === state.category;
         const btn = document.createElement("button");
@@ -3761,9 +3872,10 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       const q = normalize(state.query);
       const favSet = new Set(getPermittedFavorites());
       return getPermittedApps().filter(app => {
+        const activeCatObj = CATEGORIES.find(c => c.id === state.category);
         const matchCat = state.category === "all" ? true
           : state.category === "favorite" ? favSet.has(app.id)
-          : app.category === state.category;
+          : (activeCatObj && Array.isArray(activeCatObj.match) ? activeCatObj.match.includes(app.category) : app.category === state.category);
         if (!matchCat) return false;
         if (!q) return true;
         const haystack = normalize([app.title, app.desc, app.badge, catLabel(app.category), ...(app.keywords || [])].join(" "));
@@ -4534,6 +4646,11 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       if (badgeEl) {
         badgeEl.textContent = unread > 99 ? "99+" : String(unread);
         badgeEl.hidden = unread <= 0;
+      }
+      const pillBadgeEl = document.getElementById("wakaHubGuideBadge");
+      if (pillBadgeEl) {
+        pillBadgeEl.textContent = unread > 99 ? "99+" : String(unread);
+        pillBadgeEl.hidden = unread <= 0;
       }
 
       const perm = ("Notification" in window) ? Notification.permission : "unsupported";
@@ -6048,13 +6165,33 @@ html[data-theme="dark"] .waka-pill-btn:hover,
     (function bindLayoutBControls() {
       const logoutBtn = $("#heroLogoutBtn");
       if (logoutBtn) {
+        let logoutArmed = false;
+        let logoutResetTimer = null;
+        const resetHeroLogout = () => {
+          logoutArmed = false;
+          if (logoutResetTimer) { clearTimeout(logoutResetTimer); logoutResetTimer = null; }
+          logoutBtn.classList.remove("is-confirming");
+          logoutBtn.textContent = "ออกจากระบบ";
+          logoutBtn.setAttribute("aria-label", "ออกจากระบบ");
+        };
         logoutBtn.addEventListener("click", () => {
-          clearActionCenterCache();
-          const sdkLogout = document.querySelector("#waghorAuthBadge .waghor-auth-badge-logout");
-          if (sdkLogout) { sdkLogout.click(); return; }
-          if (window.WaghorAuth && typeof window.WaghorAuth.logout === "function") {
-            window.WaghorAuth.logout();
+          if (!logoutArmed) {
+            logoutArmed = true;
+            logoutBtn.classList.add("is-confirming");
+            logoutBtn.textContent = "แตะอีกครั้งเพื่อออก";
+            logoutBtn.setAttribute("aria-label", "ยืนยันออกจากระบบ");
+            if (logoutResetTimer) clearTimeout(logoutResetTimer);
+            logoutResetTimer = setTimeout(resetHeroLogout, 3500);
+            return;
           }
+          resetHeroLogout();
+          clearActionCenterCache();
+          if (window.WaghorAuth && typeof window.WaghorAuth.logout === "function") {
+            window.WaghorAuth.logout({ skipConfirm: true });
+            return;
+          }
+          const sdkLogout = document.querySelector("#waghorAuthBadge .waghor-auth-badge-logout");
+          if (sdkLogout) sdkLogout.click();
         });
       }
       const qPushBtn = $("#quickPushBtn");
@@ -6167,6 +6304,38 @@ html[data-theme="dark"] .waka-pill-btn:hover,
   </nav>
   <script>
   (() => {
+    const isStandalonePwa = Boolean(
+      (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+      window.navigator.standalone === true
+    );
+    if (isStandalonePwa) {
+      document.documentElement.classList.add('is-standalone');
+    }
+
+    if (window.WaghorUI && typeof window.WaghorUI.syncTheme === 'function') {
+      window.WaghorUI.syncTheme({ defaultTheme: 'light' });
+    } else {
+      const themeBtn = document.getElementById('themeToggleBtn');
+      const applyFallbackTheme = (t) => {
+        const next = t === 'dark' ? 'dark' : 'light';
+        document.documentElement.dataset.theme = next;
+        try { localStorage.setItem('waghor_theme', next); } catch (_) {}
+        if (themeBtn) themeBtn.setAttribute('aria-checked', String(next === 'dark'));
+      };
+      let savedTheme = 'light';
+      try { savedTheme = localStorage.getItem('waghor_theme') || 'light'; } catch (_) {}
+      applyFallbackTheme(savedTheme);
+      themeBtn?.addEventListener('click', () => {
+        applyFallbackTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+      });
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'waghor_theme' && (e.newValue === 'dark' || e.newValue === 'light')) {
+          document.documentElement.dataset.theme = e.newValue;
+          if (themeBtn) themeBtn.setAttribute('aria-checked', String(e.newValue === 'dark'));
+        }
+      });
+    }
+
     const allBtn = document.getElementById('wakaHubAll');
     const favBtn = document.getElementById('wakaHubFav');
     const searchBtn = document.getElementById('wakaHubSearch');
@@ -6179,19 +6348,39 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
     favBtn?.addEventListener('click', () => {
+      const shelf = document.getElementById('pinnedShelf');
+      if (shelf && shelf.classList.contains('show')) {
+        shelf.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setAct(favBtn);
+        return;
+      }
       const t = document.querySelector('#filterBar [data-cat="favorite"]');
-      if (t) t.click();
-      setAct(favBtn);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (t) { t.click(); setAct(favBtn); window.scrollTo({ top: 0, behavior: 'smooth' }); }
     });
     searchBtn?.addEventListener('click', () => {
       const inp = document.getElementById('searchInput');
       if (inp) { inp.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => inp.focus(), 220); }
     });
-    guideBtn?.addEventListener('click', () => {
-      const g = document.getElementById('openInstallGuide') || document.getElementById('installBannerBtn');
-      if (g) g.click();
-    });
+
+    if (guideBtn && isStandalonePwa) {
+      guideBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span>แจ้งเตือน</span><span class="waka-pill-badge" id="wakaHubGuideBadge" hidden></span>';
+      guideBtn.setAttribute('aria-label', 'เปิดกล่องแจ้งเตือน');
+      const existingBadge = document.getElementById('inboxBadge');
+      const newBadge = document.getElementById('wakaHubGuideBadge');
+      if (existingBadge && newBadge && !existingBadge.hidden) {
+        newBadge.textContent = existingBadge.textContent;
+        newBadge.hidden = false;
+      }
+      guideBtn.addEventListener('click', () => {
+        const inboxBtn = document.getElementById('openInboxBtn');
+        if (inboxBtn) inboxBtn.click();
+      });
+    } else {
+      guideBtn?.addEventListener('click', () => {
+        const g = document.getElementById('openInstallGuide') || document.getElementById('installBannerBtn');
+        if (g) g.click();
+      });
+    }
   })();
   </script>
 

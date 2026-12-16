@@ -608,7 +608,8 @@ body.waghor-auth-locked {
   font-size: 16px;
   font-weight: 500;
   line-height: 1.4;
-  outline: none;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
   appearance: none;
   -webkit-appearance: none;
   user-select: text !important;
@@ -1278,4 +1279,78 @@ body.waghor-auth-locked {
     transition: none !important;
     animation: none !important;
   }
+}
+
+/* ==========================================================================
+ * 2-Tap Logout Guard & Lightweight Confirmation Dialog
+ * ========================================================================== */
+.waghor-auth-badge-logout.is-confirming {
+  background: var(--waghor-danger);
+  border-color: var(--waghor-danger);
+  color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(190, 18, 60, 0.22);
+}
+
+.waghor-auth-confirm-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(6, 18, 36, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.waghor-auth-confirm-card {
+  width: 100%;
+  max-width: 340px;
+  padding: 20px 20px 18px;
+  border-radius: 18px;
+  background: var(--waghor-surface);
+  border: 1px solid var(--waghor-border-light);
+  box-shadow: 0 20px 48px rgba(6, 18, 36, 0.36);
+  color: var(--waghor-ink);
+  font-family: var(--waghor-font-sans);
+  text-align: left;
+}
+
+.waghor-auth-confirm-title {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--waghor-navy-900);
+}
+
+.waghor-auth-confirm-desc {
+  margin: 0 0 16px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--waghor-muted);
+}
+
+.waghor-auth-confirm-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.waghor-auth-confirm-actions .waghor-auth-btn {
+  width: auto;
+  min-height: 44px;
+  padding: 8px 16px;
+  font-size: 13.5px;
+}
+
+.waghor-auth-btn--danger {
+  background: var(--waghor-danger);
+  border-color: var(--waghor-danger);
+  color: #ffffff;
+}
+
+.waghor-auth-btn--danger:hover:not(:disabled) {
+  background: #9f1239;
+  border-color: #9f1239;
 }

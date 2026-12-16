@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preconnect" href="https://script.googleusercontent.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../shared/splash/waghor_splash.css" />
 <script src="../shared/splash/waghor_splash.js"></script>
 <link rel="stylesheet" href="../shared/auth/waghor_auth.css" />
@@ -228,8 +228,6 @@ html[data-theme="dark"] body {
   padding: 14px 18px;
   border-radius: 28px;
   background: var(--glass-header);
-  backdrop-filter: blur(14px) saturate(225%);
-  -webkit-backdrop-filter: blur(14px) saturate(225%);
   color: var(--header-ink);
   border: 1px solid var(--glass-header-border);
   box-shadow:
@@ -430,8 +428,6 @@ html[data-theme="dark"] body {
   padding: 6px;
   border-radius: var(--radius-pill);
   background: var(--glass-card-bg);
-  backdrop-filter: blur(13px) saturate(225%);
-  -webkit-backdrop-filter: blur(13px) saturate(225%);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-dome), var(--glass-shadow);
 }
@@ -507,8 +503,6 @@ html[data-theme="dark"] .nav-tab[aria-selected="true"] .tab-count {
   justify-content: space-between;
   gap: 10px;
   background: var(--warn-bg);
-  backdrop-filter: blur(22px) saturate(180%);
-  -webkit-backdrop-filter: blur(22px) saturate(180%);
   border: 1px solid var(--warn-border);
   border-radius: var(--radius-pill);
   padding: 8px 10px 8px 16px;
@@ -612,8 +606,6 @@ main {
 .preview-card {
   position: relative;
   background: var(--glass-card-bg);
-  backdrop-filter: blur(13px) saturate(225%);
-  -webkit-backdrop-filter: blur(13px) saturate(225%);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-dome), var(--glass-shadow);
   border-radius: var(--radius-md);
@@ -731,7 +723,8 @@ input:focus,
 textarea:focus {
   background: var(--glass-surface-strong);
   border-color: var(--focus);
-  outline: none;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
   box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.24), inset 0 1px 2px rgba(255, 255, 255, 0.8);
 }
 
@@ -975,8 +968,11 @@ html[data-theme="dark"] .asset-tag {
   color: var(--navy-950);
 }
 .asset-tag button {
-  width: 22px;
-  height: 22px;
+  position: relative;
+  min-width: 28px;
+  min-height: 28px;
+  width: 28px;
+  height: 28px;
   border: 0;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.22);
@@ -986,6 +982,13 @@ html[data-theme="dark"] .asset-tag {
   justify-content: center;
   cursor: pointer;
   padding: 0;
+}
+.asset-tag button::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  min-width: 44px;
+  min-height: 44px;
 }
 .asset-tag button:hover {
   background: rgba(255, 255, 255, 0.36);
@@ -1193,8 +1196,6 @@ html[data-theme="dark"] .btn-dark {
 
 .btn-ghost {
   background: var(--glass-card-bg);
-  backdrop-filter: blur(22px) saturate(190%);
-  -webkit-backdrop-filter: blur(22px) saturate(190%);
   color: var(--ink);
   border-color: var(--glass-border);
   box-shadow: var(--glass-dome), var(--glass-shadow);
@@ -1205,8 +1206,6 @@ html[data-theme="dark"] .btn-dark {
 
 .btn-danger-ghost {
   background: var(--glass-card-bg);
-  backdrop-filter: blur(22px) saturate(190%);
-  -webkit-backdrop-filter: blur(22px) saturate(190%);
   color: var(--warn);
   border-color: var(--warn-border);
   box-shadow: var(--glass-dome), var(--glass-shadow);
@@ -1284,8 +1283,6 @@ textarea:focus-visible {
 .filter-group {
   display: inline-flex;
   background: var(--glass-card-bg);
-  backdrop-filter: blur(22px) saturate(190%);
-  -webkit-backdrop-filter: blur(22px) saturate(190%);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-dome), var(--glass-shadow);
   border-radius: var(--radius-pill);
@@ -1466,8 +1463,6 @@ html[data-theme="dark"] .filter-btn[aria-pressed="true"] {
 
 .empty-state {
   background: var(--glass-card-bg);
-  backdrop-filter: blur(22px) saturate(180%);
-  -webkit-backdrop-filter: blur(22px) saturate(180%);
   border: 1px dashed var(--border-strong);
   border-radius: var(--radius-md);
   padding: 36px 20px;
@@ -1497,8 +1492,6 @@ html[data-theme="dark"] .filter-btn[aria-pressed="true"] {
   bottom: calc(104px + env(safe-area-inset-bottom));
   transform: translate(-50%, 18px) scale(0.95);
   background: linear-gradient(160deg, rgba(11, 31, 58, 0.86) 0%, rgba(7, 21, 39, 0.90) 100%);
-  backdrop-filter: blur(26px) saturate(200%);
-  -webkit-backdrop-filter: blur(26px) saturate(200%);
   color: #FFFFFF;
   padding: 13px 22px;
   border-radius: var(--radius-pill);
@@ -1541,8 +1534,6 @@ html[data-theme="dark"] .filter-btn[aria-pressed="true"] {
   width: 100%;
   max-width: 440px;
   background: var(--glass-surface-strong);
-  backdrop-filter: blur(34px) saturate(210%);
-  -webkit-backdrop-filter: blur(34px) saturate(210%);
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-lg);
   padding: 24px;
@@ -1755,8 +1746,6 @@ html[data-theme="dark"] .filter-btn[aria-pressed="true"] {
 }
 .credit-card {
   background: var(--glass-card-bg);
-  backdrop-filter: blur(13px) saturate(225%);
-  -webkit-backdrop-filter: blur(13px) saturate(225%);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-dome), var(--glass-shadow);
   border-radius: var(--radius-md);
@@ -1792,9 +1781,23 @@ html[data-theme="dark"] .filter-btn[aria-pressed="true"] {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    transition: none !important;
+  html { scroll-behavior: auto !important; }
+  .tank-sheet,
+  .mort-modal,
+  .modal-dialog,
+  .toast,
+  .sync-dot,
+  .waka-pill-mascot img {
     animation: none !important;
+  }
+  .btn,
+  .icon-btn,
+  .chip,
+  .cat-pill,
+  .nav-tab,
+  .tank-zone {
+    transition-property: opacity, background-color, border-color, color !important;
+    transition-duration: 140ms !important;
   }
 }
 
@@ -2719,6 +2722,69 @@ html[data-theme="dark"] .waka-pill-btn:hover,
   .waka-pill-nav, .waka-more-menu { display: none !important; }
   body { padding-bottom: 0 !important; }
 }
+
+/* === Anuphan Heading Standardization === */
+h1, h2, h3, .tank-sheet-title, .modal-title, .sw-header .brand-text h1 {
+  font-family: 'Anuphan', 'IBM Plex Sans Thai', system-ui, sans-serif;
+}
+
+/* Ensure hidden modal backdrops are non-rendered */
+.tank-sheet-backdrop[hidden],
+.mort-modal-backdrop[hidden] {
+  display: none !important;
+}
+
+/* Compact 48px sticky mobile status strip (hidden on desktop) */
+.mobile-sticky-status {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .app-header.sw-header {
+    position: static !important;
+  }
+  .mobile-sticky-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    height: 48px;
+    padding: 0 14px;
+    background: var(--sw-surface, #FFFFFF);
+    border-bottom: 1px solid var(--sw-rule, #E4E4E7);
+    color: var(--sw-ink, #09090B);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .mobile-sticky-status-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .mobile-sticky-status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--sw-accent, #0284C7);
+    flex-shrink: 0;
+  }
+  .mobile-sticky-status-text {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mobile-sticky-status-meta {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--sw-muted, #52525B);
+    white-space: nowrap;
+  }
+}
+
 </style>
 
 <style id="theme-swiss-palette">
@@ -3128,7 +3194,8 @@ textarea {
 }
 input:focus, select:focus, textarea:focus {
   border-color: var(--sw-accent) !important;
-  outline: none !important;
+  outline: 2px solid transparent !important;
+  outline-offset: 2px !important;
   box-shadow: 0 0 0 3px var(--sw-accent-tint) !important;
 }
 
@@ -4091,7 +4158,7 @@ input:focus, select:focus, textarea:focus {
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
           <span class="sync-dot" id="sync-dot" aria-hidden="true"></span>
         </button>
-        <button type="button" class="icon-btn" id="theme-toggle" role="switch" aria-checked="false" aria-label="สลับโหมดสว่างและมืด" aria-pressed="false" title="สลับโหมดสว่าง/มืด">
+        <button type="button" class="icon-btn" id="theme-toggle" role="switch" aria-checked="false" aria-label="สลับโหมดสว่างและมืด" title="สลับโหมดสว่าง/มืด" data-waghor-theme-toggle>
           <svg id="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           <svg id="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
         </button>
@@ -4114,6 +4181,14 @@ input:focus, select:focus, textarea:focus {
     </div>
   </div>
 </header>
+
+<div class="mobile-sticky-status" id="mobile-sticky-status" role="status" aria-live="polite">
+  <span class="mobile-sticky-status-left">
+    <span class="mobile-sticky-status-dot" aria-hidden="true"></span>
+    <span class="mobile-sticky-status-text" id="mobile-sticky-status-text">ปกติครบ 9/9</span>
+  </span>
+  <span class="mobile-sticky-status-meta" id="mobile-sticky-status-meta">AquaCheck</span>
+</div>
 
 <nav class="waka-pill-nav" aria-label="เมนูหลัก">
   <button type="button" class="nav-tab waka-pill-btn active" id="t1" aria-current="page" aria-controls="check" data-v="check">
@@ -4142,14 +4217,14 @@ input:focus, select:focus, textarea:focus {
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
       <span id="queue-text">รอซิงก์ขึ้น Google Sheet 0 รายการ</span>
     </span>
-    <button type="button" class="btn btn-primary btn-sm" id="btn-sync-now" style="min-height:36px">ซิงค์คิวค้าง (0)</button>
+    <button type="button" class="btn btn-primary btn-sm" id="btn-sync-now" style="min-width:44px;min-height:44px">ซิงค์คิวค้าง (0)</button>
   </div>
 </div>
 
 <div class="aquaservice-banner" id="aquaservice-sync-banner" hidden>
   <div class="aquaservice-banner-head">
     <span class="aquaservice-banner-title">พร้อมส่งต่อเปิดใบแจ้งซ่อมใน AquaService (ซิงก์ออนไลน์แล้ว)</span>
-    <button type="button" class="icon-btn" id="btn-close-as-banner" aria-label="ปิดแถบแจ้งซ่อม" style="width:28px;height:28px;border-radius:50%;border:1px solid var(--sw-rule-strong);background:var(--sw-bg);color:var(--sw-ink);font-weight:700">✕</button>
+    <button type="button" class="icon-btn" id="btn-close-as-banner" aria-label="ปิดแถบแจ้งซ่อม" style="min-width:44px;min-height:44px;width:44px;height:44px;border-radius:50%;border:1px solid var(--sw-rule-strong);background:var(--sw-bg);color:var(--sw-ink);font-weight:700">✕</button>
   </div>
   <div class="aquaservice-banner-links" id="aquaservice-banner-links"></div>
 </div>
@@ -4559,14 +4634,14 @@ input:focus, select:focus, textarea:focus {
 </div>
 
 
-<div id="tank-issue-backdrop" class="tank-sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="tank-sheet-title">
+<div id="tank-issue-backdrop" class="tank-sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="tank-sheet-title" hidden aria-hidden="true">
   <div class="tank-sheet">
     <div class="tank-sheet-head">
       <div>
         <span class="tank-sheet-code" id="tank-sheet-code">A1</span>
         <h3 class="tank-sheet-title" id="tank-sheet-title">ตู้จัดแสดง</h3>
       </div>
-      <button type="button" class="icon-btn" id="btn-close-tank-sheet" aria-label="ปิดหน้าต่าง" style="width:36px;height:36px;border-radius:50%;border:1px solid var(--border-strong);color:var(--ink);background:var(--surface-2);font-weight:700">✕</button>
+      <button type="button" class="icon-btn" id="btn-close-tank-sheet" aria-label="ปิดหน้าต่าง" style="min-width:44px;min-height:44px;width:44px;height:44px;border-radius:50%;border:1px solid var(--border-strong);color:var(--ink);background:var(--surface-2);font-weight:700">✕</button>
     </div>
     <p style="font-size:0.84rem;color:var(--ink-secondary);margin:0 0 10px;">เลือกหมวดปัญหาที่พบ (เลือกได้หลายข้อ):</p>
     <div class="cat-grid" id="tank-cat-grid"></div>
@@ -4600,14 +4675,14 @@ input:focus, select:focus, textarea:focus {
 </div>
 
 <!-- Dead Fish Picker Sub-sheet Modal (AquaCheck -> AquaLog Mortality Alert) -->
-<div id="mortality-modal-backdrop" class="mort-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="mort-modal-title">
+<div id="mortality-modal-backdrop" class="mort-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="mort-modal-title" hidden aria-hidden="true">
   <div class="mort-modal">
     <div class="tank-sheet-head" style="margin-bottom:8px">
       <div>
         <span class="tank-sheet-code" id="mort-modal-tank-code" style="background:rgba(212,0,38,0.12);color:#D40026">พบปลาตาย</span>
         <h3 class="tank-sheet-title" id="mort-modal-title">ระบุชนิดสัตว์น้ำที่พบตาย</h3>
       </div>
-      <button type="button" class="icon-btn" id="btn-close-mort-modal" aria-label="ปิดหน้าต่างระบุปลาตาย" style="width:36px;height:36px;border-radius:50%;border:1px solid var(--border-strong);color:var(--ink);background:var(--surface-2);font-weight:700">✕</button>
+      <button type="button" class="icon-btn" id="btn-close-mort-modal" aria-label="ปิดหน้าต่างระบุปลาตาย" style="min-width:44px;min-height:44px;width:44px;height:44px;border-radius:50%;border:1px solid var(--border-strong);color:var(--ink);background:var(--surface-2);font-weight:700">✕</button>
     </div>
 
     <div id="mort-tank-picker-wrap" hidden style="margin-bottom:10px">
@@ -4854,14 +4929,25 @@ loadSyncMeta_();
 
 async function fetchWithTimeout_(url, options, timeoutMs) {
   const ms = Number(timeoutMs) || CLOUD_FETCH_TIMEOUT_MS;
+  const checkRes = (res) => {
+    if (!res.ok) {
+      const err = new Error("HTTP " + res.status);
+      err.status = res.status;
+      err.isHttpReject = res.status >= 400 && res.status < 500;
+      throw err;
+    }
+    return res;
+  };
   if (typeof AbortController === "undefined") {
-    return fetch(url, options);
+    const res = await fetch(url, options);
+    return checkRes(res);
   }
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), ms);
   try {
     const opts = Object.assign({}, options || {}, { signal: ctrl.signal });
-    return await fetch(url, opts);
+    const res = await fetch(url, opts);
+    return checkRes(res);
   } finally {
     clearTimeout(timer);
   }
@@ -5535,9 +5621,58 @@ function collectRoutePayloads_(s) {
   };
 }
 
+
+/* Accessible Modal Focus Trap & aria-hidden Sync */
+const _modalTrapReleases = new Map();
+function openModalTrap_(el, onClose, initialFocusEl) {
+  if (!el) return;
+  el.hidden = false;
+  el.setAttribute("aria-hidden", "false");
+  const prevRelease = _modalTrapReleases.get(el);
+  if (typeof prevRelease === "function") {
+    try { prevRelease(true); } catch {}
+  }
+  let release = null;
+  if (window.WaghorUI && typeof window.WaghorUI.trapFocus === "function") {
+    release = window.WaghorUI.trapFocus(el, onClose);
+  } else {
+    const prevFocus = document.activeElement;
+    const onKey = (e) => {
+      if (e.key === "Escape" && typeof onClose === "function") { e.preventDefault(); onClose(); return; }
+      if (e.key !== "Tab") return;
+      const list = Array.from(el.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')).filter(n => !n.hidden && n.offsetParent !== null);
+      if (!list.length) { e.preventDefault(); return; }
+      const first = list[0], last = list[list.length - 1];
+      if (e.shiftKey && (!el.contains(document.activeElement) || document.activeElement === first)) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && (!el.contains(document.activeElement) || document.activeElement === last)) { e.preventDefault(); first.focus(); }
+    };
+    document.addEventListener("keydown", onKey);
+    release = (skipRestore) => {
+      document.removeEventListener("keydown", onKey);
+      if (!skipRestore && prevFocus && typeof prevFocus.focus === "function" && prevFocus.isConnected) {
+        try { prevFocus.focus(); } catch {}
+      }
+    };
+  }
+  _modalTrapReleases.set(el, release);
+  if (initialFocusEl && typeof initialFocusEl.focus === "function") {
+    try { initialFocusEl.focus(); } catch {}
+  }
+}
+function closeModalTrap_(el) {
+  if (!el) return;
+  el.hidden = true;
+  el.setAttribute("aria-hidden", "true");
+  const release = _modalTrapReleases.get(el);
+  if (typeof release === "function") {
+    _modalTrapReleases.delete(el);
+    try { release(); } catch {}
+  }
+}
+
 function closeAquaServicePromptModal_() {
   const modal = document.getElementById("aquaservice-prompt-modal");
-  if (modal) modal.hidden = true;
+  if (modal) closeModalTrap_(modal);
 }
 
 function showAquaServiceSyncBanner_(links) {
@@ -5572,7 +5707,7 @@ function showAquaServiceSyncBanner_(links) {
         </a>
       </div>
     `).join("");
-    modal.hidden = false;
+    openModalTrap_(modal, closeAquaServicePromptModal_, modal.querySelector("button, a"));
   }
 }
 
@@ -6216,12 +6351,11 @@ function openAssetPicker(target) {
     : `เลือกรหัสตู้ / สื่อ สำหรับข้อ ${target}`;
   renderAssetPickerFilters();
   renderAssetPickerList();
-  $("#asset-modal").hidden = false;
-  $("#asset-search").focus();
+  openModalTrap_($("#asset-modal"), closeAssetPicker, $("#asset-search"));
 }
 
 function closeAssetPicker() {
-  $("#asset-modal").hidden = true;
+  closeModalTrap_($("#asset-modal"));
   pickerTarget = null;
 }
 
@@ -6468,12 +6602,10 @@ $("#btn-sync-now").addEventListener("click", () => syncPendingToCloud(false));
 
 /* Reset Modal */
 function openResetModal() {
-  $("#reset-modal").hidden = false;
-  $("#modal-cancel").focus();
+  openModalTrap_($("#reset-modal"), closeResetModal, $("#modal-cancel"));
 }
 function closeResetModal() {
-  $("#reset-modal").hidden = true;
-  $("#reset").focus();
+  closeModalTrap_($("#reset-modal"));
 }
 $("#reset").addEventListener("click", openResetModal);
 $("#modal-cancel").addEventListener("click", closeResetModal);
@@ -6496,11 +6628,10 @@ function openCloudModal() {
   $("#api-url").value = cloudCfg.url || "";
   $("#api-token").value = cloudCfg.token || "";
   updateSyncUI();
-  $("#cloud-modal").hidden = false;
-  $("#api-url").focus();
+  openModalTrap_($("#cloud-modal"), closeCloudModal, $("#api-url"));
 }
 function closeCloudModal() {
-  $("#cloud-modal").hidden = true;
+  closeModalTrap_($("#cloud-modal"));
 }
 $("#btn-cloud-settings").addEventListener("click", openCloudModal);
 $("#cloud-close").addEventListener("click", closeCloudModal);
@@ -6920,12 +7051,15 @@ document.querySelectorAll(".nav-tab").forEach(b => {
   });
 });
 
-/* Theme Toggle */
+/* Theme Toggle (synced with shared waghor_theme) */
 function applyTheme(theme) {
   const isDark = theme === "dark";
   document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
-  $("#theme-toggle").setAttribute("aria-pressed", String(isDark));
-  $("#theme-toggle").setAttribute("aria-checked", String(isDark));
+  const toggleBtn = $("#theme-toggle");
+  if (toggleBtn) {
+    toggleBtn.removeAttribute("aria-pressed");
+    toggleBtn.setAttribute("aria-checked", String(isDark));
+  }
   $("#icon-moon").hidden = isDark;
   $("#icon-sun").hidden = !isDark;
   const metaTheme = document.querySelector('meta[name="theme-color"]');
@@ -6936,7 +7070,32 @@ $("#theme-toggle").addEventListener("click", () => {
   const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
   applyTheme(next);
   store(KT, next);
+  try { localStorage.setItem("waghor_theme", next); } catch {}
 });
+
+window.addEventListener("storage", (e) => {
+  if (e && e.key === "waghor_theme" && (e.newValue === "dark" || e.newValue === "light")) {
+    applyTheme(e.newValue);
+    store(KT, e.newValue);
+  }
+});
+
+/* Mirror #pt status text into compact 48px mobile sticky status strip */
+(function syncMobileStickyStrip_() {
+  const ptEl = document.getElementById("pt");
+  const stripText = document.getElementById("mobile-sticky-status-text");
+  const stripMeta = document.getElementById("mobile-sticky-status-meta");
+  const offlineEl = document.getElementById("offline-status-pill");
+  const updateStrip = () => {
+    if (ptEl && stripText) stripText.textContent = ptEl.textContent || "ปกติครบ 9/9";
+    if (offlineEl && stripMeta) stripMeta.textContent = offlineEl.textContent || "AquaCheck";
+  };
+  updateStrip();
+  if (typeof MutationObserver !== "undefined") {
+    if (ptEl) new MutationObserver(updateStrip).observe(ptEl, { childList: true, characterData: true, subtree: true });
+    if (offlineEl) new MutationObserver(updateStrip).observe(offlineEl, { childList: true, characterData: true, subtree: true });
+  }
+})();
 
 window.addEventListener("online", () => {
   netUnreachable = false;
@@ -6983,9 +7142,12 @@ if (offPillBtn) {
 registerAquaCheckSW_();
 
 /* Init */
-const savedTheme = load(KT, null);
+let sharedTheme = null;
+try { sharedTheme = localStorage.getItem("waghor_theme"); } catch {}
+const savedTheme = (sharedTheme === "dark" || sharedTheme === "light") ? sharedTheme : load(KT, null);
 if (savedTheme === "dark" || savedTheme === "light") {
   applyTheme(savedTheme);
+  try { localStorage.setItem("waghor_theme", savedTheme); } catch {}
 } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
   applyTheme("dark");
 }
@@ -7361,11 +7523,17 @@ function openTankIssueSheet(tankId) {
   renderTankMortalitySummary();
   renderTankSubchips();
   renderTankActionStrip_();
-  document.getElementById("tank-issue-backdrop").classList.add("is-open");
+  const tankBd = document.getElementById("tank-issue-backdrop");
+  openModalTrap_(tankBd, closeTankIssueSheet, document.getElementById("btn-close-tank-sheet"));
+  tankBd.classList.add("is-open");
 }
 
 function closeTankIssueSheet() {
-  document.getElementById("tank-issue-backdrop").classList.remove("is-open");
+  const tankBd = document.getElementById("tank-issue-backdrop");
+  if (tankBd) {
+    tankBd.classList.remove("is-open");
+    closeModalTrap_(tankBd);
+  }
   activeTankId = null;
   modalMortalityItems = [];
 }
@@ -7429,11 +7597,17 @@ function openMortalityModal(tankId, opts) {
 
   resetMortItemInputs_();
   renderMortalityModalBody_();
-  document.getElementById("mortality-modal-backdrop").classList.add("is-open");
+  const mortBd = document.getElementById("mortality-modal-backdrop");
+  openModalTrap_(mortBd, closeMortalityModal, document.getElementById("btn-close-mort-modal"));
+  mortBd.classList.add("is-open");
 }
 
 function closeMortalityModal() {
-  document.getElementById("mortality-modal-backdrop").classList.remove("is-open");
+  const mortBd = document.getElementById("mortality-modal-backdrop");
+  if (mortBd) {
+    mortBd.classList.remove("is-open");
+    closeModalTrap_(mortBd);
+  }
   mortModalTankId = null;
   mortModalFromList = false;
   mortModalDraft = [];

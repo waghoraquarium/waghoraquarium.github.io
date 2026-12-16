@@ -5,7 +5,7 @@
     appName: 'Waghor Aquarium',
     imageUrl: '/WaghorHub/icons/splash-waghor.webp',
     bootText: 'กำลังเปิดระบบ...',
-    minDisplayMs: 900,
+    minDisplayMs: 450,
     slowHintMs: 4500,
     timeoutMs: 8000,
     fadeMs: 460,

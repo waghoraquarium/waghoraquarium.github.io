@@ -44,7 +44,10 @@
     badgeEl: null,
     keydownHandler: null,
     keydownDoc: null,
-    liquidCleanup: null
+    liquidCleanup: null,
+    loginFocusTrapRelease: null,
+    unauthFocusTrapRelease: null,
+    confirmFocusTrapRelease: null
   };
 
   function createDefaultConfig() {
@@ -59,7 +62,8 @@
       onLogout: null,
       fetchFn: null,
       optimisticSession: true,
-      revalidateIntervalMs: 5 * 60 * 1000
+      revalidateIntervalMs: 5 * 60 * 1000,
+      confirmLogout: true
     };
   }
 
@@ -493,6 +497,217 @@
     state.keydownDoc = null;
   }
 
+  var FOCUSABLE_SELECTOR = [
+    'a[href]',
+    'button:not([disabled])',
+    'input:not([disabled]):not([type="hidden"])',
+    'select:not([disabled])',
+    'textarea:not([disabled])',
+    '[tabindex]:not([tabindex="-1"])'
+  ].join(', ');
+
+  function getVisibleFocusableElements(container) {
+    if (!container || typeof container.querySelectorAll !== 'function') return [];
+    var nodes = container.querySelectorAll(FOCUSABLE_SELECTOR);
+    var result = [];
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (!el) continue;
+      if (el.hidden || el.getAttribute('aria-hidden') === 'true') continue;
+      if (typeof el.closest === 'function' && el.closest('.waghor-auth-hidden, [hidden], [inert]')) continue;
+      if (el.style && (el.style.display === 'none' || el.style.visibility === 'hidden')) continue;
+      if (typeof el.getBoundingClientRect === 'function') {
+        var rect = el.getBoundingClientRect();
+        if (rect && rect.width === 0 && rect.height === 0 && typeof el.offsetParent !== 'undefined' && el.offsetParent === null) {
+          continue;
+        }
+      }
+      result.push(el);
+    }
+    return result;
+  }
+
+  var WaghorUI = {
+    trapFocus: function (modalEl, onClose) {
+      var doc = (modalEl && modalEl.ownerDocument) ? modalEl.ownerDocument : getDoc();
+      if (!modalEl || !doc || typeof doc.addEventListener !== 'function') {
+        return function () {};
+      }
+      var previouslyFocused = doc.activeElement || null;
+      var released = false;
+
+      function handleKeydown(e) {
+        if (released || !e) return;
+        if (e.key === 'Escape' || e.key === 'Esc' || e.keyCode === 27) {
+          if (typeof onClose === 'function') {
+            if (typeof e.preventDefault === 'function') e.preventDefault();
+            onClose();
+          }
+          return;
+        }
+        if (e.key !== 'Tab' && e.keyCode !== 9) return;
+        var focusables = getVisibleFocusableElements(modalEl);
+        if (!focusables.length) {
+          if (typeof e.preventDefault === 'function') e.preventDefault();
+          return;
+        }
+        var first = focusables[0];
+        var last = focusables[focusables.length - 1];
+        var active = doc.activeElement;
+        var inside = (typeof modalEl.contains === 'function') ? modalEl.contains(active) : false;
+
+        if (e.shiftKey) {
+          if (!inside || active === first) {
+            if (typeof e.preventDefault === 'function') e.preventDefault();
+            if (typeof last.focus === 'function') last.focus();
+          }
+        } else {
+          if (!inside || active === last) {
+            if (typeof e.preventDefault === 'function') e.preventDefault();
+            if (typeof first.focus === 'function') first.focus();
+          }
+        }
+      }
+
+      doc.addEventListener('keydown', handleKeydown, false);
+
+      return function releaseFocusTrap(skipRestore) {
+        if (released) return;
+        released = true;
+        if (typeof doc.removeEventListener === 'function') {
+          doc.removeEventListener('keydown', handleKeydown, false);
+        }
+        if (!skipRestore && previouslyFocused && typeof previouslyFocused.focus === 'function') {
+          if (isNodeConnected(previouslyFocused, doc)) {
+            try {
+              previouslyFocused.focus();
+            } catch (_) {
+              // Ignore focus restoration errors
+            }
+          }
+        }
+      };
+    },
+
+    syncTheme: function (opts) {
+      var cfg = (opts && typeof opts === 'object') ? opts : {};
+      var THEME_KEY = 'waghor_theme';
+      var doc = getDoc();
+      var g = getGlobal();
+      var ls = getLocalStorageHandle();
+
+      function readStoredTheme() {
+        var val = null;
+        if (ls) {
+          try {
+            val = ls.getItem(THEME_KEY);
+          } catch (_) {
+            val = null;
+          }
+          if (val !== 'dark' && val !== 'light' && Array.isArray(cfg.legacyKeys)) {
+            for (var i = 0; i < cfg.legacyKeys.length; i++) {
+              try {
+                var legacyVal = ls.getItem(cfg.legacyKeys[i]);
+                if (legacyVal === 'dark' || legacyVal === 'light') {
+                  val = legacyVal;
+                  try { ls.setItem(THEME_KEY, val); } catch (_) {}
+                  break;
+                }
+              } catch (_) {}
+            }
+          }
+        }
+        if (val === 'dark' || val === 'light') return val;
+        if (cfg.defaultTheme === 'dark' || cfg.defaultTheme === 'light') return cfg.defaultTheme;
+        try {
+          if (g && typeof g.matchMedia === 'function' && g.matchMedia('(prefers-color-scheme: dark)').matches) {
+            return 'dark';
+          }
+        } catch (_) {}
+        return 'light';
+      }
+
+      function updateToggleButtons(theme) {
+        if (!doc || typeof doc.querySelectorAll !== 'function') return;
+        var isDark = theme === 'dark';
+        var btns = doc.querySelectorAll('[data-waghor-theme-toggle]');
+        for (var i = 0; i < btns.length; i++) {
+          var btn = btns[i];
+          btn.setAttribute('aria-checked', String(isDark));
+          if (btn.hasAttribute('aria-pressed')) {
+            btn.removeAttribute('aria-pressed');
+          }
+        }
+      }
+
+      function applyTheme(theme, persist) {
+        var next = theme === 'dark' ? 'dark' : 'light';
+        if (doc && doc.documentElement) {
+          doc.documentElement.dataset.theme = next;
+        }
+        if (persist && ls) {
+          try {
+            ls.setItem(THEME_KEY, next);
+          } catch (_) {}
+        }
+        updateToggleButtons(next);
+        if (typeof cfg.onChange === 'function') {
+          try {
+            cfg.onChange(next);
+          } catch (_) {}
+        }
+        return next;
+      }
+
+      function getTheme() {
+        if (doc && doc.documentElement && (doc.documentElement.dataset.theme === 'dark' || doc.documentElement.dataset.theme === 'light')) {
+          return doc.documentElement.dataset.theme;
+        }
+        return readStoredTheme();
+      }
+
+      function toggle() {
+        return applyTheme(getTheme() === 'dark' ? 'light' : 'dark', true);
+      }
+
+      function onStorage(e) {
+        if (!e || e.key !== THEME_KEY) return;
+        if (e.newValue === 'dark' || e.newValue === 'light') {
+          applyTheme(e.newValue, false);
+        }
+      }
+
+      if (g && typeof g.addEventListener === 'function') {
+        g.addEventListener('storage', onStorage);
+      }
+
+      if (doc && typeof doc.querySelectorAll === 'function') {
+        var initBtns = doc.querySelectorAll('[data-waghor-theme-toggle]');
+        for (var b = 0; b < initBtns.length; b++) {
+          if (!initBtns[b].getAttribute('data-waghor-theme-bound')) {
+            initBtns[b].setAttribute('data-waghor-theme-bound', 'true');
+            initBtns[b].addEventListener('click', function () {
+              toggle();
+            });
+          }
+        }
+      }
+
+      applyTheme(readStoredTheme(), false);
+
+      return {
+        getTheme: getTheme,
+        setTheme: function (t) { return applyTheme(t, true); },
+        toggle: toggle,
+        destroy: function () {
+          if (g && typeof g.removeEventListener === 'function') {
+            g.removeEventListener('storage', onStorage);
+          }
+        }
+      };
+    }
+  };
+
   function isNodeConnected(node, doc) {
     if (!node || !doc) return false;
     if (node.ownerDocument && node.ownerDocument !== doc) return false;
@@ -588,6 +803,18 @@
     }
   }
 
+  function removeLogoutConfirmDialog() {
+    if (typeof state.confirmFocusTrapRelease === 'function') {
+      try {
+        state.confirmFocusTrapRelease();
+      } catch (_) {}
+      state.confirmFocusTrapRelease = null;
+    }
+    var doc = getDoc();
+    if (!doc) return;
+    removeElementNode(findNode(doc, 'waghor-auth-confirm-backdrop', 'data-waghor-auth-confirm'));
+  }
+
   function removeLoginModal() {
     if (typeof state.liquidCleanup === 'function') {
       try {
@@ -597,6 +824,12 @@
       }
       state.liquidCleanup = null;
     }
+    if (typeof state.loginFocusTrapRelease === 'function') {
+      try {
+        state.loginFocusTrapRelease();
+      } catch (_) {}
+      state.loginFocusTrapRelease = null;
+    }
     var doc = getDoc();
     if (!doc) return;
     removeElementNode(findNode(doc, 'waghor-auth-login-overlay', 'data-waghor-auth-modal'));
@@ -604,6 +837,12 @@
   }
 
   function removeUnauthOverlay() {
+    if (typeof state.unauthFocusTrapRelease === 'function') {
+      try {
+        state.unauthFocusTrapRelease();
+      } catch (_) {}
+      state.unauthFocusTrapRelease = null;
+    }
     var doc = getDoc();
     if (!doc) return;
     removeElementNode(findNode(doc, 'waghor-auth-unauth-overlay', 'data-waghor-auth-unauth'));
@@ -828,8 +1067,29 @@
     logoutBtn.id = 'waghor-auth-logout-btn';
     logoutBtn.className = 'waghor-auth-badge-logout';
     logoutBtn.textContent = 'ออกจากระบบ';
+    var logoutConfirmArmed = false;
+    var logoutConfirmTimer = null;
     logoutBtn.addEventListener('click', function () {
-      WaghorAuth.logout();
+      if (state.config.confirmLogout !== false && !logoutConfirmArmed) {
+        logoutConfirmArmed = true;
+        setClassFlag(logoutBtn, 'is-confirming', true);
+        logoutBtn.textContent = 'แตะอีกครั้งเพื่อออก';
+        logoutBtn.setAttribute('aria-label', 'ยืนยันออกจากระบบ');
+        if (logoutConfirmTimer) clearTimeout(logoutConfirmTimer);
+        logoutConfirmTimer = setTimeout(function () {
+          logoutConfirmArmed = false;
+          setClassFlag(logoutBtn, 'is-confirming', false);
+          logoutBtn.textContent = 'ออกจากระบบ';
+          logoutBtn.removeAttribute('aria-label');
+        }, 3500);
+        return;
+      }
+      if (logoutConfirmTimer) {
+        clearTimeout(logoutConfirmTimer);
+        logoutConfirmTimer = null;
+      }
+      logoutConfirmArmed = false;
+      WaghorAuth.logout({ skipConfirm: true });
     });
 
     badge.appendChild(info);
@@ -987,6 +1247,10 @@
 
     doc.body.appendChild(overlay);
     lockBodyScroll();
+    state.unauthFocusTrapRelease = WaghorUI.trapFocus(overlay, null);
+    if (typeof switchBtn.focus === 'function') {
+      try { switchBtn.focus(); } catch (_) {}
+    }
   }
 
   function completeAuthenticatedSession(session) {
@@ -1970,6 +2234,7 @@
 
     doc.body.appendChild(overlay);
     lockBodyScroll();
+    state.loginFocusTrapRelease = WaghorUI.trapFocus(overlay, null);
 
     if (liquidParts && liquidParts.mainPath && liquidParts.echoPath) {
       liquidEngine = attachLiquidWaveEngine(card, brandPane, liquidParts);
@@ -1984,6 +2249,12 @@
     if (!hasBiometric && typeof staffInput.focus === 'function') {
       try {
         staffInput.focus();
+      } catch (_) {
+        // Ignore focus errors in mock/headless DOM
+      }
+    } else if (hasBiometric && bioLoginBtn && typeof bioLoginBtn.focus === 'function') {
+      try {
+        bioLoginBtn.focus();
       } catch (_) {
         // Ignore focus errors in mock/headless DOM
       }
@@ -2251,6 +2522,9 @@
     if (typeof opts.revalidateIntervalMs === 'number' && opts.revalidateIntervalMs >= 0) {
       state.config.revalidateIntervalMs = opts.revalidateIntervalMs;
     }
+    if (opts.confirmLogout !== undefined) {
+      state.config.confirmLogout = opts.confirmLogout !== false;
+    }
   }
 
   var WaghorAuth = {
@@ -2302,7 +2576,8 @@
         optimisticSession: opts.optimisticSession !== false,
         revalidateIntervalMs: (typeof opts.revalidateIntervalMs === 'number' && opts.revalidateIntervalMs >= 0)
           ? opts.revalidateIntervalMs
-          : 5 * 60 * 1000
+          : 5 * 60 * 1000,
+        confirmLogout: opts.confirmLogout !== false
       };
       state.initReadyFired = false;
       state.awaitingUiMode = null;
@@ -2366,7 +2641,75 @@
       return queueAuthWaiter();
     },
 
-    logout: function () {
+    logout: function (options) {
+      var logoutOpts = (options && typeof options === 'object') ? options : {};
+      if (logoutOpts.confirm === true && !logoutOpts.skipConfirm) {
+        var doc = getDoc();
+        if (doc && doc.body) {
+          return new Promise(function (resolve) {
+            removeLogoutConfirmDialog();
+            var backdrop = doc.createElement('div');
+            backdrop.id = 'waghor-auth-confirm-backdrop';
+            backdrop.className = 'waghor-auth-confirm-backdrop';
+            backdrop.setAttribute('data-waghor-auth-confirm', 'true');
+            backdrop.setAttribute('role', 'dialog');
+            backdrop.setAttribute('aria-modal', 'true');
+            backdrop.setAttribute('aria-labelledby', 'waghor-auth-confirm-title');
+
+            var card = doc.createElement('div');
+            card.className = 'waghor-auth-confirm-card';
+
+            var h = doc.createElement('h3');
+            h.id = 'waghor-auth-confirm-title';
+            h.className = 'waghor-auth-confirm-title';
+            h.textContent = 'ยืนยันออกจากระบบ';
+
+            var p = doc.createElement('p');
+            p.className = 'waghor-auth-confirm-desc';
+            p.textContent = 'ต้องการออกจากระบบกลางพิพิธภัณฑ์สัตว์น้ำหว้ากอใช่หรือไม่?';
+
+            var actions = doc.createElement('div');
+            actions.className = 'waghor-auth-confirm-actions';
+
+            var cancelBtn = doc.createElement('button');
+            cancelBtn.type = 'button';
+            cancelBtn.className = 'waghor-auth-btn waghor-auth-btn--secondary';
+            cancelBtn.textContent = 'ยกเลิก';
+
+            var okBtn = doc.createElement('button');
+            okBtn.type = 'button';
+            okBtn.className = 'waghor-auth-btn waghor-auth-btn--danger';
+            okBtn.textContent = 'ออกจากระบบ';
+
+            function closeDialog() {
+              removeLogoutConfirmDialog();
+              resolve(false);
+            }
+
+            cancelBtn.addEventListener('click', closeDialog);
+            backdrop.addEventListener('click', function (e) {
+              if (e && e.target === backdrop) closeDialog();
+            });
+            okBtn.addEventListener('click', function () {
+              removeLogoutConfirmDialog();
+              WaghorAuth.logout({ skipConfirm: true }).then(function () { resolve(true); });
+            });
+
+            actions.appendChild(cancelBtn);
+            actions.appendChild(okBtn);
+            card.appendChild(h);
+            card.appendChild(p);
+            card.appendChild(actions);
+            backdrop.appendChild(card);
+            doc.body.appendChild(backdrop);
+            state.confirmFocusTrapRelease = WaghorUI.trapFocus(backdrop, closeDialog);
+            if (typeof cancelBtn.focus === 'function') {
+              try { cancelBtn.focus(); } catch (_) {}
+            }
+          });
+        }
+      }
+      removeLogoutConfirmDialog();
       if (state.inFlightLogoutPromise) {
         return state.inFlightLogoutPromise;
       }
@@ -2550,6 +2893,7 @@
       state.lastLoginReason = '';
       state.lastUnauthProfile = null;
       state.skipNextAutoBiometric = false;
+      removeLogoutConfirmDialog();
       removeLoginModal();
       removeUnauthOverlay();
       removeBadge();
@@ -2570,11 +2914,15 @@
     }
   };
 
+  WaghorAuth.UI = WaghorUI;
+
   var g = getGlobal();
   if (g.window && typeof g.window === 'object') {
     g.window.WaghorAuth = WaghorAuth;
+    g.window.WaghorUI = WaghorUI;
   } else if (typeof window !== 'undefined' && typeof window === 'object') {
     window.WaghorAuth = WaghorAuth;
+    window.WaghorUI = WaghorUI;
   }
 
   if (typeof module === 'object' && module.exports) {

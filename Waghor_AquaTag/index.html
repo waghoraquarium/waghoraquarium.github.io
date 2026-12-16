@@ -8,12 +8,16 @@
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://upload.wikimedia.org https://commons.wikimedia.org https://inaturalist-open-data.s3.amazonaws.com https://static.inaturalist.org; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://api.inaturalist.org https://commons.wikimedia.org https://upload.wikimedia.org https://inaturalist-open-data.s3.amazonaws.com https://static.inaturalist.org; object-src 'none'; base-uri 'self';" />
   <title>Waghor AquaTag | ระบบสร้างป้ายชื่อสัตว์น้ำ พิพิธภัณฑ์สัตว์น้ำหว้ากอ</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="/WaghorHub/icons/icon-192.png" />
   <link rel="apple-touch-startup-image" href="/WaghorHub/icons/splash-waghor.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://script.google.com" />
   <link rel="preconnect" href="https://script.googleusercontent.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/auth/waghor_auth.css" />
+  <script src="../shared/auth/waghor_auth.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
   <style>
     :root {
@@ -46,16 +50,17 @@
 
     body {
       margin: 0;
-      font-family: 'Noto Sans Thai', system-ui, -apple-system, sans-serif;
+      font-family: 'IBM Plex Sans Thai', system-ui, -apple-system, sans-serif;
       background: var(--bg-canvas);
       color: var(--slate-900);
       min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
     }
 
     h1, h2, h3, .brand-font {
-      font-family: 'Anuphan', 'Noto Sans Thai', sans-serif;
+      font-family: 'Anuphan', 'IBM Plex Sans Thai', sans-serif;
     }
 
     /* Top Header */
@@ -223,7 +228,23 @@
       }
       .preview-column {
         order: -1;
-        position: static !important;
+      }
+    }
+    @media (min-width: 721px) and (max-width: 1080px) {
+      .preview-column {
+        position: sticky;
+        top: 64px;
+        z-index: 20;
+      }
+      .preview-column .sign-stage-wrap {
+        max-height: 38vh;
+        max-height: 38dvh;
+        overflow: hidden;
+      }
+    }
+    @media (max-width: 720px) {
+      .preview-column {
+        position: static;
       }
     }
 
@@ -305,7 +326,7 @@
     .field input:focus,
     .field select:focus,
     .field textarea:focus {
-      outline: none;
+      outline: 2px solid transparent;
       border-color: var(--ocean-500);
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
     }
@@ -607,7 +628,7 @@
       flex-direction: column;
       justify-content: space-between;
       padding: 2.6cqi 3.6cqi 2.6cqi;
-      font-family: 'Noto Sans Thai', sans-serif;
+      font-family: 'IBM Plex Sans Thai', sans-serif;
       user-select: none;
     }
 
@@ -995,7 +1016,7 @@
       justify-content: space-between;
     }
 
-    .modal-header h3 {
+    .modal-header h2, .modal-header h3 {
       margin: 0;
       font-size: 1.04rem;
       color: var(--navy-900);
@@ -1020,7 +1041,7 @@
       border: 1px solid var(--slate-300);
       border-radius: 10px;
       padding: 14px;
-      font-family: 'Noto Sans Thai', monospace;
+      font-family: 'IBM Plex Sans Thai', monospace;
       font-size: 0.86rem;
       white-space: pre-wrap;
       line-height: 1.55;
@@ -1126,7 +1147,7 @@
       color: var(--slate-900);
     }
     .search-input:focus {
-      outline: none;
+      outline: 2px solid transparent;
       border-color: var(--ocean-500);
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
     }
@@ -1288,6 +1309,7 @@
       border-radius: 0;
       width: 100vw;
       height: 100vh;
+      height: 100dvh;
       aspect-ratio: auto;
     }
 
@@ -1314,6 +1336,7 @@
 
     .sign-stage-wrap.css-fullscreen .sign-card {
       max-height: calc(100vh - 48px);
+      max-height: calc(100dvh - 48px);
       max-width: calc(100vw - 48px);
       width: auto;
       height: 100%;
@@ -1321,6 +1344,7 @@
 
     .sign-stage-wrap.css-fullscreen .sign-card:not(.is-portrait) {
       width: min(calc(100vw - 48px), calc((100vh - 48px) * 16 / 9));
+      width: min(calc(100vw - 48px), calc((100dvh - 48px) * 16 / 9));
       height: auto;
     }
 
@@ -1356,7 +1380,11 @@
     .badge, .count, input[type="number"] { font-variant-numeric: tabular-nums; }
     body { padding-bottom: max(16px, env(safe-area-inset-bottom)); }
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+      html { scroll-behavior: auto !important; }
+      .toast, .modal, .modal-backdrop, .btn, .species-item, .tab-btn, .field input, .field select, .field textarea {
+        animation: none !important;
+        transition: none !important;
+      }
     }
     #offlineBanner {
       display: none;
@@ -2111,11 +2139,12 @@
         <span id="cloudStatusText">โหมดออฟไลน์ / ตัวอย่าง</span>
       </div>
       <button class="waghor-sync-pill-btn hidden" id="btnCloudRetry" type="button">ลองซิงค์ใหม่</button>
-      <button class="waghor-sync-pill-btn outbox hidden" id="outboxSyncBtn" type="button"></button>
+      <button class="waghor-sync-pill-btn outbox hidden" id="outboxSyncBtn" type="button" aria-label="ซิงก์คิวค้าง"></button>
       <button class="btn btn-ghost-light" id="btnSyncAquaLog" type="button">ซิงค์ AquaLog</button>
       <button class="btn btn-ghost-light" id="btnAutoMatchDriveTop" type="button">ดึงรูปจาก Drive</button>
       <button class="btn btn-amber" id="btnOpenBatch" type="button">Batch Export (.ZIP)</button>
       <button class="btn btn-ghost-light" id="btnOpenSettings" type="button">ตั้งค่า Cloud</button>
+      <div id="waghor-user-badge"></div>
     </div>
   </header>
 
@@ -2133,8 +2162,8 @@
         </div>
         <div class="card-body" style="padding: 12px 14px;">
           <div style="display: grid; grid-template-columns: 140px 1fr; gap: 8px; align-items: center;">
-            <input id="tankSearchInput" class="search-input" type="search" placeholder="ค้นหารหัส/ชื่อตู้..." />
-            <select id="tankSelect" style="font-family: inherit; font-size: 0.84rem; padding: 6px 10px; border: 1px solid var(--slate-300); border-radius: 8px; background: #FFFFFF;"></select>
+            <input id="tankSearchInput" aria-label="ค้นหารหัสหรือชื่อตู้จัดแสดง" class="search-input" type="search" placeholder="ค้นหารหัส/ชื่อตู้..." />
+            <select id="tankSelect" aria-label="เลือกตู้จัดแสดง" style="font-family: inherit; font-size: 0.84rem; padding: 6px 10px; border: 1px solid var(--slate-300); border-radius: 8px; background: #FFFFFF;"></select>
           </div>
 
           <div class="tank-summary-bar" id="tankSummaryBar">
@@ -2188,7 +2217,7 @@
           <button class="btn btn-primary btn-sm" id="btnAddSpecies" type="button">+ เพิ่มชนิดสัตว์น้ำ</button>
         </div>
         <div class="card-body" style="padding: 10px 14px;">
-          <input id="speciesSearchInput" class="search-input" type="search" placeholder="ค้นหาชื่อปลาในตู้นี้..." style="margin-bottom: 8px;" />
+          <input id="speciesSearchInput" aria-label="ค้นหาชื่อสัตว์น้ำในตู้นี้" class="search-input" type="search" placeholder="ค้นหาชื่อปลาในตู้นี้..." style="margin-bottom: 8px;" />
           <div class="species-list" id="speciesList"></div>
         </div>
       </div>
@@ -2340,31 +2369,26 @@
             <div class="slider-group">
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; flex-wrap: wrap; gap: 6px;">
                 <strong style="font-size: 0.78rem; color: var(--navy-900);">ครอปและจัดองค์ประกอบรูป (Zoom / Pan / Rotate)</strong>
-                <div style="display: flex; gap: 4px;">
-                  <button class="btn btn-outline btn-sm" id="btnRotateLeft" type="button" title="หมุนซ้าย 90°">↺ -90°</button>
-                  <button class="btn btn-outline btn-sm" id="btnRotateRight" type="button" title="หมุนขวา 90°">↻ +90°</button>
-                  <button class="btn btn-outline btn-sm" id="btnFlipH" type="button" title="กลับด้านซ้าย-ขวา">⇄ กลับด้าน</button>
-                  <button class="btn btn-outline btn-sm" id="btnResetCrop" type="button">รีเซ็ต</button>
-                </div>
+<span class="hint">ปุ่มหมุน / กลับด้าน / รีเซ็ต อยู่ใต้ภาพตัวอย่างด้านขวา</span>
               </div>
               <div class="slider-row">
                 <span>ย่อ / ขยาย</span>
-                <input id="zoomRange" type="range" min="0.5" max="3" step="0.05" value="1" />
+                <input id="zoomRange" aria-label="ย่อหรือขยายภาพสัตว์น้ำ" type="range" min="0.5" max="3" step="0.05" value="1" />
                 <span class="slider-val" id="zoomVal">1.00x</span>
               </div>
               <div class="slider-row">
                 <span>หมุนภาพ</span>
-                <input id="rotateRange" type="range" min="-180" max="180" step="1" value="0" />
+                <input id="rotateRange" aria-label="หมุนภาพสัตว์น้ำ (องศา)" type="range" min="-180" max="180" step="1" value="0" />
                 <span class="slider-val" id="rotateVal">0°</span>
               </div>
               <div class="slider-row">
                 <span>เลื่อนซ้าย-ขวา</span>
-                <input id="panXRange" type="range" min="-60" max="60" step="1" value="0" />
+                <input id="panXRange" aria-label="เลื่อนภาพซ้าย-ขวา" type="range" min="-60" max="60" step="1" value="0" />
                 <span class="slider-val" id="panXVal">0%</span>
               </div>
               <div class="slider-row">
                 <span>เลื่อนขึ้น-ลง</span>
-                <input id="panYRange" type="range" min="-60" max="60" step="1" value="0" />
+                <input id="panYRange" aria-label="เลื่อนภาพขึ้น-ลง" type="range" min="-60" max="60" step="1" value="0" />
                 <span class="slider-val" id="panYVal">0%</span>
               </div>
             </div>
@@ -2534,22 +2558,22 @@
             <div class="quick-crop-sliders">
               <div class="qc-item">
                 <span>ย่อ / ขยาย</span>
-                <input id="qZoomRange" type="range" min="0.5" max="3" step="0.05" value="1" />
+                <input id="qZoomRange" aria-label="ย่อหรือขยายภาพสัตว์น้ำแบบด่วน" type="range" min="0.5" max="3" step="0.05" value="1" />
                 <span class="qc-val" id="qZoomVal">1.00x</span>
               </div>
               <div class="qc-item">
                 <span>หมุนภาพ</span>
-                <input id="qRotateRange" type="range" min="-180" max="180" step="1" value="0" />
+                <input id="qRotateRange" aria-label="หมุนภาพสัตว์น้ำแบบด่วน (องศา)" type="range" min="-180" max="180" step="1" value="0" />
                 <span class="qc-val" id="qRotateVal">0°</span>
               </div>
               <div class="qc-item">
                 <span>เลื่อนซ้าย-ขวา</span>
-                <input id="qPanXRange" type="range" min="-60" max="60" step="1" value="0" />
+                <input id="qPanXRange" aria-label="เลื่อนภาพซ้าย-ขวาแบบด่วน" type="range" min="-60" max="60" step="1" value="0" />
                 <span class="qc-val" id="qPanXVal">0%</span>
               </div>
               <div class="qc-item">
                 <span>เลื่อนขึ้น-ลง</span>
-                <input id="qPanYRange" type="range" min="-60" max="60" step="1" value="0" />
+                <input id="qPanYRange" aria-label="เลื่อนภาพขึ้น-ลงแบบด่วน" type="range" min="-60" max="60" step="1" value="0" />
                 <span class="qc-val" id="qPanYVal">0%</span>
               </div>
             </div>
@@ -2577,10 +2601,10 @@
   </footer>
 
   <!-- MODAL: Canva Text Copy -->
-  <div class="modal-backdrop" id="canvaModal" role="dialog" aria-modal="true">
+  <div class="modal-backdrop" id="canvaModal" role="dialog" aria-modal="true" aria-labelledby="canvaModalTitle">
     <div class="modal">
       <div class="modal-header">
-        <h3>ข้อมูลสัตว์น้ำพร้อมคัดลอกลง Canva</h3>
+        <h2 id="canvaModalTitle">ข้อมูลสัตว์น้ำพร้อมคัดลอกลง Canva</h2>
         <button class="btn btn-outline btn-sm" data-close="canvaModal" type="button">ปิด</button>
       </div>
       <div class="modal-body">
@@ -2598,10 +2622,10 @@
   </div>
 
   <!-- MODAL: Batch Export ZIP -->
-  <div class="modal-backdrop" id="batchModal" role="dialog" aria-modal="true">
+  <div class="modal-backdrop" id="batchModal" role="dialog" aria-modal="true" aria-labelledby="batchModalTitle">
     <div class="modal">
       <div class="modal-header">
-        <h3>Batch Export ป้ายสัตว์น้ำ (.ZIP สำหรับ SD Card / USB)</h3>
+        <h2 id="batchModalTitle">Batch Export ป้ายสัตว์น้ำ (.ZIP สำหรับ SD Card / USB)</h2>
         <button class="btn btn-outline btn-sm" data-close="batchModal" type="button">ปิด</button>
       </div>
       <div class="modal-body">
@@ -2648,10 +2672,10 @@
   </div>
 
   <!-- MODAL: Cloud Settings -->
-  <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true">
+  <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
     <div class="modal">
       <div class="modal-header">
-        <h3>ตั้งค่าการเชื่อมต่อ Cloud (Google Apps Script)</h3>
+        <h2 id="settingsModalTitle">ตั้งค่าการเชื่อมต่อ Cloud (Google Apps Script)</h2>
         <button class="btn btn-outline btn-sm" data-close="settingsModal" type="button">ปิด</button>
       </div>
       <div class="modal-body">
@@ -2688,10 +2712,10 @@
   </div>
 
   <!-- MODAL: Add Tank -->
-  <div class="modal-backdrop" id="addTankModal" role="dialog" aria-modal="true">
+  <div class="modal-backdrop" id="addTankModal" role="dialog" aria-modal="true" aria-labelledby="addTankModalTitle">
     <div class="modal" style="max-width: 440px;">
       <div class="modal-header">
-        <h3>เพิ่มตู้จัดแสดงใหม่</h3>
+        <h2 id="addTankModalTitle">เพิ่มตู้จัดแสดงใหม่</h2>
         <button class="btn btn-outline btn-sm" data-close="addTankModal" type="button">ปิด</button>
       </div>
       <div class="modal-body">
@@ -2712,15 +2736,15 @@
   </div>
 
   <!-- MODAL: Google Drive Photo Library -->
-  <div class="modal-backdrop" id="driveLibModal" role="dialog" aria-modal="true">
+  <div class="modal-backdrop" id="driveLibModal" role="dialog" aria-modal="true" aria-labelledby="driveLibModalTitle">
     <div class="modal">
       <div class="modal-header">
-        <h3>คลังรูปสัตว์น้ำใน Google Drive</h3>
+        <h2 id="driveLibModalTitle">คลังรูปสัตว์น้ำใน Google Drive</h2>
         <button class="btn btn-outline btn-sm" data-close="driveLibModal" type="button">ปิด</button>
       </div>
       <div class="modal-body">
         <div style="display: flex; gap: 8px; margin-bottom: 10px;">
-          <input id="driveLibSearch" type="text" placeholder="พิมพ์ค้นหาชื่อไฟล์รูปในโฟลเดอร์..." style="flex: 1; font-family: inherit; font-size: 0.86rem; padding: 8px 11px; border: 1px solid var(--slate-300); border-radius: 8px;" />
+          <input id="driveLibSearch" aria-label="ค้นหาชื่อไฟล์รูปในคลัง Google Drive" type="text" placeholder="พิมพ์ค้นหาชื่อไฟล์รูปในโฟลเดอร์..." style="flex: 1; font-family: inherit; font-size: 0.86rem; padding: 8px 11px; border: 1px solid var(--slate-300); border-radius: 8px;" />
           <a class="btn btn-outline btn-sm" href="https://drive.google.com/drive/folders/14Zl0dFEMXVGfQUbGIh8cdRqKPZ733qQt" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">เพิ่มรูปใน Drive ↗</a>
         </div>
         <div class="batch-list" id="driveLibList" style="max-height: 320px;"></div>
@@ -2728,7 +2752,28 @@
     </div>
   </div>
 
-  <div class="toast-stack" id="toastStack"></div>
+
+  <!-- MODAL: Confirm Delete Species -->
+  <div class="modal-backdrop" id="deleteConfirmModal" role="dialog" aria-modal="true" aria-labelledby="deleteConfirmTitle">
+    <div class="modal" style="max-width: 440px;">
+      <div class="modal-header">
+        <h2 id="deleteConfirmTitle" style="color: var(--rose-600);">ยืนยันการลบป้ายสัตว์น้ำ</h2>
+        <button class="btn btn-outline btn-sm" data-close="deleteConfirmModal" type="button">ปิด</button>
+      </div>
+      <div class="modal-body" style="display: flex; flex-direction: column; gap: 12px;">
+        <p style="margin: 0; font-size: 0.92rem; line-height: 1.55; color: var(--slate-900);">
+          คุณต้องการลบป้ายของ <strong id="deleteConfirmSpeciesName" style="color: var(--rose-600);">-</strong> ออกจากตู้นี้ใช่หรือไม่?
+        </p>
+        <p class="hint" style="margin: 0;">การลบจะลบข้อมูลป้ายนี้ออกจากเครื่องและซิงค์ลบใน Google Sheets ไม่สามารถกู้คืนอัตโนมัติได้</p>
+        <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px;">
+          <button class="btn btn-outline" data-close="deleteConfirmModal" type="button">ยกเลิก</button>
+          <button class="btn" id="btnConfirmDeleteSpecies" type="button" style="background: var(--rose-600); color: #FFFFFF; border-color: var(--rose-600);">ยืนยันลบป้ายนี้</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack" role="status" aria-live="polite"></div>
 
   <script>
     'use strict';
@@ -2954,8 +2999,62 @@
       setTimeout(() => { el.remove(); }, 3400);
     }
 
-    function openModal(id) { document.getElementById(id).classList.add('open'); }
-    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    const _modalOpenerMap = new Map();
+    const _MODAL_FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      _modalOpenerMap.set(id, document.activeElement instanceof HTMLElement ? document.activeElement : null);
+      el.classList.add('open');
+      setTimeout(() => {
+        const first = Array.from(el.querySelectorAll(_MODAL_FOCUSABLE)).find(n => n.offsetParent !== null);
+        if (first) first.focus();
+      }, 20);
+    }
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('open');
+      const opener = _modalOpenerMap.get(id);
+      _modalOpenerMap.delete(id);
+      if (opener && typeof opener.focus === 'function' && document.contains(opener)) {
+        setTimeout(() => opener.focus(), 10);
+      }
+    }
+    document.addEventListener('keydown', (e) => {
+      const openModals = Array.from(document.querySelectorAll('.modal-backdrop.open'));
+      if (openModals.length > 0) {
+        const topModal = openModals[openModals.length - 1];
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closeModal(topModal.id);
+          return;
+        }
+        if (e.key === 'Tab') {
+          const focusables = Array.from(topModal.querySelectorAll(_MODAL_FOCUSABLE)).filter(n => n.offsetParent !== null);
+          if (!focusables.length) return;
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (e.shiftKey) {
+            if (document.activeElement === first || !topModal.contains(document.activeElement)) {
+              e.preventDefault();
+              last.focus();
+            }
+          } else {
+            if (document.activeElement === last || !topModal.contains(document.activeElement)) {
+              e.preventDefault();
+              first.focus();
+            }
+          }
+          return;
+        }
+      }
+      if ((e.ctrlKey || e.metaKey) && e.key && e.key.toLowerCase() === 's') {
+        e.preventDefault();
+        const saveBtn = document.getElementById('btnSaveSign');
+        if (saveBtn && !saveBtn.disabled) saveBtn.click();
+      }
+    });
 
     function formatSyncClock(ts) {
       const d = ts ? new Date(ts) : new Date();
@@ -3271,7 +3370,7 @@
         const resp = await fetch(state.gasUrl, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action, staffToken: state.staffToken || '', ...payload }),
+          body: JSON.stringify({ action, staffToken: state.staffToken || '', sessionToken: (window.WaghorAuth && typeof window.WaghorAuth.getToken === 'function' ? window.WaghorAuth.getToken() : ''), ...payload }),
           signal: ctrl.signal
         });
         if (!resp.ok) {
@@ -4045,16 +4144,16 @@
       const sciRuns = [{ text: 'ชื่อวิทยาศาสตร์ : ', italic: false }, ...parseScientificRuns(sign.sci_name)];
 
       // Measure & scale header if Thai + Eng are very long
-      ctx.font = `800 ${thaiFontPx}px "Noto Sans Thai", sans-serif`;
+      ctx.font = `800 ${thaiFontPx}px "IBM Plex Sans Thai", sans-serif`;
       let thaiW = ctx.measureText(thaiText).width;
       let sciW = 0;
       sciRuns.forEach(r => {
-        ctx.font = `${r.italic ? 'italic ' : ''}700 ${sciFontPx}px "Noto Sans Thai", sans-serif`;
+        ctx.font = `${r.italic ? 'italic ' : ''}700 ${sciFontPx}px "IBM Plex Sans Thai", sans-serif`;
         r.w = ctx.measureText(r.text).width;
         sciW += r.w;
       });
       let leftBlockW = Math.max(thaiW, sciW);
-      ctx.font = `800 ${engFontPx}px "Noto Sans Thai", sans-serif`;
+      ctx.font = `800 ${engFontPx}px "IBM Plex Sans Thai", sans-serif`;
       let engW = engText ? ctx.measureText(engText).width : 0;
 
       const barGap = 2.0 * u;
@@ -4064,7 +4163,7 @@
         const scale = availHeaderW / totalNeeded;
         thaiFontPx = Math.max(2.6 * u, thaiFontPx * scale);
         engFontPx = Math.max(2.3 * u, engFontPx * scale);
-        ctx.font = `800 ${thaiFontPx}px "Noto Sans Thai", sans-serif`;
+        ctx.font = `800 ${thaiFontPx}px "IBM Plex Sans Thai", sans-serif`;
         thaiW = ctx.measureText(thaiText).width;
         leftBlockW = Math.max(thaiW, sciW);
       }
@@ -4073,7 +4172,7 @@
       ctx.save();
       ctx.textAlign = 'left';
       ctx.textBaseline = 'top';
-      ctx.font = `800 ${thaiFontPx}px "Noto Sans Thai", sans-serif`;
+      ctx.font = `800 ${thaiFontPx}px "IBM Plex Sans Thai", sans-serif`;
       ctx.lineJoin = 'round';
       ctx.lineWidth = 0.8 * u;
       ctx.strokeStyle = '#0A1520';
@@ -4097,7 +4196,7 @@
       ctx.shadowOffsetY = 3;
       let cursorX = padX;
       sciRuns.forEach(r => {
-        ctx.font = `${r.italic ? 'italic ' : ''}700 ${sciFontPx}px "Noto Sans Thai", sans-serif`;
+        ctx.font = `${r.italic ? 'italic ' : ''}700 ${sciFontPx}px "IBM Plex Sans Thai", sans-serif`;
         ctx.fillText(r.text, cursorX, sciY);
         cursorX += r.w;
       });
@@ -4125,7 +4224,7 @@
         ctx.save();
         ctx.textAlign = 'left';
         ctx.textBaseline = 'middle';
-        ctx.font = `800 ${engFontPx}px "Noto Sans Thai", sans-serif`;
+        ctx.font = `800 ${engFontPx}px "IBM Plex Sans Thai", sans-serif`;
         ctx.lineJoin = 'round';
         ctx.lineWidth = 0.76 * u;
         ctx.strokeStyle = '#0A1520';
@@ -4153,7 +4252,7 @@
 
       // Stacked yellow "ข้อมูล / ทั่วไป"
       const labelCenterX = bannerX + 6.8 * u;
-      ctx.font = `800 ${3.35 * u}px "Noto Sans Thai", sans-serif`;
+      ctx.font = `800 ${3.35 * u}px "IBM Plex Sans Thai", sans-serif`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.lineJoin = 'round';
@@ -4181,7 +4280,7 @@
       const descX = divX + 1.8 * u;
       const descMaxW = bannerX + bannerW - descX - 1.8 * u;
       const descFontPx = (mode === 'compact' ? 1.68 : 1.44) * u;
-      ctx.font = `700 ${descFontPx}px "Noto Sans Thai", sans-serif`;
+      ctx.font = `700 ${descFontPx}px "IBM Plex Sans Thai", sans-serif`;
       ctx.fillStyle = '#FFFFFF';
       ctx.textAlign = 'left';
       ctx.textBaseline = 'top';
@@ -4224,14 +4323,14 @@
         );
       } else {
         ctx.fillStyle = 'rgba(255,255,255,0.68)';
-        ctx.font = `600 ${1.5 * u}px "Noto Sans Thai", sans-serif`;
+        ctx.font = `600 ${1.5 * u}px "IBM Plex Sans Thai", sans-serif`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText('ยังไม่มีภาพถ่ายสัตว์น้ำ', photoX + photoColW / 2, photoY + photoH / 2);
       }
 
       if (sign.photo_credit) {
-        ctx.font = `500 ${0.95 * u}px "Noto Sans Thai", sans-serif`;
+        ctx.font = `500 ${0.95 * u}px "IBM Plex Sans Thai", sans-serif`;
         const credTxt = String(sign.photo_credit).slice(0, 60);
         const tw = ctx.measureText(credTxt).width;
         const cw = Math.min(photoColW - 1.2 * u, tw + 1.2 * u);
@@ -4274,7 +4373,7 @@
         ctx.textAlign = 'left';
         ctx.textBaseline = 'top';
         const labelFontPx = 1.85 * u;
-        ctx.font = `800 ${labelFontPx}px "Noto Sans Thai", sans-serif`;
+        ctx.font = `800 ${labelFontPx}px "IBM Plex Sans Thai", sans-serif`;
         ctx.lineJoin = 'round';
         ctx.lineWidth = 0.36 * u;
         ctx.strokeStyle = '#0A1520';
@@ -4287,7 +4386,7 @@
         ctx.fillText(f.label, tx, labelY);
 
         const valFontPx = 1.36 * u;
-        ctx.font = `700 ${valFontPx}px "Noto Sans Thai", sans-serif`;
+        ctx.font = `700 ${valFontPx}px "IBM Plex Sans Thai", sans-serif`;
         ctx.fillStyle = '#FFFFFF';
         ctx.shadowColor = 'rgba(0,0,0,0.92)';
         ctx.shadowBlur = 6;
@@ -4333,10 +4432,10 @@
       const thaiText = String(sign.thai_name || 'ชื่อสัตว์น้ำ').trim();
       const engText = String(sign.eng_name || '').trim();
       let thaiPx = 7.4 * u;
-      ctx.font = `800 ${thaiPx}px "Noto Sans Thai", sans-serif`;
+      ctx.font = `800 ${thaiPx}px "IBM Plex Sans Thai", sans-serif`;
       while (ctx.measureText(thaiText).width > contentW && thaiPx > 4.2 * u) {
         thaiPx -= 2;
-        ctx.font = `800 ${thaiPx}px "Noto Sans Thai", sans-serif`;
+        ctx.font = `800 ${thaiPx}px "IBM Plex Sans Thai", sans-serif`;
       }
       ctx.save();
       ctx.textAlign = 'left';
@@ -4355,10 +4454,10 @@
 
       if (engText) {
         let engPx = 5.4 * u;
-        ctx.font = `800 ${engPx}px "Noto Sans Thai", sans-serif`;
+        ctx.font = `800 ${engPx}px "IBM Plex Sans Thai", sans-serif`;
         while (ctx.measureText(engText).width > contentW && engPx > 3.2 * u) {
           engPx -= 2;
-          ctx.font = `800 ${engPx}px "Noto Sans Thai", sans-serif`;
+          ctx.font = `800 ${engPx}px "IBM Plex Sans Thai", sans-serif`;
         }
         ctx.save();
         ctx.textAlign = 'left';
@@ -4386,7 +4485,7 @@
       ctx.shadowBlur = 6;
       let cx = padX;
       sciRuns.forEach(r => {
-        ctx.font = `${r.italic ? 'italic ' : ''}700 ${sciPx}px "Noto Sans Thai", sans-serif`;
+        ctx.font = `${r.italic ? 'italic ' : ''}700 ${sciPx}px "IBM Plex Sans Thai", sans-serif`;
         ctx.fillText(r.text, cx, y);
         cx += ctx.measureText(r.text).width;
       });
@@ -4413,7 +4512,7 @@
         );
       }
       if (sign.photo_credit) {
-        ctx.font = `500 ${1.7 * u}px "Noto Sans Thai", sans-serif`;
+        ctx.font = `500 ${1.7 * u}px "IBM Plex Sans Thai", sans-serif`;
         const credTxt = String(sign.photo_credit).slice(0, 56);
         const cw = Math.min(contentW - 2 * u, ctx.measureText(credTxt).width + 2 * u);
         const ch = 2.8 * u;
@@ -4439,7 +4538,7 @@
       ctx.fill();
 
       const labelCenterX = padX + 9.2 * u;
-      ctx.font = `800 ${4.5 * u}px "Noto Sans Thai", sans-serif`;
+      ctx.font = `800 ${4.5 * u}px "IBM Plex Sans Thai", sans-serif`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.lineJoin = 'round';
@@ -4459,7 +4558,7 @@
       const descX = divX + 2.6 * u;
       const descMaxW = padX + contentW - descX - 2.4 * u;
       const descPx = (mode === 'compact' ? 2.65 : 2.38) * u;
-      ctx.font = `700 ${descPx}px "Noto Sans Thai", sans-serif`;
+      ctx.font = `700 ${descPx}px "IBM Plex Sans Thai", sans-serif`;
       ctx.fillStyle = '#FFFFFF';
       ctx.textAlign = 'left';
       ctx.textBaseline = 'top';
@@ -4493,7 +4592,7 @@
         ctx.textAlign = 'left';
         ctx.textBaseline = 'top';
         const lPx = 3.1 * u;
-        ctx.font = `800 ${lPx}px "Noto Sans Thai", sans-serif`;
+        ctx.font = `800 ${lPx}px "IBM Plex Sans Thai", sans-serif`;
         ctx.lineJoin = 'round';
         ctx.lineWidth = 0.45 * u;
         ctx.strokeStyle = '#0A1520';
@@ -4503,7 +4602,7 @@
         ctx.fillText(f.label, tx, ly);
 
         const vPx = 2.4 * u;
-        ctx.font = `700 ${vPx}px "Noto Sans Thai", sans-serif`;
+        ctx.font = `700 ${vPx}px "IBM Plex Sans Thai", sans-serif`;
         ctx.fillStyle = '#FFFFFF';
         ctx.shadowColor = 'rgba(0,0,0,0.9)';
         ctx.shadowBlur = 5;
@@ -5338,7 +5437,17 @@
         }
       });
 
-      document.getElementById('btnDeleteSpecies').addEventListener('click', async () => {
+      document.getElementById('btnDeleteSpecies').addEventListener('click', () => {
+        const sign = getActiveSign();
+        if (!sign) return;
+        const nameEl = document.getElementById('deleteConfirmSpeciesName');
+        const label = sign.thai_name || sign.eng_name || sign.sci_name || sign.sign_id;
+        if (nameEl) nameEl.textContent = label;
+        openModal('deleteConfirmModal');
+      });
+
+      document.getElementById('btnConfirmDeleteSpecies').addEventListener('click', async () => {
+        closeModal('deleteConfirmModal');
         const sign = getActiveSign();
         if (!sign) return;
         const idToDelete = sign.sign_id;
@@ -5611,9 +5720,9 @@
         renderEditor();
         renderPreview();
       };
-      document.getElementById('btnRotateLeft').addEventListener('click', () => rotateBy(-90));
+      const _btnRotL = document.getElementById('btnRotateLeft'); if (_btnRotL) _btnRotL.addEventListener('click', () => rotateBy(-90));
       document.getElementById('btnQuickRotL').addEventListener('click', () => rotateBy(-90));
-      document.getElementById('btnRotateRight').addEventListener('click', () => rotateBy(90));
+      const _btnRotR = document.getElementById('btnRotateRight'); if (_btnRotR) _btnRotR.addEventListener('click', () => rotateBy(90));
       document.getElementById('btnQuickRotR').addEventListener('click', () => rotateBy(90));
 
       const toggleFlipH = () => {
@@ -5623,7 +5732,7 @@
         saveLocalState();
         renderPreview();
       };
-      document.getElementById('btnFlipH').addEventListener('click', toggleFlipH);
+      const _btnFlip = document.getElementById('btnFlipH'); if (_btnFlip) _btnFlip.addEventListener('click', toggleFlipH);
       document.getElementById('btnQuickFlipH').addEventListener('click', toggleFlipH);
 
       const resetCrop = () => {
@@ -5638,7 +5747,7 @@
         renderEditor();
         renderPreview();
       };
-      document.getElementById('btnResetCrop').addEventListener('click', resetCrop);
+      const _btnReset = document.getElementById('btnResetCrop'); if (_btnReset) _btnReset.addEventListener('click', resetCrop);
       document.getElementById('btnQuickResetCrop').addEventListener('click', resetCrop);
 
       // Web Photo Search & Google Drive Photo Library
@@ -6234,7 +6343,21 @@
     bindEvents();
     updateOutboxUI();
     renderAll();
-    if (state.gasUrl) loadCloudBootstrap(true);
+    if (window.WaghorAuth && typeof window.WaghorAuth.init === 'function') {
+      const authUrl = localStorage.getItem('waghor_sso_auth_url') || 'https://script.google.com/macros/s/AKfycbwd1QzNACiolz6p1VJc_4_TYtrsXojE5TjwmqTf5ju6eKAUrJ-LBO4uaYgx81K9Ow/exec';
+      window.WaghorAuth.init({
+        authUrl,
+        appKey: 'Perm_AquaTag',
+        requireLogin: true,
+        hubUrl: '../WaghorHub/index.html',
+        badgeContainer: '#waghor-user-badge',
+        onAuthenticated: () => {
+          if (state.gasUrl) loadCloudBootstrap(true);
+        }
+      });
+    } else if (state.gasUrl) {
+      loadCloudBootstrap(true);
+    }
 
     if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
       window.addEventListener('load', () => {

@@ -7,7 +7,9 @@
   <title>Waghor AquaSeeker | ปฏิบัติการนักค้นหาสัตว์น้ำปริศนา</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=VT323&display=swap" rel="stylesheet">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="/WaghorHub/icons/icon-192.png">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=VT323&display=swap" rel="stylesheet">
   <style>
     /* =====================================================================
        WAGHOR AQUASEEKER // MODERN MATRIX FUTURISTIC MARINE RESEARCH OS
@@ -938,9 +940,54 @@
       border-top: var(--b-line);
       box-shadow: 0 -4px 20px rgba(5, 11, 11, 0.55);
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       z-index: 30;
       padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    /* Matrix Offline Banner & Staff Gate Styles */
+    .offline-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 14px;
+      background: var(--c-amber-bg);
+      border-bottom: 1px solid rgba(255, 210, 122, 0.45);
+      color: var(--c-amber);
+      font-family: var(--f-mono);
+      font-size: 11.5px;
+      line-height: 1.4;
+      letter-spacing: 0.04em;
+    }
+    .offline-banner.show {
+      display: flex;
+    }
+    .offline-banner-dot {
+      width: 8px;
+      height: 8px;
+      flex: none;
+      background: var(--c-amber);
+      box-shadow: 0 0 8px rgba(255, 210, 122, 0.8);
+    }
+    .brand-staff-trigger {
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      cursor: default;
+    }
+    .staff-mode-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      background: rgba(255, 210, 122, 0.10);
+      border: 1px solid rgba(255, 210, 122, 0.40);
+      font-family: var(--f-mono);
+      font-size: 12px;
+      color: var(--c-amber);
     }
 
     .nav-btn {
@@ -1810,7 +1857,7 @@
   <div class="stage">
     <div class="app-shell">
       <header class="hud-header">
-        <div>
+        <div id="brandStaffGate" class="brand-staff-trigger">
           <h1 class="brand-title">
             <span class="pulse-dot" aria-hidden="true"></span>
             <span>AQUASEEKER // v1.0</span>
@@ -1821,6 +1868,12 @@
           <button type="button" class="hud-btn" id="btnSoundToggle" role="switch" aria-checked="true" aria-pressed="true" aria-label="เปิดหรือปิดเสียงเอฟเฟกต์">SFX:ON</button>
         </div>
       </header>
+      <div id="offlineBanner" class="offline-banner" role="status" aria-live="polite">
+        <span style="display:inline-flex;align-items:center;gap:8px;">
+          <span class="offline-banner-dot" aria-hidden="true"></span>
+          <span>SIGNAL LOST // โหมดออฟไลน์ — เล่นภารกิจและสแกนได้ตามปกติ (จะซิงก์ข้อมูลเมื่อออนไลน์)</span>
+        </span>
+      </div>
 
       <main class="main-view" id="mainContent" tabindex="-1">
         <!-- ================= TAB 1: MISSIONS (OPEN HUNT) ================= -->
@@ -1980,6 +2033,10 @@
 
         <!-- ================= TAB 4: SETUP (SHEET + TM + A4 TEMPLATE) ================= -->
         <section class="view-panel" id="panel-setup" aria-label="ตั้งค่าระบบสำหรับเจ้าหน้าที่">
+          <div class="staff-mode-bar">
+            <span>STAFF SETUP MODE // โหมดตั้งค่าเจ้าหน้าที่</span>
+            <button type="button" class="btn-secondary" id="btnExitSetupMode" style="min-height:44px;padding:6px 12px;font-size:12px;">ออกจากโหมดตั้งค่า</button>
+          </div>
           <div class="card">
             <div class="card-head">
               <span>GOOGLE SHEETS &amp; TEACHABLE MACHINE</span>
@@ -2047,16 +2104,37 @@
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
           <span>CERT</span>
         </button>
-        <button type="button" class="nav-btn" data-tab="setup" data-hash="setup">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-          <span>SETUP</span>
-        </button>
       </nav>
     </div>
   </div>
 
   <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Staff Setup Gate Modal (Hidden 3s Long-Press Access) -->
+  <div class="modal-backdrop" id="staffGateModal" role="dialog" aria-modal="true" aria-labelledby="staffGateTitle">
+    <div class="modal-card">
+      <div class="card-head">
+        <span id="staffGateTitle" style="color:var(--c-amber);font-weight:700;">STAFF ACCESS // ยืนยันสิทธิ์เจ้าหน้าที่</span>
+        <span>RESTRICTED</span>
+      </div>
+      <p id="staffGateDesc" style="font-size:13px;line-height:1.55;color:var(--c-muted);margin:0;">
+        สำหรับเจ้าหน้าที่พิพิธภัณฑ์สัตว์น้ำหว้ากอเท่านั้น กรอกรหัสผ่านเจ้าหน้าที่เพื่อตรวจสอบกับระบบเซิร์ฟเวอร์ (GAS)
+      </p>
+      <div id="staffGatePinWrap">
+        <label for="staffGatePasskey" class="field-label">STAFF PASSKEY</label>
+        <input type="password" id="staffGatePasskey" class="text-input" autocomplete="off" inputmode="text" placeholder="กรอกรหัสผ่านเจ้าหน้าที่...">
+      </div>
+      <div id="staffGateWarning" class="code-box" style="display:none;color:var(--c-amber);border-color:rgba(255,210,122,0.4);">
+        คำเตือน: ยังไม่ได้เชื่อมต่อ Google Apps Script URL — การปลดล็อกโหมดตั้งค่าเฉพาะเครื่อง (Local Dev) จะบันทึกค่าในเบราว์เซอร์เครื่องนี้เท่านั้น
+      </div>
+      <div id="staffGateError" class="field-error" role="alert"></div>
+      <div class="btn-row">
+        <button type="button" class="btn-secondary" id="btnCancelStaffGate">ยกเลิก</button>
+        <button type="button" class="btn-primary" id="btnVerifyStaffGate">ยืนยันเข้าสู่โหมดตั้งค่า</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Decrypted Dossier Modal -->
   <div class="modal-backdrop" id="dossierModal" role="dialog" aria-modal="true" aria-labelledby="dossierModalTitle">
@@ -2209,7 +2287,7 @@
             return Promise.resolve(dataUriToArrayBuffer(uri));
           }
           return fetch(uri).then((res) => {
-            if (!res.ok) throw new Error('HTTP ' + res.status);
+            if (!res.ok) throw new Error('Audio fetch failed: HTTP ' + res.status + (res.statusText ? ' ' + res.statusText : ''));
             return res.arrayBuffer();
           });
         }
@@ -2982,7 +3060,7 @@
           ctx.fillText('WAGHOR AQUARIUM // KING MONGKUT MEMORIAL PARK OF SCIENCE AND TECHNOLOGY', W / 2, 205);
 
           ctx.fillStyle = '#00FF41';
-          ctx.font = '700 64px "Space Mono", "IBM Plex Sans Thai", monospace';
+          ctx.font = '700 64px "IBM Plex Mono", "IBM Plex Sans Thai", monospace';
           ctx.fillText('AQUASEEKER CERTIFICATE', W / 2, 295);
 
           ctx.fillStyle = '#D7FFE0';
@@ -3257,9 +3335,29 @@
       // =====================================================================
       // EVENTS & NAVIGATION (Hash Sync + aria-current="page")
       // =====================================================================
+      const STAFF_GATE_SESSION_KEY = 'waghor_aquaseeker_staff_unlocked';
+
+      function isStaffSetupUnlocked() {
+        try {
+          return sessionStorage.getItem(STAFF_GATE_SESSION_KEY) === '1';
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function setStaffSetupUnlocked(val) {
+        try {
+          if (val) sessionStorage.setItem(STAFF_GATE_SESSION_KEY, '1');
+          else sessionStorage.removeItem(STAFF_GATE_SESSION_KEY);
+        } catch (_) {}
+      }
+
       function switchTab(tab, opts) {
         const options = opts || {};
         if (!TAB_TO_HASH[tab]) tab = 'missions';
+        if (tab === 'setup' && !isStaffSetupUnlocked()) {
+          tab = 'missions';
+        }
         state.activeTab = tab;
         document.querySelectorAll('.view-panel').forEach((p) => {
           p.classList.toggle('active', p.id === 'panel-' + tab);
@@ -3314,6 +3412,144 @@
       el.btnQuickScan.addEventListener('click', () => { SFX.play('tap'); switchTab('scanner'); });
       el.btnGoClaimCert.addEventListener('click', () => { SFX.play('tap'); switchTab('cert'); });
       el.btnBackToMissions.addEventListener('click', () => { SFX.play('tap'); switchTab('missions'); });
+
+      // Hidden 3-second long-press Staff Setup Gate + Exit Setup Mode
+      (function initStaffSetupGate() {
+        const trigger = document.getElementById('brandStaffGate');
+        const modal = document.getElementById('staffGateModal');
+        const passInput = document.getElementById('staffGatePasskey');
+        const pinWrap = document.getElementById('staffGatePinWrap');
+        const warnBox = document.getElementById('staffGateWarning');
+        const errBox = document.getElementById('staffGateError');
+        const btnVerify = document.getElementById('btnVerifyStaffGate');
+        const btnCancel = document.getElementById('btnCancelStaffGate');
+        const btnExit = document.getElementById('btnExitSetupMode');
+        if (!trigger || !modal) return;
+
+        let pressTimer = null;
+        const LONG_PRESS_MS = 3000;
+
+        function closeStaffGate() {
+          modal.classList.remove('open');
+          if (errBox) errBox.textContent = '';
+          if (passInput) passInput.value = '';
+        }
+
+        function openStaffGate() {
+          if (isStaffSetupUnlocked()) {
+            switchTab('setup');
+            showToast('เปิดโหมดตั้งค่าเจ้าหน้าที่แล้ว');
+            return;
+          }
+          const hasGas = isValidHttpsUrl(state.appsScriptUrl);
+          if (pinWrap) pinWrap.style.display = hasGas ? 'block' : 'none';
+          if (warnBox) warnBox.style.display = hasGas ? 'none' : 'block';
+          if (btnVerify) btnVerify.textContent = hasGas ? 'ยืนยันเข้าสู่โหมดตั้งค่า' : 'ปลดล็อกโหมดตั้งค่าเฉพาะเครื่อง';
+          if (errBox) errBox.textContent = '';
+          if (passInput) passInput.value = '';
+          modal.classList.add('open');
+          if (hasGas && passInput) setTimeout(() => passInput.focus(), 80);
+        }
+
+        function startPress() {
+          clearTimeout(pressTimer);
+          pressTimer = setTimeout(() => {
+            pressTimer = null;
+            SFX.play('tap');
+            openStaffGate();
+          }, LONG_PRESS_MS);
+        }
+
+        function cancelPress() {
+          if (pressTimer) {
+            clearTimeout(pressTimer);
+            pressTimer = null;
+          }
+        }
+
+        trigger.addEventListener('pointerdown', startPress);
+        trigger.addEventListener('pointerup', cancelPress);
+        trigger.addEventListener('pointerleave', cancelPress);
+        trigger.addEventListener('pointercancel', cancelPress);
+        trigger.addEventListener('contextmenu', (e) => {
+          if (pressTimer) e.preventDefault();
+        });
+
+        if (btnCancel) btnCancel.addEventListener('click', closeStaffGate);
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeStaffGate();
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && modal.classList.contains('open')) closeStaffGate();
+        });
+
+        if (btnVerify) {
+          btnVerify.addEventListener('click', async () => {
+            const hasGas = isValidHttpsUrl(state.appsScriptUrl);
+            if (!hasGas) {
+              setStaffSetupUnlocked(true);
+              closeStaffGate();
+              switchTab('setup');
+              showToast('ปลดล็อกโหมดตั้งค่าเฉพาะเครื่อง (Local Dev) แล้ว');
+              return;
+            }
+            const passkey = (passInput ? passInput.value : '').trim();
+            if (!passkey) {
+              if (errBox) errBox.textContent = 'กรุณากรอกรหัสผ่านเจ้าหน้าที่';
+              return;
+            }
+            btnVerify.disabled = true;
+            if (errBox) errBox.textContent = '';
+            const controller = new AbortController();
+            const timeout = setTimeout(() => controller.abort(), 10000);
+            try {
+              const res = await fetch(state.appsScriptUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                signal: controller.signal,
+                body: JSON.stringify({ action: 'verify_staff', passkey: passkey })
+              });
+              if (!res.ok) throw new Error('HTTP ' + res.status);
+              const data = await res.json();
+              if (data && data.ok) {
+                setStaffSetupUnlocked(true);
+                closeStaffGate();
+                switchTab('setup');
+                showToast('ยืนยันสิทธิ์เจ้าหน้าที่สำเร็จ');
+              } else {
+                if (errBox) errBox.textContent = (data && data.message) || 'รหัสผ่านเจ้าหน้าที่ไม่ถูกต้อง';
+              }
+            } catch (err) {
+              console.error('Staff gate verify failed:', err);
+              if (errBox) errBox.textContent = 'ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์เพื่อตรวจสอบสิทธิ์ได้ กรุณาลองใหม่';
+            } finally {
+              clearTimeout(timeout);
+              btnVerify.disabled = false;
+            }
+          });
+        }
+
+        if (btnExit) {
+          btnExit.addEventListener('click', () => {
+            SFX.play('tap');
+            setStaffSetupUnlocked(false);
+            switchTab('missions');
+            showToast('ออกจากโหมดตั้งค่าแล้ว');
+          });
+        }
+      })();
+
+      // Matrix Offline / Network Status Banner
+      (function initOfflineBanner() {
+        const banner = document.getElementById('offlineBanner');
+        if (!banner) return;
+        const syncOnlineState = () => {
+          banner.classList.toggle('show', !navigator.onLine);
+        };
+        window.addEventListener('online', syncOnlineState);
+        window.addEventListener('offline', syncOnlineState);
+        syncOnlineState();
+      })();
       el.btnShutterScan.addEventListener('click', runShutterScan);
 
       el.btnToggleCamera.addEventListener('click', () => {

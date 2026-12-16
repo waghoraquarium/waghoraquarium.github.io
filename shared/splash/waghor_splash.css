@@ -1,14 +1,29 @@
 /* ==========================================================================
    Waghor Shared Sync-Aware Splash Screen (Style B: Flowing Wave & Bubbles)
    Tuned Spec: Bottom 11.5% | Width 85% | Height 8px (+4px shell = 12px)
-   Speed 2.2s | Font 10.5px | Colors #0284C7 -> #38BDF8 -> #FB923C
+   Speed 2.2s | Font 11.5px | Colors #0284C7 -> #38BDF8 -> #FB923C
    Boot-First Edition: Zero-FOUC initial paint guard
    ========================================================================== */
+
+:root {
+  --wg-splash-bg-top: #FFFFFF;
+  --wg-splash-bg-bottom: #51B3DA;
+  --wg-splash-wave-primary: #0284C7;
+  --wg-splash-wave-mid: #38BDF8;
+  --wg-splash-wave-accent: #FB923C;
+  --wg-splash-status-slow: #F97316;
+  --wg-splash-status-offline: #DC2626;
+  --wg-splash-ink: #0B1F3A;
+  --wg-splash-offline-bg: #FEF3C7;
+  --wg-splash-offline-ink: #92400E;
+  --wg-splash-offline-border: #F59E0B;
+}
+
 
 /* Hide underlying app before body mounts #wg-splash-overlay (Zero Flash) */
 html.wg-splash-booting,
 html.wg-splash-booting body {
-  background: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 52%, #51B3DA 100%) !important;
+  background: linear-gradient(180deg, var(--wg-splash-bg-top) 0%, var(--wg-splash-bg-top) 52%, var(--wg-splash-bg-bottom) 100%) !important;
   overflow: hidden !important;
 }
 
@@ -24,7 +39,7 @@ html.wg-splash-booting body > *:not(#wg-splash-overlay):not(.waghor-auth-overlay
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 52%, #51B3DA 100%);
+  background: linear-gradient(180deg, var(--wg-splash-bg-top) 0%, var(--wg-splash-bg-top) 52%, var(--wg-splash-bg-bottom) 100%);
   opacity: 1;
   visibility: visible;
   transition: opacity 0.45s ease, visibility 0.45s ease;
@@ -84,12 +99,12 @@ html.wg-splash-booting body > *:not(#wg-splash-overlay):not(.waghor-auth-overlay
   inset: 0;
   background: repeating-linear-gradient(
     -55deg,
-    #0284C7 0px,
-    #0284C7 12px,
-    #38BDF8 12px,
-    #38BDF8 24px,
-    #FB923C 24px,
-    #FB923C 36px
+    var(--wg-splash-wave-primary) 0px,
+    var(--wg-splash-wave-primary) 12px,
+    var(--wg-splash-wave-mid) 12px,
+    var(--wg-splash-wave-mid) 24px,
+    var(--wg-splash-wave-accent) 24px,
+    var(--wg-splash-wave-accent) 36px
   );
   background-size: 51px 100%;
   animation: wgSplashWaveFlow 1.21s linear infinite;
@@ -122,26 +137,26 @@ html.wg-splash-booting body > *:not(#wg-splash-overlay):not(.waghor-auth-overlay
   width: 6.5px;
   height: 6.5px;
   border-radius: 50%;
-  background: #0284C7;
+  background: var(--wg-splash-wave-primary);
   flex-shrink: 0;
   animation: wgSplashDotPulse 1.2s ease-in-out infinite;
 }
 
 #wg-splash-overlay .wg-status-dot.is-slow {
-  background: #F97316;
+  background: var(--wg-splash-status-slow);
 }
 
 #wg-splash-overlay .wg-status-dot.is-offline {
-  background: #DC2626;
+  background: var(--wg-splash-status-offline);
   animation: none;
 }
 
 #wg-splash-overlay .wg-status-text {
   font-family: 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 10.5px;
+  font-size: 11.5px;
   font-weight: 500;
   line-height: 1.3;
-  color: #0B1F3A;
+  color: var(--wg-splash-ink);
   white-space: nowrap;
 }
 
@@ -156,9 +171,9 @@ html.wg-splash-booting body > *:not(#wg-splash-overlay):not(.waghor-auth-overlay
   align-items: center;
   gap: 8px;
   max-width: calc(100vw - 24px);
-  background: #FEF3C7;
-  color: #92400E;
-  border: 1px solid #F59E0B;
+  background: var(--wg-splash-offline-bg);
+  color: var(--wg-splash-offline-ink);
+  border: 1px solid var(--wg-splash-offline-border);
   border-radius: 12px;
   padding: 6px 8px 6px 12px;
   box-shadow: 0 8px 24px rgba(11, 31, 58, 0.14);
@@ -173,7 +188,7 @@ html.wg-splash-booting body > *:not(#wg-splash-overlay):not(.waghor-auth-overlay
   min-height: 32px;
   border: none;
   background: rgba(146, 64, 14, 0.1);
-  color: #92400E;
+  color: var(--wg-splash-offline-ink);
   border-radius: 8px;
   font-size: 15px;
   line-height: 1;
