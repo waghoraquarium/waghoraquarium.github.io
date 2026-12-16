@@ -1989,6 +1989,522 @@ html[data-theme="dark"] .waka-pill-btn:hover,
     }
     .waka-pill-badge[hidden] { display: none !important; }
 
+  
+    /* === Admin GitHub Sync Modal (Impeccable + Micro-Interactions) === */
+    #syncModal .sheet {
+      max-height: 88dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .sync-body {
+      padding: 12px 18px calc(20px + var(--sab));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .sync-head-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .sync-sub {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink-2);
+      line-height: 1.5;
+    }
+    .sync-admin-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: var(--r-pill);
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--coral-50);
+      color: var(--coral-600);
+      vertical-align: middle;
+      margin-left: 6px;
+    }
+    html[data-theme="dark"] .sync-admin-badge {
+      color: #93C5FD;
+    }
+    .sync-site-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: var(--r-md);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .sync-site-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .sync-site-link:hover { text-decoration: underline; }
+    .sync-site-link svg { width: 14px; height: 14px; flex: 0 0 auto; color: var(--coral-500); }
+    .sync-site-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex: 0 0 auto;
+    }
+    .sync-mini-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 34px;
+      padding: 5px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease), transform 120ms var(--ease);
+    }
+    .sync-mini-btn:hover { background: var(--surface-hover); }
+    .sync-mini-btn:active { transform: scale(0.97); }
+    .sync-mini-btn svg { width: 13px; height: 13px; flex: 0 0 auto; }
+    .sync-mini-btn.is-copied {
+      background: var(--live-bg);
+      border-color: rgba(4, 120, 87, 0.35);
+      color: var(--live-fg);
+    }
+    .sync-conn-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--r-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .sync-conn-info {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+    .sync-conn-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex: 0 0 auto;
+      background: var(--live-fg);
+      box-shadow: 0 0 0 3px var(--live-bg);
+    }
+    .sync-conn-dot.is-missing {
+      background: var(--staff-fg);
+      box-shadow: 0 0 0 3px var(--staff-bg);
+    }
+    .sync-conn-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .sync-conn-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .sync-conn-meta {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.35;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sync-config-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 14px;
+      border-radius: var(--r-md);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .sync-config-panel[hidden] { display: none; }
+    .sync-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .sync-label-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .sync-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .sync-label-hint {
+      font-size: 11px;
+      font-family: var(--font-mono);
+      color: var(--muted);
+    }
+    .sync-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .sync-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--r-sm);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.35;
+      transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+    }
+    .sync-input.has-trail { padding-right: 46px; }
+    .sync-input:focus {
+      outline: none;
+      border-color: var(--coral-500);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.16);
+    }
+    .sync-input[aria-invalid="true"] {
+      border-color: #DC2626;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14);
+    }
+    .sync-eye-btn {
+      position: absolute;
+      right: 2px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .sync-eye-btn:hover { color: var(--ink); background: var(--surface-2); }
+    .sync-eye-btn svg { width: 18px; height: 18px; }
+    .sync-field-err {
+      font-size: 12px;
+      font-weight: 500;
+      color: #DC2626;
+      line-height: 1.4;
+    }
+    html[data-theme="dark"] .sync-field-err { color: #FCA5A5; }
+    .sync-field-err[hidden] { display: none; }
+    .sync-switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 44px;
+      padding: 4px 2px;
+      cursor: pointer;
+    }
+    .sync-switch-text {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .sync-switch-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .sync-switch-desc {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .sync-switch {
+      position: relative;
+      width: 46px;
+      height: 26px;
+      flex: 0 0 auto;
+      border: 0;
+      border-radius: var(--r-pill);
+      background: var(--border-strong);
+      cursor: pointer;
+      transition: background var(--dur) var(--ease);
+      padding: 0;
+    }
+    .sync-switch::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: 0 1px 3px rgba(11, 31, 58, 0.25);
+      transition: transform var(--dur) var(--ease);
+    }
+    .sync-switch[aria-checked="true"] {
+      background: var(--coral-500);
+    }
+    .sync-switch[aria-checked="true"]::after {
+      transform: translateX(20px);
+    }
+    .sync-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .sync-btn-primary {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 16px;
+      border: 0;
+      border-radius: var(--r-md);
+      background: var(--coral-500);
+      color: #FFFFFF;
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.24);
+      transition: background var(--dur) var(--ease), transform 120ms var(--ease), opacity var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+    }
+    .sync-btn-primary:hover:not(:disabled) {
+      background: var(--coral-600);
+      box-shadow: 0 6px 16px rgba(29, 78, 216, 0.30);
+    }
+    .sync-btn-primary:active:not(:disabled) { transform: scale(0.985); }
+    .sync-btn-primary:disabled {
+      background: #1E3A8A;
+      color: #FFFFFF;
+      opacity: 0.88;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+    .sync-btn-primary.is-success {
+      background: #047857;
+      box-shadow: 0 4px 12px rgba(4, 120, 87, 0.26);
+    }
+    .sync-btn-primary svg, .sync-btn-force svg {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 auto;
+    }
+    .sync-force-block {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+    .sync-btn-force {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--r-md);
+      background: var(--surface);
+      color: var(--ink-2);
+      font-family: var(--font-body);
+      font-size: 13.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease), opacity var(--dur) var(--ease);
+    }
+    .sync-btn-force:hover:not(:disabled) {
+      background: var(--staff-bg);
+      border-color: rgba(194, 65, 12, 0.45);
+      color: var(--staff-fg);
+    }
+    .sync-btn-force.is-armed {
+      background: var(--staff-bg);
+      border-color: var(--staff-fg);
+      color: var(--staff-fg);
+      font-weight: 700;
+    }
+    .sync-btn-force:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+    .sync-force-hint {
+      margin: 0;
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .sync-spin {
+      animation: syncSpin 0.85s linear infinite;
+    }
+    @keyframes syncSpin {
+      to { transform: rotate(360deg); }
+    }
+    .sync-status-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--r-md);
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sync-status-card[hidden] { display: none; }
+    .sync-status-card[data-state="loading"] {
+      background: var(--coral-50);
+      border-color: rgba(29, 78, 216, 0.28);
+    }
+    .sync-status-card[data-state="ok"] {
+      background: var(--live-bg);
+      border-color: rgba(4, 120, 87, 0.30);
+    }
+    .sync-status-card[data-state="err"] {
+      background: #FEF2F2;
+      border-color: #FECACA;
+    }
+    html[data-theme="dark"] .sync-status-card[data-state="err"] {
+      background: rgba(220, 38, 38, 0.16);
+      border-color: rgba(248, 113, 113, 0.35);
+    }
+    .sync-progress-track {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: rgba(29, 78, 216, 0.14);
+      overflow: hidden;
+    }
+    .sync-progress-bar {
+      width: 40%;
+      height: 100%;
+      background: var(--coral-500);
+      border-radius: 999px;
+      animation: syncSlide 1.3s ease-in-out infinite;
+    }
+    @keyframes syncSlide {
+      0% { transform: translateX(-110%); }
+      100% { transform: translateX(280%); }
+    }
+    .sync-status-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .sync-status-msg {
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--ink);
+      white-space: pre-line;
+    }
+    .sync-status-card[data-state="ok"] .sync-status-msg { color: var(--live-fg); }
+    .sync-status-card[data-state="err"] .sync-status-msg { color: #991B1B; }
+    html[data-theme="dark"] .sync-status-card[data-state="err"] .sync-status-msg { color: #FCA5A5; }
+    .sync-elapsed {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      flex: 0 0 auto;
+    }
+    .sync-steps {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: var(--ink-2);
+    }
+    .sync-step-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: var(--r-pill);
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    html[data-theme="dark"] .sync-step-pill {
+      background: rgba(15, 30, 54, 0.65);
+    }
+    .sync-step-pill.is-active {
+      color: var(--coral-600);
+      border-color: rgba(29, 78, 216, 0.35);
+      font-weight: 600;
+    }
+    html[data-theme="dark"] .sync-step-pill.is-active { color: #93C5FD; }
+    .sync-step-pill.is-done {
+      color: var(--live-fg);
+      border-color: rgba(4, 120, 87, 0.3);
+    }
+    .sync-status-note {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .sync-stat-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sync-stat-chip {
+      padding: 3px 9px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.78);
+      color: var(--ink);
+      border: 1px solid rgba(4, 120, 87, 0.18);
+      font-variant-numeric: tabular-nums;
+    }
+    html[data-theme="dark"] .sync-stat-chip {
+      background: rgba(15, 30, 54, 0.65);
+      color: var(--ink);
+    }
+    #syncModal :is(button, a, input):focus-visible {
+      outline: 2px solid var(--coral-500);
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sync-spin, .sync-progress-bar { animation: none; }
+    }
+
   </style>
   <style id="waghor-micro-ux-css">
     .wmi-btn-loading {
@@ -3013,27 +3529,91 @@ html[data-theme="dark"] .waka-pill-btn:hover,
     <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="syncModalTitle">
       <div class="sheet-handle"></div>
       <div class="sheet-head">
-        <h2 id="syncModalTitle">ซิงก์เว็บขึ้น GitHub Pages</h2>
+        <h2 id="syncModalTitle">ซิงก์เว็บขึ้น GitHub Pages<span class="sync-admin-badge"><svg width="12" height="12" aria-hidden="true"><use href="#i-shield"/></svg>Admin</span></h2>
         <button class="icon-btn" id="closeSyncModal" aria-label="ปิด"><svg><use href="#i-x"/></svg></button>
       </div>
-      <div style="padding:14px 18px 20px;display:flex;flex-direction:column;gap:10px;">
-        <p style="margin:0;font-size:13px;color:var(--ink-soft);line-height:1.5;">
-          อัปเดตไฟล์จาก Google Drive ขึ้น <strong>waghoraquarium.github.io</strong> แบบ 1 Commit (เฉพาะ Admin)
-        </p>
-        <label for="syncWebAppUrlInput" style="font-size:12px;font-weight:700;color:var(--ink);">Web App URL (GoogleDriveSyncToGitHub)</label>
-        <input id="syncWebAppUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" style="width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:10px;font-size:13px;" />
-        <label for="syncSecretInput" style="font-size:12px;font-weight:700;color:var(--ink);">รหัสผ่านซิงก์ (SYNC_ADMIN_SECRET)</label>
-        <input id="syncSecretInput" type="password" placeholder="กรอกรหัสผ่านลับ..." autocomplete="current-password" style="width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;" />
-        <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-soft);cursor:pointer;">
-          <input id="syncRememberChk" type="checkbox" checked /> จำ URL และรหัสผ่านไว้ในเครื่องนี้
-        </label>
-        <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px;">
-          <button type="button" class="action-pair-btn is-primary" id="syncSmartBtn" style="width:100%;padding:11px;">🔄 ซิงก์เฉพาะไฟล์ที่เปลี่ยน</button>
-          <button type="button" class="btn-outline" id="syncForceBtn" style="width:100%;padding:10px;">🚀 บังคับ Deploy ทั้งหมด (Force)</button>
+      <div class="sync-body">
+        <p class="sync-sub">อัปเดตไฟล์จาก Google Drive ขึ้นเว็บแบบ 1 Commit</p>
+
+        <div class="sync-site-bar">
+          <a class="sync-site-link" href="https://waghoraquarium.github.io/" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            <span>waghoraquarium.github.io</span>
+          </a>
+          <div class="sync-site-actions">
+            <button type="button" class="sync-mini-btn" id="syncCopySiteBtn" aria-label="คัดลอกลิงก์เว็บไซต์">
+              <svg aria-hidden="true"><use href="#i-copy"/></svg>
+              <span>คัดลอก</span>
+            </button>
+          </div>
         </div>
-        <div id="syncResultBox" hidden style="padding:10px 12px;border-radius:10px;font-size:12.5px;line-height:1.5;white-space:pre-line;background:#f8fafc;border:1px solid var(--border);"></div>
+
+        <div class="sync-conn-bar">
+          <div class="sync-conn-info">
+            <span class="sync-conn-dot" id="syncConnDot" aria-hidden="true"></span>
+            <div class="sync-conn-text">
+              <span class="sync-conn-title" id="syncConnTitle">พร้อมซิงก์ผ่าน Apps Script</span>
+              <span class="sync-conn-meta" id="syncLastRunText">ยังไม่มีประวัติการซิงก์ในเครื่องนี้</span>
+            </div>
+          </div>
+          <button type="button" class="sync-mini-btn" id="syncToggleConfigBtn" aria-expanded="false" aria-controls="syncConfigPanel">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+            <span>ตั้งค่า</span>
+          </button>
+        </div>
+
+        <div class="sync-config-panel" id="syncConfigPanel" hidden>
+          <div class="sync-field">
+            <div class="sync-label-row">
+              <label class="sync-label" for="syncWebAppUrlInput">ลิงก์ Apps Script</label>
+              <span class="sync-label-hint">GoogleDriveSyncToGitHub</span>
+            </div>
+            <input id="syncWebAppUrlInput" class="sync-input" type="url" inputmode="url" placeholder="https://script.google.com/macros/s/.../exec" aria-describedby="syncUrlErr" />
+            <div class="sync-field-err" id="syncUrlErr" role="alert" hidden></div>
+          </div>
+
+          <div class="sync-field">
+            <div class="sync-label-row">
+              <label class="sync-label" for="syncSecretInput">รหัสผ่าน Admin</label>
+              <span class="sync-label-hint">SYNC_ADMIN_SECRET</span>
+            </div>
+            <div class="sync-input-wrap">
+              <input id="syncSecretInput" class="sync-input has-trail" type="password" placeholder="กรอกรหัสผ่านซิงก์..." autocomplete="current-password" aria-describedby="syncSecErr" />
+              <button type="button" class="sync-eye-btn" id="syncTogglePassBtn" aria-label="แสดงรหัสผ่าน" aria-pressed="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <div class="sync-field-err" id="syncSecErr" role="alert" hidden></div>
+          </div>
+
+          <div class="sync-switch-row" id="syncRememberRow">
+            <div class="sync-switch-text">
+              <span class="sync-switch-title" id="syncRememberLabel">จำค่าไว้ในเครื่องนี้</span>
+              <span class="sync-switch-desc">บันทึก URL และรหัสผ่านอัตโนมัติเมื่อเปิด</span>
+            </div>
+            <button type="button" class="sync-switch" id="syncRememberSwitch" role="switch" aria-checked="true" aria-labelledby="syncRememberLabel"></button>
+          </div>
+        </div>
+
+        <div class="sync-actions">
+          <button type="button" class="sync-btn-primary" id="syncSmartBtn">
+            <svg id="syncSmartIcon" aria-hidden="true"><use href="#i-refresh"/></svg>
+            <span id="syncSmartLabel">ซิงก์เฉพาะไฟล์ที่เปลี่ยน</span>
+          </button>
+
+          <div class="sync-force-block">
+            <button type="button" class="sync-btn-force" id="syncForceBtn">
+              <svg id="syncForceIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <span id="syncForceLabel">บังคับ Deploy ทั้งหมด (Force)</span>
+            </button>
+            <p class="sync-force-hint">เขียนทับทุกไฟล์ในเว็บ ใช้เมื่อไฟล์ไม่ตรงหรือต้องการรีเฟรชทั้งหมด</p>
+          </div>
+        </div>
+
+        <div id="syncResultBox" class="sync-status-card" role="status" aria-live="polite" hidden></div>
       </div>
     </div>
+  </div>
   </div>
 
   <!-- ===================== IN-APP BROWSER BANNER ===================== -->
@@ -5991,70 +6571,315 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       const closeBtn = $("#closeSyncModal");
       const urlInput = $("#syncWebAppUrlInput");
       const secInput = $("#syncSecretInput");
-      const remChk = $("#syncRememberChk");
+      const urlErr = $("#syncUrlErr");
+      const secErr = $("#syncSecErr");
+      const togglePassBtn = $("#syncTogglePassBtn");
+      const remSwitch = $("#syncRememberSwitch");
+      const remRow = $("#syncRememberRow");
+      const configPanel = $("#syncConfigPanel");
+      const toggleConfigBtn = $("#syncToggleConfigBtn");
+      const connDot = $("#syncConnDot");
+      const connTitle = $("#syncConnTitle");
+      const lastRunText = $("#syncLastRunText");
+      const copySiteBtn = $("#syncCopySiteBtn");
       const smartBtn = $("#syncSmartBtn");
+      const smartIcon = $("#syncSmartIcon");
+      const smartLabel = $("#syncSmartLabel");
       const forceBtn = $("#syncForceBtn");
+      const forceIcon = $("#syncForceIcon");
+      const forceLabel = $("#syncForceLabel");
       const resultBox = $("#syncResultBox");
       if (!openBtn || !modal) return;
 
       const URL_KEY = "waghor_gh_sync_url";
       const SEC_KEY = "waghor_gh_sync_secret";
+      const REM_KEY = "waghor_gh_sync_remember";
+      const LAST_KEY = "waghor_gh_sync_last";
+      const URL_RE = /^https:\/\/script\.google\.com\/macros\/s\/.+\/exec/i;
+
+      let isSyncing = false;
+      let forceArmed = false;
+      let forceArmTimer = null;
+      let elapsedTimer = null;
+      let stepTimer = null;
+      let successResetTimer = null;
+      let copyResetTimer = null;
+      let rememberEnabled = true;
+
       try {
+        const savedRem = safeGetStorage(localStorage, REM_KEY, "1");
+        rememberEnabled = savedRem !== "0";
         const savedUrl = safeGetStorage(localStorage, URL_KEY, "");
         const savedSec = safeGetStorage(localStorage, SEC_KEY, "");
         if (urlInput) urlInput.value = savedUrl || HUB_CONFIG.ghSyncWebAppUrl || "";
         if (savedSec && secInput) secInput.value = savedSec;
       } catch {}
 
-      function showSyncResult(type, msg) {
-        if (!resultBox) return;
-        resultBox.hidden = false;
-        resultBox.textContent = msg;
-        if (type === "ok") {
-          resultBox.style.background = "#ecfdf5";
-          resultBox.style.borderColor = "#a7f3d0";
-          resultBox.style.color = "#065f46";
-        } else if (type === "err") {
-          resultBox.style.background = "#fef2f2";
-          resultBox.style.borderColor = "#fecaca";
-          resultBox.style.color = "#991b1b";
-        } else {
-          resultBox.style.background = "#eff6ff";
-          resultBox.style.borderColor = "#bfdbfe";
-          resultBox.style.color = "#1e40af";
+      function setRememberUI(val) {
+        rememberEnabled = Boolean(val);
+        if (remSwitch) remSwitch.setAttribute("aria-checked", rememberEnabled ? "true" : "false");
+      }
+
+      function formatThaiTime(iso) {
+        if (!iso) return "ยังไม่มีประวัติการซิงก์ในเครื่องนี้";
+        try {
+          const d = new Date(iso);
+          if (Number.isNaN(d.getTime())) return "ยังไม่มีประวัติการซิงก์ในเครื่องนี้";
+          return "ซิงก์ล่าสุด " + d.toLocaleString("th-TH", {
+            day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"
+          }) + " น.";
+        } catch {
+          return "ยังไม่มีประวัติการซิงก์ในเครื่องนี้";
         }
       }
 
+      function updateConnSummary() {
+        const urlOk = URL_RE.test(String((urlInput && urlInput.value) || "").trim());
+        const secOk = Boolean(String((secInput && secInput.value) || "").trim());
+        const ready = urlOk && secOk;
+        if (connDot) connDot.classList.toggle("is-missing", !ready);
+        if (connTitle) {
+          connTitle.textContent = ready
+            ? "เชื่อมต่อ Apps Script พร้อมใช้งาน"
+            : "กรุณากรอก URL และรหัสผ่านก่อนซิงก์";
+        }
+        if (lastRunText) {
+          const lastIso = safeGetStorage(localStorage, LAST_KEY, "");
+          lastRunText.textContent = formatThaiTime(lastIso);
+        }
+        return ready;
+      }
+
+      function setConfigOpen(open) {
+        if (!configPanel || !toggleConfigBtn) return;
+        configPanel.hidden = !open;
+        toggleConfigBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        const span = toggleConfigBtn.querySelector("span");
+        if (span) span.textContent = open ? "ซ่อน" : "ตั้งค่า";
+      }
+
+      function validateUrlField(showErr) {
+        if (!urlInput || !urlErr) return true;
+        const val = String(urlInput.value || "").trim();
+        const ok = URL_RE.test(val);
+        if (!ok && showErr) {
+          urlInput.setAttribute("aria-invalid", "true");
+          urlErr.textContent = "กรุณากรอกลิงก์ Apps Script ที่ขึ้นต้นด้วย https://script.google.com/macros/s/.../exec";
+          urlErr.hidden = false;
+        } else if (ok) {
+          urlInput.removeAttribute("aria-invalid");
+          urlErr.textContent = "";
+          urlErr.hidden = true;
+        }
+        updateConnSummary();
+        return ok;
+      }
+
+      function validateSecField(showErr) {
+        if (!secInput || !secErr) return true;
+        const val = String(secInput.value || "").trim();
+        const ok = val.length > 0;
+        if (!ok && showErr) {
+          secInput.setAttribute("aria-invalid", "true");
+          secErr.textContent = "กรุณากรอกรหัสผ่าน Admin ก่อนเริ่มซิงก์";
+          secErr.hidden = false;
+        } else if (ok) {
+          secInput.removeAttribute("aria-invalid");
+          secErr.textContent = "";
+          secErr.hidden = true;
+        }
+        updateConnSummary();
+        return ok;
+      }
+
+      function persistOrClearCreds(showNotice) {
+        try {
+          safeSetStorage(localStorage, REM_KEY, rememberEnabled ? "1" : "0");
+          if (rememberEnabled) {
+            const ep = String((urlInput && urlInput.value) || "").trim();
+            const sc = String((secInput && secInput.value) || "").trim();
+            if (ep) safeSetStorage(localStorage, URL_KEY, ep);
+            if (sc) safeSetStorage(localStorage, SEC_KEY, sc);
+            if (showNotice) toast("เปิดการจำ URL และรหัสผ่านไว้ในเครื่องนี้แล้ว");
+          } else {
+            localStorage.removeItem(URL_KEY);
+            localStorage.removeItem(SEC_KEY);
+            if (showNotice) toast("ล้าง URL และรหัสผ่านที่จำไว้ออกจากเครื่องแล้ว");
+          }
+        } catch {}
+      }
+
+      function disarmForce() {
+        forceArmed = false;
+        if (forceArmTimer) { clearTimeout(forceArmTimer); forceArmTimer = null; }
+        if (forceBtn) forceBtn.classList.remove("is-armed");
+        if (forceLabel && !isSyncing) forceLabel.textContent = "บังคับ Deploy ทั้งหมด (Force)";
+      }
+
+      function stopStatusTimers() {
+        if (elapsedTimer) { clearInterval(elapsedTimer); elapsedTimer = null; }
+        if (stepTimer) { clearTimeout(stepTimer); stepTimer = null; }
+      }
+
+      function renderLoadingStatus(mode) {
+        if (!resultBox) return;
+        stopStatusTimers();
+        resultBox.hidden = false;
+        resultBox.dataset.state = "loading";
+        resultBox.textContent = "";
+
+        const track = document.createElement("div");
+        track.className = "sync-progress-track";
+        const bar = document.createElement("div");
+        bar.className = "sync-progress-bar";
+        track.appendChild(bar);
+        resultBox.appendChild(track);
+
+        const top = document.createElement("div");
+        top.className = "sync-status-top";
+        const msg = document.createElement("div");
+        msg.className = "sync-status-msg";
+        msg.textContent = mode === "force"
+          ? "กำลังบังคับ Deploy ทุกไฟล์ขึ้น GitHub..."
+          : "กำลังตรวจสอบและซิงก์ไฟล์ที่เปลี่ยน...";
+        const elapsed = document.createElement("span");
+        elapsed.className = "sync-elapsed";
+        elapsed.textContent = "00:00";
+        top.append(msg, elapsed);
+        resultBox.appendChild(top);
+
+        const steps = document.createElement("div");
+        steps.className = "sync-steps";
+        const stepLabels = ["1. เชื่อมต่อ", "2. ตรวจไฟล์ Drive", "3. สร้าง 1 Commit"];
+        const pills = stepLabels.map((label, idx) => {
+          const s = document.createElement("span");
+          s.className = "sync-step-pill" + (idx === 0 ? " is-active" : "");
+          s.textContent = label;
+          steps.appendChild(s);
+          return s;
+        });
+        resultBox.appendChild(steps);
+
+        const note = document.createElement("div");
+        note.className = "sync-status-note";
+        note.textContent = "สามารถปิดหน้าต่างนี้ได้ งานจะยังทำงานต่อบนเซิร์ฟเวอร์";
+        resultBox.appendChild(note);
+
+        const startAt = Date.now();
+        elapsedTimer = setInterval(() => {
+          const sec = Math.floor((Date.now() - startAt) / 1000);
+          const mm = String(Math.floor(sec / 60)).padStart(2, "0");
+          const ss = String(sec % 60).padStart(2, "0");
+          elapsed.textContent = `${mm}:${ss}`;
+          if (sec >= 2 && pills[0]) {
+            pills[0].classList.remove("is-active");
+            pills[0].classList.add("is-done");
+            pills[1].classList.add("is-active");
+          }
+          if (sec >= 6 && pills[1]) {
+            pills[1].classList.remove("is-active");
+            pills[1].classList.add("is-done");
+            pills[2].classList.add("is-active");
+          }
+        }, 1000);
+      }
+
+      function showSyncResult(type, msg, stats) {
+        if (!resultBox) return;
+        stopStatusTimers();
+        resultBox.hidden = false;
+        resultBox.dataset.state = type;
+        resultBox.textContent = "";
+
+        const top = document.createElement("div");
+        top.className = "sync-status-top";
+        const msgEl = document.createElement("div");
+        msgEl.className = "sync-status-msg";
+        msgEl.textContent = msg;
+        top.appendChild(msgEl);
+        resultBox.appendChild(top);
+
+        if (stats && typeof stats === "object") {
+          const row = document.createElement("div");
+          row.className = "sync-stat-row";
+          const items = [
+            `อัปเดต ${stats.uploadedCount ?? 0} ไฟล์`,
+            `คงเดิม ${stats.reusedCount ?? 0} ไฟล์`,
+            `ลบเก่า ${stats.removedCount ?? 0} ไฟล์`
+          ];
+          items.forEach(t => {
+            const chip = document.createElement("span");
+            chip.className = "sync-stat-chip";
+            chip.textContent = t;
+            row.appendChild(chip);
+          });
+          resultBox.appendChild(row);
+        }
+      }
+
+      function setSyncingButtons(active, mode) {
+        isSyncing = active;
+        if (smartBtn) {
+          smartBtn.disabled = active;
+          smartBtn.setAttribute("aria-busy", active && mode === "smart" ? "true" : "false");
+          smartBtn.classList.remove("is-success");
+        }
+        if (forceBtn) {
+          forceBtn.disabled = active;
+          forceBtn.setAttribute("aria-busy", active && mode === "force" ? "true" : "false");
+        }
+        if (toggleConfigBtn) toggleConfigBtn.disabled = active;
+        if (smartIcon) smartIcon.classList.toggle("sync-spin", active && mode === "smart");
+        if (forceIcon) forceIcon.classList.toggle("sync-spin", active && mode === "force");
+        if (smartLabel) {
+          smartLabel.textContent = active && mode === "smart"
+            ? "กำลังซิงก์ไฟล์ที่เปลี่ยน..."
+            : "ซิงก์เฉพาะไฟล์ที่เปลี่ยน";
+        }
+        if (forceLabel) {
+          forceLabel.textContent = active && mode === "force"
+            ? "กำลังบังคับ Deploy ทั้งหมด..."
+            : "บังคับ Deploy ทั้งหมด (Force)";
+        }
+      }
+
+      function flashSuccessButton() {
+        if (!smartBtn || !smartLabel) return;
+        if (successResetTimer) clearTimeout(successResetTimer);
+        smartBtn.classList.add("is-success");
+        const useEl = smartIcon && smartIcon.querySelector("use");
+        if (useEl) useEl.setAttribute("href", "#i-check");
+        smartLabel.textContent = "ซิงก์ขึ้น GitHub สำเร็จ";
+        successResetTimer = setTimeout(() => {
+          smartBtn.classList.remove("is-success");
+          if (useEl) useEl.setAttribute("href", "#i-refresh");
+          if (!isSyncing) smartLabel.textContent = "ซิงก์เฉพาะไฟล์ที่เปลี่ยน";
+        }, 2200);
+      }
+
       async function triggerHubSync(mode) {
+        if (isSyncing) return;
         if (!isSyncAdminUser(currentUser)) {
           toast("เฉพาะผู้ดูแลระบบ (ADMIN) เท่านั้น");
           return;
         }
-        const endpoint = String((urlInput && urlInput.value) || "").trim();
-        const secret = String((secInput && secInput.value) || "").trim();
-        if (!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec/i.test(endpoint)) {
-          showSyncResult("err", "กรุณากรอก Web App URL ของ Apps Script (ขึ้นต้นด้วย https://script.google.com/macros/s/...)");
-          if (urlInput) urlInput.focus();
-          return;
-        }
-        if (!secret) {
-          showSyncResult("err", "กรุณากรอกรหัสผ่าน SYNC_ADMIN_SECRET");
-          if (secInput) secInput.focus();
-          return;
-        }
-        try {
-          if (remChk && remChk.checked) {
-            safeSetStorage(localStorage, URL_KEY, endpoint);
-            safeSetStorage(localStorage, SEC_KEY, secret);
-          } else {
-            localStorage.removeItem(URL_KEY);
-            localStorage.removeItem(SEC_KEY);
-          }
-        } catch {}
+        disarmForce();
 
-        if (smartBtn) smartBtn.disabled = true;
-        if (forceBtn) forceBtn.disabled = true;
-        showSyncResult("info", mode === "force" ? "กำลังบังคับ Deploy ทั้งหมดขึ้น GitHub..." : "กำลังตรวจสอบและซิงก์ไฟล์ที่เปลี่ยน...");
+        const urlOk = validateUrlField(true);
+        const secOk = validateSecField(true);
+        if (!urlOk || !secOk) {
+          setConfigOpen(true);
+          if (!urlOk && urlInput) urlInput.focus();
+          else if (!secOk && secInput) secInput.focus();
+          return;
+        }
+
+        const endpoint = String(urlInput.value || "").trim();
+        const secret = String(secInput.value || "").trim();
+        persistOrClearCreds(false);
+
+        setSyncingButtons(true, mode);
+        renderLoadingStatus(mode);
 
         try {
           const resp = await fetchWithTimeout(endpoint, {
@@ -6064,36 +6889,123 @@ html[data-theme="dark"] .waka-pill-btn:hover,
           }, 60000);
           const data = await resp.json();
           if (!data || !data.ok) {
-            showSyncResult("err", "ไม่สำเร็จ: " + ((data && data.error) || `HTTP ${resp.status}`));
+            showSyncResult("err", "ซิงก์ไม่สำเร็จ: " + ((data && data.error) || `HTTP ${resp.status}`));
             return;
           }
+          try {
+            safeSetStorage(localStorage, LAST_KEY, new Date().toISOString());
+          } catch {}
+          updateConnSummary();
+
           if (data.skipped) {
             showSyncResult("info", "ไม่มีไฟล์เปลี่ยนแปลงใน Google Drive (ข้ามการ Deploy)");
           } else {
-            showSyncResult(
-              "ok",
-              `ซิงก์ขึ้น GitHub Pages สำเร็จ (1 Commit)!\nอัปเดต: ${data.uploadedCount} ไฟล์ | คงเดิม: ${data.reusedCount} ไฟล์ | ลบเก่า: ${data.removedCount} ไฟล์`
-            );
+            showSyncResult("ok", "ซิงก์ขึ้น GitHub Pages สำเร็จ (1 Commit)", {
+              uploadedCount: data.uploadedCount,
+              reusedCount: data.reusedCount,
+              removedCount: data.removedCount
+            });
+            flashSuccessButton();
             toast("ซิงก์ขึ้น GitHub Pages สำเร็จ!");
           }
         } catch (err) {
           showSyncResult("err", "เชื่อมต่อไม่สำเร็จ: " + (err && err.message ? err.message : String(err)));
         } finally {
-          if (smartBtn) smartBtn.disabled = false;
-          if (forceBtn) forceBtn.disabled = false;
+          setSyncingButtons(false, mode);
         }
+      }
+
+      setRememberUI(rememberEnabled);
+      const initialReady = updateConnSummary();
+      setConfigOpen(!initialReady);
+
+      if (urlInput) {
+        urlInput.addEventListener("blur", () => validateUrlField(true));
+        urlInput.addEventListener("input", () => {
+          if (urlInput.getAttribute("aria-invalid") === "true") validateUrlField(false);
+          else updateConnSummary();
+        });
+      }
+      if (secInput) {
+        secInput.addEventListener("blur", () => validateSecField(true));
+        secInput.addEventListener("input", () => {
+          if (secInput.getAttribute("aria-invalid") === "true") validateSecField(false);
+          else updateConnSummary();
+        });
+      }
+      if (togglePassBtn && secInput) {
+        togglePassBtn.addEventListener("click", () => {
+          const showing = secInput.type === "text";
+          secInput.type = showing ? "password" : "text";
+          togglePassBtn.setAttribute("aria-pressed", showing ? "false" : "true");
+          togglePassBtn.setAttribute("aria-label", showing ? "แสดงรหัสผ่าน" : "ซ่อนรหัสผ่าน");
+          togglePassBtn.innerHTML = showing
+            ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>'
+            : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+        });
+      }
+      if (remRow && remSwitch) {
+        remRow.addEventListener("click", (e) => {
+          if (e.target === remSwitch) return;
+          setRememberUI(!rememberEnabled);
+          persistOrClearCreds(true);
+        });
+        remSwitch.addEventListener("click", () => {
+          setRememberUI(!rememberEnabled);
+          persistOrClearCreds(true);
+        });
+      }
+      if (toggleConfigBtn) {
+        toggleConfigBtn.addEventListener("click", () => {
+          setConfigOpen(configPanel && configPanel.hidden);
+        });
+      }
+      if (copySiteBtn) {
+        copySiteBtn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText("https://waghoraquarium.github.io/");
+            if (copyResetTimer) clearTimeout(copyResetTimer);
+            copySiteBtn.classList.add("is-copied");
+            const useEl = copySiteBtn.querySelector("use");
+            const spanEl = copySiteBtn.querySelector("span");
+            if (useEl) useEl.setAttribute("href", "#i-check");
+            if (spanEl) spanEl.textContent = "คัดลอกแล้ว";
+            copyResetTimer = setTimeout(() => {
+              copySiteBtn.classList.remove("is-copied");
+              if (useEl) useEl.setAttribute("href", "#i-copy");
+              if (spanEl) spanEl.textContent = "คัดลอก";
+            }, 2000);
+          } catch {
+            toast("คัดลอกลิงก์ไม่สำเร็จ");
+          }
+        });
       }
 
       openBtn.addEventListener("click", () => {
         if (!isSyncAdminUser(currentUser)) return;
-        openModalEl(modal, urlInput && !urlInput.value ? urlInput : secInput);
+        disarmForce();
+        const ready = updateConnSummary();
+        setConfigOpen(!ready);
+        openModalEl(modal, ready ? smartBtn : closeBtn);
       });
-      if (closeBtn) closeBtn.addEventListener("click", () => closeModalEl(modal));
+      if (closeBtn) closeBtn.addEventListener("click", () => { disarmForce(); closeModalEl(modal); });
       modal.addEventListener("click", e => {
-        if (e.target === modal) closeModalEl(modal);
+        if (e.target === modal) { disarmForce(); closeModalEl(modal); }
       });
       if (smartBtn) smartBtn.addEventListener("click", () => triggerHubSync("smart"));
-      if (forceBtn) forceBtn.addEventListener("click", () => triggerHubSync("force"));
+      if (forceBtn) {
+        forceBtn.addEventListener("click", () => {
+          if (isSyncing) return;
+          if (!forceArmed) {
+            forceArmed = true;
+            forceBtn.classList.add("is-armed");
+            if (forceLabel) forceLabel.textContent = "แตะอีกครั้งเพื่อยืนยัน Force Deploy";
+            forceArmTimer = setTimeout(disarmForce, 3500);
+            return;
+          }
+          triggerHubSync("force");
+        });
+      }
     }
 
     function getTimeGreetingPrefix() {
