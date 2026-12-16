@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'waghor-aquachoice-';
-const CACHE_NAME = 'waghor-aquachoice-v1.1.0';
+const CACHE_NAME = 'waghor-aquachoice-v1.1.1';
 
 const ASSETS_TO_CACHE = [
   './manifest.json',
