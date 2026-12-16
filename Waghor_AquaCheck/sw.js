@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'waghor-aquacheck-';
-const CACHE_NAME = 'waghor-aquacheck-v1.2.0';
+const CACHE_NAME = 'waghor-aquacheck-v1.3.0';
 const NAV_NETWORK_TIMEOUT_MS = 4000;
 
 const ASSETS_TO_CACHE = [

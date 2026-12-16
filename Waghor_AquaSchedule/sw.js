@@ -1,7 +1,8 @@
 const CACHE_PREFIX = 'waghor-aquaschedule-';
-const CACHE_NAME = 'waghor-aquaschedule-v1.0.0';
+const CACHE_NAME = 'waghor-aquaschedule-v1.1.0';
 
 const ASSETS_TO_CACHE = [
+  './manifest.json',
   './',
   './index.html',
   '../shared/splash/waghor_splash.css',
