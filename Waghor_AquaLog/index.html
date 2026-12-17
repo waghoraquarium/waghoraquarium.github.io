@@ -5703,10 +5703,11 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       }
 
       const todayIso = getTodayIso();
+      const currentYm = todayIso.slice(0, 7);
+      const isHistoricalMonth = selectedYm !== 'ALL' && selectedYm < currentYm;
 
       container.innerHTML = tanks.map(t => {
         const speciesSum = getTankSpeciesSummary(t.tank_id);
-        const totalNow = speciesSum.reduce((s, x) => s + x.qty, 0);
         const tankDeaths = state.mortalityLogs.filter(m => m.tank_id === t.tank_id && (selectedYm === 'ALL' || m.death_date.startsWith(selectedYm)));
         const deadQtyMonth = tankDeaths.reduce((s, m) => s + m.qty, 0);
         const tankMoves = state.movementLogs.filter(m =>
@@ -5714,15 +5715,27 @@ html[data-theme="dark"] .waka-pill-btn:hover,
           m.transfer_status === 'COMPLETED' &&
           (m.from_tank_id === t.tank_id || m.to_tank_id === t.tank_id)
         );
+        const afterDeaths = isHistoricalMonth
+          ? state.mortalityLogs.filter(m => m.tank_id === t.tank_id && String(m.death_date || '').slice(0, 7) > selectedYm)
+          : [];
+        const afterMoves = isHistoricalMonth
+          ? state.movementLogs.filter(m =>
+              String(m.move_date || '').slice(0, 7) > selectedYm &&
+              m.transfer_status === 'COMPLETED' &&
+              (m.from_tank_id === t.tank_id || m.to_tank_id === t.tank_id)
+            )
+          : [];
         const owner = t.owner_staff_id ? getStaff(t.owner_staff_id) : null;
         const editableTank = canEditTank(t.tank_id);
         const expanded = !!ui.expandedTanks[t.tank_id] || !!q;
         const wBadge = t.water_type === 'น้ำจืด' ? 'bg-emerald-100 text-emerald-700' : 'bg-sky-100 text-sky-700';
 
-        // Build per-species monthly activity rows for this tank (including species that died out in that month)
+        // Build per-species monthly activity rows (rolling back post-month activity when viewing past months)
         const spIds = new Set(speciesSum.map(s => s.species_id));
         tankDeaths.forEach(m => spIds.add(m.species_id));
         tankMoves.forEach(m => spIds.add(m.species_id));
+        afterDeaths.forEach(m => spIds.add(m.species_id));
+        afterMoves.forEach(m => spIds.add(m.species_id));
 
         const spRows = Array.from(spIds).map(sid => {
           const spObj = getSpecies(sid);
@@ -5731,14 +5744,24 @@ html[data-theme="dark"] .waka-pill-btn:hover,
           const mIn = tankMoves.filter(m => m.species_id === sid && m.to_tank_id === t.tank_id).reduce((s, m) => s + m.qty, 0);
           const mOut = tankMoves.filter(m => m.species_id === sid && m.from_tank_id === t.tank_id).reduce((s, m) => s + m.qty, 0);
           const mDead = tankDeaths.filter(m => m.species_id === sid).reduce((s, m) => s + m.qty, 0);
-          const startEst = Math.max(0, curQty - mIn + mOut + mDead);
+          let endQty = curQty;
+          if (isHistoricalMonth) {
+            const afterIn = afterMoves.filter(m => m.species_id === sid && m.to_tank_id === t.tank_id).reduce((s, m) => s + m.qty, 0);
+            const afterOut = afterMoves.filter(m => m.species_id === sid && m.from_tank_id === t.tank_id).reduce((s, m) => s + m.qty, 0);
+            const afterDead = afterDeaths.filter(m => m.species_id === sid).reduce((s, m) => s + m.qty, 0);
+            endQty = Math.max(0, curQty - afterIn + afterOut + afterDead);
+          }
+          const startEst = Math.max(0, endQty - mIn + mOut + mDead);
           return {
             species_id: sid,
             name: (curEntry && curEntry.name) || (spObj && spObj.species_name_th) || sid,
-            lots: curEntry ? curEntry.lots : [],
-            startEst, mIn, mOut, mDead, curQty
+            lots: (!isHistoricalMonth && curEntry) ? curEntry.lots : [],
+            startEst, mIn, mOut, mDead, endQty
           };
-        });
+        }).filter(sp => !isHistoricalMonth || sp.startEst > 0 || sp.mIn > 0 || sp.mOut > 0 || sp.mDead > 0 || sp.endQty > 0);
+
+        const displaySpeciesCount = isHistoricalMonth ? spRows.filter(sp => sp.endQty > 0).length : speciesSum.length;
+        const displayTotalQty = isHistoricalMonth ? spRows.reduce((s, x) => s + x.endQty, 0) : speciesSum.reduce((s, x) => s + x.qty, 0);
 
         return `
           <div class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-xs">
@@ -5751,8 +5774,8 @@ html[data-theme="dark"] .waka-pill-btn:hover,
                 ${owner ? `<span class="text-xs text-slate-500 truncate hidden sm:inline">• ${escapeHtml(owner.full_name)}</span>` : ''}
               </div>
               <div class="flex items-center gap-3 shrink-0">
-                <span class="text-xs text-slate-500 tabular-nums">${speciesSum.length} ชนิด</span>
-                <span class="text-sm font-bold text-navy-900 tabular-nums">${fmtNum(totalNow)} ตัว</span>
+                <span class="text-xs text-slate-500 tabular-nums">${displaySpeciesCount} ชนิด</span>
+                <span class="text-sm font-bold text-navy-900 tabular-nums">${fmtNum(displayTotalQty)} ตัว</span>
                 <i data-lucide="${expanded ? 'chevron-up' : 'chevron-down'}" class="w-4 h-4 text-slate-600"></i>
               </div>
             </button>
@@ -5768,7 +5791,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
                         <th class="py-2 px-1.5 text-right font-bold text-emerald-700">เพิ่ม</th>
                         <th class="py-2 px-1.5 text-right font-bold text-amber-700">ออก</th>
                         <th class="py-2 px-1.5 text-right font-bold text-rose-700">ตาย</th>
-                        <th class="py-2 px-2 text-right font-bold text-navy-900">คงเหลือ</th>
+                        <th class="py-2 px-2 text-right font-bold text-navy-900">${isHistoricalMonth ? 'คงเหลือ (สิ้นเดือน)' : 'คงเหลือ'}</th>
                         <th class="py-2 px-2 text-center font-bold">ประวัติ</th>
                       </tr>
                     </thead>
@@ -5790,7 +5813,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
                           <td class="py-2 px-1.5 text-right font-semibold text-emerald-700">${sp.mIn ? '+' + fmtNum(sp.mIn) : '-'}</td>
                           <td class="py-2 px-1.5 text-right font-semibold text-amber-700">${sp.mOut ? '-' + fmtNum(sp.mOut) : '-'}</td>
                           <td class="py-2 px-1.5 text-right font-semibold text-rose-700">${sp.mDead ? '-' + fmtNum(sp.mDead) : '-'}</td>
-                          <td class="py-2 px-2 text-right font-bold text-navy-900">${fmtNum(sp.curQty)}</td>
+                          <td class="py-2 px-2 text-right font-bold text-navy-900">${fmtNum(sp.endQty)}</td>
                           <td class="py-2 px-2 text-center">
                             <button type="button" data-open-history-tank="${escapeHtml(t.tank_id)}" data-open-history-sp="${escapeHtml(sp.species_id)}" class="btn-press px-2 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 text-xs font-semibold">ดูประวัติ</button>
                           </td>
