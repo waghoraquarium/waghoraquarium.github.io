@@ -2177,8 +2177,8 @@ button.arrow-pill.right-ok{background:#e6f6ee;border:1.5px solid #7ecaa2;color:#
     </div>
     <div class="cert-save-tip" id="certSaveTip">📲 กดปุ่มด้านล่างเพื่อบันทึกเข้ามือถือทันที หรือ <b>แตะค้างที่รูปเกียรติบัตร</b> แล้วเลือก <b>"บันทึกรูปภาพ (Save to Photos)"</b></div>
     <button class="btn gold full" id="certDlBtn" style="margin-top:10px" onclick="downloadCertificatePNG()">⬇️ บันทึกเกียรติบัตรเข้าโทรศัพท์</button>
-    <a class="btn ok full" id="googleFormLinkBtn" href="https://docs.google.com/forms/d/e/1FAIpQLScxEZFPnf8WqMufdo02KUPU1KGzWLXPEEcqFM0GrkAUAtSVGg/viewform?usp=header" target="_blank" rel="noopener noreferrer" onclick="sfx.tap()" style="display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;margin-top:10px;text-align:center">
-      📋 แบบประเมินความพึงพอใจ (Google Form) ↗
+    <a class="btn ok full" id="googleFormLinkBtn" href="https://waghoraquarium.github.io/survey/" target="_blank" rel="noopener noreferrer" onclick="sfx.tap()" style="display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;margin-top:10px;text-align:center">
+      📋 แบบประเมินความพึงพอใจ ↗
     </a>
     <button class="btn ghost full" id="certBackBtn" style="margin-top:10px" onclick="go('viewMap')">← กลับแผนที่</button>
   </div>
@@ -3095,7 +3095,7 @@ function applyStaticLang(){
 
   setTxt('fbHeading','⭐ ขอความกรุณาให้คะแนนความพึงพอใจก่อนรับเกียรติบัตร','⭐ Rate Your Experience Before Claiming Certificate');
   setTxt('fbSubDesc','ยินดีด้วยที่ผ่านครบทั้ง 7 ด่าน! กรุณาให้คะแนนความพึงพอใจ 1-5 ดาว เพื่อเข้าสู่หน้ารับเกียรติบัตร','Congratulations on passing all 7 stages! Please tap 1-5 stars (rating required · written feedback optional) to proceed to your certificate.');
-  setTxt('googleFormLinkBtn','📋 แบบประเมินความพึงพอใจ (Google Form) ↗','📋 Official Satisfaction Survey (Google Form) ↗');
+  setTxt('googleFormLinkBtn','📋 แบบประเมินความพึงพอใจ ↗','📋 Official Satisfaction Survey ↗');
   setHtml('fbStarLbl','⭐ ให้คะแนนความพึงพอใจ (1-5 ดาว) <span style="color:#d9384a">*</span>','⭐ Rate Your Satisfaction (1-5 Stars) <span style="color:#d9384a">*</span>');
   setTxt('fbCommentLbl','💬 ข้อเสนอแนะ / ติชม (ไม่บังคับ)','💬 Suggestions & Feedback (Optional)');
   const fbc=document.getElementById('fbComment');if(fbc)fbc.placeholder=L('พิมพ์ข้อเสนอแนะ คำติชม หรือความประทับใจของคุณ (ไม่บังคับ เว้นว่างได้)...','Write your suggestions, comments, or favorite part of the aquarium (optional)...');
@@ -6552,7 +6552,7 @@ async function downloadCertificatePNG(){
    11. ระบบประเมินความพึงพอใจ (Google Form + ส่งดาว 1–5 & ข้อเสนอแนะเข้า Google Sheets โดยตรง)
    ========================================================================= */
 const SURVEY_CONFIG={
-  googleFormUrl:'https://docs.google.com/forms/d/e/1FAIpQLScxEZFPnf8WqMufdo02KUPU1KGzWLXPEEcqFM0GrkAUAtSVGg/viewform?usp=header',
+  googleFormUrl:'https://waghoraquarium.github.io/survey/',
   // วาง URL ของ Google Apps Script Web App ที่นี่เพื่อให้ผู้เล่นทุกคนส่งข้อมูลเข้า Google Sheet เดียวกันทันที
   sheetWebhookUrl:'https://script.google.com/macros/s/AKfycbw_sDZzp7wqtU-KOUS4JV4d4jKJmQ5fLNHQHwWmvxGqs02-gDTh94kCnqJz5AOM7dR6/exec',
   // (ทางเลือก) วางลิงก์หน้าตาราง Google Sheet เพื่อให้ผู้ดูแลกดเปิดตารางจากหน้าสรุปผลได้ทันที
