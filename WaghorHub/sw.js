@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'waghor-hub-';
-const CACHE_NAME = 'waghor-hub-v2.2.5-gh1-d22d3230';
+const CACHE_NAME = 'waghor-hub-v2.2.5-gh1-7d7eda77';
 const PUSH_GATEWAY_URL = 'https://waghor-push-gateway.waghoraquarium.workers.dev';
 const ASSETS_TO_CACHE = [
   './',
@@ -28,6 +28,7 @@ const ASSETS_TO_CACHE = [
   './icons/app-aqua-care.png?v=1',
   './icons/app-aqua-breed.png?v=2',
   './icons/app-aqua-seeker.png?v=1',
+  './icons/app-aqua-voice.png?v=1',
   'https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap'
 ];
 
@@ -98,6 +99,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
   if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
+  if (url.pathname.includes('/survey/')) return;
 
   const isGoogleFont = url.origin === 'https://fonts.googleapis.com' || url.origin === 'https://fonts.gstatic.com';
   const isCrossOriginApi = url.origin !== self.location.origin && !isGoogleFont;
