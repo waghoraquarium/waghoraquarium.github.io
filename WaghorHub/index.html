@@ -16,7 +16,7 @@
 
   <!-- ===== Security Headers ===== -->
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com https://script.google.com https://script.googleusercontent.com https://waghor-push-gateway.waghoraquarium.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com https://script.google.com https://script.googleusercontent.com https://waghor-push-gateway.waghoraquarium.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
 
   <!-- ===== PWA Manifest ===== -->
   <link rel="manifest" href="../manifest.json" />
@@ -3169,6 +3169,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       };
     })();
   </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
 <style id="waghor-no-zoom-css">*,*::before,*::after{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y;}html,body{touch-action:pan-x pan-y!important;-ms-touch-action:pan-x pan-y!important;}@supports (-webkit-touch-callout:none){input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:max(16px,1em)!important;}}</style><script id="waghor-no-zoom-js">(function(){var o={passive:false,capture:true};var p=function(e){if(e.cancelable!==false)e.preventDefault();};var t=function(e){if((e.touches&&e.touches.length>1)||(typeof e.scale==="number"&&e.scale!==1)){if(e.cancelable!==false)e.preventDefault();}};["gesturestart","gesturechange","gestureend"].forEach(function(ev){document.addEventListener(ev,p,o);window.addEventListener(ev,p,o);});document.addEventListener("touchstart",t,o);document.addEventListener("touchmove",t,o);})();</script>
 </head>
 
@@ -7546,5 +7547,109 @@ html[data-theme="dark"] .waka-pill-btn:hover,
   })();
   </script>
 
+
+<script id="waghor-gsap-stagger">
+(function () {
+  'use strict';
+  if (window.__waghorGsapStaggerInit_WaghorHub) return;
+  window.__waghorGsapStaggerInit_WaghorHub = true;
+
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced) return;
+
+  var ran = false;
+  var activeTl = null;
+  var obs = null;
+  var pollTimer = null;
+  var fallbackTimer = null;
+
+  function isVisible(el) {
+    if (!el || el.hidden) return false;
+    var cs = window.getComputedStyle(el);
+    return cs.display !== 'none' && cs.visibility !== 'hidden' && el.getClientRects().length > 0;
+  }
+
+  function pick(selector, limit) {
+    var nodes = Array.prototype.slice.call(document.querySelectorAll(selector)).filter(isVisible);
+    return typeof limit === 'number' ? nodes.slice(0, limit) : nodes;
+  }
+
+  function cleanup() {
+    if (obs) { try { obs.disconnect(); } catch (_) {} obs = null; }
+    if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+    if (fallbackTimer) { clearTimeout(fallbackTimer); fallbackTimer = null; }
+  }
+
+  function runStagger() {
+    if (ran) return;
+    if (typeof window.gsap === 'undefined') return;
+    ran = true;
+    cleanup();
+    try {
+      var tl = window.gsap.timeline({ defaults: { ease: 'power2.out', clearProps: 'transform,opacity' } });
+      activeTl = tl;
+      var heroTop = pick('#heroStage .hero-top-row');
+      var heroStats = pick('#heroStage .hero-stat');
+      var actionCards = pick('.action-pair-card');
+      var controls = pick('#pinnedShelf, .search-row, #filterBarWrap');
+      var appCards = pick('#appGrid > *', 18);
+
+      tl.addLabel('hero');
+      if (heroTop.length) tl.from(heroTop, { y: 16, opacity: 0, duration: 0.42 }, 'hero');
+      if (heroStats.length) tl.from(heroStats, { y: 12, opacity: 0, duration: 0.34, stagger: 0.065 }, 'hero+=0.14');
+      if (actionCards.length) tl.from(actionCards, { y: 14, opacity: 0, duration: 0.34, stagger: 0.075 }, 'hero+=0.2');
+      tl.addLabel('controls', '-=0.18');
+      if (controls.length) tl.from(controls, { y: 12, opacity: 0, duration: 0.32, stagger: 0.06 }, 'controls');
+      tl.addLabel('cards', '-=0.16');
+      if (appCards.length) tl.from(appCards, { y: 18, opacity: 0, scale: 0.97, duration: 0.36, stagger: 0.05 }, 'cards');
+    } catch (err) {
+      if (window.console && console.error) console.error('[GSAP Stagger WaghorHub]', err);
+    }
+  }
+
+  function isSplashGone() {
+    var sp = document.getElementById('wg-splash-overlay');
+    if (!sp) return true;
+    var cs = window.getComputedStyle(sp);
+    return sp.classList.contains('is-hidden') || cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) === 0;
+  }
+
+  function isAppReady() {
+    return (document.querySelectorAll('#appGrid > *').length > 0 || document.readyState === 'complete');
+  }
+
+  function checkAndRun() {
+    if (ran) return;
+    if (typeof window.gsap !== 'undefined' && isSplashGone() && isAppReady()) {
+      requestAnimationFrame(runStagger);
+    }
+  }
+
+  function boot() {
+    checkAndRun();
+    if (ran) return;
+    if (window.MutationObserver && document.body) {
+      obs = new MutationObserver(checkAndRun);
+      obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style', 'hidden'] });
+    }
+    pollTimer = setInterval(checkAndRun, 120);
+    fallbackTimer = setTimeout(function () {
+      if (!ran && typeof window.gsap !== 'undefined') runStagger();
+      else cleanup();
+    }, 5000);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot, { once: true });
+  } else {
+    boot();
+  }
+
+  window.addEventListener('pagehide', function () {
+    cleanup();
+    if (activeTl) { try { activeTl.kill(); } catch (_) {} activeTl = null; }
+  });
+})();
+</script>
 </body>
 </html>

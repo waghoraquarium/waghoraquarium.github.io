@@ -1917,6 +1917,7 @@ button.arrow-pill.right-ok{background:#e6f6ee;border:1.5px solid #7ecaa2;color:#
   }
 }
 </style>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
 </head>
 <body>
 <div id="wg-splash-overlay" class="noprint" role="presentation" aria-hidden="true">
@@ -6862,6 +6863,105 @@ document.addEventListener('keydown', function(e){
   if(document.getElementById('resetModal')?.classList.contains('show')){ closeResetModal(); return; }
   if(document.getElementById('inAppBrowserModal')?.classList.contains('show')){ closeInAppModal(); return; }
 });
+</script>
+
+<script id="waghor-gsap-stagger">
+(function () {
+  'use strict';
+  if (window.__waghorGsapStaggerInit_AquaQuest) return;
+  window.__waghorGsapStaggerInit_AquaQuest = true;
+
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced) return;
+
+  var ran = false;
+  var activeTl = null;
+  var obs = null;
+  var pollTimer = null;
+  var fallbackTimer = null;
+
+  function isVisible(el) {
+    if (!el || el.hidden) return false;
+    var cs = window.getComputedStyle(el);
+    return cs.display !== 'none' && cs.visibility !== 'hidden' && el.getClientRects().length > 0;
+  }
+
+  function pick(selector, limit) {
+    var nodes = Array.prototype.slice.call(document.querySelectorAll(selector)).filter(isVisible);
+    return typeof limit === 'number' ? nodes.slice(0, limit) : nodes;
+  }
+
+  function cleanup() {
+    if (obs) { try { obs.disconnect(); } catch (_) {} obs = null; }
+    if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+    if (fallbackTimer) { clearTimeout(fallbackTimer); fallbackTimer = null; }
+  }
+
+  function runStagger() {
+    if (ran) return;
+    if (typeof window.gsap === 'undefined') return;
+    ran = true;
+    cleanup();
+    try {
+      var tl = window.gsap.timeline({ defaults: { ease: 'power2.out', clearProps: 'transform,opacity' } });
+      activeTl = tl;
+      var startView = document.getElementById('viewStart');
+      if (!startView || !startView.classList.contains('active')) return;
+      var logo = pick('#viewStart #startLogo');
+      var titles = pick('#viewStart #stMainTitle, #viewStart #stSubTitle');
+      var dots = pick('#viewStart #startDots > *');
+      var actions = pick('#viewStart #startWarnBanner, #viewStart #startBtn, #viewStart #sndNote, #viewStart #startInfo, #viewStart #devCredit');
+
+      tl.addLabel('brand');
+      if (logo.length) tl.from(logo, { y: -16, scale: 0.88, opacity: 0, duration: 0.46, ease: 'back.out(1.4)' }, 'brand');
+      if (titles.length) tl.from(titles, { y: 16, opacity: 0, duration: 0.38, stagger: 0.08 }, 'brand+=0.16');
+      if (dots.length) tl.from(dots, { scale: 0.5, opacity: 0, duration: 0.28, stagger: 0.045 }, 'brand+=0.28');
+      if (actions.length) tl.from(actions, { y: 14, opacity: 0, duration: 0.34, stagger: 0.065 }, 'brand+=0.34');
+    } catch (err) {
+      if (window.console && console.error) console.error('[GSAP Stagger AquaQuest]', err);
+    }
+  }
+
+  function isSplashGone() {
+    return true;
+  }
+
+  function isAppReady() {
+    return (true);
+  }
+
+  function checkAndRun() {
+    if (ran) return;
+    if (typeof window.gsap !== 'undefined' && isSplashGone() && isAppReady()) {
+      requestAnimationFrame(runStagger);
+    }
+  }
+
+  function boot() {
+    checkAndRun();
+    if (ran) return;
+    if (window.MutationObserver && document.body) {
+      obs = new MutationObserver(checkAndRun);
+      obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style', 'hidden'] });
+    }
+    pollTimer = setInterval(checkAndRun, 120);
+    fallbackTimer = setTimeout(function () {
+      if (!ran && typeof window.gsap !== 'undefined') runStagger();
+      else cleanup();
+    }, 5000);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot, { once: true });
+  } else {
+    boot();
+  }
+
+  window.addEventListener('pagehide', function () {
+    cleanup();
+    if (activeTl) { try { activeTl.kill(); } catch (_) {} activeTl = null; }
+  });
+})();
 </script>
 </body>
 </html>
