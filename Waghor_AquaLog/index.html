@@ -1820,9 +1820,6 @@ html[data-theme="dark"] .waka-pill-btn:hover,
           </div>
           <div class="flex flex-wrap items-center gap-1.5">
             <select id="inv-month-select" class="tap-target rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold bg-white text-navy-900" aria-label="เลือกเดือนดูสต็อกและซาก">
-              <option value="2026-11">เดือน พ.ย. 69 (ปัจจุบัน)</option>
-              <option value="2026-10">เดือน ต.ค. 69</option>
-              <option value="ALL">ทุกเดือน (สะสม)</option>
             </select>
             <button type="button" data-invfilter="MINE" class="invfilter-btn tap-target px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600">ตู้ของฉัน (0)</button>
             <button type="button" data-invfilter="ALL" class="invfilter-btn tap-target px-3 py-2 rounded-xl text-xs font-semibold bg-navy-900 text-white">ทั้งหมด (45)</button>
@@ -1847,8 +1844,6 @@ html[data-theme="dark"] .waka-pill-btn:hover,
           </div>
           <select id="log-month-filter" aria-label="กรองประวัติรายวันตามเดือน" class="tap-target rounded-xl border border-slate-300 px-3 py-1.5 text-xs font-medium bg-white">
             <option value="ALL">ทุกเดือน</option>
-            <option value="2026-11">พฤศจิกายน 2569</option>
-            <option value="2026-10">ตุลาคม 2569 (ล็อกแล้ว)</option>
           </select>
         </div>
         <input id="log-search" type="text" aria-label="ค้นหาประวัติรายวันตามชื่อปลา ตู้ หรืออาการ" placeholder="ค้นหาชื่อปลา, ตู้, หรืออาการ..." class="tap-target w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
@@ -1864,8 +1859,6 @@ html[data-theme="dark"] .waka-pill-btn:hover,
           <div class="flex flex-wrap items-center gap-2.5">
             <label for="report-month-select" class="text-sm font-semibold text-slate-700">เลือกเดือนรายงาน:</label>
             <select id="report-month-select" class="tap-target rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-semibold bg-white">
-              <option value="2026-11">พฤศจิกายน 2569</option>
-              <option value="2026-10">ตุลาคม 2569 (ปิดยอดแล้ว)</option>
             </select>
             <span id="report-lock-badge" class="px-2.5 py-1 rounded-full text-xs font-bold"></span>
           </div>
@@ -4596,8 +4589,24 @@ html[data-theme="dark"] .waka-pill-btn:hover,
     }
 
     function populateMonthSelects() {
+      const currentYm = getTodayIso().slice(0, 7);
       const months = getAvailableMonths();
       const lockedSet = new Set(state.monthlySnapshots.filter(s => s.is_locked).map(s => s.period_ym));
+      const invSel = document.getElementById('inv-month-select');
+      if (invSel) {
+        const prev = invSel.dataset.populated ? invSel.value : '';
+        invSel.innerHTML = months.map(ym =>
+          `<option value="${ym}">เดือน ${toThaiShortMonthLabel(ym)}${ym === currentYm ? ' (ปัจจุบัน)' : ''}</option>`
+        ).join('') + `<option value="ALL">ทุกเดือน (สะสม)</option>`;
+        invSel.dataset.populated = '1';
+        if (prev && Array.from(invSel.options).some(o => o.value === prev)) {
+          invSel.value = prev;
+        } else if (months.includes(currentYm)) {
+          invSel.value = currentYm;
+        } else if (invSel.options[0]) {
+          invSel.value = invSel.options[0].value;
+        }
+      }
       const logSel = document.getElementById('log-month-filter');
       if (logSel) {
         const prev = logSel.value || 'ALL';
@@ -4609,12 +4618,15 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       ['report-month-select'].forEach(id => {
         const sel = document.getElementById(id);
         if (!sel) return;
-        const prev = sel.value;
+        const prev = sel.dataset.populated ? sel.value : '';
         sel.innerHTML = months.map(ym =>
           `<option value="${ym}">${toThaiMonthLabel(ym)}${lockedSet.has(ym) ? ' (ปิดยอดแล้ว)' : ''}</option>`
         ).join('');
+        sel.dataset.populated = '1';
         if (prev && Array.from(sel.options).some(o => o.value === prev)) {
           sel.value = prev;
+        } else if (months.includes(currentYm)) {
+          sel.value = currentYm;
         } else if (sel.options[0]) {
           sel.value = sel.options[0].value;
         }
@@ -5666,7 +5678,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         if (labelMap[key]) b.textContent = `${labelMap[key]} (${counts[key] ?? 0})`;
       });
       const monthSel = document.getElementById('inv-month-select');
-      const selectedYm = monthSel ? monthSel.value : '2026-11';
+      const selectedYm = (monthSel && monthSel.value) ? monthSel.value : getTodayIso().slice(0, 7);
       const q = document.getElementById('inv-search').value.trim().toLowerCase();
 
       const tanks = displayTanks.filter(t => {
@@ -5690,7 +5702,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         return;
       }
 
-      const todayIso = new Date().toISOString().slice(0, 10);
+      const todayIso = getTodayIso();
 
       container.innerHTML = tanks.map(t => {
         const speciesSum = getTankSpeciesSummary(t.tank_id);
@@ -9550,7 +9562,7 @@ const THAI_SHORT_MONTHS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','�
         const wrap = document.getElementById('wrap-warranty-date');
         wrap.classList.toggle('hidden', !e.target.checked);
         if (e.target.checked && !document.getElementById('intake-warranty-until').value) {
-          const base = document.getElementById('rec-date').value || '2026-11-25';
+          const base = document.getElementById('rec-date').value || getTodayIso();
           const dt = new Date(base + 'T00:00:00');
           dt.setDate(dt.getDate() + 7);
           document.getElementById('intake-warranty-until').value = dt.toISOString().slice(0, 10);
