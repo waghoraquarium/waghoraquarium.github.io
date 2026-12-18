@@ -1263,6 +1263,7 @@
           <button type="button" data-mode="move" class="log-mode-btn chip-btn">รับเข้า / เพาะใหม่ / ออก</button>
           <button type="button" data-mode="transfer" class="log-mode-btn chip-btn">ย้าย / ส่งจัดแสดง (AquaLog)</button>
           <button type="button" data-mode="promote" class="log-mode-btn chip-btn">เลื่อนขั้นพ่อแม่พันธุ์</button>
+          <button type="button" data-mode="wanpen-breeding" class="log-mode-btn chip-btn border-teal-500 text-teal-800 bg-teal-50">ข้อมูลเพาะเลี้ยง (วันเพ็ญ)</button>
           <button type="button" data-mode="shared-tank" class="log-mode-btn chip-btn border-sky-400 text-sky-800 bg-sky-50">หน้ากลาง (ตู้ปลาธรรมชาติ)</button>
         </div>
         <div class="log-mode-group" data-mode-group="feed-plankton" role="group" aria-label="อาหารและแพลงก์ตอน">
@@ -1871,6 +1872,117 @@
         </div>
         <div id="nat-report-preview" class="memo-paper shadow-sm"></div>
       </div>
+      <!-- MODE 12: WANPEN BREEDING DETAILS (CLOWNFISH SIZES, DAMSEL/DOMINO, CUTTLEFISH BROODSTOCK & PHOTOS) -->
+      <form id="form-wanpen-breeding" class="log-form hidden space-y-4">
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-heading font-bold text-base text-teal-900">ข้อมูลเพาะเลี้ยงสัตว์น้ำสวยงามน้ำเค็ม (งานวันเพ็ญ)</h2>
+              <p class="text-xs text-slate-500">กรอกข้อมูลเสริมรายเดือนสำหรับปลาการ์ตูน, ปลาม้าลาย–ปลาโดมิโน่ และพ่อแม่พันธุ์หมึกกระดอง</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <label for="wp-month" class="text-xs font-semibold text-slate-600">เดือน:</label>
+              <select id="wp-month" class="rounded-xl border border-slate-300 px-3 py-2 bg-white text-base min-h-[44px]"></select>
+              <span id="wp-saved-badge" class="hidden text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">บันทึกแล้ว</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. CLOWNFISH JUVENILE SIZES -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
+            <h3 class="font-heading font-bold text-sm text-slate-800">1. การเพาะเลี้ยงปลาการ์ตูน — ขนาดลูกปลาแต่ละรุ่น (ซม.)</h3>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" id="btn-wp-fill-clown-lots" class="tap-target min-h-[44px] px-3 py-1.5 rounded-xl bg-sky-50 border border-sky-300 text-sky-800 text-xs font-bold hover:bg-sky-100">ดึงล็อตลูกปลาจากสต๊อก</button>
+              <button type="button" id="btn-wp-add-clown-row" class="tap-target min-h-[44px] px-3 py-1.5 rounded-xl bg-teal-50 border border-teal-300 text-teal-800 text-xs font-bold hover:bg-teal-100">+ เพิ่มรุ่นลูกปลา</button>
+            </div>
+          </div>
+          <div id="wp-clown-size-list" class="space-y-2"></div>
+          <div>
+            <label for="wp-clown-note" class="block text-xs font-semibold text-slate-600 mb-1">หมายเหตุเพิ่มเติม (ปลาการ์ตูน)</label>
+            <textarea id="wp-clown-note" rows="2" placeholder="ระบุรายละเอียดเพิ่มเติมของพ่อแม่พันธุ์หรือลูกปลาการ์ตูนในเดือนนี้ (ถ้ามี)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-base"></textarea>
+          </div>
+        </div>
+
+        <!-- 2. DAMSELFISH & DOMINO -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3">
+          <h3 class="font-heading font-bold text-sm text-slate-800 border-b border-slate-100 pb-2">2. การเพาะเลี้ยงปลาม้าลาย &amp; ปลาโดมิโน่</h3>
+          <div>
+            <label for="wp-domino-note" class="block text-xs font-semibold text-slate-600 mb-1">สถานะ/หมายเหตุพ่อแม่พันธุ์ปลาโดมิโน่</label>
+            <textarea id="wp-domino-note" rows="2" placeholder="เช่น พ่อแม่พันธุ์ปลาโดมิโน่ ยังไม่มีความพร้อมในการผสมพันธุ์วางไข่ ซึ่งอยู่ระหว่างการขุนเลี้ยง" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-base"></textarea>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="wp-damsel-spawns" class="block text-xs font-semibold text-slate-600 mb-1">จำนวนครั้งที่ปลาม้าลายวางไข่ (ครั้ง)</label>
+              <input id="wp-damsel-spawns" type="number" min="0" step="1" placeholder="เช่น 2" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-base min-h-[44px]" />
+            </div>
+            <div>
+              <label for="wp-damsel-days" class="block text-xs font-semibold text-slate-600 mb-1">นำไปฟักและอนุบาลได้ (วัน)</label>
+              <input id="wp-damsel-days" type="number" min="0" step="1" placeholder="เช่น 4" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-base min-h-[44px]" />
+            </div>
+          </div>
+          <div>
+            <label for="wp-damsel-note" class="block text-xs font-semibold text-slate-600 mb-1">ผลลัพธ์ / หมายเหตุการอนุบาลลูกปลาม้าลาย</label>
+            <textarea id="wp-damsel-note" rows="2" placeholder="เช่น ไม่พบอัตราการรอด คาดว่าอาหารที่ให้อาจมีขนาดที่ไม่เหมาะสมกับลูกปลาแรกฟัก และจะทำการศึกษาหาอาหารที่เหมาะสมต่อไป" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-base"></textarea>
+          </div>
+          <div class="pt-2 border-t border-slate-100 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold text-slate-700">ภาพประกอบบ่อเลี้ยงปลาม้าลาย / ปลาโดมิโน่</span>
+              <label class="tap-target min-h-[44px] cursor-pointer px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs font-bold flex items-center gap-1.5 hover:bg-emerald-100">
+                <i data-lucide="image-plus" class="w-4 h-4" aria-hidden="true"></i> เพิ่มรูปปลาม้าลาย/โดมิโน่
+                <input id="wp-damsel-photo-input" type="file" accept="image/*" multiple class="hidden" />
+              </label>
+            </div>
+            <div id="wp-damsel-photo-list" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+          </div>
+        </div>
+
+        <!-- 3. CUTTLEFISH BROODSTOCK (SEX BREAKDOWN) & PHOTOS -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3">
+          <h3 class="font-heading font-bold text-sm text-slate-800 border-b border-slate-100 pb-2">3. การเพาะเลี้ยงหมึก — พ่อแม่พันธุ์แยกเพศ &amp; ภาพประกอบ</h3>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+            <div>
+              <label for="wp-cuttle-total" class="block text-xs font-semibold text-slate-600 mb-1">พ่อแม่พันธุ์รวม (ตัว)</label>
+              <input id="wp-cuttle-total" type="number" min="0" step="1" placeholder="เช่น 3" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-base min-h-[44px]" />
+            </div>
+            <div>
+              <label for="wp-cuttle-male" class="block text-xs font-semibold text-slate-600 mb-1">ตัวผู้ (ตัว)</label>
+              <input id="wp-cuttle-male" type="number" min="0" step="1" placeholder="เช่น 1" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-base min-h-[44px]" />
+            </div>
+            <div>
+              <label for="wp-cuttle-female" class="block text-xs font-semibold text-slate-600 mb-1">ตัวเมีย (ตัว)</label>
+              <input id="wp-cuttle-female" type="number" min="0" step="1" placeholder="เช่น 1" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-base min-h-[44px]" />
+            </div>
+            <div>
+              <label for="wp-cuttle-dead" class="block text-xs font-semibold text-rose-700 mb-1">ตาย (ตัว)</label>
+              <input id="wp-cuttle-dead" type="number" min="0" step="1" placeholder="0" class="w-full rounded-xl border border-rose-200 px-3 py-2 text-base min-h-[44px]" />
+            </div>
+            <div>
+              <label for="wp-cuttle-rem" class="block text-xs font-semibold text-teal-800 mb-1">คงเหลือ (ตัว)</label>
+              <input id="wp-cuttle-rem" type="number" min="0" step="1" placeholder="เช่น 2" class="w-full rounded-xl border border-teal-300 bg-teal-50/40 px-3 py-2 text-base min-h-[44px] font-bold" />
+            </div>
+          </div>
+          <div>
+            <label for="wp-cuttle-note" class="block text-xs font-semibold text-slate-600 mb-1">หมายเหตุเพิ่มเติม (หมึก)</label>
+            <textarea id="wp-cuttle-note" rows="2" placeholder="ระบุรายละเอียดเพิ่มเติมเกี่ยวกับพ่อแม่พันธุ์หรือลูกหมึกในเดือนนี้ (ถ้ามี)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-base"></textarea>
+          </div>
+          <div class="pt-2 border-t border-slate-100 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold text-slate-700">ภาพประกอบการเพาะเลี้ยงหมึก</span>
+              <label class="tap-target min-h-[44px] cursor-pointer px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs font-bold flex items-center gap-1.5 hover:bg-emerald-100">
+                <i data-lucide="image-plus" class="w-4 h-4" aria-hidden="true"></i> เพิ่มรูปหมึก
+                <input id="wp-cuttle-photo-input" type="file" accept="image/*" multiple class="hidden" />
+              </label>
+            </div>
+            <div id="wp-cuttle-photo-list" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+          </div>
+        </div>
+
+        <button id="btn-save-wanpen-monthly" type="submit" class="tap-target w-full min-h-[48px] py-3 rounded-2xl bg-teal-700 hover:bg-teal-800 text-white font-heading font-bold text-base shadow-sm flex items-center justify-center gap-2">
+          <i data-lucide="save" class="w-5 h-5" aria-hidden="true"></i> บันทึกข้อมูลเพาะเลี้ยง (วันเพ็ญ) ประจำเดือน
+        </button>
+      </form>
+
     </section>
 
     <!-- ==================== TAB 2: TRANSFERS & CROSS-APP ==================== -->
@@ -2308,12 +2420,12 @@
   ];
 
   const SCOPE_MODES = {
-    wanpen: ['death', 'move', 'transfer', 'promote', 'plankton-issue'],
+    wanpen: ['death', 'move', 'transfer', 'promote', 'wanpen-breeding', 'plankton-issue'],
     techin: ['death', 'move', 'transfer', 'promote', 'mass-algae', 'plankton-issue'],
     nattaphon: ['feed', 'death', 'move', 'transfer', 'plankton-issue'],
     kanittha: ['plankton-daily', 'plankton-issue'],
     shared: ['shared-tank'],
-    all: ['death', 'move', 'transfer', 'promote', 'feed', 'nattaphon-report', 'mass-algae', 'techin-report', 'plankton-daily', 'plankton-issue', 'plankton-report']
+    all: ['death', 'move', 'transfer', 'promote', 'wanpen-breeding', 'feed', 'nattaphon-report', 'mass-algae', 'techin-report', 'plankton-daily', 'plankton-issue', 'plankton-report']
   };
 
   const SCOPE_NAMES = {
@@ -2401,6 +2513,7 @@
       {species_id:'SPB001',species_name_th:'ปลานกแก้วบลูไทเกอร์(เผือก)',water_type:'น้ำจืด',reference_price:0},
       {species_id:'SPB002',species_name_th:'ปลาการ์ตูนอานม้า',water_type:'น้ำเค็ม',reference_price:350},
       {species_id:'SPB003',species_name_th:'ปลาการ์ตูนแก้มหนาม',water_type:'น้ำเค็ม',reference_price:400},
+    {species_id:'SPB011',species_name_th:'ปลาการ์ตูนลายปล้องธรรมดา',water_type:'น้ำเค็ม',reference_price:0},
       {species_id:'SPB004',species_name_th:'ปลากุเลา',water_type:'น้ำเค็ม',reference_price:0},
       {species_id:'SPB005',species_name_th:'ปลาม้าลาย',water_type:'น้ำเค็ม',reference_price:150},
       {species_id:'SPB006',species_name_th:'ปลาล่องลมจุด',water_type:'น้ำเค็ม',reference_price:0},
@@ -2600,7 +2713,7 @@
     } catch (e) { return {}; }
   }
 
-  const STATE_CACHE_KEYS = ['tanks','exhibit_tanks','species','staff','lots','movements','mortality','live_feed','snapshots','plankton_lab','plankton_issues','mass_algae'];
+  const STATE_CACHE_KEYS = ['tanks','exhibit_tanks','species','staff','lots','movements','mortality','live_feed','snapshots','plankton_lab','plankton_issues','mass_algae','wanpen_monthly'];
 
   function snapshotStateSlices() {
     const snap = {};
@@ -3246,7 +3359,8 @@
       'report-techin-month': '2026-11',
       'nat-report-month': '2026-11',
       'report-nat-month': '2026-11',
-      'alg-month': '2026-11'
+      'alg-month': '2026-11',
+      'wp-month': todayIso().slice(0, 7)
     };
     const currentYm = todayIso().slice(0, 7);
     const stockSel = document.getElementById('stock-month');
@@ -3315,7 +3429,7 @@
       f.classList.toggle('hidden', f.id !== 'form-' + targetFormMode);
     });
 
-    const hideDate = ['plankton-issue', 'plankton-report', 'techin-report', 'nattaphon-report'].includes(activeLogMode);
+    const hideDate = ['wanpen-breeding', 'plankton-issue', 'plankton-report', 'techin-report', 'nattaphon-report'].includes(activeLogMode);
     document.getElementById('shared-be-date-wrap').classList.toggle('hidden', hideDate);
   }
 
@@ -5630,6 +5744,171 @@
     showToast('สร้างไฟล์รายงานปลาฉลามกบและอาร์ทีเมีย (.docx) เรียบร้อยแล้ว');
   }
 
+
+  /* ======================== WANPEN MONTHLY BREEDING DETAILS ======================== */
+  const WP_CLOWN_SPECIES = [
+    'ปลาการ์ตูนอินเดียนท้องเหลือง',
+    'ปลาการ์ตูนส้มขาว',
+    'ปลาการ์ตูนอานม้า',
+    'ปลาการ์ตูนแก้มหนาม',
+    'ปลาการ์ตูนลายปล้องธรรมดา',
+    'ปลาการ์ตูนมะเขือเทศ'
+  ];
+  let wpClownRows = [];
+  let wpLoadedYm = '';
+
+  function getWpPhotoKey(ym, group) {
+    return `aquabreed_wp_photos_${ym}_${group}`;
+  }
+  function loadWpPhotos(ym, group) {
+    try {
+      const raw = localStorage.getItem(getWpPhotoKey(ym, group));
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (_) { return []; }
+  }
+  function saveWpPhotos(ym, group, arr) {
+    try {
+      localStorage.setItem(getWpPhotoKey(ym, group), JSON.stringify(arr));
+    } catch (err) {
+      console.error('saveWpPhotos error:', err);
+      showToast('พื้นที่เก็บรูปเต็ม กรุณาลบรูปเก่าบางส่วนออกก่อน', true);
+    }
+  }
+  function renderWpPhotoList(ym, group, wrapId) {
+    const wrap = document.getElementById(wrapId);
+    if (!wrap) return;
+    const list = loadWpPhotos(ym, group);
+    if (!list.length) {
+      wrap.innerHTML = '<div class="col-span-full text-xs text-slate-400 italic">ยังไม่ได้แนบรูปภาพ</div>';
+      return;
+    }
+    wrap.innerHTML = list.map((ph, idx) => `
+      <div class="border border-slate-200 rounded-xl p-1.5 bg-slate-50 space-y-1">
+        <img src="${esc(ph.dataUrl)}" alt="ภาพ ${idx + 1}" class="w-full h-24 object-cover rounded-lg border border-slate-200" />
+        <input type="text" data-wp-photo-group="${esc(group)}" data-wp-photo-cap="${esc(ph.id)}" value="${esc(ph.caption || '')}" placeholder="คำอธิบายภาพ..." class="wp-photo-cap w-full rounded-lg border border-slate-300 px-2 py-1 text-xs bg-white" />
+        <button type="button" data-wp-photo-group="${esc(group)}" data-wp-photo-del="${esc(ph.id)}" class="wp-photo-del w-full min-h-[36px] py-1 rounded-lg bg-rose-50 text-rose-700 text-xs font-bold">ลบ</button>
+      </div>
+    `).join('');
+  }
+  function compressWpImage(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('อ่านไฟล์รูปไม่สำเร็จ'));
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onerror = () => reject(new Error('ไม่สามารถประมวลผลรูปภาพได้'));
+        img.onload = () => {
+          const maxSide = 1000;
+          let w = img.width, h = img.height;
+          if (w > maxSide || h > maxSide) {
+            if (w >= h) { h = Math.round(h * maxSide / w); w = maxSide; }
+            else { w = Math.round(w * maxSide / h); h = maxSide; }
+          }
+          const c = document.createElement('canvas');
+          c.width = w; c.height = h;
+          c.getContext('2d').drawImage(img, 0, 0, w, h);
+          resolve(c.toDataURL('image/jpeg', 0.78));
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function renderWpClownRows() {
+    const wrap = document.getElementById('wp-clown-size-list');
+    if (!wrap) return;
+    if (!wpClownRows.length) {
+      wrap.innerHTML = '<div class="text-xs text-slate-400 italic py-2">ยังไม่มีรายการรุ่นลูกปลาการ์ตูน กด "+ เพิ่มรุ่นลูกปลา" หรือ "ดึงล็อตลูกปลาจากสต๊อก"</div>';
+      return;
+    }
+    wrap.innerHTML = wpClownRows.map((row, idx) => `
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center bg-slate-50 border border-slate-200 rounded-xl p-2.5" data-wp-clown-idx="${idx}">
+        <div class="sm:col-span-4">
+          <label class="block text-[11px] font-semibold text-slate-500 mb-0.5">ชนิดปลาการ์ตูน</label>
+          <select class="wp-clown-sp w-full rounded-lg border border-slate-300 px-2.5 py-2 bg-white text-base min-h-[44px]">
+            ${WP_CLOWN_SPECIES.map(sp => `<option value="${esc(sp)}" ${row.species_name === sp ? 'selected' : ''}>${esc(sp)}</option>`).join('')}
+          </select>
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-[11px] font-semibold text-slate-500 mb-0.5">จำนวน (ตัว)</label>
+          <input type="number" min="0" step="1" class="wp-clown-qty w-full rounded-lg border border-slate-300 px-2.5 py-2 bg-white text-base min-h-[44px]" value="${esc(row.qty ?? '')}" placeholder="เช่น 20" />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-[11px] font-semibold text-slate-500 mb-0.5">ขนาด (ซม.)</label>
+          <input type="number" min="0" step="0.1" class="wp-clown-size w-full rounded-lg border border-slate-300 px-2.5 py-2 bg-white text-base min-h-[44px]" value="${esc(row.size_cm ?? '')}" placeholder="เช่น 2.5" />
+        </div>
+        <div class="sm:col-span-3">
+          <label class="block text-[11px] font-semibold text-slate-500 mb-0.5">หมายเหตุรุ่น</label>
+          <input type="text" class="wp-clown-note w-full rounded-lg border border-slate-300 px-2.5 py-2 bg-white text-base min-h-[44px]" value="${esc(row.note || '')}" placeholder="เช่น รุ่น ต.ค. / ตู้ JUV2" />
+        </div>
+        <div class="sm:col-span-1 flex justify-end pt-3 sm:pt-4">
+          <button type="button" class="wp-clown-del tap-target min-h-[44px] px-3 py-1.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold hover:bg-rose-100">ลบ</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function syncWpClownRowsFromDom() {
+    const wrap = document.getElementById('wp-clown-size-list');
+    if (!wrap) return;
+    const cards = wrap.querySelectorAll('[data-wp-clown-idx]');
+    const next = [];
+    cards.forEach(card => {
+      const sp = card.querySelector('.wp-clown-sp')?.value || WP_CLOWN_SPECIES[0];
+      const qtyRaw = card.querySelector('.wp-clown-qty')?.value ?? '';
+      const sizeRaw = card.querySelector('.wp-clown-size')?.value ?? '';
+      const note = (card.querySelector('.wp-clown-note')?.value || '').trim();
+      next.push({
+        species_name: sp,
+        qty: qtyRaw === '' ? '' : Number(qtyRaw),
+        size_cm: sizeRaw === '' ? '' : Number(sizeRaw),
+        note
+      });
+    });
+    wpClownRows = next;
+  }
+
+  function renderWanpenBreedingForm(forceReload = false) {
+    const sel = document.getElementById('wp-month');
+    if (!sel || !sel.value) return;
+    const ym = sel.value;
+    if (!forceReload && wpLoadedYm === ym) {
+      renderWpPhotoList(ym, 'damsel', 'wp-damsel-photo-list');
+      renderWpPhotoList(ym, 'cuttle', 'wp-cuttle-photo-list');
+      return;
+    }
+    wpLoadedYm = ym;
+    const rec = (state.wanpen_monthly || []).find(w => w.period_ym === ym) || null;
+    const badge = document.getElementById('wp-saved-badge');
+    if (badge) badge.classList.toggle('hidden', !rec);
+
+    wpClownRows = [];
+    if (rec && rec.clownfish_sizes_json) {
+      try {
+        const parsed = JSON.parse(rec.clownfish_sizes_json);
+        if (Array.isArray(parsed)) wpClownRows = parsed;
+      } catch (_) {}
+    }
+    renderWpClownRows();
+
+    const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = (v === undefined || v === null) ? '' : v; };
+    setVal('wp-clown-note', rec ? rec.clownfish_note : '');
+    setVal('wp-domino-note', rec ? rec.domino_note : '');
+    setVal('wp-damsel-spawns', rec ? rec.damsel_spawn_count : '');
+    setVal('wp-damsel-days', rec ? rec.damsel_nursery_days : '');
+    setVal('wp-damsel-note', rec ? rec.damsel_note : '');
+    setVal('wp-cuttle-total', rec ? rec.cuttle_brood_total : '');
+    setVal('wp-cuttle-male', rec ? rec.cuttle_brood_male : '');
+    setVal('wp-cuttle-female', rec ? rec.cuttle_brood_female : '');
+    setVal('wp-cuttle-dead', rec ? rec.cuttle_brood_dead : '');
+    setVal('wp-cuttle-rem', rec ? rec.cuttle_brood_rem : '');
+
+    renderWpPhotoList(ym, 'damsel', 'wp-damsel-photo-list');
+    renderWpPhotoList(ym, 'cuttle', 'wp-cuttle-photo-list');
+  }
+
   function renderAll() {
     populateMonthSelectors();
     renderWorkspaceUI();
@@ -5643,6 +5922,7 @@
     renderPlanktonReport();
     renderTechinReport();
     renderNattaphonReport();
+    renderWanpenBreedingForm();
     renderTransfers();
     renderStock();
     renderHistory();
@@ -6993,6 +7273,166 @@
     const badge = document.getElementById('alg-total-badge');
     if (badge) badge.textContent = `ผลผลิตรวม: ${fmtDec(Number(document.getElementById('alg-vol').value || 0))} ลิตร`;
   });
+
+  // --- Wanpen Monthly Breeding Form Events ---
+  document.getElementById('wp-month')?.addEventListener('change', () => renderWanpenBreedingForm(true));
+
+  document.getElementById('btn-wp-add-clown-row')?.addEventListener('click', () => {
+    syncWpClownRowsFromDom();
+    wpClownRows.push({ species_name: WP_CLOWN_SPECIES[0], qty: '', size_cm: '', note: '' });
+    renderWpClownRows();
+  });
+
+  document.getElementById('btn-wp-fill-clown-lots')?.addEventListener('click', () => {
+    syncWpClownRowsFromDom();
+    const clownJuvLots = (state.lots || []).filter(l =>
+      Number(l.qty_remaining) > 0 &&
+      l.life_stage !== 'พ่อแม่พันธุ์' &&
+      String(l.species_name_snapshot || '').includes('ปลาการ์ตูน')
+    );
+    if (!clownJuvLots.length) {
+      return showToast('ไม่พบล็อตลูกปลาการ์ตูนคงเหลือในสต๊อกขณะนี้', true);
+    }
+    clownJuvLots.forEach(l => {
+      wpClownRows.push({
+        species_name: l.species_name_snapshot,
+        qty: Number(l.qty_remaining),
+        size_cm: '',
+        note: l.tank_id ? `${tankDisplayNameOnly(l.tank_id)}` : ''
+      });
+    });
+    renderWpClownRows();
+    showToast(`ดึงล็อตลูกปลาการ์ตูนมาแล้ว ${clownJuvLots.length} รุ่น กรุณากรอกขนาด (ซม.)`);
+  });
+
+  document.getElementById('wp-clown-size-list')?.addEventListener('click', (e) => {
+    const delBtn = e.target.closest('.wp-clown-del');
+    if (!delBtn) return;
+    syncWpClownRowsFromDom();
+    const card = delBtn.closest('[data-wp-clown-idx]');
+    const idx = Number(card?.dataset.wpClownIdx);
+    if (!isNaN(idx)) {
+      wpClownRows.splice(idx, 1);
+      renderWpClownRows();
+    }
+  });
+
+  // Auto-calc cuttlefish remaining = (male + female) - dead when user edits male/female/dead
+  ['wp-cuttle-male', 'wp-cuttle-female', 'wp-cuttle-dead'].forEach(id => {
+    document.getElementById(id)?.addEventListener('input', () => {
+      const m = document.getElementById('wp-cuttle-male')?.value;
+      const f = document.getElementById('wp-cuttle-female')?.value;
+      const d = document.getElementById('wp-cuttle-dead')?.value;
+      if (m === '' && f === '') return;
+      const remEl = document.getElementById('wp-cuttle-rem');
+      if (remEl) remEl.value = Math.max(0, (Number(m || 0) + Number(f || 0)) - Number(d || 0));
+    });
+  });
+
+  // Photo uploads for Wanpen Damsel & Cuttlefish
+  [['wp-damsel-photo-input', 'damsel', 'wp-damsel-photo-list', 'บ่อเลี้ยงพ่อแม่พันธุ์ปลาม้าลายและปลาโดมิโน่'],
+   ['wp-cuttle-photo-input', 'cuttle', 'wp-cuttle-photo-list', 'หมึกกระดองก้นไหม้']].forEach(([inpId, grp, listId, defaultCap]) => {
+    document.getElementById(inpId)?.addEventListener('change', async (e) => {
+      const ym = document.getElementById('wp-month')?.value || todayIso().slice(0, 7);
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      const arr = loadWpPhotos(ym, grp);
+      for (const file of files) {
+        try {
+          const dataUrl = await compressWpImage(file);
+          arr.push({ id: 'wp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), dataUrl, caption: defaultCap });
+        } catch (err) {
+          console.error(err);
+          showToast(err.message, true);
+        }
+      }
+      saveWpPhotos(ym, grp, arr);
+      renderWpPhotoList(ym, grp, listId);
+      e.target.value = '';
+    });
+  });
+
+  ['wp-damsel-photo-list', 'wp-cuttle-photo-list'].forEach(listId => {
+    const el = document.getElementById(listId);
+    if (!el) return;
+    el.addEventListener('input', (e) => {
+      const inp = e.target.closest('.wp-photo-cap');
+      if (!inp) return;
+      const ym = document.getElementById('wp-month')?.value || todayIso().slice(0, 7);
+      const grp = inp.dataset.wpPhotoGroup;
+      const arr = loadWpPhotos(ym, grp);
+      const ph = arr.find(x => x.id === inp.dataset.wpPhotoCap);
+      if (ph) { ph.caption = inp.value; saveWpPhotos(ym, grp, arr); }
+    });
+    el.addEventListener('click', (e) => {
+      const del = e.target.closest('.wp-photo-del');
+      if (!del) return;
+      const ym = document.getElementById('wp-month')?.value || todayIso().slice(0, 7);
+      const grp = del.dataset.wpPhotoGroup;
+      const arr = loadWpPhotos(ym, grp).filter(x => x.id !== del.dataset.wpPhotoDel);
+      saveWpPhotos(ym, grp, arr);
+      renderWpPhotoList(ym, grp, listId);
+    });
+  });
+
+  document.getElementById('form-wanpen-breeding')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('btn-save-wanpen-monthly');
+    const ym = document.getElementById('wp-month')?.value || todayIso().slice(0, 7);
+    if (ym > todayIso().slice(0, 7)) {
+      return showToast('ไม่สามารถบันทึกข้อมูลเดือนล่วงหน้าในอนาคตได้', true);
+    }
+    syncWpClownRowsFromDom();
+    const numOrEmpty = (id) => {
+      const v = document.getElementById(id)?.value;
+      return (v === '' || v === undefined || v === null) ? '' : Number(v);
+    };
+    const payload = {
+      period_ym: ym,
+      clownfish_sizes: wpClownRows,
+      clownfish_sizes_json: JSON.stringify(wpClownRows),
+      clownfish_note: (document.getElementById('wp-clown-note')?.value || '').trim(),
+      domino_note: (document.getElementById('wp-domino-note')?.value || '').trim(),
+      damsel_spawn_count: numOrEmpty('wp-damsel-spawns'),
+      damsel_nursery_days: numOrEmpty('wp-damsel-days'),
+      damsel_note: (document.getElementById('wp-damsel-note')?.value || '').trim(),
+      cuttle_brood_total: numOrEmpty('wp-cuttle-total'),
+      cuttle_brood_male: numOrEmpty('wp-cuttle-male'),
+      cuttle_brood_female: numOrEmpty('wp-cuttle-female'),
+      cuttle_brood_dead: numOrEmpty('wp-cuttle-dead'),
+      cuttle_brood_rem: numOrEmpty('wp-cuttle-rem'),
+      cuttle_note: (document.getElementById('wp-cuttle-note')?.value || '').trim()
+    };
+    btn.disabled = true;
+    try {
+      await runOptimisticMutation({
+        action: 'saveWanpenMonthly',
+        payload,
+        applyOptimistic: () => {
+          state.wanpen_monthly = state.wanpen_monthly || [];
+          const idx = state.wanpen_monthly.findIndex(w => w.period_ym === ym);
+          const localRec = Object.assign({}, payload, { updated_at: todayIso(), updated_by: actorId() });
+          if (idx >= 0) state.wanpen_monthly[idx] = localRec;
+          else state.wanpen_monthly.push(localRec);
+        },
+        onServerSuccess: (res) => {
+          state.wanpen_monthly = state.wanpen_monthly || [];
+          const saved = (res && res.row) ? res.row : Object.assign({}, payload, { updated_at: todayIso(), updated_by: actorId() });
+          const idx = state.wanpen_monthly.findIndex(w => w.period_ym === ym);
+          if (idx >= 0) state.wanpen_monthly[idx] = saved;
+          else state.wanpen_monthly.push(saved);
+          renderWanpenBreedingForm(true);
+        },
+        okMsg: `บันทึกข้อมูลเพาะเลี้ยง (วันเพ็ญ) เดือน ${fmtThaiMonthYear(ym)} เรียบร้อยแล้ว`
+      });
+    } catch (err) {
+      console.error(err);
+      showToast(err.message || 'บันทึกไม่สำเร็จ', true);
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
   document.getElementById('techin-report-month').addEventListener('change', renderTechinReport);
   document.getElementById('report-techin-month').addEventListener('change', renderTechinReport);
   const debouncedRenderTechinReport = debounce(renderTechinReport, 250);
