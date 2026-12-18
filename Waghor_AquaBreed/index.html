@@ -72,8 +72,8 @@ html[data-theme="dark"] {
 }
 
 html[data-waghor-app="aqualog"][data-theme="dark"] {
-  --wsu-accent: #0284C7;
-  --wsu-accent-hover: #0369A1;
+  --wsu-accent: #0369A1;
+  --wsu-accent-hover: #075985;
   --wsu-accent-soft: #0C2D48;
   --wsu-accent-fg: #FFFFFF;
 }
@@ -84,8 +84,8 @@ html[data-waghor-app="aquabreed"][data-theme="dark"] {
   --wsu-surface-alt: #14362C;
   --wsu-surface-glass: rgba(13, 38, 31, 0.94);
   --wsu-border: #225445;
-  --wsu-accent: #059669;
-  --wsu-accent-hover: #047857;
+  --wsu-accent: #047857;
+  --wsu-accent-hover: #065F46;
   --wsu-accent-soft: #0C3A2B;
   --wsu-accent-fg: #FFFFFF;
 }
@@ -133,9 +133,9 @@ html[data-waghor-app="aquabreed"] .wsu-ctrl-group {
 }
 
 .wsu-font-btn {
-  min-width: 36px;
-  min-height: 38px;
-  padding: 0 7px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 8px;
   border-radius: 10px;
   border: none;
   background: transparent;
@@ -243,7 +243,7 @@ html[data-waghor-app="aquabreed"] .wsu-font-btn:hover {
 }
 
 .wsu-bottom-btn span.wsu-nav-lbl {
-  font-size: 12.5px !important;
+  font-size: 13px !important;
   font-weight: 700;
   line-height: 1.15;
   white-space: nowrap;
@@ -264,15 +264,15 @@ html[data-waghor-app="aquabreed"] .wsu-font-btn:hover {
 
 .wsu-bottom-badge {
   position: absolute;
-  top: 3px;
-  right: 6px;
-  min-width: 20px;
-  height: 20px;
+  top: 2px;
+  right: 4px;
+  min-width: 22px;
+  height: 22px;
   padding: 0 5px;
   border-radius: 9999px;
   background: #F59E0B;
   color: #0F172A;
-  font-size: 11px !important;
+  font-size: 13px !important;
   font-weight: 800;
   display: inline-flex;
   align-items: center;
@@ -484,8 +484,8 @@ html[data-theme="dark"] .wsu-date-bar.is-future {
 }
 
 .wsu-note-chip {
-  min-height: 38px;
-  padding: 4px 12px;
+  min-height: 44px;
+  padding: 8px 14px;
   border-radius: 9999px;
   border: 1px solid var(--wsu-border);
   background: var(--wsu-surface-alt);
@@ -493,11 +493,48 @@ html[data-theme="dark"] .wsu-date-bar.is-future {
   font-size: 13px !important;
   font-weight: 600;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: pan-x pan-y;
 }
 
 .wsu-note-chip:hover {
   border-color: var(--wsu-accent);
   color: var(--wsu-accent);
+}
+
+/* Compact Mobile KPI Strip (shared across AquaBreed & AquaLog) */
+html[data-waghor-app="aquabreed"] #kpi-strip.kpi-compact .grid > div {
+  padding: 0.55rem 0.75rem !important;
+  border-radius: 14px !important;
+  min-height: 48px;
+}
+html[data-waghor-app="aquabreed"] #kpi-strip.kpi-compact .kpi-val-ab {
+  font-size: 1.15rem !important;
+  line-height: 1.2 !important;
+  margin-top: 0.125rem !important;
+}
+html[data-waghor-app="aquabreed"] #kpi-strip.kpi-compact .kpi-badge-ab {
+  display: none !important;
+}
+@media (max-width: 639px) {
+  html[data-waghor-app="aquabreed"] #kpi-strip {
+    padding-top: 0.5rem !important;
+  }
+  html[data-waghor-app="aquabreed"] #kpi-strip .grid {
+    gap: 0.5rem !important;
+  }
+  html[data-waghor-app="aquabreed"] #kpi-strip .grid > div {
+    padding: 0.6rem 0.75rem !important;
+    border-radius: 16px !important;
+    min-height: 52px;
+  }
+  html[data-waghor-app="aquabreed"] #kpi-strip .kpi-val-ab {
+    font-size: 1.25rem !important;
+    line-height: 1.2 !important;
+    margin-top: 0.125rem !important;
+  }
 }
 
 /* ==================== 9. DARK MODE SURFACE HARMONY (AQUALOG) ==================== */
@@ -596,8 +633,8 @@ html[data-theme="dark"] .memo-paper * {
 }
 
 </style>
-  <link rel="stylesheet" href="../shared/ui/waghor_senior_ui.css?v=20261218u" />
-  <script src="../shared/ui/waghor_senior_ui.js?v=20261218u"></script>
+  <link rel="stylesheet" href="../shared/ui/waghor_senior_ui.css?v=20261218u2" />
+  <script src="../shared/ui/waghor_senior_ui.js?v=20261218u2"></script>
   <script id="wsu-inline-fallback-js">
 if (!window.WaghorSeniorUI) {
 /* ============================================================================
@@ -933,7 +970,7 @@ if (!window.WaghorSeniorUI) {
 })(window);
 }
   </script>
-  <script src="../shared/export/waghor_export.js?v=20261218u"></script>
+  <script src="../shared/export/waghor_export.js?v=20261218u2"></script>
   <link rel="stylesheet" href="../shared/splash/waghor_splash.css?v=20261216b" />
   <script src="../shared/splash/waghor_splash.js?v=20261216b"></script>
   <style>
@@ -3087,7 +3124,7 @@ if (!window.WaghorSeniorUI) {
           <i data-lucide="user-check" class="w-4 h-4 shrink-0 hidden sm:inline" aria-hidden="true"></i>
           <span id="header-staff-name" class="max-w-[70px] sm:max-w-[100px] truncate">-</span>
           <span id="header-role-badge" class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-amber-400 text-slate-950 hidden sm:inline-block" data-admin-badge="1">ผู้ดูแลระบบ</span>
-          <button id="btn-logout" type="button" aria-label="ออกจากระบบหรือเปลี่ยนผู้ใช้" title="ออกจากระบบ / เปลี่ยนผู้ใช้" class="min-h-[36px] px-2.5 py-1 rounded-xl text-[11px] font-bold transition" style="background: var(--bot-accent); color: var(--bot-accent-fg);">ออก</button>
+          <button id="btn-logout" type="button" aria-label="ออกจากระบบหรือเปลี่ยนผู้ใช้" title="ออกจากระบบ / เปลี่ยนผู้ใช้" class="min-h-[44px] px-3 py-1 rounded-xl text-xs font-bold transition" style="background: var(--bot-accent); color: var(--bot-accent-fg);">ออก</button>
         </div>
         <div id="waghor-user-badge"></div>
         <div id="wsu-font-controls" class="shrink-0"></div>
@@ -3139,27 +3176,27 @@ if (!window.WaghorSeniorUI) {
     </div>
   </section>
 
-  <!-- HERO KPI SUMMARY (Apple Botanical Glass) -->
-  <section id="kpi-strip" class="max-w-6xl mx-auto px-3 sm:px-5 pt-3.5 no-print">
+  <!-- HERO KPI SUMMARY (Apple Botanical Glass — Compact on mobile & Role-Relevant) -->
+  <section id="kpi-strip" class="max-w-6xl mx-auto px-3 sm:px-5 pt-3.5 no-print" aria-label="สรุปภาพรวมงานเพาะเลี้ยง">
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
-      <div class="rounded-[20px] p-3.5 sm:p-4 flex flex-col justify-between" style="background: var(--bot-surface); border: 1px solid var(--bot-border); box-shadow: var(--bot-shadow);">
-        <div class="text-xs font-semibold" style="color: var(--bot-muted);">คงเหลือรวม (ตัว)</div>
-        <div id="kpi-total" class="font-heading font-bold text-2xl sm:text-3xl mt-1" style="color: var(--bot-accent);">0</div>
+      <div id="kpi-card-1" class="rounded-[20px] p-3.5 sm:p-4 flex flex-col justify-between" style="background: var(--bot-surface); border: 1px solid var(--bot-border); box-shadow: var(--bot-shadow);">
+        <div id="kpi-lbl-1" class="text-xs font-semibold" style="color: var(--bot-muted);">คงเหลือรวม (ตัว)</div>
+        <div id="kpi-total" class="kpi-val-ab font-heading font-bold text-2xl sm:text-3xl mt-1" style="color: var(--bot-accent);">0</div>
       </div>
-      <div class="rounded-[20px] p-3.5 sm:p-4 flex flex-col justify-between" style="background: var(--bot-surface); border: 1px solid var(--bot-border); box-shadow: var(--bot-shadow);">
-        <div class="text-xs font-semibold" style="color: var(--bot-muted);">พ่อแม่พันธุ์</div>
-        <div id="kpi-brood" class="font-heading font-bold text-2xl sm:text-3xl mt-1 text-emerald-700">0</div>
+      <div id="kpi-card-2" class="rounded-[20px] p-3.5 sm:p-4 flex flex-col justify-between" style="background: var(--bot-surface); border: 1px solid var(--bot-border); box-shadow: var(--bot-shadow);">
+        <div id="kpi-lbl-2" class="text-xs font-semibold" style="color: var(--bot-muted);">พ่อแม่พันธุ์</div>
+        <div id="kpi-brood" class="kpi-val-ab font-heading font-bold text-2xl sm:text-3xl mt-1 text-emerald-700">0</div>
       </div>
-      <div class="rounded-[20px] p-3.5 sm:p-4 flex flex-col justify-between" style="background: var(--bot-surface); border: 1px solid var(--bot-border); box-shadow: var(--bot-shadow);">
-        <div class="text-xs font-semibold" style="color: var(--bot-muted);">ลูกพันธุ์</div>
-        <div id="kpi-juv" class="font-heading font-bold text-2xl sm:text-3xl mt-1 text-teal-700">0</div>
+      <div id="kpi-card-3" class="rounded-[20px] p-3.5 sm:p-4 flex flex-col justify-between" style="background: var(--bot-surface); border: 1px solid var(--bot-border); box-shadow: var(--bot-shadow);">
+        <div id="kpi-lbl-3" class="text-xs font-semibold" style="color: var(--bot-muted);">ลูกพันธุ์</div>
+        <div id="kpi-juv" class="kpi-val-ab font-heading font-bold text-2xl sm:text-3xl mt-1 text-teal-700">0</div>
       </div>
-      <div class="rounded-[20px] p-3.5 sm:p-4 flex flex-col justify-between" style="background: var(--bot-surface); border: 1px solid var(--bot-border); box-shadow: var(--bot-shadow);">
+      <div id="kpi-card-4" class="rounded-[20px] p-3.5 sm:p-4 flex flex-col justify-between" style="background: var(--bot-surface); border: 1px solid var(--bot-border); box-shadow: var(--bot-shadow);">
         <div class="flex items-center justify-between gap-1">
-          <span class="text-xs font-semibold" style="color: var(--bot-muted);">พร้อมจัดแสดง</span>
-          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full" style="background: var(--bot-badge-bg); color: var(--bot-badge-fg);">พร้อมแสดง</span>
+          <span id="kpi-lbl-4" class="text-xs font-semibold" style="color: var(--bot-muted);">พร้อมจัดแสดง</span>
+          <span id="kpi-badge-4" class="kpi-badge-ab text-[10px] font-bold px-2 py-0.5 rounded-full" style="background: var(--bot-badge-bg); color: var(--bot-badge-fg);">พร้อมแสดง</span>
         </div>
-        <div id="kpi-ready" class="font-heading font-bold text-2xl sm:text-3xl mt-1 text-emerald-600">0</div>
+        <div id="kpi-ready" class="kpi-val-ab font-heading font-bold text-2xl sm:text-3xl mt-1 text-emerald-600">0</div>
       </div>
     </div>
   </section>
@@ -3212,7 +3249,7 @@ if (!window.WaghorSeniorUI) {
         <div class="flex flex-wrap items-center gap-1.5">
           <div class="flex items-center gap-1.5" id="shared-be-date"></div>
           <button type="button" id="btn-shared-date-today" class="hidden px-2.5 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 border border-teal-300 text-teal-800 text-xs font-bold whitespace-nowrap">กลับเป็นวันนี้</button>
-          <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-emerald-200 bg-emerald-50/70 text-emerald-900 text-xs font-bold cursor-pointer min-h-[44px]" title="คงค่าตู้และวันที่เดิมไว้หลังบันทึกเสร็จ"><input id="ab-continuous-mode" type="checkbox" class="w-4 h-4 accent-emerald-700" checked /> บันทึกต่อเนื่อง</label>
+          <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-emerald-200 bg-emerald-50/70 text-emerald-900 text-xs font-bold cursor-pointer min-h-[44px]" title="คงค่าตู้และวันที่เดิมไว้หลังบันทึกเสร็จ"><input id="ab-continuous-mode" type="checkbox" role="switch" aria-checked="true" class="w-4 h-4 accent-emerald-700" checked /> บันทึกต่อเนื่อง (อยู่ตู้เดิม)</label>
         </div>
       </div>
 
@@ -4119,7 +4156,7 @@ if (!window.WaghorSeniorUI) {
       </div>
       <div id="stock-info-banner" class="rounded-xl bg-emerald-50/70 border border-emerald-200/80 px-3.5 py-2.5 text-xs text-emerald-900 flex items-center gap-2">
         <i data-lucide="info" class="w-4 h-4 shrink-0 text-emerald-700" aria-hidden="true"></i>
-        <span>แสดงเฉพาะ Lot ที่มีสัตว์น้ำคงเหลือ • กดปุ่มแก้ไขราคาได้ที่รายการ<b>พ่อแม่พันธุ์</b> (หากต้องการแก้ไขราคา Lot ที่หมดแล้ว กรุณาติดต่อแอดมิน)</span>
+        <span>แสดงเฉพาะล็อตที่มีสัตว์น้ำคงเหลือ • กดปุ่มแก้ไขราคาได้ที่รายการ<b>พ่อแม่พันธุ์</b> (หากต้องการแก้ไขราคาล็อตที่หมดแล้ว กรุณาติดต่อผู้ดูแลระบบ)</span>
       </div>
       <div id="stock-cards" class="grid grid-cols-1 lg:grid-cols-2 gap-3"></div>
     </section>
@@ -4135,7 +4172,7 @@ if (!window.WaghorSeniorUI) {
           <button type="button" data-hmode="algae" class="hist-mode chip-btn">สาหร่ายภาคสนาม</button>
         </div>
         <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
-          <input id="hist-search" type="search" aria-label="ค้นหาประวัติ" placeholder="ค้นหาชนิดสัตว์น้ำ ตู้ หรืออาการ..." class="flex-1 sm:w-56 rounded-xl border border-slate-300 px-3 py-2 bg-white min-h-[44px]" />
+          <input id="hist-search" type="search" aria-label="ค้นหาประวัติ" placeholder="ค้นหาชนิดสัตว์น้ำ ตู้ อาการ หรือหมายเหตุ..." class="flex-1 sm:w-56 rounded-xl border border-slate-300 px-3 py-2 bg-white min-h-[44px]" />
           <select id="hist-month" aria-label="เลือกเดือนประวัติรายวัน" class="rounded-xl border border-slate-300 px-3 py-2 bg-white min-h-[44px]"></select>
         </div>
       </div>
@@ -4161,8 +4198,11 @@ if (!window.WaghorSeniorUI) {
             <span id="report-lock-badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">ยังไม่ปิดยอด</span>
           </div>
           <div class="flex flex-wrap gap-2">
+            <button id="btn-ab-full-docx" type="button" class="tap-target px-4 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-sm font-heading font-bold flex items-center gap-1.5 shadow-sm">
+              <i data-lucide="files" class="w-4 h-4" aria-hidden="true"></i> ส่งออก Word ทั้งชุด (.docx แท้)
+            </button>
             <button id="btn-export-docx" type="button" class="tap-target px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-heading font-bold flex items-center gap-1.5 shadow-sm">
-              <i data-lucide="file-down" class="w-4 h-4" aria-hidden="true"></i> ส่งออก Word (.docx) A4 แนวตั้ง
+              <i data-lucide="file-down" class="w-4 h-4" aria-hidden="true"></i> ส่งออกบันทึกข้อความ (.docx)
             </button>
             <button id="btn-ab-export-xls" type="button" class="tap-target px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold flex items-center gap-1.5 shadow-sm">
               <i data-lucide="file-spreadsheet" class="w-4 h-4" aria-hidden="true"></i> ส่งออก Excel (.xls ครบชุด)
@@ -4361,7 +4401,7 @@ if (!window.WaghorSeniorUI) {
       <div class="space-y-3">
         <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 text-xs text-slate-700 flex items-center justify-between gap-2">
           <span>ผู้ใช้งานปัจจุบัน: <b id="set-current-user-label">-</b></span>
-          <span id="set-current-role-pill" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-200 text-slate-800">STAFF</span>
+          <span id="set-current-role-pill" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-200 text-slate-800">เจ้าหน้าที่</span>
         </div>
 
         <div class="border-t border-slate-100 pt-3">
@@ -4568,12 +4608,12 @@ if (!window.WaghorSeniorUI) {
 
   /* ======================== ROLE & ACCESS DEFINITIONS ======================== */
   const DEMO_USERS = [
-    { staffId:'STF011', fullName:'นางวันเพ็ญ ผ่องแผ้ว', position:'พนักงานราชการ ตำแหน่ง นักวิชาการประมง', role:'ADMIN', isAdmin:true, workScope:'wanpen', scopeLabel:'ปลาการ์ตูน & หมึกกระดอง (Admin)' },
-    { staffId:'STF012', fullName:'นายเตชินท์ สว่างแวว', position:'นักวิชาการประมง', role:'STAFF', isAdmin:false, workScope:'techin', scopeLabel:'ปลาน้ำจืด & สาหร่าย Mass' },
+    { staffId:'STF011', fullName:'นางวันเพ็ญ ผ่องแผ้ว', position:'พนักงานราชการ ตำแหน่ง นักวิชาการประมง', role:'ADMIN', isAdmin:true, workScope:'wanpen', scopeLabel:'ปลาการ์ตูน & หมึกกระดอง (ผู้ดูแลระบบ)' },
+    { staffId:'STF012', fullName:'นายเตชินท์ สว่างแวว', position:'นักวิชาการประมง', role:'STAFF', isAdmin:false, workScope:'techin', scopeLabel:'ปลาน้ำจืด & สาหร่ายภาคสนาม (เลี้ยงรวม)' },
     { staffId:'STF010', fullName:'นายณัฐพล ร่มแก้ว', position:'นักวิชาการศึกษา', role:'STAFF', isAdmin:false, workScope:'nattaphon', scopeLabel:'พ่อแม่ปลาฉลาม, อาร์ทีเมีย & ตู้ปลาธรรมชาติ' },
     { staffId:'STF013', fullName:'นางสาวกนิษฐา ลีธีระ', position:'นักวิชาการศึกษา', role:'STAFF', isAdmin:false, workScope:'kanittha', scopeLabel:'แพลงก์ตอนในแลป (Tetraselmis)' },
-    { staffId:'STF002', fullName:'นายนราธิป ลีธีระ', position:'นักวิชาการศึกษา', role:'ADMIN', isAdmin:true, workScope:'admin', scopeLabel:'ผู้ดูแลระบบ (Admin)' },
-    { staffId:'STF009', fullName:'นางสาวลัคนา ชำนาญกุล', position:'ครู', role:'ADMIN', isAdmin:true, workScope:'admin', scopeLabel:'ผู้ดูแลระบบ (Admin)' }
+    { staffId:'STF002', fullName:'นายนราธิป ลีธีระ', position:'นักวิชาการศึกษา', role:'ADMIN', isAdmin:true, workScope:'admin', scopeLabel:'ผู้ดูแลระบบ' },
+    { staffId:'STF009', fullName:'นางสาวลัคนา ชำนาญกุล', position:'ครู', role:'ADMIN', isAdmin:true, workScope:'admin', scopeLabel:'ผู้ดูแลระบบ' }
   ];
 
   const SCOPE_MODES = {
@@ -4591,7 +4631,7 @@ if (!window.WaghorSeniorUI) {
     nattaphon: 'ณัฐพล (ฉลาม/อาร์ทีเมีย/ตู้ธรรมชาติ)',
     kanittha: 'กนิษฐา (แพลงก์ตอนแลป)',
     shared: 'หน้ากลาง (ตู้ธรรมชาติ)',
-    all: 'ทุกงาน (Admin)'
+    all: 'ทุกงาน (ผู้ดูแลระบบ)'
   };
 
   function resolveUserAccess(raw) {
@@ -4602,12 +4642,12 @@ if (!window.WaghorSeniorUI) {
       return Object.assign({}, raw, { fullName, role });
     }
     let access;
-    if (fullName.includes('วันเพ็ญ')) access = { isAdmin: true, workScope: 'wanpen', scopeLabel: 'ปลาการ์ตูน & หมึกกระดอง (Admin)' };
-    else if (fullName.includes('นราธิป') || fullName.includes('ลัคนา')) access = { isAdmin: true, workScope: 'admin', scopeLabel: 'ผู้ดูแลระบบ (Admin)' };
-    else if (fullName.includes('เตชินท์')) access = { isAdmin: false, workScope: 'techin', scopeLabel: 'ปลาน้ำจืด & สาหร่าย Mass' };
+    if (fullName.includes('วันเพ็ญ')) access = { isAdmin: true, workScope: 'wanpen', scopeLabel: 'ปลาการ์ตูน & หมึกกระดอง (ผู้ดูแลระบบ)' };
+    else if (fullName.includes('นราธิป') || fullName.includes('ลัคนา')) access = { isAdmin: true, workScope: 'admin', scopeLabel: 'ผู้ดูแลระบบ' };
+    else if (fullName.includes('เตชินท์')) access = { isAdmin: false, workScope: 'techin', scopeLabel: 'ปลาน้ำจืด & สาหร่ายภาคสนาม (เลี้ยงรวม)' };
     else if (fullName.includes('ณัฐพล')) access = { isAdmin: false, workScope: 'nattaphon', scopeLabel: 'พ่อแม่ปลาฉลาม, อาร์ทีเมีย & ตู้ปลาธรรมชาติ' };
     else if (fullName.includes('กนิษฐา')) access = { isAdmin: false, workScope: 'kanittha', scopeLabel: 'แพลงก์ตอนในแลป (Tetraselmis)' };
-    else if (role === 'ADMIN') access = { isAdmin: true, workScope: 'admin', scopeLabel: 'ผู้ดูแลระบบ (Admin)' };
+    else if (role === 'ADMIN') access = { isAdmin: true, workScope: 'admin', scopeLabel: 'ผู้ดูแลระบบ' };
     else access = { isAdmin: false, workScope: 'shared', scopeLabel: 'หน้ากลาง (ตู้ปลาธรรมชาติ)' };
     return Object.assign({}, raw, access, { fullName, role });
   }
@@ -5280,7 +5320,7 @@ if (!window.WaghorSeniorUI) {
             <div class="text-[11px] text-slate-600 mt-0.5">${esc(u.scopeLabel)}</div>
           </div>
           <span class="px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${u.isAdmin ? 'bg-amber-100 text-amber-800' : 'bg-teal-100 text-teal-800'}">
-            ${u.isAdmin ? 'ADMIN' : 'STAFF'}
+            ${u.isAdmin ? 'ผู้ดูแลระบบ' : 'เจ้าหน้าที่'}
           </span>
         </button>
       `).join('');
@@ -5325,7 +5365,7 @@ if (!window.WaghorSeniorUI) {
 
     document.getElementById('set-current-user-label').textContent = currentUser.fullName;
     const pill = document.getElementById('set-current-role-pill');
-    pill.textContent = currentUser.isAdmin ? 'ADMIN' : 'STAFF';
+    pill.textContent = currentUser.isAdmin ? 'ผู้ดูแลระบบ' : 'เจ้าหน้าที่';
     pill.className = `px-2 py-0.5 rounded-full text-[11px] font-bold ${currentUser.isAdmin ? 'bg-amber-100 text-amber-800' : 'bg-teal-100 text-teal-800'}`;
     document.querySelectorAll('.admin-only-ctrl').forEach(el => el.classList.toggle('hidden', !currentUser.isAdmin));
 
@@ -5602,15 +5642,47 @@ if (!window.WaghorSeniorUI) {
   }
 
   function renderKpis() {
-    const activeLots = state.lots.filter(l => Number(l.qty_remaining) > 0);
-    const total = activeLots.reduce((s, l) => s + Number(l.qty_remaining), 0);
-    const brood = activeLots.filter(l => l.life_stage === 'พ่อแม่พันธุ์').reduce((s, l) => s + Number(l.qty_remaining), 0);
-    const juv = activeLots.filter(l => l.life_stage !== 'พ่อแม่พันธุ์').reduce((s, l) => s + Number(l.qty_remaining), 0);
-    const ready = activeLots.filter(l => l.ready_for_display).reduce((s, l) => s + Number(l.qty_remaining), 0);
-    document.getElementById('kpi-total').textContent = fmtNum(total);
-    document.getElementById('kpi-brood').textContent = fmtNum(brood);
-    document.getElementById('kpi-juv').textContent = fmtNum(juv);
-    document.getElementById('kpi-ready').textContent = fmtNum(ready);
+    const scope = getEffectiveScope();
+    const kpiStrip = document.getElementById('kpi-strip');
+    const lbl1 = document.getElementById('kpi-lbl-1');
+    const lbl2 = document.getElementById('kpi-lbl-2');
+    const lbl3 = document.getElementById('kpi-lbl-3');
+    const lbl4 = document.getElementById('kpi-lbl-4');
+    const badge4 = document.getElementById('kpi-badge-4');
+
+    if (scope === 'kanittha') {
+      const ym = todayIso().slice(0, 7);
+      const plkMonth = (state.plankton_lab || []).filter(p => String(p.log_date || '').startsWith(ym));
+      const totalLiters = plkMonth.reduce((s, p) => s + Number(p.lab_liters || 0) + Number(p.field_liters || 0) + Number(p.other_liters || 0), 0);
+      const fieldLiters = plkMonth.reduce((s, p) => s + Number(p.field_liters || 0), 0);
+      const issueCount = (state.plankton_issues || []).filter(i => String(i.period_ym || '').startsWith(ym)).length;
+      if (kpiStrip) kpiStrip.dataset.kpiRole = 'kanittha';
+      if (lbl1) lbl1.textContent = 'แพลงก์ตอนเดือนนี้ (ลิตร)';
+      if (lbl2) lbl2.textContent = 'จ่ายลงภาคสนาม (ลิตร)';
+      if (lbl3) lbl3.textContent = 'บันทึกรายวัน (ครั้ง)';
+      if (lbl4) lbl4.textContent = 'ปัญหา/แก้ไขเดือนนี้';
+      if (badge4) badge4.textContent = 'แลป';
+      document.getElementById('kpi-total').textContent = fmtDec(totalLiters);
+      document.getElementById('kpi-brood').textContent = fmtDec(fieldLiters);
+      document.getElementById('kpi-juv').textContent = fmtNum(plkMonth.length);
+      document.getElementById('kpi-ready').textContent = fmtNum(issueCount);
+    } else {
+      const activeLots = state.lots.filter(l => Number(l.qty_remaining) > 0);
+      const total = activeLots.reduce((s, l) => s + Number(l.qty_remaining), 0);
+      const brood = activeLots.filter(l => l.life_stage === 'พ่อแม่พันธุ์').reduce((s, l) => s + Number(l.qty_remaining), 0);
+      const juv = activeLots.filter(l => l.life_stage !== 'พ่อแม่พันธุ์').reduce((s, l) => s + Number(l.qty_remaining), 0);
+      const ready = activeLots.filter(l => l.ready_for_display).reduce((s, l) => s + Number(l.qty_remaining), 0);
+      if (kpiStrip) kpiStrip.dataset.kpiRole = 'aquatic';
+      if (lbl1) lbl1.textContent = 'คงเหลือรวม (ตัว)';
+      if (lbl2) lbl2.textContent = 'พ่อแม่พันธุ์';
+      if (lbl3) lbl3.textContent = 'ลูกพันธุ์';
+      if (lbl4) lbl4.textContent = 'พร้อมจัดแสดง';
+      if (badge4) badge4.textContent = 'พร้อมแสดง';
+      document.getElementById('kpi-total').textContent = fmtNum(total);
+      document.getElementById('kpi-brood').textContent = fmtNum(brood);
+      document.getElementById('kpi-juv').textContent = fmtNum(juv);
+      document.getElementById('kpi-ready').textContent = fmtNum(ready);
+    }
 
     const pendingCount = state.movements.filter(m => m.transfer_status === 'PENDING_RECEIVE').length;
     ['badge-transfers-desktop', 'badge-transfers-mobile'].forEach(id => {
@@ -5704,7 +5776,7 @@ if (!window.WaghorSeniorUI) {
     if (need > 0) {
       box.innerHTML = `<span class="text-rose-600 font-bold">ยอดคงเหลือไม่พอ (ขาดอีก ${need} ตัว)</span>`;
     } else {
-      box.innerHTML = `<b>ตัวอย่างตัด FIFO:</b> ${esc(parts.join(' + '))} • <b>มูลค่าซาก: ${fmtNum(cost)} บาท</b>`;
+      box.innerHTML = `<b>ตัวอย่างตัดตามล็อตเก่าก่อน:</b> ${esc(parts.join(' + '))} • <b>มูลค่าซาก: ${fmtNum(cost)} บาท</b>`;
     }
   }
 
@@ -7187,7 +7259,7 @@ if (!window.WaghorSeniorUI) {
         infoBanner.innerHTML = `<i data-lucide="calendar-clock" class="w-4 h-4 shrink-0 text-amber-700" aria-hidden="true"></i><span>กำลังดูยอดคงเหลือย้อนหลัง <b>สิ้นเดือน ${esc(fmtThaiMonthYear(selectedYm))}</b> (คำนวณย้อนกลับรายการรับเข้า-ย้าย-ตายหลังเดือนนั้นแล้ว • ปิดการแก้ไขชั่วคราว)</span>`;
       } else {
         infoBanner.className = 'rounded-xl bg-emerald-50/70 border border-emerald-200/80 px-3.5 py-2.5 text-xs text-emerald-900 flex items-center gap-2';
-        infoBanner.innerHTML = `<i data-lucide="info" class="w-4 h-4 shrink-0 text-emerald-700" aria-hidden="true"></i><span>แสดงเฉพาะ Lot ที่มีสัตว์น้ำคงเหลือ • กดปุ่มแก้ไขราคาได้ที่รายการ<b>พ่อแม่พันธุ์</b> (หากต้องการแก้ไขราคา Lot ที่หมดแล้ว กรุณาติดต่อแอดมิน)</span>`;
+        infoBanner.innerHTML = `<i data-lucide="info" class="w-4 h-4 shrink-0 text-emerald-700" aria-hidden="true"></i><span>แสดงเฉพาะล็อตที่มีสัตว์น้ำคงเหลือ • กดปุ่มแก้ไขราคาได้ที่รายการ<b>พ่อแม่พันธุ์</b> (หากต้องการแก้ไขราคาล็อตที่หมดแล้ว กรุณาติดต่อผู้ดูแลระบบ)</span>`;
       }
       if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
     }
@@ -7314,18 +7386,18 @@ if (!window.WaghorSeniorUI) {
       wrap.innerHTML = list.length ? list.map(m => {
         const statusTh = (window.WaghorSeniorUI ? window.WaghorSeniorUI.translateBadge(m.transfer_status) : m.transfer_status);
         const tkCheck = state.tanks.find(t => t.tank_id === (m.from_tank_id || m.to_tank_id));
-        const canCancelMove = m.transfer_status !== 'CANCELLED' && (currentUser && currentUser.isAdmin || canWriteTank(tkCheck));
+        const canManageMove = m.transfer_status !== 'CANCELLED' && ((currentUser && currentUser.isAdmin) || canWriteTank(tkCheck));
         return `
-        <div class="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-sm flex items-center justify-between gap-2 text-xs">
+        <div class="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-sm flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 text-xs">
           <div>
             <div class="font-bold text-sm text-teal-800">[${esc(m.category)}] ${esc(m.species_name_snapshot)} (${esc(m.life_stage)}): ${fmtNum(m.qty)} ตัว</div>
-            <div class="text-slate-600 mt-0.5">${fmtThaiDate(m.move_date)} • ${m.from_tank_id ? esc(tankName(m.from_tank_id)) + ' → ' : ''}${m.to_tank_id ? esc(tankName(m.to_tank_id)) : 'นอกระบบ'} • <span class="font-semibold text-emerald-700">${esc(statusTh)}</span></div>
+            <div class="text-slate-600 mt-0.5">${fmtThaiDate(m.move_date)} • ${m.from_tank_id ? esc(tankName(m.from_tank_id)) + ' → ' : ''}${m.to_tank_id ? esc(tankName(m.to_tank_id)) : 'นอกระบบ'} • <span class="font-semibold text-emerald-700">${esc(statusTh)}</span>${m.note ? ' • ' + esc(String(m.note).replace(/\|?\s*(?:CREATED_LOT|CARRIED_LOTS):[^\n|]+/g, '').trim()) : ''}</div>
           </div>
-          ${canCancelMove ? `<button type="button" data-cancel-move="${esc(m.move_id)}" class="btn-cancel-move px-2.5 py-1.5 rounded-lg border border-rose-200 text-rose-600 font-bold shrink-0">ยกเลิกคืนสต็อก</button>` : ''}
+          ${canManageMove ? `<div class="flex items-center gap-1.5 shrink-0"><button type="button" data-edit-move="${esc(m.move_id)}" class="btn-edit-move min-h-[44px] px-3 py-1.5 rounded-lg border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-800 font-bold">แก้ไข</button><button type="button" data-cancel-move="${esc(m.move_id)}" class="btn-cancel-move min-h-[44px] px-3 py-1.5 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold">ยกเลิกคืนสต็อก</button></div>` : ''}
         </div>`;
       }).join('') : '<div class="text-center py-8 text-slate-400 text-sm">ไม่มีประวัติการรับเข้า-ย้ายออกในเดือนนี้</div>';
     } else if (histMode === 'feed') {
-      const list = state.live_feed.filter(f => !ym || (f.log_date && f.log_date.startsWith(ym))).slice().reverse();
+      const list = state.live_feed.filter(f => (!ym || (f.log_date && f.log_date.startsWith(ym))) && matchQ(f.feed_type, f.destination, f.note, f.log_date)).slice().reverse();
       const canDel = canWriteScope('nattaphon');
       wrap.innerHTML = list.length ? list.map(f => `
         <div class="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-sm flex items-center justify-between gap-2 text-xs">
@@ -7333,10 +7405,10 @@ if (!window.WaghorSeniorUI) {
             <div class="font-bold text-sm text-emerald-700">${fmtSciHtml(f.feed_type)}: ${fmtDec(f.amount_g)} ${getFeedUnit(f.feed_type)}</div>
             <div class="text-slate-600 mt-0.5">${fmtThaiDate(f.log_date)} • ส่งมอบให้: ${esc(f.destination)} ${f.note ? '• ' + esc(f.note) : ''}</div>
           </div>
-          ${canDel ? `<div class="flex items-center gap-1.5 shrink-0"><button type="button" data-edit-feed="${esc(f.feed_id)}" class="btn-edit-feed px-2.5 py-1 rounded-lg border border-sky-200 text-sky-700 font-bold">แก้ไข</button><button type="button" data-del-feed="${esc(f.feed_id)}" class="btn-del-feed px-2.5 py-1 rounded-lg border border-rose-200 text-rose-600 font-bold">ลบ</button></div>` : ''}
+          ${canDel ? `<div class="flex items-center gap-1.5 shrink-0"><button type="button" data-edit-feed="${esc(f.feed_id)}" class="btn-edit-feed min-h-[44px] px-3 py-1 rounded-lg border border-sky-200 text-sky-700 font-bold">แก้ไข</button><button type="button" data-del-feed="${esc(f.feed_id)}" class="btn-del-feed min-h-[44px] px-3 py-1 rounded-lg border border-rose-200 text-rose-600 font-bold">ลบ</button></div>` : ''}
         </div>`).join('') : '<div class="text-center py-8 text-slate-400 text-sm">ยังไม่มีบันทึกผลผลิตอาร์ทีเมียในเดือนนี้</div>';
     } else if (histMode === 'plankton') {
-      const list = (state.plankton_lab || []).filter(p => !ym || (p.log_date && p.log_date.startsWith(ym))).slice().reverse();
+      const list = (state.plankton_lab || []).filter(p => (!ym || (p.log_date && p.log_date.startsWith(ym))) && matchQ(p.log_date, p.activity, p.note, p.lab_liters, p.field_liters)).slice().reverse();
       const canDel = canWriteScope('kanittha');
       wrap.innerHTML = list.length ? list.map(p => {
         const tot = Number(p.lab_liters || 0) + Number(p.field_liters || 0) + Number(p.other_liters || 0);
@@ -7350,11 +7422,11 @@ if (!window.WaghorSeniorUI) {
             <div class="font-bold text-sm text-teal-800"><i>Tetraselmis</i> sp. รวม ${fmtDec(tot)} ลิตร <span class="text-xs font-normal text-slate-500">(แลป ${fmtDec(p.lab_liters)} / สนาม ${fmtDec(p.field_liters)} / อื่นๆ ${fmtDec(p.other_liters)})</span></div>
             <div class="text-slate-600 mt-0.5">${fmtThaiDate(p.log_date)} ${p.note ? '• หมายเหตุ: ' + esc(p.note) : ''} ${fertLabel} ${p.activity ? '• ' + esc(p.activity) : ''}</div>
           </div>
-          ${canDel ? `<div class="flex items-center gap-1.5 shrink-0"><button type="button" data-edit-plk="${esc(p.log_id)}" class="btn-edit-plk px-2.5 py-1 rounded-lg border border-sky-200 text-sky-700 font-bold">แก้ไข</button><button type="button" data-del-plk="${esc(p.log_id)}" class="btn-del-plk px-2.5 py-1 rounded-lg border border-rose-200 text-rose-600 font-bold">ลบ</button></div>` : ''}
+          ${canDel ? `<div class="flex items-center gap-1.5 shrink-0"><button type="button" data-edit-plk="${esc(p.log_id)}" class="btn-edit-plk min-h-[44px] px-3 py-1 rounded-lg border border-sky-200 text-sky-700 font-bold">แก้ไข</button><button type="button" data-del-plk="${esc(p.log_id)}" class="btn-del-plk min-h-[44px] px-3 py-1 rounded-lg border border-rose-200 text-rose-600 font-bold">ลบ</button></div>` : ''}
         </div>`;
       }).join('') : '<div class="text-center py-8 text-slate-400 text-sm">ยังไม่มีบันทึกแพลงก์ตอนในแลปเดือนนี้</div>';
     } else {
-      const list = (state.mass_algae || []).filter(a => !ym || (a.log_date && a.log_date.startsWith(ym))).slice().reverse();
+      const list = (state.mass_algae || []).filter(a => (!ym || (a.log_date && a.log_date.startsWith(ym))) && matchQ(a.species_name, a.tank_name, a.water_status, a.destination, a.note)).slice().reverse();
       const canDel = canWriteScope('techin');
       wrap.innerHTML = list.length ? list.map(a => `
         <div class="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-sm flex items-center justify-between gap-2 text-xs">
@@ -7362,8 +7434,8 @@ if (!window.WaghorSeniorUI) {
             <div class="font-bold text-sm text-sky-800">${esc(a.species_name)} (${esc(a.tank_name)}): เลี้ยง ${fmtDec(a.volume_liters)} ล. / จ่ายใช้ ${fmtDec(a.harvest_liters)} ล.</div>
             <div class="text-slate-600 mt-0.5">${fmtThaiDate(a.log_date)} • สภาพน้ำ: ${esc(a.water_status || '-')} ${a.destination ? '• ปลายทาง: ' + esc(a.destination) : ''} ${a.note ? '• ' + esc(a.note) : ''}</div>
           </div>
-          ${canDel ? `<div class="flex items-center gap-1.5 shrink-0"><button type="button" data-edit-alg="${esc(a.algae_id)}" class="btn-edit-alg px-2.5 py-1 rounded-lg border border-sky-200 text-sky-700 font-bold">แก้ไข</button><button type="button" data-del-alg="${esc(a.algae_id)}" class="btn-del-alg px-2.5 py-1 rounded-lg border border-rose-200 text-rose-600 font-bold">ลบ</button></div>` : ''}
-        </div>`).join('') : '<div class="text-center py-8 text-slate-400 text-sm">ยังไม่มีบันทึกสาหร่ายแบบ Mass ในเดือนนี้</div>';
+          ${canDel ? `<div class="flex items-center gap-1.5 shrink-0"><button type="button" data-edit-alg="${esc(a.algae_id)}" class="btn-edit-alg min-h-[44px] px-3 py-1 rounded-lg border border-sky-200 text-sky-700 font-bold">แก้ไข</button><button type="button" data-del-alg="${esc(a.algae_id)}" class="btn-del-alg min-h-[44px] px-3 py-1 rounded-lg border border-rose-200 text-rose-600 font-bold">ลบ</button></div>` : ''}
+        </div>`).join('') : '<div class="text-center py-8 text-slate-400 text-sm">ยังไม่มีบันทึกสาหร่ายแบบเลี้ยงรวมในเดือนนี้</div>';
     }
   }
 
@@ -7738,64 +7810,90 @@ if (!window.WaghorSeniorUI) {
     return { p, cell, row, imgP, downloadDocx };
   }
 
-  function exportMemoDocx() {
-    const ym = document.getElementById('report-month').value;
+  function buildAquaBreedMemoBodyXml(ym) {
     const r = computeMonthlySummary(ym);
     const docNo = document.getElementById('memo-doc-no').value.trim();
     const signerName = document.getElementById('memo-signer-name').value.trim();
     const signerPosLines = splitSignerPositionLines(document.getElementById('memo-signer-pos').value);
-    const { p, cell, row, downloadDocx } = docxHelpers();
+    const h = (window.WaghorExport && typeof window.WaghorExport.docxHelpers === 'function')
+      ? window.WaghorExport.docxHelpers()
+      : docxHelpers();
+    const { p, cell, row } = h;
 
     const szTbl = 24;
     const tableXml = `<w:tbl><w:tblPr><w:tblW w:w="9500" w:type="dxa"/><w:jc w:val="center"/></w:tblPr>
-      ${row(['ที่','รายการ','ชนิด','จำนวน (ตัว)','ตาย (ตัว)','เก็บซาก (ตัว)','ไม่เก็บซาก (ตัว)','รับเข้า (ตัว)','ส่งเข้าจัดแสดง (ตัว)','จำหน่าย (ตัว)','คงเหลือ (ตัว)','ร้อยละการตาย'].map(h => cell(h, true, 'center', szTbl)))}
+      ${row(['ที่','รายการ','ชนิด','จำนวน (ตัว)','ตาย (ตัว)','เก็บซาก (ตัว)','ไม่เก็บซาก (ตัว)','รับเข้า (ตัว)','ส่งเข้าจัดแสดง (ตัว)','จำหน่าย (ตัว)','คงเหลือ (ตัว)','ร้อยละการตาย'].map(lbl => cell(lbl, true, 'center', szTbl)), true)}
       ${row([cell('1',false,'center',szTbl),cell('สัตว์น้ำจืดในตู้เพาะเลี้ยงทั้งหมด',false,'left',szTbl),cell(fmtNum(r.fw.species_count),false,'center',szTbl),cell(fmtNum(r.fw.total_qty),false,'center',szTbl),cell(fmtNum(r.fw.dead_total),false,'center',szTbl),cell(fmtNum(r.fw.dead_kept),false,'center',szTbl),cell(fmtNum(r.fw.dead_unkept),false,'center',szTbl),cell(fmtNum(r.fw.intake),false,'center',szTbl),cell(fmtNum(r.fw.sent_display),false,'center',szTbl),cell(fmtNum(r.fw.sold),false,'center',szTbl),cell(fmtNum(r.fw.remaining),false,'center',szTbl),cell(r.fw.mort_pct.toFixed(2),false,'center',szTbl)])}
       ${row([cell('2',false,'center',szTbl),cell('สัตว์น้ำเค็มในตู้เพาะเลี้ยงทั้งหมด',false,'left',szTbl),cell(fmtNum(r.sw.species_count),false,'center',szTbl),cell(fmtNum(r.sw.total_qty),false,'center',szTbl),cell(fmtNum(r.sw.dead_total),false,'center',szTbl),cell(fmtNum(r.sw.dead_kept),false,'center',szTbl),cell(fmtNum(r.sw.dead_unkept),false,'center',szTbl),cell(fmtNum(r.sw.intake),false,'center',szTbl),cell(fmtNum(r.sw.sent_display),false,'center',szTbl),cell(fmtNum(r.sw.sold),false,'center',szTbl),cell(fmtNum(r.sw.remaining),false,'center',szTbl),cell(r.sw.mort_pct.toFixed(2),false,'center',szTbl)])}
       ${row([cell('รวม',true,'center',szTbl),cell('รวมทั้งหมด',true,'left',szTbl),cell(fmtNum(r.total.species_count),true,'center',szTbl),cell(fmtNum(r.total.total_qty),true,'center',szTbl),cell(fmtNum(r.total.dead_total),true,'center',szTbl),cell(fmtNum(r.total.dead_kept),true,'center',szTbl),cell(fmtNum(r.total.dead_unkept),true,'center',szTbl),cell(fmtNum(r.total.intake),true,'center',szTbl),cell(fmtNum(r.total.sent_display),true,'center',szTbl),cell(fmtNum(r.total.sold),true,'center',szTbl),cell(fmtNum(r.total.remaining),true,'center',szTbl),cell(r.total.mort_pct.toFixed(2),true,'center',szTbl)])}
     </w:tbl>`;
 
-    const docXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
-  <w:body>
-    ${p('บันทึกข้อความ', { align: 'center', bold: true, size: 58, after: 140 })}
-    ${p('ส่วนราชการ  กลุ่มพิพิธภัณฑ์สัตว์น้ำ อุทยานวิทยาศาสตร์พระจอมเกล้า ณ หว้ากอ จังหวัดประจวบคีรีขันธ์', { align: 'left', bold: true, after: 40 })}
-    ${p(`ที่  ${docNo}                    วันที่          ${r.monthLabel}`, { align: 'left', after: 40 })}
-    ${p(`เรื่อง  สรุปรายงานผลการปฏิบัติงานเพาะเลี้ยง ประจำเดือน ${r.monthLabel}`, { align: 'left', bold: true, after: 60 })}
-    ${p('เรียน  หัวหน้ากลุ่มพิพิธภัณฑ์สัตว์น้ำ', { align: 'left', after: 100 })}
-    ${p('ตามที่มอบหมายให้งานเพาะเลี้ยง กลุ่มพิพิธภัณฑ์สัตว์น้ำ ปฏิบัติหน้าที่เพาะเลี้ยงสัตว์น้ำจืดน้ำเค็ม และอนุบาลสัตว์น้ำเพื่อสนับสนุนงานจัดหาและจัดแสดง ตลอดจนจัดเก็บซากสัตว์น้ำที่ตายและส่งทำลายนั้น งานเพาะเลี้ยง ได้จัดทำประวัติสัตว์น้ำที่มีอยู่ภายในงานเพาะเลี้ยงทั้งหมด เพื่อรายงานผลการปฏิบัติงานดังกล่าว และนำไปใช้เป็นข้อมูลในการวางแผนการเพาะเลี้ยงต่อไป โดยมีรายละเอียดดังนี้', { indent: 720, after: 100 })}
-    ${tableXml}
-    ${p(`ราคาซากสัตว์น้ำจืด เป็นจำนวนเงิน ${fmtNum(r.fw.carcass_value)} บาท`, { align: 'left', indent: 360, after: 20 })}
-    ${p(`ราคาซากสัตว์น้ำเค็ม เป็นจำนวนเงิน ${fmtNum(r.sw.carcass_value)} บาท`, { align: 'left', indent: 360, after: 20 })}
-    ${p(`สัตว์น้ำตาย จำนวน ${fmtNum(r.total.dead_total)} ตัว คิดเป็นจำนวนเงิน ${fmtNum(r.total.carcass_value)} บาท`, { align: 'left', indent: 360, after: 20 })}
-    ${p(`สัตว์น้ำที่อนุบาลแล้วมีความพร้อม นำเข้าจัดแสดง จำนวน ${fmtNum(r.total.ready_display)} ตัว`, { align: 'left', indent: 360, after: 20 })}
-    ${p(`สัตว์น้ำได้รับการบริจาค/จัดหา มีความพร้อมสำหรับเข้าจัดแสดงในตู้ จำนวน ${fmtNum(r.total.ready_donated)} ตัว`, { align: 'left', indent: 360, after: 20 })}
-    ${p(`ผลผลิตอาร์ทีเมียรวมทั้งหมด นำไปเป็นอาหารสัตว์น้ำในตู้จัดแสดง จำนวน ${fmtDec(r.artemiaG)} กรัม`, { align: 'left', indent: 360, after: 20 })}
-    ${p(`ผลผลิตโรติเฟอร์รวมทั้งหมด นำไปเป็นอาหารสัตว์น้ำ จำนวน ${fmtDec(r.rotiferL)} ลิตร`, { align: 'left', indent: 360, after: 20 })}
-    ${p(`ผลผลิตแพลงก์ตอนพืช (ห้องปฏิบัติการ)รวมทั้งหมด นำไปขยายต่อภาคสนาม จำนวน ${fmtDec(r.labPlanktonL)} ลิตร`, { align: 'left', indent: 360, after: 20 })}
-    ${p(`ผลผลิตแพลงก์ตอนพืช (ภาคสนาม)รวมทั้งหมด นำไปเป็นอาหารแพลงก์ตอนสัตว์ จำนวน ${fmtDec(r.fieldPlanktonL)} ลิตร`, { align: 'left', indent: 360, after: 100 })}
-    ${p(`มียอดสัตว์น้ำรวมเดือน ${r.monthLabel} จำนวน ${fmtNum(r.total.total_qty)} ตัว ตาย จำนวน ${fmtNum(r.total.dead_total)} ตัว ส่งเข้าตู้จัดแสดง จำนวน ${fmtNum(r.total.sent_display)} ตัว คงเหลือ ${fmtNum(r.total.remaining)} ตัว คิดเป็นร้อยละ ${r.total.mort_pct.toFixed(2)} ของสัตว์น้ำที่ตาย โดยคิดเป็นมูลค่าซากสัตว์น้ำจำนวนเงิน ${fmtNum(r.total.carcass_value)} บาท นอกจากนี้ยังมีสัตว์น้ำที่ได้รับการจัดหา จำนวน ${fmtNum(r.total.ready_donated)} ตัว อนุบาลให้มีความพร้อมสำหรับการนำเข้าจัดแสดงภายในพิพิธภัณฑ์สัตว์น้ำหว้ากอ และมีผลผลิตอาร์ทีเมียตัวเต็มวัยซึ่งเป็นอาหารสัตว์น้ำวัยอ่อน เพื่อสนับสนุนงานจัดหาและจัดแสดง จำนวน ${fmtDec(r.artemiaG)} กรัม`, { after: 100 })}
-    ${p('ในการนี้ งานเพาะเลี้ยง ได้เก็บซากสัตว์น้ำที่ตายไว้ในตู้แช่ห้องเตรียมอาหาร เพื่อรอการตรวจและทำลายซากสัตว์น้ำต่อไป', { indent: 720, after: 100 })}
-    ${p('จึงเรียนมาเพื่อโปรดพิจารณา', { indent: 720, after: 360 })}
-    ${p(`(${signerName})`, { align: 'center', after: 20 })}
-    ${signerPosLines.map(ln => p(ln, { align: 'center', after: 20 })).join('')}
-    <w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1417"/></w:sectPr>
-  </w:body>
-</w:document>`;
-
-    const contentTypes = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>`;
-    const rels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`;
-
-    downloadDocx([
-      { name: '[Content_Types].xml', content: contentTypes },
-      { name: '_rels/.rels', content: rels },
-      { name: 'word/document.xml', content: docXml }
-    ], `บันทึกข้อความ_งานเพาะเลี้ยง_${ym}.docx`);
-    showToast(`สร้างไฟล์ Word (.docx) A4 แนวตั้ง ประจำเดือน ${r.monthLabel} แล้ว`);
+    const bodyXml = [
+      p('บันทึกข้อความ', { align: 'center', bold: true, size: 58, after: 140 }),
+      p('ส่วนราชการ  กลุ่มพิพิธภัณฑ์สัตว์น้ำ อุทยานวิทยาศาสตร์พระจอมเกล้า ณ หว้ากอ จังหวัดประจวบคีรีขันธ์', { align: 'left', bold: true, after: 40 }),
+      p(`ที่  ${docNo}                    วันที่          ${r.monthLabel}`, { align: 'left', after: 40 }),
+      p(`เรื่อง  สรุปรายงานผลการปฏิบัติงานเพาะเลี้ยง ประจำเดือน ${r.monthLabel}`, { align: 'left', bold: true, after: 60 }),
+      p('เรียน  หัวหน้ากลุ่มพิพิธภัณฑ์สัตว์น้ำ', { align: 'left', after: 100 }),
+      p('ตามที่มอบหมายให้งานเพาะเลี้ยง กลุ่มพิพิธภัณฑ์สัตว์น้ำ ปฏิบัติหน้าที่เพาะเลี้ยงสัตว์น้ำจืดน้ำเค็ม และอนุบาลสัตว์น้ำเพื่อสนับสนุนงานจัดหาและจัดแสดง ตลอดจนจัดเก็บซากสัตว์น้ำที่ตายและส่งทำลายนั้น งานเพาะเลี้ยง ได้จัดทำประวัติสัตว์น้ำที่มีอยู่ภายในงานเพาะเลี้ยงทั้งหมด เพื่อรายงานผลการปฏิบัติงานดังกล่าว และนำไปใช้เป็นข้อมูลในการวางแผนการเพาะเลี้ยงต่อไป โดยมีรายละเอียดดังนี้', { indent: 720, after: 100 }),
+      tableXml,
+      p(`ราคาซากสัตว์น้ำจืด เป็นจำนวนเงิน ${fmtNum(r.fw.carcass_value)} บาท`, { align: 'left', indent: 360, after: 20 }),
+      p(`ราคาซากสัตว์น้ำเค็ม เป็นจำนวนเงิน ${fmtNum(r.sw.carcass_value)} บาท`, { align: 'left', indent: 360, after: 20 }),
+      p(`สัตว์น้ำตาย จำนวน ${fmtNum(r.total.dead_total)} ตัว คิดเป็นจำนวนเงิน ${fmtNum(r.total.carcass_value)} บาท`, { align: 'left', indent: 360, after: 20 }),
+      p(`สัตว์น้ำที่อนุบาลแล้วมีความพร้อม นำเข้าจัดแสดง จำนวน ${fmtNum(r.total.ready_display)} ตัว`, { align: 'left', indent: 360, after: 20 }),
+      p(`สัตว์น้ำได้รับการบริจาค/จัดหา มีความพร้อมสำหรับเข้าจัดแสดงในตู้ จำนวน ${fmtNum(r.total.ready_donated)} ตัว`, { align: 'left', indent: 360, after: 20 }),
+      p(`ผลผลิตอาร์ทีเมียรวมทั้งหมด นำไปเป็นอาหารสัตว์น้ำในตู้จัดแสดง จำนวน ${fmtDec(r.artemiaG)} กรัม`, { align: 'left', indent: 360, after: 20 }),
+      p(`ผลผลิตโรติเฟอร์รวมทั้งหมด นำไปเป็นอาหารสัตว์น้ำ จำนวน ${fmtDec(r.rotiferL)} ลิตร`, { align: 'left', indent: 360, after: 20 }),
+      p(`ผลผลิตแพลงก์ตอนพืช (ห้องปฏิบัติการ)รวมทั้งหมด นำไปขยายต่อภาคสนาม จำนวน ${fmtDec(r.labPlanktonL)} ลิตร`, { align: 'left', indent: 360, after: 20 }),
+      p(`ผลผลิตแพลงก์ตอนพืช (ภาคสนาม)รวมทั้งหมด นำไปเป็นอาหารแพลงก์ตอนสัตว์ จำนวน ${fmtDec(r.fieldPlanktonL)} ลิตร`, { align: 'left', indent: 360, after: 100 }),
+      p(`มียอดสัตว์น้ำรวมเดือน ${r.monthLabel} จำนวน ${fmtNum(r.total.total_qty)} ตัว ตาย จำนวน ${fmtNum(r.total.dead_total)} ตัว ส่งเข้าตู้จัดแสดง จำนวน ${fmtNum(r.total.sent_display)} ตัว คงเหลือ ${fmtNum(r.total.remaining)} ตัว คิดเป็นร้อยละ ${r.total.mort_pct.toFixed(2)} ของสัตว์น้ำที่ตาย โดยคิดเป็นมูลค่าซากสัตว์น้ำจำนวนเงิน ${fmtNum(r.total.carcass_value)} บาท นอกจากนี้ยังมีสัตว์น้ำที่ได้รับการจัดหา จำนวน ${fmtNum(r.total.ready_donated)} ตัว อนุบาลให้มีความพร้อมสำหรับการนำเข้าจัดแสดงภายในพิพิธภัณฑ์สัตว์น้ำหว้ากอ และมีผลผลิตอาร์ทีเมียตัวเต็มวัยซึ่งเป็นอาหารสัตว์น้ำวัยอ่อน เพื่อสนับสนุนงานจัดหาและจัดแสดง จำนวน ${fmtDec(r.artemiaG)} กรัม`, { after: 100 }),
+      p('ในการนี้ งานเพาะเลี้ยง ได้เก็บซากสัตว์น้ำที่ตายไว้ในตู้แช่ห้องเตรียมอาหาร เพื่อรอการตรวจและทำลายซากสัตว์น้ำต่อไป', { indent: 720, after: 100 }),
+      p('จึงเรียนมาเพื่อโปรดพิจารณา', { indent: 720, after: 360 }),
+      p(`(${signerName})`, { align: 'center', after: 20 }),
+      signerPosLines.map(ln => p(ln, { align: 'center', after: 20 })).join('')
+    ].join('');
+    return { bodyXml, monthLabel: r.monthLabel };
   }
 
-  function exportMortalityDocx() {
-    const ym = document.getElementById('mort-month').value;
-    const thai = document.getElementById('mort-thai-digits').checked;
+  function buildAquaBreedMovementsBodyXml(ym) {
+    const h = (window.WaghorExport && typeof window.WaghorExport.docxHelpers === 'function')
+      ? window.WaghorExport.docxHelpers()
+      : docxHelpers();
+    const { p, cell, row } = h;
+    const list = (state.movements || []).filter(m => !ym || (m.move_date && m.move_date.startsWith(ym)));
+    const monthLabel = fmtThaiMonthYear(ym);
+    const szTbl = 24;
+    const headers = ['ที่', 'วันที่', 'ประเภท', 'ชนิดสัตว์น้ำ', 'ช่วงวัย', 'ต้นทาง', 'ปลายทาง', 'จำนวน (ตัว)', 'สถานะ', 'หมายเหตุ'];
+    const dataRowsXml = list.length
+      ? list.map((m, idx) => {
+          const st = window.WaghorSeniorUI ? window.WaghorSeniorUI.translateBadge(m.transfer_status) : (m.transfer_status || '-');
+          const cleanNote = String(m.note || '').replace(/\|?\s*(?:CREATED_LOT|CARRIED_LOTS):[^\n|]+/g, '').trim() || '-';
+          return row([
+            cell(String(idx + 1), false, 'center', szTbl),
+            cell(fmtThaiDate(m.move_date), false, 'center', szTbl),
+            cell(m.category || '-', false, 'center', szTbl),
+            cell(m.species_name_snapshot || '-', false, 'left', szTbl),
+            cell(m.life_stage || '-', false, 'center', szTbl),
+            cell(m.from_tank_id ? tankName(m.from_tank_id) : '-', false, 'left', szTbl),
+            cell(m.to_tank_id ? tankName(m.to_tank_id) : 'นอกระบบ', false, 'left', szTbl),
+            cell(fmtNum(m.qty || 0), true, 'center', szTbl),
+            cell(st, false, 'center', szTbl),
+            cell(cleanNote, false, 'left', szTbl)
+          ]);
+        }).join('')
+      : row([cell('ไม่มีรายการรับเข้า-ย้ายออกในเดือนนี้', { colSpan: headers.length, align: 'center', size: szTbl })]);
+
+    const tableXml = `<w:tbl><w:tblPr><w:tblW w:w="15100" w:type="dxa"/><w:jc w:val="center"/></w:tblPr>
+      ${row(headers.map(lbl => cell(lbl, true, 'center', szTbl)), true)}
+      ${dataRowsXml}
+    </w:tbl>`;
+
+    return {
+      bodyXml: p(`ตารางสรุปรายการรับเข้า - ย้าย - ส่งออกสัตว์น้ำ (งานเพาะเลี้ยง) ประจำเดือน ${monthLabel}`, { align: 'center', bold: true, size: 36, after: 140 }) + tableXml,
+      monthLabel
+    };
+  }
+
+  function buildAquaBreedMortalityBodyXml(ym, thai = false) {
     const fmt = (v) => thai ? toThaiNum(v) : String(v);
     const list = state.mortality.filter(m => !ym || (m.death_date && m.death_date.startsWith(ym)));
     const kept = list.filter(d => d.carcass_handling === 'เก็บซาก').reduce((s, d) => s + Number(d.qty_dead || 0), 0);
@@ -7804,7 +7902,10 @@ if (!window.WaghorSeniorUI) {
     const totalVal = list.reduce((s, d) => s + Number(d.total_cost || 0), 0);
     const spSet = new Set(list.map(d => d.species_id));
     const monthLabel = fmtThaiMonthYear(ym);
-    const { p, cell, row, downloadDocx } = docxHelpers();
+    const h = (window.WaghorExport && typeof window.WaghorExport.docxHelpers === 'function')
+      ? window.WaghorExport.docxHelpers()
+      : docxHelpers();
+    const { p, cell, row } = h;
 
     const szTbl = 26;
     const headers = ['วัน/เดือน/ปี','ตู้','ชนิดซากสัตว์น้ำ','อาการที่พบ','เก็บซาก (ตัว)','ไม่เก็บซาก (ตัว)','รวม','ขนาด (ซม.)','น้ำหนัก (กรัม)','ราคา/หน่วย (บาท)','ราคารวม (บาท)','หมายเหตุ'];
@@ -7823,7 +7924,7 @@ if (!window.WaghorSeniorUI) {
           cell(fmt(fmtNum(d.total_cost)), false, 'right', szTbl),
           cell(resolveMortalityDisplayNote(d), false, 'left', szTbl)
         ])).join('')
-      : row([cell('ไม่มีรายการสัตว์น้ำตายในเดือนนี้', false, 'center', szTbl)]);
+      : row([cell('ไม่มีรายการสัตว์น้ำตายในเดือนนี้', { colSpan: headers.length, align: 'center', size: szTbl })]);
 
     const totalRowXml = row([
       cell('รวม', true, 'center', szTbl),
@@ -7841,34 +7942,82 @@ if (!window.WaghorSeniorUI) {
     ]);
 
     const tableXml = `<w:tbl><w:tblPr><w:tblW w:w="15100" w:type="dxa"/><w:jc w:val="center"/></w:tblPr>
-      ${row(headers.map(h => cell(h, true, 'center', szTbl)))}
+      ${row(headers.map(lbl => cell(lbl, true, 'center', szTbl)), true)}
       ${dataRowsXml}
       ${totalRowXml}
     </w:tbl>`;
 
-    const docXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
-  <w:body>
-    ${p(`รายการซากสัตว์น้ำส่วนพิพิธภัณฑ์สัตว์น้ำ ประจำเดือน ${fmt(monthLabel)}`, { align: 'center', bold: true, size: 36, after: 140 })}
-    ${tableXml}
-    ${p(`สรุปซากสัตว์น้ำประจำเดือน ${fmt(monthLabel)}`, { align: 'left', bold: true, size: 32, after: 40 })}
-    ${p(`1. สัตว์น้ำตายทั้งหมด  ${fmt(fmtNum(spSet.size))}  ชนิด   ${fmt(fmtNum(totalDead))}  ตัว`, { align: 'left', indent: 360, size: 32, after: 20 })}
-    ${p(`2. เก็บซาก  ${fmt(fmtNum(kept))}  ตัว`, { align: 'left', indent: 360, size: 32, after: 20 })}
-    ${p(`3. ไม่เก็บซาก  ${fmt(fmtNum(unkept))}  ตัว`, { align: 'left', indent: 360, size: 32, after: 20 })}
-    ${p(`4. รวมมูลค่าซากสัตว์น้ำ  ${fmt(fmtNum(totalVal))}  บาท`, { align: 'left', indent: 360, size: 32, after: 40 })}
-    <w:sectPr><w:pgSz w:w="16838" w:h="11906" w:orient="landscape"/><w:pgMar w:top="850" w:right="850" w:bottom="850" w:left="850"/></w:sectPr>
-  </w:body>
-</w:document>`;
+    const bodyXml = [
+      p(`รายการซากสัตว์น้ำส่วนพิพิธภัณฑ์สัตว์น้ำ ประจำเดือน ${fmt(monthLabel)}`, { align: 'center', bold: true, size: 36, after: 140 }),
+      tableXml,
+      p(`สรุปซากสัตว์น้ำประจำเดือน ${fmt(monthLabel)}`, { align: 'left', bold: true, size: 32, after: 40 }),
+      p(`1. สัตว์น้ำตายทั้งหมด  ${fmt(fmtNum(spSet.size))}  ชนิด   ${fmt(fmtNum(totalDead))}  ตัว`, { align: 'left', indent: 360, size: 32, after: 20 }),
+      p(`2. เก็บซาก  ${fmt(fmtNum(kept))}  ตัว`, { align: 'left', indent: 360, size: 32, after: 20 }),
+      p(`3. ไม่เก็บซาก  ${fmt(fmtNum(unkept))}  ตัว`, { align: 'left', indent: 360, size: 32, after: 20 }),
+      p(`4. รวมมูลค่าซากสัตว์น้ำ  ${fmt(fmtNum(totalVal))}  บาท`, { align: 'left', indent: 360, size: 32, after: 40 })
+    ].join('');
+    return { bodyXml, monthLabel };
+  }
 
+  function downloadSectionsDocxFallback(sections, filename) {
+    if (window.WaghorExport && typeof window.WaghorExport.buildDocx === 'function') {
+      return window.WaghorExport.buildDocx({ sections, filename });
+    }
+    const { downloadDocx } = docxHelpers();
+    const sectPr = (orient) => orient === 'landscape'
+      ? '<w:sectPr><w:pgSz w:w="16838" w:h="11906" w:orient="landscape"/><w:pgMar w:top="850" w:right="850" w:bottom="850" w:left="850"/></w:sectPr>'
+      : '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1417"/></w:sectPr>';
+    let fullBody = '';
+    sections.forEach((s, idx) => {
+      fullBody += s.bodyXml || '';
+      fullBody += (idx < sections.length - 1) ? `<w:p><w:pPr>${sectPr(s.orientation)}</w:pPr></w:p>` : sectPr(s.orientation);
+    });
+    const docXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${fullBody}</w:body></w:document>`;
     const contentTypes = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>`;
     const rels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`;
-
     downloadDocx([
       { name: '[Content_Types].xml', content: contentTypes },
       { name: '_rels/.rels', content: rels },
       { name: 'word/document.xml', content: docXml }
-    ], `สรุปซากสัตว์น้ำ_งานเพาะเลี้ยง_${ym}.docx`);
-    showToast(`สร้างไฟล์ Word (.docx) A4 แนวนอน ประจำเดือน ${monthLabel} แล้ว`);
+    ], filename);
+  }
+
+  function exportMemoDocx() {
+    const ym = document.getElementById('report-month').value;
+    const { bodyXml, monthLabel } = buildAquaBreedMemoBodyXml(ym);
+    downloadSectionsDocxFallback(
+      [{ bodyXml, orientation: 'portrait' }],
+      `บันทึกข้อความ_งานเพาะเลี้ยง_${ym}.docx`
+    );
+    showToast(`สร้างไฟล์ Word (.docx แท้) A4 แนวตั้ง ประจำเดือน ${monthLabel} แล้ว`);
+  }
+
+  function exportMortalityDocx() {
+    const ym = document.getElementById('mort-month').value;
+    const thai = document.getElementById('mort-thai-digits').checked;
+    const { bodyXml, monthLabel } = buildAquaBreedMortalityBodyXml(ym, thai);
+    downloadSectionsDocxFallback(
+      [{ bodyXml, orientation: 'landscape' }],
+      `สรุปซากสัตว์น้ำ_งานเพาะเลี้ยง_${ym}.docx`
+    );
+    showToast(`สร้างไฟล์ Word (.docx แท้) A4 แนวนอน ประจำเดือน ${monthLabel} แล้ว`);
+  }
+
+  function exportFullBundleDocx() {
+    const ym = document.getElementById('report-month').value;
+    const thai = Boolean(document.getElementById('mort-thai-digits')?.checked);
+    const memo = buildAquaBreedMemoBodyXml(ym);
+    const mov = buildAquaBreedMovementsBodyXml(ym);
+    const mort = buildAquaBreedMortalityBodyXml(ym, thai);
+    downloadSectionsDocxFallback(
+      [
+        { bodyXml: memo.bodyXml, orientation: 'portrait' },
+        { bodyXml: mov.bodyXml, orientation: 'landscape' },
+        { bodyXml: mort.bodyXml, orientation: 'landscape' }
+      ],
+      `รายงานสรุปงานเพาะเลี้ยงทั้งชุด_${ym}.docx`
+    );
+    showToast(`สร้างไฟล์ Word ทั้งชุด (.docx แท้: ปะหน้า แนวตั้ง + เคลื่อนไหว แนวนอน + ซาก แนวนอน) ${memo.monthLabel} แล้ว`);
   }
 
   function exportPlanktonDocx(sourceMonthId = 'plk-report-month') {
@@ -8639,6 +8788,8 @@ if (!window.WaghorSeniorUI) {
       reportSubMode = 'mortality';
     }
     currentActiveTab = tab;
+    const kpiStripEl = document.getElementById('kpi-strip');
+    if (kpiStripEl) kpiStripEl.classList.toggle('kpi-compact', tab !== 'log');
     document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== 'tab-' + tab));
     document.querySelectorAll('.nav-tab-desktop').forEach(b => {
       const act = b.dataset.tab === tab;
@@ -8865,6 +9016,89 @@ if (!window.WaghorSeniorUI) {
     }
   }
 
+  const AB_CONTINUOUS_KEY = 'aquabreed_continuous_mode';
+  function isContinuousModeEnabled() {
+    const cb = document.getElementById('ab-continuous-mode');
+    return cb ? Boolean(cb.checked) : true;
+  }
+  (function initContinuousModeSwitch() {
+    const cb = document.getElementById('ab-continuous-mode');
+    if (!cb) return;
+    try {
+      const saved = localStorage.getItem(AB_CONTINUOUS_KEY);
+      if (saved === '0') cb.checked = false;
+      else if (saved === '1') cb.checked = true;
+    } catch (_) {}
+    cb.setAttribute('aria-checked', cb.checked ? 'true' : 'false');
+    cb.addEventListener('change', () => {
+      cb.setAttribute('aria-checked', cb.checked ? 'true' : 'false');
+      try { localStorage.setItem(AB_CONTINUOUS_KEY, cb.checked ? '1' : '0'); } catch (_) {}
+    });
+  })();
+
+  function applyContinuousModeAfterSubmit(formKey) {
+    const keepContext = isContinuousModeEnabled();
+    if (formKey === 'death') {
+      document.getElementById('death-symptoms').value = '';
+      document.getElementById('death-note').value = '';
+      const qEl = document.getElementById('death-qty');
+      if (qEl) qEl.value = '1';
+      const lEl = document.getElementById('death-length');
+      if (lEl) lEl.value = '';
+      const wEl = document.getElementById('death-weight');
+      if (wEl) wEl.value = '';
+      if (!keepContext) {
+        const tSel = document.getElementById('death-tank');
+        if (tSel && tSel.options.length > 0) {
+          tSel.selectedIndex = 0;
+          tSel.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+        setSharedDate(todayIso());
+      } else {
+        updateDeathFifoPreview();
+      }
+    } else if (formKey === 'move') {
+      document.getElementById('move-note').value = '';
+      const qEl = document.getElementById('move-qty');
+      if (qEl) qEl.value = '1';
+      if (!keepContext) {
+        const tSel = document.getElementById('move-tank');
+        if (tSel && tSel.options.length > 0) {
+          tSel.selectedIndex = 0;
+          tSel.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+        setSharedDate(todayIso());
+      }
+    } else if (formKey === 'transfer') {
+      document.getElementById('trf-note').value = '';
+      const qEl = document.getElementById('trf-qty');
+      if (qEl) qEl.value = '1';
+      if (!keepContext) {
+        const tSel = document.getElementById('trf-from-tank');
+        if (tSel && tSel.options.length > 0) {
+          tSel.selectedIndex = 0;
+          tSel.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+        setSharedDate(todayIso());
+      }
+    } else if (formKey === 'promote') {
+      const qEl = document.getElementById('prm-qty');
+      if (qEl) qEl.value = '1';
+      if (!keepContext) {
+        const tSel = document.getElementById('prm-from-tank');
+        if (tSel && tSel.options.length > 0) {
+          tSel.selectedIndex = 0;
+          tSel.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+        setSharedDate(todayIso());
+      }
+    } else if (formKey === 'feed' || formKey === 'algae' || formKey === 'plankton') {
+      if (!keepContext) {
+        setSharedDate(todayIso());
+      }
+    }
+  }
+
   document.getElementById('form-death').addEventListener('submit', async (e) => {
     e.preventDefault();
     const btn = document.getElementById('btn-submit-death');
@@ -8901,8 +9135,7 @@ if (!window.WaghorSeniorUI) {
         okMsg: 'บันทึกซากสัตว์น้ำเรียบร้อยแล้ว'
       });
       if (result.ok) {
-        document.getElementById('death-symptoms').value = '';
-        document.getElementById('death-note').value = '';
+        applyContinuousModeAfterSubmit('death');
       }
     } catch (err) {
       console.error(err);
@@ -8955,7 +9188,7 @@ if (!window.WaghorSeniorUI) {
         },
         okMsg: 'บันทึกรายการรับเข้า/ส่งออกเรียบร้อยแล้ว'
       });
-      if (result.ok) document.getElementById('move-note').value = '';
+      if (result.ok) applyContinuousModeAfterSubmit('move');
     } catch (err) {
       console.error(err);
       showToast(err.message, true);
@@ -8998,7 +9231,7 @@ if (!window.WaghorSeniorUI) {
         },
         okMsg: trfScope === 'AQUALOG_DISPLAY' ? 'ส่งคำขอโอนเข้าตู้จัดแสดงใน AquaLog แล้ว' : 'สร้างรายการโอนย้ายภายในแผนกเพาะเลี้ยงแล้ว'
       });
-      if (result.ok) document.getElementById('trf-note').value = '';
+      if (result.ok) applyContinuousModeAfterSubmit('transfer');
     } catch (err) {
       console.error(err);
       showToast(err.message, true);
@@ -9018,7 +9251,7 @@ if (!window.WaghorSeniorUI) {
     btn.disabled = true;
     try {
       const payload = { move_date: activeDateIso, from_tank_id: fromTank, to_tank_id: toTank, species_id, qty };
-      await runOptimisticMutation({
+      const result = await runOptimisticMutation({
         action: 'promoteStage',
         payload,
         applyOptimistic: () => {
@@ -9042,6 +9275,7 @@ if (!window.WaghorSeniorUI) {
         },
         okMsg: 'บันทึกเลื่อนขั้นลูกพันธุ์ → พ่อแม่พันธุ์เรียบร้อยแล้ว'
       });
+      if (result && result.ok) applyContinuousModeAfterSubmit('promote');
     } catch (err) {
       console.error(err);
       showToast(err.message, true);
@@ -9090,7 +9324,10 @@ if (!window.WaghorSeniorUI) {
         },
         okMsg: editId ? 'อัปเดตข้อมูลอาหารมีชีวิตเรียบร้อยแล้ว' : 'บันทึกผลผลิตอาหารมีชีวิตเรียบร้อยแล้ว'
       });
-      if (result.ok) resetFeedForm();
+      if (result.ok) {
+        resetFeedForm();
+        applyContinuousModeAfterSubmit('feed');
+      }
     } catch (err) {
       console.error(err);
       showToast(err.message, true);
@@ -9153,7 +9390,10 @@ if (!window.WaghorSeniorUI) {
         },
         okMsg: editId ? 'อัปเดตข้อมูลแพลงก์ตอนภาคสนามแล้ว' : 'บันทึกข้อมูลแพลงก์ตอนภาคสนามเรียบร้อยแล้ว'
       });
-      if (result.ok) resetAlgForm();
+      if (result.ok) {
+        resetAlgForm();
+        applyContinuousModeAfterSubmit('algae');
+      }
     } catch (err) {
       console.error(err);
       showToast(err.message, true);
@@ -9216,7 +9456,10 @@ if (!window.WaghorSeniorUI) {
         },
         okMsg: editId ? 'อัปเดตข้อมูลแพลงก์ตอนรายวันแล้ว' : 'บันทึกข้อมูลแพลงก์ตอนรายวันเรียบร้อยแล้ว'
       });
-      if (result.ok) resetPlkForm();
+      if (result.ok) {
+        resetPlkForm();
+        applyContinuousModeAfterSubmit('plankton');
+      }
     } catch (err) {
       console.error(err);
       showToast(err.message, true);
@@ -9563,7 +9806,7 @@ if (!window.WaghorSeniorUI) {
     const l = state.lots.find(x => x.lot_id === lotId);
     if (!l || l.life_stage !== 'พ่อแม่พันธุ์') return;
     if (!canEditLotPrice()) {
-      showToast('สงวนสิทธิ์การแก้ไขราคาเฉพาะเจ้าหน้าที่ผู้รับผิดชอบ (STF010) เท่านั้น', true);
+      showToast('สงวนสิทธิ์การแก้ไขราคาเฉพาะผู้ดูแลระบบหรือเจ้าหน้าที่ผู้รับผิดชอบ (STF010) เท่านั้น', true);
       return;
     }
     if (editLotPriceValidation) editLotPriceValidation.reset();
@@ -9590,7 +9833,7 @@ if (!window.WaghorSeniorUI) {
     const zeroCb = document.getElementById('ep-apply-zero');
     zeroCb.checked = false;
     if (otherZeroLots.length > 0) {
-      document.getElementById('ep-apply-zero-label').textContent = `พบพ่อแม่พันธุ์ชนิดนี้อีก ${fmtNum(otherZeroLots.length)} Lot ที่ราคา 0 บาท — ติ๊กเพื่ออัปเดตพร้อมกัน`;
+      document.getElementById('ep-apply-zero-label').textContent = `พบพ่อแม่พันธุ์ชนิดนี้อีก ${fmtNum(otherZeroLots.length)} ล็อตที่ราคา 0 บาท — ติ๊กเพื่ออัปเดตพร้อมกัน`;
       zeroWrap.classList.remove('hidden');
     } else {
       zeroWrap.classList.add('hidden');
@@ -9625,7 +9868,7 @@ if (!window.WaghorSeniorUI) {
     e.preventDefault();
     if (!editingPriceLot) return;
     if (!canEditLotPrice()) {
-      showToast('สงวนสิทธิ์การแก้ไขราคาเฉพาะเจ้าหน้าที่ผู้รับผิดชอบ (STF010) เท่านั้น', true);
+      showToast('สงวนสิทธิ์การแก้ไขราคาเฉพาะผู้ดูแลระบบหรือเจ้าหน้าที่ผู้รับผิดชอบ (STF010) เท่านั้น', true);
       return;
     }
     const raw = document.getElementById('ep-new-cost').value;
@@ -9811,7 +10054,7 @@ if (!window.WaghorSeniorUI) {
     const plkBtn = e.target.closest('.btn-del-plk');
     if (plkBtn) return deleteRecordAction('deletePlanktonLog', 'log_id', plkBtn.dataset.delPlk, 'plankton_lab', 'log_id', 'ยืนยันลบรายการแพลงก์ตอนรายวันนี้หรือไม่?', 'ลบรายการแพลงก์ตอนแล้ว', plkBtn);
     const algBtn = e.target.closest('.btn-del-alg');
-    if (algBtn) return deleteRecordAction('deleteMassAlgae', 'algae_id', algBtn.dataset.delAlg, 'mass_algae', 'algae_id', 'ยืนยันลบรายการสาหร่าย Mass นี้หรือไม่?', 'ลบรายการสาหร่าย Mass แล้ว', algBtn);
+    if (algBtn) return deleteRecordAction('deleteMassAlgae', 'algae_id', algBtn.dataset.delAlg, 'mass_algae', 'algae_id', 'ยืนยันลบรายการสาหร่ายแบบเลี้ยงรวมนี้หรือไม่?', 'ลบรายการสาหร่ายแบบเลี้ยงรวมแล้ว', algBtn);
   });
 
   /* Buttons */
@@ -9819,6 +10062,7 @@ if (!window.WaghorSeniorUI) {
   document.getElementById('btn-sync-cross').addEventListener('click', () => syncAll({ silent: false }));
   document.getElementById('btn-sync-retry')?.addEventListener('click', () => syncAll({ silent: false }));
   document.getElementById('outboxSyncBtn')?.addEventListener('click', () => flushOutbox({ silent: false }));
+  document.getElementById('btn-ab-full-docx')?.addEventListener('click', exportFullBundleDocx);
   document.getElementById('btn-export-docx').addEventListener('click', exportMemoDocx);
   document.getElementById('btn-plk-docx').addEventListener('click', () => exportPlanktonDocx('plk-report-month'));
   document.getElementById('btn-report-plk-docx').addEventListener('click', () => exportPlanktonDocx('report-plk-month'));
@@ -10556,6 +10800,41 @@ if (!window.WaghorSeniorUI) {
     </div>
   </div>
 
+  <!-- EDIT MOVEMENT MODAL (แก้ไขรายการรับเข้า / ย้าย / ส่งออก) -->
+  <div id="modal-edit-movement" role="dialog" aria-modal="true" aria-label="แก้ไขรายการเคลื่อนไหวสัตว์น้ำ" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-end sm:items-center justify-center p-3 no-print">
+    <div class="bg-white rounded-2xl max-w-lg w-full max-h-[88vh] overflow-y-auto p-5 space-y-4 shadow-xl">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <div>
+          <h3 class="font-heading font-bold text-base text-[#0B1F3A]">แก้ไขรายการเคลื่อนไหวสัตว์น้ำ</h3>
+          <div id="em-meta" class="text-xs text-slate-500 mt-0.5"></div>
+        </div>
+        <button id="btn-close-edit-move" type="button" aria-label="ปิดหน้าต่างแก้ไขรายการ" class="tap-target p-2 rounded-xl hover:bg-slate-100">✕</button>
+      </div>
+      <form id="form-edit-movement" class="space-y-3">
+        <input id="em-move-id" type="hidden" />
+        <div>
+          <label for="em-date" class="block text-sm font-semibold text-slate-700 mb-1">วันที่บันทึก (ค.ศ. YYYY-MM-DD)</label>
+          <input id="em-date" type="date" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 min-h-[44px]" />
+        </div>
+        <div>
+          <label for="em-category" class="block text-sm font-semibold text-slate-700 mb-1">ประเภท / แหล่งที่มา</label>
+          <input id="em-category" type="text" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 min-h-[44px]" />
+        </div>
+        <div>
+          <label for="em-note" class="block text-sm font-semibold text-slate-700 mb-1">หมายเหตุ</label>
+          <textarea id="em-note" rows="3" class="w-full rounded-xl border border-slate-300 px-3 py-2.5" placeholder="ระบุรายละเอียดเพิ่มเติม..."></textarea>
+        </div>
+        <div class="text-xs text-slate-500 bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+          หากต้องการแก้ไข <b>จำนวน ตู้ หรือชนิดสัตว์น้ำ</b> กรุณากด <b>"ยกเลิกคืนสต็อก"</b> แล้วบันทึกใหม่เพื่อรักษาความถูกต้องของยอดล็อตสะสม
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button id="btn-cancel-edit-move" type="button" class="tap-target px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-700 text-sm font-bold">ยกเลิก</button>
+          <button id="btn-save-edit-move" type="submit" class="tap-target px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold">บันทึกการแก้ไข</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- SENIOR-FRIENDLY 40+ UNIFICATION ENHANCEMENT SCRIPT -->
   <script>
   (function () {
@@ -10666,14 +10945,28 @@ if (!window.WaghorSeniorUI) {
           card.style.cursor = 'pointer';
           card.setAttribute('role', 'button');
           card.setAttribute('tabindex', '0');
-          const goStock = () => {
+          const goShortcut = () => {
+            if (kpiStrip.dataset.kpiRole === 'kanittha') {
+              if (idx === 3) {
+                const repTab = document.querySelector('#desktop-nav [data-tab="report"]') || document.querySelector('.nav-btn[data-tab="report"]');
+                if (repTab) repTab.click();
+                const plkRepBtn = document.querySelector('.report-sub-btn[data-rmode="plankton"]');
+                if (plkRepBtn) plkRepBtn.click();
+              } else {
+                const histTab = document.querySelector('#desktop-nav [data-tab="history"]') || document.querySelector('.nav-btn[data-tab="history"]');
+                if (histTab) histTab.click();
+                const plkHistBtn = document.querySelector('.hist-mode[data-hmode="plankton"]');
+                if (plkHistBtn) plkHistBtn.click();
+              }
+              return;
+            }
             const tabBtn = document.querySelector('#desktop-nav [data-tab="stock"]') || document.querySelector('.nav-btn[data-tab="stock"]');
             if (tabBtn) tabBtn.click();
             const fBtn = document.querySelector('.stock-filter[data-wfilter="' + filters[idx] + '"]');
             if (fBtn) fBtn.click();
           };
-          card.addEventListener('click', goStock);
-          card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); goStock(); } });
+          card.addEventListener('click', goShortcut);
+          card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); goShortcut(); } });
         });
       }
 
@@ -10760,7 +11053,7 @@ if (!window.WaghorSeniorUI) {
         });
       }
 
-      // 6. History Search Debounce + Cancel Movement with 5s Undo Toast
+      // 6. History Search Debounce + Edit & Cancel Movement with 5s Undo Toast
       const histSearch = document.getElementById('hist-search');
       if (histSearch && typeof renderHistory === 'function') {
         let hTimer = null;
@@ -10770,9 +11063,75 @@ if (!window.WaghorSeniorUI) {
         });
       }
 
+      const emModal = document.getElementById('modal-edit-movement');
+      const emForm = document.getElementById('form-edit-movement');
+      const closeEditMoveModal = () => { if (emModal) emModal.classList.add('hidden'); };
+      document.getElementById('btn-close-edit-move')?.addEventListener('click', closeEditMoveModal);
+      document.getElementById('btn-cancel-edit-move')?.addEventListener('click', closeEditMoveModal);
+      if (emModal) {
+        emModal.addEventListener('click', (e) => { if (e.target === emModal) closeEditMoveModal(); });
+      }
+      if (emForm) {
+        emForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const moveId = document.getElementById('em-move-id').value.trim();
+          const moveDate = document.getElementById('em-date').value.trim();
+          const category = document.getElementById('em-category').value.trim();
+          const note = document.getElementById('em-note').value.trim();
+          if (!moveId || !moveDate || !category) return;
+          if (typeof isFutureDate === 'function' && isFutureDate(moveDate)) {
+            if (typeof showToast === 'function') showToast('ไม่สามารถบันทึกวันที่ล่วงหน้าในอนาคตได้', true);
+            return;
+          }
+          const rec = (state.movements || []).find(x => x.move_id === moveId);
+          if (!rec) return;
+          const prev = { move_date: rec.move_date, category: rec.category, note: rec.note };
+          const sysTags = (String(rec.note || '').match(/(?:CREATED_LOT|CARRIED_LOTS):[^\n|]+/g) || []).join(' | ');
+          const finalNote = sysTags ? (note ? (note + ' | ' + sysTags) : sysTags) : note;
+          const saveBtn = document.getElementById('btn-save-edit-move');
+          if (saveBtn) { saveBtn.disabled = true; saveBtn.textContent = 'กำลังบันทึก...'; }
+          rec.move_date = moveDate;
+          rec.category = category;
+          rec.note = finalNote;
+          if (typeof renderAll === 'function') renderAll();
+          try {
+            if (typeof apiPost === 'function') {
+              await apiPost('editMovement', { move_id: moveId, move_date: moveDate, category, note });
+            }
+            closeEditMoveModal();
+            if (typeof showToast === 'function') showToast('แก้ไขรายละเอียดรายการเคลื่อนไหวเรียบร้อยแล้ว');
+          } catch (err) {
+            console.error(err);
+            rec.move_date = prev.move_date;
+            rec.category = prev.category;
+            rec.note = prev.note;
+            if (typeof renderAll === 'function') renderAll();
+            if (typeof showToast === 'function') showToast('แก้ไขรายการไม่สำเร็จ: ' + (err.message || err), true);
+          } finally {
+            if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = 'บันทึกการแก้ไข'; }
+          }
+        });
+      }
+
       const histList = document.getElementById('history-list');
       if (histList) {
         histList.addEventListener('click', (e) => {
+          const editBtn = e.target.closest('.btn-edit-move');
+          if (editBtn && emModal && typeof state !== 'undefined') {
+            const moveId = editBtn.dataset.editMove;
+            const rec = (state.movements || []).find(x => x.move_id === moveId);
+            if (!rec) return;
+            document.getElementById('em-move-id').value = rec.move_id;
+            document.getElementById('em-date').value = String(rec.move_date || '').slice(0, 10);
+            document.getElementById('em-category').value = rec.category || '';
+            const cleanNote = String(rec.note || '').replace(/\|?\s*(?:CREATED_LOT|CARRIED_LOTS):[^\n|]+/g, '').trim();
+            document.getElementById('em-note').value = cleanNote;
+            const meta = (rec.species_name_snapshot || '') + ' • ' + Number(rec.qty || 0) + ' ตัว';
+            document.getElementById('em-meta').textContent = meta;
+            emModal.classList.remove('hidden');
+            return;
+          }
+
           const btn = e.target.closest('.btn-cancel-move');
           if (!btn || typeof state === 'undefined') return;
           const moveId = btn.dataset.cancelMove;
@@ -11126,7 +11485,17 @@ if (!window.WaghorSeniorUI) {
         const movRows = (state.movements || []).filter(m => !ym || (m.move_date && m.move_date.startsWith(ym)));
         const tName = typeof tankName === 'function' ? tankName : (id) => id || '-';
         const headers = ['วันที่', 'ประเภท', 'ชนิดสัตว์น้ำ', 'ช่วงวัย', 'ต้นทาง', 'ปลายทาง', 'จำนวน', 'สถานะ', 'หมายเหตุ'];
-        const rows = movRows.map(m => [m.move_date, m.category, m.species_name_snapshot, m.life_stage, m.from_tank_id ? tName(m.from_tank_id) : '-', m.to_tank_id ? tName(m.to_tank_id) : 'นอกระบบ', m.qty, m.transfer_status, m.note || '']);
+        const rows = movRows.map(m => [
+          m.move_date,
+          m.category,
+          m.species_name_snapshot,
+          m.life_stage,
+          m.from_tank_id ? tName(m.from_tank_id) : '-',
+          m.to_tank_id ? tName(m.to_tank_id) : 'นอกระบบ',
+          m.qty,
+          window.WaghorSeniorUI ? window.WaghorSeniorUI.translateBadge(m.transfer_status) : m.transfer_status,
+          String(m.note || '').replace(/\|?\s*(?:CREATED_LOT|CARRIED_LOTS):[^\n|]+/g, '').trim()
+        ]);
         window.WaghorExport.downloadCsv('Waghor_AquaBreed_Movements_' + (ym || 'all') + '.csv', headers, rows);
       });
 
