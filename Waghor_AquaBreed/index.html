@@ -226,10 +226,14 @@
       -webkit-overflow-scrolling: touch;
     }
     .memo-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 0.75rem 0; }
-    .memo-table th, .memo-table td { border: 1px solid var(--bot-border); padding: 4px 6px; text-align: center; color: var(--bot-text); }
+    .memo-table th, .memo-table td { border: 1px solid var(--bot-border); padding: 5px 8px; text-align: center; vertical-align: middle; line-height: 1.4; color: var(--bot-text); word-break: normal; overflow-wrap: break-word; }
+    .memo-table th { line-height: 1.3; text-wrap: balance; }
     .memo-paper .memo-table th, .memo-paper .memo-table td { border-color: #1E293B; color: #000000; }
     .memo-table td.left { text-align: left; }
     .memo-table td.right { text-align: right; }
+    .memo-table .col-nowrap { white-space: nowrap; }
+    .memo-table td.top, .memo-table th.top { vertical-align: top; }
+    .memo-table.table-issues td { vertical-align: top; }
 
     /* Comprehensive Dark Mode Surface & Text Harmony */
     html[data-theme="dark"] .bg-white:not(.memo-paper) { background-color: var(--bot-surface) !important; }
@@ -3622,7 +3626,7 @@
       <table class="memo-table">
         <thead>
           <tr class="bg-slate-100">
-            <th>วันที่</th><th>ชนิดแพลงก์ตอน</th><th>ผลผลิต (ล.)</th><th>หัวเชื้อ / อาหารโรติเฟอร์ (ล.)</th><th>อาหารสัตว์น้ำ / อาร์ทีเมีย (ล.)</th><th>สัตว์น้ำที่ให้และหมายเหตุ</th>${canEdit ? '<th>จัดการ</th>' : ''}
+            <th class="col-nowrap">วันที่</th><th class="col-nowrap">ชนิดแพลงก์ตอน</th><th class="col-nowrap">ผลผลิต<br/>(ล.)</th><th class="col-nowrap">หัวเชื้อ / อาหารโรติเฟอร์<br/>(ล.)</th><th class="col-nowrap">อาหารสัตว์น้ำ / อาร์ทีเมีย<br/>(ล.)</th><th>สัตว์น้ำที่ให้และหมายเหตุ</th>${canEdit ? '<th>จัดการ</th>' : ''}
           </tr>
         </thead>
         <tbody>
@@ -3678,8 +3682,8 @@
       <table class="memo-table">
         <thead>
           <tr class="bg-slate-100">
-            <th>วันที่</th><th>ในแลป (ลิตร)</th><th>ภาคสนาม (ลิตร)</th><th>อื่นๆ (ลิตร)</th><th>รวม (ลิตร)</th>
-            <th>หมายเหตุ</th><th>ปุ๋ย 500 (ครั้ง)</th><th>ปุ๋ย 1000 (ครั้ง)</th><th>สำลี</th><th>Clave</th><th>ฐาน/กิจกรรม</th><th>อื่นๆ</th>
+            <th class="col-nowrap">วันที่</th><th class="col-nowrap">ในแลป<br/>(ลิตร)</th><th class="col-nowrap">ภาคสนาม<br/>(ลิตร)</th><th class="col-nowrap">อื่นๆ<br/>(ลิตร)</th><th class="col-nowrap">รวม<br/>(ลิตร)</th>
+            <th class="col-nowrap">หมายเหตุ</th><th class="col-nowrap">ปุ๋ย 500<br/>(ครั้ง)</th><th class="col-nowrap">ปุ๋ย 1000<br/>(ครั้ง)</th><th class="col-nowrap">สำลี</th><th class="col-nowrap">Clave</th><th class="col-nowrap">ฐาน/กิจกรรม</th><th class="col-nowrap">อื่นๆ</th>
             ${canEdit ? '<th>จัดการ</th>' : ''}
           </tr>
         </thead>
@@ -3689,7 +3693,7 @@
             const f500 = (r.fertilizer_500 !== '' && r.fertilizer_500 !== undefined) ? esc(r.fertilizer_500) : '';
             const f1000 = (r.fertilizer_1000 !== '' && r.fertilizer_1000 !== undefined) ? esc(r.fertilizer_1000) : '';
             return `<tr>
-              <td>${esc(fmtThaiDate(r.log_date))}</td>
+              <td class="col-nowrap">${esc(fmtThaiDate(r.log_date))}</td>
               <td>${fmtDec(r.lab_liters)}</td>
               <td>${fmtDec(r.field_liters)}</td>
               <td>${fmtDec(r.other_liters)}</td>
@@ -3753,7 +3757,7 @@
     const canEdit = canWriteScope(curScope);
     const wrap = document.getElementById('plk-issues-list');
     wrap.innerHTML = issues.length ? `
-      <table class="memo-table">
+      <table class="memo-table table-issues">
         <thead>
           <tr class="bg-slate-100">
             <th style="width:6%">ข้อ</th>
@@ -3818,8 +3822,8 @@
       <table class="memo-table">
         <thead>
           <tr>
-            <th>วัน/เดือน/ปี</th><th>ในแลป (ลิตร)</th><th>ภาคสนาม (ลิตร)</th><th>อื่นๆ (ลิตร)</th><th>รวม (ลิตร)</th>
-            <th>หมายเหตุ</th><th>ปุ๋ย 500 (ครั้ง)</th><th>ปุ๋ย 1000 (ครั้ง)</th><th>สำลี</th><th>Clave</th><th>ฐาน/กิจกรรม</th><th>อื่นๆ</th>
+            <th class="col-nowrap">วัน/เดือน/ปี</th><th class="col-nowrap">ในแลป<br/>(ลิตร)</th><th class="col-nowrap">ภาคสนาม<br/>(ลิตร)</th><th class="col-nowrap">อื่นๆ<br/>(ลิตร)</th><th class="col-nowrap">รวม<br/>(ลิตร)</th>
+            <th class="col-nowrap">หมายเหตุ</th><th class="col-nowrap">ปุ๋ย 500<br/>(ครั้ง)</th><th class="col-nowrap">ปุ๋ย 1000<br/>(ครั้ง)</th><th class="col-nowrap">สำลี</th><th class="col-nowrap">Clave</th><th class="col-nowrap">ฐาน/กิจกรรม</th><th class="col-nowrap">อื่นๆ</th>
           </tr>
         </thead>
         <tbody>
@@ -3828,7 +3832,7 @@
             const f500 = (r.fertilizer_500 !== '' && r.fertilizer_500 !== undefined) ? esc(r.fertilizer_500) : '';
             const f1000 = (r.fertilizer_1000 !== '' && r.fertilizer_1000 !== undefined) ? esc(r.fertilizer_1000) : '';
             return `<tr>
-              <td>${esc(fmtThaiDateFull(r.log_date))}</td>
+              <td class="col-nowrap">${esc(fmtThaiDateFull(r.log_date))}</td>
               <td>${fmtDec(r.lab_liters)}</td>
               <td>${fmtDec(r.field_liters)}</td>
               <td>${fmtDec(r.other_liters)}</td>
@@ -3857,7 +3861,7 @@
       </table>
 
       <div class="font-bold text-sm mt-4 mb-1">สรุปปัญหาและแนวทางการแก้ไข</div>
-      <table class="memo-table">
+      <table class="memo-table table-issues">
         <thead>
           <tr>
             <th style="width:34%">ปัญหาที่เกิดจากการปฏิบัติงาน</th>
@@ -4289,16 +4293,16 @@
             <th rowspan="2">หมายเหตุ</th>
           </tr>
           <tr class="bg-slate-100">
-            <th>เดิม</th><th>เพิ่ม</th><th>จำนวน(ตัว)</th><th>วันที่ส่งออก</th>
+            <th class="col-nowrap">เดิม</th><th class="col-nowrap">เพิ่ม</th><th class="col-nowrap">จำนวน<br/>(ตัว)</th><th class="col-nowrap">วันที่ส่งออก</th>
           </tr>
         </thead>
         <tbody>
           ${d.cichlidRows.map(r => `
             <tr>
-              <td class="left">${esc(r.label)}</td>
+              <td class="left col-nowrap">${esc(r.label)}</td>
               <td>${fmtNum(r.prev)}</td><td>${r.added ? fmtNum(r.added) : ''}</td>
               <td>${r.dead ? fmtNum(r.dead) : ''}</td>
-              <td>${r.exported ? fmtNum(r.exported) : ''}</td><td>${esc(r.exportDates || '')}</td>
+              <td>${r.exported ? fmtNum(r.exported) : ''}</td><td class="col-nowrap">${esc(r.exportDates || '')}</td>
               <td>${r.sold ? fmtNum(r.sold) : ''}</td>
               <td>${fmtNum(r.rem)}</td><td>${esc(r.note)}</td>
             </tr>`).join('')}
@@ -4334,15 +4338,15 @@
             <th rowspan="2">หมายเหตุ</th>
           </tr>
           <tr class="bg-slate-100">
-            <th>เดิม</th><th>เพิ่ม</th><th>จำนวน(ตัว)</th><th>วันที่ส่งออก</th>
+            <th class="col-nowrap">เดิม</th><th class="col-nowrap">เพิ่ม</th><th class="col-nowrap">จำนวน<br/>(ตัว)</th><th class="col-nowrap">วันที่ส่งออก</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td class="left">ปลาปอมปาดัวร์ (ลูกพันธุ์)</td>
+            <td class="left col-nowrap">ปลาปอมปาดัวร์ (ลูกพันธุ์)</td>
             <td>${fmtNum(d.discusRow.prev)}</td><td>${d.discusRow.added ? fmtNum(d.discusRow.added) : ''}</td>
             <td>${d.discusRow.dead ? fmtNum(d.discusRow.dead) : ''}</td>
-            <td>${d.discusRow.exported ? fmtNum(d.discusRow.exported) : ''}</td><td>${esc(d.discusRow.exportDates || '')}</td>
+            <td>${d.discusRow.exported ? fmtNum(d.discusRow.exported) : ''}</td><td class="col-nowrap">${esc(d.discusRow.exportDates || '')}</td>
             <td>${d.discusRow.sold ? fmtNum(d.discusRow.sold) : ''}</td>
             <td>${fmtNum(d.discusRow.rem)}</td><td class="left text-xs">${d.discusRow.rem === 0 ? 'ยังไม่ได้ลูกพันธุ์' : ''}</td>
           </tr>
@@ -4362,7 +4366,7 @@
       <table class="memo-table mb-2">
         <thead>
           <tr class="bg-slate-100">
-            <th>ชนิดแพลงก์ตอน</th><th>ผลผลิตที่ได้ (ลิตร)</th><th>หัวเชื้อเพื่อขยายต่อ (ลิตร)</th><th>เป็นอาหารสัตว์น้ำ (ลิตร)</th><th>หมายเหตุ</th>
+            <th class="col-nowrap">ชนิดแพลงก์ตอน</th><th class="col-nowrap">ผลผลิตที่ได้<br/>(ลิตร)</th><th class="col-nowrap">หัวเชื้อเพื่อขยายต่อ<br/>(ลิตร)</th><th class="col-nowrap">เป็นอาหารสัตว์น้ำ<br/>(ลิตร)</th><th class="col-nowrap">หมายเหตุ</th>
           </tr>
         </thead>
         <tbody>
@@ -4386,7 +4390,7 @@
       <table class="memo-table mb-2">
         <thead>
           <tr class="bg-slate-100">
-            <th>ชนิดแพลงก์ตอน</th><th>ผลผลิตที่ได้ (ลิตร)</th><th>เป็นอาหารโรติเฟอร์ (ลิตร)</th><th>เป็นอาหารอาร์ทีเมีย (ลิตร)</th><th>หมายเหตุ</th>
+            <th class="col-nowrap">ชนิดแพลงก์ตอน</th><th class="col-nowrap">ผลผลิตที่ได้<br/>(ลิตร)</th><th class="col-nowrap">เป็นอาหารโรติเฟอร์<br/>(ลิตร)</th><th class="col-nowrap">เป็นอาหารอาร์ทีเมีย<br/>(ลิตร)</th><th class="col-nowrap">หมายเหตุ</th>
           </tr>
         </thead>
         <tbody>
@@ -4407,7 +4411,7 @@
       ${renderPhotoGrid(techinTetPhotos)}
 
       <div class="font-bold text-sm mt-4 mb-1">ปัญหาที่เกิดจากการปฏิบัติงานและแนวทางการแก้ปัญหา</div>
-      <table class="memo-table mb-6">
+      <table class="memo-table table-issues mb-6">
         <thead>
           <tr class="bg-slate-100">
             <th style="width:6%">ข้อ</th>
@@ -4615,18 +4619,18 @@
             <th rowspan="2">หมายเหตุ</th>
           </tr>
           <tr class="bg-slate-100">
-            <th>เดิม</th><th>เพิ่ม</th><th>จำนวน(ตัว)</th><th>วันที่ส่งออก</th>
+            <th class="col-nowrap">เดิม</th><th class="col-nowrap">เพิ่ม</th><th class="col-nowrap">จำนวน<br/>(ตัว)</th><th class="col-nowrap">วันที่ส่งออก</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td class="left">ลูกปลาฉลามกบ</td>
+            <td class="left col-nowrap">ลูกปลาฉลามกบ</td>
             <td>${d.juv.prev || ''}</td><td>${d.juv.add || ''}</td><td>${d.juv.hatch || ''}</td>
-            <td class="text-rose-700">${d.juv.dead || 0}</td><td>${d.juv.exp || ''}</td><td>${esc(d.juv.expDates)}</td>
+            <td class="text-rose-700">${d.juv.dead || 0}</td><td>${d.juv.exp || ''}</td><td class="col-nowrap">${esc(d.juv.expDates)}</td>
             <td>${fmtNum(d.juv.rem)}</td><td></td>
           </tr>
           <tr>
-            <td class="left">ไข่ปลาฉลามกบ</td>
+            <td class="left col-nowrap">ไข่ปลาฉลามกบ</td>
             <td>${fmtNum(d.egg.prev)}</td><td>${d.egg.add ? fmtNum(d.egg.add) : ''}</td><td>${d.egg.hatch || ''}</td>
             <td class="text-rose-700">${fmtNum(d.egg.bad)}</td><td></td><td></td>
             <td>${fmtNum(d.egg.rem)}</td><td></td>
@@ -4678,19 +4682,19 @@
             <th rowspan="2">หมายเหตุ</th>
           </tr>
           <tr class="bg-slate-100">
-            <th>จำนวน(ตัว)</th><th>วันที่รับเข้า</th><th>จำนวน(ตัว)</th><th>วันที่ส่งออก</th>
+            <th class="col-nowrap">จำนวน<br/>(ตัว)</th><th class="col-nowrap">วันที่รับเข้า</th><th class="col-nowrap">จำนวน<br/>(ตัว)</th><th class="col-nowrap">วันที่ส่งออก</th>
           </tr>
         </thead>
         <tbody>
           ${d.natRows.map(r => `
             <tr>
               <td>${r.no}</td>
-              <td class="left">${esc(r.species)}</td>
+              <td class="left col-nowrap">${esc(r.species)}</td>
               <td>${fmtNum(r.initial)}</td>
-              <td>${esc(r.receivedDate)}</td>
+              <td class="col-nowrap">${esc(r.receivedDate)}</td>
               <td class="text-rose-700">${r.dead ? fmtNum(r.dead) : ''}</td>
               <td>${r.exp ? fmtNum(r.exp) : ''}</td>
-              <td>${esc(r.expDates)}</td>
+              <td class="col-nowrap">${esc(r.expDates)}</td>
               <td>${fmtNum(r.rem)}</td>
               <td class="left text-xs">${esc(r.note)}</td>
             </tr>`).join('')}
@@ -4708,7 +4712,7 @@
       </div>
 
       <div class="font-bold text-sm mt-4 mb-1">ปัญหาที่เกิดจากการปฏิบัติงานและแนวทางการแก้ปัญหา</div>
-      <table class="memo-table mb-6">
+      <table class="memo-table table-issues mb-6">
         <thead>
           <tr class="bg-slate-100">
             <th style="width:6%">ข้อ</th>
@@ -4998,31 +5002,31 @@
       <table class="memo-table">
         <thead>
           <tr class="bg-slate-100">
-            <th>วัน/เดือน/ปี</th><th>ตู้/บ่อ</th><th>ชนิดซากสัตว์น้ำ</th><th>อาการที่พบ</th>
-            <th>เก็บซาก</th><th>ไม่เก็บซาก</th><th>รวม</th><th>ขนาด (ซม.)</th><th>น้ำหนัก (ก.)</th>
-            <th>ราคา/หน่วย</th><th>ราคารวม (บาท)</th><th>หมายเหตุ</th>
+            <th class="col-nowrap">วัน/เดือน/ปี</th><th style="min-width:160px">ตู้/บ่อ</th><th class="col-nowrap">ชนิดซากสัตว์น้ำ</th><th class="col-nowrap">อาการที่พบ</th>
+            <th class="col-nowrap">เก็บซาก</th><th class="col-nowrap">ไม่เก็บซาก</th><th class="col-nowrap">รวม</th><th class="col-nowrap">ขนาด<br/>(ซม.)</th><th class="col-nowrap">น้ำหนัก<br/>(ก.)</th>
+            <th class="col-nowrap">ราคา/<br/>หน่วย</th><th class="col-nowrap">ราคารวม<br/>(บาท)</th><th class="col-nowrap">หมายเหตุ</th>
           </tr>
         </thead>
         <tbody>
           ${list.length ? list.map(d => `
             <tr>
-              <td>${esc(fmt(fmtThaiDate(d.death_date)))}</td>
+              <td class="col-nowrap">${esc(fmt(fmtThaiDate(d.death_date)))}</td>
               <td class="left">${esc(tankDisplayNameOnly(d.tank_id))}</td>
-              <td class="left">${esc(d.species_name_snapshot)}</td>
-              <td class="left">${esc(d.symptoms)}</td>
-              <td>${d.carcass_handling === 'เก็บซาก' ? esc(fmt(d.qty_dead)) : '-'}</td>
-              <td>${d.carcass_handling !== 'เก็บซาก' ? esc(fmt(d.qty_dead)) : '-'}</td>
-              <td><b>${esc(fmt(d.qty_dead))}</b></td>
-              <td>${d.length_cm ? esc(fmt(d.length_cm)) : '-'}</td>
-              <td>${d.weight_g ? esc(fmt(d.weight_g)) : '-'}</td>
-              <td class="right">${esc(fmt(fmtNum(d.unit_cost)))}</td>
-              <td class="right">${esc(fmt(fmtNum(d.total_cost)))}</td>
-              <td class="left">${esc(resolveMortalityDisplayNote(d))}</td>
+              <td class="left col-nowrap">${esc(d.species_name_snapshot)}</td>
+              <td class="left" style="min-width:110px">${esc(d.symptoms)}</td>
+              <td class="col-nowrap">${d.carcass_handling === 'เก็บซาก' ? esc(fmt(d.qty_dead)) : '-'}</td>
+              <td class="col-nowrap">${d.carcass_handling !== 'เก็บซาก' ? esc(fmt(d.qty_dead)) : '-'}</td>
+              <td class="col-nowrap"><b>${esc(fmt(d.qty_dead))}</b></td>
+              <td class="col-nowrap">${d.length_cm ? esc(fmt(d.length_cm)) : '-'}</td>
+              <td class="col-nowrap">${d.weight_g ? esc(fmt(d.weight_g)) : '-'}</td>
+              <td class="right col-nowrap">${esc(fmt(fmtNum(d.unit_cost)))}</td>
+              <td class="right col-nowrap">${esc(fmt(fmtNum(d.total_cost)))}</td>
+              <td class="left col-nowrap">${esc(resolveMortalityDisplayNote(d))}</td>
             </tr>`).join('') : '<tr><td colspan="12" class="py-4 text-slate-400">ไม่มีรายการสัตว์น้ำตายในเดือนนี้</td></tr>'}
           <tr class="bg-slate-50 font-bold">
             <td colspan="4">รวม (${esc(fmt(spSet.size))} ชนิด)</td>
-            <td>${esc(fmt(kept))}</td><td>${esc(fmt(unkept))}</td><td>${esc(fmt(totalDead))}</td>
-            <td colspan="3"></td><td class="right">${esc(fmt(fmtNum(totalVal)))}</td><td></td>
+            <td class="col-nowrap">${esc(fmt(kept))}</td><td class="col-nowrap">${esc(fmt(unkept))}</td><td class="col-nowrap">${esc(fmt(totalDead))}</td>
+            <td colspan="3"></td><td class="right col-nowrap">${esc(fmt(fmtNum(totalVal)))}</td><td></td>
           </tr>
         </tbody>
       </table>
@@ -5127,28 +5131,28 @@
       <table class="memo-table">
         <thead>
           <tr>
-            <th>ที่</th><th>รายการ</th><th>ชนิด</th><th>จำนวน (ตัว)</th><th>ตาย (ตัว)</th>
-            <th>เก็บซาก</th><th>ไม่เก็บซาก</th><th>จำหน่าย</th><th>ส่งเข้าจัดแสดง</th><th>คงเหลือ</th><th>ร้อยละ</th>
+            <th class="col-nowrap">ที่</th><th class="col-nowrap">รายการ</th><th class="col-nowrap">ชนิด</th><th class="col-nowrap">จำนวน<br/>(ตัว)</th><th class="col-nowrap">ตาย<br/>(ตัว)</th>
+            <th class="col-nowrap">เก็บซาก</th><th class="col-nowrap">ไม่เก็บซาก</th><th class="col-nowrap">จำหน่าย</th><th class="col-nowrap">ส่งเข้า<br/>จัดแสดง</th><th class="col-nowrap">คงเหลือ</th><th class="col-nowrap">ร้อยละ</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>1</td><td class="left">สัตว์น้ำจืดในตู้เพาะเลี้ยงทั้งหมด</td>
-            <td>${fmtNum(r.fw.species_count)}</td><td>${fmtNum(r.fw.total_qty)}</td><td>${fmtNum(r.fw.dead_total)}</td>
-            <td>${fmtNum(r.fw.dead_kept)}</td><td>${fmtNum(r.fw.dead_unkept)}</td><td>${fmtNum(r.fw.sold)}</td>
-            <td>${fmtNum(r.fw.sent_display)}</td><td>${fmtNum(r.fw.remaining)}</td><td>${r.fw.mort_pct.toFixed(2)}</td>
+            <td class="col-nowrap">1</td><td class="left col-nowrap">สัตว์น้ำจืดในตู้เพาะเลี้ยงทั้งหมด</td>
+            <td class="col-nowrap">${fmtNum(r.fw.species_count)}</td><td class="col-nowrap">${fmtNum(r.fw.total_qty)}</td><td class="col-nowrap">${fmtNum(r.fw.dead_total)}</td>
+            <td class="col-nowrap">${fmtNum(r.fw.dead_kept)}</td><td class="col-nowrap">${fmtNum(r.fw.dead_unkept)}</td><td class="col-nowrap">${fmtNum(r.fw.sold)}</td>
+            <td class="col-nowrap">${fmtNum(r.fw.sent_display)}</td><td class="col-nowrap">${fmtNum(r.fw.remaining)}</td><td class="col-nowrap">${r.fw.mort_pct.toFixed(2)}</td>
           </tr>
           <tr>
-            <td>2</td><td class="left">สัตว์น้ำเค็มในตู้เพาะเลี้ยงทั้งหมด</td>
-            <td>${fmtNum(r.sw.species_count)}</td><td>${fmtNum(r.sw.total_qty)}</td><td>${fmtNum(r.sw.dead_total)}</td>
-            <td>${fmtNum(r.sw.dead_kept)}</td><td>${fmtNum(r.sw.dead_unkept)}</td><td>${fmtNum(r.sw.sold)}</td>
-            <td>${fmtNum(r.sw.sent_display)}</td><td>${fmtNum(r.sw.remaining)}</td><td>${r.sw.mort_pct.toFixed(2)}</td>
+            <td class="col-nowrap">2</td><td class="left col-nowrap">สัตว์น้ำเค็มในตู้เพาะเลี้ยงทั้งหมด</td>
+            <td class="col-nowrap">${fmtNum(r.sw.species_count)}</td><td class="col-nowrap">${fmtNum(r.sw.total_qty)}</td><td class="col-nowrap">${fmtNum(r.sw.dead_total)}</td>
+            <td class="col-nowrap">${fmtNum(r.sw.dead_kept)}</td><td class="col-nowrap">${fmtNum(r.sw.dead_unkept)}</td><td class="col-nowrap">${fmtNum(r.sw.sold)}</td>
+            <td class="col-nowrap">${fmtNum(r.sw.sent_display)}</td><td class="col-nowrap">${fmtNum(r.sw.remaining)}</td><td class="col-nowrap">${r.sw.mort_pct.toFixed(2)}</td>
           </tr>
           <tr class="font-bold bg-slate-50">
             <td colspan="2">รวม</td>
-            <td>${fmtNum(r.total.species_count)}</td><td>${fmtNum(r.total.total_qty)}</td><td>${fmtNum(r.total.dead_total)}</td>
-            <td>${fmtNum(r.total.dead_kept)}</td><td>${fmtNum(r.total.dead_unkept)}</td><td>${fmtNum(r.total.sold)}</td>
-            <td>${fmtNum(r.total.sent_display)}</td><td>${fmtNum(r.total.remaining)}</td><td>${r.total.mort_pct.toFixed(2)}</td>
+            <td class="col-nowrap">${fmtNum(r.total.species_count)}</td><td class="col-nowrap">${fmtNum(r.total.total_qty)}</td><td class="col-nowrap">${fmtNum(r.total.dead_total)}</td>
+            <td class="col-nowrap">${fmtNum(r.total.dead_kept)}</td><td class="col-nowrap">${fmtNum(r.total.dead_unkept)}</td><td class="col-nowrap">${fmtNum(r.total.sold)}</td>
+            <td class="col-nowrap">${fmtNum(r.total.sent_display)}</td><td class="col-nowrap">${fmtNum(r.total.remaining)}</td><td class="col-nowrap">${r.total.mort_pct.toFixed(2)}</td>
           </tr>
         </tbody>
       </table>
