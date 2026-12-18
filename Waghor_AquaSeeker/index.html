@@ -2082,7 +2082,7 @@
               <span>คลาสในโมเดล AI (7 TARGETS + 2 DECOYS)</span>
               <span>CLASS NAMES</span>
             </div>
-            <div class="code-box">1) eagle_ray &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→ ปลากระเบนนกจุดขาว (Min: 0.85)<br>2) moon_jelly &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→ แมงกะพรุนพระจันทร์ (Min: 0.85)<br>3) pacu &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→ ปลาเปคู (Min: 0.85)<br>4) sand_goby &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→ ปลาบู่ทราย (Min: 0.80)<br>5) stone_fish &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→ ปลาหิน (Min: 0.80)<br>6) turtle &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→ เต่าตนุ (Min: 0.85)<br>7) yellow_wrasse &nbsp;&nbsp;&nbsp;→ ปลานกขุนทองเหลือง (Min: 0.85)<br>8) background &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→ พื้นหลัง/ตู้เปล่า/ปะการัง (ไม่ใช่เป้าหมาย)<br>9) hawksbill_turtle → เต่ากระ (ตัวหลอก/ไม่ใช่เป้าหมาย)</div>
+            <div class="code-box">1) eagle_ray &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→ ปลากระเบนนกจุดขาว (OOD 4-Gate)<br>2) moon_jelly &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→ แมงกะพรุนพระจันทร์ (OOD 4-Gate)<br>3) pacu &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→ ปลาเปคู (OOD 4-Gate)<br>4) sand_goby &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→ ปลาบู่ทราย (OOD 4-Gate)<br>5) stone_fish &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→ ปลาหิน (OOD 4-Gate)<br>6) turtle &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→ เต่าตนุ (OOD 4-Gate)<br>7) yellow_wrasse &nbsp;&nbsp;&nbsp;→ ปลานกขุนทองเหลือง (OOD 4-Gate)<br>8) background &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→ พื้นหลัง/ตู้เปล่า/ปะการัง (ไม่ใช่เป้าหมาย)<br>9) hawksbill_turtle → เต่ากระ (ตัวหลอก/ไม่ใช่เป้าหมาย)</div>
             <button type="button" class="btn-secondary full" id="btnOpenResetModal">รีเซ็ตความคืบหน้าเกมในเครื่องนี้</button>
           </div>
         </section>
@@ -2169,7 +2169,7 @@
           nameSci: 'Aetobatus ocellatus',
           clue1: 'นักร่อนแห่งท้องทะเลที่มีครีบอกแผ่กว้างคล้ายปีกนก ด้านหลังสีเข้มแต้มจุดขาวกระจายทั่วตัว ใต้ท้องสีขาวสะอาด และมีหางเรียวยาวยื่นออกไปด้านหลัง',
           clue2: 'พิกัดโซน: ตู้จัดแสดงขนาดใหญ่ / อุโมงค์ปลาทะเล (มักว่ายโฉบผ่านกลางน้ำอย่างสง่างาม)',
-          minConfidence: 0.85,
+          minConfidence: 0.76,
           fact: 'ปลากระเบนนกจุดขาวใช้จะงอยปากที่แข็งแรงคุ้ยหาหอยและปูตามพื้นทราย ลวดลายจุดขาวบนแผ่นหลังของแต่ละตัวมีเอกลักษณ์เฉพาะไม่ซ้ำกันคล้ายลายนิ้วมือมนุษย์',
           img: './assets/target-eagle-ray.jpg?v=2'
         },
@@ -2181,7 +2181,7 @@
           nameSci: 'Aurelia aurita',
           clue1: 'สัตว์ทะเลตัวโปร่งแสงรูปร่างคล้ายร่มที่ลอยพริ้วไหวเรืองแสงเบา ๆ ในน้ำ จุดเด่นคือลวดลายรูปเกือกม้า 4 วงตรงกลางร่มดูคล้ายใบโคลเวอร์ 4 แฉก',
           clue2: 'พิกัดโซน: ตู้จัดแสดงแมงกะพรุนเรืองแสง (ตู้ทรงกระบอก/ไฟสีน้ำเงิน)',
-          minConfidence: 0.85,
+          minConfidence: 0.76,
           fact: 'แมงกะพรุนพระจันทร์มีน้ำเป็นส่วนประกอบในร่างกายมากถึง 95% ไม่มีสมอง หัวใจ หรือกระดูก และลวดลาย 4 วงตรงกลางร่มแท้จริงแล้วคืออวัยวะสืบพันธุ์ของมัน',
           img: './assets/target-moon-jelly.jpg?v=2'
         },
@@ -2193,7 +2193,7 @@
           nameSci: 'Colossoma macropomum',
           clue1: 'ปลาน้ำจืดลำตัวป้อมแบนขนาดใหญ่สีเทาเข้มถึงดำ หน้าตาละม้ายคล้ายปิรันยาแต่จริง ๆ แล้วชอบกินพืชและผลไม้เป็นหลัก แถมมีฟันสี่เหลี่ยมคล้ายฟันคน!',
           clue2: 'พิกัดโซน: ตู้จัดแสดงปลาน้ำจืดขนาดใหญ่ (โซนปลาน้ำจืด)',
-          minConfidence: 0.85,
+          minConfidence: 0.78,
           fact: 'ปลาเปคูมีถิ่นกำเนิดในลุ่มแม่น้ำแอมะซอน แม้จะมีลักษณะภายนอกคล้ายปลาปิรันยาแต่มีนิสัยสงบกว่า และใช้ฟันกรามที่แข็งแรงในการบดเคี้ยวเมล็ดพืชและผลไม้ที่ตกลงน้ำ',
           img: './assets/target-pacu.jpg?v=2'
         },
@@ -2205,7 +2205,7 @@
           nameSci: 'Istigobius sp.',
           clue1: 'ปลานักพรางตัวขนาดเล็ก ลำตัวเรียวยาวมีลวดลายจุดกระสีน้ำตาล-เทา-ฟ้าจาง ๆ ชอบนอนหมอบนิ่ง ๆ หรือกระดึ๊บตัวอยู่บนพื้นกรวดปะการังใกล้กอปะการังอ่อน',
           clue2: 'พิกัดโซน: ตู้จัดแสดงแนวปะการังน้ำตื้น (ลองมองต่ำลงไปตามพื้นทรายและกรวดปะการัง)',
-          minConfidence: 0.80,
+          minConfidence: 0.74,
           fact: 'ปลาบู่ทรายมีบทบาทสำคัญในระบบนิเวศแนวปะการัง โดยจะอมทรายเข้าไปกรองกินอินทรียวัตถุและสัตว์หน้าดินขนาดเล็ก ช่วยพลิกฟื้นและทำความสะอาดพื้นทรายอยู่เสมอ',
           img: './assets/target-sand-goby.jpg?v=2'
         },
@@ -2217,7 +2217,7 @@
           nameSci: 'Synanceia verrucosa',
           clue1: 'สุดยอดนักพรางตัวแห่งท้องทะเล ผิวหนังขรุขระตะปุ่มตะป่ำสีน้ำตาลคล้ำดูราวกับก้อนหินที่มีตะไคร่เกาะ มักนอนนิ่งสนิทอยู่บนพื้นทรายรอเหยื่อผ่านหน้า',
           clue2: 'พิกัดโซน: ตู้จัดแสดงสัตว์ทะเลมีพิษ / สัตว์พรางตัว (สังเกตก้อนหินที่ดูมีตาและปากใหญ่เชิดขึ้น)',
-          minConfidence: 0.80,
+          minConfidence: 0.74,
           fact: 'ปลาหินจัดเป็นปลาที่มีพิษร้ายแรงที่สุดชนิดหนึ่งในโลก โดยซ่อนต่อมพิษไว้ที่ก้านครีบหลัง 13 ก้านเพื่อป้องกันตัว และสามารถพุ่งงับเหยื่อได้เร็วภายในเสี้ยววินาที',
           img: './assets/target-stone-fish.jpg?v=2'
         },
@@ -2229,7 +2229,7 @@
           nameSci: 'Chelonia mydas',
           clue1: 'เต่าทะเลกระดองเรียบโค้งรูปหัวใจสีน้ำตาลอมส้ม-อำพัน ขอบกระดองเรียบไม่หยัก ปากทู่กลมและใบพายสีอ่อน (ระวังสับสนกับเต่ากระที่มีกระดองลายคล้ำขอบหยักและปากแหลมงุ้ม!)',
           clue2: 'พิกัดโซน: บ่อจัดแสดงเต่าทะเล (เล็งตัวที่กระดองสีน้ำตาลส้มเรียบและครีบสีอ่อน)',
-          minConfidence: 0.85,
+          minConfidence: 0.76,
           fact: 'เต่าตนุเป็นเต่าทะเลที่กินพืชและหญ้าทะเลเป็นหลักเมื่อโตเต็มวัย ช่วยเล็มแหล่งหญ้าทะเลให้แตกยอดอ่อนอุดมสมบูรณ์ และจัดเป็นสัตว์ทะเลหายากคุ้มครองของไทย',
           img: './assets/target-turtle.jpg?v=3'
         },
@@ -2241,7 +2241,7 @@
           nameSci: 'Halichoeres chrysus',
           clue1: 'ปลาแนวปะการังลำตัวเรียวเล็กสีเหลืองสดใสสะดุดตาเหมือนนกคีรีบูน มีจุดสีดำเล็ก ๆ แต้มอยู่บนครีบหลัง ว่ายลัดเลาะไปมาตามกิ่งปะการังอย่างร่าเริง',
           clue2: 'พิกัดโซน: ตู้จัดแสดงแนวปะการัง (มองหาประกายสีเหลืองสดที่ว่ายผ่านปะการังและดอกไม้ทะเล)',
-          minConfidence: 0.85,
+          minConfidence: 0.76,
           fact: 'ปลานกขุนทองเหลืองเป็นนักกินปรสิตและสัตว์ไม่มีกระดูกสันหลังขนาดเล็กในแนวปะการัง และมีพฤติกรรมสุดน่ารักคือเมื่อตกกลางคืนจะมุดตัวลงไปซ่อนนอนใต้พื้นทรายเพื่อความปลอดภัย',
           img: './assets/target-yellow-wrasse.jpg?v=2'
         }
@@ -2989,26 +2989,95 @@
         SFX.play('scan');
 
         if (state.tmModel) {
-          const source = state.cameraActive ? el.vfVideo : el.vfDemoImg;
-          state.tmModel.predict(source).then((preds) => {
-            const sorted = [...preds].sort((a, b) => b.probability - a.probability);
-            const top = sorted[0];
-            if (!top) {
-              handleVerificationResult(null, 12);
-              return;
+          const isLiveVideo = state.cameraActive && el.vfVideo && el.vfVideo.videoWidth > 0;
+          const source = isLiveVideo ? el.vfVideo : el.vfDemoImg;
+
+          const sleepMs = (ms) => new Promise((r) => setTimeout(r, ms));
+          (async () => {
+            try {
+              const burstCount = isLiveVideo ? 3 : 1;
+              const frames = [];
+              for (let f = 0; f < burstCount; f++) {
+                if (f > 0) await sleepMs(130);
+                const preds = await state.tmModel.predict(source, { reticleCrop: isLiveVideo });
+                frames.push(preds);
+              }
+
+              // Aggregate probabilities & OOD cosine similarities across burst frames
+              const first = frames[0] || [];
+              if (!first.length) {
+                handleVerificationResult(null, 12);
+                return;
+              }
+              const avgByCls = {};
+              const top1Votes = [];
+              for (const preds of frames) {
+                const sortedF = [...preds].sort((a, b) => b.probability - a.probability);
+                if (sortedF[0]) top1Votes.push(String(sortedF[0].className || '').trim().toLowerCase());
+                for (const item of preds) {
+                  const k = String(item.className || '').trim().toLowerCase();
+                  if (!avgByCls[k]) {
+                    avgByCls[k] = {
+                      className: k,
+                      probSum: 0,
+                      simSum: 0,
+                      otherSimSum: 0,
+                      hasOod: Boolean(item.hasOod),
+                      oodThresh: Number(item.oodThresh) || 0,
+                      minProbMargin: Number(item.minProbMargin) || 0.25,
+                      minSimSep: Number(item.minSimSep) || 0.035,
+                      count: 0
+                    };
+                  }
+                  avgByCls[k].probSum += Number(item.probability) || 0;
+                  avgByCls[k].simSum += Number(item.sim) || 0;
+                  avgByCls[k].otherSimSum += Number(item.bestOtherSim) || 0;
+                  avgByCls[k].count += 1;
+                }
+              }
+
+              const ranked = Object.values(avgByCls)
+                .map((x) => ({
+                  className: x.className,
+                  probability: x.probSum / x.count,
+                  sim: x.simSum / x.count,
+                  bestOtherSim: x.otherSimSum / x.count,
+                  hasOod: x.hasOod,
+                  oodThresh: x.oodThresh,
+                  minProbMargin: x.minProbMargin,
+                  minSimSep: x.minSimSep
+                }))
+                .sort((a, b) => b.probability - a.probability);
+
+              const top = ranked[0];
+              const second = ranked[1] || { probability: 0 };
+              if (!top) {
+                handleVerificationResult(null, 12);
+                return;
+              }
+
+              const target = state.targets.find((t) => t.className.toLowerCase() === top.className);
+              const consensusOk = !isLiveVideo || top1Votes.every((v) => v === top.className);
+              const probOk = Boolean(target) && top.probability >= target.minConfidence;
+              const marginOk = (top.probability - second.probability) >= top.minProbMargin;
+              const oodOk = !top.hasOod || (
+                top.sim >= top.oodThresh &&
+                top.sim >= (top.bestOtherSim + top.minSimSep)
+              );
+
+              if (target && consensusOk && probOk && marginOk && oodOk) {
+                // Rescale label-smoothed probability (max ~0.92) cleanly to intuitive 85-99% display
+                const displayScore = Math.min(99.5, Math.max(top.probability * 100, (top.probability / 0.92) * 100));
+                handleVerificationResult(target, displayScore);
+              } else {
+                const displayPct = Math.min(79, Math.round(top.probability * 100));
+                handleVerificationResult(null, displayPct);
+              }
+            } catch (err) {
+              console.error('Prediction error:', err);
+              handleVerificationResult(null, 15);
             }
-            const cls = String(top.className || '').trim().toLowerCase();
-            const target = state.targets.find((t) => t.className.toLowerCase() === cls);
-            if (target && top.probability >= target.minConfidence) {
-              handleVerificationResult(target, top.probability * 100);
-            } else {
-              const displayPct = Math.min(79, Math.round(top.probability * 100));
-              handleVerificationResult(null, displayPct);
-            }
-          }).catch((err) => {
-            console.error('Prediction error:', err);
-            handleVerificationResult(null, 15);
-          });
+          })();
           return;
         }
 
@@ -3208,6 +3277,54 @@
         throw lastErr || new Error('โหลด TensorFlow.js ไม่สำเร็จ');
       }
 
+      function decodeExemplarBank(bankMeta) {
+        if (!bankMeta || typeof bankMeta !== 'object') return null;
+        const decoded = {};
+        for (const clsName of Object.keys(bankMeta)) {
+          const entry = bankMeta[clsName];
+          if (!entry || !entry.dataB64 || !entry.count || !entry.dim) continue;
+          const binStr = atob(entry.dataB64);
+          const raw = new Int8Array(binStr.length);
+          for (let i = 0; i < binStr.length; i++) {
+            const b = binStr.charCodeAt(i);
+            raw[i] = b > 127 ? b - 256 : b;
+          }
+          const vecs = [];
+          for (let v = 0; v < entry.count; v++) {
+            const scale = (entry.scales && entry.scales[v]) ? (entry.scales[v] / 127.0) : (1 / 127.0);
+            const vec = new Float32Array(entry.dim);
+            const base = v * entry.dim;
+            let norm = 0;
+            for (let j = 0; j < entry.dim; j++) {
+              const val = raw[base + j] * scale;
+              vec[j] = val;
+              norm += val * val;
+            }
+            norm = Math.sqrt(norm) || 1;
+            for (let j = 0; j < entry.dim; j++) vec[j] /= norm;
+            vecs.push(vec);
+          }
+          decoded[clsName.toLowerCase()] = vecs;
+        }
+        return decoded;
+      }
+
+      function computeTopKCosine(normVec, bank, k) {
+        if (!bank || !bank.length) return 0;
+        const sims = new Array(bank.length);
+        for (let i = 0; i < bank.length; i++) {
+          const ex = bank[i];
+          let d = 0;
+          for (let j = 0; j < normVec.length; j++) d += normVec[j] * ex[j];
+          sims[i] = d;
+        }
+        sims.sort((a, b) => b - a);
+        const take = Math.min(k || 3, sims.length);
+        let sum = 0;
+        for (let i = 0; i < take; i++) sum += sims[i];
+        return sum / take;
+      }
+
       async function loadDirectTMCompatibleModel(cleanUrl) {
         await ensureTfjsLoaded();
         const metaRes = await fetch(cleanUrl + 'metadata.json', { cache: 'no-cache' });
@@ -3215,6 +3332,9 @@
         const metadata = await metaRes.json();
         const labels = Array.isArray(metadata.labels) ? metadata.labels : [];
         const imageSize = Number(metadata.imageSize) || 224;
+        const oodConfig = metadata.oodConfig || null;
+        const exemplarBank = decodeExemplarBank(metadata.exemplarBank);
+        const hasOod = Boolean(metadata.dualOutput && oodConfig && exemplarBank);
         const layersModel = await window.tf.loadLayersModel(cleanUrl + 'model.json');
 
         const cropCanvas = document.createElement('canvas');
@@ -3225,25 +3345,86 @@
         return {
           getTotalClasses: () => labels.length,
           getClassLabels: () => labels.slice(),
-          predict: async (source) => {
+          predict: async (source, opts) => {
+            const options = opts || {};
             const sw = source.videoWidth || source.naturalWidth || source.width || imageSize;
             const sh = source.videoHeight || source.naturalHeight || source.height || imageSize;
-            const side = Math.min(sw, sh);
-            const sx = Math.floor((sw - side) / 2);
-            const sy = Math.floor((sh - side) / 2);
+
+            let side, sx, sy;
+            if (options.reticleCrop) {
+              // Match exact object-fit: cover visible box inside 4:3 viewfinder + green .reticle-box (58%x54%)
+              const vfRect = el.viewfinderCard ? el.viewfinderCard.getBoundingClientRect() : null;
+              const dstAspect = (vfRect && vfRect.width > 0 && vfRect.height > 0) ? (vfRect.width / vfRect.height) : (4 / 3);
+              const srcAspect = sw / sh;
+              let visW = sw, visH = sh;
+              if (srcAspect > dstAspect) {
+                visH = sh;
+                visW = sh * dstAspect;
+              } else {
+                visW = sw;
+                visH = sw / dstAspect;
+              }
+              side = Math.max(64, Math.round(Math.min(visW * 0.64, visH * 0.64)));
+              sx = Math.max(0, Math.floor((sw - side) / 2));
+              sy = Math.max(0, Math.floor((sh - side) / 2));
+            } else {
+              side = Math.min(sw, sh);
+              sx = Math.floor((sw - side) / 2);
+              sy = Math.floor((sh - side) / 2);
+            }
+
             cropCtx.clearRect(0, 0, imageSize, imageSize);
             cropCtx.drawImage(source, sx, sy, side, side, 0, 0, imageSize, imageSize);
-            const logits = window.tf.tidy(() => {
+
+            const outTensors = window.tf.tidy(() => {
               const imgTensor = window.tf.browser.fromPixels(cropCanvas);
               const normalized = imgTensor.toFloat().div(127.5).sub(1.0).expandDims(0);
-              return layersModel.predict(normalized);
+              const rawOut = layersModel.predict(normalized);
+              return Array.isArray(rawOut) ? rawOut : [rawOut];
             });
-            const probs = await logits.data();
-            logits.dispose();
-            return labels.map((className, idx) => ({
-              className,
-              probability: Number(probs[idx]) || 0
-            }));
+
+            const probs = await outTensors[0].data();
+            let embNorm = null;
+            if (hasOod && outTensors.length >= 2) {
+              const embRaw = await outTensors[1].data();
+              let norm = 0;
+              for (let j = 0; j < embRaw.length; j++) norm += embRaw[j] * embRaw[j];
+              norm = Math.sqrt(norm) || 1;
+              embNorm = new Float32Array(embRaw.length);
+              for (let j = 0; j < embRaw.length; j++) embNorm[j] = embRaw[j] / norm;
+            }
+            outTensors.forEach((t) => t.dispose());
+
+            const simByClass = {};
+            if (embNorm) {
+              const topK = Number(oodConfig.topK) || 3;
+              for (const lbl of labels) {
+                const k = String(lbl).toLowerCase();
+                simByClass[k] = computeTopKCosine(embNorm, exemplarBank[k], topK);
+              }
+            }
+
+            return labels.map((className, idx) => {
+              const k = String(className).toLowerCase();
+              let bestOtherSim = 0;
+              if (embNorm) {
+                for (const otherK of Object.keys(simByClass)) {
+                  if (otherK !== k && simByClass[otherK] > bestOtherSim) {
+                    bestOtherSim = simByClass[otherK];
+                  }
+                }
+              }
+              return {
+                className,
+                probability: Number(probs[idx]) || 0,
+                hasOod: Boolean(embNorm),
+                sim: embNorm ? (simByClass[k] || 0) : 1,
+                bestOtherSim,
+                oodThresh: (oodConfig && oodConfig.thresholds && oodConfig.thresholds[className]) || 0.58,
+                minProbMargin: (oodConfig && oodConfig.minProbMargin) || 0.25,
+                minSimSep: (oodConfig && oodConfig.minSimSeparation) || 0.035
+              };
+            });
           }
         };
       }
