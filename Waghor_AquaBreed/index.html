@@ -360,6 +360,747 @@
       background: rgba(245, 158, 11, 0.2);
     }
     .waghor-sync-pill-btn.hidden { display: none; }
+
+    /* =========================================================================
+       Wanpen Senior-Friendly Monthly Breeding Form (.wp-*)
+       High contrast (>=7:1), 16-20px readable Thai type, 48-56px tap targets
+       ========================================================================= */
+    .wp-shell {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      max-width: 56rem;
+      margin: 0 auto;
+    }
+    .wp-card {
+      background: var(--bot-surface);
+      border: 1.5px solid var(--bot-border);
+      border-radius: 1.25rem;
+      padding: 1.25rem;
+      box-shadow: var(--bot-shadow);
+    }
+    @media (min-width: 640px) {
+      .wp-card { padding: 1.5rem; }
+    }
+    .wp-top-row {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    @media (min-width: 640px) {
+      .wp-top-row {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+    .wp-title {
+      font-family: 'Anuphan', 'IBM Plex Sans Thai', sans-serif;
+      font-size: 1.3125rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--bot-text);
+      margin: 0;
+    }
+    .wp-subtitle {
+      font-size: 1rem;
+      line-height: 1.55;
+      color: var(--bot-text-secondary);
+      margin-top: 0.25rem;
+    }
+    .wp-month-box {
+      display: flex;
+      flex-direction: column;
+      gap: 0.375rem;
+      min-width: 220px;
+    }
+    .wp-status-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.625rem;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--bot-border);
+    }
+    .wp-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 0.9rem;
+      border-radius: 9999px;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      border: 1.5px solid transparent;
+    }
+    .wp-status-pill.is-saved {
+      background: var(--bot-badge-bg);
+      color: var(--bot-badge-fg);
+      border-color: var(--bot-accent);
+    }
+    .wp-status-pill.is-draft {
+      background: #FEF3C7;
+      color: #78350F;
+      border-color: #F59E0B;
+    }
+    html[data-theme="dark"] .wp-status-pill.is-draft {
+      background: rgba(245, 158, 11, 0.2);
+      color: #FDE68A;
+      border-color: rgba(245, 158, 11, 0.55);
+    }
+    .wp-jump-bar {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.625rem;
+      margin-top: 1rem;
+    }
+    @media (min-width: 640px) {
+      .wp-jump-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .wp-jump-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      min-height: 52px;
+      padding: 0.625rem 0.9rem;
+      border-radius: 0.875rem;
+      border: 1.5px solid var(--bot-border);
+      background: var(--bot-input-bg);
+      color: var(--bot-text);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      text-align: left;
+      transition: border-color 180ms ease, background-color 180ms ease, transform 150ms ease;
+    }
+    .wp-jump-btn:hover, .wp-jump-btn:focus-visible {
+      border-color: var(--bot-accent);
+      background: var(--bot-surface-alt);
+      outline: none;
+    }
+    .wp-jump-btn:active { transform: scale(0.99); }
+    .wp-jump-tag {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 9999px;
+      background: var(--bot-surface);
+      border: 1px solid var(--bot-border);
+      color: var(--bot-text-secondary);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .wp-jump-tag.is-done {
+      background: var(--bot-badge-bg);
+      color: var(--bot-badge-fg);
+      border-color: var(--bot-accent);
+    }
+    .wp-sec-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.875rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1.125rem;
+      border-bottom: 1.5px solid var(--bot-border);
+    }
+    .wp-step-num {
+      flex-shrink: 0;
+      width: 2.375rem;
+      height: 2.375rem;
+      border-radius: 0.75rem;
+      background: var(--bot-accent);
+      color: var(--bot-accent-fg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Anuphan', sans-serif;
+      font-size: 1.1875rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .wp-sec-title {
+      font-family: 'Anuphan', 'IBM Plex Sans Thai', sans-serif;
+      font-size: 1.1875rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--bot-text);
+      margin: 0;
+    }
+    .wp-sec-desc {
+      font-size: 0.9375rem;
+      line-height: 1.5;
+      color: var(--bot-text-secondary);
+      margin-top: 0.2rem;
+    }
+    .wp-field { display: flex; flex-direction: column; gap: 0.375rem; }
+    .wp-label {
+      display: block;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--bot-text);
+    }
+    .wp-label-danger { color: #BE123C; }
+    html[data-theme="dark"] .wp-label-danger { color: #FDA4AF; }
+    .wp-hint {
+      font-size: 0.9375rem;
+      line-height: 1.45;
+      color: var(--bot-text-secondary);
+    }
+    .wp-input, .wp-select, .wp-textarea {
+      width: 100%;
+      min-height: 52px;
+      font-size: 1.0625rem;
+      font-weight: 500;
+      line-height: 1.45;
+      color: var(--bot-text);
+      background: var(--bot-input-bg);
+      border: 2px solid var(--bot-input-border);
+      border-radius: 0.875rem;
+      padding: 0.7rem 0.9rem;
+      transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+    }
+    .wp-textarea { min-height: 84px; resize: vertical; }
+    .wp-input::placeholder, .wp-textarea::placeholder {
+      color: #64748B;
+      opacity: 1;
+    }
+    html[data-theme="dark"] .wp-input::placeholder,
+    html[data-theme="dark"] .wp-textarea::placeholder {
+      color: #8FB8A9;
+    }
+    .wp-input:focus, .wp-select:focus, .wp-textarea:focus {
+      outline: none;
+      border-color: var(--bot-accent);
+      box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.22);
+      background: var(--bot-surface);
+    }
+    html[data-theme="dark"] .wp-input:focus,
+    html[data-theme="dark"] .wp-select:focus,
+    html[data-theme="dark"] .wp-textarea:focus {
+      box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.28);
+    }
+    .wp-input-danger {
+      border-color: #FDA4AF;
+    }
+    .wp-input-danger:focus {
+      border-color: #E11D48;
+      box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.2);
+    }
+    /* Big Touch Stepper (- [ input ] +) */
+    .wp-stepper {
+      display: flex;
+      align-items: stretch;
+      gap: 0.375rem;
+    }
+    .wp-step-btn {
+      flex-shrink: 0;
+      width: 52px;
+      min-height: 52px;
+      border-radius: 0.875rem;
+      border: 2px solid var(--bot-input-border);
+      background: var(--bot-surface-alt);
+      color: var(--bot-text);
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease;
+    }
+    .wp-step-btn:hover, .wp-step-btn:focus-visible {
+      border-color: var(--bot-accent);
+      background: var(--bot-badge-bg);
+      color: var(--bot-badge-fg);
+      outline: none;
+    }
+    .wp-step-btn:active { transform: scale(0.95); }
+    .wp-stepper .wp-input {
+      text-align: center;
+      font-size: 1.25rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      padding-left: 0.5rem;
+      padding-right: 0.5rem;
+      min-width: 0;
+    }
+    /* Action buttons & Quick-fill chips */
+    .wp-actions-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.625rem;
+      margin-bottom: 1rem;
+    }
+    @media (min-width: 560px) {
+      .wp-actions-row { grid-template-columns: 1fr 1fr; }
+    }
+    .wp-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 52px;
+      padding: 0.75rem 1rem;
+      border-radius: 0.875rem;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.3;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: background-color 160ms ease, border-color 160ms ease, transform 120ms ease;
+    }
+    .wp-btn:active { transform: scale(0.99); }
+    .wp-btn-sky {
+      background: #E0F2FE;
+      color: #075985;
+      border-color: #38BDF8;
+    }
+    .wp-btn-sky:hover { background: #BAE6FD; }
+    html[data-theme="dark"] .wp-btn-sky {
+      background: rgba(2, 132, 199, 0.22);
+      color: #BAE6FD;
+      border-color: #38BDF8;
+    }
+    .wp-btn-teal {
+      background: var(--bot-badge-bg);
+      color: var(--bot-badge-fg);
+      border-color: var(--bot-accent);
+    }
+    .wp-btn-teal:hover { filter: brightness(0.96); }
+    .wp-btn-danger-soft {
+      min-height: 44px;
+      padding: 0.5rem 0.875rem;
+      border-radius: 0.75rem;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      background: #FFF1F2;
+      color: #BE123C;
+      border: 1.5px solid #FDA4AF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.375rem;
+    }
+    .wp-btn-danger-soft:hover { background: #FFE4E6; }
+    html[data-theme="dark"] .wp-btn-danger-soft {
+      background: rgba(225, 29, 72, 0.18);
+      color: #FDA4AF;
+      border-color: rgba(253, 164, 175, 0.5);
+    }
+    .wp-quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+    .wp-quick-chip {
+      min-height: 42px;
+      padding: 0.45rem 0.85rem;
+      border-radius: 9999px;
+      border: 1.5px solid var(--bot-input-border);
+      background: var(--bot-surface-alt);
+      color: var(--bot-text);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+    .wp-quick-chip:hover, .wp-quick-chip:focus-visible {
+      border-color: var(--bot-accent);
+      background: var(--bot-badge-bg);
+      color: var(--bot-badge-fg);
+      outline: none;
+    }
+    /* Clownfish batch card */
+    .wp-clown-card {
+      background: var(--bot-canvas);
+      border: 1.5px solid var(--bot-border);
+      border-radius: 1rem;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.875rem;
+    }
+    .wp-clown-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .wp-batch-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 9999px;
+      background: var(--bot-badge-bg);
+      color: var(--bot-badge-fg);
+      font-size: 0.9375rem;
+      font-weight: 700;
+    }
+    .wp-two-col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    @media (min-width: 560px) {
+      .wp-two-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .wp-empty-box {
+      border: 2px dashed var(--bot-input-border);
+      border-radius: 1rem;
+      padding: 1.25rem;
+      text-align: center;
+      background: var(--bot-canvas);
+      color: var(--bot-text-secondary);
+      font-size: 1rem;
+      line-height: 1.55;
+    }
+    /* Cuttlefish remaining summary box */
+    .wp-cuttle-result {
+      margin-top: 1rem;
+      padding: 1rem;
+      border-radius: 1rem;
+      background: var(--bot-surface-alt);
+      border: 2px solid var(--bot-accent);
+      display: flex;
+      flex-direction: column;
+      gap: 0.625rem;
+    }
+    @media (min-width: 560px) {
+      .wp-cuttle-result {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+    .wp-cuttle-result-input {
+      width: 100%;
+      max-width: 160px;
+      min-height: 54px;
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      color: var(--bot-badge-fg);
+      background: var(--bot-surface);
+      border: 2px solid var(--bot-accent);
+      border-radius: 0.875rem;
+      padding: 0.5rem 0.75rem;
+    }
+    .wp-cuttle-result-input:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.25);
+    }
+    /* Photo upload section */
+    .wp-photo-box {
+      margin-top: 1.125rem;
+      padding-top: 1.125rem;
+      border-top: 1.5px solid var(--bot-border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.875rem;
+    }
+    .wp-photo-upload-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.625rem;
+      width: 100%;
+      min-height: 54px;
+      padding: 0.75rem 1rem;
+      border-radius: 0.875rem;
+      border: 2px dashed var(--bot-accent);
+      background: var(--bot-surface-alt);
+      color: var(--bot-badge-fg);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 160ms ease;
+    }
+    .wp-photo-upload-btn:hover { background: var(--bot-badge-bg); }
+    .wp-photo-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.875rem;
+    }
+    @media (min-width: 480px) {
+      .wp-photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 768px) {
+      .wp-photo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .wp-photo-item {
+      border: 1.5px solid var(--bot-border);
+      border-radius: 1rem;
+      padding: 0.625rem;
+      background: var(--bot-canvas);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .wp-photo-img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 0.625rem;
+      border: 1px solid var(--bot-border);
+    }
+    .wp-save-btn {
+      width: 100%;
+      min-height: 60px;
+      padding: 0.875rem 1.25rem;
+      border-radius: 1rem;
+      background: var(--bot-accent);
+      color: var(--bot-accent-fg);
+      font-family: 'Anuphan', 'IBM Plex Sans Thai', sans-serif;
+      font-size: 1.1875rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.625rem;
+      box-shadow: var(--bot-shadow-sm);
+      transition: background-color 160ms ease, transform 120ms ease;
+    }
+    .wp-save-btn:hover:not(:disabled) { background: var(--bot-accent-hover); }
+    .wp-save-btn:active:not(:disabled) { transform: scale(0.99); }
+    .wp-save-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+
+    /* =========================================================================
+       Transfer Connected Flow UI (.trf-flow-*) — Senior-Friendly Visual Path
+       Origin (1) ──▶ Quantity (2) ──▶ Destination (3) + Live Route Summary
+       ========================================================================= */
+    .trf-shell {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+    .trf-mode-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.625rem;
+    }
+    @media (min-width: 560px) {
+      .trf-mode-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .trf-mode-grid .scope-btn {
+      min-height: 52px;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 0.875rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      text-align: center;
+    }
+    .trf-flow-board {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+    }
+    @media (min-width: 960px) {
+      .trf-flow-board {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) 44px minmax(0, 0.9fr) 44px minmax(0, 1.15fr);
+        align-items: stretch;
+      }
+    }
+    .trf-node {
+      background: var(--bot-canvas);
+      border: 2px solid var(--bot-border);
+      border-radius: 1.125rem;
+      padding: 1.125rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.875rem;
+    }
+    .trf-node-origin { border-color: #34D399; }
+    .trf-node-qty { border-color: #94A3B8; justify-content: space-between; }
+    .trf-node-dest { border-color: #38BDF8; }
+    html[data-theme="dark"] .trf-node-origin { border-color: rgba(52, 211, 153, 0.6); }
+    html[data-theme="dark"] .trf-node-qty { border-color: rgba(148, 163, 184, 0.45); }
+    html[data-theme="dark"] .trf-node-dest { border-color: rgba(56, 189, 248, 0.6); }
+    .trf-node-head {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+    }
+    .trf-node-badge {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 0.625rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Anuphan', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .trf-node-origin .trf-node-badge { background: #047857; color: #FFFFFF; }
+    .trf-node-qty .trf-node-badge { background: #334155; color: #FFFFFF; }
+    .trf-node-dest .trf-node-badge { background: #0284C7; color: #FFFFFF; }
+    .trf-node-title {
+      font-family: 'Anuphan', 'IBM Plex Sans Thai', sans-serif;
+      font-size: 1.0625rem;
+      font-weight: 700;
+      color: var(--bot-text);
+      line-height: 1.3;
+    }
+    .trf-node-sub {
+      font-size: 0.875rem;
+      color: var(--bot-text-secondary);
+      line-height: 1.35;
+    }
+    /* Visual Connector Arrows (vertical on mobile, horizontal on desktop) */
+    .trf-connector {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.35rem 0;
+      color: var(--bot-accent);
+    }
+    .trf-connector-h { display: none; }
+    .trf-connector-v { display: block; }
+    @media (min-width: 960px) {
+      .trf-connector { padding: 0; }
+      .trf-connector-h { display: block; }
+      .trf-connector-v { display: none; }
+    }
+    .trf-stock-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.375rem;
+      padding: 0.45rem 0.75rem;
+      border-radius: 0.75rem;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      background: var(--bot-surface);
+      border: 1.5px solid var(--bot-border);
+      color: var(--bot-text);
+      text-align: center;
+    }
+    .trf-stock-pill.is-warn {
+      background: #FFF1F2;
+      border-color: #FDA4AF;
+      color: #BE123C;
+    }
+    html[data-theme="dark"] .trf-stock-pill.is-warn {
+      background: rgba(225, 29, 72, 0.22);
+      border-color: rgba(253, 164, 175, 0.6);
+      color: #FDA4AF;
+    }
+    .trf-dest-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: 0.75rem;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      background: #E0F2FE;
+      color: #075985;
+      border: 1px solid #7DD3FC;
+    }
+    html[data-theme="dark"] .trf-dest-tag {
+      background: rgba(2, 132, 199, 0.22);
+      color: #BAE6FD;
+      border-color: rgba(125, 211, 252, 0.45);
+    }
+    /* Live Visual Route Summary Bar */
+    .trf-route-card {
+      background: var(--bot-surface-alt);
+      border: 2px solid var(--bot-accent);
+      border-radius: 1rem;
+      padding: 1rem 1.125rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.625rem;
+    }
+    .trf-route-label {
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--bot-badge-fg);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .trf-route-line {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.5rem;
+    }
+    @media (min-width: 720px) {
+      .trf-route-line {
+        flex-direction: row;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.625rem;
+      }
+    }
+    .trf-route-chip {
+      padding: 0.5rem 0.85rem;
+      border-radius: 0.75rem;
+      background: var(--bot-surface);
+      border: 1.5px solid var(--bot-border);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--bot-text);
+      line-height: 1.35;
+    }
+    .trf-route-chip-dest {
+      border-color: #38BDF8;
+      color: #075985;
+    }
+    html[data-theme="dark"] .trf-route-chip-dest {
+      color: #BAE6FD;
+    }
+    .trf-route-mid {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.4rem 0.8rem;
+      border-radius: 9999px;
+      background: var(--bot-accent);
+      color: var(--bot-accent-fg);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .trf-water-warn {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      padding: 0.75rem 0.9rem;
+      border-radius: 0.75rem;
+      background: #FEF3C7;
+      border: 1.5px solid #F59E0B;
+      color: #78350F;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+    .trf-water-warn.hidden { display: none; }
+    html[data-theme="dark"] .trf-water-warn {
+      background: rgba(245, 158, 11, 0.2);
+      color: #FDE68A;
+      border-color: rgba(245, 158, 11, 0.6);
+    }
+
+
   </style>
   <style id="waghor-micro-ux-css">
 .wmi-btn-loading {
@@ -1193,11 +1934,8 @@
         <button data-tab="history" type="button" role="tab" aria-selected="false" class="nav-tab-desktop px-4 py-2.5 text-sm font-semibold flex items-center gap-1.5">
           <i data-lucide="clock" class="w-4 h-4" aria-hidden="true"></i> ประวัติรายวัน
         </button>
-        <button data-tab="mortality" type="button" role="tab" aria-selected="false" class="nav-tab-desktop px-4 py-2.5 text-sm font-semibold flex items-center gap-1.5">
-          <i data-lucide="file-warning" class="w-4 h-4" aria-hidden="true"></i> สรุปการตาย
-        </button>
         <button data-tab="report" type="button" role="tab" aria-selected="false" class="nav-tab-desktop px-4 py-2.5 text-sm font-semibold flex items-center gap-1.5">
-          <i data-lucide="file-text" class="w-4 h-4" aria-hidden="true"></i> รายงาน &amp; DOCX
+          <i data-lucide="file-text" class="w-4 h-4" aria-hidden="true"></i> รายงาน &amp; สรุปการตาย
         </button>
       </div>
     </nav>
@@ -1410,42 +2148,129 @@
         </button>
       </form>
 
-      <!-- MODE 3: TRANSFER (INTERNAL OR CROSS-APP TO AQUALOG) -->
-      <form id="form-transfer" class="log-form hidden bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-4">
-        <h2 class="font-heading font-bold text-base text-sky-800 flex items-center gap-2">
-          <i data-lucide="send" class="w-5 h-5" aria-hidden="true"></i> โอนย้ายข้ามตู้ / ส่งเข้าตู้จัดแสดง (AquaLog)
-        </h2>
-        <div class="flex flex-wrap gap-2">
+      <!-- MODE 3: TRANSFER (CONNECTED VISUAL FLOW — SENIOR-FRIENDLY) -->
+      <form id="form-transfer" class="log-form hidden bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm trf-shell">
+        <div>
+          <h2 class="wp-title flex items-center gap-2">
+            <i data-lucide="send" class="w-5 h-5 text-sky-700" aria-hidden="true"></i> โอนย้ายข้ามตู้ / ส่งเข้าตู้จัดแสดง (AquaLog)
+          </h2>
+          <p class="wp-subtitle">เลือกต้นทาง → ระบุจำนวน → เลือกปลายทาง แล้วตรวจสอบเส้นทางสรุปก่อนกดส่งครับ</p>
+        </div>
+
+        <div class="trf-mode-grid" role="group" aria-label="ประเภทการโอนย้าย">
           <button type="button" data-scope="AQUALOG_DISPLAY" class="scope-btn chip-btn active">ส่งเข้าตู้จัดแสดง (รอรับใน AquaLog)</button>
           <button type="button" data-scope="INTERNAL" class="scope-btn chip-btn">ย้ายภายในแผนกเพาะเลี้ยง</button>
         </div>
-        <div id="scope-banner" class="text-xs bg-sky-50 border border-sky-200 text-sky-900 rounded-xl p-3">
-          เมื่อกดส่ง ระบบจะตัดยอดจากตู้เพาะเลี้ยงและส่งคำขอ <b>รอรับเข้า (PENDING_RECEIVE)</b> ไปปรากฏในแอป <b>Waghor AquaLog</b> ของเจ้าของตู้จัดแสดงปลายทางทันที หากฝ่ายจัดแสดงกดตีกลับ ยอดจะคืนเข้าล็อตเพาะเลี้ยงอัตโนมัติ
+
+        <div id="scope-banner" class="text-base leading-relaxed bg-sky-50 border border-sky-300 text-sky-900 rounded-xl p-3.5">
+          เมื่อกดส่ง ยอดในตู้เพาะเลี้ยงจะถูกตัดออกทันที และส่งรายการไปรอให้เจ้าของตู้จัดแสดงกดรับในแอป <b>Waghor AquaLog</b> (หากฝ่ายจัดแสดงกดตีกลับ ยอดจะคืนเข้าตู้เดิมให้อัตโนมัติ)
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <div>
-            <label for="trf-from-tank" class="block text-sm font-semibold text-slate-700 mb-1">ตู้/บ่อต้นทาง (เพาะเลี้ยง)</label>
-            <select id="trf-from-tank" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 bg-white"></select>
+
+        <!-- 3-NODE CONNECTED VISUAL FLOW -->
+        <div class="trf-flow-board">
+          <!-- NODE 1: ORIGIN -->
+          <div class="trf-node trf-node-origin">
+            <div class="trf-node-head">
+              <span class="trf-node-badge" aria-hidden="true">1</span>
+              <div>
+                <div class="trf-node-title">ต้นทาง (ออกจากตู้ไหน)</div>
+                <div class="trf-node-sub">เลือกตู้เพาะเลี้ยงและชนิดสัตว์น้ำ</div>
+              </div>
+            </div>
+            <div class="wp-field">
+              <label for="trf-from-tank" class="wp-label">ตู้/บ่อต้นทาง (เพาะเลี้ยง)</label>
+              <select id="trf-from-tank" class="wp-select"></select>
+            </div>
+            <div class="wp-field">
+              <label for="trf-species" class="wp-label">ชนิดสัตว์น้ำที่จะส่ง</label>
+              <select id="trf-species" class="wp-select"></select>
+            </div>
           </div>
-          <div>
-            <label for="trf-species" class="block text-sm font-semibold text-slate-700 mb-1">ชนิดสัตว์น้ำที่จะส่ง</label>
-            <select id="trf-species" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 bg-white"></select>
+
+          <!-- CONNECTOR 1 -->
+          <div class="trf-connector" aria-hidden="true">
+            <svg class="trf-connector-h" width="44" height="28" viewBox="0 0 44 28" fill="none">
+              <line x1="2" y1="14" x2="32" y2="14" stroke="currentColor" stroke-width="3" stroke-dasharray="5 4" stroke-linecap="round"/>
+              <path d="M28 6L39 14L28 22" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <svg class="trf-connector-v" width="28" height="36" viewBox="0 0 28 36" fill="none">
+              <line x1="14" y1="2" x2="14" y2="25" stroke="currentColor" stroke-width="3" stroke-dasharray="5 4" stroke-linecap="round"/>
+              <path d="M6 21L14 32L22 21" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
           </div>
-          <div>
-            <label for="trf-to-tank" class="block text-sm font-semibold text-slate-700 mb-1" id="trf-to-label">ตู้จัดแสดงปลายทาง (ใน AquaLog)</label>
-            <select id="trf-to-tank" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 bg-white"></select>
+
+          <!-- NODE 2: QUANTITY -->
+          <div class="trf-node trf-node-qty">
+            <div class="trf-node-head">
+              <span class="trf-node-badge" aria-hidden="true">2</span>
+              <div>
+                <div class="trf-node-title">จำนวนที่ส่ง</div>
+                <div class="trf-node-sub">กด &minus; / + หรือพิมพ์ตัวเลข</div>
+              </div>
+            </div>
+            <div class="wp-field">
+              <label for="trf-qty" class="wp-label">จำนวนที่ส่ง (ตัว)</label>
+              <div class="wp-stepper">
+                <button type="button" class="wp-step-btn qty-stepper-btn" data-qty-target="trf-qty" data-qty-delta="-1" aria-label="ลดจำนวนที่ส่ง">&minus;</button>
+                <input id="trf-qty" type="number" inputmode="numeric" min="1" value="1" class="wp-input" />
+                <button type="button" class="wp-step-btn qty-stepper-btn" data-qty-target="trf-qty" data-qty-delta="1" aria-label="เพิ่มจำนวนที่ส่ง">+</button>
+              </div>
+            </div>
+            <div id="trf-stock-pill" class="trf-stock-pill">ตรวจสอบยอดคงเหลือ...</div>
           </div>
-          <div>
-            <label for="trf-qty" class="block text-sm font-semibold text-slate-700 mb-1">จำนวนที่ส่ง (ตัว)</label>
-            <div class="qty-stepper-wrap"><button type="button" class="qty-stepper-btn" data-qty-target="trf-qty" data-qty-delta="-1" aria-label="ลดจำนวนที่ส่ง">−</button><input id="trf-qty" type="number" min="1" value="1" class="w-full min-h-[44px] text-center font-bold tabular-nums rounded-xl border border-slate-300 px-3 py-2.5" /><button type="button" class="qty-stepper-btn" data-qty-target="trf-qty" data-qty-delta="1" aria-label="เพิ่มจำนวนที่ส่ง">+</button></div>
+
+          <!-- CONNECTOR 2 -->
+          <div class="trf-connector" aria-hidden="true">
+            <svg class="trf-connector-h" width="44" height="28" viewBox="0 0 44 28" fill="none">
+              <line x1="2" y1="14" x2="32" y2="14" stroke="currentColor" stroke-width="3" stroke-dasharray="5 4" stroke-linecap="round"/>
+              <path d="M28 6L39 14L28 22" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <svg class="trf-connector-v" width="28" height="36" viewBox="0 0 28 36" fill="none">
+              <line x1="14" y1="2" x2="14" y2="25" stroke="currentColor" stroke-width="3" stroke-dasharray="5 4" stroke-linecap="round"/>
+              <path d="M6 21L14 32L22 21" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <!-- NODE 3: DESTINATION -->
+          <div class="trf-node trf-node-dest">
+            <div class="trf-node-head">
+              <span class="trf-node-badge" aria-hidden="true">3</span>
+              <div>
+                <div class="trf-node-title">ปลายทาง (ส่งไปเข้าตู้ไหน)</div>
+                <div class="trf-node-sub">เลือกตู้ที่จะรับสัตว์น้ำชุดนี้</div>
+              </div>
+            </div>
+            <div class="wp-field">
+              <label for="trf-to-tank" class="wp-label" id="trf-to-label">ตู้จัดแสดงปลายทาง (ส่งไปรอรับใน AquaLog)</label>
+              <select id="trf-to-tank" class="wp-select"></select>
+            </div>
+            <div id="trf-dest-mode-tag" class="trf-dest-tag">
+              <i data-lucide="arrow-right-circle" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span>ส่งไปรอรับในแอป AquaLog</span>
+            </div>
           </div>
         </div>
-        <div>
-          <label for="trf-note" class="block text-sm font-semibold text-slate-700 mb-1">หมายเหตุการส่งมอบ</label>
-          <input id="trf-note" type="text" placeholder="เช่น ลูกปลาการ์ตูนขนาด 3 ซม. พร้อมลงตู้จัดแสดง" class="w-full rounded-xl border border-slate-300 px-3 py-2.5" />
+
+        <!-- LIVE VISUAL ROUTE SUMMARY -->
+        <div id="trf-route-preview" class="trf-route-card" aria-live="polite">
+          <div class="trf-route-label">
+            <i data-lucide="route" class="w-5 h-5" aria-hidden="true"></i> สรุปเส้นทางการส่งมอบที่จะบันทึก
+          </div>
+          <div id="trf-route-line" class="trf-route-line"></div>
+          <div id="trf-water-warn" class="trf-water-warn hidden">
+            <i data-lucide="alert-triangle" class="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true"></i>
+            <span id="trf-water-warn-text"></span>
+          </div>
         </div>
-        <button type="submit" id="btn-submit-trf" class="tap-target w-full rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-heading font-bold py-3 shadow-sm">
-          ส่งคำขอโอนย้าย
+
+        <div class="wp-field">
+          <label for="trf-note" class="wp-label">หมายเหตุการส่งมอบ (ถ้ามี)</label>
+          <input id="trf-note" type="text" placeholder="เช่น ลูกปลาการ์ตูนขนาด 3 ซม. พร้อมลงตู้จัดแสดง" class="wp-input" />
+        </div>
+
+        <button type="submit" id="btn-submit-trf" class="tap-target w-full min-h-[58px] rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-heading font-bold text-lg py-3 shadow-sm flex items-center justify-center gap-2">
+          <i data-lucide="send" class="w-5 h-5" aria-hidden="true"></i>
+          <span id="trf-submit-label">ยืนยันส่งคำขอเข้าตู้จัดแสดง</span>
         </button>
       </form>
 
@@ -1872,115 +2697,212 @@
         </div>
         <div id="nat-report-preview" class="memo-paper shadow-sm"></div>
       </div>
-      <!-- MODE 12: WANPEN BREEDING DETAILS (CLOWNFISH SIZES, DAMSEL/DOMINO, CUTTLEFISH BROODSTOCK & PHOTOS) -->
-      <form id="form-wanpen-breeding" class="log-form hidden space-y-4">
-        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
+      <!-- MODE 12: WANPEN BREEDING DETAILS (SENIOR-FRIENDLY ACCESSIBLE FORM) -->
+      <form id="form-wanpen-breeding" class="log-form hidden wp-shell">
+        <!-- HEADER & MONTH SELECTOR + QUICK JUMP -->
+        <div class="wp-card">
+          <div class="wp-top-row">
             <div>
-              <h2 class="font-heading font-bold text-base text-teal-900">ข้อมูลเพาะเลี้ยงสัตว์น้ำสวยงามน้ำเค็ม (งานวันเพ็ญ)</h2>
-              <p class="text-xs text-slate-500">กรอกข้อมูลเสริมรายเดือนสำหรับปลาการ์ตูน, ปลาม้าลาย–ปลาโดมิโน่ และพ่อแม่พันธุ์หมึกกระดอง</p>
+              <h2 class="wp-title">บันทึกงานเพาะเลี้ยงประจำเดือน (วันเพ็ญ)</h2>
+              <p class="wp-subtitle">กรอกเพียง 3 หัวข้อด้านล่าง เสร็จแล้วกดปุ่มสีเขียว &ldquo;บันทึกข้อมูล&rdquo; ด้านล่างสุดครับ</p>
             </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <label for="wp-month" class="text-xs font-semibold text-slate-600">เดือน:</label>
-              <select id="wp-month" class="rounded-xl border border-slate-300 px-3 py-2 bg-white text-base min-h-[44px]"></select>
-              <span id="wp-saved-badge" class="hidden text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">บันทึกแล้ว</span>
+            <div class="wp-month-box">
+              <label for="wp-month" class="wp-label">เลือกเดือนที่ต้องการกรอก</label>
+              <select id="wp-month" class="wp-select font-bold"></select>
             </div>
           </div>
+
+          <div class="wp-status-row">
+            <span id="wp-saved-badge" class="wp-status-pill is-draft">
+              <i data-lucide="clock" class="w-4 h-4" aria-hidden="true"></i>
+              <span id="wp-saved-badge-text">ยังไม่ได้บันทึกข้อมูลเดือนนี้</span>
+            </span>
+            <span class="wp-hint">ข้อมูลข้อความและตัวเลขจะบันทึกขึ้น Google Sheet ส่วนรูปภาพเก็บไว้ในเครื่องนี้แยกตามเดือน</span>
+          </div>
+
+          <nav class="wp-jump-bar" aria-label="ทางลัดไปแต่ละหัวข้อ">
+            <button type="button" class="wp-jump-btn" data-wp-jump="wp-sec-clown">
+              <span>1. ปลาการ์ตูน</span>
+              <span id="wp-jump-clown-tag" class="wp-jump-tag">0 รุ่น</span>
+            </button>
+            <button type="button" class="wp-jump-btn" data-wp-jump="wp-sec-damsel">
+              <span>2. ม้าลาย &amp; โดมิโน่</span>
+              <span id="wp-jump-damsel-tag" class="wp-jump-tag">ยังว่าง</span>
+            </button>
+            <button type="button" class="wp-jump-btn" data-wp-jump="wp-sec-cuttle">
+              <span>3. หมึกกระดอง</span>
+              <span id="wp-jump-cuttle-tag" class="wp-jump-tag">ยังว่าง</span>
+            </button>
+          </nav>
         </div>
 
-        <!-- 1. CLOWNFISH JUVENILE SIZES -->
-        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
-            <h3 class="font-heading font-bold text-sm text-slate-800">1. การเพาะเลี้ยงปลาการ์ตูน — ขนาดลูกปลาแต่ละรุ่น (ซม.)</h3>
-            <div class="flex flex-wrap gap-1.5">
-              <button type="button" id="btn-wp-fill-clown-lots" class="tap-target min-h-[44px] px-3 py-1.5 rounded-xl bg-sky-50 border border-sky-300 text-sky-800 text-xs font-bold hover:bg-sky-100">ดึงล็อตลูกปลาจากสต๊อก</button>
-              <button type="button" id="btn-wp-add-clown-row" class="tap-target min-h-[44px] px-3 py-1.5 rounded-xl bg-teal-50 border border-teal-300 text-teal-800 text-xs font-bold hover:bg-teal-100">+ เพิ่มรุ่นลูกปลา</button>
+        <!-- SECTION 1: CLOWNFISH JUVENILE SIZES -->
+        <section id="wp-sec-clown" class="wp-card">
+          <div class="wp-sec-head">
+            <span class="wp-step-num" aria-hidden="true">1</span>
+            <div>
+              <h3 class="wp-sec-title">ลูกปลาการ์ตูน — ขนาดแต่ละรุ่น (ซม.)</h3>
+              <p class="wp-sec-desc">กดปุ่มสีฟ้าเพื่อดึงรายชื่อลูกปลาจากสต๊อกอัตโนมัติ แล้วใส่แค่ขนาด (ซม.) หรือกดปุ่มเพิ่มรุ่นเอง</p>
             </div>
           </div>
-          <div id="wp-clown-size-list" class="space-y-2"></div>
-          <div>
-            <label for="wp-clown-note" class="block text-xs font-semibold text-slate-600 mb-1">หมายเหตุเพิ่มเติม (ปลาการ์ตูน)</label>
-            <textarea id="wp-clown-note" rows="2" placeholder="ระบุรายละเอียดเพิ่มเติมของพ่อแม่พันธุ์หรือลูกปลาการ์ตูนในเดือนนี้ (ถ้ามี)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-base"></textarea>
-          </div>
-        </div>
 
-        <!-- 2. DAMSELFISH & DOMINO -->
-        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3">
-          <h3 class="font-heading font-bold text-sm text-slate-800 border-b border-slate-100 pb-2">2. การเพาะเลี้ยงปลาม้าลาย &amp; ปลาโดมิโน่</h3>
-          <div>
-            <label for="wp-domino-note" class="block text-xs font-semibold text-slate-600 mb-1">สถานะ/หมายเหตุพ่อแม่พันธุ์ปลาโดมิโน่</label>
-            <textarea id="wp-domino-note" rows="2" placeholder="เช่น พ่อแม่พันธุ์ปลาโดมิโน่ ยังไม่มีความพร้อมในการผสมพันธุ์วางไข่ ซึ่งอยู่ระหว่างการขุนเลี้ยง" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-base"></textarea>
+          <div class="wp-actions-row">
+            <button type="button" id="btn-wp-fill-clown-lots" class="wp-btn wp-btn-sky">
+              <i data-lucide="download" class="w-5 h-5" aria-hidden="true"></i> ดึงล็อตลูกปลาจากสต๊อกอัตโนมัติ
+            </button>
+            <button type="button" id="btn-wp-add-clown-row" class="wp-btn wp-btn-teal">
+              <i data-lucide="plus-circle" class="w-5 h-5" aria-hidden="true"></i> เพิ่มรุ่นลูกปลาเอง
+            </button>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label for="wp-damsel-spawns" class="block text-xs font-semibold text-slate-600 mb-1">จำนวนครั้งที่ปลาม้าลายวางไข่ (ครั้ง)</label>
-              <input id="wp-damsel-spawns" type="number" min="0" step="1" placeholder="เช่น 2" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-base min-h-[44px]" />
-            </div>
-            <div>
-              <label for="wp-damsel-days" class="block text-xs font-semibold text-slate-600 mb-1">นำไปฟักและอนุบาลได้ (วัน)</label>
-              <input id="wp-damsel-days" type="number" min="0" step="1" placeholder="เช่น 4" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-base min-h-[44px]" />
-            </div>
-          </div>
-          <div>
-            <label for="wp-damsel-note" class="block text-xs font-semibold text-slate-600 mb-1">ผลลัพธ์ / หมายเหตุการอนุบาลลูกปลาม้าลาย</label>
-            <textarea id="wp-damsel-note" rows="2" placeholder="เช่น ไม่พบอัตราการรอด คาดว่าอาหารที่ให้อาจมีขนาดที่ไม่เหมาะสมกับลูกปลาแรกฟัก และจะทำการศึกษาหาอาหารที่เหมาะสมต่อไป" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-base"></textarea>
-          </div>
-          <div class="pt-2 border-t border-slate-100 space-y-2">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs font-bold text-slate-700">ภาพประกอบบ่อเลี้ยงปลาม้าลาย / ปลาโดมิโน่</span>
-              <label class="tap-target min-h-[44px] cursor-pointer px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs font-bold flex items-center gap-1.5 hover:bg-emerald-100">
-                <i data-lucide="image-plus" class="w-4 h-4" aria-hidden="true"></i> เพิ่มรูปปลาม้าลาย/โดมิโน่
-                <input id="wp-damsel-photo-input" type="file" accept="image/*" multiple class="hidden" />
-              </label>
-            </div>
-            <div id="wp-damsel-photo-list" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
-          </div>
-        </div>
 
-        <!-- 3. CUTTLEFISH BROODSTOCK (SEX BREAKDOWN) & PHOTOS -->
-        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3">
-          <h3 class="font-heading font-bold text-sm text-slate-800 border-b border-slate-100 pb-2">3. การเพาะเลี้ยงหมึก — พ่อแม่พันธุ์แยกเพศ &amp; ภาพประกอบ</h3>
-          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
-            <div>
-              <label for="wp-cuttle-total" class="block text-xs font-semibold text-slate-600 mb-1">พ่อแม่พันธุ์รวม (ตัว)</label>
-              <input id="wp-cuttle-total" type="number" min="0" step="1" placeholder="เช่น 3" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-base min-h-[44px]" />
-            </div>
-            <div>
-              <label for="wp-cuttle-male" class="block text-xs font-semibold text-slate-600 mb-1">ตัวผู้ (ตัว)</label>
-              <input id="wp-cuttle-male" type="number" min="0" step="1" placeholder="เช่น 1" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-base min-h-[44px]" />
-            </div>
-            <div>
-              <label for="wp-cuttle-female" class="block text-xs font-semibold text-slate-600 mb-1">ตัวเมีย (ตัว)</label>
-              <input id="wp-cuttle-female" type="number" min="0" step="1" placeholder="เช่น 1" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-base min-h-[44px]" />
-            </div>
-            <div>
-              <label for="wp-cuttle-dead" class="block text-xs font-semibold text-rose-700 mb-1">ตาย (ตัว)</label>
-              <input id="wp-cuttle-dead" type="number" min="0" step="1" placeholder="0" class="w-full rounded-xl border border-rose-200 px-3 py-2 text-base min-h-[44px]" />
-            </div>
-            <div>
-              <label for="wp-cuttle-rem" class="block text-xs font-semibold text-teal-800 mb-1">คงเหลือ (ตัว)</label>
-              <input id="wp-cuttle-rem" type="number" min="0" step="1" placeholder="เช่น 2" class="w-full rounded-xl border border-teal-300 bg-teal-50/40 px-3 py-2 text-base min-h-[44px] font-bold" />
-            </div>
-          </div>
-          <div>
-            <label for="wp-cuttle-note" class="block text-xs font-semibold text-slate-600 mb-1">หมายเหตุเพิ่มเติม (หมึก)</label>
-            <textarea id="wp-cuttle-note" rows="2" placeholder="ระบุรายละเอียดเพิ่มเติมเกี่ยวกับพ่อแม่พันธุ์หรือลูกหมึกในเดือนนี้ (ถ้ามี)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-base"></textarea>
-          </div>
-          <div class="pt-2 border-t border-slate-100 space-y-2">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs font-bold text-slate-700">ภาพประกอบการเพาะเลี้ยงหมึก</span>
-              <label class="tap-target min-h-[44px] cursor-pointer px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs font-bold flex items-center gap-1.5 hover:bg-emerald-100">
-                <i data-lucide="image-plus" class="w-4 h-4" aria-hidden="true"></i> เพิ่มรูปหมึก
-                <input id="wp-cuttle-photo-input" type="file" accept="image/*" multiple class="hidden" />
-              </label>
-            </div>
-            <div id="wp-cuttle-photo-list" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
-          </div>
-        </div>
+          <div id="wp-clown-size-list" class="space-y-3"></div>
 
-        <button id="btn-save-wanpen-monthly" type="submit" class="tap-target w-full min-h-[48px] py-3 rounded-2xl bg-teal-700 hover:bg-teal-800 text-white font-heading font-bold text-base shadow-sm flex items-center justify-center gap-2">
-          <i data-lucide="save" class="w-5 h-5" aria-hidden="true"></i> บันทึกข้อมูลเพาะเลี้ยง (วันเพ็ญ) ประจำเดือน
-        </button>
+          <div class="wp-field mt-4">
+            <label for="wp-clown-note" class="wp-label">หมายเหตุเพิ่มเติมของปลาการ์ตูน (ถ้ามี)</label>
+            <textarea id="wp-clown-note" rows="2" placeholder="เช่น พ่อแม่พันธุ์สมบูรณ์ดี หรือลูกปลารุ่นนี้โตไว" class="wp-textarea"></textarea>
+          </div>
+        </section>
+
+        <!-- SECTION 2: DAMSELFISH & DOMINO -->
+        <section id="wp-sec-damsel" class="wp-card">
+          <div class="wp-sec-head">
+            <span class="wp-step-num" aria-hidden="true">2</span>
+            <div>
+              <h3 class="wp-sec-title">ปลาม้าลาย &amp; ปลาโดมิโน่</h3>
+              <p class="wp-sec-desc">กดปุ่ม &minus; / + เพื่อปรับตัวเลข หรือแตะข้อความด่วนด้านล่างช่องเพื่อกรอกแทนการพิมพ์ยาวๆ ได้ครับ</p>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="wp-field">
+              <label for="wp-domino-note" class="wp-label">สถานะพ่อแม่พันธุ์ปลาโดมิโน่</label>
+              <textarea id="wp-domino-note" rows="2" placeholder="พิมพ์สถานะ หรือแตะปุ่มข้อความด่วนด้านล่าง" class="wp-textarea"></textarea>
+              <div class="wp-quick-chips" role="group" aria-label="ข้อความด่วนปลาโดมิโน่">
+                <button type="button" class="wp-quick-chip" data-wp-fill-target="wp-domino-note" data-wp-fill-text="พ่อแม่พันธุ์ปลาโดมิโน่ ยังไม่มีความพร้อมในการผสมพันธุ์วางไข่ ซึ่งอยู่ระหว่างการขุนเลี้ยง">+ ยังไม่พร้อมวางไข่ (อยู่ระหว่างขุนเลี้ยง)</button>
+                <button type="button" class="wp-quick-chip" data-wp-fill-target="wp-domino-note" data-wp-fill-text="พ่อแม่พันธุ์ปลาโดมิโน่ แข็งแรงสมบูรณ์ ปกติ">+ พ่อแม่พันธุ์แข็งแรงปกติ</button>
+              </div>
+            </div>
+
+            <div class="wp-two-col">
+              <div class="wp-field">
+                <label for="wp-damsel-spawns" class="wp-label">ปลาม้าลายวางไข่กี่ครั้งในเดือนนี้ (ครั้ง)</label>
+                <div class="wp-stepper">
+                  <button type="button" class="wp-step-btn" data-wp-step-target="wp-damsel-spawns" data-wp-step-delta="-1" aria-label="ลดจำนวนครั้งวางไข่">&minus;</button>
+                  <input id="wp-damsel-spawns" type="number" inputmode="numeric" min="0" step="1" placeholder="0" class="wp-input" />
+                  <button type="button" class="wp-step-btn" data-wp-step-target="wp-damsel-spawns" data-wp-step-delta="1" aria-label="เพิ่มจำนวนครั้งวางไข่">+</button>
+                </div>
+              </div>
+              <div class="wp-field">
+                <label for="wp-damsel-days" class="wp-label">นำไปฟักและอนุบาลรอดกี่วัน (วัน)</label>
+                <div class="wp-stepper">
+                  <button type="button" class="wp-step-btn" data-wp-step-target="wp-damsel-days" data-wp-step-delta="-1" aria-label="ลดจำนวนวันอนุบาล">&minus;</button>
+                  <input id="wp-damsel-days" type="number" inputmode="numeric" min="0" step="1" placeholder="0" class="wp-input" />
+                  <button type="button" class="wp-step-btn" data-wp-step-target="wp-damsel-days" data-wp-step-delta="1" aria-label="เพิ่มจำนวนวันอนุบาล">+</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="wp-field">
+              <label for="wp-damsel-note" class="wp-label">ผลการอนุบาลลูกปลาม้าลาย / หมายเหตุ</label>
+              <textarea id="wp-damsel-note" rows="2" placeholder="พิมพ์ผลลัพธ์ หรือแตะปุ่มข้อความด่วนด้านล่าง" class="wp-textarea"></textarea>
+              <div class="wp-quick-chips" role="group" aria-label="ข้อความด่วนปลาม้าลาย">
+                <button type="button" class="wp-quick-chip" data-wp-fill-target="wp-damsel-note" data-wp-fill-text="ไม่พบอัตราการรอด คาดว่าอาหารที่ให้อาจมีขนาดที่ไม่เหมาะสมกับลูกปลาแรกฟัก และจะทำการศึกษาหาอาหารที่เหมาะสมต่อไป">+ ไม่พบอัตราการรอด (ศึกษาอาหารเพิ่ม)</button>
+                <button type="button" class="wp-quick-chip" data-wp-fill-target="wp-damsel-note" data-wp-fill-text="ลูกปลาอนุบาลรอดและเจริญเติบโตปกติ">+ อนุบาลรอดปกติ</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="wp-photo-box">
+            <div>
+              <div class="wp-label">รูปภาพบ่อเลี้ยงปลาม้าลาย / ปลาโดมิโน่</div>
+              <div class="wp-hint">แตะปุ่มด้านล่างเพื่อเลือกรูปจากมือถือหรือคอมพิวเตอร์ (เลือกพร้อมกันหลายรูปได้)</div>
+            </div>
+            <label class="wp-photo-upload-btn">
+              <i data-lucide="image-plus" class="w-5 h-5" aria-hidden="true"></i> กดเลือกรูปปลาม้าลาย / ปลาโดมิโน่
+              <input id="wp-damsel-photo-input" type="file" accept="image/*" multiple class="hidden" />
+            </label>
+            <div id="wp-damsel-photo-list" class="wp-photo-grid"></div>
+          </div>
+        </section>
+
+        <!-- SECTION 3: CUTTLEFISH BROODSTOCK (SEX BREAKDOWN) & PHOTOS -->
+        <section id="wp-sec-cuttle" class="wp-card">
+          <div class="wp-sec-head">
+            <span class="wp-step-num" aria-hidden="true">3</span>
+            <div>
+              <h3 class="wp-sec-title">หมึกกระดอง — พ่อแม่พันธุ์แยกเพศ &amp; รูปภาพ</h3>
+              <p class="wp-sec-desc">ใส่จำนวนตัวผู้ ตัวเมีย และจำนวนตาย ระบบจะคำนวณ &ldquo;คงเหลือ&rdquo; ให้อัตโนมัติครับ</p>
+            </div>
+          </div>
+
+          <div class="wp-two-col">
+            <div class="wp-field">
+              <label for="wp-cuttle-total" class="wp-label">พ่อแม่พันธุ์ตั้งต้นรวม (ตัว)</label>
+              <div class="wp-stepper">
+                <button type="button" class="wp-step-btn" data-wp-step-target="wp-cuttle-total" data-wp-step-delta="-1" aria-label="ลดจำนวนพ่อแม่พันธุ์รวม">&minus;</button>
+                <input id="wp-cuttle-total" type="number" inputmode="numeric" min="0" step="1" placeholder="0" class="wp-input" />
+                <button type="button" class="wp-step-btn" data-wp-step-target="wp-cuttle-total" data-wp-step-delta="1" aria-label="เพิ่มจำนวนพ่อแม่พันธุ์รวม">+</button>
+              </div>
+            </div>
+            <div class="wp-field">
+              <label for="wp-cuttle-dead" class="wp-label wp-label-danger">ตายในเดือนนี้ (ตัว)</label>
+              <div class="wp-stepper">
+                <button type="button" class="wp-step-btn" data-wp-step-target="wp-cuttle-dead" data-wp-step-delta="-1" aria-label="ลดจำนวนหมึกตาย">&minus;</button>
+                <input id="wp-cuttle-dead" type="number" inputmode="numeric" min="0" step="1" placeholder="0" class="wp-input wp-input-danger" />
+                <button type="button" class="wp-step-btn" data-wp-step-target="wp-cuttle-dead" data-wp-step-delta="1" aria-label="เพิ่มจำนวนหมึกตาย">+</button>
+              </div>
+            </div>
+            <div class="wp-field">
+              <label for="wp-cuttle-male" class="wp-label">ตัวผู้ (ตัว)</label>
+              <div class="wp-stepper">
+                <button type="button" class="wp-step-btn" data-wp-step-target="wp-cuttle-male" data-wp-step-delta="-1" aria-label="ลดจำนวนตัวผู้">&minus;</button>
+                <input id="wp-cuttle-male" type="number" inputmode="numeric" min="0" step="1" placeholder="0" class="wp-input" />
+                <button type="button" class="wp-step-btn" data-wp-step-target="wp-cuttle-male" data-wp-step-delta="1" aria-label="เพิ่มจำนวนตัวผู้">+</button>
+              </div>
+            </div>
+            <div class="wp-field">
+              <label for="wp-cuttle-female" class="wp-label">ตัวเมีย (ตัว)</label>
+              <div class="wp-stepper">
+                <button type="button" class="wp-step-btn" data-wp-step-target="wp-cuttle-female" data-wp-step-delta="-1" aria-label="ลดจำนวนตัวเมีย">&minus;</button>
+                <input id="wp-cuttle-female" type="number" inputmode="numeric" min="0" step="1" placeholder="0" class="wp-input" />
+                <button type="button" class="wp-step-btn" data-wp-step-target="wp-cuttle-female" data-wp-step-delta="1" aria-label="เพิ่มจำนวนตัวเมีย">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="wp-cuttle-result">
+            <div>
+              <label for="wp-cuttle-rem" class="wp-label">พ่อแม่พันธุ์หมึกคงเหลือสิ้นเดือน (ตัว)</label>
+              <div class="wp-hint">คำนวณจาก (ตัวผู้ + ตัวเมีย) &minus; ตาย ให้อัตโนมัติ (แตะแก้ตัวเลขเองได้)</div>
+            </div>
+            <input id="wp-cuttle-rem" type="number" inputmode="numeric" min="0" step="1" placeholder="0" class="wp-cuttle-result-input" />
+          </div>
+
+          <div class="wp-field mt-4">
+            <label for="wp-cuttle-note" class="wp-label">หมายเหตุเพิ่มเติมของหมึก (ถ้ามี)</label>
+            <textarea id="wp-cuttle-note" rows="2" placeholder="เช่น พบไข่หมึกใหม่ หรือพ่อแม่พันธุ์กินอาหารได้ดี" class="wp-textarea"></textarea>
+          </div>
+
+          <div class="wp-photo-box">
+            <div>
+              <div class="wp-label">รูปภาพการเพาะเลี้ยงหมึก</div>
+              <div class="wp-hint">แตะปุ่มด้านล่างเพื่อเลือกรูปหมึกหรือบ่อเลี้ยงหมึก (เลือกพร้อมกันหลายรูปได้)</div>
+            </div>
+            <label class="wp-photo-upload-btn">
+              <i data-lucide="image-plus" class="w-5 h-5" aria-hidden="true"></i> กดเลือกรูปการเพาะเลี้ยงหมึก
+              <input id="wp-cuttle-photo-input" type="file" accept="image/*" multiple class="hidden" />
+            </label>
+            <div id="wp-cuttle-photo-list" class="wp-photo-grid"></div>
+          </div>
+        </section>
+
+        <!-- PROMINENT SAVE FOOTER -->
+        <div class="wp-card">
+          <button id="btn-save-wanpen-monthly" type="submit" class="wp-save-btn">
+            <i data-lucide="save" class="w-6 h-6" aria-hidden="true"></i>
+            <span id="wp-save-btn-label">บันทึกข้อมูลเพาะเลี้ยงประจำเดือน</span>
+          </button>
+        </div>
       </form>
 
     </section>
@@ -2034,27 +2956,11 @@
       <div id="history-list" class="space-y-2.5"></div>
     </section>
 
-    <!-- ==================== TAB 5: MORTALITY SUMMARY ==================== -->
-    <section id="tab-mortality" class="tab-panel hidden space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2 no-print">
-        <div class="flex items-center gap-2">
-          <select id="mort-month" aria-label="เลือกเดือนสรุปการตาย" class="rounded-xl border border-slate-300 px-3 py-2 bg-white"></select>
-          <label class="flex items-center gap-1.5 text-sm font-semibold text-slate-700">
-            <input id="mort-thai-digits" type="checkbox" class="w-4 h-4 accent-teal-700" /> เลขไทย
-          </label>
-        </div>
-        <div class="flex flex-wrap gap-2">
-          <button id="btn-mort-csv" type="button" class="tap-target px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs font-bold">ส่งออก CSV</button>
-          <button id="btn-mort-print" type="button" class="tap-target px-3 py-2 rounded-xl bg-[#0B1F3A] text-white text-xs font-bold">พิมพ์ตารางซาก</button>
-        </div>
-      </div>
-      <div id="mort-summary-wrap" class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm overflow-x-auto"></div>
-    </section>
-
-    <!-- ==================== TAB 6: MONTHLY REPORT & DOCX ==================== -->
+    <!-- ==================== TAB 5: UNIFIED MONTHLY REPORT, MORTALITY SUMMARY & DOCX ==================== -->
     <section id="tab-report" class="tab-panel hidden space-y-4">
-      <div class="flex flex-wrap gap-2 no-print">
-        <button type="button" data-rmode="memo" class="report-sub-btn chip-btn active">บันทึกข้อความงานเพาะเลี้ยง (รวมทั้งงาน)</button>
+      <div class="flex flex-wrap gap-2 no-print" role="tablist" aria-label="เลือกประเภทรายงาน">
+        <button type="button" data-rmode="memo" class="report-sub-btn chip-btn active">บันทึกข้อความสรุปรายงาน (A4 แนวตั้ง)</button>
+        <button type="button" data-rmode="mortality" class="report-sub-btn chip-btn">สรุปการตาย / ซากสัตว์น้ำ (A4 แนวนอน)</button>
         <button type="button" data-rmode="plankton" class="report-sub-btn chip-btn">รายงานแพลงก์ตอนในแลป (กนิษฐา)</button>
         <button type="button" data-rmode="techin" class="report-sub-btn chip-btn">รายงานปลาน้ำจืดและภาคสนาม (เตชินท์)</button>
         <button type="button" data-rmode="nattaphon" class="report-sub-btn chip-btn">รายงานฉลามกบและอาร์ทีเมีย (ณัฐพล)</button>
@@ -2063,19 +2969,19 @@
       <div id="report-memo-wrap" class="space-y-4">
         <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex flex-wrap items-center justify-between gap-3 no-print">
           <div class="flex flex-wrap items-center gap-2">
-            <label class="text-sm font-semibold text-slate-700">เดือนรายงาน:</label>
-            <select id="report-month" class="rounded-xl border border-slate-300 px-3 py-2 bg-white"></select>
+            <label for="report-month" class="text-sm font-semibold text-slate-700">เดือนรายงาน:</label>
+            <select id="report-month" class="rounded-xl border border-slate-300 px-3 py-2 bg-white min-h-[44px]"></select>
             <span id="report-lock-badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">ยังไม่ปิดยอด</span>
           </div>
           <div class="flex flex-wrap gap-2">
             <button id="btn-export-docx" type="button" class="tap-target px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-heading font-bold flex items-center gap-1.5 shadow-sm">
-              <i data-lucide="file-down" class="w-4 h-4" aria-hidden="true"></i> สร้างไฟล์ Word (.docx)
+              <i data-lucide="file-down" class="w-4 h-4" aria-hidden="true"></i> ส่งออก Word (.docx) A4 แนวตั้ง
             </button>
             <button id="btn-copy-memo" type="button" class="tap-target px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-sm font-bold flex items-center gap-1.5">
               <i data-lucide="copy" class="w-4 h-4" aria-hidden="true"></i> คัดลอก
             </button>
             <button id="btn-print-memo" type="button" class="tap-target px-3.5 py-2 rounded-xl bg-[#0B1F3A] text-white text-sm font-bold flex items-center gap-1.5">
-              <i data-lucide="printer" class="w-4 h-4" aria-hidden="true"></i> พิมพ์ / PDF
+              <i data-lucide="printer" class="w-4 h-4" aria-hidden="true"></i> พิมพ์ / PDF (A4 แนวตั้ง)
             </button>
             <button id="btn-lock-month" type="button" class="tap-target px-3.5 py-2 rounded-xl bg-rose-50 border border-rose-300 text-rose-700 text-sm font-bold flex items-center gap-1.5">
               <i data-lucide="lock" class="w-4 h-4" aria-hidden="true"></i> ปิดยอดเดือน
@@ -2101,6 +3007,30 @@
 
         <!-- Live Official Memo Preview -->
         <div id="memo-preview" class="memo-paper shadow-sm"></div>
+      </div>
+
+      <div id="report-mortality-wrap" class="hidden space-y-4">
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex flex-wrap items-center justify-between gap-3 no-print">
+          <div class="flex flex-wrap items-center gap-3">
+            <label for="mort-month" class="text-sm font-semibold text-slate-700">เดือนสรุปการตาย:</label>
+            <select id="mort-month" aria-label="เลือกเดือนสรุปการตาย" class="rounded-xl border border-slate-300 px-3 py-2 bg-white min-h-[44px]"></select>
+            <label class="flex items-center gap-1.5 text-sm font-semibold text-slate-700 cursor-pointer min-h-[44px]">
+              <input id="mort-thai-digits" type="checkbox" class="w-4 h-4 accent-teal-700" /> ใช้เลขไทย
+            </label>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="btn-mort-docx" type="button" class="tap-target px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-heading font-bold flex items-center gap-1.5 shadow-sm">
+              <i data-lucide="file-down" class="w-4 h-4" aria-hidden="true"></i> ส่งออก Word (.docx) A4 แนวนอน
+            </button>
+            <button id="btn-mort-csv" type="button" class="tap-target px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-sm font-bold flex items-center gap-1.5">
+              <i data-lucide="table" class="w-4 h-4" aria-hidden="true"></i> ส่งออก CSV
+            </button>
+            <button id="btn-mort-print" type="button" class="tap-target px-3.5 py-2 rounded-xl bg-[#0B1F3A] text-white text-sm font-bold flex items-center gap-1.5">
+              <i data-lucide="printer" class="w-4 h-4" aria-hidden="true"></i> พิมพ์ / PDF (A4 แนวนอน)
+            </button>
+          </div>
+        </div>
+        <div id="mort-summary-wrap" class="memo-paper shadow-sm overflow-x-auto" style="max-width: 100%;"></div>
       </div>
 
       <div id="report-plankton-wrap" class="hidden space-y-4">
@@ -2167,7 +3097,7 @@
   <!-- MOBILE FLOATING PILL BOTTOM DOCK (6 TABS — Apple Botanical Glass) -->
   <div class="md:hidden bot-dock-wrap no-print">
     <nav class="bot-dock" aria-label="เมนูนำทางมือถือ">
-      <div class="grid grid-cols-6 text-center gap-0.5">
+      <div class="grid text-center gap-0.5" style="grid-template-columns: repeat(5, minmax(0, 1fr));">
         <button data-tab="log" type="button" class="nav-btn active relative min-h-[44px] py-1.5 flex flex-col items-center justify-center gap-0.5 text-xs">
           <i data-lucide="plus-circle" class="w-4 h-4" aria-hidden="true"></i><span>บันทึก</span>
         </button>
@@ -2180,9 +3110,6 @@
         </button>
         <button data-tab="history" type="button" class="nav-btn relative min-h-[44px] py-1.5 flex flex-col items-center justify-center gap-0.5 text-xs">
           <i data-lucide="clock" class="w-4 h-4" aria-hidden="true"></i><span>ประวัติ</span>
-        </button>
-        <button data-tab="mortality" type="button" class="nav-btn relative min-h-[44px] py-1.5 flex flex-col items-center justify-center gap-0.5 text-xs">
-          <i data-lucide="file-warning" class="w-4 h-4" aria-hidden="true"></i><span>การตาย</span>
         </button>
         <button data-tab="report" type="button" class="nav-btn relative min-h-[44px] py-1.5 flex flex-col items-center justify-center gap-0.5 text-xs">
           <i data-lucide="file-text" class="w-4 h-4" aria-hidden="true"></i><span>รายงาน</span>
@@ -3570,6 +4497,83 @@
       sel.innerHTML = state.tanks.map(t =>
         `<option value="${esc(t.tank_id)}">[${esc(t.water_type)}] ${esc(t.tank_name)}</option>`
       ).join('');
+    }
+    const destTag = document.getElementById('trf-dest-mode-tag');
+    if (destTag) {
+      destTag.innerHTML = trfScope === 'AQUALOG_DISPLAY'
+        ? '<i data-lucide="arrow-right-circle" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>ส่งไปรอรับในแอป AquaLog</span>'
+        : '<i data-lucide="repeat" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>ย้ายทันทีภายในแผนกเพาะเลี้ยง</span>';
+    }
+    const subLbl = document.getElementById('trf-submit-label');
+    if (subLbl) {
+      subLbl.textContent = trfScope === 'AQUALOG_DISPLAY'
+        ? 'ยืนยันส่งคำขอเข้าตู้จัดแสดง'
+        : 'ยืนยันย้ายข้ามตู้ภายในแผนก';
+    }
+    updateTransferFlowPreview();
+  }
+
+  function updateTransferFlowPreview() {
+    const fromSel = document.getElementById('trf-from-tank');
+    const spSel = document.getElementById('trf-species');
+    const toSel = document.getElementById('trf-to-tank');
+    const qtyEl = document.getElementById('trf-qty');
+    const lineEl = document.getElementById('trf-route-line');
+    const pillEl = document.getElementById('trf-stock-pill');
+    const warnEl = document.getElementById('trf-water-warn');
+    const warnTxt = document.getElementById('trf-water-warn-text');
+    if (!fromSel || !spSel || !toSel || !qtyEl || !lineEl) return;
+
+    const fromTankId = fromSel.value;
+    const toTankId = toSel.value;
+    const qty = Math.max(0, Number(qtyEl.value || 0));
+
+    const fromObj = (state.tanks || []).find(t => t.tank_id === fromTankId);
+    const toObj = trfScope === 'AQUALOG_DISPLAY'
+      ? (state.exhibit_tanks || []).find(t => t.tank_id === toTankId)
+      : (state.tanks || []).find(t => t.tank_id === toTankId);
+
+    const fromLabel = fromObj ? fromObj.tank_name : (fromSel.selectedOptions[0]?.textContent || 'ยังไม่เลือกตู้ต้นทาง');
+    const toLabel = toObj
+      ? (trfScope === 'AQUALOG_DISPLAY' ? `${toObj.tank_id}: ${toObj.tank_name || toObj.water_type}` : toObj.tank_name)
+      : (toSel.selectedOptions[0]?.textContent || 'ยังไม่เลือกตู้ปลายทาง');
+
+    const spTextRaw = spSel.selectedOptions[0]?.textContent || 'ยังไม่เลือกชนิดสัตว์น้ำ';
+    const spClean = spTextRaw.replace(/\s*\(คงเหลือ.*?\)\s*$/, '').trim();
+    const availMatch = spTextRaw.match(/คงเหลือ\s*([\d,]+)/);
+    const availQty = availMatch ? Number(availMatch[1].replace(/,/g, '')) : null;
+
+    if (pillEl) {
+      if (availQty !== null) {
+        const over = qty > availQty;
+        pillEl.classList.toggle('is-warn', over);
+        pillEl.textContent = over
+          ? `เกินยอดที่มี! (ในตู้มี ${fmtNum(availQty)} ตัว)`
+          : `ส่ง ${fmtNum(qty)} จากคงเหลือ ${fmtNum(availQty)} ตัว`;
+      } else {
+        pillEl.classList.remove('is-warn');
+        pillEl.textContent = `จำนวนที่จะส่ง: ${fmtNum(qty)} ตัว`;
+      }
+    }
+
+    lineEl.innerHTML = `
+      <span class="trf-route-chip">${esc(fromLabel)}</span>
+      <span class="trf-route-mid">ส่ง ${esc(spClean)} &times; ${fmtNum(qty)} ตัว &rarr;</span>
+      <span class="trf-route-chip trf-route-chip-dest">${esc(toLabel)}</span>
+    `;
+
+    if (warnEl && warnTxt) {
+      const sameTank = trfScope === 'INTERNAL' && fromTankId && toTankId && fromTankId === toTankId;
+      const waterMismatch = fromObj && toObj && fromObj.water_type && toObj.water_type && fromObj.water_type !== toObj.water_type;
+      if (sameTank) {
+        warnTxt.textContent = 'ตู้ต้นทางและตู้ปลายทางเป็นตู้เดียวกัน กรุณาเลือกตู้ปลายทางใหม่ครับ';
+        warnEl.classList.remove('hidden');
+      } else if (waterMismatch) {
+        warnTxt.textContent = `ข้อควรระวัง: ตู้ต้นทางเป็น "${fromObj.water_type}" แต่ตู้ปลายทางเป็น "${toObj.water_type}" กรุณาตรวจสอบตู้ปลายทางก่อนกดส่งครับ`;
+        warnEl.classList.remove('hidden');
+      } else {
+        warnEl.classList.add('hidden');
+      }
     }
   }
 
@@ -5104,21 +6108,31 @@
     const ym = document.getElementById('mort-month').value;
     const thai = document.getElementById('mort-thai-digits').checked;
     const fmt = (v) => thai ? toThaiNum(v) : String(v);
-    const list = state.mortality.filter(m => !ym || m.death_date.startsWith(ym));
-    const kept = list.filter(d => d.carcass_handling === 'เก็บซาก').reduce((s, d) => s + Number(d.qty_dead), 0);
-    const unkept = list.filter(d => d.carcass_handling !== 'เก็บซาก').reduce((s, d) => s + Number(d.qty_dead), 0);
+    const list = state.mortality.filter(m => !ym || (m.death_date && m.death_date.startsWith(ym)));
+    const kept = list.filter(d => d.carcass_handling === 'เก็บซาก').reduce((s, d) => s + Number(d.qty_dead || 0), 0);
+    const unkept = list.filter(d => d.carcass_handling !== 'เก็บซาก').reduce((s, d) => s + Number(d.qty_dead || 0), 0);
     const totalDead = kept + unkept;
     const totalVal = list.reduce((s, d) => s + Number(d.total_cost || 0), 0);
     const spSet = new Set(list.map(d => d.species_id));
+    const monthLabel = fmtThaiMonthYear(ym);
 
     document.getElementById('mort-summary-wrap').innerHTML = `
-      <div class="font-heading font-bold text-center text-base mb-2">รายการซากสัตว์น้ำ งานเพาะเลี้ยง ประจำเดือน ${esc(fmtThaiMonthYear(ym))}</div>
+      <div class="font-heading font-bold text-center text-lg mb-3">รายการซากสัตว์น้ำส่วนพิพิธภัณฑ์สัตว์น้ำ ประจำเดือน ${esc(fmt(monthLabel))}</div>
       <table class="memo-table">
         <thead>
           <tr class="bg-slate-100">
-            <th class="col-nowrap">วัน/เดือน/ปี</th><th style="min-width:160px">ตู้/บ่อ</th><th class="col-nowrap">ชนิดซากสัตว์น้ำ</th><th class="col-nowrap">อาการที่พบ</th>
-            <th class="col-nowrap">เก็บซาก</th><th class="col-nowrap">ไม่เก็บซาก</th><th class="col-nowrap">รวม</th><th class="col-nowrap">ขนาด<br/>(ซม.)</th><th class="col-nowrap">น้ำหนัก<br/>(ก.)</th>
-            <th class="col-nowrap">ราคา/<br/>หน่วย</th><th class="col-nowrap">ราคารวม<br/>(บาท)</th><th class="col-nowrap">หมายเหตุ</th>
+            <th class="col-nowrap">วัน/เดือน/ปี</th>
+            <th style="min-width:155px">ตู้</th>
+            <th class="col-nowrap">ชนิดซากสัตว์น้ำ</th>
+            <th class="col-nowrap">อาการที่พบ</th>
+            <th class="col-nowrap">เก็บซาก<br/>(ตัว)</th>
+            <th class="col-nowrap">ไม่เก็บซาก<br/>(ตัว)</th>
+            <th class="col-nowrap">รวม</th>
+            <th class="col-nowrap">ขนาด<br/>(ซม.)</th>
+            <th class="col-nowrap">น้ำหนัก<br/>(กรัม)</th>
+            <th class="col-nowrap">ราคา/หน่วย<br/>(บาท)</th>
+            <th class="col-nowrap">ราคารวม<br/>(บาท)</th>
+            <th class="col-nowrap">หมายเหตุ</th>
           </tr>
         </thead>
         <tbody>
@@ -5127,10 +6141,10 @@
               <td class="col-nowrap">${esc(fmt(fmtThaiDate(d.death_date)))}</td>
               <td class="left">${esc(tankDisplayNameOnly(d.tank_id))}</td>
               <td class="left col-nowrap">${esc(d.species_name_snapshot)}</td>
-              <td class="left" style="min-width:110px">${esc(d.symptoms)}</td>
-              <td class="col-nowrap">${d.carcass_handling === 'เก็บซาก' ? esc(fmt(d.qty_dead)) : '-'}</td>
-              <td class="col-nowrap">${d.carcass_handling !== 'เก็บซาก' ? esc(fmt(d.qty_dead)) : '-'}</td>
-              <td class="col-nowrap"><b>${esc(fmt(d.qty_dead))}</b></td>
+              <td class="left" style="min-width:110px">${esc(d.symptoms || '-')}</td>
+              <td class="col-nowrap">${d.carcass_handling === 'เก็บซาก' ? esc(fmt(fmtNum(d.qty_dead))) : '-'}</td>
+              <td class="col-nowrap">${d.carcass_handling !== 'เก็บซาก' ? esc(fmt(fmtNum(d.qty_dead))) : '-'}</td>
+              <td class="col-nowrap"><b>${esc(fmt(fmtNum(d.qty_dead)))}</b></td>
               <td class="col-nowrap">${d.length_cm ? esc(fmt(d.length_cm)) : '-'}</td>
               <td class="col-nowrap">${d.weight_g ? esc(fmt(d.weight_g)) : '-'}</td>
               <td class="right col-nowrap">${esc(fmt(fmtNum(d.unit_cost)))}</td>
@@ -5138,12 +6152,23 @@
               <td class="left col-nowrap">${esc(resolveMortalityDisplayNote(d))}</td>
             </tr>`).join('') : '<tr><td colspan="12" class="py-4 text-slate-400">ไม่มีรายการสัตว์น้ำตายในเดือนนี้</td></tr>'}
           <tr class="bg-slate-50 font-bold">
-            <td colspan="4">รวม (${esc(fmt(spSet.size))} ชนิด)</td>
-            <td class="col-nowrap">${esc(fmt(kept))}</td><td class="col-nowrap">${esc(fmt(unkept))}</td><td class="col-nowrap">${esc(fmt(totalDead))}</td>
-            <td colspan="3"></td><td class="right col-nowrap">${esc(fmt(fmtNum(totalVal)))}</td><td></td>
+            <td colspan="4">รวม (${esc(fmt(fmtNum(spSet.size)))} ชนิด)</td>
+            <td class="col-nowrap">${esc(fmt(fmtNum(kept)))}</td>
+            <td class="col-nowrap">${esc(fmt(fmtNum(unkept)))}</td>
+            <td class="col-nowrap">${esc(fmt(fmtNum(totalDead)))}</td>
+            <td colspan="3"></td>
+            <td class="right col-nowrap">${esc(fmt(fmtNum(totalVal)))}</td>
+            <td></td>
           </tr>
         </tbody>
       </table>
+      <div class="mt-4 pt-3 border-t border-slate-200 text-sm space-y-1">
+        <div class="font-bold">สรุปซากสัตว์น้ำประจำเดือน ${esc(fmt(monthLabel))}</div>
+        <div class="pl-4">1. สัตว์น้ำตายทั้งหมด <b>${esc(fmt(fmtNum(spSet.size)))}</b> ชนิด <b>${esc(fmt(fmtNum(totalDead)))}</b> ตัว</div>
+        <div class="pl-4">2. เก็บซาก <b>${esc(fmt(fmtNum(kept)))}</b> ตัว</div>
+        <div class="pl-4">3. ไม่เก็บซาก <b>${esc(fmt(fmtNum(unkept)))}</b> ตัว</div>
+        <div class="pl-4">4. รวมมูลค่าซากสัตว์น้ำ <b>${esc(fmt(fmtNum(totalVal)))}</b> บาท</div>
+      </div>
     `;
   }
 
@@ -5159,21 +6184,22 @@
       const ready = lots.filter(l => l.ready_for_display).reduce((s, l) => s + Number(l.qty_remaining), 0);
       const readyDonated = lots.filter(l => l.ready_for_display && (l.source_type === 'บริจาค' || l.source_type === 'จัดหา')).reduce((s, l) => s + Number(l.qty_remaining), 0);
 
-      const morts = state.mortality.filter(m => m.water_type === wt && m.death_date.startsWith(ym));
+      const morts = state.mortality.filter(m => m.water_type === wt && m.death_date && m.death_date.startsWith(ym));
       const deadKept = morts.filter(m => m.carcass_handling === 'เก็บซาก').reduce((s, m) => s + Number(m.qty_dead), 0);
       const deadUnkept = morts.filter(m => m.carcass_handling !== 'เก็บซาก').reduce((s, m) => s + Number(m.qty_dead), 0);
       const deadTotal = deadKept + deadUnkept;
       const carcassVal = morts.reduce((s, m) => s + Number(m.total_cost || 0), 0);
 
-      const moves = state.movements.filter(m => m.move_date.startsWith(ym) && m.transfer_status === 'COMPLETED');
+      const moves = state.movements.filter(m => m.move_date && m.move_date.startsWith(ym) && m.transfer_status === 'COMPLETED');
       const tankIds = new Set(state.tanks.filter(t => t.water_type === wt).map(t => t.tank_id));
-      const sold = moves.filter(m => m.direction === 'OUT' && m.category === 'จำหน่าย' && tankIds.has(m.from_tank_id)).reduce((s, m) => s + Number(m.qty), 0);
-      const sentDisplay = moves.filter(m => m.direction === 'EXPORT_DISPLAY' && tankIds.has(m.from_tank_id)).reduce((s, m) => s + Number(m.qty), 0);
-      const released = moves.filter(m => m.direction === 'OUT' && m.category === 'ปล่อยคืนสู่ธรรมชาติ' && tankIds.has(m.from_tank_id)).reduce((s, m) => s + Number(m.qty), 0);
+      const intake = moves.filter(m => m.direction === 'IN' && tankIds.has(m.to_tank_id)).reduce((s, m) => s + Number(m.qty || 0), 0);
+      const sold = moves.filter(m => m.direction === 'OUT' && m.category === 'จำหน่าย' && tankIds.has(m.from_tank_id)).reduce((s, m) => s + Number(m.qty || 0), 0);
+      const sentDisplay = moves.filter(m => m.direction === 'EXPORT_DISPLAY' && tankIds.has(m.from_tank_id)).reduce((s, m) => s + Number(m.qty || 0), 0);
+      const released = moves.filter(m => m.direction === 'OUT' && m.category === 'ปล่อยคืนสู่ธรรมชาติ' && tankIds.has(m.from_tank_id)).reduce((s, m) => s + Number(m.qty || 0), 0);
 
       const totalQty = remaining + deadTotal + sold + sentDisplay + released;
       const mortPct = totalQty > 0 ? ((deadTotal * 100) / totalQty) : 0;
-      return { water_type: wt, species_count: spSet.size, broodstock_qty: brood, juvenile_qty: juv, total_qty: totalQty, dead_total: deadTotal, dead_kept: deadKept, dead_unkept: deadUnkept, sold, sent_display: sentDisplay, released, remaining, mort_pct: mortPct, carcass_value: carcassVal, ready_display: ready, ready_donated: readyDonated };
+      return { water_type: wt, species_count: spSet.size, broodstock_qty: brood, juvenile_qty: juv, total_qty: totalQty, dead_total: deadTotal, dead_kept: deadKept, dead_unkept: deadUnkept, intake, sold, sent_display: sentDisplay, released, remaining, mort_pct: mortPct, carcass_value: carcassVal, ready_display: ready, ready_donated: readyDonated };
     };
 
     const fw = calcWater('น้ำจืด');
@@ -5184,6 +6210,7 @@
       dead_total: fw.dead_total + sw.dead_total,
       dead_kept: fw.dead_kept + sw.dead_kept,
       dead_unkept: fw.dead_unkept + sw.dead_unkept,
+      intake: fw.intake + sw.intake,
       sold: fw.sold + sw.sold,
       sent_display: fw.sent_display + sw.sent_display,
       released: fw.released + sw.released,
@@ -5193,8 +6220,24 @@
       ready_donated: fw.ready_donated + sw.ready_donated
     };
     total.mort_pct = total.total_qty > 0 ? ((total.dead_total * 100) / total.total_qty) : 0;
-    const artemiaG = state.live_feed.filter(f => f.log_date && f.log_date.startsWith(ym) && isHarvestedArtemia(f.feed_type)).reduce((s, f) => s + Number(f.amount_g || 0), 0);
-    return { ym, monthLabel: fmtThaiMonthYear(ym), fw, sw, total, artemiaG };
+
+    const artemiaG = (state.live_feed || []).filter(f => f.log_date && f.log_date.startsWith(ym) && isHarvestedArtemia(f.feed_type)).reduce((s, f) => s + Number(f.amount_g || 0), 0);
+    const algaeMonth = (state.mass_algae || []).filter(a => a.log_date && a.log_date.startsWith(ym));
+    const rotiferL = algaeMonth.filter(a => isRotiferSpecies(a.species_name)).reduce((s, a) => s + Number(a.volume_liters || 0), 0);
+    const fieldPlanktonL = algaeMonth.filter(a => !isRotiferSpecies(a.species_name)).reduce((s, a) => s + Number(a.volume_liters || 0), 0);
+    const labPlanktonL = getPlanktonMonthData(ym).sums.total || 0;
+
+    return { ym, monthLabel: fmtThaiMonthYear(ym), fw, sw, total, artemiaG, rotiferL, labPlanktonL, fieldPlanktonL };
+  }
+
+  function splitSignerPositionLines(posRaw) {
+    const s = String(posRaw || '').trim();
+    if (!s) return [''];
+    const idx = s.indexOf('ตำแหน่ง');
+    if (idx > 0) {
+      return [s.slice(0, idx).trim(), s.slice(idx).trim()];
+    }
+    return [s];
   }
 
   function renderReportMemo() {
@@ -5202,6 +6245,9 @@
       b.classList.toggle('active', b.dataset.rmode === reportSubMode);
     });
     document.getElementById('report-memo-wrap').classList.toggle('hidden', reportSubMode !== 'memo');
+    const mWrap = document.getElementById('report-mortality-wrap');
+    if (mWrap) mWrap.classList.toggle('hidden', reportSubMode !== 'mortality');
+    if (reportSubMode === 'mortality') renderMortalitySummary();
     document.getElementById('report-plankton-wrap').classList.toggle('hidden', reportSubMode !== 'plankton');
     const tWrap = document.getElementById('report-techin-wrap');
     if (tWrap) tWrap.classList.toggle('hidden', reportSubMode !== 'techin');
@@ -5226,7 +6272,7 @@
     const r = computeMonthlySummary(ym);
     const docNo = document.getElementById('memo-doc-no').value.trim();
     const signerName = document.getElementById('memo-signer-name').value.trim();
-    const signerPos = document.getElementById('memo-signer-pos').value.trim();
+    const signerPosLines = splitSignerPositionLines(document.getElementById('memo-signer-pos').value);
 
     document.getElementById('memo-preview').innerHTML = `
       <div class="text-center font-bold text-2xl mb-3">บันทึกข้อความ</div>
@@ -5242,49 +6288,88 @@
       <p class="text-sm indent-10 text-justify mb-2">
         ตามที่มอบหมายให้งานเพาะเลี้ยง กลุ่มพิพิธภัณฑ์สัตว์น้ำ ปฏิบัติหน้าที่เพาะเลี้ยงสัตว์น้ำจืดน้ำเค็ม และอนุบาลสัตว์น้ำเพื่อสนับสนุนงานจัดหาและจัดแสดง ตลอดจนจัดเก็บซากสัตว์น้ำที่ตายและส่งทำลายนั้น งานเพาะเลี้ยง ได้จัดทำประวัติสัตว์น้ำที่มีอยู่ภายในงานเพาะเลี้ยงทั้งหมด เพื่อรายงานผลการปฏิบัติงานดังกล่าว และนำไปใช้เป็นข้อมูลในการวางแผนการเพาะเลี้ยงต่อไป โดยมีรายละเอียดดังนี้
       </p>
-      <table class="memo-table">
-        <thead>
-          <tr>
-            <th class="col-nowrap">ที่</th><th class="col-nowrap">รายการ</th><th class="col-nowrap">ชนิด</th><th class="col-nowrap">จำนวน<br/>(ตัว)</th><th class="col-nowrap">ตาย<br/>(ตัว)</th>
-            <th class="col-nowrap">เก็บซาก</th><th class="col-nowrap">ไม่เก็บซาก</th><th class="col-nowrap">จำหน่าย</th><th class="col-nowrap">ส่งเข้า<br/>จัดแสดง</th><th class="col-nowrap">คงเหลือ</th><th class="col-nowrap">ร้อยละ</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="col-nowrap">1</td><td class="left col-nowrap">สัตว์น้ำจืดในตู้เพาะเลี้ยงทั้งหมด</td>
-            <td class="col-nowrap">${fmtNum(r.fw.species_count)}</td><td class="col-nowrap">${fmtNum(r.fw.total_qty)}</td><td class="col-nowrap">${fmtNum(r.fw.dead_total)}</td>
-            <td class="col-nowrap">${fmtNum(r.fw.dead_kept)}</td><td class="col-nowrap">${fmtNum(r.fw.dead_unkept)}</td><td class="col-nowrap">${fmtNum(r.fw.sold)}</td>
-            <td class="col-nowrap">${fmtNum(r.fw.sent_display)}</td><td class="col-nowrap">${fmtNum(r.fw.remaining)}</td><td class="col-nowrap">${r.fw.mort_pct.toFixed(2)}</td>
-          </tr>
-          <tr>
-            <td class="col-nowrap">2</td><td class="left col-nowrap">สัตว์น้ำเค็มในตู้เพาะเลี้ยงทั้งหมด</td>
-            <td class="col-nowrap">${fmtNum(r.sw.species_count)}</td><td class="col-nowrap">${fmtNum(r.sw.total_qty)}</td><td class="col-nowrap">${fmtNum(r.sw.dead_total)}</td>
-            <td class="col-nowrap">${fmtNum(r.sw.dead_kept)}</td><td class="col-nowrap">${fmtNum(r.sw.dead_unkept)}</td><td class="col-nowrap">${fmtNum(r.sw.sold)}</td>
-            <td class="col-nowrap">${fmtNum(r.sw.sent_display)}</td><td class="col-nowrap">${fmtNum(r.sw.remaining)}</td><td class="col-nowrap">${r.sw.mort_pct.toFixed(2)}</td>
-          </tr>
-          <tr class="font-bold bg-slate-50">
-            <td colspan="2">รวม</td>
-            <td class="col-nowrap">${fmtNum(r.total.species_count)}</td><td class="col-nowrap">${fmtNum(r.total.total_qty)}</td><td class="col-nowrap">${fmtNum(r.total.dead_total)}</td>
-            <td class="col-nowrap">${fmtNum(r.total.dead_kept)}</td><td class="col-nowrap">${fmtNum(r.total.dead_unkept)}</td><td class="col-nowrap">${fmtNum(r.total.sold)}</td>
-            <td class="col-nowrap">${fmtNum(r.total.sent_display)}</td><td class="col-nowrap">${fmtNum(r.total.remaining)}</td><td class="col-nowrap">${r.total.mort_pct.toFixed(2)}</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="overflow-x-auto">
+        <table class="memo-table">
+          <thead>
+            <tr>
+              <th class="col-nowrap">ที่</th>
+              <th class="col-nowrap">รายการ</th>
+              <th class="col-nowrap">ชนิด</th>
+              <th class="col-nowrap">จำนวน<br/>(ตัว)</th>
+              <th class="col-nowrap">ตาย<br/>(ตัว)</th>
+              <th class="col-nowrap">เก็บซาก<br/>(ตัว)</th>
+              <th class="col-nowrap">ไม่เก็บซาก<br/>(ตัว)</th>
+              <th class="col-nowrap">รับเข้า<br/>(ตัว)</th>
+              <th class="col-nowrap">ส่งเข้าจัดแสดง<br/>(ตัว)</th>
+              <th class="col-nowrap">จำหน่าย<br/>(ตัว)</th>
+              <th class="col-nowrap">คงเหลือ<br/>(ตัว)</th>
+              <th class="col-nowrap">ร้อยละ<br/>การตาย</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-nowrap">1</td>
+              <td class="left col-nowrap">สัตว์น้ำจืดในตู้เพาะเลี้ยงทั้งหมด</td>
+              <td class="col-nowrap">${fmtNum(r.fw.species_count)}</td>
+              <td class="col-nowrap">${fmtNum(r.fw.total_qty)}</td>
+              <td class="col-nowrap">${fmtNum(r.fw.dead_total)}</td>
+              <td class="col-nowrap">${fmtNum(r.fw.dead_kept)}</td>
+              <td class="col-nowrap">${fmtNum(r.fw.dead_unkept)}</td>
+              <td class="col-nowrap">${fmtNum(r.fw.intake)}</td>
+              <td class="col-nowrap">${fmtNum(r.fw.sent_display)}</td>
+              <td class="col-nowrap">${fmtNum(r.fw.sold)}</td>
+              <td class="col-nowrap">${fmtNum(r.fw.remaining)}</td>
+              <td class="col-nowrap">${r.fw.mort_pct.toFixed(2)}</td>
+            </tr>
+            <tr>
+              <td class="col-nowrap">2</td>
+              <td class="left col-nowrap">สัตว์น้ำเค็มในตู้เพาะเลี้ยงทั้งหมด</td>
+              <td class="col-nowrap">${fmtNum(r.sw.species_count)}</td>
+              <td class="col-nowrap">${fmtNum(r.sw.total_qty)}</td>
+              <td class="col-nowrap">${fmtNum(r.sw.dead_total)}</td>
+              <td class="col-nowrap">${fmtNum(r.sw.dead_kept)}</td>
+              <td class="col-nowrap">${fmtNum(r.sw.dead_unkept)}</td>
+              <td class="col-nowrap">${fmtNum(r.sw.intake)}</td>
+              <td class="col-nowrap">${fmtNum(r.sw.sent_display)}</td>
+              <td class="col-nowrap">${fmtNum(r.sw.sold)}</td>
+              <td class="col-nowrap">${fmtNum(r.sw.remaining)}</td>
+              <td class="col-nowrap">${r.sw.mort_pct.toFixed(2)}</td>
+            </tr>
+            <tr class="font-bold bg-slate-50">
+              <td colspan="2">รวม</td>
+              <td class="col-nowrap">${fmtNum(r.total.species_count)}</td>
+              <td class="col-nowrap">${fmtNum(r.total.total_qty)}</td>
+              <td class="col-nowrap">${fmtNum(r.total.dead_total)}</td>
+              <td class="col-nowrap">${fmtNum(r.total.dead_kept)}</td>
+              <td class="col-nowrap">${fmtNum(r.total.dead_unkept)}</td>
+              <td class="col-nowrap">${fmtNum(r.total.intake)}</td>
+              <td class="col-nowrap">${fmtNum(r.total.sent_display)}</td>
+              <td class="col-nowrap">${fmtNum(r.total.sold)}</td>
+              <td class="col-nowrap">${fmtNum(r.total.remaining)}</td>
+              <td class="col-nowrap">${r.total.mort_pct.toFixed(2)}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <div class="text-sm space-y-1 my-3 pl-4">
-        <div>• ราคาซากสัตว์น้ำจืด เป็นจำนวนเงิน <b>${fmtNum(r.fw.carcass_value)}</b> บาท | ราคาซากสัตว์น้ำเค็ม เป็นจำนวนเงิน <b>${fmtNum(r.sw.carcass_value)}</b> บาท</div>
-        <div>• สัตว์น้ำตาย จำนวน <b>${fmtNum(r.total.dead_total)}</b> ตัว คิดเป็นจำนวนเงิน <b>${fmtNum(r.total.carcass_value)}</b> บาท</div>
-        <div>• สัตว์น้ำที่อนุบาลแล้วส่งเข้าจัดแสดง จำนวน <b>${fmtNum(r.total.sent_display)}</b> ตัว</div>
-        <div>• สัตว์น้ำได้รับการสนับสนุนจากการบริจาค/จัดหา ที่มีความพร้อมสำหรับเข้าจัดแสดงในตู้ จำนวน <b>${fmtNum(r.total.ready_donated)}</b> ตัว</div>
-        <div>• อาร์ทีเมียตัวเต็มวัย นำไปเป็นอาหารสัตว์น้ำในตู้จัดแสดง จำนวน <b>${fmtNum(r.artemiaG)}</b> กรัม</div>
+        <div>ราคาซากสัตว์น้ำจืด เป็นจำนวนเงิน <b>${fmtNum(r.fw.carcass_value)}</b> บาท</div>
+        <div>ราคาซากสัตว์น้ำเค็ม เป็นจำนวนเงิน <b>${fmtNum(r.sw.carcass_value)}</b> บาท</div>
+        <div>สัตว์น้ำตาย จำนวน <b>${fmtNum(r.total.dead_total)}</b> ตัว คิดเป็นจำนวนเงิน <b>${fmtNum(r.total.carcass_value)}</b> บาท</div>
+        <div>สัตว์น้ำที่อนุบาลแล้วมีความพร้อม นำเข้าจัดแสดง จำนวน <b>${fmtNum(r.total.ready_display)}</b> ตัว</div>
+        <div>สัตว์น้ำได้รับการบริจาค/จัดหา มีความพร้อมสำหรับเข้าจัดแสดงในตู้ จำนวน <b>${fmtNum(r.total.ready_donated)}</b> ตัว</div>
+        <div>ผลผลิตอาร์ทีเมียรวมทั้งหมด นำไปเป็นอาหารสัตว์น้ำในตู้จัดแสดง จำนวน <b>${fmtDec(r.artemiaG)}</b> กรัม</div>
+        <div>ผลผลิตโรติเฟอร์รวมทั้งหมด นำไปเป็นอาหารสัตว์น้ำ จำนวน <b>${fmtDec(r.rotiferL)}</b> ลิตร</div>
+        <div>ผลผลิตแพลงก์ตอนพืช (ห้องปฏิบัติการ)รวมทั้งหมด นำไปขยายต่อภาคสนาม จำนวน <b>${fmtDec(r.labPlanktonL)}</b> ลิตร</div>
+        <div>ผลผลิตแพลงก์ตอนพืช (ภาคสนาม)รวมทั้งหมด นำไปเป็นอาหารแพลงก์ตอนสัตว์ จำนวน <b>${fmtDec(r.fieldPlanktonL)}</b> ลิตร</div>
       </div>
       <p class="text-sm text-justify mb-2">
-        มียอดสัตว์น้ำรวมเดือน ${esc(r.monthLabel)} จำนวน ${fmtNum(r.total.total_qty)} ตัว ตาย จำนวน ${fmtNum(r.total.dead_total)} ตัว ส่งเข้าตู้จัดแสดง จำนวน ${fmtNum(r.total.sent_display)} ตัว คงเหลือ ${fmtNum(r.total.remaining)} ตัว คิดเป็นร้อยละ ${r.total.mort_pct.toFixed(2)} ของสัตว์น้ำที่ตาย โดยคิดเป็นมูลค่าซากสัตว์น้ำจำนวนเงิน ${fmtNum(r.total.carcass_value)} บาท นอกจากนี้ยังมีสัตว์น้ำที่ได้รับการจัดหา/บริจาค จำนวน ${fmtNum(r.total.ready_donated)} ตัว อนุบาลให้มีความพร้อมสำหรับการนำเข้าจัดแสดงภายในพิพิธภัณฑ์สัตว์น้ำหว้ากอ และมีผลผลิตอาร์ทีเมียตัวเต็มวัยซึ่งเป็นอาหารสัตว์น้ำวัยอ่อน เพื่อสนับสนุนงานจัดหาและจัดแสดง จำนวน ${fmtNum(r.artemiaG)} กรัม
+        มียอดสัตว์น้ำรวมเดือน ${esc(r.monthLabel)} จำนวน ${fmtNum(r.total.total_qty)} ตัว ตาย จำนวน ${fmtNum(r.total.dead_total)} ตัว ส่งเข้าตู้จัดแสดง จำนวน ${fmtNum(r.total.sent_display)} ตัว คงเหลือ ${fmtNum(r.total.remaining)} ตัว คิดเป็นร้อยละ ${r.total.mort_pct.toFixed(2)} ของสัตว์น้ำที่ตาย โดยคิดเป็นมูลค่าซากสัตว์น้ำจำนวนเงิน ${fmtNum(r.total.carcass_value)} บาท นอกจากนี้ยังมีสัตว์น้ำที่ได้รับการจัดหา จำนวน ${fmtNum(r.total.ready_donated)} ตัว อนุบาลให้มีความพร้อมสำหรับการนำเข้าจัดแสดงภายในพิพิธภัณฑ์สัตว์น้ำหว้ากอ และมีผลผลิตอาร์ทีเมียตัวเต็มวัยซึ่งเป็นอาหารสัตว์น้ำวัยอ่อน เพื่อสนับสนุนงานจัดหาและจัดแสดง จำนวน ${fmtDec(r.artemiaG)} กรัม
       </p>
       <p class="text-sm indent-10 mb-6">ในการนี้ งานเพาะเลี้ยง ได้เก็บซากสัตว์น้ำที่ตายไว้ในตู้แช่ห้องเตรียมอาหาร เพื่อรอการตรวจและทำลายซากสัตว์น้ำต่อไป</p>
       <p class="text-sm indent-10 mb-10">จึงเรียนมาเพื่อโปรดพิจารณา</p>
       <div class="text-center text-sm ml-auto w-64 space-y-0.5">
         <div>(${esc(signerName)})</div>
-        <div>${esc(signerPos)}</div>
+        ${signerPosLines.map(ln => `<div>${esc(ln)}</div>`).join('')}
       </div>
     `;
   }
@@ -5395,36 +6480,41 @@
     const r = computeMonthlySummary(ym);
     const docNo = document.getElementById('memo-doc-no').value.trim();
     const signerName = document.getElementById('memo-signer-name').value.trim();
-    const signerPos = document.getElementById('memo-signer-pos').value.trim();
+    const signerPosLines = splitSignerPositionLines(document.getElementById('memo-signer-pos').value);
     const { p, cell, row, downloadDocx } = docxHelpers();
 
+    const szTbl = 24;
     const tableXml = `<w:tbl><w:tblPr><w:tblW w:w="9500" w:type="dxa"/><w:jc w:val="center"/></w:tblPr>
-      ${row(['ที่','รายการ','ชนิด','จำนวน','ตาย','เก็บซาก','ไม่เก็บซาก','จำหน่าย','ส่งจัดแสดง','คงเหลือ','ร้อยละ'].map(h => cell(h, true)))}
-      ${row([cell('1'),cell('สัตว์น้ำจืดในตู้เพาะเลี้ยงทั้งหมด',false,'left'),cell(fmtNum(r.fw.species_count)),cell(fmtNum(r.fw.total_qty)),cell(fmtNum(r.fw.dead_total)),cell(fmtNum(r.fw.dead_kept)),cell(fmtNum(r.fw.dead_unkept)),cell(fmtNum(r.fw.sold)),cell(fmtNum(r.fw.sent_display)),cell(fmtNum(r.fw.remaining)),cell(r.fw.mort_pct.toFixed(2))])}
-      ${row([cell('2'),cell('สัตว์น้ำเค็มในตู้เพาะเลี้ยงทั้งหมด',false,'left'),cell(fmtNum(r.sw.species_count)),cell(fmtNum(r.sw.total_qty)),cell(fmtNum(r.sw.dead_total)),cell(fmtNum(r.sw.dead_kept)),cell(fmtNum(r.sw.dead_unkept)),cell(fmtNum(r.sw.sold)),cell(fmtNum(r.sw.sent_display)),cell(fmtNum(r.sw.remaining)),cell(r.sw.mort_pct.toFixed(2))])}
-      ${row([cell('รวม',true),cell('รวมทั้งหมด',true,'left'),cell(fmtNum(r.total.species_count),true),cell(fmtNum(r.total.total_qty),true),cell(fmtNum(r.total.dead_total),true),cell(fmtNum(r.total.dead_kept),true),cell(fmtNum(r.total.dead_unkept),true),cell(fmtNum(r.total.sold),true),cell(fmtNum(r.total.sent_display),true),cell(fmtNum(r.total.remaining),true),cell(r.total.mort_pct.toFixed(2),true)])}
+      ${row(['ที่','รายการ','ชนิด','จำนวน (ตัว)','ตาย (ตัว)','เก็บซาก (ตัว)','ไม่เก็บซาก (ตัว)','รับเข้า (ตัว)','ส่งเข้าจัดแสดง (ตัว)','จำหน่าย (ตัว)','คงเหลือ (ตัว)','ร้อยละการตาย'].map(h => cell(h, true, 'center', szTbl)))}
+      ${row([cell('1',false,'center',szTbl),cell('สัตว์น้ำจืดในตู้เพาะเลี้ยงทั้งหมด',false,'left',szTbl),cell(fmtNum(r.fw.species_count),false,'center',szTbl),cell(fmtNum(r.fw.total_qty),false,'center',szTbl),cell(fmtNum(r.fw.dead_total),false,'center',szTbl),cell(fmtNum(r.fw.dead_kept),false,'center',szTbl),cell(fmtNum(r.fw.dead_unkept),false,'center',szTbl),cell(fmtNum(r.fw.intake),false,'center',szTbl),cell(fmtNum(r.fw.sent_display),false,'center',szTbl),cell(fmtNum(r.fw.sold),false,'center',szTbl),cell(fmtNum(r.fw.remaining),false,'center',szTbl),cell(r.fw.mort_pct.toFixed(2),false,'center',szTbl)])}
+      ${row([cell('2',false,'center',szTbl),cell('สัตว์น้ำเค็มในตู้เพาะเลี้ยงทั้งหมด',false,'left',szTbl),cell(fmtNum(r.sw.species_count),false,'center',szTbl),cell(fmtNum(r.sw.total_qty),false,'center',szTbl),cell(fmtNum(r.sw.dead_total),false,'center',szTbl),cell(fmtNum(r.sw.dead_kept),false,'center',szTbl),cell(fmtNum(r.sw.dead_unkept),false,'center',szTbl),cell(fmtNum(r.sw.intake),false,'center',szTbl),cell(fmtNum(r.sw.sent_display),false,'center',szTbl),cell(fmtNum(r.sw.sold),false,'center',szTbl),cell(fmtNum(r.sw.remaining),false,'center',szTbl),cell(r.sw.mort_pct.toFixed(2),false,'center',szTbl)])}
+      ${row([cell('รวม',true,'center',szTbl),cell('รวมทั้งหมด',true,'left',szTbl),cell(fmtNum(r.total.species_count),true,'center',szTbl),cell(fmtNum(r.total.total_qty),true,'center',szTbl),cell(fmtNum(r.total.dead_total),true,'center',szTbl),cell(fmtNum(r.total.dead_kept),true,'center',szTbl),cell(fmtNum(r.total.dead_unkept),true,'center',szTbl),cell(fmtNum(r.total.intake),true,'center',szTbl),cell(fmtNum(r.total.sent_display),true,'center',szTbl),cell(fmtNum(r.total.sold),true,'center',szTbl),cell(fmtNum(r.total.remaining),true,'center',szTbl),cell(r.total.mort_pct.toFixed(2),true,'center',szTbl)])}
     </w:tbl>`;
 
     const docXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
   <w:body>
-    ${p('บันทึกข้อความ', { align: 'center', bold: true, size: 58, after: 160 })}
-    ${p('ส่วนราชการ  กลุ่มพิพิธภัณฑ์สัตว์น้ำ อุทยานวิทยาศาสตร์พระจอมเกล้า ณ หว้ากอ จังหวัดประจวบคีรีขันธ์', { align: 'left', bold: true })}
-    ${p(`ที่  ${docNo}                    วันที่          ${r.monthLabel}`, { align: 'left' })}
-    ${p(`เรื่อง  สรุปรายงานผลการปฏิบัติงานเพาะเลี้ยง ประจำเดือน ${r.monthLabel}`, { align: 'left', bold: true })}
-    ${p('เรียน  หัวหน้ากลุ่มพิพิธภัณฑ์สัตว์น้ำ', { align: 'left', after: 140 })}
-    ${p('ตามที่มอบหมายให้งานเพาะเลี้ยง กลุ่มพิพิธภัณฑ์สัตว์น้ำ ปฏิบัติหน้าที่เพาะเลี้ยงสัตว์น้ำจืดน้ำเค็ม และอนุบาลสัตว์น้ำเพื่อสนับสนุนงานจัดหาและจัดแสดง ตลอดจนจัดเก็บซากสัตว์น้ำที่ตายและส่งทำลายนั้น งานเพาะเลี้ยง ได้จัดทำประวัติสัตว์น้ำที่มีอยู่ภายในงานเพาะเลี้ยงทั้งหมด เพื่อรายงานผลการปฏิบัติงานดังกล่าว และนำไปใช้เป็นข้อมูลในการวางแผนการเพาะเลี้ยงต่อไป โดยมีรายละเอียดดังนี้', { indent: 720, after: 140 })}
+    ${p('บันทึกข้อความ', { align: 'center', bold: true, size: 58, after: 140 })}
+    ${p('ส่วนราชการ  กลุ่มพิพิธภัณฑ์สัตว์น้ำ อุทยานวิทยาศาสตร์พระจอมเกล้า ณ หว้ากอ จังหวัดประจวบคีรีขันธ์', { align: 'left', bold: true, after: 40 })}
+    ${p(`ที่  ${docNo}                    วันที่          ${r.monthLabel}`, { align: 'left', after: 40 })}
+    ${p(`เรื่อง  สรุปรายงานผลการปฏิบัติงานเพาะเลี้ยง ประจำเดือน ${r.monthLabel}`, { align: 'left', bold: true, after: 60 })}
+    ${p('เรียน  หัวหน้ากลุ่มพิพิธภัณฑ์สัตว์น้ำ', { align: 'left', after: 100 })}
+    ${p('ตามที่มอบหมายให้งานเพาะเลี้ยง กลุ่มพิพิธภัณฑ์สัตว์น้ำ ปฏิบัติหน้าที่เพาะเลี้ยงสัตว์น้ำจืดน้ำเค็ม และอนุบาลสัตว์น้ำเพื่อสนับสนุนงานจัดหาและจัดแสดง ตลอดจนจัดเก็บซากสัตว์น้ำที่ตายและส่งทำลายนั้น งานเพาะเลี้ยง ได้จัดทำประวัติสัตว์น้ำที่มีอยู่ภายในงานเพาะเลี้ยงทั้งหมด เพื่อรายงานผลการปฏิบัติงานดังกล่าว และนำไปใช้เป็นข้อมูลในการวางแผนการเพาะเลี้ยงต่อไป โดยมีรายละเอียดดังนี้', { indent: 720, after: 100 })}
     ${tableXml}
-    ${p(`ราคาซากสัตว์น้ำจืด เป็นจำนวนเงิน ${fmtNum(r.fw.carcass_value)} บาท   ราคาซากสัตว์น้ำเค็ม เป็นจำนวนเงิน ${fmtNum(r.sw.carcass_value)} บาท`, { align: 'left', after: 40 })}
-    ${p(`สัตว์น้ำตาย จำนวน ${fmtNum(r.total.dead_total)} ตัว คิดเป็นจำนวนเงิน ${fmtNum(r.total.carcass_value)} บาท`, { align: 'left', after: 40 })}
-    ${p(`สัตว์น้ำที่อนุบาลแล้วมีความพร้อมนำเข้าจัดแสดง จำนวน ${fmtNum(r.total.sent_display)} ตัว`, { align: 'left', after: 40 })}
-    ${p(`สัตว์น้ำได้รับการสนับสนุนจากการบริจาค/จัดหา มีความพร้อมสำหรับเข้าจัดแสดงในตู้ จำนวน ${fmtNum(r.total.ready_donated)} ตัว`, { align: 'left', after: 40 })}
-    ${p(`อาร์ทีเมียตัวเต็มวัย นำไปเป็นอาหารสัตว์น้ำในตู้จัดแสดง จำนวน ${fmtNum(r.artemiaG)} กรัม`, { align: 'left', after: 120 })}
-    ${p(`มียอดสัตว์น้ำรวมเดือน ${r.monthLabel} จำนวน ${fmtNum(r.total.total_qty)} ตัว ตาย จำนวน ${fmtNum(r.total.dead_total)} ตัว ส่งเข้าตู้จัดแสดง จำนวน ${fmtNum(r.total.sent_display)} ตัว คงเหลือ ${fmtNum(r.total.remaining)} ตัว คิดเป็นร้อยละ ${r.total.mort_pct.toFixed(2)} ของสัตว์น้ำที่ตาย โดยคิดเป็นมูลค่าซากสัตว์น้ำจำนวนเงิน ${fmtNum(r.total.carcass_value)} บาท นอกจากนี้ยังมีสัตว์น้ำที่ได้รับการจัดหา/บริจาค จำนวน ${fmtNum(r.total.ready_donated)} ตัว อนุบาลให้มีความพร้อมสำหรับการนำเข้าจัดแสดงภายในพิพิธภัณฑ์สัตว์น้ำหว้ากอ และมีผลผลิตอาร์ทีเมียตัวเต็มวัยซึ่งเป็นอาหารสัตว์น้ำวัยอ่อน เพื่อสนับสนุนงานจัดหาและจัดแสดง จำนวน ${fmtNum(r.artemiaG)} กรัม`, { after: 120 })}
-    ${p('ในการนี้ งานเพาะเลี้ยง ได้เก็บซากสัตว์น้ำที่ตายไว้ในตู้แช่ห้องเตรียมอาหาร เพื่อรอการตรวจและทำลายซากสัตว์น้ำต่อไป', { indent: 720, after: 120 })}
-    ${p('จึงเรียนมาเพื่อโปรดพิจารณา', { indent: 720, after: 420 })}
-    ${p(`(${signerName})`, { align: 'center', after: 40 })}
-    ${p(signerPos, { align: 'center', after: 40 })}
+    ${p(`ราคาซากสัตว์น้ำจืด เป็นจำนวนเงิน ${fmtNum(r.fw.carcass_value)} บาท`, { align: 'left', indent: 360, after: 20 })}
+    ${p(`ราคาซากสัตว์น้ำเค็ม เป็นจำนวนเงิน ${fmtNum(r.sw.carcass_value)} บาท`, { align: 'left', indent: 360, after: 20 })}
+    ${p(`สัตว์น้ำตาย จำนวน ${fmtNum(r.total.dead_total)} ตัว คิดเป็นจำนวนเงิน ${fmtNum(r.total.carcass_value)} บาท`, { align: 'left', indent: 360, after: 20 })}
+    ${p(`สัตว์น้ำที่อนุบาลแล้วมีความพร้อม นำเข้าจัดแสดง จำนวน ${fmtNum(r.total.ready_display)} ตัว`, { align: 'left', indent: 360, after: 20 })}
+    ${p(`สัตว์น้ำได้รับการบริจาค/จัดหา มีความพร้อมสำหรับเข้าจัดแสดงในตู้ จำนวน ${fmtNum(r.total.ready_donated)} ตัว`, { align: 'left', indent: 360, after: 20 })}
+    ${p(`ผลผลิตอาร์ทีเมียรวมทั้งหมด นำไปเป็นอาหารสัตว์น้ำในตู้จัดแสดง จำนวน ${fmtDec(r.artemiaG)} กรัม`, { align: 'left', indent: 360, after: 20 })}
+    ${p(`ผลผลิตโรติเฟอร์รวมทั้งหมด นำไปเป็นอาหารสัตว์น้ำ จำนวน ${fmtDec(r.rotiferL)} ลิตร`, { align: 'left', indent: 360, after: 20 })}
+    ${p(`ผลผลิตแพลงก์ตอนพืช (ห้องปฏิบัติการ)รวมทั้งหมด นำไปขยายต่อภาคสนาม จำนวน ${fmtDec(r.labPlanktonL)} ลิตร`, { align: 'left', indent: 360, after: 20 })}
+    ${p(`ผลผลิตแพลงก์ตอนพืช (ภาคสนาม)รวมทั้งหมด นำไปเป็นอาหารแพลงก์ตอนสัตว์ จำนวน ${fmtDec(r.fieldPlanktonL)} ลิตร`, { align: 'left', indent: 360, after: 100 })}
+    ${p(`มียอดสัตว์น้ำรวมเดือน ${r.monthLabel} จำนวน ${fmtNum(r.total.total_qty)} ตัว ตาย จำนวน ${fmtNum(r.total.dead_total)} ตัว ส่งเข้าตู้จัดแสดง จำนวน ${fmtNum(r.total.sent_display)} ตัว คงเหลือ ${fmtNum(r.total.remaining)} ตัว คิดเป็นร้อยละ ${r.total.mort_pct.toFixed(2)} ของสัตว์น้ำที่ตาย โดยคิดเป็นมูลค่าซากสัตว์น้ำจำนวนเงิน ${fmtNum(r.total.carcass_value)} บาท นอกจากนี้ยังมีสัตว์น้ำที่ได้รับการจัดหา จำนวน ${fmtNum(r.total.ready_donated)} ตัว อนุบาลให้มีความพร้อมสำหรับการนำเข้าจัดแสดงภายในพิพิธภัณฑ์สัตว์น้ำหว้ากอ และมีผลผลิตอาร์ทีเมียตัวเต็มวัยซึ่งเป็นอาหารสัตว์น้ำวัยอ่อน เพื่อสนับสนุนงานจัดหาและจัดแสดง จำนวน ${fmtDec(r.artemiaG)} กรัม`, { after: 100 })}
+    ${p('ในการนี้ งานเพาะเลี้ยง ได้เก็บซากสัตว์น้ำที่ตายไว้ในตู้แช่ห้องเตรียมอาหาร เพื่อรอการตรวจและทำลายซากสัตว์น้ำต่อไป', { indent: 720, after: 100 })}
+    ${p('จึงเรียนมาเพื่อโปรดพิจารณา', { indent: 720, after: 360 })}
+    ${p(`(${signerName})`, { align: 'center', after: 20 })}
+    ${signerPosLines.map(ln => p(ln, { align: 'center', after: 20 })).join('')}
     <w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1417"/></w:sectPr>
   </w:body>
 </w:document>`;
@@ -5437,7 +6527,85 @@
       { name: '_rels/.rels', content: rels },
       { name: 'word/document.xml', content: docXml }
     ], `บันทึกข้อความ_งานเพาะเลี้ยง_${ym}.docx`);
-    showToast(`สร้างไฟล์ Word (.docx) ประจำเดือน ${r.monthLabel} แล้ว`);
+    showToast(`สร้างไฟล์ Word (.docx) A4 แนวตั้ง ประจำเดือน ${r.monthLabel} แล้ว`);
+  }
+
+  function exportMortalityDocx() {
+    const ym = document.getElementById('mort-month').value;
+    const thai = document.getElementById('mort-thai-digits').checked;
+    const fmt = (v) => thai ? toThaiNum(v) : String(v);
+    const list = state.mortality.filter(m => !ym || (m.death_date && m.death_date.startsWith(ym)));
+    const kept = list.filter(d => d.carcass_handling === 'เก็บซาก').reduce((s, d) => s + Number(d.qty_dead || 0), 0);
+    const unkept = list.filter(d => d.carcass_handling !== 'เก็บซาก').reduce((s, d) => s + Number(d.qty_dead || 0), 0);
+    const totalDead = kept + unkept;
+    const totalVal = list.reduce((s, d) => s + Number(d.total_cost || 0), 0);
+    const spSet = new Set(list.map(d => d.species_id));
+    const monthLabel = fmtThaiMonthYear(ym);
+    const { p, cell, row, downloadDocx } = docxHelpers();
+
+    const szTbl = 26;
+    const headers = ['วัน/เดือน/ปี','ตู้','ชนิดซากสัตว์น้ำ','อาการที่พบ','เก็บซาก (ตัว)','ไม่เก็บซาก (ตัว)','รวม','ขนาด (ซม.)','น้ำหนัก (กรัม)','ราคา/หน่วย (บาท)','ราคารวม (บาท)','หมายเหตุ'];
+    const dataRowsXml = list.length
+      ? list.map(d => row([
+          cell(fmt(fmtThaiDate(d.death_date)), false, 'center', szTbl),
+          cell(tankDisplayNameOnly(d.tank_id), false, 'left', szTbl),
+          cell(d.species_name_snapshot || '', false, 'left', szTbl),
+          cell(d.symptoms || '-', false, 'left', szTbl),
+          cell(d.carcass_handling === 'เก็บซาก' ? fmt(fmtNum(d.qty_dead)) : '-', false, 'center', szTbl),
+          cell(d.carcass_handling !== 'เก็บซาก' ? fmt(fmtNum(d.qty_dead)) : '-', false, 'center', szTbl),
+          cell(fmt(fmtNum(d.qty_dead)), true, 'center', szTbl),
+          cell(d.length_cm ? fmt(d.length_cm) : '-', false, 'center', szTbl),
+          cell(d.weight_g ? fmt(d.weight_g) : '-', false, 'center', szTbl),
+          cell(fmt(fmtNum(d.unit_cost)), false, 'right', szTbl),
+          cell(fmt(fmtNum(d.total_cost)), false, 'right', szTbl),
+          cell(resolveMortalityDisplayNote(d), false, 'left', szTbl)
+        ])).join('')
+      : row([cell('ไม่มีรายการสัตว์น้ำตายในเดือนนี้', false, 'center', szTbl)]);
+
+    const totalRowXml = row([
+      cell('รวม', true, 'center', szTbl),
+      cell('', true, 'center', szTbl),
+      cell(`${fmt(fmtNum(spSet.size))} ชนิด`, true, 'center', szTbl),
+      cell('', true, 'center', szTbl),
+      cell(fmt(fmtNum(kept)), true, 'center', szTbl),
+      cell(fmt(fmtNum(unkept)), true, 'center', szTbl),
+      cell(fmt(fmtNum(totalDead)), true, 'center', szTbl),
+      cell('', true, 'center', szTbl),
+      cell('', true, 'center', szTbl),
+      cell('', true, 'center', szTbl),
+      cell(fmt(fmtNum(totalVal)), true, 'right', szTbl),
+      cell('', true, 'center', szTbl)
+    ]);
+
+    const tableXml = `<w:tbl><w:tblPr><w:tblW w:w="15100" w:type="dxa"/><w:jc w:val="center"/></w:tblPr>
+      ${row(headers.map(h => cell(h, true, 'center', szTbl)))}
+      ${dataRowsXml}
+      ${totalRowXml}
+    </w:tbl>`;
+
+    const docXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:body>
+    ${p(`รายการซากสัตว์น้ำส่วนพิพิธภัณฑ์สัตว์น้ำ ประจำเดือน ${fmt(monthLabel)}`, { align: 'center', bold: true, size: 36, after: 140 })}
+    ${tableXml}
+    ${p(`สรุปซากสัตว์น้ำประจำเดือน ${fmt(monthLabel)}`, { align: 'left', bold: true, size: 32, after: 40 })}
+    ${p(`1. สัตว์น้ำตายทั้งหมด  ${fmt(fmtNum(spSet.size))}  ชนิด   ${fmt(fmtNum(totalDead))}  ตัว`, { align: 'left', indent: 360, size: 32, after: 20 })}
+    ${p(`2. เก็บซาก  ${fmt(fmtNum(kept))}  ตัว`, { align: 'left', indent: 360, size: 32, after: 20 })}
+    ${p(`3. ไม่เก็บซาก  ${fmt(fmtNum(unkept))}  ตัว`, { align: 'left', indent: 360, size: 32, after: 20 })}
+    ${p(`4. รวมมูลค่าซากสัตว์น้ำ  ${fmt(fmtNum(totalVal))}  บาท`, { align: 'left', indent: 360, size: 32, after: 40 })}
+    <w:sectPr><w:pgSz w:w="16838" w:h="11906" w:orient="landscape"/><w:pgMar w:top="850" w:right="850" w:bottom="850" w:left="850"/></w:sectPr>
+  </w:body>
+</w:document>`;
+
+    const contentTypes = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>`;
+    const rels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`;
+
+    downloadDocx([
+      { name: '[Content_Types].xml', content: contentTypes },
+      { name: '_rels/.rels', content: rels },
+      { name: 'word/document.xml', content: docXml }
+    ], `สรุปซากสัตว์น้ำ_งานเพาะเลี้ยง_${ym}.docx`);
+    showToast(`สร้างไฟล์ Word (.docx) A4 แนวนอน ประจำเดือน ${monthLabel} แล้ว`);
   }
 
   function exportPlanktonDocx(sourceMonthId = 'plk-report-month') {
@@ -5780,14 +6948,15 @@
     if (!wrap) return;
     const list = loadWpPhotos(ym, group);
     if (!list.length) {
-      wrap.innerHTML = '<div class="col-span-full text-xs text-slate-400 italic">ยังไม่ได้แนบรูปภาพ</div>';
+      wrap.innerHTML = '<div class="col-span-full wp-empty-box">ยังไม่ได้แนบรูปภาพ (ไม่บังคับ หากมีรูปกดปุ่มด้านบนได้เลยครับ)</div>';
       return;
     }
     wrap.innerHTML = list.map((ph, idx) => `
-      <div class="border border-slate-200 rounded-xl p-1.5 bg-slate-50 space-y-1">
-        <img src="${esc(ph.dataUrl)}" alt="ภาพ ${idx + 1}" class="w-full h-24 object-cover rounded-lg border border-slate-200" />
-        <input type="text" data-wp-photo-group="${esc(group)}" data-wp-photo-cap="${esc(ph.id)}" value="${esc(ph.caption || '')}" placeholder="คำอธิบายภาพ..." class="wp-photo-cap w-full rounded-lg border border-slate-300 px-2 py-1 text-xs bg-white" />
-        <button type="button" data-wp-photo-group="${esc(group)}" data-wp-photo-del="${esc(ph.id)}" class="wp-photo-del w-full min-h-[36px] py-1 rounded-lg bg-rose-50 text-rose-700 text-xs font-bold">ลบ</button>
+      <div class="wp-photo-item">
+        <img src="${esc(ph.dataUrl)}" alt="ภาพที่ ${idx + 1}" class="wp-photo-img" />
+        <label class="text-sm font-bold text-slate-700">คำอธิบายภาพที่ ${idx + 1}</label>
+        <input type="text" data-wp-photo-group="${esc(group)}" data-wp-photo-cap="${esc(ph.id)}" value="${esc(ph.caption || '')}" placeholder="พิมพ์คำอธิบายใต้ภาพ..." class="wp-photo-cap wp-input" style="min-height:46px;font-size:1rem;" />
+        <button type="button" data-wp-photo-group="${esc(group)}" data-wp-photo-del="${esc(ph.id)}" class="wp-photo-del wp-btn-danger-soft w-full">ลบรูปนี้</button>
       </div>
     `).join('');
   }
@@ -5816,40 +6985,86 @@
     });
   }
 
+  const WP_QUICK_SIZES = ['1.5', '2.0', '2.5', '3.0', '3.5', '4.0'];
+
+  function updateWpProgressTags() {
+    const clownTag = document.getElementById('wp-jump-clown-tag');
+    if (clownTag) {
+      const cnt = wpClownRows.length;
+      clownTag.textContent = cnt ? `${cnt} รุ่น` : '0 รุ่น';
+      clownTag.classList.toggle('is-done', cnt > 0);
+    }
+    const damselTag = document.getElementById('wp-jump-damsel-tag');
+    if (damselTag) {
+      const hasD = Boolean(
+        (document.getElementById('wp-domino-note')?.value || '').trim() ||
+        (document.getElementById('wp-damsel-spawns')?.value || '') !== '' ||
+        (document.getElementById('wp-damsel-days')?.value || '') !== '' ||
+        (document.getElementById('wp-damsel-note')?.value || '').trim()
+      );
+      damselTag.textContent = hasD ? 'กรอกแล้ว' : 'ยังว่าง';
+      damselTag.classList.toggle('is-done', hasD);
+    }
+    const cuttleTag = document.getElementById('wp-jump-cuttle-tag');
+    if (cuttleTag) {
+      const hasC = Boolean(
+        (document.getElementById('wp-cuttle-total')?.value || '') !== '' ||
+        (document.getElementById('wp-cuttle-male')?.value || '') !== '' ||
+        (document.getElementById('wp-cuttle-female')?.value || '') !== '' ||
+        (document.getElementById('wp-cuttle-dead')?.value || '') !== '' ||
+        (document.getElementById('wp-cuttle-rem')?.value || '') !== '' ||
+        (document.getElementById('wp-cuttle-note')?.value || '').trim()
+      );
+      cuttleTag.textContent = hasC ? 'กรอกแล้ว' : 'ยังว่าง';
+      cuttleTag.classList.toggle('is-done', hasC);
+    }
+  }
+
   function renderWpClownRows() {
     const wrap = document.getElementById('wp-clown-size-list');
     if (!wrap) return;
     if (!wpClownRows.length) {
-      wrap.innerHTML = '<div class="text-xs text-slate-400 italic py-2">ยังไม่มีรายการรุ่นลูกปลาการ์ตูน กด "+ เพิ่มรุ่นลูกปลา" หรือ "ดึงล็อตลูกปลาจากสต๊อก"</div>';
+      wrap.innerHTML = '<div class="wp-empty-box">ยังไม่มีรายการรุ่นลูกปลาการ์ตูน<br/>กดปุ่มสีฟ้า <strong>&ldquo;ดึงล็อตลูกปลาจากสต๊อกอัตโนมัติ&rdquo;</strong> หรือปุ่มสีเขียว <strong>&ldquo;เพิ่มรุ่นลูกปลาเอง&rdquo;</strong> ด้านบนได้เลยครับ</div>';
+      updateWpProgressTags();
       return;
     }
     wrap.innerHTML = wpClownRows.map((row, idx) => `
-      <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center bg-slate-50 border border-slate-200 rounded-xl p-2.5" data-wp-clown-idx="${idx}">
-        <div class="sm:col-span-4">
-          <label class="block text-[11px] font-semibold text-slate-500 mb-0.5">ชนิดปลาการ์ตูน</label>
-          <select class="wp-clown-sp w-full rounded-lg border border-slate-300 px-2.5 py-2 bg-white text-base min-h-[44px]">
+      <div class="wp-clown-card" data-wp-clown-idx="${idx}">
+        <div class="wp-clown-card-top">
+          <span class="wp-batch-badge">รุ่นที่ ${idx + 1}</span>
+          <button type="button" class="wp-clown-del wp-btn-danger-soft">ลบรายการนี้</button>
+        </div>
+        <div class="wp-field">
+          <label class="wp-label">ชนิดปลาการ์ตูน</label>
+          <select class="wp-clown-sp wp-select">
             ${WP_CLOWN_SPECIES.map(sp => `<option value="${esc(sp)}" ${row.species_name === sp ? 'selected' : ''}>${esc(sp)}</option>`).join('')}
           </select>
         </div>
-        <div class="sm:col-span-2">
-          <label class="block text-[11px] font-semibold text-slate-500 mb-0.5">จำนวน (ตัว)</label>
-          <input type="number" min="0" step="1" class="wp-clown-qty w-full rounded-lg border border-slate-300 px-2.5 py-2 bg-white text-base min-h-[44px]" value="${esc(row.qty ?? '')}" placeholder="เช่น 20" />
+        <div class="wp-two-col">
+          <div class="wp-field">
+            <label class="wp-label">จำนวนลูกปลา (ตัว)</label>
+            <div class="wp-stepper">
+              <button type="button" class="wp-step-btn wp-clown-qty-step" data-delta="-1" aria-label="ลดจำนวนลูกปลา">&minus;</button>
+              <input type="number" inputmode="numeric" min="0" step="1" class="wp-clown-qty wp-input" value="${esc(row.qty ?? '')}" placeholder="0" />
+              <button type="button" class="wp-step-btn wp-clown-qty-step" data-delta="1" aria-label="เพิ่มจำนวนลูกปลา">+</button>
+            </div>
+          </div>
+          <div class="wp-field">
+            <label class="wp-label">ขนาดโดยประมาณ (ซม.)</label>
+            <input type="number" inputmode="decimal" min="0" step="0.1" class="wp-clown-size wp-input font-bold text-center tabular-nums" value="${esc(row.size_cm ?? '')}" placeholder="เช่น 2.5" />
+            <div class="wp-quick-chips" role="group" aria-label="เลือกขนาดด่วน">
+              ${WP_QUICK_SIZES.map(sz => `<button type="button" class="wp-quick-chip wp-clown-size-chip" data-size="${sz}">${sz} ซม.</button>`).join('')}
+            </div>
+          </div>
         </div>
-        <div class="sm:col-span-2">
-          <label class="block text-[11px] font-semibold text-slate-500 mb-0.5">ขนาด (ซม.)</label>
-          <input type="number" min="0" step="0.1" class="wp-clown-size w-full rounded-lg border border-slate-300 px-2.5 py-2 bg-white text-base min-h-[44px]" value="${esc(row.size_cm ?? '')}" placeholder="เช่น 2.5" />
-        </div>
-        <div class="sm:col-span-3">
-          <label class="block text-[11px] font-semibold text-slate-500 mb-0.5">หมายเหตุรุ่น</label>
-          <input type="text" class="wp-clown-note w-full rounded-lg border border-slate-300 px-2.5 py-2 bg-white text-base min-h-[44px]" value="${esc(row.note || '')}" placeholder="เช่น รุ่น ต.ค. / ตู้ JUV2" />
-        </div>
-        <div class="sm:col-span-1 flex justify-end pt-3 sm:pt-4">
-          <button type="button" class="wp-clown-del tap-target min-h-[44px] px-3 py-1.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold hover:bg-rose-100">ลบ</button>
+        <div class="wp-field">
+          <label class="wp-label">หมายเหตุรุ่น (ถ้ามี)</label>
+          <input type="text" class="wp-clown-note wp-input" value="${esc(row.note || '')}" placeholder="เช่น บ่ออนุบาล 2 หรือ รุ่นเดือน ต.ค." />
         </div>
       </div>
     `).join('');
+    updateWpProgressTags();
   }
-
   function syncWpClownRowsFromDom() {
     const wrap = document.getElementById('wp-clown-size-list');
     if (!wrap) return;
@@ -5874,15 +7089,29 @@
     const sel = document.getElementById('wp-month');
     if (!sel || !sel.value) return;
     const ym = sel.value;
+    const saveLbl = document.getElementById('wp-save-btn-label');
+    if (saveLbl) saveLbl.textContent = `บันทึกข้อมูลเดือน ${fmtThaiMonthYear(ym)}`;
+
     if (!forceReload && wpLoadedYm === ym) {
       renderWpPhotoList(ym, 'damsel', 'wp-damsel-photo-list');
       renderWpPhotoList(ym, 'cuttle', 'wp-cuttle-photo-list');
+      updateWpProgressTags();
       return;
     }
     wpLoadedYm = ym;
     const rec = (state.wanpen_monthly || []).find(w => w.period_ym === ym) || null;
     const badge = document.getElementById('wp-saved-badge');
-    if (badge) badge.classList.toggle('hidden', !rec);
+    const badgeText = document.getElementById('wp-saved-badge-text');
+    if (badge && badgeText) {
+      badge.classList.toggle('is-saved', Boolean(rec));
+      badge.classList.toggle('is-draft', !rec);
+      if (rec) {
+        const upd = rec.updated_at ? ` (อัปเดตล่าสุด ${fmtThaiDate(rec.updated_at)})` : '';
+        badgeText.textContent = `บันทึกข้อมูลเดือนนี้ไว้แล้ว${upd}`;
+      } else {
+        badgeText.textContent = 'ยังไม่ได้บันทึกข้อมูลเดือนนี้';
+      }
+    }
 
     wpClownRows = [];
     if (rec && rec.clownfish_sizes_json) {
@@ -5904,9 +7133,11 @@
     setVal('wp-cuttle-female', rec ? rec.cuttle_brood_female : '');
     setVal('wp-cuttle-dead', rec ? rec.cuttle_brood_dead : '');
     setVal('wp-cuttle-rem', rec ? rec.cuttle_brood_rem : '');
+    setVal('wp-cuttle-note', rec ? rec.cuttle_note : '');
 
     renderWpPhotoList(ym, 'damsel', 'wp-damsel-photo-list');
     renderWpPhotoList(ym, 'cuttle', 'wp-cuttle-photo-list');
+    updateWpProgressTags();
   }
 
   function renderAll() {
@@ -6100,6 +7331,11 @@
 
   /* ======================== EVENT BINDINGS ======================== */
   function switchTab(tab) {
+    if (tab === 'mortality') {
+      tab = 'report';
+      reportSubMode = 'mortality';
+      renderReportMemo();
+    }
     document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== 'tab-' + tab));
     document.querySelectorAll('.nav-tab-desktop').forEach(b => {
       const act = b.dataset.tab === tab;
@@ -6232,7 +7468,14 @@
   document.getElementById('death-tank').addEventListener('change', () => refreshTankSpeciesSelect('death-tank', 'death-species', false));
   document.getElementById('death-species').addEventListener('change', updateDeathFifoPreview);
   document.getElementById('death-qty').addEventListener('input', updateDeathFifoPreview);
-  document.getElementById('trf-from-tank').addEventListener('change', () => refreshTankSpeciesSelect('trf-from-tank', 'trf-species', false));
+  document.getElementById('trf-from-tank').addEventListener('change', () => {
+    refreshTankSpeciesSelect('trf-from-tank', 'trf-species', false);
+    updateTransferFlowPreview();
+  });
+  document.getElementById('trf-species').addEventListener('change', updateTransferFlowPreview);
+  document.getElementById('trf-to-tank').addEventListener('change', updateTransferFlowPreview);
+  document.getElementById('trf-qty').addEventListener('input', updateTransferFlowPreview);
+  document.getElementById('trf-qty').addEventListener('change', updateTransferFlowPreview);
   document.getElementById('prm-from-tank').addEventListener('change', () => refreshTankSpeciesSelect('prm-from-tank', 'prm-species', true));
   document.getElementById('stock-month').addEventListener('change', renderStock);
   document.getElementById('stock-search').addEventListener('input', debounce(renderStock, 250));
@@ -7275,6 +8518,40 @@
   });
 
   // --- Wanpen Monthly Breeding Form Events ---
+  // Smooth jump buttons for the 3 sections
+  document.getElementById('form-wanpen-breeding')?.addEventListener('click', (e) => {
+    const jumpBtn = e.target.closest('[data-wp-jump]');
+    if (jumpBtn) {
+      const target = document.getElementById(jumpBtn.dataset.wpJump);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    const stepBtn = e.target.closest('[data-wp-step-target]');
+    if (stepBtn) {
+      const inp = document.getElementById(stepBtn.dataset.wpStepTarget);
+      if (!inp) return;
+      const cur = inp.value === '' ? 0 : Number(inp.value);
+      const next = Math.max(0, (isNaN(cur) ? 0 : cur) + Number(stepBtn.dataset.wpStepDelta || 0));
+      inp.value = String(next);
+      inp.dispatchEvent(new Event('input', { bubbles: true }));
+      return;
+    }
+    const fillChip = e.target.closest('[data-wp-fill-target]');
+    if (fillChip) {
+      const target = document.getElementById(fillChip.dataset.wpFillTarget);
+      const text = fillChip.dataset.wpFillText || '';
+      if (target && text) {
+        target.value = text;
+        target.dispatchEvent(new Event('input', { bubbles: true }));
+        showToast('ใส่ข้อความด่วนให้แล้วครับ (แก้ไขเพิ่มเติมได้)');
+      }
+      return;
+    }
+  });
+
+  // Live progress badge updates when editing any field
+  document.getElementById('form-wanpen-breeding')?.addEventListener('input', () => updateWpProgressTags());
+
   document.getElementById('wp-month')?.addEventListener('change', () => renderWanpenBreedingForm(true));
 
   document.getElementById('btn-wp-add-clown-row')?.addEventListener('click', () => {
@@ -7306,11 +8583,27 @@
   });
 
   document.getElementById('wp-clown-size-list')?.addEventListener('click', (e) => {
+    const card = e.target.closest('[data-wp-clown-idx]');
+    if (!card) return;
+    const qtyStep = e.target.closest('.wp-clown-qty-step');
+    if (qtyStep) {
+      const inp = card.querySelector('.wp-clown-qty');
+      if (inp) {
+        const cur = inp.value === '' ? 0 : Number(inp.value);
+        inp.value = String(Math.max(0, (isNaN(cur) ? 0 : cur) + Number(qtyStep.dataset.delta || 0)));
+      }
+      return;
+    }
+    const sizeChip = e.target.closest('.wp-clown-size-chip');
+    if (sizeChip) {
+      const inp = card.querySelector('.wp-clown-size');
+      if (inp) inp.value = sizeChip.dataset.size || '';
+      return;
+    }
     const delBtn = e.target.closest('.wp-clown-del');
     if (!delBtn) return;
     syncWpClownRowsFromDom();
-    const card = delBtn.closest('[data-wp-clown-idx]');
-    const idx = Number(card?.dataset.wpClownIdx);
+    const idx = Number(card.dataset.wpClownIdx);
     if (!isNaN(idx)) {
       wpClownRows.splice(idx, 1);
       renderWpClownRows();
@@ -7404,6 +8697,9 @@
       cuttle_note: (document.getElementById('wp-cuttle-note')?.value || '').trim()
     };
     btn.disabled = true;
+    const saveLblEl = document.getElementById('wp-save-btn-label');
+    const prevSaveText = saveLblEl ? saveLblEl.textContent : '';
+    if (saveLblEl) saveLblEl.textContent = 'กำลังบันทึกข้อมูล...';
     try {
       await runOptimisticMutation({
         action: 'saveWanpenMonthly',
@@ -7527,10 +8823,21 @@
   loadNatMeta();
   updateFeedFormLabels();
   renderNatPhotoList();
-  document.getElementById('btn-print-memo').addEventListener('click', () => window.print());
-  document.getElementById('btn-plk-print').addEventListener('click', () => window.print());
-  document.getElementById('btn-report-plk-print').addEventListener('click', () => window.print());
-  document.getElementById('btn-mort-print').addEventListener('click', () => window.print());
+  function printWithPageOrientation(orient) {
+    let st = document.getElementById('dynamic-print-orient');
+    if (!st) {
+      st = document.createElement('style');
+      st.id = 'dynamic-print-orient';
+      document.head.appendChild(st);
+    }
+    st.textContent = `@media print { @page { size: A4 ${orient}; margin: ${orient === 'landscape' ? '12mm' : '15mm'}; } }`;
+    window.print();
+  }
+  document.getElementById('btn-print-memo').addEventListener('click', () => printWithPageOrientation('portrait'));
+  document.getElementById('btn-plk-print').addEventListener('click', () => printWithPageOrientation('portrait'));
+  document.getElementById('btn-report-plk-print').addEventListener('click', () => printWithPageOrientation('portrait'));
+  document.getElementById('btn-mort-print').addEventListener('click', () => printWithPageOrientation('landscape'));
+  document.getElementById('btn-mort-docx')?.addEventListener('click', exportMortalityDocx);
   document.getElementById('btn-copy-memo').addEventListener('click', (e) => {
     const text = document.getElementById('memo-preview').innerText;
     if (window.WaghorMicroUX && typeof window.WaghorMicroUX.copyWithFeedback === 'function') {
