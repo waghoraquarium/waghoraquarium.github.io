@@ -1,0 +1,26 @@
+{
+  "tfjsVersion": "4.20.0",
+  "tmVersion": "2.4.7",
+  "packageVersion": "0.8.5",
+  "packageName": "@teachablemachine/image",
+  "timeStamp": "2026-12-18T02:56:17.227Z",
+  "userMetadata": {
+    "project": "Waghor AquaSeeker",
+    "valAccuracy": 100,
+    "valCorrect": 33,
+    "valTotal": 33
+  },
+  "modelName": "Waghor AquaSeeker 9-Class (7+BG+Hawksbill) v2",
+  "labels": [
+    "eagle_ray",
+    "moon_jelly",
+    "pacu",
+    "sand_goby",
+    "stone_fish",
+    "turtle",
+    "yellow_wrasse",
+    "background",
+    "hawksbill_turtle"
+  ],
+  "imageSize": 224
+}

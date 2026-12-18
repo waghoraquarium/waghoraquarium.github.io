@@ -1,0 +1,26 @@
+{
+  "name": "Waghor AquaSeeker • ปฏิบัติการนักค้นหาสัตว์น้ำปริศนา",
+  "short_name": "AquaSeeker",
+  "description": "เกมปฏิบัติการนักค้นหาสัตว์น้ำปริศนาด้วย AI สแกนตู้จัดแสดง พิพิธภัณฑ์สัตว์น้ำหว้ากอ",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#050b0b",
+  "theme_color": "#050b0b",
+  "lang": "th",
+  "icons": [
+    {
+      "src": "/WaghorHub/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/WaghorHub/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
