@@ -6126,7 +6126,7 @@ if (!window.WaghorSeniorUI) {
         <thead>
           <tr class="bg-slate-100">
             <th class="col-nowrap">วันที่</th><th class="col-nowrap">ในแลป<br/>(ลิตร)</th><th class="col-nowrap">ภาคสนาม<br/>(ลิตร)</th><th class="col-nowrap">อื่นๆ<br/>(ลิตร)</th><th class="col-nowrap">รวม<br/>(ลิตร)</th>
-            <th class="col-nowrap">หมายเหตุ</th><th class="col-nowrap">ปุ๋ย 500<br/>(ครั้ง)</th><th class="col-nowrap">ปุ๋ย 1000<br/>(ครั้ง)</th><th class="col-nowrap">สำลี</th><th class="col-nowrap">Clave</th><th class="col-nowrap">ฐาน/กิจกรรม</th><th class="col-nowrap">อื่นๆ</th>
+            <th class="col-nowrap">หมายเหตุ</th><th class="col-nowrap">ปุ๋ย 500<br/>(ครั้ง)</th><th class="col-nowrap">ปุ๋ย 1000<br/>(ครั้ง)</th><th class="col-nowrap">สำลี</th><th class="col-nowrap">Clave</th>
             ${canEdit ? '<th>จัดการ</th>' : ''}
           </tr>
         </thead>
@@ -6146,8 +6146,6 @@ if (!window.WaghorSeniorUI) {
               <td>${f1000}</td>
               <td>${esc(r.cotton_status || '')}</td>
               <td>${r.autoclave_count !== '' && r.autoclave_count !== undefined ? esc(r.autoclave_count) : ''}</td>
-              <td class="left">${esc(r.activity || '')}</td>
-              <td class="left">${esc(r.other_note || '')}</td>
               ${canEdit ? `<td class="whitespace-nowrap">
                 <button type="button" data-edit-plk="${esc(r.log_id)}" class="btn-edit-plk text-sky-700 underline font-semibold mr-2">แก้</button>
                 <button type="button" data-del-plk="${esc(r.log_id)}" class="btn-del-plk text-rose-600 underline font-semibold">ลบ</button>
@@ -6163,7 +6161,7 @@ if (!window.WaghorSeniorUI) {
             <td></td>
             <td>${fmtDec(sums.fert500)}</td>
             <td>${fmtDec(sums.fert1000)}</td>
-            <td colspan="${canEdit ? 5 : 4}"></td>
+            <td colspan="${canEdit ? 3 : 2}"></td>
           </tr>
         </tbody>
       </table>` : '<div class="text-center py-6 text-slate-400 text-xs">ยังไม่มีข้อมูลแพลงก์ตอนในเดือนนี้</div>';
@@ -6266,7 +6264,7 @@ if (!window.WaghorSeniorUI) {
         <thead>
           <tr>
             <th class="col-nowrap">วัน/เดือน/ปี</th><th class="col-nowrap">ในแลป<br/>(ลิตร)</th><th class="col-nowrap">ภาคสนาม<br/>(ลิตร)</th><th class="col-nowrap">อื่นๆ<br/>(ลิตร)</th><th class="col-nowrap">รวม<br/>(ลิตร)</th>
-            <th class="col-nowrap">หมายเหตุ</th><th class="col-nowrap">ปุ๋ย 500<br/>(ครั้ง)</th><th class="col-nowrap">ปุ๋ย 1000<br/>(ครั้ง)</th><th class="col-nowrap">สำลี</th><th class="col-nowrap">Clave</th><th class="col-nowrap">ฐาน/กิจกรรม</th><th class="col-nowrap">อื่นๆ</th>
+            <th class="col-nowrap">หมายเหตุ</th><th class="col-nowrap">ปุ๋ย 500<br/>(ครั้ง)</th><th class="col-nowrap">ปุ๋ย 1000<br/>(ครั้ง)</th><th class="col-nowrap">สำลี</th><th class="col-nowrap">Clave</th>
           </tr>
         </thead>
         <tbody>
@@ -6285,10 +6283,8 @@ if (!window.WaghorSeniorUI) {
               <td>${f1000}</td>
               <td>${esc(r.cotton_status || '')}</td>
               <td>${r.autoclave_count !== '' && r.autoclave_count !== undefined ? esc(r.autoclave_count) : ''}</td>
-              <td class="left">${esc(r.activity || '')}</td>
-              <td class="left">${esc(r.other_note || '')}</td>
             </tr>`;
-          }).join('') : '<tr><td colspan="12" class="py-3 text-slate-400">ไม่มีข้อมูลรายวันในเดือนนี้</td></tr>'}
+          }).join('') : '<tr><td colspan="10" class="py-3 text-slate-400">ไม่มีข้อมูลรายวันในเดือนนี้</td></tr>'}
           <tr class="font-bold bg-slate-50">
             <td>รวม</td>
             <td>${fmtDec(sums.lab)}</td>
@@ -6298,7 +6294,7 @@ if (!window.WaghorSeniorUI) {
             <td></td>
             <td>${fmtDec(sums.fert500)}</td>
             <td>${fmtDec(sums.fert1000)}</td>
-            <td colspan="4"></td>
+            <td colspan="2"></td>
           </tr>
         </tbody>
       </table>
@@ -7408,7 +7404,7 @@ if (!window.WaghorSeniorUI) {
           ${canDel ? `<div class="flex items-center gap-1.5 shrink-0"><button type="button" data-edit-feed="${esc(f.feed_id)}" class="btn-edit-feed min-h-[44px] px-3 py-1 rounded-lg border border-sky-200 text-sky-700 font-bold">แก้ไข</button><button type="button" data-del-feed="${esc(f.feed_id)}" class="btn-del-feed min-h-[44px] px-3 py-1 rounded-lg border border-rose-200 text-rose-600 font-bold">ลบ</button></div>` : ''}
         </div>`).join('') : '<div class="text-center py-8 text-slate-400 text-sm">ยังไม่มีบันทึกผลผลิตอาร์ทีเมียในเดือนนี้</div>';
     } else if (histMode === 'plankton') {
-      const list = (state.plankton_lab || []).filter(p => (!ym || (p.log_date && p.log_date.startsWith(ym))) && matchQ(p.log_date, p.activity, p.note, p.lab_liters, p.field_liters)).slice().reverse();
+      const list = (state.plankton_lab || []).filter(p => (!ym || (p.log_date && p.log_date.startsWith(ym))) && matchQ(p.log_date, p.note, p.lab_liters, p.field_liters)).slice().reverse();
       const canDel = canWriteScope('kanittha');
       wrap.innerHTML = list.length ? list.map(p => {
         const tot = Number(p.lab_liters || 0) + Number(p.field_liters || 0) + Number(p.other_liters || 0);
@@ -7420,7 +7416,7 @@ if (!window.WaghorSeniorUI) {
         <div class="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-sm flex items-center justify-between gap-2 text-xs">
           <div>
             <div class="font-bold text-sm text-teal-800"><i>Tetraselmis</i> sp. รวม ${fmtDec(tot)} ลิตร <span class="text-xs font-normal text-slate-500">(แลป ${fmtDec(p.lab_liters)} / สนาม ${fmtDec(p.field_liters)} / อื่นๆ ${fmtDec(p.other_liters)})</span></div>
-            <div class="text-slate-600 mt-0.5">${fmtThaiDate(p.log_date)} ${p.note ? '• หมายเหตุ: ' + esc(p.note) : ''} ${fertLabel} ${p.activity ? '• ' + esc(p.activity) : ''}</div>
+            <div class="text-slate-600 mt-0.5">${fmtThaiDate(p.log_date)} ${p.note ? '• หมายเหตุ: ' + esc(p.note) : ''} ${fertLabel}</div>
           </div>
           ${canDel ? `<div class="flex items-center gap-1.5 shrink-0"><button type="button" data-edit-plk="${esc(p.log_id)}" class="btn-edit-plk min-h-[44px] px-3 py-1 rounded-lg border border-sky-200 text-sky-700 font-bold">แก้ไข</button><button type="button" data-del-plk="${esc(p.log_id)}" class="btn-del-plk min-h-[44px] px-3 py-1 rounded-lg border border-rose-200 text-rose-600 font-bold">ลบ</button></div>` : ''}
         </div>`;
@@ -8028,7 +8024,7 @@ if (!window.WaghorSeniorUI) {
     const { p, cell, row, imgP, downloadDocx } = docxHelpers();
 
     const dailyTable = `<w:tbl><w:tblPr><w:tblW w:w="9500" w:type="dxa"/><w:jc w:val="center"/></w:tblPr>
-      ${row(['วัน/เดือน/ปี','ในแลป (ลิตร)','ภาคสนาม (ลิตร)','อื่นๆ (ลิตร)','รวม (ลิตร)','หมายเหตุ','ปุ๋ย 500 (ครั้ง)','ปุ๋ย 1000 (ครั้ง)','สำลี','Clave','ฐาน/กิจกรรม','อื่นๆ'].map(h => cell(h, true, 'center', 24)))}
+      ${row(['วัน/เดือน/ปี','ในแลป (ลิตร)','ภาคสนาม (ลิตร)','อื่นๆ (ลิตร)','รวม (ลิตร)','หมายเหตุ','ปุ๋ย 500 (ครั้ง)','ปุ๋ย 1000 (ครั้ง)','สำลี','Clave'].map(h => cell(h, true, 'center', 24)))}
       ${rows.map(r => {
         const rowSum = Number(r.lab_liters || 0) + Number(r.field_liters || 0) + Number(r.other_liters || 0);
         const f500 = (r.fertilizer_500 !== '' && r.fertilizer_500 !== undefined) ? String(r.fertilizer_500) : '';
@@ -8043,9 +8039,7 @@ if (!window.WaghorSeniorUI) {
           cell(f500, false, 'center', 24),
           cell(f1000, false, 'center', 24),
           cell(r.cotton_status || '', false, 'center', 24),
-          cell(r.autoclave_count !== '' && r.autoclave_count !== undefined ? String(r.autoclave_count) : '', false, 'center', 24),
-          cell(r.activity || '', false, 'left', 24),
-          cell(r.other_note || '', false, 'left', 24)
+          cell(r.autoclave_count !== '' && r.autoclave_count !== undefined ? String(r.autoclave_count) : '', false, 'center', 24)
         ]);
       }).join('')}
       ${row([
@@ -8057,7 +8051,7 @@ if (!window.WaghorSeniorUI) {
         cell('', false, 'center', 24),
         cell(fmtDec(sums.fert500), true, 'center', 24),
         cell(fmtDec(sums.fert1000), true, 'center', 24),
-        cell('', false, 'center', 24), cell('', false, 'center', 24), cell('', false, 'center', 24), cell('', false, 'center', 24)
+        cell('', false, 'center', 24), cell('', false, 'center', 24)
       ])}
     </w:tbl>`;
 

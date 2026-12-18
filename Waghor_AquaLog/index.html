@@ -1784,24 +1784,6 @@ body {
 }
 @media (max-width: 767px) {
   body { padding-bottom: calc(184px + env(safe-area-inset-bottom, 0px)) !important; }
-  /* Bottom fade scrim behind floating pill nav so form buttons never bleed under pill / iOS bar */
-  body::after {
-    content: "";
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: calc(86px + env(safe-area-inset-bottom, 0px));
-    pointer-events: none;
-    z-index: 44;
-    background: linear-gradient(
-      to top,
-      #F8FAFC 0%,
-      #F8FAFC 52%,
-      rgba(248, 250, 252, 0.88) 76%,
-      rgba(248, 250, 252, 0) 100%
-    );
-  }
   .waka-pill-nav {
     bottom: calc(8px + env(safe-area-inset-bottom, 0px)) !important;
     height: 60px !important;

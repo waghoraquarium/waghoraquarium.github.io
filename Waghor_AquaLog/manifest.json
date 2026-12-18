@@ -1,0 +1,23 @@
+{
+  "name": "Waghor AquaLog — ระบบคลังสัตว์น้ำ หว้ากอ",
+  "short_name": "AquaLog",
+  "description": "ระบบบันทึกและจัดการคลังสัตว์น้ำ พิพิธภัณฑ์สัตว์น้ำหว้ากอ",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F3F6FA",
+  "theme_color": "#0B1F3A",
+  "lang": "th",
+  "icons": [
+    {
+      "src": "/WaghorHub/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/WaghorHub/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
