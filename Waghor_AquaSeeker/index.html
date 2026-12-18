@@ -2079,10 +2079,10 @@
 
           <div class="card">
             <div class="card-head">
-              <span>คลาสในโมเดล AI (7 SPECIES BUNDLED)</span>
+              <span>คลาสในโมเดล AI (7 TARGETS + 2 DECOYS)</span>
               <span>CLASS NAMES</span>
             </div>
-            <div class="code-box">1) eagle_ray &nbsp;&nbsp;&nbsp;&nbsp;→ ปลากระเบนนกจุดขาว (Min: 0.85)<br>2) moon_jelly &nbsp;&nbsp;&nbsp;→ แมงกะพรุนพระจันทร์ (Min: 0.85)<br>3) pacu &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→ ปลาเปคู (Min: 0.85)<br>4) sand_goby &nbsp;&nbsp;&nbsp;&nbsp;→ ปลาบู่ทราย (Min: 0.80)<br>5) stone_fish &nbsp;&nbsp;&nbsp;→ ปลาหิน (Min: 0.80)<br>6) turtle &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→ เต่าทะเล (Min: 0.85)<br>7) yellow_wrasse → ปลานกขุนทองเหลือง (Min: 0.85)</div>
+            <div class="code-box">1) eagle_ray &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→ ปลากระเบนนกจุดขาว (Min: 0.85)<br>2) moon_jelly &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→ แมงกะพรุนพระจันทร์ (Min: 0.85)<br>3) pacu &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→ ปลาเปคู (Min: 0.85)<br>4) sand_goby &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→ ปลาบู่ทราย (Min: 0.80)<br>5) stone_fish &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→ ปลาหิน (Min: 0.80)<br>6) turtle &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→ เต่าตนุ (Min: 0.85)<br>7) yellow_wrasse &nbsp;&nbsp;&nbsp;→ ปลานกขุนทองเหลือง (Min: 0.85)<br>8) background &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→ พื้นหลัง/ตู้เปล่า/ปะการัง (ไม่ใช่เป้าหมาย)<br>9) hawksbill_turtle → เต่ากระ (ตัวหลอก/ไม่ใช่เป้าหมาย)</div>
             <button type="button" class="btn-secondary full" id="btnOpenResetModal">รีเซ็ตความคืบหน้าเกมในเครื่องนี้</button>
           </div>
         </section>
@@ -2224,14 +2224,14 @@
         {
           id: 'WG-06',
           className: 'turtle',
-          nameTh: 'เต่าทะเล',
-          nameEn: 'Sea Turtle',
-          nameSci: 'Eretmochelys imbricata / Chelonia mydas',
-          clue1: 'สัตว์เลื้อยคลานแห่งท้องทะเลที่มีกระดองลวดลายสวยงามและขาคู่หน้าแบนยาวคล้ายใบพาย ว่ายน้ำได้อย่างคล่องแคล่วและมักโผล่หัวขึ้นมาหายใจเหนือผิวน้ำ',
-          clue2: 'พิกัดโซน: บ่อจัดแสดงเต่าทะเล (มองจากขอบบ่อลงไปในน้ำใสสีเขียว)',
+          nameTh: 'เต่าตนุ',
+          nameEn: 'Green Sea Turtle',
+          nameSci: 'Chelonia mydas',
+          clue1: 'เต่าทะเลกระดองเรียบโค้งรูปหัวใจสีน้ำตาลอมส้ม-อำพัน ขอบกระดองเรียบไม่หยัก ปากทู่กลมและใบพายสีอ่อน (ระวังสับสนกับเต่ากระที่มีกระดองลายคล้ำขอบหยักและปากแหลมงุ้ม!)',
+          clue2: 'พิกัดโซน: บ่อจัดแสดงเต่าทะเล (เล็งตัวที่กระดองสีน้ำตาลส้มเรียบและครีบสีอ่อน)',
           minConfidence: 0.85,
-          fact: 'เต่าทะเลเป็นสัตว์สงวนและสัตว์คุ้มครองที่ช่วยรักษาสมดุลของแนวปะการังและแหล่งหญ้าทะเล เต่ากระช่วยกินฟองน้ำทะเลไม่ให้โตคลุมปะการัง ส่วนเต่าตนุช่วยเล็มหญ้าทะเลให้แตกยอดใหม่',
-          img: './assets/target-turtle.jpg?v=2'
+          fact: 'เต่าตนุเป็นเต่าทะเลที่กินพืชและหญ้าทะเลเป็นหลักเมื่อโตเต็มวัย ช่วยเล็มแหล่งหญ้าทะเลให้แตกยอดอ่อนอุดมสมบูรณ์ และจัดเป็นสัตว์ทะเลหายากคุ้มครองของไทย',
+          img: './assets/target-turtle.jpg?v=3'
         },
         {
           id: 'WG-07',
@@ -3156,15 +3156,96 @@
       // =====================================================================
       // SHEET & TEACHABLE MACHINE LOADERS
       // =====================================================================
-      function loadScriptOnce(src) {
-        return new Promise((resolve, reject) => {
-          if (document.querySelector(`script[src="${src}"]`)) { resolve(); return; }
+      const scriptLoadPromises = {};
+
+      function loadScriptOnce(src, checkGlobal) {
+        if (typeof checkGlobal === 'function' && checkGlobal()) {
+          return Promise.resolve();
+        }
+        if (scriptLoadPromises[src]) return scriptLoadPromises[src];
+        const p = new Promise((resolve, reject) => {
+          const existing = document.querySelector(`script[src="${src}"]`);
+          if (existing) existing.remove();
           const s = document.createElement('script');
           s.src = src;
-          s.onload = resolve;
-          s.onerror = reject;
+          s.async = true;
+          s.onload = () => {
+            if (typeof checkGlobal === 'function' && !checkGlobal()) {
+              s.remove();
+              reject(new Error('โหลดไลบรารีไม่สมบูรณ์: ' + src));
+              return;
+            }
+            resolve();
+          };
+          s.onerror = () => {
+            s.remove();
+            reject(new Error('ไม่สามารถดาวน์โหลดไลบรารี AI ได้'));
+          };
           document.head.appendChild(s);
+        }).catch((err) => {
+          delete scriptLoadPromises[src];
+          throw err;
         });
+        scriptLoadPromises[src] = p;
+        return p;
+      }
+
+      async function ensureTfjsLoaded() {
+        if (window.tf && typeof window.tf.loadLayersModel === 'function') return;
+        const cdnUrls = [
+          'https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.20.0/dist/tf.min.js',
+          'https://unpkg.com/@tensorflow/tfjs@4.20.0/dist/tf.min.js'
+        ];
+        let lastErr = null;
+        for (const u of cdnUrls) {
+          try {
+            await loadScriptOnce(u, () => Boolean(window.tf && typeof window.tf.loadLayersModel === 'function'));
+            return;
+          } catch (err) {
+            lastErr = err;
+          }
+        }
+        throw lastErr || new Error('โหลด TensorFlow.js ไม่สำเร็จ');
+      }
+
+      async function loadDirectTMCompatibleModel(cleanUrl) {
+        await ensureTfjsLoaded();
+        const metaRes = await fetch(cleanUrl + 'metadata.json', { cache: 'no-cache' });
+        if (!metaRes.ok) throw new Error(`ไม่พบไฟล์ metadata.json (HTTP ${metaRes.status})`);
+        const metadata = await metaRes.json();
+        const labels = Array.isArray(metadata.labels) ? metadata.labels : [];
+        const imageSize = Number(metadata.imageSize) || 224;
+        const layersModel = await window.tf.loadLayersModel(cleanUrl + 'model.json');
+
+        const cropCanvas = document.createElement('canvas');
+        cropCanvas.width = imageSize;
+        cropCanvas.height = imageSize;
+        const cropCtx = cropCanvas.getContext('2d', { willReadFrequently: true });
+
+        return {
+          getTotalClasses: () => labels.length,
+          getClassLabels: () => labels.slice(),
+          predict: async (source) => {
+            const sw = source.videoWidth || source.naturalWidth || source.width || imageSize;
+            const sh = source.videoHeight || source.naturalHeight || source.height || imageSize;
+            const side = Math.min(sw, sh);
+            const sx = Math.floor((sw - side) / 2);
+            const sy = Math.floor((sh - side) / 2);
+            cropCtx.clearRect(0, 0, imageSize, imageSize);
+            cropCtx.drawImage(source, sx, sy, side, side, 0, 0, imageSize, imageSize);
+            const logits = window.tf.tidy(() => {
+              const imgTensor = window.tf.browser.fromPixels(cropCanvas);
+              const normalized = imgTensor.toFloat().div(127.5).sub(1.0).expandDims(0);
+              return layersModel.predict(normalized);
+            });
+            const probs = await logits.data();
+            logits.dispose();
+            return labels.map((className, idx) => ({
+              className,
+              probability: Number(probs[idx]) || 0
+            }));
+          }
+        };
       }
 
       let inFlightSheetSync = null;
@@ -3316,10 +3397,8 @@
           if (el.scannerRetryBar) el.scannerRetryBar.style.display = 'none';
           try {
             await withTimeout((async () => {
-              await loadScriptOnce('https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.20.0/dist/tf.min.js');
-              await loadScriptOnce('https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8.5/dist/teachablemachine-image.min.js');
-              state.tmModel = await window.tmImage.load(cleanUrl + 'model.json', cleanUrl + 'metadata.json');
-            })(), 20000, 'โหลดโมเดล AI หมดเวลา (Timeout)');
+              state.tmModel = await loadDirectTMCompatibleModel(cleanUrl);
+            })(), 45000, 'โหลดโมเดล AI หมดเวลา (Timeout)');
             state.lastTmError = false;
             el.engineStatusText.textContent = 'ENGINE: TF.JS LIVE';
             el.demoControlsCard.style.display = 'none';
@@ -3584,10 +3663,21 @@
         if (state.cameraActive) stopCamera();
         const reader = new FileReader();
         reader.onload = () => {
-          el.vfDemoImg.src = String(reader.result);
-          el.vfDemoImg.style.opacity = '1';
-          el.vfFeedLabel.textContent = 'ภาพถ่ายนิ่ง';
-          runShutterScan();
+          const dataUrl = String(reader.result);
+          const triggerScan = () => {
+            el.vfDemoImg.style.opacity = '1';
+            el.vfFeedLabel.textContent = 'ภาพถ่ายนิ่ง';
+            runShutterScan();
+          };
+          el.vfDemoImg.onload = () => {
+            el.vfDemoImg.onload = null;
+            if (typeof el.vfDemoImg.decode === 'function') {
+              el.vfDemoImg.decode().catch(() => {}).finally(triggerScan);
+            } else {
+              triggerScan();
+            }
+          };
+          el.vfDemoImg.src = dataUrl;
         };
         reader.readAsDataURL(file);
         ev.target.value = '';

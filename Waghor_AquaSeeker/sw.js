@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'waghor-aquaseeker-';
-const CACHE_NAME = 'waghor-aquaseeker-v1.2.0';
+const CACHE_NAME = 'waghor-aquaseeker-v1.3.0';
 
 const ASSETS_TO_CACHE = [
   './manifest.json',
@@ -11,7 +11,7 @@ const ASSETS_TO_CACHE = [
   './assets/target-pacu.jpg?v=2',
   './assets/target-sand-goby.jpg?v=2',
   './assets/target-stone-fish.jpg?v=2',
-  './assets/target-turtle.jpg?v=2',
+  './assets/target-turtle.jpg?v=3',
   './assets/target-yellow-wrasse.jpg?v=2',
   './assets/sfx-cert.mp3?v=1',
   './model/model.json',
@@ -23,7 +23,8 @@ const ASSETS_TO_CACHE = [
 const ALLOWED_CDN_ORIGINS = new Set([
   'https://fonts.googleapis.com',
   'https://fonts.gstatic.com',
-  'https://cdn.jsdelivr.net'
+  'https://cdn.jsdelivr.net',
+  'https://unpkg.com'
 ]);
 
 self.addEventListener('install', (event) => {
