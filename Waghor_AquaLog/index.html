@@ -695,6 +695,341 @@ html[data-theme="dark"] .trf-route-chip-dest {
   font-variant-numeric: tabular-nums;
 }
 
+
+/* ==================== AQUALOG 3-NODE CONNECTED TRANSFER FLOW & HEADER POLISH ==================== */
+.al-header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.al-header-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.al-header-icons {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  flex-shrink: 0;
+}
+.al-header-utility {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  padding-top: 0.375rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+.al-header-utility #waghor-user-badge {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: auto !important;
+}
+.al-header-utility #waghor-user-badge:empty {
+  display: none;
+}
+.al-header-utility #waghor-user-badge .waghor-auth-badge {
+  width: 100%;
+  justify-content: space-between;
+  border-radius: 9999px;
+  padding: 3px 6px 3px 10px;
+  gap: 6px;
+  min-height: 36px;
+}
+.al-header-utility #waghor-user-badge .waghor-auth-badge-name {
+  max-width: 112px;
+  font-size: 0.78rem;
+}
+.al-header-utility #waghor-user-badge .waghor-auth-badge-role {
+  font-size: 0.65rem;
+}
+.al-header-utility #waghor-user-badge .waghor-auth-badge-bio,
+.al-header-utility #waghor-user-badge .waghor-auth-badge-logout {
+  min-height: 28px;
+  padding: 0 8px;
+  font-size: 0.7rem;
+}
+.al-header-utility .wsu-ctrl-group {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.18);
+  padding: 2px;
+  gap: 2px;
+}
+.al-header-utility .wsu-font-btn {
+  min-width: 30px;
+  min-height: 30px;
+  padding: 0 6px;
+  font-size: 0.78rem;
+  color: rgba(224, 242, 254, 0.92);
+}
+.al-header-utility .wsu-font-btn.active {
+  background: #38BDF8;
+  color: #061224;
+}
+@media (min-width: 768px) {
+  .al-header-inner {
+    flex-wrap: nowrap;
+    gap: 0.75rem;
+  }
+  .al-header-brand {
+    flex: 0 1 auto;
+  }
+  .al-header-utility {
+    width: auto;
+    padding-top: 0;
+    border-top: none;
+    justify-content: flex-end;
+    gap: 0.5rem;
+  }
+  .al-header-utility #waghor-user-badge {
+    flex: 0 0 auto;
+  }
+  .al-header-utility #waghor-user-badge .waghor-auth-badge {
+    width: auto;
+  }
+  .al-header-utility #waghor-user-badge .waghor-auth-badge-name {
+    max-width: 150px;
+  }
+}
+
+/* 3-Node Connected Transfer Flow Board (Matches AquaBreed visual grammar in AquaLog Sky Blue) */
+#al-record-flow-root {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+#al-record-flow-root.is-transfer-mode {
+  gap: 0;
+}
+@media (min-width: 960px) {
+  #al-record-flow-root.is-transfer-mode {
+    display: grid;
+    grid-template-columns: minmax(0, 1.38fr) 44px minmax(0, 0.88fr) 44px minmax(0, 1.14fr);
+    align-items: stretch;
+    gap: 0;
+  }
+}
+#al-record-flow-root.is-transfer-mode .al-trf-node {
+  background: var(--wsu-canvas, #F8FAFC);
+  border: 2px solid var(--wsu-border, #CBD5E1);
+  border-radius: 1.125rem;
+  padding: 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  transition: border-color 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+#al-record-flow-root.is-transfer-mode .al-trf-node:focus-within {
+  box-shadow: 0 0 0 3px rgba(3, 105, 161, 0.16);
+}
+#al-record-flow-root.is-transfer-mode .al-trf-node-origin {
+  border-color: #0EA5E9;
+}
+#al-record-flow-root.is-transfer-mode .al-trf-node-qty {
+  border-color: #94A3B8;
+  justify-content: space-between;
+}
+#al-record-flow-root.is-transfer-mode .al-trf-node-dest {
+  border-color: #10B981;
+  justify-content: space-between;
+}
+html[data-theme="dark"] #al-record-flow-root.is-transfer-mode .al-trf-node {
+  background: rgba(15, 23, 42, 0.68);
+}
+html[data-theme="dark"] #al-record-flow-root.is-transfer-mode .al-trf-node-origin {
+  border-color: rgba(56, 189, 248, 0.65);
+}
+html[data-theme="dark"] #al-record-flow-root.is-transfer-mode .al-trf-node-qty {
+  border-color: rgba(148, 163, 184, 0.48);
+}
+html[data-theme="dark"] #al-record-flow-root.is-transfer-mode .al-trf-node-dest {
+  border-color: rgba(52, 211, 153, 0.65);
+}
+#al-record-flow-root.is-transfer-mode .al-trf-node-qty .al-qty-grid {
+  grid-template-columns: 1fr !important;
+}
+.al-trf-node-head {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+.al-trf-node-badge {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.625rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  font-weight: 800;
+  flex-shrink: 0;
+  color: #FFFFFF;
+}
+.al-trf-node-origin .al-trf-node-badge { background: #0369A1; }
+.al-trf-node-qty .al-trf-node-badge { background: #334155; }
+.al-trf-node-dest .al-trf-node-badge { background: #047857; }
+.al-trf-node-title {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--wsu-text, #0F172A);
+  line-height: 1.3;
+}
+.al-trf-node-sub {
+  font-size: 0.82rem;
+  color: var(--wsu-muted, #475569);
+  line-height: 1.35;
+}
+.trf-connector {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35rem 0;
+  color: #0369A1;
+  transition: color 180ms ease, transform 180ms ease;
+}
+html[data-theme="dark"] .trf-connector { color: #38BDF8; }
+.trf-connector.is-ready { color: #059669; }
+html[data-theme="dark"] .trf-connector.is-ready { color: #34D399; }
+.trf-connector.is-warn { color: #E11D48; }
+html[data-theme="dark"] .trf-connector.is-warn { color: #FB7185; }
+.trf-connector-h { display: none; }
+.trf-connector-v { display: block; }
+@media (min-width: 960px) {
+  .trf-connector { padding: 0; }
+  .trf-connector-h { display: block; }
+  .trf-connector-v { display: none; }
+}
+.al-trf-stock-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  background: var(--wsu-surface, #FFFFFF);
+  border: 1.5px solid var(--wsu-border, #CBD5E1);
+  color: var(--wsu-text, #0F172A);
+  text-align: center;
+}
+.al-trf-stock-pill.is-warn {
+  background: #FFF1F2;
+  border-color: #FDA4AF;
+  color: #BE123C;
+}
+html[data-theme="dark"] .al-trf-stock-pill.is-warn {
+  background: rgba(225, 29, 72, 0.22);
+  border-color: rgba(253, 164, 175, 0.6);
+  color: #FDA4AF;
+}
+.al-trf-dest-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  background: #ECFDF5;
+  color: #065F46;
+  border: 1px solid #6EE7B7;
+}
+html[data-theme="dark"] .al-trf-dest-tag {
+  background: rgba(16, 185, 129, 0.18);
+  color: #A7F3D0;
+  border-color: rgba(110, 231, 183, 0.45);
+}
+.trf-water-warn {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 0.75rem;
+  background: #FEF3C7;
+  border: 1.5px solid #F59E0B;
+  color: #78350F;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+html[data-theme="dark"] .trf-water-warn {
+  background: rgba(245, 158, 11, 0.18);
+  border-color: rgba(251, 191, 36, 0.65);
+  color: #FDE68A;
+}
+
+/* Micro-Interactions: Copy Feedback, Quick Chip Active, Stepper Pulse, Focus Ring, Undo Motion */
+.wsu-copy-done {
+  background: #059669 !important;
+  border-color: #059669 !important;
+  color: #FFFFFF !important;
+}
+.wsu-note-chip.is-active {
+  background: var(--wsu-accent-soft, #E0F2FE) !important;
+  border-color: var(--wsu-accent, #0369A1) !important;
+  color: var(--wsu-accent, #0369A1) !important;
+  font-weight: 700;
+}
+html[data-theme="dark"] .wsu-note-chip.is-active {
+  background: rgba(56, 189, 248, 0.2) !important;
+  border-color: #38BDF8 !important;
+  color: #BAE6FD !important;
+}
+.wsu-stepper-btn:active {
+  transform: scale(0.94);
+}
+.wsu-stepper-input.is-pulsing {
+  animation: wsuQtyPulse 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes wsuQtyPulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+.wsu-undo-toast {
+  animation: wsuToastIn 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes wsuToastIn {
+  from { opacity: 0; transform: translate(-50%, 14px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+.wsu-input-invalid {
+  border-color: #E11D48 !important;
+  box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.18) !important;
+}
+.wsu-btn-loading {
+  position: relative;
+  pointer-events: none;
+  opacity: 0.85;
+}
+.wsu-btn-spin {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 9999px;
+  animation: wsuSpin 0.65s linear infinite;
+}
+@keyframes wsuSpin {
+  to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wsu-stepper-input.is-pulsing,
+  .wsu-undo-toast,
+  .wsu-btn-spin {
+    animation: none !important;
+  }
+}
+
 </style>
   <link rel="stylesheet" href="../shared/ui/waghor_senior_ui.css?v=20261218u" />
   <script src="../shared/ui/waghor_senior_ui.js?v=20261218u"></script>
@@ -2399,8 +2734,8 @@ html[data-theme="dark"] .waka-pill-btn:hover,
 
   <!-- Top Header -->
   <header class="sticky top-0 z-30 text-white border-b border-white/10 shadow-md no-print" style="background: linear-gradient(135deg, #061224 0%, #0B1F3A 55%, #0E2B50 100%);">
-    <div class="max-w-5xl mx-auto px-3 sm:px-4 min-h-16 h-auto py-1.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-3">
-      <div class="flex items-center gap-2.5 sm:gap-3 shrink-0 min-w-0">
+    <div class="max-w-5xl mx-auto px-3 sm:px-4 py-2 al-header-inner">
+      <div class="al-header-brand">
         <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center shrink-0 overflow-hidden p-1 shadow-inner">
           <img src="data:image/webp;base64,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" alt="โลโก้แอปบันทึกสัตว์น้ำหว้ากอ" width="40" height="40" class="w-full h-full object-contain aqua-fish-body" />
         </div>
@@ -2413,8 +2748,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         </div>
       </div>
 
-      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 sm:order-2">
-        <div id="wsu-font-controls" class="shrink-0"></div>
+      <div class="al-header-icons md:order-2">
         <button id="btn-theme-toggle" type="button" data-wsu-theme-toggle="1" class="wsu-theme-btn shrink-0" aria-label="สลับโหมดสว่างและโหมดมืด" aria-pressed="false" title="สลับโหมดสว่าง / มืด">
           <span id="theme-icon-sun" class="hidden flex items-center"><i data-lucide="sun" class="w-4 h-4" aria-hidden="true"></i></span>
           <span id="theme-icon-moon" class="flex items-center"><i data-lucide="moon" class="w-4 h-4" aria-hidden="true"></i></span>
@@ -2430,7 +2764,10 @@ html[data-theme="dark"] .waka-pill-btn:hover,
           <span id="header-staff-name" class="hidden">ผู้ใช้งาน</span>
         </button>
       </div>
-      <div id="waghor-user-badge" class="w-full sm:w-auto shrink-0 sm:order-3"></div>
+      <div class="al-header-utility md:order-3">
+        <div id="waghor-user-badge"></div>
+        <div id="wsu-font-controls" class="shrink-0"></div>
+      </div>
     </div>
     <!-- Desktop Navigation -->
     <nav class="hidden md:block bg-navy-950/60 border-t border-white/10" aria-label="เมนูหลัก">
@@ -2570,7 +2907,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
             <button id="btn-date-today" type="button" class="hidden btn-press px-2 py-1.5 rounded-lg bg-sky-50 text-sky-700 text-xs font-bold">กลับเป็นวันนี้</button>
           </div>
           <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 cursor-pointer select-none px-2 py-1 rounded-lg hover:bg-slate-50">
-            <input id="rec-continuous-mode" type="checkbox" checked class="w-4 h-4 rounded border-slate-300 text-sky-600 focus:ring-sky-500" />
+            <input id="rec-continuous-mode" type="checkbox" role="switch" aria-checked="true" checked class="w-4 h-4 rounded border-slate-300 text-sky-600 focus:ring-sky-500" />
             <span>บันทึกต่อเนื่อง (อยู่ตู้เดิม)</span>
           </label>
         </div>
@@ -2605,6 +2942,17 @@ html[data-theme="dark"] .waka-pill-btn:hover,
           </div>
         </div>
 
+        <!-- 3-NODE CONNECTED VISUAL FLOW WRAPPER (Normal stack in death/movement; 3-Node Arrow Flow in transfer) -->
+        <div id="al-record-flow-root">
+        <!-- NODE 1: ORIGIN (Tank + Species) -->
+        <div class="al-trf-node al-trf-node-origin space-y-4">
+          <div class="al-trf-only hidden al-trf-node-head">
+            <span class="al-trf-node-badge" aria-hidden="true">1</span>
+            <div>
+              <div class="al-trf-node-title">ต้นทาง (ออกจากตู้ไหน)</div>
+              <div class="al-trf-node-sub">เลือกตู้จัดแสดงและชนิดสัตว์น้ำที่จะย้าย</div>
+            </div>
+          </div>
         <!-- Step 1: Tank Quick Picker -->
         <div>
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
@@ -2619,20 +2967,6 @@ html[data-theme="dark"] .waka-pill-btn:hover,
           <input id="tank-search" type="text" aria-label="ค้นหาตู้จัดแสดง" placeholder="พิมพ์ค้นหาตู้ เช่น A1, หญ้าทะเล, ปะการัง..." class="tap-target w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm mb-2 focus:outline-none focus:ring-2 focus:ring-sky-500" />
           <div id="tank-grid" class="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 gap-2 max-h-40 overflow-y-auto p-0.5"></div>
           <p id="err-tank" class="hidden text-xs text-rose-600 mt-1 font-medium"></p>
-        </div>
-
-        <!-- Transfer Destination Tank (Only in Transfer Mode) -->
-        <div id="wrap-dest-tank" class="hidden">
-          <label for="transfer-dest-tank" class="block text-sm font-bold text-slate-800 mb-1.5">ตู้ปลายทาง <span class="text-rose-500">*</span></label>
-          <select id="transfer-dest-tank" class="tap-target w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-500"></select>
-          <p id="err-dest-tank" class="hidden text-xs text-rose-600 mt-1 font-medium"></p>
-          <div id="al-xfer-visual-flow" class="trf-route-card mt-3" aria-live="polite">
-            <div class="trf-route-label">
-              <span>สรุปเส้นทางการย้ายตู้ที่จะบันทึก</span>
-              <span id="al-xfer-pill" class="trf-route-pill">จำนวนที่จะส่ง: 1 ตัว</span>
-            </div>
-            <div id="al-xfer-route-line" class="trf-route-line"></div>
-          </div>
         </div>
 
         <!-- Step 2: Smart Species Selector (Quick Chips for <=8 species, Search+Dropdown for larger lists) -->
@@ -2661,8 +2995,31 @@ html[data-theme="dark"] .waka-pill-btn:hover,
           </div>
         </div>
 
+        </div><!-- /NODE 1: ORIGIN -->
+
+        <!-- CONNECTOR 1 (SVG Dashed Arrow) -->
+        <div id="al-trf-conn-1" class="al-trf-only hidden trf-connector" aria-hidden="true">
+          <svg class="trf-connector-h" width="44" height="28" viewBox="0 0 44 28" fill="none">
+            <line x1="2" y1="14" x2="32" y2="14" stroke="currentColor" stroke-width="3" stroke-dasharray="5 4" stroke-linecap="round"/>
+            <path d="M28 6L39 14L28 22" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <svg class="trf-connector-v" width="28" height="36" viewBox="0 0 28 36" fill="none">
+            <line x1="14" y1="2" x2="14" y2="25" stroke="currentColor" stroke-width="3" stroke-dasharray="5 4" stroke-linecap="round"/>
+            <path d="M6 21L14 32L22 21" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <!-- NODE 2: QUANTITY -->
+        <div class="al-trf-node al-trf-node-qty">
+          <div class="al-trf-only hidden al-trf-node-head">
+            <span class="al-trf-node-badge" aria-hidden="true">2</span>
+            <div>
+              <div class="al-trf-node-title">จำนวนที่ส่ง</div>
+              <div class="al-trf-node-sub">กด &minus; / + หรือพิมพ์ตัวเลข</div>
+            </div>
+          </div>
         <!-- Step 3: Quantity & Disposal/Category Row -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <div class="al-qty-grid grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div>
             <div class="flex items-center justify-between mb-1">
               <label for="rec-qty" class="text-sm font-bold text-slate-800">3. จำนวน (ตัว) <span class="text-rose-500">*</span></label>
@@ -2670,7 +3027,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
             </div>
             <div class="wsu-stepper">
               <button type="button" id="btn-qty-minus" class="wsu-stepper-btn" aria-label="ลดจำนวน">−</button>
-              <input id="rec-qty" type="number" min="1" value="1" class="wsu-stepper-input flex-1 rounded-xl border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500" />
+              <input id="rec-qty" type="number" inputmode="numeric" min="1" value="1" aria-describedby="err-qty" class="wsu-stepper-input flex-1 rounded-xl border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500" />
               <button type="button" id="btn-qty-plus" class="wsu-stepper-btn" aria-label="เพิ่มจำนวน">+</button>
             </div>
             <p id="err-qty" class="hidden text-xs text-rose-600 mt-1 font-medium"></p>
@@ -2689,6 +3046,54 @@ html[data-theme="dark"] .waka-pill-btn:hover,
               <button type="button" data-disposal="เก็บซาก" class="disposal-btn tap-target rounded-xl border-2 px-3 py-2 text-sm font-semibold transition">เก็บซาก</button>
               <button type="button" data-disposal="ไม่เก็บซาก" class="disposal-btn tap-target rounded-xl border-2 px-3 py-2 text-sm font-semibold transition">ไม่เก็บซาก</button>
             </div>
+          </div>
+        </div>
+        <div id="al-trf-stock-pill" class="al-trf-only hidden al-trf-stock-pill">ตรวจสอบยอดคงเหลือ...</div>
+        </div><!-- /NODE 2: QUANTITY -->
+
+        <!-- CONNECTOR 2 (SVG Dashed Arrow) -->
+        <div id="al-trf-conn-2" class="al-trf-only hidden trf-connector" aria-hidden="true">
+          <svg class="trf-connector-h" width="44" height="28" viewBox="0 0 44 28" fill="none">
+            <line x1="2" y1="14" x2="32" y2="14" stroke="currentColor" stroke-width="3" stroke-dasharray="5 4" stroke-linecap="round"/>
+            <path d="M28 6L39 14L28 22" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <svg class="trf-connector-v" width="28" height="36" viewBox="0 0 28 36" fill="none">
+            <line x1="14" y1="2" x2="14" y2="25" stroke="currentColor" stroke-width="3" stroke-dasharray="5 4" stroke-linecap="round"/>
+            <path d="M6 21L14 32L22 21" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <!-- NODE 3: DESTINATION (Only in Transfer Mode) -->
+        <div id="wrap-dest-tank" class="hidden al-trf-node al-trf-node-dest">
+          <div class="al-trf-node-head">
+            <span class="al-trf-node-badge" aria-hidden="true">3</span>
+            <div>
+              <div class="al-trf-node-title">ปลายทาง (ส่งไปเข้าตู้ไหน)</div>
+              <div class="al-trf-node-sub">เลือกตู้จัดแสดงที่จะรับสัตว์น้ำชุดนี้</div>
+            </div>
+          </div>
+          <div>
+            <label for="transfer-dest-tank" class="block text-sm font-bold text-slate-800 mb-1.5">ตู้จัดแสดงปลายทาง <span class="text-rose-500">*</span></label>
+            <select id="transfer-dest-tank" aria-describedby="err-dest-tank" class="tap-target w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-500"></select>
+            <p id="err-dest-tank" class="hidden text-xs text-rose-600 mt-1 font-medium"></p>
+          </div>
+          <div id="al-trf-dest-tag" class="al-trf-dest-tag">
+            <i data-lucide="arrow-right-circle" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>ส่งไปรอเจ้าของตู้ปลายทางกดรับ</span>
+          </div>
+        </div><!-- /NODE 3: DESTINATION -->
+        </div><!-- /#al-record-flow-root -->
+
+        <!-- LIVE VISUAL ROUTE SUMMARY (Only in Transfer Mode) -->
+        <div id="al-xfer-visual-flow" class="al-trf-only hidden trf-route-card" aria-live="polite">
+          <div class="trf-route-label">
+            <span class="inline-flex items-center gap-1.5"><i data-lucide="route" class="w-4 h-4" aria-hidden="true"></i> สรุปเส้นทางการย้ายตู้ที่จะบันทึก</span>
+            <span id="al-xfer-pill" class="trf-route-pill">จำนวนที่จะส่ง: 1 ตัว</span>
+          </div>
+          <div id="al-xfer-route-line" class="trf-route-line"></div>
+          <div id="al-trf-water-warn" class="trf-water-warn hidden">
+            <i data-lucide="alert-triangle" class="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true"></i>
+            <span id="al-trf-water-warn-text"></span>
           </div>
         </div>
 
@@ -5812,6 +6217,9 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       document.getElementById('wrap-direction').classList.toggle('hidden', !isMov);
       if (wrapDateDir) wrapDateDir.classList.toggle('hidden', !ui.showDatePicker && !isMov);
       document.getElementById('wrap-dest-tank').classList.toggle('hidden', !isTrf);
+      const flowRoot = document.getElementById('al-record-flow-root');
+      if (flowRoot) flowRoot.classList.toggle('is-transfer-mode', isTrf);
+      document.querySelectorAll('.al-trf-only').forEach(el => el.classList.toggle('hidden', !isTrf));
       document.getElementById('wrap-category').classList.toggle('hidden', !isMov);
       document.getElementById('wrap-disposal').classList.toggle('hidden', !isDeath);
       document.getElementById('death-fields').classList.toggle('hidden', !isDeath);
@@ -11454,28 +11862,143 @@ const THAI_SHORT_MONTHS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','�
       WaghorSeniorUI.init({ app: 'aqualog' });
     }
     document.addEventListener('DOMContentLoaded', function () {
-      // Quick note chips
+      // Shared polite live region for micro-interaction screen-reader announcements
+      let liveSr = document.getElementById('wsu-sr-live');
+      if (!liveSr) {
+        liveSr = document.createElement('div');
+        liveSr.id = 'wsu-sr-live';
+        liveSr.setAttribute('aria-live', 'polite');
+        liveSr.className = 'sr-only';
+        document.body.appendChild(liveSr);
+      }
+
+      // Micro-Interaction #7: Copy Feedback (2s Checkmark + "คัดลอกแล้ว!")
+      function flashCopyFeedback(btn) {
+        if (!btn || btn.dataset.copyLock === '1') return;
+        btn.dataset.copyLock = '1';
+        const prevHtml = btn.innerHTML;
+        const prevW = btn.offsetWidth;
+        if (prevW > 0) btn.style.minWidth = prevW + 'px';
+        btn.classList.add('wsu-copy-done');
+        btn.innerHTML = '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>คัดลอกแล้ว!</span>';
+        liveSr.textContent = 'คัดลอกข้อมูลไปยังคลิปบอร์ดแล้ว';
+        setTimeout(() => {
+          btn.classList.remove('wsu-copy-done');
+          btn.innerHTML = prevHtml;
+          btn.style.minWidth = '';
+          delete btn.dataset.copyLock;
+          if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+        }, 2000);
+      }
+      ['btn-copy-memo', 'btn-copy-move-table', 'btn-copy-carcass-table', 'btn-copy-mort-table', 'btn-copy-stockcard'].forEach((id) => {
+        const b = document.getElementById(id);
+        if (b) b.addEventListener('click', () => setTimeout(() => flashCopyFeedback(b), 60));
+      });
+
+      // Micro-Interaction #1: Switch aria-checked sync + Quick Note Chips toggle active state
+      const contSwitch = document.getElementById('rec-continuous-mode');
+      if (contSwitch) {
+        contSwitch.addEventListener('change', () => contSwitch.setAttribute('aria-checked', contSwitch.checked ? 'true' : 'false'));
+      }
       const chipWrap = document.getElementById('al-quick-note-chips');
       const noteEl = document.getElementById('rec-note');
+      function syncQuickNoteChips() {
+        if (!chipWrap || !noteEl) return;
+        const cur = noteEl.value || '';
+        chipWrap.querySelectorAll('[data-quick-note]').forEach((btn) => {
+          const phrase = btn.getAttribute('data-quick-note') || '';
+          const active = Boolean(phrase && cur.includes(phrase));
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+      }
       if (chipWrap && noteEl) {
         chipWrap.addEventListener('click', function (e) {
           const btn = e.target.closest('[data-quick-note]');
           if (!btn) return;
           const phrase = btn.getAttribute('data-quick-note') || '';
           const cur = noteEl.value.trim();
-          noteEl.value = cur ? (cur.includes(phrase) ? cur : cur + ' ' + phrase) : phrase;
+          if (cur.includes(phrase)) {
+            noteEl.value = cur.replace(phrase, '').replace(/\s{2,}/g, ' ').trim();
+          } else {
+            noteEl.value = cur ? (cur + ' ' + phrase) : phrase;
+          }
           noteEl.dispatchEvent(new Event('input', { bubbles: true }));
+          syncQuickNoteChips();
+        });
+        noteEl.addEventListener('input', syncQuickNoteChips);
+        syncQuickNoteChips();
+      }
+
+      // Stepper tactile pulse on qty change
+      ['btn-qty-minus', 'btn-qty-plus'].forEach((id) => {
+        const b = document.getElementById(id);
+        const inp = document.getElementById('rec-qty');
+        if (b && inp) {
+          b.addEventListener('click', () => {
+            inp.classList.remove('is-pulsing');
+            void inp.offsetWidth;
+            inp.classList.add('is-pulsing');
+          });
+        }
+      });
+
+      // Micro-Interaction #5: Inline Validation on Blur (clear immediately when valid)
+      const recQtyEl = document.getElementById('rec-qty');
+      const errQtyEl = document.getElementById('err-qty');
+      function validateQtyInline(showEmpty) {
+        if (!recQtyEl || !errQtyEl) return true;
+        const val = Number(recQtyEl.value);
+        const maxHint = document.getElementById('qty-max-hint')?.textContent || '';
+        const m = maxHint.match(/([\d,]+)\s*ตัว/);
+        const avail = m ? Number(m[1].replace(/,/g, '')) : null;
+        let msg = '';
+        if ((!recQtyEl.value && showEmpty) || !Number.isFinite(val) || val < 1) {
+          msg = 'กรุณาระบุจำนวนตั้งแต่ 1 ตัวขึ้นไป';
+        } else if (avail !== null && !isNaN(avail) && val > avail && document.getElementById('al-record-flow-root')?.classList.contains('is-transfer-mode')) {
+          msg = `จำนวนเกินยอดคงเหลือในตู้ (มีอยู่ ${avail.toLocaleString('th-TH')} ตัว)`;
+        }
+        errQtyEl.textContent = msg;
+        errQtyEl.classList.toggle('hidden', !msg);
+        recQtyEl.classList.toggle('wsu-input-invalid', Boolean(msg));
+        return !msg;
+      }
+      if (recQtyEl) {
+        recQtyEl.addEventListener('blur', () => validateQtyInline(true));
+        recQtyEl.addEventListener('input', () => { if (recQtyEl.classList.contains('wsu-input-invalid')) validateQtyInline(false); });
+      }
+      const destTankEl = document.getElementById('transfer-dest-tank');
+      const errDestEl = document.getElementById('err-dest-tank');
+      if (destTankEl && errDestEl) {
+        destTankEl.addEventListener('blur', () => {
+          if (!document.getElementById('al-record-flow-root')?.classList.contains('is-transfer-mode')) return;
+          const missing = !destTankEl.value;
+          errDestEl.textContent = missing ? 'กรุณาเลือกตู้จัดแสดงปลายทาง' : '';
+          errDestEl.classList.toggle('hidden', !missing);
+          destTankEl.classList.toggle('wsu-input-invalid', missing);
+        });
+        destTankEl.addEventListener('change', () => {
+          if (destTankEl.value) {
+            errDestEl.classList.add('hidden');
+            destTankEl.classList.remove('wsu-input-invalid');
+          }
         });
       }
 
-      // Live 3-Node Visual Transfer Flow Summary
+      // Live 3-Node Visual Transfer Flow Summary + Water Mismatch / Same Tank Guard + Connector Colors
       function updateTransferFlowSummary() {
         const lineEl = document.getElementById('al-xfer-route-line');
         const pillEl = document.getElementById('al-xfer-pill');
+        const stockPillEl = document.getElementById('al-trf-stock-pill');
+        const warnEl = document.getElementById('al-trf-water-warn');
+        const warnTxt = document.getElementById('al-trf-water-warn-text');
+        const conn1 = document.getElementById('al-trf-conn-1');
+        const conn2 = document.getElementById('al-trf-conn-2');
         if (!lineEl) return;
         const _esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
         const activeTankBtn = document.querySelector('#tank-grid button[aria-pressed="true"], #tank-grid button.ring-2');
-        const fromTank = activeTankBtn ? (activeTankBtn.dataset.tank || activeTankBtn.textContent.trim().split(/\s+/)[0]) : 'ยังไม่เลือกตู้ต้นทาง';
+        const fromTankId = activeTankBtn ? (activeTankBtn.dataset.tank || activeTankBtn.textContent.trim().split(/\s+/)[0]) : '';
+        const fromTank = fromTankId || 'ยังไม่เลือกตู้ต้นทาง';
         const spSel = document.getElementById('rec-species');
         const spRaw = spSel && spSel.selectedIndex >= 0 ? spSel.options[spSel.selectedIndex].textContent.trim() : '';
         const spName = spRaw ? spRaw.replace(/\s*\(คงเหลือ.*?\)\s*$/, '').replace(/:\s*คงเหลือ.*$/, '').trim() : 'ยังไม่เลือกชนิดสัตว์น้ำ';
@@ -11484,25 +12007,57 @@ const THAI_SHORT_MONTHS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','�
         const availMatch = maxHintText.match(/([\d,]+)\s*ตัว/);
         const availQty = availMatch ? Number(availMatch[1].replace(/,/g, '')) : null;
         const destSel = document.getElementById('transfer-dest-tank');
+        const toTankId = destSel ? destSel.value : '';
         const toRaw = destSel && destSel.selectedIndex >= 0 ? destSel.options[destSel.selectedIndex].textContent.trim() : '';
         const toTank = (!toRaw || toRaw.includes('-- เลือก')) ? 'ยังไม่เลือกตู้ปลายทาง' : toRaw;
 
-        if (pillEl) {
-          if (availQty !== null && !isNaN(availQty)) {
-            const over = qtyNum > availQty;
-            pillEl.classList.toggle('is-warn', over);
-            pillEl.textContent = over
-              ? `เกินยอดที่มี! (ในตู้มี ${availQty.toLocaleString('th-TH')} ตัว)`
-              : `ส่ง ${qtyNum.toLocaleString('th-TH')} จากคงเหลือ ${availQty.toLocaleString('th-TH')} ตัว`;
-          } else {
-            pillEl.classList.remove('is-warn');
-            pillEl.textContent = `จำนวนที่จะส่ง: ${qtyNum.toLocaleString('th-TH')} ตัว`;
+        const over = availQty !== null && !isNaN(availQty) && qtyNum > availQty;
+        const stockText = (availQty !== null && !isNaN(availQty))
+          ? (over ? `เกินยอดที่มี! (ในตู้มี ${availQty.toLocaleString('th-TH')} ตัว)` : `ส่ง ${qtyNum.toLocaleString('th-TH')} จากคงเหลือ ${availQty.toLocaleString('th-TH')} ตัว`)
+          : `จำนวนที่จะส่ง: ${qtyNum.toLocaleString('th-TH')} ตัว`;
+
+        [pillEl, stockPillEl].forEach((el) => {
+          if (!el) return;
+          el.classList.toggle('is-warn', over);
+          el.textContent = stockText;
+        });
+
+        // Water-type mismatch & Same-tank detection
+        let warnMsg = '';
+        const sameTank = Boolean(fromTankId && toTankId && fromTankId === toTankId);
+        let fromWater = '', toWater = '';
+        try {
+          if (typeof state !== 'undefined' && Array.isArray(state.tanks)) {
+            const fObj = state.tanks.find(t => t.tank_id === fromTankId);
+            const tObj = state.tanks.find(t => t.tank_id === toTankId);
+            fromWater = fObj ? (fObj.water_type || '') : '';
+            toWater = tObj ? (tObj.water_type || '') : '';
           }
+        } catch (_) {}
+        const waterMismatch = Boolean(fromWater && toWater && fromWater !== toWater);
+        if (sameTank) {
+          warnMsg = 'ตู้ต้นทางและตู้ปลายทางเป็นตู้เดียวกัน กรุณาเลือกตู้ปลายทางใหม่ครับ';
+        } else if (waterMismatch) {
+          warnMsg = `ข้อควรระวัง: ตู้ต้นทางเป็น "${fromWater}" แต่ตู้ปลายทางเป็น "${toWater}" กรุณาตรวจสอบตู้ปลายทางก่อนกดส่งครับ`;
+        }
+        if (warnEl && warnTxt) {
+          warnTxt.textContent = warnMsg;
+          warnEl.classList.toggle('hidden', !warnMsg);
+        }
+
+        // Dynamic connector arrow feedback
+        if (conn1) {
+          conn1.classList.toggle('is-warn', over);
+          conn1.classList.toggle('is-ready', Boolean(fromTankId && spSel?.value && !over));
+        }
+        if (conn2) {
+          conn2.classList.toggle('is-warn', over || Boolean(warnMsg));
+          conn2.classList.toggle('is-ready', Boolean(toTankId && !over && !warnMsg));
         }
 
         lineEl.innerHTML =
           `<span class="trf-route-chip">ต้นทาง: ${_esc(fromTank)}</span>` +
-          `<span class="trf-route-mid">ส่ง ${_esc(spName)} ${qtyNum.toLocaleString('th-TH')} ตัว →</span>` +
+          `<span class="trf-route-mid">ส่ง ${_esc(spName)} &times; ${qtyNum.toLocaleString('th-TH')} ตัว &rarr;</span>` +
           `<span class="trf-route-chip trf-route-chip-dest">ปลายทาง: ${_esc(toTank)}</span>`;
       }
       setTimeout(updateTransferFlowSummary, 150);

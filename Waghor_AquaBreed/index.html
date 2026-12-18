@@ -1054,18 +1054,27 @@ if (!window.WaghorSeniorUI) {
       border-bottom-color: var(--bot-accent);
     }
 
-    /* Pill Mode Chips (Horizontal Scroll on Mobile, Wrap on Desktop) */
+    /* Pill Mode Chips (Clean full-width stacked groups on Mobile, Wrap on Desktop — zero right-edge clipping) */
     #log-mode-bar {
       display: flex;
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      padding-bottom: 4px;
+      flex-direction: column;
+      flex-wrap: wrap;
+      overflow-x: visible;
+      gap: 0.625rem;
+      padding-bottom: 2px;
     }
-    #log-mode-bar::-webkit-scrollbar { display: none; }
+    #log-mode-bar .log-mode-group {
+      width: 100%;
+    }
     @media (min-width: 768px) {
-      #log-mode-bar { flex-wrap: wrap; overflow-x: visible; }
+      #log-mode-bar {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: flex-start;
+      }
+      #log-mode-bar .log-mode-group {
+        width: auto;
+      }
     }
     .chip-btn {
       min-height: 44px;
@@ -2203,22 +2212,150 @@ if (!window.WaghorSeniorUI) {
   }
 }
 
-    /* === Waghor Central SSO Badge — Integrated in Header (No Floating Overlap) === */
+    /* === Waghor Central SSO Badge — Balanced 2-Row Mobile / 1-Row Desktop Header === */
     .bot-header-inner {
-      min-height: 4rem;
-      padding-top: 0.45rem;
-      padding-bottom: 0.45rem;
+      min-height: 3.75rem;
+      padding-top: 0.5rem;
+      padding-bottom: 0.5rem;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 0.5rem;
     }
+    .bot-header-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
     .bot-header-actions {
       display: flex;
       align-items: center;
       gap: 0.375rem;
       flex-shrink: 0;
+    }
+    .bot-header-utility {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      width: 100%;
+      padding-top: 0.375rem;
+      border-top: 1px solid var(--bot-border);
+    }
+    .bot-header-utility #waghor-user-badge {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .bot-header-utility #waghor-user-badge .waghor-auth-badge {
+      width: 100%;
+      justify-content: space-between;
+      padding: 3px 6px 3px 10px;
+      gap: 6px;
+      min-height: 36px;
+    }
+    .bot-header-utility #waghor-user-badge .waghor-auth-badge-name {
+      max-width: 112px;
+      font-size: 0.78rem;
+    }
+    .bot-header-utility #waghor-user-badge .waghor-auth-badge-bio,
+    .bot-header-utility #waghor-user-badge .waghor-auth-badge-logout {
+      min-height: 28px;
+      padding: 0 8px;
+      font-size: 0.7rem;
+    }
+    .bot-header-utility .wsu-ctrl-group {
+      padding: 2px;
+      gap: 2px;
+    }
+    .bot-header-utility .wsu-font-btn {
+      min-width: 30px;
+      min-height: 30px;
+      padding: 0 6px;
+      font-size: 0.78rem;
+    }
+    @media (min-width: 768px) {
+      .bot-header-inner {
+        flex-wrap: nowrap;
+        gap: 0.75rem;
+      }
+      .bot-header-brand {
+        flex: 0 1 auto;
+      }
+      .bot-header-utility {
+        width: auto;
+        padding-top: 0;
+        border-top: none;
+        justify-content: flex-end;
+      }
+      .bot-header-utility #waghor-user-badge {
+        flex: 0 0 auto;
+      }
+      .bot-header-utility #waghor-user-badge .waghor-auth-badge {
+        width: auto;
+      }
+      .bot-header-utility #waghor-user-badge .waghor-auth-badge-name {
+        max-width: 150px;
+      }
+    }
+
+    /* Transfer Node Focus-Within + Connector Status + Micro-Interactions */
+    .trf-node {
+      transition: border-color 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .trf-node:focus-within {
+      box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.16);
+    }
+    .trf-connector {
+      transition: color 180ms ease;
+    }
+    .trf-connector.is-ready { color: #059669; }
+    html[data-theme="dark"] .trf-connector.is-ready { color: #34D399; }
+    .trf-connector.is-warn { color: #E11D48; }
+    html[data-theme="dark"] .trf-connector.is-warn { color: #FB7185; }
+    .wsu-copy-done {
+      background: #047857 !important;
+      border-color: #047857 !important;
+      color: #FFFFFF !important;
+    }
+    .wp-quick-chip.is-active {
+      background: var(--bot-badge-bg, #D1FAE5) !important;
+      border-color: var(--bot-accent, #047857) !important;
+      color: var(--bot-badge-fg, #065F46) !important;
+      font-weight: 700;
+    }
+    .wsu-input-invalid {
+      border-color: #E11D48 !important;
+      box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.18) !important;
+    }
+    .wsu-undo-toast {
+      animation: wsuToastIn 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes wsuToastIn {
+      from { opacity: 0; transform: translate(-50%, 14px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .ab-chart-card {
+      background: var(--bot-surface, #FFFFFF);
+      border: 1px solid var(--bot-border, #D1E5DB);
+      border-radius: 1rem;
+      padding: 0.875rem;
+      box-shadow: var(--bot-shadow-sm);
+    }
+    .ab-chart-title {
+      font-family: 'Anuphan', 'IBM Plex Sans Thai', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--bot-text, #0D261E);
+      margin-bottom: 0.5rem;
+    }
+    .ab-chart-svg text {
+      font-variant-numeric: tabular-nums;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .wsu-undo-toast { animation: none !important; }
     }
     #waghor-user-badge {
       display: flex;
@@ -2909,7 +3046,7 @@ if (!window.WaghorSeniorUI) {
   <!-- TOP HEADER (Apple Botanical Frosted Glass) -->
   <header class="sticky top-0 z-40 bot-header no-print">
     <div class="max-w-6xl mx-auto px-3 sm:px-5 bot-header-inner">
-      <div class="flex items-center gap-2.5 min-w-0">
+      <div class="bot-header-brand">
         <div class="w-10 h-10 rounded-2xl bg-white flex items-center justify-center shrink-0 overflow-hidden p-0.5 shadow-sm" style="border: 1px solid var(--bot-border);">
           <img src="data:image/webp;base64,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" alt="Waghor AquaBreed" width="38" height="38" class="w-full h-full object-contain" />
         </div>
@@ -2919,8 +3056,7 @@ if (!window.WaghorSeniorUI) {
         </div>
       </div>
 
-      <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
-        <div id="wsu-font-controls" class="shrink-0"></div>
+      <div class="bot-header-actions md:order-2">
         <button id="btn-theme-toggle" type="button" aria-label="สลับโหมดสว่างและโหมดมืด" aria-pressed="false" title="สลับโหมดสว่าง / มืด" class="tap-target p-2 rounded-2xl flex items-center justify-center transition" style="background: var(--bot-surface-alt); color: var(--bot-text); border: 1px solid var(--bot-border);">
           <span id="theme-icon-sun" class="hidden flex items-center"><i data-lucide="sun" class="w-4 h-4" aria-hidden="true"></i></span>
           <span id="theme-icon-moon" class="flex items-center"><i data-lucide="moon" class="w-4 h-4" aria-hidden="true"></i></span>
@@ -2935,14 +3071,17 @@ if (!window.WaghorSeniorUI) {
         <button id="btn-open-settings" type="button" aria-label="ตั้งค่าระบบสำหรับผู้ดูแล" title="ตั้งค่าระบบ (Admin)" class="hidden tap-target p-2 rounded-2xl items-center justify-center transition" style="background: var(--bot-surface-alt); color: var(--bot-text); border: 1px solid var(--bot-border);">
           <i data-lucide="settings" class="w-4 h-4" aria-hidden="true"></i>
         </button>
+      </div>
+      <div class="bot-header-utility md:order-3">
         <div id="header-legacy-user-pill" class="flex items-center gap-1 sm:gap-1.5 pl-2 pr-1 py-1 rounded-2xl text-xs font-semibold" style="background: var(--bot-badge-bg); color: var(--bot-badge-fg); border: 1px solid var(--bot-border);">
           <i data-lucide="user-check" class="w-4 h-4 shrink-0 hidden sm:inline" aria-hidden="true"></i>
-          <span id="header-staff-name" class="max-w-[54px] sm:max-w-[90px] truncate">-</span>
+          <span id="header-staff-name" class="max-w-[70px] sm:max-w-[100px] truncate">-</span>
           <span id="header-role-badge" class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-amber-400 text-slate-950 hidden sm:inline-block" data-admin-badge="1">ผู้ดูแลระบบ</span>
-          <button id="btn-logout" type="button" aria-label="ออกจากระบบหรือเปลี่ยนผู้ใช้" title="ออกจากระบบ / เปลี่ยนผู้ใช้" class="min-h-[44px] sm:min-h-[38px] px-2.5 py-1 rounded-xl text-[11px] font-bold transition" style="background: var(--bot-accent); color: var(--bot-accent-fg);">ออก</button>
+          <button id="btn-logout" type="button" aria-label="ออกจากระบบหรือเปลี่ยนผู้ใช้" title="ออกจากระบบ / เปลี่ยนผู้ใช้" class="min-h-[36px] px-2.5 py-1 rounded-xl text-[11px] font-bold transition" style="background: var(--bot-accent); color: var(--bot-accent-fg);">ออก</button>
         </div>
+        <div id="waghor-user-badge"></div>
+        <div id="wsu-font-controls" class="shrink-0"></div>
       </div>
-      <div id="waghor-user-badge"></div>
     </div>
 
     <!-- Desktop Tab Bar -->
@@ -3220,7 +3359,7 @@ if (!window.WaghorSeniorUI) {
           </div>
 
           <!-- CONNECTOR 1 -->
-          <div class="trf-connector" aria-hidden="true">
+          <div id="ab-trf-conn-1" class="trf-connector" aria-hidden="true">
             <svg class="trf-connector-h" width="44" height="28" viewBox="0 0 44 28" fill="none">
               <line x1="2" y1="14" x2="32" y2="14" stroke="currentColor" stroke-width="3" stroke-dasharray="5 4" stroke-linecap="round"/>
               <path d="M28 6L39 14L28 22" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
@@ -3249,10 +3388,11 @@ if (!window.WaghorSeniorUI) {
               </div>
             </div>
             <div id="trf-stock-pill" class="trf-stock-pill">ตรวจสอบยอดคงเหลือ...</div>
+            <p id="err-ab-trf-qty" class="hidden text-xs font-semibold text-rose-600 mt-1" role="alert"></p>
           </div>
 
           <!-- CONNECTOR 2 -->
-          <div class="trf-connector" aria-hidden="true">
+          <div id="ab-trf-conn-2" class="trf-connector" aria-hidden="true">
             <svg class="trf-connector-h" width="44" height="28" viewBox="0 0 44 28" fill="none">
               <line x1="2" y1="14" x2="32" y2="14" stroke="currentColor" stroke-width="3" stroke-dasharray="5 4" stroke-linecap="round"/>
               <path d="M28 6L39 14L28 22" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
@@ -3274,7 +3414,8 @@ if (!window.WaghorSeniorUI) {
             </div>
             <div class="wp-field">
               <label for="trf-to-tank" class="wp-label" id="trf-to-label">ตู้จัดแสดงปลายทาง (ส่งไปรอรับใน AquaLog)</label>
-              <select id="trf-to-tank" class="wp-select"></select>
+              <select id="trf-to-tank" aria-describedby="err-ab-trf-to" class="wp-select"></select>
+              <p id="err-ab-trf-to" class="hidden text-xs font-semibold text-rose-600 mt-1" role="alert"></p>
             </div>
             <div id="trf-dest-mode-tag" class="trf-dest-tag">
               <i data-lucide="arrow-right-circle" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
@@ -4170,27 +4311,30 @@ if (!window.WaghorSeniorUI) {
     </footer>
   </main>
 
-  <!-- MOBILE FLOATING PILL BOTTOM DOCK (6 TABS — Apple Botanical Glass) -->
-  <div class="md:hidden bot-dock-wrap no-print">
+  <!-- MOBILE FLOATING PILL BOTTOM DOCK (5 TABS — Direct Grid Children, Zero Overlap) -->
+  <div class="md:hidden wsu-bottom-dock-wrap no-print">
     <nav class="bot-dock wsu-bottom-dock" aria-label="เมนูนำทางมือถือ">
-      <div class="grid text-center gap-0.5" style="grid-template-columns: repeat(5, minmax(0, 1fr));">
-        <button data-tab="log" type="button" class="nav-btn active relative min-h-[44px] py-1.5 flex flex-col items-center justify-center gap-0.5 text-xs">
-          <i data-lucide="plus-circle" class="w-5 h-5" aria-hidden="true"></i><span>บันทึกงาน</span>
-        </button>
-        <button data-tab="transfers" type="button" class="nav-btn relative min-h-[44px] py-1.5 flex flex-col items-center justify-center gap-0.5 text-xs">
-          <i data-lucide="arrow-left-right" class="w-5 h-5" aria-hidden="true"></i><span>รอรับ-ส่งมอบ</span>
-          <span id="badge-transfers-mobile" class="hidden absolute top-0.5 right-1 px-1 text-[11.5px] rounded-full bg-amber-400 text-slate-950 font-bold">0</span>
-        </button>
-        <button data-tab="stock" type="button" class="nav-btn relative min-h-[44px] py-1.5 flex flex-col items-center justify-center gap-0.5 text-xs">
-          <i data-lucide="layers" class="w-5 h-5" aria-hidden="true"></i><span>สต็อกตู้</span>
-        </button>
-        <button data-tab="history" type="button" class="nav-btn relative min-h-[44px] py-1.5 flex flex-col items-center justify-center gap-0.5 text-xs">
-          <i data-lucide="clock" class="w-5 h-5" aria-hidden="true"></i><span>ประวัติ-แก้ไข</span>
-        </button>
-        <button data-tab="report" type="button" class="nav-btn relative min-h-[44px] py-1.5 flex flex-col items-center justify-center gap-0.5 text-xs">
-          <i data-lucide="file-text" class="w-5 h-5" aria-hidden="true"></i><span>รายงาน-ส่งออก</span>
-        </button>
-      </div>
+      <button data-tab="log" type="button" class="nav-btn wsu-bottom-btn active">
+        <i data-lucide="plus-circle" class="w-5 h-5" aria-hidden="true"></i>
+        <span class="wsu-nav-lbl">บันทึกงาน</span>
+      </button>
+      <button data-tab="transfers" type="button" class="nav-btn wsu-bottom-btn">
+        <i data-lucide="arrow-left-right" class="w-5 h-5" aria-hidden="true"></i>
+        <span class="wsu-nav-lbl">รอรับ-ส่งมอบ</span>
+        <span id="badge-transfers-mobile" class="hidden wsu-bottom-badge">0</span>
+      </button>
+      <button data-tab="stock" type="button" class="nav-btn wsu-bottom-btn">
+        <i data-lucide="layers" class="w-5 h-5" aria-hidden="true"></i>
+        <span class="wsu-nav-lbl">สต็อกตู้</span>
+      </button>
+      <button data-tab="history" type="button" class="nav-btn wsu-bottom-btn">
+        <i data-lucide="clock" class="w-5 h-5" aria-hidden="true"></i>
+        <span class="wsu-nav-lbl">ประวัติ-แก้ไข</span>
+      </button>
+      <button data-tab="report" type="button" class="nav-btn wsu-bottom-btn">
+        <i data-lucide="file-text" class="w-5 h-5" aria-hidden="true"></i>
+        <span class="wsu-nav-lbl">รายงาน-ส่งออก</span>
+      </button>
     </nav>
   </div>
 
@@ -5651,6 +5795,18 @@ if (!window.WaghorSeniorUI) {
       } else {
         warnEl.classList.add('hidden');
       }
+    }
+    const c1 = document.getElementById('ab-trf-conn-1');
+    const c2 = document.getElementById('ab-trf-conn-2');
+    const isOver = availQty !== null && qty > availQty;
+    const hasWarn = warnEl && !warnEl.classList.contains('hidden');
+    if (c1) {
+      c1.classList.toggle('is-warn', isOver);
+      c1.classList.toggle('is-ready', Boolean(fromTankId && spSel.value && !isOver));
+    }
+    if (c2) {
+      c2.classList.toggle('is-warn', isOver || hasWarn);
+      c2.classList.toggle('is-ready', Boolean(toTankId && !isOver && !hasWarn));
     }
   }
 
@@ -10674,20 +10830,20 @@ if (!window.WaghorSeniorUI) {
         });
       }
 
-      // 8. Tab 5: Movements Sub-Tab + 3 SVG Mortality Charts + Excel .xls / TSV / LINE Export
+      // 8. Tab 5: Movements Sub-Tab + 3 Dark-Mode-Safe SVG Mortality Charts + Excel .xls / TSV / LINE Export
       function buildSvgBarChart(title, items, colorHex) {
         if (!items.length) {
-          return '<div class="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-sm"><div class="font-heading font-bold text-sm text-slate-700 mb-2">' + title + '</div><div class="text-xs text-slate-400 py-4 text-center">ไม่มีข้อมูลในเดือนนี้</div></div>';
+          return '<div class="ab-chart-card"><div class="ab-chart-title">' + title + '</div><div class="text-xs py-4 text-center" style="color:var(--bot-muted);">ไม่มีข้อมูลในเดือนนี้</div></div>';
         }
         const maxVal = Math.max(1, ...items.map(x => x.value));
         const rows = items.slice(0, 6).map((item, i) => {
           const y = i * 32 + 6;
-          const barW = Math.max(8, Math.round((item.value / maxVal) * 180));
+          const barW = Math.max(8, Math.round((item.value / maxVal) * 176));
           const lbl = String(item.label).slice(0, 22).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-          return '<g transform="translate(0,' + y + ')"><text x="0" y="13" font-size="12" fill="#334155" font-weight="600">' + lbl + '</text><rect x="0" y="18" width="180" height="8" rx="4" fill="#E2E8F0"/><rect x="0" y="18" width="' + barW + '" height="8" rx="4" fill="' + colorHex + '"/><text x="235" y="15" text-anchor="end" font-size="12" font-weight="700" fill="' + colorHex + '">' + item.value + ' ตัว</text></g>';
+          return '<g transform="translate(0,' + y + ')"><text x="0" y="13" font-size="12" fill="var(--bot-text, #0D261E)" font-weight="600">' + lbl + '</text><rect x="0" y="18" width="176" height="8" rx="4" fill="var(--bot-surface-alt, #E2E8F0)"/><rect x="0" y="18" width="' + barW + '" height="8" rx="4" fill="' + colorHex + '"/><text x="238" y="15" text-anchor="end" font-size="12" font-weight="700" fill="' + colorHex + '">' + Number(item.value).toLocaleString('th-TH') + ' ตัว</text></g>';
         }).join('');
         const h = items.slice(0, 6).length * 32 + 10;
-        return '<div class="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-sm"><div class="font-heading font-bold text-sm text-slate-800 mb-2">' + title + '</div><svg viewBox="0 0 240 ' + h + '" class="w-full h-auto" role="img" aria-label="' + title + '">' + rows + '</svg></div>';
+        return '<div class="ab-chart-card"><div class="ab-chart-title">' + title + '</div><svg viewBox="0 0 240 ' + h + '" class="ab-chart-svg w-full h-auto" role="img" aria-label="' + title + '">' + rows + '</svg></div>';
       }
 
       function renderMortalityCharts() {
@@ -10799,19 +10955,99 @@ if (!window.WaghorSeniorUI) {
       const btnMovXls = document.getElementById('btn-mov-xls');
       if (btnMovXls) btnMovXls.addEventListener('click', exportFullExcelBundle);
 
-      const copyTableFrom = async (selector) => {
+      let abLiveSr = document.getElementById('wsu-sr-live');
+      if (!abLiveSr) {
+        abLiveSr = document.createElement('div');
+        abLiveSr.id = 'wsu-sr-live';
+        abLiveSr.setAttribute('aria-live', 'polite');
+        abLiveSr.className = 'sr-only';
+        document.body.appendChild(abLiveSr);
+      }
+      function flashAbCopyBtn(btn) {
+        if (!btn || btn.dataset.copyLock === '1') return;
+        btn.dataset.copyLock = '1';
+        const prevHtml = btn.innerHTML;
+        const prevW = btn.offsetWidth;
+        if (prevW > 0) btn.style.minWidth = prevW + 'px';
+        btn.classList.add('wsu-copy-done');
+        btn.innerHTML = '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>คัดลอกแล้ว!</span>';
+        abLiveSr.textContent = 'คัดลอกตารางไปยังคลิปบอร์ดแล้ว';
+        setTimeout(() => {
+          btn.classList.remove('wsu-copy-done');
+          btn.innerHTML = prevHtml;
+          btn.style.minWidth = '';
+          delete btn.dataset.copyLock;
+          if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+        }, 2000);
+      }
+      const copyTableFrom = async (selector, btn) => {
         const tbl = document.querySelector(selector);
         if (!tbl || !window.WaghorExport) return;
         const rows = [...tbl.querySelectorAll('tr')].map(tr => [...tr.querySelectorAll('th,td')].map(c => c.textContent.trim()));
         const ok = await window.WaghorExport.copyTsv(rows);
+        if (ok && btn) flashAbCopyBtn(btn);
         if (typeof showToast === 'function') showToast(ok ? 'คัดลอกตารางพร้อมวางใน Excel / Sheets แล้ว' : 'คัดลอกไม่สำเร็จ', !ok);
       };
       const btnAbTsv = document.getElementById('btn-ab-copy-tsv');
-      if (btnAbTsv) btnAbTsv.addEventListener('click', () => copyTableFrom('#memo-preview table'));
+      if (btnAbTsv) btnAbTsv.addEventListener('click', () => copyTableFrom('#memo-preview table', btnAbTsv));
       const btnMortTsv = document.getElementById('btn-mort-tsv');
-      if (btnMortTsv) btnMortTsv.addEventListener('click', () => copyTableFrom('#mort-summary-wrap table'));
+      if (btnMortTsv) btnMortTsv.addEventListener('click', () => copyTableFrom('#mort-summary-wrap table', btnMortTsv));
       const btnMovTsv = document.getElementById('btn-mov-tsv');
-      if (btnMovTsv) btnMovTsv.addEventListener('click', () => copyTableFrom('#rep-mov-table-wrap table'));
+      if (btnMovTsv) btnMovTsv.addEventListener('click', () => copyTableFrom('#rep-mov-table-wrap table', btnMovTsv));
+
+      // Micro-Interaction #5: Blur Inline Validation on AquaBreed Transfer Form
+      const abTrfQty = document.getElementById('trf-qty');
+      const abErrQty = document.getElementById('err-ab-trf-qty');
+      if (abTrfQty && abErrQty) {
+        const checkAbQty = (showEmpty) => {
+          const val = Number(abTrfQty.value);
+          const spSel = document.getElementById('trf-species');
+          const spTxt = spSel?.selectedOptions[0]?.textContent || '';
+          const m = spTxt.match(/คงเหลือ\s*([\d,]+)/);
+          const avail = m ? Number(m[1].replace(/,/g, '')) : null;
+          let msg = '';
+          if ((!abTrfQty.value && showEmpty) || !Number.isFinite(val) || val < 1) {
+            msg = 'กรุณาระบุจำนวนตั้งแต่ 1 ตัวขึ้นไป';
+          } else if (avail !== null && val > avail) {
+            msg = 'จำนวนเกินยอดคงเหลือในตู้ (มีอยู่ ' + avail.toLocaleString('th-TH') + ' ตัว)';
+          }
+          abErrQty.textContent = msg;
+          abErrQty.classList.toggle('hidden', !msg);
+          abTrfQty.classList.toggle('wsu-input-invalid', Boolean(msg));
+        };
+        abTrfQty.addEventListener('blur', () => checkAbQty(true));
+        abTrfQty.addEventListener('input', () => { if (abTrfQty.classList.contains('wsu-input-invalid')) checkAbQty(false); });
+      }
+      const abTrfTo = document.getElementById('trf-to-tank');
+      const abErrTo = document.getElementById('err-ab-trf-to');
+      if (abTrfTo && abErrTo) {
+        abTrfTo.addEventListener('blur', () => {
+          const missing = !abTrfTo.value;
+          abErrTo.textContent = missing ? 'กรุณาเลือกตู้ปลายทาง' : '';
+          abErrTo.classList.toggle('hidden', !missing);
+          abTrfTo.classList.toggle('wsu-input-invalid', missing);
+        });
+        abTrfTo.addEventListener('change', () => {
+          if (abTrfTo.value) {
+            abErrTo.classList.add('hidden');
+            abTrfTo.classList.remove('wsu-input-invalid');
+          }
+        });
+      }
+
+      // Sync active/aria-pressed state on Wanpen quick chips
+      document.addEventListener('click', (e) => {
+        const chip = e.target.closest('.wp-quick-chip');
+        if (!chip) return;
+        const parent = chip.parentElement;
+        if (parent) {
+          parent.querySelectorAll('.wp-quick-chip').forEach(c => {
+            const isSelf = c === chip;
+            c.classList.toggle('is-active', isSelf);
+            c.setAttribute('aria-pressed', isSelf ? 'true' : 'false');
+          });
+        }
+      });
 
       const btnMovCsv = document.getElementById('btn-mov-csv');
       if (btnMovCsv) btnMovCsv.addEventListener('click', () => {
