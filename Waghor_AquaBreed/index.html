@@ -3943,7 +3943,15 @@
     `).join('');
   }
 
-  function parseLotsTagFromNote(note) {
+  function parseLotsTagFromNote(note, lotsJson) {
+    if (Array.isArray(lotsJson) && lotsJson.length) return lotsJson;
+    const jsonRaw = String(lotsJson || '').trim();
+    if (jsonRaw) {
+      try {
+        const arr = JSON.parse(jsonRaw);
+        if (Array.isArray(arr)) return arr;
+      } catch (_) {}
+    }
     const raw = String(note || '');
     const m = raw.match(/\|\s*LOTS:(\[[\s\S]*?\])(?:\s*\||$)/);
     if (!m) return [];
@@ -3988,7 +3996,7 @@
 
     const breakdown = (Array.isArray(d && d._carried) && d._carried.length > 0)
       ? d._carried
-      : parseLotsTagFromNote(d && d.note);
+      : parseLotsTagFromNote(d && d.note, d && d.lots_json);
     if (breakdown.length > 0) {
       breakdown.forEach(b => {
         const liveLot = b && b.lot_id ? lotsById.get(b.lot_id) : null;
@@ -3996,8 +4004,9 @@
       });
     }
 
-    if (sources.length === 0 && d && d.lot_ids) {
-      String(d.lot_ids).split(',').map(s => s.trim()).filter(Boolean).forEach(id => {
+    const rawLotIds = (d && (d.lot_ids || d.lot_id)) || '';
+    if (sources.length === 0 && rawLotIds) {
+      String(rawLotIds).split(',').map(s => s.trim()).filter(Boolean).forEach(id => {
         const liveLot = lotsById.get(id);
         if (liveLot) addSource(liveLot.source_type);
       });
@@ -4065,7 +4074,7 @@
     (state.mortality || []).forEach(m => {
       const mYm = String(m.death_date || '').slice(0, 7);
       if (!mYm || mYm <= ym) return;
-      const carried = parseLotsTagFromNote(m.note);
+      const carried = parseLotsTagFromNote(m.note, m.lots_json);
       if (carried.length) {
         carried.forEach(b => addBackToLot(b.lot_id, Number(b.qty_deducted || 0)));
       } else if (m.lot_id) {
@@ -4094,7 +4103,7 @@
           created.forEach(id => subtractFromLot(id, qty));
         }
       } else if (m.direction === 'OUT' || m.direction === 'EXPORT_DISPLAY') {
-        const carried = parseLotsTagFromNote(m.note);
+        const carried = parseLotsTagFromNote(m.note, m.lots_json);
         if (carried.length) {
           carried.forEach(b => addBackToLot(b.lot_id, Number(b.qty_deducted || 0)));
         } else {
@@ -4102,7 +4111,7 @@
           if (fb) addBackToLot(fb.lot_id, qty);
         }
       } else if (m.direction === 'PROMOTE') {
-        const carried = parseLotsTagFromNote(m.note);
+        const carried = parseLotsTagFromNote(m.note, m.lots_json);
         if (carried.length) {
           carried.forEach(b => addBackToLot(b.lot_id, Number(b.qty_deducted || 0)));
         } else {
@@ -4112,7 +4121,7 @@
         const created = parseCreatedLotsFromNote(m.note);
         created.forEach(id => remByLot.set(id, 0));
       } else if (m.direction === 'TRANSFER') {
-        const carried = parseLotsTagFromNote(m.note);
+        const carried = parseLotsTagFromNote(m.note, m.lots_json);
         if (carried.length) {
           carried.forEach(b => addBackToLot(b.lot_id, Number(b.qty_deducted || 0)));
         } else {
