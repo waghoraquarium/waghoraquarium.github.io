@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="th" data-waghor-app="aquabreed">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
@@ -17,6 +17,9 @@
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
   <link rel="stylesheet" href="../shared/auth/waghor_auth.css?v=20261216b" />
   <script src="../shared/auth/waghor_auth.js?v=20261216b"></script>
+  <link rel="stylesheet" href="../shared/ui/waghor_senior_ui.css?v=20261218u" />
+  <script src="../shared/ui/waghor_senior_ui.js?v=20261218u"></script>
+  <script src="../shared/export/waghor_export.js?v=20261218u"></script>
   <link rel="stylesheet" href="../shared/splash/waghor_splash.css?v=20261216b" />
   <script src="../shared/splash/waghor_splash.js?v=20261216b"></script>
   <style>
@@ -2003,6 +2006,7 @@
       </div>
 
       <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+        <div id="wsu-font-controls" class="shrink-0"></div>
         <button id="btn-theme-toggle" type="button" aria-label="สลับโหมดสว่างและโหมดมืด" aria-pressed="false" title="สลับโหมดสว่าง / มืด" class="tap-target p-2 rounded-2xl flex items-center justify-center transition" style="background: var(--bot-surface-alt); color: var(--bot-text); border: 1px solid var(--bot-border);">
           <span id="theme-icon-sun" class="hidden flex items-center"><i data-lucide="sun" class="w-4 h-4" aria-hidden="true"></i></span>
           <span id="theme-icon-moon" class="flex items-center"><i data-lucide="moon" class="w-4 h-4" aria-hidden="true"></i></span>
@@ -2020,7 +2024,7 @@
         <div id="header-legacy-user-pill" class="flex items-center gap-1 sm:gap-1.5 pl-2 pr-1 py-1 rounded-2xl text-xs font-semibold" style="background: var(--bot-badge-bg); color: var(--bot-badge-fg); border: 1px solid var(--bot-border);">
           <i data-lucide="user-check" class="w-4 h-4 shrink-0 hidden sm:inline" aria-hidden="true"></i>
           <span id="header-staff-name" class="max-w-[54px] sm:max-w-[90px] truncate">-</span>
-          <span id="header-role-badge" class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-amber-400 text-slate-950 hidden sm:inline-block" data-admin-badge="1">ADMIN</span>
+          <span id="header-role-badge" class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-amber-400 text-slate-950 hidden sm:inline-block" data-admin-badge="1">ผู้ดูแลระบบ</span>
           <button id="btn-logout" type="button" aria-label="ออกจากระบบหรือเปลี่ยนผู้ใช้" title="ออกจากระบบ / เปลี่ยนผู้ใช้" class="min-h-[44px] sm:min-h-[38px] px-2.5 py-1 rounded-xl text-[11px] font-bold transition" style="background: var(--bot-accent); color: var(--bot-accent-fg);">ออก</button>
         </div>
       </div>
@@ -2031,20 +2035,20 @@
     <nav class="hidden md:block bot-desktop-nav" aria-label="เมนูหลัก">
       <div class="max-w-6xl mx-auto px-4 flex items-center gap-1" id="desktop-nav" role="tablist">
         <button data-tab="log" type="button" role="tab" aria-selected="true" class="nav-tab-desktop active-tab px-4 py-2.5 text-sm font-semibold flex items-center gap-1.5">
-          <i data-lucide="plus-circle" class="w-4 h-4" aria-hidden="true"></i> บันทึกด่วน
+          <i data-lucide="plus-circle" class="w-4 h-4" aria-hidden="true"></i> บันทึกงาน
         </button>
         <button data-tab="transfers" type="button" role="tab" aria-selected="false" class="nav-tab-desktop px-4 py-2.5 text-sm font-semibold flex items-center gap-1.5">
-          <i data-lucide="arrow-left-right" class="w-4 h-4" aria-hidden="true"></i> รอรับเข้า / AquaLog
+          <i data-lucide="arrow-left-right" class="w-4 h-4" aria-hidden="true"></i> รอรับ-ส่งมอบ
           <span id="badge-transfers-desktop" class="hidden px-1.5 py-0.5 text-[11px] rounded-full bg-amber-500 text-slate-950 font-bold">0</span>
         </button>
         <button data-tab="stock" type="button" role="tab" aria-selected="false" class="nav-tab-desktop px-4 py-2.5 text-sm font-semibold flex items-center gap-1.5">
-          <i data-lucide="layers" class="w-4 h-4" aria-hidden="true"></i> สต็อกตู้ &amp; ล็อต
+          <i data-lucide="layers" class="w-4 h-4" aria-hidden="true"></i> สต็อกตู้
         </button>
         <button data-tab="history" type="button" role="tab" aria-selected="false" class="nav-tab-desktop px-4 py-2.5 text-sm font-semibold flex items-center gap-1.5">
-          <i data-lucide="clock" class="w-4 h-4" aria-hidden="true"></i> ประวัติรายวัน
+          <i data-lucide="clock" class="w-4 h-4" aria-hidden="true"></i> ประวัติ-แก้ไข
         </button>
         <button data-tab="report" type="button" role="tab" aria-selected="false" class="nav-tab-desktop px-4 py-2.5 text-sm font-semibold flex items-center gap-1.5">
-          <i data-lucide="file-text" class="w-4 h-4" aria-hidden="true"></i> รายงาน &amp; สรุปการตาย
+          <i data-lucide="file-text" class="w-4 h-4" aria-hidden="true"></i> รายงาน-ส่งออก
         </button>
       </div>
     </nav>
@@ -2090,7 +2094,7 @@
       <div class="rounded-[20px] p-3.5 sm:p-4 flex flex-col justify-between" style="background: var(--bot-surface); border: 1px solid var(--bot-border); box-shadow: var(--bot-shadow);">
         <div class="flex items-center justify-between gap-1">
           <span class="text-xs font-semibold" style="color: var(--bot-muted);">พร้อมจัดแสดง</span>
-          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full" style="background: var(--bot-badge-bg); color: var(--bot-badge-fg);">READY</span>
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full" style="background: var(--bot-badge-bg); color: var(--bot-badge-fg);">พร้อมแสดง</span>
         </div>
         <div id="kpi-ready" class="font-heading font-bold text-2xl sm:text-3xl mt-1 text-emerald-600">0</div>
       </div>
@@ -2145,21 +2149,24 @@
         <div class="flex flex-wrap items-center gap-1.5">
           <div class="flex items-center gap-1.5" id="shared-be-date"></div>
           <button type="button" id="btn-shared-date-today" class="hidden px-2.5 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 border border-teal-300 text-teal-800 text-xs font-bold whitespace-nowrap">กลับเป็นวันนี้</button>
+          <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-emerald-200 bg-emerald-50/70 text-emerald-900 text-xs font-bold cursor-pointer min-h-[44px]" title="คงค่าตู้และวันที่เดิมไว้หลังบันทึกเสร็จ"><input id="ab-continuous-mode" type="checkbox" class="w-4 h-4 accent-emerald-700" checked /> บันทึกต่อเนื่อง</label>
         </div>
       </div>
 
       <!-- MODE 1: RECORD DEATH -->
       <form id="form-death" class="log-form bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-4">
         <h2 class="font-heading font-bold text-base text-rose-700 flex items-center gap-2">
-          <i data-lucide="alert-circle" class="w-5 h-5" aria-hidden="true"></i> บันทึกซากสัตว์น้ำ (ตัดสต็อกแบบ FIFO)
+          <i data-lucide="alert-circle" class="w-5 h-5" aria-hidden="true"></i> บันทึกซากสัตว์น้ำ (ตัดตามล็อตเก่าก่อนอัตโนมัติ)
         </h2>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
           <div>
             <label for="death-tank" class="block text-sm font-semibold text-slate-700 mb-1">เลือกตู้/บ่อเพาะเลี้ยง</label>
+            <div id="ab-death-tank-cards" class="flex flex-wrap gap-1.5 mb-2"></div>
             <select id="death-tank" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 bg-white"></select>
           </div>
           <div>
             <label for="death-species" class="block text-sm font-semibold text-slate-700 mb-1">ชนิดสัตว์น้ำและช่วงวัย (เฉพาะที่มีในตู้)</label>
+            <div id="ab-death-species-chips" class="flex flex-wrap gap-1.5 mb-2"></div>
             <select id="death-species" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 bg-white"></select>
           </div>
         </div>
@@ -2193,6 +2200,7 @@
             <button type="button" class="sym-chip chip-btn text-xs">โดนกัด/บาดแผล</button>
             <button type="button" class="sym-chip chip-btn text-xs">กระโดดออกนอกบ่อ</button>
             <button type="button" class="sym-chip chip-btn text-xs">ติดเชื้อ/จุดขาว</button>
+            <button type="button" class="sym-chip chip-btn text-xs" data-auto-no-carcass="1">ถูกกิน</button>
           </div>
           <input id="death-symptoms" type="text" placeholder="ระบุอาการเพิ่มเติม..." class="w-full rounded-xl border border-slate-300 px-3 py-2.5" />
         </div>
@@ -2218,6 +2226,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
           <div>
             <label for="move-tank" class="block text-sm font-semibold text-slate-700 mb-1">ตู้/บ่อเพาะเลี้ยง</label>
+            <div id="ab-move-tank-cards" class="flex flex-wrap gap-1.5 mb-2"></div>
             <select id="move-tank" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 bg-white"></select>
           </div>
           <div>
@@ -3058,9 +3067,12 @@
           <button type="button" data-hmode="move" class="hist-mode chip-btn">รับเข้า / ย้าย / ส่งออก</button>
           <button type="button" data-hmode="feed" class="hist-mode chip-btn">อาร์ทีเมีย</button>
           <button type="button" data-hmode="plankton" class="hist-mode chip-btn">แพลงก์ตอนแลป</button>
-          <button type="button" data-hmode="algae" class="hist-mode chip-btn">สาหร่าย Mass</button>
+          <button type="button" data-hmode="algae" class="hist-mode chip-btn">สาหร่ายภาคสนาม</button>
         </div>
-        <select id="hist-month" aria-label="เลือกเดือนประวัติรายวัน" class="rounded-xl border border-slate-300 px-3 py-2 bg-white"></select>
+        <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+          <input id="hist-search" type="search" aria-label="ค้นหาประวัติ" placeholder="ค้นหาชนิดสัตว์น้ำ ตู้ หรืออาการ..." class="flex-1 sm:w-56 rounded-xl border border-slate-300 px-3 py-2 bg-white min-h-[44px]" />
+          <select id="hist-month" aria-label="เลือกเดือนประวัติรายวัน" class="rounded-xl border border-slate-300 px-3 py-2 bg-white min-h-[44px]"></select>
+        </div>
       </div>
       <div id="history-list" class="space-y-2.5"></div>
     </section>
@@ -3070,6 +3082,7 @@
       <div class="flex flex-wrap gap-2 no-print" role="tablist" aria-label="เลือกประเภทรายงาน">
         <button type="button" data-rmode="memo" class="report-sub-btn chip-btn active">บันทึกข้อความสรุปรายงาน (A4 แนวตั้ง)</button>
         <button type="button" data-rmode="mortality" class="report-sub-btn chip-btn">สรุปการตาย / ซากสัตว์น้ำ (A4 แนวนอน)</button>
+        <button type="button" data-rmode="movements" class="report-sub-btn chip-btn">ตารางรับเข้า-ย้าย-ออก (A4 แนวนอน)</button>
         <button type="button" data-rmode="plankton" class="report-sub-btn chip-btn">รายงานแพลงก์ตอนในแลป (กนิษฐา)</button>
         <button type="button" data-rmode="techin" class="report-sub-btn chip-btn">รายงานปลาน้ำจืดและภาคสนาม (เตชินท์)</button>
         <button type="button" data-rmode="nattaphon" class="report-sub-btn chip-btn">รายงานฉลามกบและอาร์ทีเมีย (ณัฐพล)</button>
@@ -3085,6 +3098,15 @@
           <div class="flex flex-wrap gap-2">
             <button id="btn-export-docx" type="button" class="tap-target px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-heading font-bold flex items-center gap-1.5 shadow-sm">
               <i data-lucide="file-down" class="w-4 h-4" aria-hidden="true"></i> ส่งออก Word (.docx) A4 แนวตั้ง
+            </button>
+            <button id="btn-ab-export-xls" type="button" class="tap-target px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold flex items-center gap-1.5 shadow-sm">
+              <i data-lucide="file-spreadsheet" class="w-4 h-4" aria-hidden="true"></i> ส่งออก Excel (.xls ครบชุด)
+            </button>
+            <button id="btn-ab-copy-tsv" type="button" class="tap-target px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-sm font-bold flex items-center gap-1.5">
+              <i data-lucide="table" class="w-4 h-4" aria-hidden="true"></i> คัดลอกตาราง
+            </button>
+            <button id="btn-ab-share-line" type="button" class="tap-target px-3.5 py-2 rounded-xl bg-[#06C755] hover:bg-[#05b34c] text-white text-sm font-bold flex items-center gap-1.5 shadow-sm">
+              <i data-lucide="send" class="w-4 h-4" aria-hidden="true"></i> แชร์สรุป LINE
             </button>
             <button id="btn-copy-memo" type="button" class="tap-target px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-sm font-bold flex items-center gap-1.5">
               <i data-lucide="copy" class="w-4 h-4" aria-hidden="true"></i> คัดลอก
@@ -3131,6 +3153,12 @@
             <button id="btn-mort-docx" type="button" class="tap-target px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-heading font-bold flex items-center gap-1.5 shadow-sm">
               <i data-lucide="file-down" class="w-4 h-4" aria-hidden="true"></i> ส่งออก Word (.docx) A4 แนวนอน
             </button>
+            <button id="btn-mort-xls" type="button" class="tap-target px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold flex items-center gap-1.5 shadow-sm">
+              <i data-lucide="file-spreadsheet" class="w-4 h-4" aria-hidden="true"></i> ส่งออก Excel (.xls)
+            </button>
+            <button id="btn-mort-tsv" type="button" class="tap-target px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-sm font-bold flex items-center gap-1.5">
+              <i data-lucide="copy" class="w-4 h-4" aria-hidden="true"></i> คัดลอกตาราง
+            </button>
             <button id="btn-mort-csv" type="button" class="tap-target px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-sm font-bold flex items-center gap-1.5">
               <i data-lucide="table" class="w-4 h-4" aria-hidden="true"></i> ส่งออก CSV
             </button>
@@ -3139,7 +3167,32 @@
             </button>
           </div>
         </div>
+        <div id="ab-mort-charts-wrap" class="grid grid-cols-1 lg:grid-cols-3 gap-3 no-print"></div>
         <div id="mort-summary-wrap" class="memo-paper shadow-sm overflow-x-auto" style="max-width: 100%;"></div>
+      </div>
+
+      <div id="report-movements-wrap" class="hidden space-y-4">
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex flex-wrap items-center justify-between gap-3 no-print">
+          <div class="flex flex-wrap items-center gap-2">
+            <label for="rep-mov-month" class="text-sm font-semibold text-slate-700">เดือนรายงาน:</label>
+            <select id="rep-mov-month" class="rounded-xl border border-slate-300 px-3 py-2 bg-white min-h-[44px]"></select>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="btn-mov-xls" type="button" class="tap-target px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold flex items-center gap-1.5 shadow-sm">
+              <i data-lucide="file-spreadsheet" class="w-4 h-4" aria-hidden="true"></i> ส่งออก Excel (.xls)
+            </button>
+            <button id="btn-mov-tsv" type="button" class="tap-target px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-sm font-bold flex items-center gap-1.5">
+              <i data-lucide="copy" class="w-4 h-4" aria-hidden="true"></i> คัดลอกตาราง
+            </button>
+            <button id="btn-mov-csv" type="button" class="tap-target px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-sm font-bold flex items-center gap-1.5">
+              <i data-lucide="table" class="w-4 h-4" aria-hidden="true"></i> ส่งออก CSV
+            </button>
+            <button id="btn-mov-print" type="button" class="tap-target px-3.5 py-2 rounded-xl bg-[#0B1F3A] text-white text-sm font-bold flex items-center gap-1.5">
+              <i data-lucide="printer" class="w-4 h-4" aria-hidden="true"></i> พิมพ์ / PDF (A4 แนวนอน)
+            </button>
+          </div>
+        </div>
+        <div id="rep-mov-table-wrap" class="memo-paper shadow-sm overflow-x-auto" style="max-width: 100%;"></div>
       </div>
 
       <div id="report-plankton-wrap" class="hidden space-y-4">
@@ -3205,23 +3258,23 @@
 
   <!-- MOBILE FLOATING PILL BOTTOM DOCK (6 TABS — Apple Botanical Glass) -->
   <div class="md:hidden bot-dock-wrap no-print">
-    <nav class="bot-dock" aria-label="เมนูนำทางมือถือ">
+    <nav class="bot-dock wsu-bottom-dock" aria-label="เมนูนำทางมือถือ">
       <div class="grid text-center gap-0.5" style="grid-template-columns: repeat(5, minmax(0, 1fr));">
         <button data-tab="log" type="button" class="nav-btn active relative min-h-[44px] py-1.5 flex flex-col items-center justify-center gap-0.5 text-xs">
-          <i data-lucide="plus-circle" class="w-4 h-4" aria-hidden="true"></i><span>บันทึก</span>
+          <i data-lucide="plus-circle" class="w-5 h-5" aria-hidden="true"></i><span>บันทึกงาน</span>
         </button>
         <button data-tab="transfers" type="button" class="nav-btn relative min-h-[44px] py-1.5 flex flex-col items-center justify-center gap-0.5 text-xs">
-          <i data-lucide="arrow-left-right" class="w-4 h-4" aria-hidden="true"></i><span>รอรับ</span>
+          <i data-lucide="arrow-left-right" class="w-5 h-5" aria-hidden="true"></i><span>รอรับ-ส่งมอบ</span>
           <span id="badge-transfers-mobile" class="hidden absolute top-0.5 right-1 px-1 text-[11.5px] rounded-full bg-amber-400 text-slate-950 font-bold">0</span>
         </button>
         <button data-tab="stock" type="button" class="nav-btn relative min-h-[44px] py-1.5 flex flex-col items-center justify-center gap-0.5 text-xs">
-          <i data-lucide="layers" class="w-4 h-4" aria-hidden="true"></i><span>สต็อก</span>
+          <i data-lucide="layers" class="w-5 h-5" aria-hidden="true"></i><span>สต็อกตู้</span>
         </button>
         <button data-tab="history" type="button" class="nav-btn relative min-h-[44px] py-1.5 flex flex-col items-center justify-center gap-0.5 text-xs">
-          <i data-lucide="clock" class="w-4 h-4" aria-hidden="true"></i><span>ประวัติ</span>
+          <i data-lucide="clock" class="w-5 h-5" aria-hidden="true"></i><span>ประวัติ-แก้ไข</span>
         </button>
         <button data-tab="report" type="button" class="nav-btn relative min-h-[44px] py-1.5 flex flex-col items-center justify-center gap-0.5 text-xs">
-          <i data-lucide="file-text" class="w-4 h-4" aria-hidden="true"></i><span>รายงาน</span>
+          <i data-lucide="file-text" class="w-5 h-5" aria-hidden="true"></i><span>รายงาน-ส่งออก</span>
         </button>
       </div>
     </nav>
@@ -3461,7 +3514,7 @@
     nattaphon: ['feed', 'death', 'move', 'transfer', 'plankton-issue'],
     kanittha: ['plankton-daily', 'plankton-issue'],
     shared: ['shared-tank'],
-    all: ['death', 'move', 'transfer', 'promote', 'wanpen-breeding', 'feed', 'nattaphon-report', 'mass-algae', 'techin-report', 'plankton-daily', 'plankton-issue', 'plankton-report']
+    all: ['death', 'move', 'transfer', 'promote', 'wanpen-breeding', 'feed', 'mass-algae', 'plankton-daily', 'plankton-issue']
   };
 
   const SCOPE_NAMES = {
@@ -3700,6 +3753,7 @@
 
   function canEditLotPrice() {
     if (!currentUser) return false;
+    if (currentUser.isAdmin) return true;
     const staffId = String(currentUser.staffId || currentUser.staff_id || '').trim().toUpperCase();
     return staffId === 'STF010';
   }
@@ -4555,7 +4609,7 @@
     const tankId = document.getElementById('death-tank').value;
     const val = document.getElementById('death-species').value;
     const qty = Number(document.getElementById('death-qty').value || 0);
-    if (!val || qty < 1) { box.textContent = 'เลือกตู้และชนิดสัตว์น้ำเพื่อดูตัวอย่างการตัดล็อต FIFO'; return; }
+    if (!val || qty < 1) { box.textContent = 'เลือกตู้และชนิดสัตว์น้ำเพื่อดูตัวอย่างการตัดตามล็อตเก่าก่อนอัตโนมัติ'; return; }
     const [spId, stage] = val.split('||');
     const lots = state.lots
       .filter(l => l.tank_id === tankId && l.species_id === spId && l.life_stage === stage && Number(l.qty_remaining) > 0)
@@ -6128,6 +6182,8 @@
                     : `<span class="px-2 py-1 rounded-lg text-[10px] font-bold border ${l.ready_for_display ? 'bg-emerald-50 border-emerald-200 text-emerald-700' : 'bg-slate-50 border-slate-200 text-slate-400'}">
                         ${l.ready_for_display ? '✓ พร้อมจัดแสดง' : 'อนุบาล'}
                       </span>`}
+                  <button type="button" data-sc-tank="${esc(l.tank_id)}" data-sc-species="${esc(l.species_id)}" data-sc-name="${esc(l.species_name_snapshot)}" class="btn-ab-stock-card px-2 py-1.5 rounded-lg text-xs font-bold border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-800 whitespace-nowrap" title="ดูบัตรประวัติสัตว์น้ำ">บัตรประวัติ</button>
+                  ${editable && Number(l.qty_remaining) > 1 ? `<button type="button" data-split-lot="${esc(l.lot_id)}" data-split-qty="${Number(l.qty_remaining)}" data-split-name="${esc(l.species_name_snapshot)}" class="btn-ab-split-lot px-2 py-1.5 rounded-lg text-xs font-bold border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 whitespace-nowrap" title="แยกล็อตสัตว์น้ำ">แยกล็อต</button>` : ''}
                   <span class="font-heading font-bold text-sm text-[#0B1F3A] w-10 text-right">${fmtNum(l.qty_remaining)}</span>
                 </div>
               </div>
@@ -6142,8 +6198,10 @@
   function renderHistory() {
     const wrap = document.getElementById('history-list');
     const ym = document.getElementById('hist-month').value;
+    const hq = (document.getElementById('hist-search')?.value || '').trim().toLowerCase();
+    const matchQ = (...parts) => !hq || parts.join(' ').toLowerCase().includes(hq);
     if (histMode === 'death') {
-      const list = state.mortality.filter(m => !ym || (m.death_date && m.death_date.startsWith(ym))).slice().reverse();
+      const list = state.mortality.filter(m => (!ym || (m.death_date && m.death_date.startsWith(ym))) && matchQ(m.species_name_snapshot, tankName(m.tank_id), m.symptoms, m.note, m.carcass_handling)).slice().reverse();
       wrap.innerHTML = list.length ? list.map(d => {
         const tk = state.tanks.find(t => t.tank_id === d.tank_id);
         const canCancel = canWriteTank(tk);
@@ -6162,14 +6220,20 @@
         </div>`;
       }).join('') : '<div class="text-center py-8 text-slate-400 text-sm">ไม่มีประวัติการตายในเดือนนี้</div>';
     } else if (histMode === 'move') {
-      const list = state.movements.filter(m => !ym || (m.move_date && m.move_date.startsWith(ym))).slice().reverse();
-      wrap.innerHTML = list.length ? list.map(m => `
+      const list = state.movements.filter(m => (!ym || (m.move_date && m.move_date.startsWith(ym))) && matchQ(m.species_name_snapshot, m.category, tankName(m.from_tank_id), tankName(m.to_tank_id), m.note)).slice().reverse();
+      wrap.innerHTML = list.length ? list.map(m => {
+        const statusTh = (window.WaghorSeniorUI ? window.WaghorSeniorUI.translateBadge(m.transfer_status) : m.transfer_status);
+        const tkCheck = state.tanks.find(t => t.tank_id === (m.from_tank_id || m.to_tank_id));
+        const canCancelMove = m.transfer_status !== 'CANCELLED' && (currentUser && currentUser.isAdmin || canWriteTank(tkCheck));
+        return `
         <div class="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-sm flex items-center justify-between gap-2 text-xs">
           <div>
             <div class="font-bold text-sm text-teal-800">[${esc(m.category)}] ${esc(m.species_name_snapshot)} (${esc(m.life_stage)}): ${fmtNum(m.qty)} ตัว</div>
-            <div class="text-slate-600 mt-0.5">${fmtThaiDate(m.move_date)} • ${m.from_tank_id ? esc(tankName(m.from_tank_id)) + ' → ' : ''}${m.to_tank_id ? esc(tankName(m.to_tank_id)) : 'นอกระบบ'} • ${esc(m.transfer_status)}</div>
+            <div class="text-slate-600 mt-0.5">${fmtThaiDate(m.move_date)} • ${m.from_tank_id ? esc(tankName(m.from_tank_id)) + ' → ' : ''}${m.to_tank_id ? esc(tankName(m.to_tank_id)) : 'นอกระบบ'} • <span class="font-semibold text-emerald-700">${esc(statusTh)}</span></div>
           </div>
-        </div>`).join('') : '<div class="text-center py-8 text-slate-400 text-sm">ไม่มีประวัติการรับเข้า-ย้ายออกในเดือนนี้</div>';
+          ${canCancelMove ? `<button type="button" data-cancel-move="${esc(m.move_id)}" class="btn-cancel-move px-2.5 py-1.5 rounded-lg border border-rose-200 text-rose-600 font-bold shrink-0">ยกเลิกคืนสต็อก</button>` : ''}
+        </div>`;
+      }).join('') : '<div class="text-center py-8 text-slate-400 text-sm">ไม่มีประวัติการรับเข้า-ย้ายออกในเดือนนี้</div>';
     } else if (histMode === 'feed') {
       const list = state.live_feed.filter(f => !ym || (f.log_date && f.log_date.startsWith(ym))).slice().reverse();
       const canDel = canWriteScope('nattaphon');
@@ -9337,6 +9401,548 @@
       });
     })();
   </script>
+
+  <!-- STOCK CARD MODAL (บัตรประวัติสัตว์น้ำ) -->
+  <div id="modal-ab-stock-card" role="dialog" aria-modal="true" aria-label="บัตรประวัติสัตว์น้ำ" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-end sm:items-center justify-center p-3 no-print">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-5 space-y-4 shadow-xl">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <div>
+          <h3 id="ab-sc-title" class="font-heading font-bold text-base text-[#0B1F3A]">บัตรประวัติสัตว์น้ำ</h3>
+          <div id="ab-sc-subtitle" class="text-xs text-slate-500 mt-0.5"></div>
+        </div>
+        <button id="btn-close-ab-sc" type="button" aria-label="ปิดบัตรประวัติสัตว์น้ำ" class="tap-target p-2 rounded-xl hover:bg-slate-100">✕</button>
+      </div>
+      <div id="ab-sc-body" class="space-y-2 text-sm"></div>
+    </div>
+  </div>
+
+  <!-- SENIOR-FRIENDLY 40+ UNIFICATION ENHANCEMENT SCRIPT -->
+  <script>
+  (function () {
+    'use strict';
+    if (window.__WAGHOR_AB_UNIFIED__) return;
+    window.__WAGHOR_AB_UNIFIED__ = true;
+
+    function initUnifiedAquaBreed() {
+      if (window.WaghorSeniorUI) {
+        window.WaghorSeniorUI.init({ app: 'aquabreed' });
+      }
+
+      // Sync theme button with WaghorSeniorUI
+      const themeBtn = document.getElementById('btn-theme-toggle');
+      if (themeBtn && window.WaghorSeniorUI && !themeBtn.dataset.wsuThemeSynced) {
+        themeBtn.dataset.wsuThemeSynced = '1';
+        themeBtn.addEventListener('click', () => {
+          setTimeout(() => {
+            const cur = document.documentElement.getAttribute('data-theme') || 'light';
+            window.WaghorSeniorUI.setTheme(cur);
+          }, 30);
+        });
+      }
+
+      // 1. Reparent individual report metadata & photo upload boxes from Tab 1 into Tab 5
+      const reparentPairs = [
+        { from: '#form-plankton-report > div:first-child', to: '#report-plankton-wrap', before: '#report-plankton-preview' },
+        { from: '#form-techin-report > div:first-child', to: '#report-techin-wrap', before: '#report-techin-preview' },
+        { from: '#form-nattaphon-report > div:first-child', to: '#report-nattaphon-wrap', before: '#report-nat-preview' }
+      ];
+      reparentPairs.forEach((pair) => {
+        const srcBox = document.querySelector(pair.from);
+        const destWrap = document.querySelector(pair.to);
+        const refNode = document.querySelector(pair.before);
+        if (srcBox && destWrap && refNode && !srcBox.dataset.reparented) {
+          // Hide duplicate top month/export row inside srcBox while keeping signer/meta/photo inputs
+          const firstRow = srcBox.firstElementChild;
+          if (firstRow && firstRow.querySelector('select')) {
+            firstRow.classList.add('hidden');
+          }
+          srcBox.dataset.reparented = '1';
+          destWrap.insertBefore(srcBox, refNode);
+        }
+      });
+
+      // 2. IndexedDB Photo Persistence for report photos
+      if (window.WaghorSeniorUI && typeof window.WaghorSeniorUI.createPhotoStore === 'function') {
+        const photoStore = window.WaghorSeniorUI.createPhotoStore('aquabreed_report_photos_v1');
+        const restorePhotos = async () => {
+          try {
+            const savedPlk = await photoStore.get('plkPhotos');
+            if (Array.isArray(savedPlk) && savedPlk.length && typeof plkPhotos !== 'undefined' && !plkPhotos.length) {
+              savedPlk.forEach(p => plkPhotos.push(p));
+              if (typeof renderPlkPhotoList === 'function') renderPlkPhotoList();
+            }
+            const savedRot = await photoStore.get('techinRotPhotos');
+            if (Array.isArray(savedRot) && savedRot.length && typeof techinRotPhotos !== 'undefined' && !techinRotPhotos.length) {
+              savedRot.forEach(p => techinRotPhotos.push(p));
+              if (typeof renderTechinPhotoLists === 'function') renderTechinPhotoLists();
+            }
+            const savedTet = await photoStore.get('techinTetPhotos');
+            if (Array.isArray(savedTet) && savedTet.length && typeof techinTetPhotos !== 'undefined' && !techinTetPhotos.length) {
+              savedTet.forEach(p => techinTetPhotos.push(p));
+              if (typeof renderTechinPhotoLists === 'function') renderTechinPhotoLists();
+            }
+            const savedNat = await photoStore.get('natPhotos');
+            if (Array.isArray(savedNat) && savedNat.length && typeof natPhotos !== 'undefined' && !natPhotos.length) {
+              savedNat.forEach(p => natPhotos.push(p));
+              if (typeof renderNatPhotoList === 'function') renderNatPhotoList();
+            }
+          } catch (err) {
+            console.warn('IndexedDB photo restore skipped:', err);
+          }
+        };
+        restorePhotos();
+
+        const persistSoon = () => {
+          setTimeout(() => {
+            try {
+              if (typeof plkPhotos !== 'undefined') photoStore.set('plkPhotos', plkPhotos);
+              if (typeof techinRotPhotos !== 'undefined') photoStore.set('techinRotPhotos', techinRotPhotos);
+              if (typeof techinTetPhotos !== 'undefined') photoStore.set('techinTetPhotos', techinTetPhotos);
+              if (typeof natPhotos !== 'undefined') photoStore.set('natPhotos', natPhotos);
+            } catch (err) {
+              console.warn('IndexedDB photo save warning:', err);
+            }
+          }, 300);
+        };
+        ['plk-photo-input', 'techin-rot-photo-input', 'techin-tet-photo-input', 'nat-photo-input'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.addEventListener('change', persistSoon);
+        });
+        ['plk-photo-list', 'techin-rot-photo-list', 'techin-tet-photo-list', 'nat-photo-list'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.addEventListener('click', persistSoon);
+            el.addEventListener('change', persistSoon);
+          }
+        });
+      }
+
+      // 3. Make KPI Cards clickable shortcuts + role-relevant for plankton lab (kanittha)
+      const kpiStrip = document.getElementById('kpi-strip');
+      if (kpiStrip) {
+        const cards = kpiStrip.querySelectorAll('.grid > div');
+        const filters = ['ALL', 'ALL', 'ALL', 'READY'];
+        cards.forEach((card, idx) => {
+          card.style.cursor = 'pointer';
+          card.setAttribute('role', 'button');
+          card.setAttribute('tabindex', '0');
+          const goStock = () => {
+            const tabBtn = document.querySelector('#desktop-nav [data-tab="stock"]') || document.querySelector('.nav-btn[data-tab="stock"]');
+            if (tabBtn) tabBtn.click();
+            const fBtn = document.querySelector('.stock-filter[data-wfilter="' + filters[idx] + '"]');
+            if (fBtn) fBtn.click();
+          };
+          card.addEventListener('click', goStock);
+          card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); goStock(); } });
+        });
+      }
+
+      // 4. Tank Quick Cards & 1-Tap Species Quick Chips synced with #death-tank, #death-species, #move-tank
+      function renderQuickTankChips(selectId, containerId) {
+        const sel = document.getElementById(selectId);
+        const box = document.getElementById(containerId);
+        if (!sel || !box) return;
+        const opts = [...sel.options].filter(o => o.value);
+        if (!opts.length || opts.length > 14) { box.innerHTML = ''; return; }
+        box.innerHTML = '';
+        opts.forEach((o) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          const isActive = o.value === sel.value;
+          b.className = 'chip-btn text-xs ' + (isActive ? 'active' : '');
+          b.textContent = o.textContent.replace(/^\[[^\]]+\]\s*/, '').slice(0, 28);
+          b.addEventListener('click', () => {
+            sel.value = o.value;
+            sel.dispatchEvent(new Event('change', { bubbles: true }));
+            renderQuickTankChips(selectId, containerId);
+            if (selectId === 'death-tank') renderDeathSpeciesQuickChips();
+          });
+          box.appendChild(b);
+        });
+      }
+
+      function renderDeathSpeciesQuickChips() {
+        const sel = document.getElementById('death-species');
+        const box = document.getElementById('ab-death-species-chips');
+        if (!sel || !box) return;
+        const opts = [...sel.options].filter(o => o.value);
+        if (!opts.length || opts.length > 8) { box.innerHTML = ''; return; }
+        box.innerHTML = '';
+        opts.forEach((o) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          const isActive = o.value === sel.value;
+          b.className = 'chip-btn text-xs ' + (isActive ? 'active' : '');
+          b.textContent = o.textContent.replace(/\s*\[[^\]]+\]/, '');
+          b.addEventListener('click', () => {
+            sel.value = o.value;
+            sel.dispatchEvent(new Event('change', { bubbles: true }));
+            renderDeathSpeciesQuickChips();
+          });
+          box.appendChild(b);
+        });
+      }
+
+      const dTank = document.getElementById('death-tank');
+      const mTank = document.getElementById('move-tank');
+      const dSp = document.getElementById('death-species');
+      if (dTank) {
+        const mo = new MutationObserver(() => { renderQuickTankChips('death-tank', 'ab-death-tank-cards'); renderDeathSpeciesQuickChips(); });
+        mo.observe(dTank, { childList: true });
+        dTank.addEventListener('change', () => { renderQuickTankChips('death-tank', 'ab-death-tank-cards'); setTimeout(renderDeathSpeciesQuickChips, 20); });
+      }
+      if (mTank) {
+        const mo = new MutationObserver(() => renderQuickTankChips('move-tank', 'ab-move-tank-cards'));
+        mo.observe(mTank, { childList: true });
+        mTank.addEventListener('change', () => renderQuickTankChips('move-tank', 'ab-move-tank-cards'));
+      }
+      if (dSp) {
+        const mo = new MutationObserver(renderDeathSpeciesQuickChips);
+        mo.observe(dSp, { childList: true });
+        dSp.addEventListener('change', renderDeathSpeciesQuickChips);
+      }
+      setTimeout(() => {
+        renderQuickTankChips('death-tank', 'ab-death-tank-cards');
+        renderQuickTankChips('move-tank', 'ab-move-tank-cards');
+        renderDeathSpeciesQuickChips();
+      }, 300);
+
+      // 5. Auto-select "ไม่เก็บซาก" when "ถูกกิน" symptom chip is tapped
+      const symWrap = document.getElementById('symptom-chips');
+      if (symWrap) {
+        symWrap.addEventListener('click', (e) => {
+          const chip = e.target.closest('.sym-chip');
+          if (!chip) return;
+          if (chip.dataset.autoNoCarcass === '1') {
+            const noCarcassBtn = document.querySelector('.carcass-btn[data-carcass="ไม่เก็บซาก"]');
+            if (noCarcassBtn) noCarcassBtn.click();
+          }
+        });
+      }
+
+      // 6. History Search Debounce + Cancel Movement with 5s Undo Toast
+      const histSearch = document.getElementById('hist-search');
+      if (histSearch && typeof renderHistory === 'function') {
+        let hTimer = null;
+        histSearch.addEventListener('input', () => {
+          clearTimeout(hTimer);
+          hTimer = setTimeout(() => renderHistory(), 220);
+        });
+      }
+
+      const histList = document.getElementById('history-list');
+      if (histList) {
+        histList.addEventListener('click', (e) => {
+          const btn = e.target.closest('.btn-cancel-move');
+          if (!btn || typeof state === 'undefined') return;
+          const moveId = btn.dataset.cancelMove;
+          const idx = (state.movements || []).findIndex(x => x.move_id === moveId);
+          if (idx < 0) return;
+          const rec = state.movements[idx];
+          const prevStatus = rec.transfer_status;
+          rec.transfer_status = 'CANCELLED';
+          if (typeof renderAll === 'function') renderAll();
+
+          const commitMoveCancel = async () => {
+            try {
+              if (typeof apiPost === 'function') {
+                await apiPost('cancelMovement', { move_id: moveId });
+              }
+              if (typeof showToast === 'function') showToast('ยกเลิกรายการเคลื่อนไหวและคืนสต็อกเรียบร้อยแล้ว');
+            } catch (err) {
+              console.error(err);
+              rec.transfer_status = prevStatus;
+              if (typeof renderAll === 'function') renderAll();
+              if (typeof showToast === 'function') showToast('ยกเลิกรายการไม่สำเร็จ: ' + (err.message || err), true);
+            }
+          };
+
+          if (window.WaghorSeniorUI && typeof window.WaghorSeniorUI.showUndoToast === 'function') {
+            window.WaghorSeniorUI.showUndoToast({
+              message: 'ยกเลิกรายการ ' + (rec.species_name_snapshot || moveId) + ' แล้ว',
+              undoLabel: 'เลิกทำ',
+              durationMs: 5000,
+              onUndo: () => {
+                rec.transfer_status = prevStatus;
+                if (typeof renderAll === 'function') renderAll();
+                if (typeof showToast === 'function') showToast('คืนค่ารายการเรียบร้อยแล้ว');
+              },
+              onCommit: commitMoveCancel
+            });
+          } else {
+            commitMoveCancel();
+          }
+        });
+      }
+
+      // 7. Stock Card Modal & Split Lot Action
+      const scModal = document.getElementById('modal-ab-stock-card');
+      const scClose = document.getElementById('btn-close-ab-sc');
+      if (scClose && scModal) {
+        scClose.addEventListener('click', () => scModal.classList.add('hidden'));
+        scModal.addEventListener('click', (e) => { if (e.target === scModal) scModal.classList.add('hidden'); });
+      }
+      const stockCardsWrap = document.getElementById('stock-cards');
+      if (stockCardsWrap) {
+        stockCardsWrap.addEventListener('click', async (e) => {
+          const scBtn = e.target.closest('.btn-ab-stock-card');
+          if (scBtn && scModal && typeof state !== 'undefined') {
+            const tid = scBtn.dataset.scTank;
+            const sid = scBtn.dataset.scSpecies;
+            const sname = scBtn.dataset.scName;
+            document.getElementById('ab-sc-title').textContent = 'บัตรประวัติสัตว์น้ำ: ' + sname;
+            document.getElementById('ab-sc-subtitle').textContent = (typeof tankName === 'function' ? tankName(tid) : tid) + ' (' + tid + ')';
+            const events = [];
+            (state.movements || []).filter(m => m.species_id === sid && (m.from_tank_id === tid || m.to_tank_id === tid)).forEach(m => {
+              const isIn = m.to_tank_id === tid;
+              events.push({ date: m.move_date || '', label: (isIn ? 'รับเข้า +' : 'ย้ายออก -') + m.qty + ' ตัว', detail: (m.category || '') + (m.note ? ' • ' + m.note : ''), color: isIn ? 'text-emerald-700' : 'text-amber-700' });
+            });
+            (state.mortality || []).filter(d => d.species_id === sid && d.tank_id === tid).forEach(d => {
+              events.push({ date: d.death_date || '', label: 'ตาย -' + d.qty_dead + ' ตัว (' + (d.carcass_handling || '-') + ')', detail: (d.symptoms || '-') + (d.note ? ' • ' + d.note : ''), color: 'text-rose-700' });
+            });
+            events.sort((a, b) => b.date.localeCompare(a.date));
+            const body = document.getElementById('ab-sc-body');
+            body.innerHTML = '';
+            if (!events.length) {
+              const empty = document.createElement('div');
+              empty.className = 'text-center py-6 text-slate-400';
+              empty.textContent = 'ยังไม่มีประวัติการเคลื่อนไหวหรือการตายของสัตว์น้ำรายการนี้';
+              body.appendChild(empty);
+            } else {
+              events.forEach(ev => {
+                const row = document.createElement('div');
+                row.className = 'rounded-xl border border-slate-200 p-3 flex items-center justify-between gap-2';
+                const left = document.createElement('div');
+                const title = document.createElement('div');
+                title.className = 'font-bold ' + ev.color;
+                title.textContent = ev.label;
+                const sub = document.createElement('div');
+                sub.className = 'text-xs text-slate-500';
+                sub.textContent = ev.detail;
+                left.appendChild(title);
+                left.appendChild(sub);
+                const dt = document.createElement('div');
+                dt.className = 'text-xs font-semibold text-slate-600 shrink-0';
+                dt.textContent = typeof fmtThaiDate === 'function' ? fmtThaiDate(ev.date) : ev.date;
+                row.appendChild(left);
+                row.appendChild(dt);
+                body.appendChild(row);
+              });
+            }
+            scModal.classList.remove('hidden');
+            return;
+          }
+
+          const splitBtn = e.target.closest('.btn-ab-split-lot');
+          if (splitBtn && typeof apiPost === 'function') {
+            const lotId = splitBtn.dataset.splitLot;
+            const maxQty = Number(splitBtn.dataset.splitQty || 0);
+            const name = splitBtn.dataset.splitName || '';
+            const raw = window.prompt('แยกล็อต ' + name + ' (คงเหลือ ' + maxQty + ' ตัว)\nระบุจำนวนที่ต้องการแยกออกเป็นล็อตใหม่ (1 - ' + (maxQty - 1) + '):', '1');
+            if (raw === null) return;
+            const splitQty = Number(raw);
+            if (!Number.isInteger(splitQty) || splitQty < 1 || splitQty >= maxQty) {
+              if (typeof showToast === 'function') showToast('กรุณาระบุจำนวนเต็มระหว่าง 1 ถึง ' + (maxQty - 1), true);
+              return;
+            }
+            splitBtn.disabled = true;
+            try {
+              await apiPost('splitLot', { lot_id: lotId, split_qty: splitQty });
+              if (typeof syncFromServer === 'function') await syncFromServer(true);
+              if (typeof showToast === 'function') showToast('แยกล็อตจำนวน ' + splitQty + ' ตัวเรียบร้อยแล้ว');
+            } catch (err) {
+              console.error(err);
+              if (typeof showToast === 'function') showToast('แยกล็อตไม่สำเร็จ: ' + (err.message || err), true);
+            } finally {
+              splitBtn.disabled = false;
+            }
+          }
+        });
+      }
+
+      // 8. Tab 5: Movements Sub-Tab + 3 SVG Mortality Charts + Excel .xls / TSV / LINE Export
+      function buildSvgBarChart(title, items, colorHex) {
+        if (!items.length) {
+          return '<div class="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-sm"><div class="font-heading font-bold text-sm text-slate-700 mb-2">' + title + '</div><div class="text-xs text-slate-400 py-4 text-center">ไม่มีข้อมูลในเดือนนี้</div></div>';
+        }
+        const maxVal = Math.max(1, ...items.map(x => x.value));
+        const rows = items.slice(0, 6).map((item, i) => {
+          const y = i * 32 + 6;
+          const barW = Math.max(8, Math.round((item.value / maxVal) * 180));
+          const lbl = String(item.label).slice(0, 22).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+          return '<g transform="translate(0,' + y + ')"><text x="0" y="13" font-size="12" fill="#334155" font-weight="600">' + lbl + '</text><rect x="0" y="18" width="180" height="8" rx="4" fill="#E2E8F0"/><rect x="0" y="18" width="' + barW + '" height="8" rx="4" fill="' + colorHex + '"/><text x="235" y="15" text-anchor="end" font-size="12" font-weight="700" fill="' + colorHex + '">' + item.value + ' ตัว</text></g>';
+        }).join('');
+        const h = items.slice(0, 6).length * 32 + 10;
+        return '<div class="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-sm"><div class="font-heading font-bold text-sm text-slate-800 mb-2">' + title + '</div><svg viewBox="0 0 240 ' + h + '" class="w-full h-auto" role="img" aria-label="' + title + '">' + rows + '</svg></div>';
+      }
+
+      function renderMortalityCharts() {
+        const wrap = document.getElementById('ab-mort-charts-wrap');
+        if (!wrap || typeof state === 'undefined') return;
+        const ym = document.getElementById('mort-month')?.value || '';
+        const list = (state.mortality || []).filter(m => !ym || (m.death_date && m.death_date.startsWith(ym)));
+        const agg = (fn) => {
+          const map = new Map();
+          list.forEach(d => {
+            const k = fn(d) || 'ไม่ระบุ';
+            map.set(k, (map.get(k) || 0) + Number(d.qty_dead || 0));
+          });
+          return [...map.entries()].map(([label, value]) => ({ label, value })).sort((a, b) => b.value - a.value);
+        };
+        const bySpecies = agg(d => d.species_name_snapshot);
+        const byTank = agg(d => typeof tankName === 'function' ? tankName(d.tank_id) : d.tank_id);
+        const bySym = agg(d => d.symptoms);
+        wrap.innerHTML =
+          buildSvgBarChart('ชนิดสัตว์น้ำที่ตายสูงสุด', bySpecies, '#DC2626') +
+          buildSvgBarChart('ตู้/บ่อที่พบการตายสูงสุด', byTank, '#D97706') +
+          buildSvgBarChart('อาการ / สาเหตุหลัก', bySym, '#047857');
+      }
+
+      function renderMovementsReport() {
+        const sel = document.getElementById('rep-mov-month');
+        const repMonth = document.getElementById('report-month');
+        if (sel && repMonth && !sel.options.length) {
+          sel.innerHTML = repMonth.innerHTML;
+          sel.value = repMonth.value;
+        }
+        const ym = sel ? sel.value : (repMonth ? repMonth.value : '');
+        const list = (state.movements || []).filter(m => !ym || (m.move_date && m.move_date.startsWith(ym)));
+        const wrap = document.getElementById('rep-mov-table-wrap');
+        if (!wrap) return;
+        if (!list.length) {
+          wrap.innerHTML = '<div class="text-center py-8 text-slate-500">ไม่มีรายการรับเข้า-ย้ายออกในเดือนนี้</div>';
+          return;
+        }
+        const rowsHtml = list.map((m, i) => {
+          const st = window.WaghorSeniorUI ? window.WaghorSeniorUI.translateBadge(m.transfer_status) : m.transfer_status;
+          const escFn = typeof esc === 'function' ? esc : (s) => String(s ?? '');
+          const tName = typeof tankName === 'function' ? tankName : (id) => id || '-';
+          const dFmt = typeof fmtThaiDate === 'function' ? fmtThaiDate(m.move_date) : m.move_date;
+          return '<tr><td>' + (i + 1) + '</td><td>' + escFn(dFmt) + '</td><td>' + escFn(m.category) + '</td><td class="left">' + escFn(m.species_name_snapshot) + '</td><td>' + escFn(m.life_stage) + '</td><td>' + escFn(m.from_tank_id ? tName(m.from_tank_id) : '-') + '</td><td>' + escFn(m.to_tank_id ? tName(m.to_tank_id) : 'นอกระบบ') + '</td><td>' + Number(m.qty || 0) + '</td><td>' + escFn(st) + '</td><td class="left">' + escFn(m.note || '-') + '</td></tr>';
+        }).join('');
+        wrap.innerHTML = '<div class="text-center font-bold text-lg mb-3">ตารางสรุปรายการรับเข้า-ย้าย-ส่งออกสัตว์น้ำ (งานเพาะเลี้ยง)</div><table class="memo-table"><thead><tr><th>ที่</th><th>วันที่</th><th>ประเภท</th><th>ชนิดสัตว์น้ำ</th><th>ช่วงวัย</th><th>ต้นทาง</th><th>ปลายทาง</th><th>จำนวน (ตัว)</th><th>สถานะ</th><th>หมายเหตุ</th></tr></thead><tbody>' + rowsHtml + '</tbody></table>';
+      }
+
+      document.querySelectorAll('.report-sub-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          const mode = b.dataset.rmode;
+          const movWrap = document.getElementById('report-movements-wrap');
+          if (movWrap) movWrap.classList.toggle('hidden', mode !== 'movements');
+          if (mode === 'movements') {
+            ['report-memo-wrap', 'report-mortality-wrap', 'report-plankton-wrap', 'report-techin-wrap', 'report-nattaphon-wrap'].forEach((id) => {
+              const el = document.getElementById(id);
+              if (el) el.classList.add('hidden');
+            });
+            document.querySelectorAll('.report-sub-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.rmode === 'movements'));
+            renderMovementsReport();
+          } else if (mode === 'mortality') {
+            setTimeout(renderMortalityCharts, 40);
+          }
+        });
+      });
+      const mortMonthSel = document.getElementById('mort-month');
+      if (mortMonthSel) mortMonthSel.addEventListener('change', () => setTimeout(renderMortalityCharts, 40));
+      const repMovMonth = document.getElementById('rep-mov-month');
+      if (repMovMonth) repMovMonth.addEventListener('change', renderMovementsReport);
+
+      // Export buttons powered by WaghorExport
+      function exportFullExcelBundle() {
+        if (!window.WaghorExport || typeof state === 'undefined') return;
+        const ym = document.getElementById('report-month')?.value || '';
+        const mortRows = (state.mortality || []).filter(m => !ym || (m.death_date && m.death_date.startsWith(ym)));
+        const movRows = (state.movements || []).filter(m => !ym || (m.move_date && m.move_date.startsWith(ym)));
+        const activeLots = (state.lots || []).filter(l => Number(l.qty_remaining) > 0);
+        const tName = typeof tankName === 'function' ? tankName : (id) => id || '-';
+        const dFmt = typeof fmtThaiDate === 'function' ? fmtThaiDate : (d) => d || '';
+        const sheets = [
+          {
+            name: 'สรุปสต็อกคงเหลือ',
+            orientation: 'landscape',
+            headers: ['ตู้/บ่อ', 'ชนิดสัตว์น้ำ', 'ช่วงวัย', 'แหล่งที่มา', 'วันที่รับ', 'คงเหลือ (ตัว)', 'พร้อมจัดแสดง', 'ราคาทุน (บาท)'],
+            rows: activeLots.map(l => [tName(l.tank_id), l.species_name_snapshot, l.life_stage, l.source_type, dFmt(l.received_date), Number(l.qty_remaining || 0), l.ready_for_display ? 'พร้อม' : 'อนุบาล', Number(l.unit_cost || 0)])
+          },
+          {
+            name: 'สรุปการตาย',
+            orientation: 'landscape',
+            headers: ['วันที่', 'ตู้/บ่อ', 'ชนิดสัตว์น้ำ', 'ช่วงวัย', 'จำนวนตาย (ตัว)', 'การจัดการซาก', 'อาการ', 'มูลค่า (บาท)', 'หมายเหตุ'],
+            rows: mortRows.map(d => [dFmt(d.death_date), tName(d.tank_id), d.species_name_snapshot, d.life_stage, Number(d.qty_dead || 0), d.carcass_handling, d.symptoms, Number(d.total_cost || 0), d.note || ''])
+          },
+          {
+            name: 'รับเข้า-ย้าย-ออก',
+            orientation: 'landscape',
+            headers: ['วันที่', 'ประเภท', 'ชนิดสัตว์น้ำ', 'ช่วงวัย', 'ต้นทาง', 'ปลายทาง', 'จำนวน (ตัว)', 'สถานะ', 'หมายเหตุ'],
+            rows: movRows.map(m => [dFmt(m.move_date), m.category, m.species_name_snapshot, m.life_stage, m.from_tank_id ? tName(m.from_tank_id) : '-', m.to_tank_id ? tName(m.to_tank_id) : 'นอกระบบ', Number(m.qty || 0), window.WaghorSeniorUI ? window.WaghorSeniorUI.translateBadge(m.transfer_status) : m.transfer_status, m.note || ''])
+          }
+        ];
+        window.WaghorExport.downloadSpreadsheetMl('Waghor_AquaBreed_Report_' + (ym || 'all') + '.xls', sheets);
+        if (typeof showToast === 'function') showToast('ส่งออกไฟล์ Excel (.xls) ครบชุด 3 ชีตเรียบร้อยแล้ว');
+      }
+
+      const btnFullXls = document.getElementById('btn-ab-export-xls');
+      if (btnFullXls) btnFullXls.addEventListener('click', exportFullExcelBundle);
+      const btnMortXls = document.getElementById('btn-mort-xls');
+      if (btnMortXls) btnMortXls.addEventListener('click', exportFullExcelBundle);
+      const btnMovXls = document.getElementById('btn-mov-xls');
+      if (btnMovXls) btnMovXls.addEventListener('click', exportFullExcelBundle);
+
+      const copyTableFrom = async (selector) => {
+        const tbl = document.querySelector(selector);
+        if (!tbl || !window.WaghorExport) return;
+        const rows = [...tbl.querySelectorAll('tr')].map(tr => [...tr.querySelectorAll('th,td')].map(c => c.textContent.trim()));
+        const ok = await window.WaghorExport.copyTsv(rows);
+        if (typeof showToast === 'function') showToast(ok ? 'คัดลอกตารางพร้อมวางใน Excel / Sheets แล้ว' : 'คัดลอกไม่สำเร็จ', !ok);
+      };
+      const btnAbTsv = document.getElementById('btn-ab-copy-tsv');
+      if (btnAbTsv) btnAbTsv.addEventListener('click', () => copyTableFrom('#memo-preview table'));
+      const btnMortTsv = document.getElementById('btn-mort-tsv');
+      if (btnMortTsv) btnMortTsv.addEventListener('click', () => copyTableFrom('#mort-summary-wrap table'));
+      const btnMovTsv = document.getElementById('btn-mov-tsv');
+      if (btnMovTsv) btnMovTsv.addEventListener('click', () => copyTableFrom('#rep-mov-table-wrap table'));
+
+      const btnMovCsv = document.getElementById('btn-mov-csv');
+      if (btnMovCsv) btnMovCsv.addEventListener('click', () => {
+        if (!window.WaghorExport || typeof state === 'undefined') return;
+        const ym = document.getElementById('rep-mov-month')?.value || '';
+        const movRows = (state.movements || []).filter(m => !ym || (m.move_date && m.move_date.startsWith(ym)));
+        const tName = typeof tankName === 'function' ? tankName : (id) => id || '-';
+        const headers = ['วันที่', 'ประเภท', 'ชนิดสัตว์น้ำ', 'ช่วงวัย', 'ต้นทาง', 'ปลายทาง', 'จำนวน', 'สถานะ', 'หมายเหตุ'];
+        const rows = movRows.map(m => [m.move_date, m.category, m.species_name_snapshot, m.life_stage, m.from_tank_id ? tName(m.from_tank_id) : '-', m.to_tank_id ? tName(m.to_tank_id) : 'นอกระบบ', m.qty, m.transfer_status, m.note || '']);
+        window.WaghorExport.downloadCsv('Waghor_AquaBreed_Movements_' + (ym || 'all') + '.csv', headers, rows);
+      });
+
+      const btnMovPrint = document.getElementById('btn-mov-print');
+      if (btnMovPrint) btnMovPrint.addEventListener('click', () => {
+        if (window.WaghorExport) window.WaghorExport.printWithOrientation('landscape');
+        else window.print();
+      });
+
+      const btnLine = document.getElementById('btn-ab-share-line');
+      if (btnLine) btnLine.addEventListener('click', () => {
+        if (!window.WaghorExport || typeof state === 'undefined') return;
+        const ym = document.getElementById('report-month')?.value || '';
+        const total = document.getElementById('kpi-total')?.textContent || '0';
+        const brood = document.getElementById('kpi-brood')?.textContent || '0';
+        const juv = document.getElementById('kpi-juv')?.textContent || '0';
+        const ready = document.getElementById('kpi-ready')?.textContent || '0';
+        const deadCount = (state.mortality || []).filter(m => !ym || (m.death_date && m.death_date.startsWith(ym))).reduce((s, d) => s + Number(d.qty_dead || 0), 0);
+        const text = 'สรุปงานเพาะเลี้ยง Waghor AquaBreed (' + (typeof fmtThaiMonthYear === 'function' ? fmtThaiMonthYear(ym) : ym) + ')\n• คงเหลือรวม: ' + total + ' ตัว (พ่อแม่พันธุ์ ' + brood + ' / ลูกพันธุ์ ' + juv + ')\n• พร้อมจัดแสดง: ' + ready + ' ตัว\n• ตายประจำเดือน: ' + deadCount + ' ตัว';
+        window.WaghorExport.shareLine(text);
+      });
+
+      // Refresh Lucide icons for newly added buttons
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initUnifiedAquaBreed, { once: true });
+    } else {
+      initUnifiedAquaBreed();
+    }
+  })();
+  </script>
+
 
 <style id="waghor-edge-back-css">#wg-eb-wrap{position:fixed;left:0;top:64%;transform:translateY(-50%);z-index:2147483000;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}#wg-eb-hit{padding:18px 22px 18px 0;display:flex;align-items:center;cursor:ew-resize}#wg-eb-bar{width:8px;height:55px;border-radius:0 999px 999px 0;opacity:0.05;transition:width .24s cubic-bezier(.22,1,.36,1),opacity .42s ease,box-shadow .28s ease}#wg-eb-bar.wg-awake{width:9px;opacity:0.88}#wg-eb-pill{position:fixed;left:12px;top:64%;transform:translateY(-50%);z-index:2147483001;display:none;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;font:700 13px/1 system-ui,-apple-system,"Noto Sans Thai",sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.32);-webkit-tap-highlight-color:transparent}#wg-eb-pill.wg-show{display:inline-flex}#wg-eb-svg{position:fixed;inset:0;width:100vw;height:100vh;z-index:2147482999;pointer-events:none;display:none}#wg-eb-badge{position:fixed;z-index:2147483002;pointer-events:none;display:none;align-items:center;gap:3px;font:700 12px/1 system-ui,-apple-system,"Noto Sans Thai",sans-serif}@media (hover:hover) and (pointer:fine){#wg-eb-hit:hover #wg-eb-bar{width:9px;opacity:0.88}}@media print{#wg-eb-wrap,#wg-eb-pill,#wg-eb-svg,#wg-eb-badge{display:none!important}}</style><script id="waghor-edge-back-js">(function(){try{var isStandalone=(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||window.navigator.standalone===true;if(!isStandalone||document.getElementById("wg-eb-wrap"))return;var CFG={sleepOp:0.05,sleepW:8,awakeOp:0.88,awakeW:9,h:55,topPct:64,threshold:48,delay:1500,glow:true,key:"waghor_edge_back_top"};var isLightBg=function(){try{var bg=window.getComputedStyle(document.body).backgroundColor;if(!bg||bg==="transparent"||bg==="rgba(0, 0, 0, 0)")bg=window.getComputedStyle(document.documentElement).backgroundColor;var m=String(bg||"").match(/\d+/g);if(!m||m.length<3)return false;return((+m[0]*299+ +m[1]*587+ +m[2]*114)/1000)>165;}catch(e){return false;}};var mount=function(){if(document.getElementById("wg-eb-wrap")||!document.body)return;try{var sv=Number(localStorage.getItem(CFG.key));if(sv>=20&&sv<=82)CFG.topPct=sv;}catch(e){}var light=isLightBg();var barCol=light?"#0f172a":"#38bdf8";var txtCol=light?"#ffffff":"#082f49";var glowCss=light?"0 0 10px rgba(15,23,42,.38)":"0 0 12px rgba(56,189,248,.68)";var wrap=document.createElement("div");wrap.id="wg-eb-wrap";wrap.style.top=CFG.topPct+"%";var hit=document.createElement("div");hit.id="wg-eb-hit";var bar=document.createElement("div");bar.id="wg-eb-bar";bar.style.backgroundColor=barCol;bar.style.height=CFG.h+"px";hit.appendChild(bar);wrap.appendChild(hit);var pill=document.createElement("a");pill.id="wg-eb-pill";pill.href="../WaghorHub/";pill.style.top=CFG.topPct+"%";pill.style.backgroundColor=barCol;pill.style.color=txtCol;pill.setAttribute("aria-label","กลับหน้าหลัก Waghor Hub");pill.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 19l-7-7 7-7"/></svg><span>Waghor Hub</span>';var ns="http://www.w3.org/2000/svg";var svg=document.createElementNS(ns,"svg");svg.id="wg-eb-svg";var path=document.createElementNS(ns,"path");svg.appendChild(path);var badge=document.createElement("div");badge.id="wg-eb-badge";badge.style.color=txtCol;badge.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 19l-7-7 7-7"/></svg><span id="wg-eb-lbl" style="display:none">Hub</span>';document.body.appendChild(svg);document.body.appendChild(wrap);document.body.appendChild(pill);document.body.appendChild(badge);var lbl=document.getElementById("wg-eb-lbl");var timer=null;var awake=false;var tapOpen=false;var hovering=false;var hidePill=function(){tapOpen=false;pill.classList.remove("wg-show");};var sleep=function(){awake=false;clearTimeout(timer);bar.classList.remove("wg-awake");bar.style.width=CFG.sleepW+"px";bar.style.opacity=String(CFG.sleepOp);bar.style.boxShadow="none";};var wake=function(hold){awake=true;bar.classList.add("wg-awake");bar.style.width=CFG.awakeW+"px";bar.style.opacity=String(CFG.awakeOp);bar.style.boxShadow=CFG.glow?glowCss:"none";clearTimeout(timer);if(!hold)timer=setTimeout(sleep,CFG.delay);};var clearCurve=function(){svg.style.display="none";badge.style.display="none";path.setAttribute("d","");};var drawCurve=function(dist,cy){var vh=window.innerHeight||700;var vw=window.innerWidth||390;svg.setAttribute("viewBox","0 0 "+vw+" "+vh);var d=Math.max(0,Math.min(dist,128));var w=Math.min(d*0.78,86);var hh=62+d*0.36;var ty=Math.max(40,cy-hh);var by=Math.min(vh-40,cy+hh);path.setAttribute("d","M 0 "+ty+" C 0 "+(cy-hh*0.45)+", "+w+" "+(cy-hh*0.32)+", "+w+" "+cy+" C "+w+" "+(cy+hh*0.32)+", 0 "+(cy+hh*0.45)+", 0 "+by+" Z");path.setAttribute("fill",barCol);path.setAttribute("fill-opacity",d>=CFG.threshold?"0.96":"0.78");svg.style.display="block";badge.style.display="flex";badge.style.left=Math.max(6,w-46)+"px";badge.style.top=(cy-9)+"px";badge.style.opacity=d>12?"1":"0";if(lbl)lbl.style.display=d>=CFG.threshold?"inline":"none";};var st={on:false,mode:null,sx:0,sy:0,sTop:CFG.topPct,dx:0,cy:0};hit.addEventListener("pointerdown",function(e){e.preventDefault();st={on:true,mode:null,sx:e.clientX,sy:e.clientY,sTop:CFG.topPct,dx:0,cy:e.clientY};try{hit.setPointerCapture(e.pointerId);}catch(err){}});hit.addEventListener("pointermove",function(e){if(!st.on)return;var dx=e.clientX-st.sx;var dy=e.clientY-st.sy;if(!st.mode&&(Math.abs(dx)>7||Math.abs(dy)>7)){if(dx>7&&Math.abs(dx)>=Math.abs(dy)){st.mode="pull";hidePill();clearTimeout(timer);bar.style.opacity="0";}else if(Math.abs(dy)>Math.abs(dx)){st.mode="move";hidePill();clearTimeout(timer);wake();}}if(st.mode==="pull"){st.dx=Math.max(0,dx);drawCurve(st.dx,st.cy);}else if(st.mode==="move"){var vh=window.innerHeight||700;CFG.topPct=Math.round(Math.max(20,Math.min(82,st.sTop+(dy/vh)*100)));wrap.style.top=CFG.topPct+"%";pill.style.top=CFG.topPct+"%";}});var endDrag=function(){if(!st.on)return;var m=st.mode;var d=st.dx;st.on=false;clearCurve();if(m==="pull"){if(d>=CFG.threshold){window.location.href="../WaghorHub/";return;}wake();}else if(m==="move"){try{localStorage.setItem(CFG.key,String(CFG.topPct));}catch(e){}wake();}else{tapOpen=!tapOpen;pill.classList.toggle("wg-show",tapOpen);if(tapOpen)wake();else sleep();}};hit.addEventListener("pointerup",endDrag);hit.addEventListener("pointercancel",endDrag);var canHover=window.matchMedia&&window.matchMedia("(hover: hover) and (pointer: fine)").matches;if(canHover){var lastEdgeTs=0;hit.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse"){hovering=true;wake(true);}});hit.addEventListener("pointerleave",function(e){if(e.pointerType==="mouse"){hovering=false;if(!st.on&&!tapOpen){clearTimeout(timer);timer=setTimeout(sleep,CFG.delay);}}});document.addEventListener("pointermove",function(e){if(e.pointerType!=="mouse"||st.on||hovering)return;if(e.clientX<=18){var now=Date.now();if(!awake||now-lastEdgeTs>400){lastEdgeTs=now;wake(false);}}},{passive:true});}document.addEventListener("pointerdown",function(e){if(tapOpen&&!pill.contains(e.target)&&!wrap.contains(e.target))hidePill();},true);var lastWinY=window.scrollY||0;var scMap=typeof WeakMap==="function"?new WeakMap():null;var onScroll=function(ev){var t=ev&&ev.target;var y=0;var prev=0;if(!t||t===document||t===window){y=window.scrollY||document.documentElement.scrollTop||0;prev=lastWinY;lastWinY=Math.max(0,y);}else if(typeof t.scrollTop==="number"){y=t.scrollTop;prev=scMap?(scMap.get(t)||0):0;if(scMap)scMap.set(t,Math.max(0,y));}else return;if(y>prev+8){if(tapOpen)hidePill();if(awake&&!hovering)sleep();}else if(y<prev-8){wake(false);}};window.addEventListener("scroll",onScroll,{passive:true});document.addEventListener("scroll",onScroll,{passive:true,capture:true});sleep();};if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",mount);}else{mount();}}catch(e){}})();</script>
 </body>

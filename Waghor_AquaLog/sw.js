@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'waghor-aqualog-';
-const CACHE_NAME = 'waghor-aqualog-v1.1.4';
+const CACHE_NAME = 'waghor-aqualog-v1.2.0';
 
 const ASSETS_TO_CACHE = [
   './manifest.json',
@@ -9,6 +9,9 @@ const ASSETS_TO_CACHE = [
   '../shared/auth/waghor_auth.js',
   '../shared/splash/waghor_splash.css',
   '../shared/splash/waghor_splash.js',
+  '../shared/ui/waghor_senior_ui.css',
+  '../shared/ui/waghor_senior_ui.js',
+  '../shared/export/waghor_export.js',
   'https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js',
   'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap'
 ];

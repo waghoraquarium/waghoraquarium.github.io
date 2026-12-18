@@ -1,12 +1,17 @@
 const CACHE_PREFIX = 'waghor-aquabreed-';
-const CACHE_NAME = 'waghor-aquabreed-v1.1.2';
+const CACHE_NAME = 'waghor-aquabreed-v1.2.0';
 
 const ASSETS_TO_CACHE = [
   './manifest.json',
   './',
   './index.html',
+  '../shared/auth/waghor_auth.css',
+  '../shared/auth/waghor_auth.js',
   '../shared/splash/waghor_splash.css',
   '../shared/splash/waghor_splash.js',
+  '../shared/ui/waghor_senior_ui.css',
+  '../shared/ui/waghor_senior_ui.js',
+  '../shared/export/waghor_export.js',
   'https://unpkg.com/lucide@latest/dist/umd/lucide.min.js',
   'https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap'
 ];
