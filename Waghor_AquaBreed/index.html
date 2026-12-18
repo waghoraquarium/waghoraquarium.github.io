@@ -2026,6 +2026,16 @@ if (!window.WaghorSeniorUI) {
       border-color: rgba(245, 158, 11, 0.6);
     }
 
+    /* Ensure hidden log forms, tab panels, and mode groups stay hidden even with custom flex shells */
+    .log-form.hidden,
+    .tab-panel.hidden,
+    .trf-shell.hidden,
+    .wp-shell.hidden,
+    .log-mode-group.hidden,
+    .log-mode-btn.hidden {
+      display: none !important;
+    }
+
 
   </style>
   <style id="waghor-micro-ux-css">
