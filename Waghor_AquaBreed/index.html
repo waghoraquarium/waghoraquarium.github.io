@@ -5102,11 +5102,12 @@ if (!window.WaghorSeniorUI) {
     });
     let res;
     try {
+      const reqTimeoutMs = action === 'getBootstrap' ? 25000 : 35000;
       res = await fetchWithTimeout(url, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(payload)
-      }, 25000);
+      }, reqTimeoutMs);
     } catch (err) {
       if (err && !err.isServerRejection) err.isNetworkError = true;
       throw err;
@@ -5128,7 +5129,8 @@ if (!window.WaghorSeniorUI) {
     if (!json.ok) {
       const err = new Error(json.error || 'บันทึกข้อมูลไม่สำเร็จ');
       err.code = json.code;
-      err.isServerRejection = true;
+      err.isLockTimeout = json.code === 'LOCK_TIMEOUT';
+      err.isServerRejection = !err.isLockTimeout;
       err.isAuthError = Boolean(json.authRequired || json.code === 'UNAUTHORIZED' || /session|token|เข้าสู่ระบบ|สิทธิ์|unauthorized/i.test(String(json.error || '')));
       throw err;
     }
@@ -5136,6 +5138,14 @@ if (!window.WaghorSeniorUI) {
   }
 
   let _syncAllInFlight = null;
+  let _bgSyncTimer = null;
+  function scheduleBackgroundSync(delayMs = 1500) {
+    if (_bgSyncTimer) clearTimeout(_bgSyncTimer);
+    _bgSyncTimer = setTimeout(() => {
+      _bgSyncTimer = null;
+      syncAll({ silent: true }).catch(() => {});
+    }, delayMs);
+  }
   async function syncAll(opts) {
     if (_syncAllInFlight) return _syncAllInFlight;
     _syncAllInFlight = _syncAllImpl(opts);
@@ -8383,25 +8393,65 @@ if (!window.WaghorSeniorUI) {
     updateWpProgressTags();
   }
 
-  function renderAll() {
+  let currentActiveTab = 'record';
+  function getActiveTabId() {
+    const visiblePanel = document.querySelector('.tab-panel:not(.hidden)');
+    if (visiblePanel && visiblePanel.id && visiblePanel.id.startsWith('tab-')) {
+      return visiblePanel.id.slice(4);
+    }
+    return currentActiveTab || 'record';
+  }
+  function renderTabContent(tab) {
+    if (tab === 'record') {
+      renderFormDropdowns();
+      renderLiveFeedPanel();
+      renderMassAlgaeList();
+      renderPlanktonDailyTable();
+      renderPlanktonIssuesList();
+      renderPlkPhotoList();
+      renderWanpenBreedingForm();
+    } else if (tab === 'transfers') {
+      renderTransfers();
+    } else if (tab === 'stock') {
+      renderStock();
+    } else if (tab === 'history') {
+      renderHistory();
+    } else if (tab === 'report' || tab === 'mortality') {
+      renderPlanktonReport();
+      renderTechinReport();
+      renderNattaphonReport();
+      renderMortalitySummary();
+      renderReportMemo();
+    } else {
+      renderFormDropdowns();
+      renderTransfers();
+      renderStock();
+      renderHistory();
+    }
+  }
+  function renderAll(forceAllTabs) {
     populateMonthSelectors();
     renderWorkspaceUI();
     renderKpis();
-    renderFormDropdowns();
-    renderLiveFeedPanel();
-    renderMassAlgaeList();
-    renderPlanktonDailyTable();
-    renderPlanktonIssuesList();
-    renderPlkPhotoList();
-    renderPlanktonReport();
-    renderTechinReport();
-    renderNattaphonReport();
-    renderWanpenBreedingForm();
-    renderTransfers();
-    renderStock();
-    renderHistory();
-    renderMortalitySummary();
-    renderReportMemo();
+    if (forceAllTabs) {
+      renderFormDropdowns();
+      renderLiveFeedPanel();
+      renderMassAlgaeList();
+      renderPlanktonDailyTable();
+      renderPlanktonIssuesList();
+      renderPlkPhotoList();
+      renderPlanktonReport();
+      renderTechinReport();
+      renderNattaphonReport();
+      renderWanpenBreedingForm();
+      renderTransfers();
+      renderStock();
+      renderHistory();
+      renderMortalitySummary();
+      renderReportMemo();
+    } else {
+      renderTabContent(getActiveTabId());
+    }
     if (window.lucide) window.lucide.createIcons();
   }
 
@@ -8577,8 +8627,8 @@ if (!window.WaghorSeniorUI) {
     if (tab === 'mortality') {
       tab = 'report';
       reportSubMode = 'mortality';
-      renderReportMemo();
     }
+    currentActiveTab = tab;
     document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== 'tab-' + tab));
     document.querySelectorAll('.nav-tab-desktop').forEach(b => {
       const act = b.dataset.tab === tab;
@@ -8590,6 +8640,8 @@ if (!window.WaghorSeniorUI) {
       b.classList.toggle('active', act);
       b.classList.toggle('text-slate-500', !act);
     });
+    renderTabContent(tab);
+    if (window.lucide) window.lucide.createIcons();
   }
 
   document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
@@ -8758,12 +8810,20 @@ if (!window.WaghorSeniorUI) {
       if (typeof onServerSuccess === 'function') {
         await onServerSuccess(res);
       } else {
-        await syncAll({ silent: true });
+        scheduleBackgroundSync(1500);
       }
       saveDataCache();
       if (okMsg) showToast(okMsg);
       return { ok: true, res };
     } catch (err) {
+      if (err && err.isLockTimeout) {
+        restoreStateSlices(snap);
+        if (typeof onRollback === 'function') onRollback();
+        saveDataCache();
+        renderAll();
+        showToast(err.message || 'มีผู้ใช้งานกำลังบันทึกพร้อมกันหลายคน กรุณารอสักครู่แล้วกดบันทึกใหม่อีกครั้ง', true);
+        return { ok: false, error: err };
+      }
       if (err && err.isNetworkError) {
         const qRes = enqueueOutbox({ action, payload, client_tx_id });
         if (qRes.ok) {

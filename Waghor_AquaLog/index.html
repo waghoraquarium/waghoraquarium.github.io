@@ -4869,7 +4869,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({ action, ...authPayload }),
           redirect: 'follow'
-        }, 25000);
+        }, 35000);
         if (!res.ok) throw new Error('HTTP ' + res.status);
         json = await res.json();
       }
@@ -5031,6 +5031,19 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       return (state.mortalityAlerts || []).find(a => String(a.alert_id || '').toUpperCase() === cleanId.toUpperCase()) || null;
     }
 
+    let _bgCloudSyncTimer = null;
+    let _bgCloudSyncOpts = null;
+    function scheduleBackgroundSyncFromCloud(opts, delayMs = 1500) {
+      if (opts && opts.nocache) _bgCloudSyncOpts = Object.assign({}, _bgCloudSyncOpts || {}, { nocache: true });
+      if (_bgCloudSyncTimer) clearTimeout(_bgCloudSyncTimer);
+      _bgCloudSyncTimer = setTimeout(() => {
+        const merged = _bgCloudSyncOpts || undefined;
+        _bgCloudSyncTimer = null;
+        _bgCloudSyncOpts = null;
+        syncFromCloud(true, merged);
+      }, delayMs);
+    }
+
     async function syncFromCloud(silent, opts) {
       const url = getApiUrl();
       if (!url) return false;
@@ -5165,10 +5178,16 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       const workPromise = (async () => {
         try {
           let json;
+          const postStartMs = Date.now();
           try {
             json = await sendRawCloudPost(action, txPayload);
           } catch (firstErr) {
-            // Automatic 1-time retry after 1.2s for transient Apps Script cold starts / network blips
+            const elapsedMs = Date.now() - postStartMs;
+            const isTimeoutErr = /หมดเวลาเชื่อมต่อ|AbortError|timeout/i.test(String(firstErr && firstErr.message || ''));
+            if (isTimeoutErr || elapsedMs > 18000) {
+              throw firstErr;
+            }
+            // Automatic 1-time retry after 1.2s for fast transient network blips / cold starts
             await new Promise(r => setTimeout(r, 1200));
             json = await sendRawCloudPost(action, txPayload);
           }
@@ -5195,6 +5214,9 @@ html[data-theme="dark"] .waka-pill-btn:hover,
               errorMessage: json.error || 'เซสชันหมดอายุ กรุณาเข้าสู่ระบบใหม่',
               queued: cnt
             };
+          }
+          if (json && json.code === 'LOCK_TIMEOUT') {
+            return { ok: false, lockTimeout: true, serverError: json.error || 'มีผู้ใช้งานกำลังบันทึกพร้อมกันหลายคน กรุณารอสักครู่แล้วลองใหม่' };
           }
           // Confirmed server business rejection -> remove outbox entry
           if (isOutboxQueued) removePendingByIds(new Set([entry.id]));
@@ -6790,7 +6812,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
               if (loc) { loc.death_id = r.data.death_id; saveState(); }
             }
             showToast(`บันทึกลงชีตแล้ว: ${sp.species_name_th} ${qty} ตัว (${fmtMoney(sim.totalCost)} บ.)`);
-            syncFromCloud(true, { nocache: Boolean(activeAlertId) });
+            scheduleBackgroundSyncFromCloud({ nocache: Boolean(activeAlertId) }, 1500);
           }
           else if (r.serverError) { showToast('ชีตปฏิเสธ: ' + r.serverError, true); syncFromCloud(true, { nocache: true }); }
           else { showToast(`ส่งลงชีตไม่สำเร็จ (${r.errorMessage || 'ออฟไลน์'}) เก็บเข้าคิวรอส่งอัตโนมัติแล้ว (${r.queued || 1} รายการ)`, true); }
@@ -7064,7 +7086,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       saveState();
       renderAll();
       postToCloud('confirmTransfer', { move_id: moveId, received_by: state.activeStaffId }).then(r => {
-        if (r.ok) { showToast(`ยืนยันรับเข้าลงชีตแล้ว: ตู้ ${escapeHtml(m.to_tank_id)}`); syncFromCloud(true); }
+        if (r.ok) { showToast(`ยืนยันรับเข้าลงชีตแล้ว: ตู้ ${escapeHtml(m.to_tank_id)}`); scheduleBackgroundSyncFromCloud(null, 1500); }
         else if (r.serverError) { showToast('ชีตปฏิเสธ: ' + r.serverError, true); syncFromCloud(true, { nocache: true }); }
         else { showToast(`ยืนยันรับเข้าในเครื่องแล้ว: ตู้ ${escapeHtml(m.to_tank_id)} (ออฟไลน์)`); }
       });
@@ -7092,7 +7114,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       saveState();
       renderAll();
       postToCloud('rejectTransfer', { move_id: moveId, received_by: state.activeStaffId }).then(r => {
-        if (r.ok) { showToast(`ตีกลับรายการในชีตแล้ว: คืนตู้ ${escapeHtml(m.from_tank_id)}`); syncFromCloud(true); }
+        if (r.ok) { showToast(`ตีกลับรายการในชีตแล้ว: คืนตู้ ${escapeHtml(m.from_tank_id)}`); scheduleBackgroundSyncFromCloud(null, 1500); }
         else if (r.serverError) { showToast('ชีตปฏิเสธ: ' + r.serverError, true); syncFromCloud(true, { nocache: true }); }
         else { showToast(`ตีกลับรายการในเครื่องแล้ว (ออฟไลน์)`); }
       });
@@ -10551,7 +10573,7 @@ const THAI_SHORT_MONTHS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','�
         document.getElementById('modal-edit-death').classList.add('hidden');
         renderAll();
         postToCloud('editMortalityDetails', { death_id: id, death_date: deathDate, disposal_type: disposal, symptom, size_cm: m.size_cm, source_note: note }).then(r => {
-          if (r.ok) { showToast('บันทึกการแก้ไขลงชีตแล้ว'); syncFromCloud(true); }
+          if (r.ok) { showToast('บันทึกการแก้ไขลงชีตแล้ว'); scheduleBackgroundSyncFromCloud(null, 1500); }
           else if (r.serverError) { showToast('ชีตปฏิเสธ: ' + r.serverError, true); syncFromCloud(true, { nocache: true }); }
           else { showToast('บันทึกการแก้ไขในเครื่องแล้ว (ออฟไลน์)'); }
         });
@@ -10579,7 +10601,7 @@ const THAI_SHORT_MONTHS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','�
             renderAll();
             const commitCancel = () => {
               postToCloud('cancelMortality', { death_id: id, cancelled_by: state.activeStaffId }).then(r => {
-                if (r.ok) { showToast(`ยกเลิกรายการและคืนสต็อก ${m.qty} ตัว ลงชีตแล้ว`); syncFromCloud(true); }
+                if (r.ok) { showToast(`ยกเลิกรายการและคืนสต็อก ${m.qty} ตัว ลงชีตแล้ว`); scheduleBackgroundSyncFromCloud(null, 1500); }
                 else if (r.serverError) { showToast('ชีตปฏิเสธ: ' + r.serverError, true); syncFromCloud(true, { nocache: true }); }
                 else { showToast(`ยกเลิกรายการในเครื่องแล้ว (ออฟไลน์)`); }
               });
@@ -10644,7 +10666,7 @@ const THAI_SHORT_MONTHS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','�
             renderAll();
             const commitMoveCancel = () => {
               postToCloud('cancelMovement', { move_id: id, cancelled_by: state.activeStaffId }).then(r => {
-                if (r.ok) { showToast('ยกเลิกรายการและปรับคืนสต็อกในชีตแล้ว'); syncFromCloud(true); }
+                if (r.ok) { showToast('ยกเลิกรายการและปรับคืนสต็อกในชีตแล้ว'); scheduleBackgroundSyncFromCloud(null, 1500); }
                 else if (r.serverError) { showToast('ชีตปฏิเสธ: ' + r.serverError, true); syncFromCloud(true, { nocache: true }); }
                 else { showToast('ยกเลิกรายการในเครื่องแล้ว (ออฟไลน์)'); }
               });
@@ -11414,7 +11436,7 @@ const THAI_SHORT_MONTHS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','�
           source_type: newSource,
           warranty_until: newWarranty
         }).then(r => {
-          if (r.ok) { showToast('แยกล็อตและบันทึกลง Google Sheets เรียบร้อยแล้ว'); syncFromCloud(true); }
+          if (r.ok) { showToast('แยกล็อตและบันทึกลง Google Sheets เรียบร้อยแล้ว'); scheduleBackgroundSyncFromCloud(null, 1500); }
           else if (r.serverError) { showToast('ชีตปฏิเสธ: ' + r.serverError, true); syncFromCloud(true, { nocache: true }); }
           else { showToast('บันทึกรายการแยกล็อตในเครื่องแล้ว (ออฟไลน์)'); }
         });
