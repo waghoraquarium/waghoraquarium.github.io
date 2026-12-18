@@ -1285,7 +1285,115 @@
     display: none !important;
   }
 }
-</style>
+
+    /* === Waghor Central SSO Badge — Integrated in Header (No Floating Overlap) === */
+    .bot-header-inner {
+      min-height: 4rem;
+      padding-top: 0.45rem;
+      padding-bottom: 0.45rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .bot-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.375rem;
+      flex-shrink: 0;
+    }
+    #waghor-user-badge {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    #waghor-user-badge:empty {
+      display: none;
+    }
+    header:has(#waghor-user-badge .waghor-auth-badge) #header-legacy-user-pill,
+    header.sso-badge-mounted #header-legacy-user-pill {
+      display: none !important;
+    }
+    #waghor-user-badge .waghor-auth-badge {
+      position: static !important;
+      background: var(--bot-surface);
+      border: 1px solid var(--bot-border);
+      color: var(--bot-text);
+      box-shadow: 0 2px 8px rgba(4, 120, 87, 0.08);
+      border-radius: 9999px;
+      padding: 4px 6px 4px 12px;
+      gap: 8px;
+      min-height: 40px;
+      max-width: 100%;
+    }
+    #waghor-user-badge .waghor-auth-badge-info {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+      min-width: 0;
+    }
+    #waghor-user-badge .waghor-auth-badge-name {
+      color: var(--bot-text);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      max-width: 150px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    #waghor-user-badge .waghor-auth-badge-role {
+      color: var(--bot-muted);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    #waghor-user-badge .waghor-auth-badge-bio {
+      min-height: 30px;
+      padding: 0 10px;
+      font-size: 0.75rem;
+      border-radius: 9999px;
+      white-space: nowrap;
+    }
+    #waghor-user-badge .waghor-auth-badge-logout {
+      min-height: 32px;
+      padding: 0 12px;
+      font-size: 0.75rem;
+      border-radius: 9999px;
+      white-space: nowrap;
+    }
+    html[data-theme="dark"] #waghor-user-badge .waghor-auth-badge {
+      background: rgba(15, 42, 34, 0.92);
+      border-color: rgba(52, 211, 153, 0.28);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+    html[data-theme="dark"] #waghor-user-badge .waghor-auth-badge-bio {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(52, 211, 153, 0.45);
+      color: #6EE7B7;
+    }
+    html[data-theme="dark"] #waghor-user-badge .waghor-auth-badge-logout {
+      background: rgba(244, 63, 94, 0.2);
+      border-color: rgba(251, 113, 133, 0.45);
+      color: #FFE4E6;
+    }
+    @media (max-width: 767px) {
+      #waghor-user-badge {
+        width: 100%;
+        order: 3;
+      }
+      #waghor-user-badge .waghor-auth-badge {
+        width: 100%;
+        justify-content: space-between;
+        border-radius: 14px;
+        padding: 5px 8px 5px 12px;
+      }
+      #waghor-user-badge .waghor-auth-badge-name {
+        max-width: 170px;
+      }
+    }
+
+  </style>
 <script id="waghor-micro-ux-js">
 (function () {
   if (window.WaghorMicroUX) return;
@@ -1883,7 +1991,7 @@
 
   <!-- TOP HEADER (Apple Botanical Frosted Glass) -->
   <header class="sticky top-0 z-40 bot-header no-print">
-    <div class="max-w-6xl mx-auto px-3 sm:px-5 h-16 flex items-center justify-between gap-2">
+    <div class="max-w-6xl mx-auto px-3 sm:px-5 bot-header-inner">
       <div class="flex items-center gap-2.5 min-w-0">
         <div class="w-10 h-10 rounded-2xl bg-white flex items-center justify-center shrink-0 overflow-hidden p-0.5 shadow-sm" style="border: 1px solid var(--bot-border);">
           <img src="data:image/webp;base64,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" alt="Waghor AquaBreed" width="38" height="38" class="w-full h-full object-contain" />
@@ -1909,13 +2017,14 @@
         <button id="btn-open-settings" type="button" aria-label="ตั้งค่าระบบสำหรับผู้ดูแล" title="ตั้งค่าระบบ (Admin)" class="hidden tap-target p-2 rounded-2xl items-center justify-center transition" style="background: var(--bot-surface-alt); color: var(--bot-text); border: 1px solid var(--bot-border);">
           <i data-lucide="settings" class="w-4 h-4" aria-hidden="true"></i>
         </button>
-        <div class="flex items-center gap-1 sm:gap-1.5 pl-2 pr-1 py-1 rounded-2xl text-xs font-semibold" style="background: var(--bot-badge-bg); color: var(--bot-badge-fg); border: 1px solid var(--bot-border);">
+        <div id="header-legacy-user-pill" class="flex items-center gap-1 sm:gap-1.5 pl-2 pr-1 py-1 rounded-2xl text-xs font-semibold" style="background: var(--bot-badge-bg); color: var(--bot-badge-fg); border: 1px solid var(--bot-border);">
           <i data-lucide="user-check" class="w-4 h-4 shrink-0 hidden sm:inline" aria-hidden="true"></i>
           <span id="header-staff-name" class="max-w-[54px] sm:max-w-[90px] truncate">-</span>
           <span id="header-role-badge" class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-amber-400 text-slate-950 hidden sm:inline-block" data-admin-badge="1">ADMIN</span>
           <button id="btn-logout" type="button" aria-label="ออกจากระบบหรือเปลี่ยนผู้ใช้" title="ออกจากระบบ / เปลี่ยนผู้ใช้" class="min-h-[44px] sm:min-h-[38px] px-2.5 py-1 rounded-xl text-[11px] font-bold transition" style="background: var(--bot-accent); color: var(--bot-accent-fg);">ออก</button>
         </div>
       </div>
+      <div id="waghor-user-badge"></div>
     </div>
 
     <!-- Desktop Tab Bar -->
@@ -9124,8 +9233,11 @@
             appKey: 'Perm_Breeding',
             requireLogin: false,
             hubUrl: '../WaghorHub/index.html',
+            badgeContainer: '#waghor-user-badge',
             onAuthenticated: (profile) => {
               try {
+                const hdr = document.querySelector('header.bot-header');
+                if (hdr) hdr.classList.add('sso-badge-mounted');
                 const tok = window.WaghorAuth.getToken ? window.WaghorAuth.getToken() : '';
                 if (tok && profile) {
                   const raw = localStorage.getItem('waghor_sso_session');
@@ -9135,6 +9247,13 @@
                   }
                 }
               } catch (err) { console.error('SSO bridge sync error:', err); }
+            },
+            onLogout: () => {
+              try {
+                const hdr = document.querySelector('header.bot-header');
+                if (hdr) hdr.classList.remove('sso-badge-mounted');
+                localStorage.removeItem('waghor_sso_session');
+              } catch (err) { console.error('SSO logout sync error:', err); }
             }
           });
         } catch (err) { console.error('WaghorAuth init warning:', err); }
