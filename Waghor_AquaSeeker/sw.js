@@ -1,14 +1,22 @@
 const CACHE_PREFIX = 'waghor-aquaseeker-';
-const CACHE_NAME = 'waghor-aquaseeker-v1.1.1';
+const CACHE_NAME = 'waghor-aquaseeker-v1.2.0';
 
 const ASSETS_TO_CACHE = [
   './manifest.json',
   './',
   './index.html',
   './assets/cert-template-default.jpg?v=1',
-  './assets/target-pacu-red.jpg?v=1',
-  './assets/target-starfish.jpg?v=1',
+  './assets/target-eagle-ray.jpg?v=2',
+  './assets/target-moon-jelly.jpg?v=2',
+  './assets/target-pacu.jpg?v=2',
+  './assets/target-sand-goby.jpg?v=2',
+  './assets/target-stone-fish.jpg?v=2',
+  './assets/target-turtle.jpg?v=2',
+  './assets/target-yellow-wrasse.jpg?v=2',
   './assets/sfx-cert.mp3?v=1',
+  './model/model.json',
+  './model/metadata.json',
+  './model/weights.bin',
   'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=VT323&display=swap'
 ];
 

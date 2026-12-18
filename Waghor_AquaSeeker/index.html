@@ -1978,7 +1978,7 @@
           <div class="card" id="demoControlsCard">
             <div class="card-head">
               <span>โหมดจำลอง (สลับภาพหน้าตู้)</span>
-              <span>MVP 2+1</span>
+              <span>7 SPECIES</span>
             </div>
             <div class="demo-strip" id="demoStrip"></div>
           </div>
@@ -2079,10 +2079,10 @@
 
           <div class="card">
             <div class="card-head">
-              <span>คลาสใน TEACHABLE MACHINE (MVP 2+1)</span>
+              <span>คลาสในโมเดล AI (7 SPECIES BUNDLED)</span>
               <span>CLASS NAMES</span>
             </div>
-            <div class="code-box">1) pacu_red &nbsp;&nbsp;→ ปลาเปคูแดง (Min: 0.85)<br>2) starfish &nbsp;&nbsp;→ ดาวทะเล (Min: 0.85)<br>3) background → พื้นหลัง/ตู้เปล่า</div>
+            <div class="code-box">1) eagle_ray &nbsp;&nbsp;&nbsp;&nbsp;→ ปลากระเบนนกจุดขาว (Min: 0.85)<br>2) moon_jelly &nbsp;&nbsp;&nbsp;→ แมงกะพรุนพระจันทร์ (Min: 0.85)<br>3) pacu &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→ ปลาเปคู (Min: 0.85)<br>4) sand_goby &nbsp;&nbsp;&nbsp;&nbsp;→ ปลาบู่ทราย (Min: 0.80)<br>5) stone_fish &nbsp;&nbsp;&nbsp;→ ปลาหิน (Min: 0.80)<br>6) turtle &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→ เต่าทะเล (Min: 0.85)<br>7) yellow_wrasse → ปลานกขุนทองเหลือง (Min: 0.85)</div>
             <button type="button" class="btn-secondary full" id="btnOpenResetModal">รีเซ็ตความคืบหน้าเกมในเครื่องนี้</button>
           </div>
         </section>
@@ -2157,33 +2157,93 @@
       // PRODUCTION CONFIG (วาง Web App URL หลัง Deploy Code.gs ที่นี่)
       // =====================================================================
       const DEFAULT_APPS_SCRIPT_URL = '';
-      const DEFAULT_TM_MODEL_URL = '';
+      const DEFAULT_TM_MODEL_URL = './model/';
       const DEFAULT_CERT_TEMPLATE_SRC = './assets/cert-template-default.jpg?v=1';
 
       const DEFAULT_TARGETS = [
         {
           id: 'WG-01',
-          className: 'pacu_red',
-          nameTh: 'ปลาเปคูแดง',
-          nameEn: 'Red-bellied Pacu',
-          nameSci: 'Piaractus brachypomus',
-          clue1: 'ปลาน้ำจืดลำตัวป้อมแบนสีเงิน แต่ใต้ท้องและครีบด้านล่างมีสีแดงส้มสด หน้าตาละม้ายคล้ายปิรันยาแต่จริง ๆ แล้วชอบกินพืชและผลไม้เป็นหลัก แถมมีฟันสี่เหลี่ยมคล้ายฟันคน!',
-          clue2: 'พิกัดโซน: ตู้จัดแสดงปลาน้ำจืดขนาดใหญ่ (โซนน้ำจืดฝั่งต้นทาง)',
+          className: 'eagle_ray',
+          nameTh: 'ปลากระเบนนกจุดขาว',
+          nameEn: 'Spotted Eagle Ray',
+          nameSci: 'Aetobatus ocellatus',
+          clue1: 'นักร่อนแห่งท้องทะเลที่มีครีบอกแผ่กว้างคล้ายปีกนก ด้านหลังสีเข้มแต้มจุดขาวกระจายทั่วตัว ใต้ท้องสีขาวสะอาด และมีหางเรียวยาวยื่นออกไปด้านหลัง',
+          clue2: 'พิกัดโซน: ตู้จัดแสดงขนาดใหญ่ / อุโมงค์ปลาทะเล (มักว่ายโฉบผ่านกลางน้ำอย่างสง่างาม)',
           minConfidence: 0.85,
-          fact: 'ปลาเปคูแดงมีถิ่นกำเนิดในลุ่มแม่น้ำแอมะซอน แม้จะมีลักษณะภายนอกคล้ายปลาปิรันยาแต่มีนิสัยสงบกว่าและใช้ฟันกรามที่แข็งแรงในการบดเคี้ยวเมล็ดพืชและผลไม้ที่ตกลงน้ำ',
-          img: './assets/target-pacu-red.jpg?v=1'
+          fact: 'ปลากระเบนนกจุดขาวใช้จะงอยปากที่แข็งแรงคุ้ยหาหอยและปูตามพื้นทราย ลวดลายจุดขาวบนแผ่นหลังของแต่ละตัวมีเอกลักษณ์เฉพาะไม่ซ้ำกันคล้ายลายนิ้วมือมนุษย์',
+          img: './assets/target-eagle-ray.jpg?v=2'
         },
         {
           id: 'WG-02',
-          className: 'starfish',
-          nameTh: 'ดาวทะเล',
-          nameEn: 'Tropical Sea Star',
-          nameSci: 'Asteroidea',
-          clue1: 'สัตว์ทะเลไร้กระดูกสันหลังที่มีแฉกสมมาตร 5 แฉกชัดเจน เคลื่อนที่ช้า ๆ บนพื้นทรายหรือโขดหินด้วย "เท้าท่อ" นับร้อยใต้ลำตัว และสามารถงอกแขนใหม่ได้หากขาดหายไป',
-          clue2: 'พิกัดโซน: ตู้จัดแสดงแนวปะการังน้ำตื้น / พื้นทรายชายฝั่ง',
+          className: 'moon_jelly',
+          nameTh: 'แมงกะพรุนพระจันทร์',
+          nameEn: 'Moon Jellyfish',
+          nameSci: 'Aurelia aurita',
+          clue1: 'สัตว์ทะเลตัวโปร่งแสงรูปร่างคล้ายร่มที่ลอยพริ้วไหวเรืองแสงเบา ๆ ในน้ำ จุดเด่นคือลวดลายรูปเกือกม้า 4 วงตรงกลางร่มดูคล้ายใบโคลเวอร์ 4 แฉก',
+          clue2: 'พิกัดโซน: ตู้จัดแสดงแมงกะพรุนเรืองแสง (ตู้ทรงกระบอก/ไฟสีน้ำเงิน)',
           minConfidence: 0.85,
-          fact: 'ดาวทะเลไม่มีสมองและไม่มีเลือด แต่ใช้ระบบท่อน้ำ (Water Vascular System) ในการเคลื่อนไหวและเปิดเปลือกหอยกินเป็นอาหาร หากสูญเสียแขนไปหนึ่งข้างสามารถสร้างเนื้อเยื่อทดแทนใหม่ได้',
-          img: './assets/target-starfish.jpg?v=1'
+          fact: 'แมงกะพรุนพระจันทร์มีน้ำเป็นส่วนประกอบในร่างกายมากถึง 95% ไม่มีสมอง หัวใจ หรือกระดูก และลวดลาย 4 วงตรงกลางร่มแท้จริงแล้วคืออวัยวะสืบพันธุ์ของมัน',
+          img: './assets/target-moon-jelly.jpg?v=2'
+        },
+        {
+          id: 'WG-03',
+          className: 'pacu',
+          nameTh: 'ปลาเปคู',
+          nameEn: 'Black Pacu (Tambaqui)',
+          nameSci: 'Colossoma macropomum',
+          clue1: 'ปลาน้ำจืดลำตัวป้อมแบนขนาดใหญ่สีเทาเข้มถึงดำ หน้าตาละม้ายคล้ายปิรันยาแต่จริง ๆ แล้วชอบกินพืชและผลไม้เป็นหลัก แถมมีฟันสี่เหลี่ยมคล้ายฟันคน!',
+          clue2: 'พิกัดโซน: ตู้จัดแสดงปลาน้ำจืดขนาดใหญ่ (โซนปลาน้ำจืด)',
+          minConfidence: 0.85,
+          fact: 'ปลาเปคูมีถิ่นกำเนิดในลุ่มแม่น้ำแอมะซอน แม้จะมีลักษณะภายนอกคล้ายปลาปิรันยาแต่มีนิสัยสงบกว่า และใช้ฟันกรามที่แข็งแรงในการบดเคี้ยวเมล็ดพืชและผลไม้ที่ตกลงน้ำ',
+          img: './assets/target-pacu.jpg?v=2'
+        },
+        {
+          id: 'WG-04',
+          className: 'sand_goby',
+          nameTh: 'ปลาบู่ทราย',
+          nameEn: 'Reef Sand Goby',
+          nameSci: 'Istigobius sp.',
+          clue1: 'ปลานักพรางตัวขนาดเล็ก ลำตัวเรียวยาวมีลวดลายจุดกระสีน้ำตาล-เทา-ฟ้าจาง ๆ ชอบนอนหมอบนิ่ง ๆ หรือกระดึ๊บตัวอยู่บนพื้นกรวดปะการังใกล้กอปะการังอ่อน',
+          clue2: 'พิกัดโซน: ตู้จัดแสดงแนวปะการังน้ำตื้น (ลองมองต่ำลงไปตามพื้นทรายและกรวดปะการัง)',
+          minConfidence: 0.80,
+          fact: 'ปลาบู่ทรายมีบทบาทสำคัญในระบบนิเวศแนวปะการัง โดยจะอมทรายเข้าไปกรองกินอินทรียวัตถุและสัตว์หน้าดินขนาดเล็ก ช่วยพลิกฟื้นและทำความสะอาดพื้นทรายอยู่เสมอ',
+          img: './assets/target-sand-goby.jpg?v=2'
+        },
+        {
+          id: 'WG-05',
+          className: 'stone_fish',
+          nameTh: 'ปลาหิน',
+          nameEn: 'Reef Stonefish',
+          nameSci: 'Synanceia verrucosa',
+          clue1: 'สุดยอดนักพรางตัวแห่งท้องทะเล ผิวหนังขรุขระตะปุ่มตะป่ำสีน้ำตาลคล้ำดูราวกับก้อนหินที่มีตะไคร่เกาะ มักนอนนิ่งสนิทอยู่บนพื้นทรายรอเหยื่อผ่านหน้า',
+          clue2: 'พิกัดโซน: ตู้จัดแสดงสัตว์ทะเลมีพิษ / สัตว์พรางตัว (สังเกตก้อนหินที่ดูมีตาและปากใหญ่เชิดขึ้น)',
+          minConfidence: 0.80,
+          fact: 'ปลาหินจัดเป็นปลาที่มีพิษร้ายแรงที่สุดชนิดหนึ่งในโลก โดยซ่อนต่อมพิษไว้ที่ก้านครีบหลัง 13 ก้านเพื่อป้องกันตัว และสามารถพุ่งงับเหยื่อได้เร็วภายในเสี้ยววินาที',
+          img: './assets/target-stone-fish.jpg?v=2'
+        },
+        {
+          id: 'WG-06',
+          className: 'turtle',
+          nameTh: 'เต่าทะเล',
+          nameEn: 'Sea Turtle',
+          nameSci: 'Eretmochelys imbricata / Chelonia mydas',
+          clue1: 'สัตว์เลื้อยคลานแห่งท้องทะเลที่มีกระดองลวดลายสวยงามและขาคู่หน้าแบนยาวคล้ายใบพาย ว่ายน้ำได้อย่างคล่องแคล่วและมักโผล่หัวขึ้นมาหายใจเหนือผิวน้ำ',
+          clue2: 'พิกัดโซน: บ่อจัดแสดงเต่าทะเล (มองจากขอบบ่อลงไปในน้ำใสสีเขียว)',
+          minConfidence: 0.85,
+          fact: 'เต่าทะเลเป็นสัตว์สงวนและสัตว์คุ้มครองที่ช่วยรักษาสมดุลของแนวปะการังและแหล่งหญ้าทะเล เต่ากระช่วยกินฟองน้ำทะเลไม่ให้โตคลุมปะการัง ส่วนเต่าตนุช่วยเล็มหญ้าทะเลให้แตกยอดใหม่',
+          img: './assets/target-turtle.jpg?v=2'
+        },
+        {
+          id: 'WG-07',
+          className: 'yellow_wrasse',
+          nameTh: 'ปลานกขุนทองเหลือง',
+          nameEn: 'Yellow Wrasse (Canary Wrasse)',
+          nameSci: 'Halichoeres chrysus',
+          clue1: 'ปลาแนวปะการังลำตัวเรียวเล็กสีเหลืองสดใสสะดุดตาเหมือนนกคีรีบูน มีจุดสีดำเล็ก ๆ แต้มอยู่บนครีบหลัง ว่ายลัดเลาะไปมาตามกิ่งปะการังอย่างร่าเริง',
+          clue2: 'พิกัดโซน: ตู้จัดแสดงแนวปะการัง (มองหาประกายสีเหลืองสดที่ว่ายผ่านปะการังและดอกไม้ทะเล)',
+          minConfidence: 0.85,
+          fact: 'ปลานกขุนทองเหลืองเป็นนักกินปรสิตและสัตว์ไม่มีกระดูกสันหลังขนาดเล็กในแนวปะการัง และมีพฤติกรรมสุดน่ารักคือเมื่อตกกลางคืนจะมุดตัวลงไปซ่อนนอนใต้พื้นทรายเพื่อความปลอดภัย',
+          img: './assets/target-yellow-wrasse.jpg?v=2'
         }
       ];
 
@@ -2442,6 +2502,12 @@
         }
       }
 
+      function isValidModelUrl(raw) {
+        if (!raw) return false;
+        if (isValidHttpsUrl(raw)) return true;
+        return /^\.?\/[a-zA-Z0-9_./-]+$/.test(raw) && !raw.includes('..');
+      }
+
       function validateImageFile(file) {
         const MAX_BYTES = 10 * 1024 * 1024;
         if (!file || !file.type || !file.type.startsWith('image/')) {
@@ -2611,7 +2677,7 @@
           const cfg = JSON.parse(localStorage.getItem(STORAGE_CFG_KEY) || 'null');
           if (cfg) {
             if (cfg.appsScriptUrl && isValidHttpsUrl(cfg.appsScriptUrl)) state.appsScriptUrl = cfg.appsScriptUrl;
-            if (cfg.tmModelUrl && isValidHttpsUrl(cfg.tmModelUrl)) state.tmModelUrl = cfg.tmModelUrl;
+            if (cfg.tmModelUrl && isValidModelUrl(cfg.tmModelUrl)) state.tmModelUrl = cfg.tmModelUrl;
           }
           el.sheetApiInput.value = state.appsScriptUrl;
           el.tmUrlInput.value = state.tmModelUrl;
@@ -3149,7 +3215,7 @@
             }
           }
         }
-        if (data.settings && isValidHttpsUrl(data.settings.MODEL_URL)) {
+        if (data.settings && isValidModelUrl(data.settings.MODEL_URL)) {
           state.tmModelUrl = data.settings.MODEL_URL;
           el.tmUrlInput.value = state.tmModelUrl;
         }
@@ -3242,7 +3308,7 @@
 
       async function loadTMModel(url, opts) {
         const options = opts || {};
-        if (!isValidHttpsUrl(url)) return;
+        if (!isValidModelUrl(url)) return;
         const cleanUrl = url.endsWith('/') ? url : url + '/';
         if (inFlightModelLoads[cleanUrl]) return inFlightModelLoads[cleanUrl];
         const task = (async () => {
@@ -3604,8 +3670,8 @@
           el.sheetApiInput.focus();
           return;
         }
-        if (rawTm && !isValidHttpsUrl(rawTm)) {
-          setFieldError(el.tmUrlInput, el.setupErrorBox, 'URL ของ Teachable Machine ต้องขึ้นต้นด้วย https:// เท่านั้น');
+        if (rawTm && !isValidModelUrl(rawTm)) {
+          setFieldError(el.tmUrlInput, el.setupErrorBox, 'URL ของโมเดล AI ต้องขึ้นต้นด้วย https:// หรือ ./model/');
           SFX.play('miss');
           el.tmUrlInput.focus();
           return;
