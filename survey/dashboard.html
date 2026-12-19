@@ -803,6 +803,31 @@
         transition: none !important;
       }
     }
+
+    /* Inline Waghor Central SSO Badge Slot (No Header Overlap) */
+    #waghor-auth-slot {
+      max-width: 1200px;
+      margin: 0 auto 0.55rem;
+      display: flex;
+      justify-content: flex-end;
+    }
+    #waghor-auth-slot:empty { display: none; }
+    #waghor-auth-slot .waghor-auth-badge {
+      width: 100%;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      padding: 0.4rem 0.7rem;
+      border-radius: 0.75rem;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: none;
+      color: #FFFFFF;
+    }
+    #waghor-auth-slot .waghor-auth-badge-name { color: #FFFFFF; font-size: 13px; }
+    @media (min-width: 640px) {
+      #waghor-auth-slot .waghor-auth-badge { width: auto; flex-wrap: nowrap; }
+    }
   </style>
   <link rel="stylesheet" href="../shared/ui/waghor_design_tokens.css?v=20261219">
 
@@ -856,6 +881,7 @@
   ></button>
 
   <header class="dash-header">
+    <div id="waghor-auth-slot"></div>
     <div class="dash-header-inner">
       <div class="dash-brand">
         <h1 class="dash-brand-title">AquaVoice — สรุปผลความพึงพอใจ</h1>
@@ -2025,6 +2051,7 @@
         window.WaghorAuth.init({
           authUrl: CENTRAL_AUTH_URL,
           requireLogin: true,
+          badgeContainer: '#waghor-auth-slot',
           hubUrl: HUB_URL,
           onAuthenticated: function (profileArg) {
             const profile = (profileArg && profileArg.profile) || (profileArg && profileArg.staffId ? profileArg : null) || window.WaghorAuth.getUser() || {};
@@ -2043,7 +2070,7 @@
             const refreshBtn = document.getElementById('btn-refresh');
             if (pill) {
               pill.textContent = (profile.fullName || profile.staffId || 'ADMIN') + ' • ADMIN';
-              pill.hidden = false;
+              pill.hidden = Boolean(document.getElementById('waghor-auth-slot'));
             }
             if (refreshBtn) refreshBtn.hidden = false;
             loadOnlineData();

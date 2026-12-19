@@ -2711,6 +2711,25 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         animation: none;
       }
     }
+
+    /* Inline Staff SSO Badge inside Staff Dashboard Modal (No Floating Overlap) */
+    #staffAuthBadgeSlot {
+      margin-bottom: 0.75rem;
+      display: flex;
+      justify-content: flex-end;
+    }
+    #staffAuthBadgeSlot:empty { display: none; }
+    #staffAuthBadgeSlot .waghor-auth-badge {
+      position: static !important;
+      width: 100%;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      box-shadow: none;
+    }
+    @media (min-width: 640px) {
+      #staffAuthBadgeSlot .waghor-auth-badge { width: auto; flex-wrap: nowrap; }
+    }
   </style>
   <script id="waghor-micro-ux-js">
     (function () {
@@ -3634,6 +3653,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         </button>
       </div>
       <div class="sheet-body">
+        <div id="staffAuthBadgeSlot"></div>
         <!-- Toolbar -->
         <div class="staff-toolbar">
           <div class="staff-filters">
@@ -3951,7 +3971,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
           appKey: null,
           requireLogin: false,
           hubUrl: "../WaghorHub/index.html",
-          badgeContainer: null
+          badgeContainer: "#staffAuthBadgeSlot"
         }).catch((err) => {
           console.warn("[AquaChoice SSO] silent init warning:", err);
         });

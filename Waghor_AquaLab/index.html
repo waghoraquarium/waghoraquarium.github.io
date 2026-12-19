@@ -496,6 +496,56 @@
     @media (min-width: 768px) {
       body.on-record-tab { padding-bottom: 108px !important; }
     }
+
+    /* Inline Waghor Central SSO Badge Slot (Zero Header Overlap) */
+    #waghor-auth-slot {
+      display: flex;
+      justify-content: flex-end;
+      width: 100%;
+    }
+    #waghor-auth-slot:empty {
+      display: none;
+    }
+    #waghor-auth-slot .waghor-auth-badge {
+      width: 100%;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      padding: 0.45rem 0.7rem;
+      border-radius: 0.85rem;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: none;
+      color: #FFFFFF;
+    }
+    #waghor-auth-slot .waghor-auth-badge-name {
+      color: #FFFFFF;
+      font-size: 13px;
+    }
+    #waghor-auth-slot .waghor-auth-badge-role {
+      background: rgba(56, 189, 248, 0.22);
+      color: #E0F2FE;
+    }
+    #waghor-auth-slot .waghor-auth-badge-bio,
+    #waghor-auth-slot .waghor-auth-badge-logout {
+      min-height: 36px;
+      padding: 0.25rem 0.7rem;
+      font-size: 13px;
+    }
+    @media (min-width: 640px) {
+      #waghor-auth-slot .waghor-auth-badge {
+        width: auto;
+        flex-wrap: nowrap;
+      }
+    }
+    /* Lift toast cleanly above mobile bottom navigation */
+    @media (max-width: 767px) {
+      #toastContainer {
+        bottom: 84px !important;
+      }
+    }
   </style>
 <style id="waghor-no-zoom-css">*,*::before,*::after{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y;}html,body{touch-action:pan-x pan-y!important;-ms-touch-action:pan-x pan-y!important;}@supports (-webkit-touch-callout:none){input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:max(16px,1em)!important;}}</style><script id="waghor-no-zoom-js">(function(){var o={passive:false,capture:true};var p=function(e){if(e.cancelable!==false)e.preventDefault();};var t=function(e){if((e.touches&&e.touches.length>1)||(typeof e.scale==="number"&&e.scale!==1)){if(e.cancelable!==false)e.preventDefault();}};["gesturestart","gesturechange","gestureend"].forEach(function(ev){document.addEventListener(ev,p,o);window.addEventListener(ev,p,o);});document.addEventListener("touchstart",t,o);document.addEventListener("touchmove",t,o);})();</script>
 </head>
@@ -526,7 +576,8 @@
 
   <!-- Brand Header & Workspace Control Bar -->
   <header class="brand-header text-white pt-4 pb-4 px-4 no-print">
-    <div class="max-w-5xl mx-auto space-y-3.5">
+    <div class="max-w-5xl mx-auto space-y-3">
+      <div id="waghor-auth-slot"></div>
       <div class="flex items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
           <div class="w-11 h-11 rounded-xl bg-[#1D4ED8] flex items-center justify-center shrink-0 border border-white/20">
@@ -1192,6 +1243,8 @@
           u.fullName + ' (' + u.staffId + ') สิทธิ์: ' + (u.canWrite ? 'บันทึกและแก้ไขได้' : 'ดูข้อมูลอย่างเดียว');
       }
 
+      const roleToggleBtn = document.getElementById('btnRoleToggle');
+      if (roleToggleBtn) roleToggleBtn.classList.toggle('hidden', isLoggedIn && Boolean(document.getElementById('waghor-auth-slot')));
       document.getElementById('readOnlyBanner').classList.toggle('hidden', u.canWrite);
       document.getElementById('recordFormWrapper').classList.toggle('hidden', !u.canWrite);
       document.getElementById('btnEditNote').classList.toggle('hidden', !u.canWrite);
@@ -2507,6 +2560,7 @@
           authUrl: 'https://script.google.com/macros/s/AKfycbwd1QzNACiolz6p1VJc_4_TYtrsXojE5TjwmqTf5ju6eKAUrJ-LBO4uaYgx81K9Ow/exec',
           appKey: 'Perm_AquaLab',
           requireLogin: true,
+          badgeContainer: '#waghor-auth-slot',
           hubUrl: '../WaghorHub/index.html',
           onAuthenticated: function (profileArg) {
             const profile = (profileArg && profileArg.profile) || (profileArg && profileArg.staffId ? profileArg : null) || window.WaghorAuth.getUser();
