@@ -397,7 +397,7 @@
       position: fixed;
       left: 0;
       right: 0;
-      bottom: 64px;
+      bottom: calc(68px + env(safe-area-inset-bottom, 0px));
       z-index: 35;
       background: var(--wsu-surface-glass, rgba(255, 255, 255, 0.96));
       backdrop-filter: blur(12px);
@@ -491,7 +491,7 @@
       color: #E0F2FE;
     }
     body.on-record-tab {
-      padding-bottom: 152px !important;
+      padding-bottom: calc(184px + env(safe-area-inset-bottom, 0px)) !important;
     }
     @media (min-width: 768px) {
       body.on-record-tab { padding-bottom: 108px !important; }
@@ -543,7 +543,10 @@
     /* Lift toast cleanly above mobile bottom navigation */
     @media (max-width: 767px) {
       #toastContainer {
-        bottom: 84px !important;
+        bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important;
+      }
+      body.on-record-tab #toastContainer {
+        bottom: calc(168px + env(safe-area-inset-bottom, 0px)) !important;
       }
     }
   </style>
@@ -1869,6 +1872,14 @@
       document.body.classList.toggle('on-record-tab', showBar);
       if (!showBar) return;
 
+      const mobileNav = document.querySelector('nav.md\:hidden.fixed');
+      if (window.innerWidth < 768 && mobileNav) {
+        const navH = Math.ceil(mobileNav.getBoundingClientRect().height || 0);
+        if (navH > 0) bar.style.bottom = navH + 'px';
+      } else {
+        bar.style.bottom = '';
+      }
+
       if (state.recordMode === 'special') {
         const pid = (document.getElementById('spPoint') && document.getElementById('spPoint').value) || 'P1';
         const pt = getPointMeta(pid);
@@ -2525,6 +2536,15 @@
           if (targetBtn) targetBtn.click();
         });
       }
+
+      window.addEventListener('resize', () => {
+        if (state.activeTab === 'record') updateStickyBar();
+      });
+      document.addEventListener('click', (e) => {
+        if (e.target && e.target.closest && e.target.closest('[data-wsu-font]')) {
+          setTimeout(updateStickyBar, 40);
+        }
+      });
 
       // ESC key closes open modals
       window.addEventListener('keydown', (e) => {
