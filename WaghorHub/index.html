@@ -2505,6 +2505,258 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       .sync-spin, .sync-progress-bar { animation: none; }
     }
 
+  
+    /* =========================================================================
+       AQUARIUM TODAY DASHBOARD (Mobile Pulse Bar + Desktop Split-Screen)
+       ========================================================================= */
+    .hub-workspace {
+      display: block;
+    }
+    .hub-dashboard-col[hidden] { display: none !important; }
+    .hub-apps-col { min-width: 0; }
+
+    /* Mobile: ultra-compact 1-row Pulse Bar (never blocks App Grid) */
+    .pulse-bar-wrap {
+      margin: 12px 0 14px;
+    }
+    .pulse-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      padding: 2px 0;
+    }
+    .pulse-bar::-webkit-scrollbar { display: none; }
+    .pulse-chip {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: var(--surface, #FFFFFF);
+      border: 1px solid var(--border, #E2E8F0);
+      color: var(--ink, #0F172A);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      transition: border-color 180ms ease, background-color 180ms ease, transform 140ms ease;
+    }
+    .pulse-chip:hover { border-color: #93C5FD; }
+    .pulse-chip:active { transform: scale(0.98); }
+    .pulse-chip[aria-expanded="true"] {
+      background: #0B1F3A;
+      border-color: #0B1F3A;
+      color: #FFFFFF;
+    }
+    .pulse-dot {
+      width: 8px; height: 8px; border-radius: 999px; flex-shrink: 0;
+      background: #10B981;
+    }
+    .pulse-dot--warn { background: #D97706; }
+    .pulse-dot--info { background: #0284C7; }
+    .pulse-dot--muted { background: #94A3B8; }
+    .pulse-chip-val {
+      font-variant-numeric: tabular-nums;
+      opacity: 0.92;
+    }
+
+    /* Expandable Dashboard Panel (Mobile collapsed by default; Desktop always open in Left Column) */
+    .today-deck {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .today-deck[data-mobile-open="false"] {
+      display: none;
+    }
+    .today-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 2px;
+    }
+    .today-head-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #0B1F3A;
+      margin: 0;
+    }
+    .today-refresh-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 32px;
+      transition: background-color 160ms ease, border-color 160ms ease;
+    }
+    .today-refresh-btn:hover { background: #F1F5F9; border-color: #94A3B8; }
+
+    .today-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .today-card[hidden] { display: none !important; }
+    .today-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .today-card-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0F172A;
+      margin: 0;
+    }
+    .today-card-meta {
+      font-size: 12px;
+      color: #64748B;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+    .today-card-link {
+      font-size: 12px;
+      font-weight: 600;
+      color: #1D4ED8;
+      text-decoration: none;
+      white-space: nowrap;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: #EFF6FF;
+    }
+    .today-card-link:hover { background: #DBEAFE; }
+
+    /* AquaLab 4-Point Compact Grid */
+    .lab-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .lab-mini-pt {
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+    }
+    .lab-mini-pt--alert {
+      background: #FFFBEB;
+      border-color: #FDE68A;
+    }
+    .lab-mini-pt-name {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 4px;
+    }
+    .lab-mini-vals {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+    .lab-mini-vals strong { font-size: 15px; color: #0F172A; }
+    .lab-mini-vals .is-alert { color: #B45309; font-weight: 700; }
+    .lab-spark-wrap {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #F1F5F9;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .lab-spark-label {
+      font-size: 12px;
+      color: #64748B;
+      line-height: 1.35;
+    }
+
+    /* Compact Operational Trio (Schedule / Care / Voice) */
+    .today-ops-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .today-kpi-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .today-kpi-main {
+      font-size: 20px;
+      font-weight: 700;
+      color: #0F172A;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+    .today-kpi-sub {
+      font-size: 12.5px;
+      color: #475569;
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    /* Desktop Landscape (>= 1024px): Split-Screen Left Dashboard / Right App Directory */
+    @media (min-width: 1024px) {
+      .container { max-width: 1320px; }
+      .hub-workspace:not([data-sup-only="true"]) {
+        display: grid;
+        grid-template-columns: minmax(360px, 42%) minmax(0, 1fr);
+        gap: 24px;
+        align-items: start;
+        margin-top: 14px;
+      }
+      .hub-workspace:not([data-sup-only="true"]) .hub-dashboard-col {
+        position: sticky;
+        top: 76px;
+      }
+      .hub-workspace:not([data-sup-only="true"]) .pulse-bar-wrap {
+        display: none;
+      }
+      .hub-workspace:not([data-sup-only="true"]) .today-deck,
+      .hub-workspace:not([data-sup-only="true"]) .today-deck[data-mobile-open="false"] {
+        display: grid !important;
+        margin-top: 0;
+      }
+      .hub-workspace:not([data-sup-only="true"]) .today-card[hidden] {
+        display: block !important;
+      }
+      .hub-workspace:not([data-sup-only="true"]) .app-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+    }
+    @media (min-width: 1280px) {
+      .hub-workspace:not([data-sup-only="true"]) .app-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
   </style>
   <style id="waghor-micro-ux-css">
     .wmi-btn-loading {
@@ -3392,6 +3644,111 @@ button, .app-card, .btn-launch, .btn-small, .btn-mini {
       </div>
     </section>
 
+        <!-- ===================== SPLIT WORKSPACE (Dashboard ซ้าย / แอปขวา บน Desktop) ===================== -->
+    <div class="hub-workspace" id="hubWorkspace">
+      <aside class="hub-dashboard-col" id="hubDashboardCol" aria-label="ภาพรวมพิพิธภัณฑ์วันนี้" hidden>
+        <!-- Mobile Pulse Bar (1 แถวกะทัดรัด ไม่ดันปุ่มแอปตกจอ) -->
+        <div class="pulse-bar-wrap">
+          <div class="pulse-bar" id="aquaTodayBar" role="tablist" aria-label="สถานะด่วนประจำวัน">
+            <button type="button" class="pulse-chip" data-today-tab="lab" aria-expanded="false">
+              <span class="pulse-dot pulse-dot--warn" id="pulseDotLab"></span>
+              <span>น้ำ</span>
+              <span class="pulse-chip-val" id="pulseValLab">กำลังโหลด...</span>
+            </button>
+            <button type="button" class="pulse-chip" data-today-tab="schedule" aria-expanded="false">
+              <span class="pulse-dot pulse-dot--info" id="pulseDotSchedule"></span>
+              <span>นำชม</span>
+              <span class="pulse-chip-val" id="pulseValSchedule">-</span>
+            </button>
+            <button type="button" class="pulse-chip" data-today-tab="care" aria-expanded="false">
+              <span class="pulse-dot" id="pulseDotCare"></span>
+              <span>ดูแลตู้</span>
+              <span class="pulse-chip-val" id="pulseValCare">-</span>
+            </button>
+            <button type="button" class="pulse-chip" data-today-tab="voice" aria-expanded="false">
+              <span class="pulse-dot pulse-dot--info" id="pulseDotVoice"></span>
+              <span>ความพึงพอใจ</span>
+              <span class="pulse-chip-val" id="pulseValVoice">-</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Expandable Dashboard Deck (Mobile: กางเมื่อแตะชิป | Desktop: แสดงเต็มฝั่งซ้าย) -->
+        <div class="today-deck" id="todayDeck" data-mobile-open="false">
+          <div class="today-head">
+            <h2 class="today-head-title">ภาพรวมพิพิธภัณฑ์วันนี้</h2>
+            <button type="button" class="today-refresh-btn" id="todayRefreshBtn" title="อัปเดตข้อมูลล่าสุด">อัปเดต</button>
+          </div>
+
+          <!-- 1. AquaLab Water Quality Card -->
+          <article class="today-card" id="todayCardLab" data-today-panel="lab">
+            <div class="today-card-top">
+              <div>
+                <h3 class="today-card-title">คุณภาพน้ำล่าสุด (AquaLab)</h3>
+                <div class="today-card-meta" id="todayLabMeta">กำลังโหลดข้อมูลล่าสุด...</div>
+              </div>
+              <a class="today-card-link" href="../Waghor_AquaLab/" id="todayLabLink">เปิด AquaLab</a>
+            </div>
+            <div class="lab-mini-grid" id="todayLabGrid"></div>
+            <div class="lab-spark-wrap" id="todayLabSparkWrap" hidden>
+              <div class="lab-spark-label">
+                <strong style="color:#0F172A;display:block">แนวโน้ม 6 รอบล่าสุด</strong>
+                <span id="todayLabSparkSub">ค่าเฉลี่ยความเค็ม (ppt)</span>
+              </div>
+              <svg id="todayLabSparkSvg" width="136" height="36" viewBox="0 0 136 36" aria-hidden="true"></svg>
+            </div>
+          </article>
+
+          <div class="today-ops-grid">
+            <!-- 2. AquaSchedule Today Card -->
+            <article class="today-card" id="todayCardSchedule" data-today-panel="schedule">
+              <div class="today-card-top">
+                <div>
+                  <h3 class="today-card-title">ตารางคณะนำชมวันนี้</h3>
+                  <div class="today-card-meta" id="todayScheduleMeta">AquaSchedule</div>
+                </div>
+                <a class="today-card-link" href="../Waghor_AquaSchedule/">เปิดตาราง</a>
+              </div>
+              <div class="today-kpi-row">
+                <div class="today-kpi-main" id="todayScheduleMain">-</div>
+              </div>
+              <div class="today-kpi-sub" id="todayScheduleSub">กำลังตรวจสอบตารางนำชมวันนี้...</div>
+            </article>
+
+            <!-- 3. AquaCare / Daily Check Card -->
+            <article class="today-card" id="todayCardCare" data-today-panel="care">
+              <div class="today-card-top">
+                <div>
+                  <h3 class="today-card-title">การดูแลตู้และตรวจประจำวัน</h3>
+                  <div class="today-card-meta" id="todayCareMeta">AquaCare</div>
+                </div>
+                <a class="today-card-link" href="../AquaCare/">เปิด AquaCare</a>
+              </div>
+              <div class="today-kpi-row">
+                <div class="today-kpi-main" id="todayCareMain">-</div>
+              </div>
+              <div class="today-kpi-sub" id="todayCareSub">กำลังตรวจสอบสถานะตู้วันนี้...</div>
+            </article>
+
+            <!-- 4. AquaVoice Visitor Satisfaction Card -->
+            <article class="today-card" id="todayCardVoice" data-today-panel="voice">
+              <div class="today-card-top">
+                <div>
+                  <h3 class="today-card-title">ความพึงพอใจผู้เข้าชม</h3>
+                  <div class="today-card-meta" id="todayVoiceMeta">AquaVoice</div>
+                </div>
+                <a class="today-card-link" href="../survey/dashboard.html">ดูผลสำรวจ</a>
+              </div>
+              <div class="today-kpi-row">
+                <div class="today-kpi-main" id="todayVoiceMain">-</div>
+              </div>
+              <div class="today-kpi-sub" id="todayVoiceSub">กำลังตรวจสอบคะแนนล่าสุด...</div>
+            </article>
+          </div>
+        </div>
+      </aside>
+
+      <div class="hub-apps-col">
     <!-- My Action Center: ศูนย์รวมงานค้างประจำวัน -->
     <section class="action-center" id="actionCenter" aria-labelledby="actionCenterTitle" hidden>
       <div class="action-center-head">
@@ -3472,6 +3829,9 @@ button, .app-card, .btn-launch, .btn-small, .btn-mini {
       </div>
     </section>
 
+  
+      </div>
+    </div>
   </main>
 
   <!-- Footer -->
@@ -3709,7 +4069,9 @@ button, .app-card, .btn-launch, .btn-small, .btn-mini {
   const HUB_CONFIG = {
     name: "Waghor Hub",
     subtitle: "อุทยานวิทยาศาสตร์พระจอมเกล้า ณ หว้ากอ จ.ประจวบคีรีขันธ์",
-    version: "2.1.4",
+    version: "2.2.1",
+    aqualabApiUrl: "https://script.google.com/macros/s/AKfycbzmysyXnWDb47Kgwfvw7wsNDYMDr03FQHa6OTa_Gjb5SBJh0Mqr9ANd81ryuEQulVq4/exec",
+    aquavoiceApiUrl: "https://script.google.com/macros/s/AKfycbySbQ6bVgtBW7Dx5VkrngIG3iBRpYNrrFwCjpT6fNLXSmpKoYzf6_RLSFyFLSiA2xtb/exec",
     credit: "อุทยานวิทยาศาสตร์พระจอมเกล้า ณ หว้ากอ จังหวัดประจวบคีรีขันธ์",
     developer: "นราธิป ลีธีระ (นักวิชาการศึกษา) งานส่งเสริมวิชาการ และพัฒนาสื่อ กลุ่มพิพิธภัณฑ์สัตว์น้ำ",
     supportUrl: "https://www.waghor.go.th",
@@ -3930,8 +4292,9 @@ button, .app-card, .btn-launch, .btn-small, .btn-mini {
         icon: "icons/app-aqua-lab.png?v=1",
         fallbackIcon: "i-droplet",
         category: "exhibit",
-        url: "https://waghoraquarium.github.io/Waghor_AquaLab/",
+        url: "../Waghor_AquaLab/",
         badge: "New",
+        permKey: "Perm_AquaLab",
         color: "#0284C7",
         keywords: ["aqualab", "lab", "คุณภาพน้ำ", "water quality", "ph", "ความเค็ม", "salinity", "ppt", "กรดด่าง", "น้ำดาดฟ้า", "น้ำดิบ", "น้ำชายฝั่ง", "ตรวจน้ำ"]
       },
@@ -4034,15 +4397,23 @@ button, .app-card, .btn-launch, .btn-small, .btn-mini {
       );
     }
 
+    function hasAppPerm(perms, permKey) {
+      if (!permKey) return true;
+      const v = perms ? perms[permKey] : false;
+      if (v === true) return true;
+      const s = String(v === null || v === undefined ? "" : v).trim().toUpperCase();
+      return s === "TRUE" || s === "VIEW" || s === "EDIT";
+    }
+
     function getPermittedApps() {
       if (!currentUser) return [];
       const perms = (currentUser && currentUser.permissions && typeof currentUser.permissions === "object")
         ? currentUser.permissions
         : {};
       if (isSupportOnlyAccount(currentUser)) {
-        return APPS_DATA.filter(app => app.id === "maintenance-request" && (!app.permKey || perms[app.permKey] === true));
+        return APPS_DATA.filter(app => app.id === "maintenance-request" && hasAppPerm(perms, app.permKey));
       }
-      return APPS_DATA.filter(app => !app.permKey || perms[app.permKey] === true);
+      return APPS_DATA.filter(app => hasAppPerm(perms, app.permKey));
     }
 
     function getPermittedFavorites() {
@@ -7728,5 +8099,337 @@ button, .app-card, .btn-launch, .btn-small, .btn-mini {
   });
 })();
 </script>
+
+<script>
+(function initAquariumTodayDashboard() {
+  "use strict";
+  const CACHE_KEY = "waghor_hub_today_cache_v1";
+  const FALLBACK_LAB = {
+    hasData: true,
+    latestDate: "2026-11-30",
+    latestCreatedAt: "2026-11-30T03:00:00Z",
+    points: [
+      { id: "P1", name: "น้ำดาดฟ้า", ph: 8.46, salinity: 30, phOk: true, salOk: true, status: "normal" },
+      { id: "P2", name: "น้ำดิบ 1", ph: 8.52, salinity: 28, phOk: true, salOk: false, status: "alert" },
+      { id: "P3", name: "น้ำดิบ 2", ph: 8.51, salinity: 28, phOk: true, salOk: false, status: "alert" },
+      { id: "P4", name: "น้ำชายฝั่ง", ph: 8.55, salinity: 30, phOk: true, salOk: true, status: "normal" }
+    ],
+    outOfRangeCount: 2,
+    allNormal: false,
+    sparkline: [
+      { date: "2026-11-13", avgPh: 8.47, avgSal: 29.0 },
+      { date: "2026-11-16", avgPh: 8.48, avgSal: 29.0 },
+      { date: "2026-11-20", avgPh: 8.49, avgSal: 28.8 },
+      { date: "2026-11-23", avgPh: 8.50, avgSal: 29.0 },
+      { date: "2026-11-26", avgPh: 8.51, avgSal: 29.0 },
+      { date: "2026-11-30", avgPh: 8.51, avgSal: 29.0 }
+    ],
+    isFallback: true
+  };
+
+  let activeMobileTab = null;
+  let lastSessionStaffId = "";
+
+  function $(id) { return document.getElementById(id); }
+
+  function readAuthSession() {
+    try {
+      if (window.WaghorAuth && typeof window.WaghorAuth.getUser === "function") {
+        const u = window.WaghorAuth.getUser();
+        if (u && u.staffId) return { user: u, token: (window.WaghorAuth.getToken && window.WaghorAuth.getToken()) || "" };
+      }
+      const rawUser = localStorage.getItem("waghor_sso_user") || localStorage.getItem("waghor_auth_user");
+      const token = localStorage.getItem("waghor_sso_token") || localStorage.getItem("waghor_auth_token") || "";
+      if (rawUser) return { user: JSON.parse(rawUser), token: token };
+    } catch (_) {}
+    return null;
+  }
+
+  function isSupportUser(user) {
+    if (!user) return true;
+    const role = String(user.role || "").toUpperCase();
+    const sid = String(user.staffId || "").toUpperCase();
+    return sid.startsWith("SUP") || role === "SUPPORT_HEAD" || role === "SUPPORT" || role === "TECHNICIAN" || role === "TECH_LEAD" || role === "SUPERVISOR";
+  }
+
+  function formatThaiDateTime(isoDate, isoTs) {
+    const months = ["", "ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."];
+    let dLabel = "";
+    if (isoDate && isoDate.includes("-")) {
+      const p = isoDate.split("-");
+      dLabel = Number(p[2]) + " " + (months[Number(p[1])] || p[1]) + " " + ((Number(p[0]) + 543) % 100);
+    }
+    let tLabel = "";
+    if (isoTs) {
+      const dt = new Date(isoTs);
+      if (!isNaN(dt.getTime())) {
+        tLabel = dt.toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit", hour12: false }) + " น.";
+      }
+    }
+    if (dLabel && tLabel) return "ตรวจล่าสุด " + dLabel + " เวลา " + tLabel;
+    if (dLabel) return "ตรวจล่าสุด " + dLabel;
+    return "ยังไม่มีบันทึก";
+  }
+
+  function renderSparkline(svgEl, points) {
+    if (!svgEl || !Array.isArray(points) || points.length < 2) return;
+    const vals = points.map(p => Number(p.avgSal)).filter(v => !isNaN(v));
+    if (vals.length < 2) return;
+    const min = Math.min.apply(null, vals) - 1;
+    const max = Math.max.apply(null, vals) + 1;
+    const w = 136, h = 36, pad = 4;
+    const coords = vals.map((v, i) => {
+      const x = pad + (i / (vals.length - 1)) * (w - pad * 2);
+      const y = h - pad - ((v - min) / (max - min || 1)) * (h - pad * 2);
+      return [x.toFixed(1), y.toFixed(1)];
+    });
+    const d = coords.map((c, i) => (i === 0 ? "M" : "L") + c[0] + " " + c[1]).join(" ");
+    const last = coords[coords.length - 1];
+    svgEl.innerHTML =
+      '<path d="' + d + '" fill="none" stroke="#0284C7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<circle cx="' + last[0] + '" cy="' + last[1] + '" r="3.5" fill="#0B1F3A"/>';
+  }
+
+  function renderState(data) {
+    const lab = (data && data.lab && data.lab.hasData) ? data.lab : FALLBACK_LAB;
+    const outCnt = Number(lab.outOfRangeCount || 0);
+
+    // Pulse bar: Lab
+    const dotLab = $("pulseDotLab");
+    if (dotLab) dotLab.className = "pulse-dot " + (outCnt > 0 ? "pulse-dot--warn" : "");
+    const valLab = $("pulseValLab");
+    if (valLab) valLab.textContent = outCnt > 0 ? ("เฝ้าระวัง " + outCnt + " จุด") : "ปกติทุกจุด";
+
+    // Lab card
+    const labMeta = $("todayLabMeta");
+    if (labMeta) {
+      labMeta.textContent = formatThaiDateTime(lab.latestDate, lab.latestCreatedAt) + (lab.isFallback ? " (ข้อมูลตั้งต้น)" : "");
+    }
+    const labGrid = $("todayLabGrid");
+    if (labGrid && Array.isArray(lab.points)) {
+      labGrid.innerHTML = lab.points.map(pt => {
+        const isAlert = pt.status === "alert";
+        return '<div class="lab-mini-pt ' + (isAlert ? 'lab-mini-pt--alert' : '') + '">' +
+          '<div class="lab-mini-pt-name"><span>' + pt.name + '</span><span style="color:' + (isAlert ? '#B45309' : '#047857') + '">' + (isAlert ? 'เฝ้าระวัง' : 'ปกติ') + '</span></div>' +
+          '<div class="lab-mini-vals">' +
+            '<span>pH <strong class="' + (pt.phOk === false ? 'is-alert' : '') + '">' + (pt.ph !== null ? Number(pt.ph).toFixed(2) : '-') + '</strong></span>' +
+            '<span><strong class="' + (pt.salOk === false ? 'is-alert' : '') + '">' + (pt.salinity !== null ? pt.salinity : '-') + '</strong> ppt</span>' +
+          '</div>' +
+        '</div>';
+      }).join("");
+    }
+    const sparkWrap = $("todayLabSparkWrap");
+    if (sparkWrap && Array.isArray(lab.sparkline) && lab.sparkline.length >= 2) {
+      sparkWrap.hidden = false;
+      renderSparkline($("todayLabSparkSvg"), lab.sparkline);
+    }
+
+    // Schedule
+    const sch = data && data.schedule;
+    if (sch) {
+      const cnt = Number(sch.count || 0);
+      if ($("pulseValSchedule")) $("pulseValSchedule").textContent = cnt > 0 ? (cnt + " คณะ") : "ว่าง";
+      if ($("todayScheduleMain")) $("todayScheduleMain").textContent = cnt > 0 ? (cnt + " คณะวันนี้") : "ไม่มีคณะนำชมวันนี้";
+      if ($("todayScheduleSub")) $("todayScheduleSub").textContent = sch.subtitle || (cnt > 0 ? "ตรวจสอบรายละเอียดและเวลานัดใน AquaSchedule" : "พร้อมรับคณะเข้าชมทั่วไป");
+    } else {
+      if ($("pulseValSchedule")) $("pulseValSchedule").textContent = "ดูตาราง";
+      if ($("todayScheduleMain")) $("todayScheduleMain").textContent = "ตารางนำชมวันนี้";
+      if ($("todayScheduleSub")) $("todayScheduleSub").textContent = "กดเปิด AquaSchedule เพื่อดูรอบนำชมล่าสุด";
+    }
+
+    // Care
+    const care = data && data.care;
+    if (care) {
+      const pending = Number(care.pending || 0);
+      if ($("pulseDotCare")) $("pulseDotCare").className = "pulse-dot " + (pending > 0 ? "pulse-dot--warn" : "");
+      if ($("pulseValCare")) $("pulseValCare").textContent = pending > 0 ? ("ค้าง " + pending) : "ครบแล้ว";
+      if ($("todayCareMain")) $("todayCareMain").textContent = care.headline || (pending > 0 ? ("รอตรวจ " + pending + " รายการ") : "ตรวจครบเรียบร้อย");
+      if ($("todayCareSub")) $("todayCareSub").textContent = care.subtitle || "อัปเดตจากระบบ AquaCare ประจำวัน";
+    } else {
+      if ($("pulseValCare")) $("pulseValCare").textContent = "เช็กตู้";
+      if ($("todayCareMain")) $("todayCareMain").textContent = "สถานะดูแลตู้วันนี้";
+      if ($("todayCareSub")) $("todayCareSub").textContent = "กดเปิด AquaCare เพื่อดูความคืบหน้าแต่ละตู้";
+    }
+
+    // Voice
+    const voice = data && data.voice;
+    if (voice && voice.avgScore) {
+      if ($("pulseValVoice")) $("pulseValVoice").textContent = Number(voice.avgScore).toFixed(2) + "/5";
+      if ($("todayVoiceMain")) $("todayVoiceMain").textContent = Number(voice.avgScore).toFixed(2) + " / 5.00";
+      if ($("todayVoiceSub")) $("todayVoiceSub").textContent = "จากผู้ตอบแบบสอบถาม " + (voice.total || 0) + " รายการ (เดือนนี้)";
+    } else {
+      if ($("pulseValVoice")) $("pulseValVoice").textContent = "ดูผล";
+      if ($("todayVoiceMain")) $("todayVoiceMain").textContent = "สรุปผลผู้เข้าชม";
+      if ($("todayVoiceSub")) $("todayVoiceSub").textContent = "กดดูคะแนนและข้อเสนอแนะล่าสุดใน AquaVoice";
+    }
+  }
+
+  function loadCache() {
+    try {
+      const raw = localStorage.getItem(CACHE_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch (_) {}
+    return null;
+  }
+
+  function saveCache(obj) {
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify(obj)); } catch (_) {}
+  }
+
+  async function fetchJsonSafe(url, opts) {
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), 10000);
+    try {
+      const res = await fetch(url, Object.assign({}, opts || {}, { signal: ctrl.signal }));
+      if (!res.ok) return null;
+      return await res.json();
+    } catch (_) {
+      return null;
+    } finally {
+      clearTimeout(t);
+    }
+  }
+
+  async function refreshDashboardData(session) {
+    const btn = $("todayRefreshBtn");
+    if (btn) { btn.disabled = true; btn.textContent = "กำลังอัปเดต..."; }
+    const current = loadCache() || {};
+    const token = session && session.token ? session.token : "";
+
+    // 1. AquaLab live API (if URL configured)
+    let labApiUrl = (typeof HUB_CONFIG !== "undefined" && HUB_CONFIG.aqualabApiUrl) ? HUB_CONFIG.aqualabApiUrl : "";
+    try { const savedLab = localStorage.getItem("waghor_aqualab_api_url"); if (savedLab) labApiUrl = savedLab; } catch (_) {}
+    const tasks = [];
+
+    if (labApiUrl && token) {
+      tasks.push(
+        fetchJsonSafe(labApiUrl + "?action=getHubSummary&token=" + encodeURIComponent(token))
+          .then(res => { if (res && res.ok && res.data && res.data.hasData) current.lab = res.data; })
+      );
+    }
+
+    // 2. AquaSchedule summary
+    const schUrl = "https://script.google.com/macros/s/AKfycbz0Ed6qrZsusRUkj-386FgUwfbb0Ayy_AIo7Fww4m3cNVELV5D_MndkcQbnLJrl95Ebjg/exec";
+    if (token) {
+      tasks.push(
+        fetchJsonSafe(schUrl + "?action=getActionSummary&token=" + encodeURIComponent(token))
+          .then(res => {
+            if (res && (res.ok || res.success)) {
+              const items = Array.isArray(res.items) ? res.items : (res.data && Array.isArray(res.data.items) ? res.data.items : []);
+              const cnt = typeof res.count === "number" ? res.count : items.length;
+              current.schedule = {
+                count: cnt,
+                subtitle: items[0] && items[0].title ? ("ถัดไป: " + items[0].title) : (cnt > 0 ? "มีคณะเข้าชมตามตารางวันนี้" : "ไม่มีคณะจองเข้าชมวันนี้")
+              };
+            }
+          })
+      );
+    }
+
+    // 3. AquaCare daily summary
+    const careUrl = "https://script.google.com/macros/s/AKfycbwxzFgZZYKyfL2XtheoT7XGMxYQqYBXe4RhbwDev8aTz6yrrsyrAlRyf8HxTtH8L7Db/exec";
+    if (token) {
+      tasks.push(
+        fetchJsonSafe(careUrl + "?action=getDailySummary&token=" + encodeURIComponent(token))
+          .then(res => {
+            if (res && (res.ok || res.success)) {
+              const cnt = typeof res.count === "number" ? res.count : (Array.isArray(res.items) ? res.items.length : 0);
+              current.care = {
+                pending: cnt,
+                headline: cnt > 0 ? ("รอตรวจสอบ " + cnt + " รายการ") : "ตรวจดูแลครบแล้ว",
+                subtitle: res.summary || (cnt > 0 ? "กดเปิด AquaCare เพื่อจัดการรายการค้าง" : "ทุกตู้ดูแลเรียบร้อยตามรอบ")
+              };
+            }
+          })
+      );
+    }
+
+    // 4. AquaVoice satisfaction summary (ADMIN / allowed)
+    const voiceUrl = "https://script.google.com/macros/s/AKfycbySbQ6bVgtBW7Dx5VkrngIG3iBRpYNrrFwCjpT6fNLXSmpKoYzf6_RLSFyFLSiA2xtb/exec";
+    if (token) {
+      tasks.push(
+        fetchJsonSafe(voiceUrl + "?action=getDashboardData&token=" + encodeURIComponent(token))
+          .then(res => {
+            const rows = (res && Array.isArray(res.rows)) ? res.rows : (res && res.data && Array.isArray(res.data.rows) ? res.data.rows : null);
+            if (rows && rows.length) {
+              let sum = 0, n = 0;
+              rows.forEach(r => {
+                const v = Number(r.overall || r.rating || r.score || r[11]);
+                if (!isNaN(v) && v >= 1 && v <= 5) { sum += v; n++; }
+              });
+              if (n > 0) current.voice = { avgScore: sum / n, total: n };
+            }
+          })
+      );
+    }
+
+    await Promise.allSettled(tasks);
+    current.updatedAt = Date.now();
+    saveCache(current);
+    renderState(current);
+    if (btn) { btn.disabled = false; btn.textContent = "อัปเดต"; }
+  }
+
+  function setMobileTab(tab) {
+    const deck = $("todayDeck");
+    const chips = document.querySelectorAll(".pulse-chip[data-today-tab]");
+    const panels = document.querySelectorAll("[data-today-panel]");
+    if (activeMobileTab === tab) {
+      activeMobileTab = null;
+      if (deck) deck.setAttribute("data-mobile-open", "false");
+      chips.forEach(c => c.setAttribute("aria-expanded", "false"));
+      return;
+    }
+    activeMobileTab = tab;
+    if (deck) deck.setAttribute("data-mobile-open", "true");
+    chips.forEach(c => c.setAttribute("aria-expanded", c.getAttribute("data-today-tab") === tab ? "true" : "false"));
+    panels.forEach(p => { p.hidden = p.getAttribute("data-today-panel") !== tab; });
+  }
+
+  function syncVisibilityAndBoot() {
+    const ws = $("hubWorkspace");
+    const col = $("hubDashboardCol");
+    if (!ws || !col) return;
+    const sess = readAuthSession();
+    if (!sess || !sess.user || isSupportUser(sess.user)) {
+      ws.setAttribute("data-sup-only", "true");
+      col.hidden = true;
+      return;
+    }
+    ws.removeAttribute("data-sup-only");
+    col.hidden = false;
+
+    if (lastSessionStaffId !== sess.user.staffId) {
+      lastSessionStaffId = sess.user.staffId;
+      const cached = loadCache();
+      renderState(cached || {});
+      refreshDashboardData(sess);
+    }
+  }
+
+  document.addEventListener("click", function (ev) {
+    const chip = ev.target && ev.target.closest ? ev.target.closest(".pulse-chip[data-today-tab]") : null;
+    if (chip) {
+      setMobileTab(chip.getAttribute("data-today-tab"));
+      return;
+    }
+    if (ev.target && ev.target.id === "todayRefreshBtn") {
+      const sess = readAuthSession();
+      if (sess) refreshDashboardData(sess);
+    }
+  });
+
+  // Poll lightly after boot until SSO session resolves (zero coupling to private Hub closure)
+  let checks = 0;
+  const timer = setInterval(function () {
+    syncVisibilityAndBoot();
+    checks++;
+    if (checks > 40) clearInterval(timer);
+  }, 500);
+  window.addEventListener("storage", syncVisibilityAndBoot);
+  document.addEventListener("DOMContentLoaded", syncVisibilityAndBoot);
+})();
+</script>
+
 </body>
 </html>

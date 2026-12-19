@@ -1,0 +1,2156 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0B1F3A">
+  <title>Waghor AquaLab: ระบบบันทึกและวิเคราะห์คุณภาพน้ำ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    /* =========================================================================
+       LAYER 1: CORE COLOR & SCALE TOKENS (Two-Layer Design System)
+       ========================================================================= */
+    :root {
+      --core-navy-950: #071529;
+      --core-navy-900: #0B1F3A;
+      --core-navy-800: #123663;
+      --core-ocean-700: #1D4ED8;
+      --core-ocean-600: #2563EB;
+      --core-ocean-100: #DBEAFE;
+      --core-ocean-50: #EFF6FF;
+      --core-aqua-700: #0E7490;
+      --core-aqua-600: #0891B2;
+      --core-aqua-100: #CFFAFE;
+      --core-aqua-50: #ECFEFF;
+
+      --core-slate-950: #0F172A;
+      --core-slate-800: #1E293B;
+      --core-slate-700: #334155;
+      --core-slate-600: #475569;
+      --core-slate-400: #94A3B8;
+      --core-slate-300: #CBD5E1;
+      --core-slate-200: #E2E8F0;
+      --core-slate-100: #F1F5F9;
+      --core-slate-50: #F5F7FA;
+      --core-white: #FFFFFF;
+
+      --core-green-700: #047857;
+      --core-green-600: #059669;
+      --core-green-100: #D1FAE5;
+      --core-green-50: #ECFDF5;
+
+      --core-amber-800: #92400E;
+      --core-amber-700: #B45309;
+      --core-amber-200: #FDE68A;
+      --core-amber-100: #FEF3C7;
+      --core-amber-50: #FFFBEB;
+
+      --core-rose-700: #BE123C;
+      --core-rose-600: #E11D48;
+      --core-rose-100: #FFE4E6;
+      --core-rose-50: #FFF1F2;
+
+      /* =======================================================================
+         LAYER 2: SEMANTIC COLOR SYSTEM (WCAG 2.1 AA >= 4.5:1 Text, >= 3:1 UI)
+         ======================================================================= */
+      --surface-canvas: var(--core-slate-50);
+      --surface-primary: var(--core-white);
+      --surface-subtle: var(--core-slate-100);
+      --surface-brand: var(--core-navy-900);
+      --surface-brand-mid: var(--core-navy-800);
+
+      --text-primary: var(--core-slate-950);
+      --text-secondary: var(--core-slate-700);
+      --text-muted: var(--core-slate-600);
+      --text-inverted: var(--core-white);
+
+      --border-default: var(--core-slate-200);
+      --border-strong: var(--core-slate-300);
+      --border-focus: var(--core-ocean-600);
+
+      --action-primary: var(--core-navy-900);
+      --action-primary-hover: var(--core-navy-800);
+      --action-accent: var(--core-ocean-700);
+      --action-accent-hover: #1E40AF;
+      --action-success: var(--core-green-700);
+      --action-danger: var(--core-rose-700);
+
+      --status-ok-bg: var(--core-green-50);
+      --status-ok-text: var(--core-green-700);
+      --status-ok-border: #A7F3D0;
+
+      --status-warn-bg: var(--core-amber-50);
+      --status-warn-text: var(--core-amber-800);
+      --status-warn-border: var(--core-amber-200);
+
+      --status-err-bg: var(--core-rose-50);
+      --status-err-text: var(--core-rose-700);
+      --status-err-border: #FECDD3;
+
+      /* Spacing & Radius Scale */
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html, body {
+      font-family: 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--surface-canvas);
+      color: var(--text-primary);
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Anuphan', 'IBM Plex Sans Thai', sans-serif;
+      letter-spacing: -0.015em;
+    }
+
+    .num-tabular {
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+
+    /* Prevent iOS auto-zoom on form controls */
+    input, select, textarea {
+      font-size: 16px !important;
+    }
+
+    /* Pattern 10: High-contrast Accessible Focus Ring */
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    [role="switch"]:focus-visible {
+      outline: 2px solid var(--border-focus);
+      outline-offset: 2px;
+    }
+
+    /* Precision Header Surface (Deep Navy Brand Anchor) */
+    .brand-header {
+      background-color: var(--surface-brand);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .header-control {
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      transition: background-color 180ms var(--ease-out-expo), border-color 180ms var(--ease-out-expo), transform 140ms var(--ease-out-expo);
+    }
+    .header-control:hover {
+      background-color: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+    .header-control:active {
+      transform: scale(0.97);
+    }
+
+    /* Clean Architectural Card Surface (No nested card-in-card cages) */
+    .surface-card {
+      background-color: var(--surface-primary);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.02);
+    }
+
+    /* Tactile Interactive Buttons (Explicit property transitions only) */
+    .btn-interactive {
+      min-height: 44px;
+      min-width: 44px;
+      transition: background-color 180ms var(--ease-out-expo), color 180ms var(--ease-out-expo), border-color 180ms var(--ease-out-expo), transform 140ms var(--ease-out-expo), opacity 180ms ease;
+    }
+    .btn-interactive:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+    .btn-interactive:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* Navigation Tabs */
+    .nav-tab {
+      min-height: 44px;
+      color: var(--text-muted);
+      transition: background-color 180ms var(--ease-out-expo), color 180ms var(--ease-out-expo);
+    }
+    .nav-tab:hover:not(.active) {
+      background-color: var(--surface-subtle);
+      color: var(--text-primary);
+    }
+    .nav-tab.active {
+      background-color: var(--action-primary);
+      color: var(--text-inverted);
+    }
+
+    /* Pattern 1: Immediate Switch Toggle */
+    .ui-switch {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      border-radius: 999px;
+      background-color: var(--core-slate-300);
+      transition: background-color 200ms var(--ease-out-expo);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .ui-switch[aria-checked="true"] {
+      background-color: var(--action-accent);
+    }
+    .ui-switch-thumb {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background-color: #FFFFFF;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
+      transition: transform 200ms var(--ease-out-expo);
+    }
+    .ui-switch[aria-checked="true"] .ui-switch-thumb {
+      transform: translateX(20px);
+    }
+
+    /* Pattern 2: Inline Spinner */
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .btn-spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #FFFFFF;
+      border-radius: 50%;
+      animation: spin 650ms linear infinite;
+      display: inline-block;
+    }
+
+    /* Pattern 5: Inline Input Validation State */
+    .field-input {
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background-color: var(--surface-primary);
+      color: var(--text-primary);
+      transition: border-color 160ms ease, box-shadow 160ms ease;
+    }
+    .field-input:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+      outline: none;
+    }
+    .field-input.is-invalid {
+      border-color: var(--core-rose-600);
+      background-color: var(--core-rose-50);
+    }
+
+    /* Pattern 4: Undo Toast Progress Bar */
+    @keyframes shrinkBar {
+      from { transform: scaleX(1); }
+      to { transform: scaleX(0); }
+    }
+    .undo-bar {
+      transform-origin: left center;
+      animation: shrinkBar 5000ms linear forwards;
+    }
+
+    /* Subtle Section Reveal */
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .panel-enter {
+      animation: fadeSlideIn 220ms var(--ease-out-expo) forwards;
+    }
+
+    /* Left-edge Pull-Tab for WaghorHub Standalone PWA */
+    #hubPullTab {
+      position: fixed;
+      left: 0;
+      top: 64%;
+      transform: translateY(-50%);
+      width: 9px;
+      height: 55px;
+      border-radius: 0 10px 10px 0;
+      background-color: var(--action-accent);
+      opacity: 0.2;
+      z-index: 60;
+      transition: width 220ms var(--ease-out-expo), opacity 220ms ease;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      box-shadow: 0 2px 10px rgba(29, 78, 216, 0.35);
+    }
+    #hubPullTab:hover, #hubPullTab.awake {
+      width: 34px;
+      opacity: 0.95;
+    }
+
+    /* Pull-to-Refresh Indicator */
+    #pullRefreshIndicator {
+      height: 0;
+      overflow: hidden;
+      transition: height 180ms var(--ease-out-expo);
+    }
+
+    /* Matrix Scrollbar */
+    .matrix-scroll::-webkit-scrollbar { height: 6px; }
+    .matrix-scroll::-webkit-scrollbar-thumb { background: var(--core-slate-300); border-radius: 999px; }
+
+    /* Respect Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Print A4 Report Styles */
+    @media print {
+      body { background: #FFFFFF !important; color: #000000 !important; }
+      .no-print { display: none !important; }
+      .print-only { display: block !important; }
+      .surface-card { box-shadow: none !important; border: 1px solid #94A3B8 !important; break-inside: avoid; }
+      main { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+      table { font-size: 11px !important; }
+      th, td { padding: 4px 6px !important; }
+    }
+    .print-only { display: none; }
+  </style>
+<style id="waghor-no-zoom-css">*,*::before,*::after{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y;}html,body{touch-action:pan-x pan-y!important;-ms-touch-action:pan-x pan-y!important;}@supports (-webkit-touch-callout:none){input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:max(16px,1em)!important;}}</style><script id="waghor-no-zoom-js">(function(){var o={passive:false,capture:true};var p=function(e){if(e.cancelable!==false)e.preventDefault();};var t=function(e){if((e.touches&&e.touches.length>1)||(typeof e.scale==="number"&&e.scale!==1)){if(e.cancelable!==false)e.preventDefault();}};["gesturestart","gesturechange","gestureend"].forEach(function(ev){document.addEventListener(ev,p,o);window.addEventListener(ev,p,o);});document.addEventListener("touchstart",t,o);document.addEventListener("touchmove",t,o);})();</script>
+</head>
+<body class="min-h-screen pb-24 md:pb-12">
+
+  <!-- Screen Reader Live Region for Copy & Status Announcements -->
+  <div id="srLiveRegion" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- WaghorHub Left-Edge Pull-Tab (Standalone PWA) -->
+  <button id="hubPullTab" type="button" title="กลับหน้าหลัก WaghorHub" aria-label="กลับหน้าหลัก WaghorHub" class="no-print">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  </button>
+
+  <!-- Official Print Header (Only visible when printing/saving PDF) -->
+  <div class="print-only px-2 pt-2 pb-4 border-b-2 border-slate-900 mb-4">
+    <div class="text-center">
+      <h1 class="text-xl font-bold text-slate-900">ผลการวิเคราะห์คุณภาพน้ำ พิพิธภัณฑ์สัตว์น้ำหว้ากอ</h1>
+      <p class="text-sm text-slate-700">กลุ่มพิพิธภัณฑ์สัตว์น้ำ อุทยานวิทยาศาสตร์พระจอมเกล้า ณ หว้ากอ จังหวัดประจวบคีรีขันธ์</p>
+      <p id="printMonthLabel" class="text-base font-semibold mt-1 text-slate-900"></p>
+    </div>
+  </div>
+
+  <!-- Pull-to-Refresh Bar (Mobile Touch Feedback) -->
+  <div id="pullRefreshIndicator" class="bg-[#071529] text-cyan-200 text-xs font-medium flex items-center justify-center gap-2 no-print">
+    <span class="btn-spinner" style="width:13px;height:13px;border-width:2px;"></span>
+    <span id="pullRefreshText">ดึงลงเพื่อซิงก์ข้อมูลล่าสุด</span>
+  </div>
+
+  <!-- Brand Header & Workspace Control Bar -->
+  <header class="brand-header text-white pt-4 pb-4 px-4 no-print">
+    <div class="max-w-5xl mx-auto space-y-3.5">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-11 h-11 rounded-xl bg-[#1D4ED8] flex items-center justify-center shrink-0 border border-white/20">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+              <path d="M8.5 14.5s1.4 1.8 3.5 1.8 3.5-1.8 3.5-1.8"></path>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <h1 class="text-xl sm:text-2xl font-bold leading-tight truncate">Waghor AquaLab</h1>
+              <span id="syncStatusPill" class="text-[13px] text-cyan-200 font-medium">โหมดในเครื่อง</span>
+            </div>
+            <p class="text-[13px] text-slate-200/90 truncate">ระบบบันทึกและวิเคราะห์คุณภาพน้ำ พิพิธภัณฑ์สัตว์น้ำหว้ากอ</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="btnRefreshNow" type="button" class="btn-interactive header-control w-11 h-11 rounded-xl flex items-center justify-center text-white" aria-label="รีเฟรชข้อมูล" title="รีเฟรชข้อมูลล่าสุด">
+            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+          </button>
+          <button id="btnRoleToggle" type="button" class="btn-interactive header-control px-3 rounded-xl text-sm font-medium flex items-center gap-2 text-white" title="สลับสิทธิ์ทดสอบ (เมื่อไม่ได้ล็อกอินผ่าน WaghorHub)">
+            <i data-lucide="shield-check" class="w-4 h-4 text-cyan-300 shrink-0"></i>
+            <span id="userBadgeText" class="hidden sm:inline">เจ้าหน้าที่บันทึกผล</span>
+            <span id="userBadgeShort" class="sm:hidden">ADMIN</span>
+          </button>
+          <button id="btnOpenSettings" type="button" class="btn-interactive header-control w-11 h-11 rounded-xl flex items-center justify-center text-white" aria-label="ตั้งค่าการเชื่อมต่อ Google Sheets" title="ตั้งค่าการเชื่อมต่อ Google Sheets">
+            <i data-lucide="settings" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Integrated Toolbar: Month Selector + Export Actions -->
+      <div class="flex flex-wrap items-center justify-between gap-2.5 pt-2.5 border-t border-white/15">
+        <div class="flex items-center gap-2.5 flex-1 min-w-[220px]">
+          <label for="selectMonth" class="text-sm text-slate-200 font-medium shrink-0 flex items-center gap-1.5">
+            <i data-lucide="calendar" class="w-4 h-4 text-cyan-300"></i>
+            <span>ประจำเดือน</span>
+          </label>
+          <select id="selectMonth" class="flex-1 max-w-xs bg-white text-slate-900 rounded-xl px-3.5 py-2 font-semibold text-sm border border-transparent focus:ring-2 focus:ring-cyan-400 outline-none min-h-[44px]">
+          </select>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btnExportExcelTop" type="button" class="btn-interactive px-4 rounded-xl bg-[#059669] hover:bg-[#047857] text-white text-sm font-semibold flex items-center gap-2">
+            <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+            <span>ส่งออก Excel</span>
+          </button>
+          <button id="btnPrintTop" type="button" class="btn-interactive header-control px-3.5 rounded-xl text-white text-sm font-semibold flex items-center gap-2">
+            <i data-lucide="printer" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">พิมพ์ / PDF</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Desktop Single-Line Navigation -->
+  <nav class="hidden md:block bg-white border-b border-slate-200 sticky top-0 z-30 no-print" aria-label="เมนูหลัก">
+    <div class="max-w-5xl mx-auto px-4 py-2 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-1.5">
+        <button type="button" data-tab="dashboard" class="nav-tab active px-4 py-2 rounded-xl text-sm font-semibold flex items-center gap-2">
+          <i data-lucide="bar-chart-3" class="w-4 h-4"></i> ภาพรวมและกราฟ
+        </button>
+        <button type="button" data-tab="record" class="nav-tab px-4 py-2 rounded-xl text-sm font-semibold flex items-center gap-2">
+          <i data-lucide="plus-circle" class="w-4 h-4"></i> บันทึกผลคุณภาพน้ำ
+        </button>
+        <button type="button" data-tab="report" class="nav-tab px-4 py-2 rounded-xl text-sm font-semibold flex items-center gap-2">
+          <i data-lucide="table-2" class="w-4 h-4"></i> ตารางรายเดือนและหมายเหตุ
+        </button>
+      </div>
+      <div class="text-sm text-slate-600 num-tabular">
+        เกณฑ์ปกติ: pH 7.5 ถึง 8.9 | ความเค็ม 29 ถึง 35 ppt
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Workspace -->
+  <main class="max-w-5xl mx-auto px-4 pt-6 space-y-6">
+
+    <!-- ==================== TAB 1: DASHBOARD ==================== -->
+    <section id="tab-dashboard" class="space-y-6 panel-enter">
+      <!-- Monthly Summary Strip (Flat hairline divider bar, zero visual clutter) -->
+      <div id="monthlySummaryStrip" class="surface-card grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-slate-200 overflow-hidden no-print"></div>
+
+      <!-- Special Check Alert Banner (only shown when month has special events) -->
+      <div id="specialAlertContainer" class="hidden"></div>
+
+      <!-- 4 Sampling Point KPI Grid (No nested card-in-card boxes) -->
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 class="text-lg font-bold text-slate-900">สถานะคุณภาพน้ำล่าสุด (4 จุดตรวจ)</h2>
+          <p class="text-sm text-slate-600 num-tabular">เทียบกับรอบตรวจก่อนหน้าในเดือนเดียวกัน</p>
+        </div>
+        <div id="pointKpiGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      </div>
+
+      <!-- Charts Section with Pattern 1 Immediate Toggle Switch -->
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h2 class="text-lg font-bold text-slate-900">แนวโน้มคุณภาพน้ำรายรอบตรวจ</h2>
+          <label class="inline-flex items-center gap-2.5 text-sm font-medium text-slate-700 cursor-pointer select-none no-print">
+            <span>แสดงเส้นเกณฑ์ปกติ</span>
+            <button id="toggleThresholds" type="button" role="switch" aria-checked="true" aria-label="แสดงเส้นเกณฑ์ปกติบนกราฟ" class="ui-switch">
+              <span class="ui-switch-thumb"></span>
+            </button>
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="surface-card p-4 sm:p-5">
+            <div class="mb-3">
+              <h3 class="text-base font-bold text-slate-900">ค่าความเป็นกรด - ด่าง (pH)</h3>
+              <p class="text-sm text-slate-600 num-tabular">เกณฑ์ปกติ 7.5 ถึง 8.9 (กราฟเส้น)</p>
+            </div>
+            <div class="relative h-72 w-full">
+              <canvas id="phChart"></canvas>
+            </div>
+          </div>
+
+          <div class="surface-card p-4 sm:p-5">
+            <div class="mb-3">
+              <h3 class="text-base font-bold text-slate-900">ค่าความเค็ม (Salinity)</h3>
+              <p class="text-sm text-slate-600 num-tabular">เกณฑ์ปกติ 29 ถึง 35 ppt (กราฟแท่ง)</p>
+            </div>
+            <div class="relative h-72 w-full">
+              <canvas id="salChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: RECORD (QUICK LOG) ==================== -->
+    <section id="tab-record" class="hidden space-y-5 panel-enter no-print">
+      <!-- Read-Only Notice for VIEWER -->
+      <div id="readOnlyBanner" class="hidden surface-card p-5 border-amber-300 bg-amber-50/80">
+        <div class="flex items-start gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center shrink-0">
+            <i data-lucide="lock" class="w-5 h-5"></i>
+          </div>
+          <div class="space-y-1">
+            <h2 class="font-bold text-amber-900 text-base">บัญชีของคุณอยู่ในโหมดดูข้อมูลอย่างเดียว (Read-Only)</h2>
+            <p class="text-sm text-amber-900/90 leading-relaxed">เจ้าหน้าที่ WaghorHub ทุกคนสามารถดูกราฟ ตาราง และส่งออกรายงานได้ ส่วนการบันทึกและแก้ไขข้อมูลจำกัดเฉพาะเจ้าหน้าที่งานคุณภาพน้ำและผู้ดูแลระบบ (ADMIN)</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Record Form Wrapper -->
+      <div id="recordFormWrapper" class="space-y-5">
+        <!-- Segmented Control for Mode Selection (Non-button wall) -->
+        <div class="surface-card p-1.5 inline-flex w-full sm:w-auto gap-1" role="tablist" aria-label="รูปแบบการบันทึกผล">
+          <button id="btnModeRegular" type="button" role="tab" aria-selected="true" class="btn-interactive flex-1 sm:flex-initial rounded-xl py-2 px-4 text-sm font-semibold bg-[#0B1F3A] text-white flex items-center justify-center gap-2">
+            <i data-lucide="layers" class="w-4 h-4"></i> ตรวจปกติ 4 จุดพร้อมกัน
+          </button>
+          <button id="btnModeSpecial" type="button" role="tab" aria-selected="false" class="btn-interactive flex-1 sm:flex-initial rounded-xl py-2 px-4 text-sm font-semibold text-slate-600 hover:bg-slate-100 flex items-center justify-center gap-2">
+            <i data-lucide="alert-triangle" class="w-4 h-4"></i> สุ่มตรวจพิเศษเฉพาะจุด
+          </button>
+        </div>
+
+        <!-- Mode A: Regular 4-Point Round Form -->
+        <form id="formRegular" novalidate class="surface-card p-5 sm:p-6 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-slate-200">
+            <div>
+              <h2 class="text-lg font-bold text-slate-900">บันทึกรอบตรวจปกติ (สัปดาห์ละ 2 ครั้ง)</h2>
+              <p class="text-sm text-slate-600 mt-0.5">กรอกค่า pH และความเค็มทั้ง 4 จุดตรวจ ระบบจะประเมินเกณฑ์ปกติให้อัตโนมัติ</p>
+            </div>
+            <div class="flex flex-col sm:items-end">
+              <label for="regDate" class="text-sm font-semibold text-slate-700 mb-1">วันที่ตรวจ (ค.ศ.)</label>
+              <input id="regDate" type="date" required class="field-input px-3.5 py-2 min-h-[44px]">
+              <span id="regDateBePreview" class="text-sm text-blue-700 font-semibold mt-1"></span>
+            </div>
+          </div>
+
+          <div id="regularPointsInputs" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+          <div class="pt-3 border-t border-slate-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-3">
+            <button id="btnResetRegular" type="button" class="btn-interactive px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50">
+              ล้างค่าฟอร์ม
+            </button>
+            <button id="btnSubmitRegular" type="submit" class="btn-interactive px-6 py-2.5 rounded-xl bg-[#0B1F3A] hover:bg-[#123663] text-white font-semibold text-sm flex items-center justify-center gap-2 min-w-[200px]">
+              <i data-lucide="save" class="w-4 h-4"></i>
+              <span>บันทึกผลทั้ง 4 จุดตรวจ</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Mode B: Special Ad-hoc Check Form -->
+        <form id="formSpecial" novalidate class="hidden surface-card p-5 sm:p-6 space-y-5">
+          <div class="pb-4 border-b border-slate-200">
+            <h2 class="text-lg font-bold text-slate-900">บันทึกการสุ่มตรวจพิเศษเฉพาะจุด</h2>
+            <p class="text-sm text-slate-600 mt-0.5">ใช้กรณีเกิดเหตุการณ์ผิดปกติ เช่น แพลงก์ตอนบลูม ฝนตกหนัก หรือตรวจซ้ำก่อนสูบน้ำทะเล</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="spDate" class="block text-sm font-semibold text-slate-700 mb-1.5">วันที่สุ่มตรวจ</label>
+              <input id="spDate" type="date" required class="field-input w-full px-3.5 py-2.5 min-h-[44px]">
+              <span id="spDateBePreview" class="text-sm text-blue-700 font-semibold mt-1 block"></span>
+            </div>
+            <div>
+              <label for="spPoint" class="block text-sm font-semibold text-slate-700 mb-1.5">จุดตรวจ</label>
+              <select id="spPoint" required class="field-input w-full px-3.5 py-2.5 min-h-[44px]"></select>
+            </div>
+            <div>
+              <label for="spPh" class="block text-sm font-semibold text-slate-700 mb-1.5">ค่าความเป็นกรด - ด่าง (pH) <span class="font-normal text-slate-500">(ปกติ 7.5 ถึง 8.9)</span></label>
+              <input id="spPh" type="number" step="0.01" min="0" max="14" required placeholder="เช่น 8.60" aria-describedby="spPhErr" class="field-input w-full px-3.5 py-2.5 min-h-[44px] num-tabular">
+              <p id="spPhErr" class="hidden text-sm text-rose-700 mt-1"></p>
+            </div>
+            <div>
+              <label for="spSal" class="block text-sm font-semibold text-slate-700 mb-1.5">ค่าความเค็ม (ppt) <span class="font-normal text-slate-500">(ปกติ 29 ถึง 35)</span></label>
+              <input id="spSal" type="number" step="0.1" min="0" max="60" required placeholder="เช่น 27" aria-describedby="spSalErr" class="field-input w-full px-3.5 py-2.5 min-h-[44px] num-tabular">
+              <p id="spSalErr" class="hidden text-sm text-rose-700 mt-1"></p>
+            </div>
+          </div>
+
+          <div>
+            <label for="spNote" class="block text-sm font-semibold text-slate-700 mb-1.5">เหตุการณ์ / มาตรการที่ดำเนินการ *</label>
+            <textarea id="spNote" rows="3" required aria-describedby="spNoteErr" placeholder="เช่น สุ่มตรวจเพิ่มเติมเนื่องจากแพลงก์ตอนบลูม งดสูบน้ำทะเลชั่วคราว" class="field-input w-full px-3.5 py-2.5"></textarea>
+            <p id="spNoteErr" class="hidden text-sm text-rose-700 mt-1"></p>
+          </div>
+
+          <div class="pt-3 border-t border-slate-200 flex justify-end">
+            <button id="btnSubmitSpecial" type="submit" class="btn-interactive w-full sm:w-auto px-6 py-2.5 rounded-xl bg-amber-700 hover:bg-amber-800 text-white font-semibold text-sm flex items-center justify-center gap-2 min-w-[200px]">
+              <i data-lucide="save" class="w-4 h-4"></i>
+              <span>บันทึกผลสุ่มตรวจพิเศษ</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: MONTHLY REPORT & LOGS ==================== -->
+    <section id="tab-report" class="hidden space-y-6 panel-enter">
+      <!-- Report Action Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 no-print">
+        <h2 id="reportHeading" class="text-lg font-bold text-slate-900">รายงานผลวิเคราะห์คุณภาพน้ำประจำเดือน</h2>
+        <div class="flex flex-wrap items-center gap-3">
+          <label class="inline-flex items-center gap-2 text-sm font-medium text-slate-700 cursor-pointer select-none">
+            <span>เน้นเฉพาะค่านอกเกณฑ์</span>
+            <button id="toggleAlertHighlight" type="button" role="switch" aria-checked="true" aria-label="เน้นสีเฉพาะค่านอกเกณฑ์" class="ui-switch">
+              <span class="ui-switch-thumb"></span>
+            </button>
+          </label>
+          <button id="btnExportExcelRep" type="button" class="btn-interactive px-4 py-2 rounded-xl bg-[#059669] hover:bg-[#047857] text-white text-sm font-semibold flex items-center gap-2">
+            <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> ส่งออก Excel (.xlsx)
+          </button>
+          <button id="btnPrintRep" type="button" class="btn-interactive px-4 py-2 rounded-xl bg-[#0B1F3A] hover:bg-[#123663] text-white text-sm font-semibold flex items-center gap-2">
+            <i data-lucide="printer" class="w-4 h-4"></i> พิมพ์ / PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- Matrix Table 1: pH -->
+      <div class="surface-card overflow-hidden">
+        <div class="px-4 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2">
+          <h3 id="phTableTitle" class="text-sm sm:text-base font-bold text-slate-900">ค่าความเป็นกรด - ด่าง (pH 7.5 - 8.9)</h3>
+          <span class="text-sm text-slate-600 shrink-0">หน่วย: pH</span>
+        </div>
+        <div class="overflow-x-auto matrix-scroll">
+          <table id="phMatrixTable" class="w-full text-sm text-center border-collapse num-tabular"></table>
+        </div>
+      </div>
+
+      <!-- Matrix Table 2: Salinity -->
+      <div class="surface-card overflow-hidden">
+        <div class="px-4 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2">
+          <h3 id="salTableTitle" class="text-sm sm:text-base font-bold text-slate-900">ค่าความเค็ม (29 - 35 ppt)</h3>
+          <span class="text-sm text-slate-600 shrink-0">หน่วย: ppt</span>
+        </div>
+        <div class="overflow-x-auto matrix-scroll">
+          <table id="salMatrixTable" class="w-full text-sm text-center border-collapse num-tabular"></table>
+        </div>
+      </div>
+
+      <!-- Monthly Summary Note Card (With Pattern 7 Copy Feedback) -->
+      <div class="surface-card p-5 space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-base font-bold text-slate-900">หมายเหตุสรุปประจำเดือน</h3>
+          <div class="flex items-center gap-2 no-print">
+            <button id="btnCopyNote" type="button" class="btn-interactive px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold flex items-center gap-1.5">
+              <i data-lucide="copy" class="w-4 h-4"></i>
+              <span>คัดลอกสรุป</span>
+            </button>
+            <button id="btnEditNote" type="button" class="btn-interactive px-3.5 py-2 rounded-xl bg-blue-50 text-blue-800 hover:bg-blue-100 text-sm font-semibold flex items-center gap-1.5">
+              <i data-lucide="edit-3" class="w-4 h-4"></i> แก้ไขหมายเหตุ
+            </button>
+          </div>
+        </div>
+        <div id="monthlyNoteDisplay" class="space-y-2.5 text-sm text-slate-700 leading-relaxed max-w-[75ch]"></div>
+        <form id="monthlyNoteForm" class="hidden space-y-3.5 no-print pt-3 border-t border-slate-200">
+          <div>
+            <label for="inputSummaryNote" class="block text-sm font-semibold text-slate-700 mb-1">หมายเหตุสรุปประจำเดือน</label>
+            <textarea id="inputSummaryNote" rows="4" class="field-input w-full px-3.5 py-2.5"></textarea>
+          </div>
+          <div>
+            <label for="inputSpecialNote" class="block text-sm font-semibold text-slate-700 mb-1">หมายเหตุเหตุการณ์พิเศษ / สุ่มตรวจเพิ่มเติม (ถ้ามี)</label>
+            <textarea id="inputSpecialNote" rows="2" class="field-input w-full px-3.5 py-2.5"></textarea>
+          </div>
+          <div class="flex justify-end gap-2">
+            <button id="btnCancelNote" type="button" class="btn-interactive px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold">ยกเลิก</button>
+            <button id="btnSaveNote" type="submit" class="btn-interactive px-5 py-2 rounded-xl bg-[#0B1F3A] text-white text-sm font-semibold min-w-[140px] flex items-center justify-center gap-2">บันทึกหมายเหตุ</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Detailed Log History (With Pattern 4 Instant Delete + 5s Undo Toast) -->
+      <div class="surface-card overflow-hidden no-print">
+        <div class="px-4 py-3.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-base font-bold text-slate-900">รายการบันทึกทั้งหมดในเดือนนี้</h3>
+          <div class="flex items-center gap-2">
+            <label for="filterPointLogs" class="text-sm text-slate-600">กรองจุดตรวจ:</label>
+            <select id="filterPointLogs" class="field-input px-3 py-1.5 text-sm font-medium min-h-[40px]">
+              <option value="ALL">ทุกจุดตรวจ</option>
+            </select>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left border-collapse num-tabular">
+            <thead class="bg-slate-50 text-sm text-slate-600 border-b border-slate-200">
+              <tr>
+                <th class="py-3 px-4 font-semibold">วันที่ (พ.ศ.)</th>
+                <th class="py-3 px-4 font-semibold">จุดตรวจ</th>
+                <th class="py-3 px-4 text-center font-semibold">pH</th>
+                <th class="py-3 px-4 text-center font-semibold">ความเค็ม (ppt)</th>
+                <th class="py-3 px-4 font-semibold">ประเภทและหมายเหตุ</th>
+                <th class="py-3 px-4 text-right font-semibold">จัดการ</th>
+              </tr>
+            </thead>
+            <tbody id="detailedLogBody" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer Developer Credit -->
+    <footer class="pt-6 pb-8 text-center text-sm text-slate-600 space-y-1 border-t border-slate-200">
+      <p class="font-semibold text-slate-800">Waghor AquaLab ส่วนหนึ่งของระบบ WaghorHub</p>
+      <p>พัฒนาโดย นราธิป ลีธีระ (นักวิชาการศึกษา) งานส่งเสริมวิชาการ และพัฒนาสื่อ กลุ่มพิพิธภัณฑ์สัตว์น้ำ</p>
+    </footer>
+  </main>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur border-t border-slate-200 px-3 py-2 z-40 no-print" aria-label="เมนูหลักมือถือ" style="padding-bottom: max(0.5rem, env(safe-area-inset-bottom));">
+    <div class="grid grid-cols-3 gap-1.5 max-w-md mx-auto">
+      <button type="button" data-tab="dashboard" class="nav-tab active flex flex-col items-center justify-center rounded-xl py-1.5 text-xs font-semibold">
+        <i data-lucide="bar-chart-3" class="w-5 h-5 mb-0.5"></i> ภาพรวม
+      </button>
+      <button type="button" data-tab="record" class="nav-tab flex flex-col items-center justify-center rounded-xl py-1.5 text-xs font-semibold">
+        <i data-lucide="plus-circle" class="w-5 h-5 mb-0.5"></i> บันทึกผล
+      </button>
+      <button type="button" data-tab="report" class="nav-tab flex flex-col items-center justify-center rounded-xl py-1.5 text-xs font-semibold">
+        <i data-lucide="table-2" class="w-5 h-5 mb-0.5"></i> ตาราง/รายงาน
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Edit Log Modal -->
+  <div id="modalEditLog" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4 no-print" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4 border border-slate-200">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <h3 id="editModalTitle" class="text-base font-bold text-slate-900">แก้ไขผลการตรวจคุณภาพน้ำ</h3>
+        <button id="btnCloseEditModal" type="button" class="btn-interactive w-10 h-10 rounded-xl hover:bg-slate-100 flex items-center justify-center text-slate-600" aria-label="ปิดหน้าต่าง">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="formEditLog" class="space-y-3.5">
+        <input id="editLogId" type="hidden">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="editDate" class="block text-sm font-semibold text-slate-700 mb-1">วันที่</label>
+            <input id="editDate" type="date" required class="field-input w-full px-3 py-2 min-h-[44px]">
+          </div>
+          <div>
+            <label for="editPoint" class="block text-sm font-semibold text-slate-700 mb-1">จุดตรวจ</label>
+            <select id="editPoint" required class="field-input w-full px-3 py-2 min-h-[44px]"></select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="editPh" class="block text-sm font-semibold text-slate-700 mb-1">ค่า pH</label>
+            <input id="editPh" type="number" step="0.01" min="0" max="14" required class="field-input w-full px-3 py-2 min-h-[44px] num-tabular">
+          </div>
+          <div>
+            <label for="editSal" class="block text-sm font-semibold text-slate-700 mb-1">ความเค็ม (ppt)</label>
+            <input id="editSal" type="number" step="0.1" min="0" max="60" required class="field-input w-full px-3 py-2 min-h-[44px] num-tabular">
+          </div>
+        </div>
+        <div>
+          <label for="editNote" class="block text-sm font-semibold text-slate-700 mb-1">หมายเหตุ</label>
+          <input id="editNote" type="text" class="field-input w-full px-3 py-2 min-h-[44px]" placeholder="ระบุหมายเหตุ (ถ้ามี)">
+        </div>
+        <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+          <button id="btnCancelEdit" type="button" class="btn-interactive px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold">ยกเลิก</button>
+          <button id="btnSaveEdit" type="submit" class="btn-interactive px-5 py-2 rounded-xl bg-[#0B1F3A] text-white text-sm font-semibold min-w-[140px] flex items-center justify-center gap-2">บันทึกการแก้ไข</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Settings & Google Sheets Sync Modal -->
+  <div id="modalSettings" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4 no-print" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4 border border-slate-200">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <h3 id="settingsModalTitle" class="text-base font-bold text-slate-900 flex items-center gap-2">
+          <i data-lucide="database" class="w-4 h-4 text-blue-700"></i>
+          เชื่อมต่อ Google Sheets (Waghor_AquaLab_DB)
+        </h3>
+        <button id="btnCloseSettings" type="button" class="btn-interactive w-10 h-10 rounded-xl hover:bg-slate-100 flex items-center justify-center text-slate-600" aria-label="ปิดหน้าต่าง">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="space-y-4">
+        <div>
+          <label for="inputApiUrl" class="block text-sm font-semibold text-slate-700 mb-1">Apps Script Web App URL</label>
+          <input id="inputApiUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="field-input w-full px-3.5 py-2.5 min-h-[44px]">
+          <p class="text-sm text-slate-600 mt-1.5">วางลิงก์หลัง Deploy ไฟล์ Code.gs ใน Google Sheets เพื่อซิงก์ข้อมูลออนไลน์ร่วมกับ WaghorHub SSO</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="btnSaveApiUrl" type="button" class="btn-interactive flex-1 px-4 py-2 rounded-xl bg-[#0B1F3A] text-white text-sm font-semibold flex items-center justify-center gap-2">บันทึกและซิงก์ข้อมูล</button>
+          <button id="btnResetDemoData" type="button" class="btn-interactive px-3.5 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50">รีเซ็ตข้อมูลย้อนหลัง</button>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 space-y-1">
+          <p class="font-semibold text-slate-900">สถานะสิทธิ์ปัจจุบัน (Waghor Central SSO)</p>
+          <p id="settingsUserInfo"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast & Undo Notification Stack (Bottom-Center on Mobile, Bottom-Right on Desktop) -->
+  <div id="toastBox" class="fixed bottom-20 md:bottom-6 left-4 right-4 md:left-auto md:right-6 z-[70] pointer-events-none flex flex-col items-center md:items-end gap-2 no-print"></div>
+
+  <script>
+    /* ===================== CONFIGURATION & SEED DATA ===================== */
+    const DEFAULT_API_URL = 'https://script.google.com/macros/s/AKfycbzmysyXnWDb47Kgwfvw7wsNDYMDr03FQHa6OTa_Gjb5SBJh0Mqr9ANd81ryuEQulVq4/exec';
+    const STORAGE_KEY_DATA = 'waghor_aqualab_data_v1';
+    const STORAGE_KEY_API = 'waghor_aqualab_api_url';
+    const STORAGE_KEY_PREFS = 'waghor_aqualab_prefs_v1';
+    const SSO_SESSION_KEY = 'waghor_sso_session';
+
+    const MASTER_POINTS = [
+      { point_id: 'P1', point_name: 'น้ำดาดฟ้า', sort_order: 1, ph_min: 7.5, ph_max: 8.9, salinity_min: 29, salinity_max: 35, color: '#1D4ED8', bg: 'rgba(29,78,216,0.85)' },
+      { point_id: 'P2', point_name: 'น้ำดิบ 1', sort_order: 2, ph_min: 7.5, ph_max: 8.9, salinity_min: 29, salinity_max: 35, color: '#0891B2', bg: 'rgba(8,145,178,0.85)' },
+      { point_id: 'P3', point_name: 'น้ำดิบ 2', sort_order: 3, ph_min: 7.5, ph_max: 8.9, salinity_min: 29, salinity_max: 35, color: '#6D28D9', bg: 'rgba(109,40,217,0.85)' },
+      { point_id: 'P4', point_name: 'น้ำชายฝั่ง', sort_order: 4, ph_min: 7.5, ph_max: 8.9, salinity_min: 29, salinity_max: 35, color: '#047857', bg: 'rgba(4,120,87,0.85)' }
+    ];
+
+    const SEED_DATA = {"logs": [{"log_id": "WL-25691001-P1", "sample_date": "2026-10-01", "period_ym": "2026-10", "check_type": "REGULAR", "point_id": "P1", "point_name": "น้ำดาดฟ้า", "ph_value": 8.51, "salinity_ppt": 33, "ph_status": "ปกติ", "salinity_status": "ปกติ", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691001-P2", "sample_date": "2026-10-01", "period_ym": "2026-10", "check_type": "REGULAR", "point_id": "P2", "point_name": "น้ำดิบ 1", "ph_value": 8.36, "salinity_ppt": 33, "ph_status": "ปกติ", "salinity_status": "ปกติ", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691001-P3", "sample_date": "2026-10-01", "period_ym": "2026-10", "check_type": "REGULAR", "point_id": "P3", "point_name": "น้ำดิบ 2", "ph_value": 8.36, "salinity_ppt": 33, "ph_status": "ปกติ", "salinity_status": "ปกติ", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691001-P4", "sample_date": "2026-10-01", "period_ym": "2026-10", "check_type": "REGULAR", "point_id": "P4", "point_name": "น้ำชายฝั่ง", "ph_value": 8.37, "salinity_ppt": 33, "ph_status": "ปกติ", "salinity_status": "ปกติ", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691005-P1", "sample_date": "2026-10-05", "period_ym": "2026-10", "check_type": "REGULAR", "point_id": "P1", "point_name": "น้ำดาดฟ้า", "ph_value": 8.44, "salinity_ppt": 33, "ph_status": "ปกติ", "salinity_status": "ปกติ", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691005-P2", "sample_date": "2026-10-05", "period_ym": "2026-10", "check_type": "REGULAR", "point_id": "P2", "point_name": "น้ำดิบ 1", "ph_value": 8.41, "salinity_ppt": 34, "ph_status": "ปกติ", "salinity_status": "ปกติ", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691005-P3", "sample_date": "2026-10-05", "period_ym": "2026-10", "check_type": "REGULAR", "point_id": "P3", "point_name": "น้ำดิบ 2", "ph_value": 8.4, "salinity_ppt": 34, "ph_status": "ปกติ", "salinity_status": "ปกติ", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691005-P4", "sample_date": "2026-10-05", "period_ym": "2026-10", "check_type": "REGULAR", "point_id": "P4", "point_name": "น้ำชายฝั่ง", "ph_value": 8.45, "salinity_ppt": 34, "ph_status": "ปกติ", "salinity_status": "ปกติ", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691008-P1", "sample_date": "2026-10-08", "period_ym": "2026-10", "check_type": "REGULAR", "point_id": "P1", "point_name": "น้ำดาดฟ้า", "ph_value": 8.39, "salinity_ppt": 34, "ph_status": "ปกติ", "salinity_status": "ปกติ", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691008-P2", "sample_date": "2026-10-08", "period_ym": "2026-10", "check_type": "REGULAR", "point_id": "P2", "point_name": "น้ำดิบ 1", "ph_value": 8.43, "salinity_ppt": 34, "ph_status": "ปกติ", "salinity_status": "ปกติ", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691008-P3", "sample_date": "2026-10-08", "period_ym": "2026-10", "check_type": "REGULAR", "point_id": "P3", "point_name": "น้ำดิบ 2", "ph_value": 8.43, "salinity_ppt": 33, "ph_status": "ปกติ", "salinity_status": "ปกติ", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691008-P4", "sample_date": "2026-10-08", "period_ym": "2026-10", "check_type": "REGULAR", "point_id": "P4", "point_name": "น้ำชายฝั่ง", "ph_value": 8.51, "salinity_ppt": 33, "ph_status": "ปกติ", "salinity_status": "ปกติ", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691012-P1", "sample_date": "2026-10-12", "period_ym": "2026-10", "check_type": "REGULAR", "point_id": "P1", "point_name": "น้ำดาดฟ้า", "ph_value": 8.56, "salinity_ppt": 32, "ph_status": "ปกติ", "salinity_status": "ปกติ", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691012-P2", "sample_date": "2026-10-12", "period_ym": "2026-10", "check_type": "REGULAR", "point_id": "P2", "point_name": "น้ำดิบ 1", "ph_value": 8.51, "salinity_ppt": 32, "ph_status": "ปกติ", "salinity_status": "ปกติ", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691012-P3", "sample_date": "2026-10-12", "period_ym": "2026-10", "check_type": "REGULAR", "point_id": "P3", "point_name": "น้ำดิบ 2", "ph_value": 8.5, "salinity_ppt": 32, "ph_status": "ปกติ", "salinity_status": "ปกติ", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691012-P4", "sample_date": "2026-10-12", "period_ym": "2026-10", "check_type": "REGULAR", "point_id": "P4", "point_name": "น้ำชายฝั่ง", "ph_value": 8.68, "salinity_ppt": 28, "ph_status": "ปกติ", "salinity_status": "ต่ำกว่าเกณฑ์", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691015-P1", "sample_date": "2026-10-15", "period_ym": "2026-10", "check_type": "REGULAR", "point_id": "P1", "point_name": "น้ำดาดฟ้า", "ph_value": 8.42, "salinity_ppt": 29, "ph_status": "ปกติ", "salinity_status": "ปกติ", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691015-P2", "sample_date": "2026-10-15", "period_ym": "2026-10", "check_type": "REGULAR", "point_id": "P2", "point_name": "น้ำดิบ 1", "ph_value": 8.51, "salinity_ppt": 32, "ph_status": "ปกติ", "salinity_status": "ปกติ", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691015-P3", "sample_date": "2026-10-15", "period_ym": "2026-10", "check_type": "REGULAR", "point_id": "P3", "point_name": "น้ำดิบ 2", "ph_value": 8.51, "salinity_ppt": 32, "ph_status": "ปกติ", "salinity_status": "ปกติ", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691015-P4", "sample_date": "2026-10-15", "period_ym": "2026-10", "check_type": "REGULAR", "point_id": "P4", "point_name": "น้ำชายฝั่ง", "ph_value": 8.7, "salinity_ppt": 28, "ph_status": "ปกติ", "salinity_status": "ต่ำกว่าเกณฑ์", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691016-P4-SP", "sample_date": "2026-10-16", "period_ym": "2026-10", "check_type": "SPECIAL", "point_id": "P4", "point_name": "น้ำชายฝั่ง", "ph_value": 8.6, "salinity_ppt": 27, "ph_status": "ปกติ", "salinity_status": "ต่ำกว่าเกณฑ์", "event_note": "สุ่มตรวจเพิ่มเติมเนื่องจากแพลงก์ตอนบลูม — งดสูบน้ำทะเลชั่วคราว", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691020-P1", "sample_date": "2026-10-20", "period_ym": "2026-10", "check_type": "REGULAR", "point_id": "P1", "point_name": "น้ำดาดฟ้า", "ph_value": 8.5, "salinity_ppt": 25, "ph_status": "ปกติ", "salinity_status": "ต่ำกว่าเกณฑ์", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691020-P2", "sample_date": "2026-10-20", "period_ym": "2026-10", "check_type": "REGULAR", "point_id": "P2", "point_name": "น้ำดิบ 1", "ph_value": 8.55, "salinity_ppt": 29, "ph_status": "ปกติ", "salinity_status": "ปกติ", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691020-P3", "sample_date": "2026-10-20", "period_ym": "2026-10", "check_type": "REGULAR", "point_id": "P3", "point_name": "น้ำดิบ 2", "ph_value": 8.56, "salinity_ppt": 30, "ph_status": "ปกติ", "salinity_status": "ปกติ", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691020-P4", "sample_date": "2026-10-20", "period_ym": "2026-10", "check_type": "REGULAR", "point_id": "P4", "point_name": "น้ำชายฝั่ง", "ph_value": 8.71, "salinity_ppt": 25, "ph_status": "ปกติ", "salinity_status": "ต่ำกว่าเกณฑ์", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691022-P1", "sample_date": "2026-10-22", "period_ym": "2026-10", "check_type": "REGULAR", "point_id": "P1", "point_name": "น้ำดาดฟ้า", "ph_value": 8.42, "salinity_ppt": 25, "ph_status": "ปกติ", "salinity_status": "ต่ำกว่าเกณฑ์", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691022-P2", "sample_date": "2026-10-22", "period_ym": "2026-10", "check_type": "REGULAR", "point_id": "P2", "point_name": "น้ำดิบ 1", "ph_value": 8.57, "salinity_ppt": 30, "ph_status": "ปกติ", "salinity_status": "ปกติ", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691022-P3", "sample_date": "2026-10-22", "period_ym": "2026-10", "check_type": "REGULAR", "point_id": "P3", "point_name": "น้ำดิบ 2", "ph_value": 8.57, "salinity_ppt": 29, "ph_status": "ปกติ", "salinity_status": "ปกติ", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691022-P4", "sample_date": "2026-10-22", "period_ym": "2026-10", "check_type": "REGULAR", "point_id": "P4", "point_name": "น้ำชายฝั่ง", "ph_value": 8.65, "salinity_ppt": 25, "ph_status": "ปกติ", "salinity_status": "ต่ำกว่าเกณฑ์", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691026-P1", "sample_date": "2026-10-26", "period_ym": "2026-10", "check_type": "REGULAR", "point_id": "P1", "point_name": "น้ำดาดฟ้า", "ph_value": 8.55, "salinity_ppt": 26, "ph_status": "ปกติ", "salinity_status": "ต่ำกว่าเกณฑ์", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691026-P2", "sample_date": "2026-10-26", "period_ym": "2026-10", "check_type": "REGULAR", "point_id": "P2", "point_name": "น้ำดิบ 1", "ph_value": 8.62, "salinity_ppt": 25, "ph_status": "ปกติ", "salinity_status": "ต่ำกว่าเกณฑ์", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691026-P3", "sample_date": "2026-10-26", "period_ym": "2026-10", "check_type": "REGULAR", "point_id": "P3", "point_name": "น้ำดิบ 2", "ph_value": 8.62, "salinity_ppt": 25, "ph_status": "ปกติ", "salinity_status": "ต่ำกว่าเกณฑ์", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691026-P4", "sample_date": "2026-10-26", "period_ym": "2026-10", "check_type": "REGULAR", "point_id": "P4", "point_name": "น้ำชายฝั่ง", "ph_value": 8.69, "salinity_ppt": 27, "ph_status": "ปกติ", "salinity_status": "ต่ำกว่าเกณฑ์", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691029-P1", "sample_date": "2026-10-29", "period_ym": "2026-10", "check_type": "REGULAR", "point_id": "P1", "point_name": "น้ำดาดฟ้า", "ph_value": 8.49, "salinity_ppt": 26, "ph_status": "ปกติ", "salinity_status": "ต่ำกว่าเกณฑ์", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691029-P2", "sample_date": "2026-10-29", "period_ym": "2026-10", "check_type": "REGULAR", "point_id": "P2", "point_name": "น้ำดิบ 1", "ph_value": 8.58, "salinity_ppt": 25, "ph_status": "ปกติ", "salinity_status": "ต่ำกว่าเกณฑ์", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691029-P3", "sample_date": "2026-10-29", "period_ym": "2026-10", "check_type": "REGULAR", "point_id": "P3", "point_name": "น้ำดิบ 2", "ph_value": 8.59, "salinity_ppt": 25, "ph_status": "ปกติ", "salinity_status": "ต่ำกว่าเกณฑ์", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691029-P4", "sample_date": "2026-10-29", "period_ym": "2026-10", "check_type": "REGULAR", "point_id": "P4", "point_name": "น้ำชายฝั่ง", "ph_value": 8.51, "salinity_ppt": 30, "ph_status": "ปกติ", "salinity_status": "ปกติ", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691102-P1", "sample_date": "2026-11-02", "period_ym": "2026-11", "check_type": "REGULAR", "point_id": "P1", "point_name": "น้ำดาดฟ้า", "ph_value": 8.41, "salinity_ppt": 29, "ph_status": "ปกติ", "salinity_status": "ปกติ", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691102-P2", "sample_date": "2026-11-02", "period_ym": "2026-11", "check_type": "REGULAR", "point_id": "P2", "point_name": "น้ำดิบ 1", "ph_value": 8.58, "salinity_ppt": 25, "ph_status": "ปกติ", "salinity_status": "ต่ำกว่าเกณฑ์", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691102-P3", "sample_date": "2026-11-02", "period_ym": "2026-11", "check_type": "REGULAR", "point_id": "P3", "point_name": "น้ำดิบ 2", "ph_value": 8.57, "salinity_ppt": 25, "ph_status": "ปกติ", "salinity_status": "ต่ำกว่าเกณฑ์", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691102-P4", "sample_date": "2026-11-02", "period_ym": "2026-11", "check_type": "REGULAR", "point_id": "P4", "point_name": "น้ำชายฝั่ง", "ph_value": 8.55, "salinity_ppt": 30, "ph_status": "ปกติ", "salinity_status": "ปกติ", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691105-P1", "sample_date": "2026-11-05", "period_ym": "2026-11", "check_type": "REGULAR", "point_id": "P1", "point_name": "น้ำดาดฟ้า", "ph_value": 8.51, "salinity_ppt": 29, "ph_status": "ปกติ", "salinity_status": "ปกติ", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691105-P2", "sample_date": "2026-11-05", "period_ym": "2026-11", "check_type": "REGULAR", "point_id": "P2", "point_name": "น้ำดิบ 1", "ph_value": 8.58, "salinity_ppt": 25, "ph_status": "ปกติ", "salinity_status": "ต่ำกว่าเกณฑ์", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691105-P3", "sample_date": "2026-11-05", "period_ym": "2026-11", "check_type": "REGULAR", "point_id": "P3", "point_name": "น้ำดิบ 2", "ph_value": 8.58, "salinity_ppt": 25, "ph_status": "ปกติ", "salinity_status": "ต่ำกว่าเกณฑ์", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691105-P4", "sample_date": "2026-11-05", "period_ym": "2026-11", "check_type": "REGULAR", "point_id": "P4", "point_name": "น้ำชายฝั่ง", "ph_value": 8.55, "salinity_ppt": 29, "ph_status": "ปกติ", "salinity_status": "ปกติ", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691109-P1", "sample_date": "2026-11-09", "period_ym": "2026-11", "check_type": "REGULAR", "point_id": "P1", "point_name": "น้ำดาดฟ้า", "ph_value": 8.42, "salinity_ppt": 29, "ph_status": "ปกติ", "salinity_status": "ปกติ", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691109-P2", "sample_date": "2026-11-09", "period_ym": "2026-11", "check_type": "REGULAR", "point_id": "P2", "point_name": "น้ำดิบ 1", "ph_value": 8.55, "salinity_ppt": 26, "ph_status": "ปกติ", "salinity_status": "ต่ำกว่าเกณฑ์", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691109-P3", "sample_date": "2026-11-09", "period_ym": "2026-11", "check_type": "REGULAR", "point_id": "P3", "point_name": "น้ำดิบ 2", "ph_value": 8.56, "salinity_ppt": 26, "ph_status": "ปกติ", "salinity_status": "ต่ำกว่าเกณฑ์", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691109-P4", "sample_date": "2026-11-09", "period_ym": "2026-11", "check_type": "REGULAR", "point_id": "P4", "point_name": "น้ำชายฝั่ง", "ph_value": 8.52, "salinity_ppt": 29, "ph_status": "ปกติ", "salinity_status": "ปกติ", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691113-P1", "sample_date": "2026-11-13", "period_ym": "2026-11", "check_type": "REGULAR", "point_id": "P1", "point_name": "น้ำดาดฟ้า", "ph_value": 8.37, "salinity_ppt": 29, "ph_status": "ปกติ", "salinity_status": "ปกติ", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691113-P2", "sample_date": "2026-11-13", "period_ym": "2026-11", "check_type": "REGULAR", "point_id": "P2", "point_name": "น้ำดิบ 1", "ph_value": 8.54, "salinity_ppt": 26, "ph_status": "ปกติ", "salinity_status": "ต่ำกว่าเกณฑ์", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691113-P3", "sample_date": "2026-11-13", "period_ym": "2026-11", "check_type": "REGULAR", "point_id": "P3", "point_name": "น้ำดิบ 2", "ph_value": 8.57, "salinity_ppt": 26, "ph_status": "ปกติ", "salinity_status": "ต่ำกว่าเกณฑ์", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691113-P4", "sample_date": "2026-11-13", "period_ym": "2026-11", "check_type": "REGULAR", "point_id": "P4", "point_name": "น้ำชายฝั่ง", "ph_value": 8.52, "salinity_ppt": 28, "ph_status": "ปกติ", "salinity_status": "ต่ำกว่าเกณฑ์", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691116-P1", "sample_date": "2026-11-16", "period_ym": "2026-11", "check_type": "REGULAR", "point_id": "P1", "point_name": "น้ำดาดฟ้า", "ph_value": 8.4, "salinity_ppt": 29, "ph_status": "ปกติ", "salinity_status": "ปกติ", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691116-P2", "sample_date": "2026-11-16", "period_ym": "2026-11", "check_type": "REGULAR", "point_id": "P2", "point_name": "น้ำดิบ 1", "ph_value": 8.57, "salinity_ppt": 26, "ph_status": "ปกติ", "salinity_status": "ต่ำกว่าเกณฑ์", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691116-P3", "sample_date": "2026-11-16", "period_ym": "2026-11", "check_type": "REGULAR", "point_id": "P3", "point_name": "น้ำดิบ 2", "ph_value": 8.58, "salinity_ppt": 26, "ph_status": "ปกติ", "salinity_status": "ต่ำกว่าเกณฑ์", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691116-P4", "sample_date": "2026-11-16", "period_ym": "2026-11", "check_type": "REGULAR", "point_id": "P4", "point_name": "น้ำชายฝั่ง", "ph_value": 8.48, "salinity_ppt": 29, "ph_status": "ปกติ", "salinity_status": "ปกติ", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691120-P1", "sample_date": "2026-11-20", "period_ym": "2026-11", "check_type": "REGULAR", "point_id": "P1", "point_name": "น้ำดาดฟ้า", "ph_value": 8.45, "salinity_ppt": 30, "ph_status": "ปกติ", "salinity_status": "ปกติ", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691120-P2", "sample_date": "2026-11-20", "period_ym": "2026-11", "check_type": "REGULAR", "point_id": "P2", "point_name": "น้ำดิบ 1", "ph_value": 8.5, "salinity_ppt": 27, "ph_status": "ปกติ", "salinity_status": "ต่ำกว่าเกณฑ์", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691120-P3", "sample_date": "2026-11-20", "period_ym": "2026-11", "check_type": "REGULAR", "point_id": "P3", "point_name": "น้ำดิบ 2", "ph_value": 8.54, "salinity_ppt": 27, "ph_status": "ปกติ", "salinity_status": "ต่ำกว่าเกณฑ์", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691120-P4", "sample_date": "2026-11-20", "period_ym": "2026-11", "check_type": "REGULAR", "point_id": "P4", "point_name": "น้ำชายฝั่ง", "ph_value": 8.5, "salinity_ppt": 30, "ph_status": "ปกติ", "salinity_status": "ปกติ", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691123-P1", "sample_date": "2026-11-23", "period_ym": "2026-11", "check_type": "REGULAR", "point_id": "P1", "point_name": "น้ำดาดฟ้า", "ph_value": 8.47, "salinity_ppt": 30, "ph_status": "ปกติ", "salinity_status": "ปกติ", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691123-P2", "sample_date": "2026-11-23", "period_ym": "2026-11", "check_type": "REGULAR", "point_id": "P2", "point_name": "น้ำดิบ 1", "ph_value": 8.53, "salinity_ppt": 27, "ph_status": "ปกติ", "salinity_status": "ต่ำกว่าเกณฑ์", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691123-P3", "sample_date": "2026-11-23", "period_ym": "2026-11", "check_type": "REGULAR", "point_id": "P3", "point_name": "น้ำดิบ 2", "ph_value": 8.57, "salinity_ppt": 27, "ph_status": "ปกติ", "salinity_status": "ต่ำกว่าเกณฑ์", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691123-P4", "sample_date": "2026-11-23", "period_ym": "2026-11", "check_type": "REGULAR", "point_id": "P4", "point_name": "น้ำชายฝั่ง", "ph_value": 8.53, "salinity_ppt": 30, "ph_status": "ปกติ", "salinity_status": "ปกติ", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691126-P1", "sample_date": "2026-11-26", "period_ym": "2026-11", "check_type": "REGULAR", "point_id": "P1", "point_name": "น้ำดาดฟ้า", "ph_value": 8.41, "salinity_ppt": 30, "ph_status": "ปกติ", "salinity_status": "ปกติ", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691126-P2", "sample_date": "2026-11-26", "period_ym": "2026-11", "check_type": "REGULAR", "point_id": "P2", "point_name": "น้ำดิบ 1", "ph_value": 8.51, "salinity_ppt": 28, "ph_status": "ปกติ", "salinity_status": "ต่ำกว่าเกณฑ์", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691126-P3", "sample_date": "2026-11-26", "period_ym": "2026-11", "check_type": "REGULAR", "point_id": "P3", "point_name": "น้ำดิบ 2", "ph_value": 8.47, "salinity_ppt": 28, "ph_status": "ปกติ", "salinity_status": "ต่ำกว่าเกณฑ์", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691126-P4", "sample_date": "2026-11-26", "period_ym": "2026-11", "check_type": "REGULAR", "point_id": "P4", "point_name": "น้ำชายฝั่ง", "ph_value": 8.52, "salinity_ppt": 30, "ph_status": "ปกติ", "salinity_status": "ปกติ", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691130-P1", "sample_date": "2026-11-30", "period_ym": "2026-11", "check_type": "REGULAR", "point_id": "P1", "point_name": "น้ำดาดฟ้า", "ph_value": 8.46, "salinity_ppt": 30, "ph_status": "ปกติ", "salinity_status": "ปกติ", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691130-P2", "sample_date": "2026-11-30", "period_ym": "2026-11", "check_type": "REGULAR", "point_id": "P2", "point_name": "น้ำดิบ 1", "ph_value": 8.52, "salinity_ppt": 28, "ph_status": "ปกติ", "salinity_status": "ต่ำกว่าเกณฑ์", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691130-P3", "sample_date": "2026-11-30", "period_ym": "2026-11", "check_type": "REGULAR", "point_id": "P3", "point_name": "น้ำดิบ 2", "ph_value": 8.51, "salinity_ppt": 28, "ph_status": "ปกติ", "salinity_status": "ต่ำกว่าเกณฑ์", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"log_id": "WL-25691130-P4", "sample_date": "2026-11-30", "period_ym": "2026-11", "check_type": "REGULAR", "point_id": "P4", "point_name": "น้ำชายฝั่ง", "ph_value": 8.55, "salinity_ppt": 30, "ph_status": "ปกติ", "salinity_status": "ปกติ", "event_note": "", "recorded_by_id": "IMPORT", "recorded_by_name": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}], "notes": [{"period_ym": "2026-10", "month_label_th": "ตุลาคม 2569", "summary_note": "หมายเหตุ : การตรวจวิเคราะห์คุณภาพน้ำทั้ง 4 จุดตรวจ เป็นการตรวจวิเคราะห์คุณภาพน้ำสัปดาห์ละ 2 ครั้ง จึงไม่มีการรายงานผลการตรวจเป็นรายวัน เนื่องจากเป็นการสุ่มตรวจ และผลการตรวจวิเคราะห์คุณภาพน้ำ (ค่าความเป็นกรด - ด่าง ค่าความเค็ม) พบว่าคุณภาพน้ำทั้ง 4 จุดตรวจ มีค่าความเป็นกรด - ด่าง อยู่ในเกณฑ์ปกติ และมีค่าความเค็มต่ำกว่าเกณฑ์ในบางวันที่สุ่มตรวจ เนื่องจากมีฝนตกต่อเนื่องหลายวันทำให้ค่าความเค็มลดลง", "special_alert_note": "*** 16 ต.ค.69 สุ่มตรวจคุณภาพน้ำชายฝั่งเพิ่มเติม เนื่องจากแพลงก์ตอนบลูม ผลการตรวจวิเคราะห์พบว่า   มีค่าความเป็นกรด - ด่าง อยู่ที่ 8.6 และ ค่าความเค็มอยู่ที่ 27 ppt. *** งดสูบน้ำทะเลชั่วคราว ***", "updated_by": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}, {"period_ym": "2026-11", "month_label_th": "พฤศจิกายน 2569", "summary_note": "หมายเหตุ : การตรวจวิเคราะห์คุณภาพน้ำทั้ง 4 จุดตรวจ เป็นการตรวจวิเคราะห์คุณภาพน้ำสัปดาห์ละ 2 ครั้ง จึงไม่มีการรายงานผลการตรวจเป็นรายวัน เนื่องจากเป็นการสุ่มตรวจ และผลการตรวจวิเคราะห์คุณภาพน้ำ (ค่าความเป็นกรด - ด่าง ค่าความเค็ม) พบว่าคุณภาพน้ำทั้ง 4 จุดตรวจ มีค่าความเป็นกรด - ด่าง อยู่ในเกณฑ์ปกติ และมีค่าความเค็มต่ำกว่าเกณฑ์ของน้ำดิบ 1 และน้ำดิบ 2 เนื่องจากเป็นน้ำดิบเก่าที่มีค่าความเค็มต่ำกว่าเกณฑ์ปกติอยู่แล้ว และไม่ได้มีการสูบน้ำเข้าบ่อเป็นเวลาหลายวัน ***ปัจจุบันมีการสูบน้ำดิบเข้าบ่อเป็นปกติแล้ว ค่าความเค็มจึงเพิ่มขึ้น", "special_alert_note": "", "updated_by": "นำเข้าจากไฟล์ย้อนหลัง", "updated_at": "2026-12-19T13:45:00+07:00"}]};
+
+    const THAI_MONTHS = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+    const THAI_MONTHS_SHORT = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+
+    /* ===================== APP STATE ===================== */
+    const state = {
+      activeTab: 'dashboard',
+      selectedMonth: '2026-11',
+      recordMode: 'regular',
+      filterPoint: 'ALL',
+      showThresholds: true,
+      highlightAlertsOnly: true,
+      logs: [],
+      notes: [],
+      points: MASTER_POINTS,
+      apiUrl: DEFAULT_API_URL,
+      isOnlineSynced: false,
+      undoTimer: null,
+      undoSnapshot: null,
+      user: {
+        staffId: 'STF002',
+        fullName: 'เจ้าหน้าที่งานคุณภาพน้ำ (โหมดตัวอย่าง)',
+        role: 'ADMIN',
+        canWrite: true,
+        token: ''
+      },
+      charts: { ph: null, sal: null }
+    };
+
+    /* ===================== SAFE STORAGE & HELPERS ===================== */
+    function safeGetStorage(key) {
+      try { return localStorage.getItem(key); } catch (e) { return null; }
+    }
+    function safeSetStorage(key, val) {
+      try { localStorage.setItem(key, val); } catch (e) { console.error('Storage error:', e); }
+    }
+    function escapeHtml(str) {
+      return String(str === null || str === undefined ? '' : str)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+    function announceSr(text) {
+      const el = document.getElementById('srLiveRegion');
+      if (el) { el.textContent = ''; setTimeout(() => { el.textContent = text; }, 30); }
+    }
+    function formatThaiMonth(ym) {
+      if (!ym || !/^\d{4}-\d{2}$/.test(ym)) return ym || '-';
+      const [y, m] = ym.split('-').map(Number);
+      return THAI_MONTHS[m - 1] + ' ' + (y + 543);
+    }
+    function formatThaiDateShort(iso) {
+      if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso || '-';
+      const [y, m, d] = iso.split('-').map(Number);
+      return d + ' ' + THAI_MONTHS_SHORT[m - 1] + ' ' + String(y + 543).slice(-2);
+    }
+    function formatThaiDateFull(iso) {
+      if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return '';
+      const [y, m, d] = iso.split('-').map(Number);
+      return 'วันที่ ' + d + ' ' + THAI_MONTHS[m - 1] + ' พ.ศ. ' + (y + 543);
+    }
+    function evalStatus(val, minV, maxV) {
+      if (val < minV) return 'ต่ำกว่าเกณฑ์';
+      if (val > maxV) return 'สูงกว่าเกณฑ์';
+      return 'ปกติ';
+    }
+    function getPointMeta(pid) {
+      return state.points.find(p => p.point_id === pid) || state.points[0];
+    }
+    function getTodayIso() {
+      const now = new Date();
+      return now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+    }
+
+    /* Pattern 2: Button Loading State Helper */
+    function setButtonLoading(btn, isLoading, loadingText) {
+      if (!btn) return;
+      if (isLoading) {
+        if (!btn.dataset.origHtml) btn.dataset.origHtml = btn.innerHTML;
+        btn.disabled = true;
+        btn.setAttribute('aria-busy', 'true');
+        btn.innerHTML = `<span class="btn-spinner" aria-hidden="true"></span><span>${escapeHtml(loadingText || 'กำลังบันทึก...')}</span>`;
+      } else {
+        btn.disabled = false;
+        btn.removeAttribute('aria-busy');
+        if (btn.dataset.origHtml) btn.innerHTML = btn.dataset.origHtml;
+        if (window.lucide) lucide.createIcons();
+      }
+    }
+
+    /* Toast & Pattern 4 Undo Toast */
+    function showToast(message, type, undoCallback) {
+      const box = document.getElementById('toastBox');
+      const el = document.createElement('div');
+      const bg = type === 'error' ? 'bg-rose-700' : type === 'warning' ? 'bg-amber-800' : 'bg-[#0B1F3A]';
+      el.className = `pointer-events-auto relative overflow-hidden w-full max-w-sm rounded-xl shadow-xl text-white text-sm font-medium ${bg}`;
+      const row = document.createElement('div');
+      row.className = 'px-4 py-3 flex items-center justify-between gap-3';
+      const msgSpan = document.createElement('span');
+      msgSpan.textContent = message;
+      row.appendChild(msgSpan);
+
+      const duration = undoCallback ? 5000 : 3200;
+      if (undoCallback) {
+        const undoBtn = document.createElement('button');
+        undoBtn.type = 'button';
+        undoBtn.className = 'px-3 py-1.5 rounded-lg bg-white/20 hover:bg-white/30 text-white font-semibold text-xs shrink-0';
+        undoBtn.textContent = 'เลิกทำ (Undo)';
+        undoBtn.addEventListener('click', () => {
+          undoCallback();
+          el.remove();
+        });
+        row.appendChild(undoBtn);
+      }
+      el.appendChild(row);
+
+      if (undoCallback) {
+        const bar = document.createElement('div');
+        bar.className = 'undo-bar h-1 bg-cyan-400 w-full';
+        el.appendChild(bar);
+      }
+
+      box.appendChild(el);
+      announceSr(message);
+      setTimeout(() => {
+        if (!el.isConnected) return;
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 200ms ease';
+        setTimeout(() => el.remove(), 220);
+      }, duration);
+    }
+
+    /* ===================== SSO & DATA INIT ===================== */
+    function initSsoSession() {
+      const raw = safeGetStorage(SSO_SESSION_KEY);
+      if (raw) {
+        try {
+          const sess = JSON.parse(raw);
+          if (sess && sess.staffId) {
+            const role = String(sess.role || 'STAFF').toUpperCase();
+            const isAdmin = role === 'ADMIN';
+            const canWrite = isAdmin || Boolean(sess.permAquaLab) || ['STF002','STF009','STF004','STF005'].includes(sess.staffId);
+            state.user = {
+              staffId: sess.staffId,
+              fullName: sess.fullName || sess.staffId,
+              role: role,
+              canWrite: canWrite,
+              token: sess.sessionToken || sess.token || ''
+            };
+          }
+        } catch (e) { console.error('SSO parse error:', e); }
+      }
+      updateUserUi();
+    }
+
+    function updateUserUi() {
+      const u = state.user;
+      document.getElementById('userBadgeText').textContent = u.canWrite ? (u.fullName.split(' ')[0] + ' (บันทึกได้)') : (u.fullName.split(' ')[0] + ' (ดูอย่างเดียว)');
+      document.getElementById('userBadgeShort').textContent = u.canWrite ? (u.role === 'ADMIN' ? 'ADMIN' : 'EDITOR') : 'VIEW';
+      document.getElementById('settingsUserInfo').textContent =
+        u.fullName + ' (' + u.staffId + ') สิทธิ์: ' + (u.canWrite ? 'บันทึกและแก้ไขได้' : 'ดูข้อมูลอย่างเดียว');
+
+      document.getElementById('readOnlyBanner').classList.toggle('hidden', u.canWrite);
+      document.getElementById('recordFormWrapper').classList.toggle('hidden', !u.canWrite);
+      document.getElementById('btnEditNote').classList.toggle('hidden', !u.canWrite);
+    }
+
+    function loadLocalData() {
+      const savedApi = safeGetStorage(STORAGE_KEY_API);
+      if (savedApi) state.apiUrl = savedApi;
+      document.getElementById('inputApiUrl').value = state.apiUrl;
+
+      const prefsRaw = safeGetStorage(STORAGE_KEY_PREFS);
+      if (prefsRaw) {
+        try {
+          const p = JSON.parse(prefsRaw);
+          if (typeof p.showThresholds === 'boolean') state.showThresholds = p.showThresholds;
+          if (typeof p.highlightAlertsOnly === 'boolean') state.highlightAlertsOnly = p.highlightAlertsOnly;
+        } catch (e) {}
+      }
+      document.getElementById('toggleThresholds').setAttribute('aria-checked', String(state.showThresholds));
+      document.getElementById('toggleAlertHighlight').setAttribute('aria-checked', String(state.highlightAlertsOnly));
+
+      const raw = safeGetStorage(STORAGE_KEY_DATA);
+      if (raw) {
+        try {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.logs) && parsed.logs.length) {
+            state.logs = parsed.logs;
+            state.notes = Array.isArray(parsed.notes) ? parsed.notes : [];
+            return;
+          }
+        } catch (e) { console.error('Local data load error:', e); }
+      }
+      state.logs = JSON.parse(JSON.stringify(SEED_DATA.logs));
+      state.notes = JSON.parse(JSON.stringify(SEED_DATA.notes));
+      persistLocalData();
+    }
+
+    function persistLocalData() {
+      safeSetStorage(STORAGE_KEY_DATA, JSON.stringify({ logs: state.logs, notes: state.notes }));
+    }
+    function persistPrefs() {
+      safeSetStorage(STORAGE_KEY_PREFS, JSON.stringify({
+        showThresholds: state.showThresholds,
+        highlightAlertsOnly: state.highlightAlertsOnly
+      }));
+    }
+
+    async function callBackendApi(action, payload) {
+      if (!state.apiUrl) return null;
+      const body = Object.assign({ action: action, token: state.user.token }, payload || {});
+      const resp = await fetch(state.apiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(body),
+        signal: AbortSignal.timeout(10000)
+      });
+      const json = await resp.json();
+      if (!json.ok) {
+        throw new Error((json.error && json.error.message) || 'เกิดข้อผิดพลาดจากเซิร์ฟเวอร์');
+      }
+      return json.data;
+    }
+
+    async function syncFromCloud(silent) {
+      if (!state.apiUrl) {
+        updateSyncPill(false);
+        if (!silent) showToast('รีเฟรชข้อมูลในเครื่องเรียบร้อยแล้ว', 'info');
+        return;
+      }
+      const refBtn = document.getElementById('btnRefreshNow');
+      if (refBtn) refBtn.disabled = true;
+      try {
+        const data = await callBackendApi('bootstrap', {});
+        if (data && Array.isArray(data.logs)) {
+          state.logs = data.logs;
+          state.notes = data.notes || [];
+          if (data.user) {
+            state.user.canWrite = Boolean(data.user.canWrite);
+            state.user.role = data.user.role || state.user.role;
+            state.user.fullName = data.user.fullName || state.user.fullName;
+            updateUserUi();
+          }
+          persistLocalData();
+          updateSyncPill(true);
+          renderAll();
+          if (!silent) showToast('ซิงก์ข้อมูลจาก Google Sheets สำเร็จ', 'success');
+        }
+      } catch (err) {
+        console.error('Sync failed:', err);
+        updateSyncPill(false);
+        if (!silent) showToast('เชื่อมต่อ Google Sheets ไม่สำเร็จ: ' + err.message, 'error');
+      } finally {
+        if (refBtn) refBtn.disabled = false;
+      }
+    }
+
+    function updateSyncPill(online) {
+      state.isOnlineSynced = online;
+      const pill = document.getElementById('syncStatusPill');
+      if (online) {
+        pill.textContent = 'เชื่อมต่อ Google Sheets แล้ว';
+        pill.className = 'text-[13px] text-emerald-300 font-medium';
+      } else {
+        pill.textContent = state.apiUrl ? 'ออฟไลน์ (ใช้ข้อมูลแคช)' : 'โหมดข้อมูลในเครื่อง';
+        pill.className = 'text-[13px] text-cyan-200 font-medium';
+      }
+    }
+
+    /* ===================== RENDERING ===================== */
+    function getAvailableMonths() {
+      const set = new Set();
+      state.logs.forEach(l => { if (l.period_ym) set.add(l.period_ym); });
+      state.notes.forEach(n => { if (n.period_ym) set.add(n.period_ym); });
+      return Array.from(set).sort().reverse();
+    }
+
+    function renderMonthSelector() {
+      const sel = document.getElementById('selectMonth');
+      const months = getAvailableMonths();
+      if (!months.includes(state.selectedMonth) && months.length) {
+        state.selectedMonth = months[0];
+      }
+      sel.innerHTML = '';
+      months.forEach(ym => {
+        const opt = document.createElement('option');
+        opt.value = ym;
+        opt.textContent = formatThaiMonth(ym);
+        if (ym === state.selectedMonth) opt.selected = true;
+        sel.appendChild(opt);
+      });
+      document.getElementById('printMonthLabel').textContent = 'ประจำเดือน ' + formatThaiMonth(state.selectedMonth);
+    }
+
+    function getMonthLogs() {
+      return state.logs
+        .filter(l => l.period_ym === state.selectedMonth)
+        .sort((a, b) => a.sample_date.localeCompare(b.sample_date) || a.point_id.localeCompare(b.point_id));
+    }
+
+    function getMonthNote() {
+      return state.notes.find(n => n.period_ym === state.selectedMonth) || {
+        period_ym: state.selectedMonth,
+        month_label_th: formatThaiMonth(state.selectedMonth),
+        summary_note: '',
+        special_alert_note: ''
+      };
+    }
+
+    function renderDashboard() {
+      const monthLogs = getMonthLogs();
+      const regularLogs = monthLogs.filter(l => l.check_type !== 'SPECIAL');
+      const specialLogs = monthLogs.filter(l => l.check_type === 'SPECIAL');
+      const uniqueDates = Array.from(new Set(regularLogs.map(l => l.sample_date))).sort();
+
+      let salAlerts = 0;
+      let phAlerts = 0;
+      monthLogs.forEach(l => {
+        if (l.salinity_status !== 'ปกติ') salAlerts++;
+        if (l.ph_status !== 'ปกติ') phAlerts++;
+      });
+
+      // Architectural Summary Strip (Flat dividers, WCAG AA contrast, tabular-nums)
+      const strip = document.getElementById('monthlySummaryStrip');
+      strip.innerHTML = [
+        { label: 'รอบตรวจปกติ', val: uniqueDates.length + ' รอบ', sub: 'สัปดาห์ละ 2 ครั้ง', valCls: 'text-slate-900' },
+        { label: 'รายการตรวจทั้งหมด', val: monthLogs.length + ' ค่า', sub: specialLogs.length ? ('รวมสุ่มตรวจพิเศษ ' + specialLogs.length + ' รายการ') : 'ครบทั้ง 4 จุดตรวจ', valCls: 'text-slate-900' },
+        { label: 'สถานะค่า pH', val: phAlerts === 0 ? 'ปกติ 100%' : ('นอกเกณฑ์ ' + phAlerts + ' ค่า'), sub: 'เกณฑ์ 7.5 ถึง 8.9', valCls: phAlerts === 0 ? 'text-emerald-700' : 'text-rose-700' },
+        { label: 'สถานะความเค็ม', val: salAlerts === 0 ? 'ปกติทั้งหมด' : ('เฝ้าระวัง ' + salAlerts + ' ค่า'), sub: 'เกณฑ์ 29 ถึง 35 ppt', valCls: salAlerts === 0 ? 'text-emerald-700' : 'text-amber-800' }
+      ].map(c => `
+        <div class="p-4 space-y-1">
+          <div class="text-sm text-slate-600 font-medium">${c.label}</div>
+          <div class="text-xl font-bold num-tabular ${c.valCls}">${c.val}</div>
+          <div class="text-sm text-slate-600">${c.sub}</div>
+        </div>
+      `).join('');
+
+      // Special Alert Banner
+      const alertBox = document.getElementById('specialAlertContainer');
+      const note = getMonthNote();
+      if (specialLogs.length > 0 || (note.special_alert_note && note.special_alert_note.trim())) {
+        alertBox.classList.remove('hidden');
+        const itemsHtml = specialLogs.map(sp => `
+          <p class="text-sm text-amber-950 leading-relaxed num-tabular">
+            <span class="font-bold">${escapeHtml(formatThaiDateShort(sp.sample_date))} (${escapeHtml(sp.point_name)}):</span>
+            pH <span class="font-semibold">${Number(sp.ph_value).toFixed(2)}</span>,
+            ความเค็ม <span class="font-semibold text-amber-800">${sp.salinity_ppt} ppt</span>
+            (${escapeHtml(sp.event_note)})
+          </p>
+        `).join('');
+        alertBox.innerHTML = `
+          <div class="rounded-2xl p-4 bg-amber-50 border border-amber-300 space-y-1.5">
+            <div class="flex items-center gap-2 text-amber-900 font-bold text-sm">
+              <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-700 shrink-0"></i>
+              <span>บันทึกการสุ่มตรวจพิเศษประจำเดือน</span>
+            </div>
+            ${itemsHtml || `<p class="text-sm text-amber-950">${escapeHtml(note.special_alert_note)}</p>`}
+          </div>
+        `;
+      } else {
+        alertBox.classList.add('hidden');
+        alertBox.innerHTML = '';
+      }
+
+      // 4 Point KPI Cards (Clean typographic hierarchy, hairline dividers, zero nested boxes)
+      const kpiGrid = document.getElementById('pointKpiGrid');
+      kpiGrid.innerHTML = state.points.map(pt => {
+        const ptLogs = regularLogs.filter(l => l.point_id === pt.point_id);
+        const latest = ptLogs[ptLogs.length - 1];
+        const prev = ptLogs.length > 1 ? ptLogs[ptLogs.length - 2] : null;
+        if (!latest) {
+          return `<div class="surface-card p-5 text-slate-600 text-sm">${escapeHtml(pt.point_name)}: ยังไม่มีข้อมูล</div>`;
+        }
+        const phOk = latest.ph_status === 'ปกติ';
+        const salOk = latest.salinity_status === 'ปกติ';
+        const allOk = phOk && salOk;
+        const statusIcon = allOk ? 'check-circle-2' : 'alert-circle';
+        const statusCls = allOk ? 'text-emerald-700' : 'text-amber-800';
+        const statusText = allOk ? 'ปกติ' : 'เฝ้าระวัง';
+        const salDiff = prev ? (Number(latest.salinity_ppt) - Number(prev.salinity_ppt)) : 0;
+        const salTrend = prev ? (salDiff > 0 ? `+${salDiff}` : salDiff < 0 ? `${salDiff}` : 'คงที่') : '';
+
+        return `
+          <div class="surface-card p-4 sm:p-5 flex flex-col justify-between gap-4">
+            <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${pt.color}"></span>
+                <h3 class="font-bold text-slate-900 text-base truncate">${escapeHtml(pt.point_name)}</h3>
+              </div>
+              <span class="inline-flex items-center gap-1 text-sm font-semibold ${statusCls} shrink-0">
+                <i data-lucide="${statusIcon}" class="w-4 h-4"></i>
+                <span>${statusText}</span>
+              </span>
+            </div>
+
+            <div class="grid grid-cols-2 divide-x divide-slate-200 num-tabular">
+              <div class="pr-3">
+                <div class="text-sm text-slate-600">ค่า pH</div>
+                <div class="text-2xl font-bold mt-0.5 ${phOk ? 'text-slate-900' : 'text-rose-700'}">${Number(latest.ph_value).toFixed(2)}</div>
+                <div class="text-sm mt-0.5 font-medium ${phOk ? 'text-emerald-700' : 'text-rose-700'}">${escapeHtml(latest.ph_status)}</div>
+              </div>
+              <div class="pl-3.5">
+                <div class="text-sm text-slate-600">ความเค็ม</div>
+                <div class="text-2xl font-bold mt-0.5 ${salOk ? 'text-slate-900' : 'text-amber-800'}">${latest.salinity_ppt}<span class="text-sm font-normal text-slate-600 ml-1">ppt</span></div>
+                <div class="text-sm mt-0.5 font-medium ${salOk ? 'text-emerald-700' : 'text-amber-800'}">${escapeHtml(latest.salinity_status)}${salTrend ? ' (' + salTrend + ')' : ''}</div>
+              </div>
+            </div>
+
+            <div class="pt-2.5 border-t border-slate-100 text-sm text-slate-600 flex items-center justify-between num-tabular">
+              <span>ล่าสุด ${escapeHtml(formatThaiDateShort(latest.sample_date))}</span>
+              <span>${ptLogs.length} รอบ</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      renderCharts(uniqueDates, regularLogs);
+      if (window.lucide) lucide.createIcons();
+    }
+
+    /* Crisp Non-Overlapping Threshold Label Plugin (Pill with white halo) */
+    const thresholdPlugin = {
+      id: 'thresholdLines',
+      afterDatasetsDraw(chart, args, opts) {
+        if (!state.showThresholds || !opts || !Array.isArray(opts.lines)) return;
+        const { ctx, chartArea: { left, right, top, bottom }, scales: { y } } = chart;
+        ctx.save();
+        opts.lines.forEach(line => {
+          const yPos = y.getPixelForValue(line.value);
+          if (yPos < top || yPos > bottom) return;
+          ctx.beginPath();
+          ctx.setLineDash([5, 4]);
+          ctx.lineWidth = 1.5;
+          ctx.strokeStyle = line.color || '#DC2626';
+          ctx.moveTo(left, yPos);
+          ctx.lineTo(right, yPos);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.font = '600 11px "IBM Plex Sans Thai", sans-serif';
+          const textW = ctx.measureText(line.label).width;
+          const padX = 6, boxH = 18;
+          const bx = left + 6;
+          const by = Math.max(top + 2, yPos - boxH - 3);
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+          ctx.fillRect(bx, by, textW + padX * 2, boxH);
+          ctx.strokeStyle = line.color || '#DC2626';
+          ctx.lineWidth = 0.75;
+          ctx.strokeRect(bx, by, textW + padX * 2, boxH);
+          ctx.fillStyle = line.color || '#DC2626';
+          ctx.fillText(line.label, bx + padX, by + 13);
+        });
+        ctx.restore();
+      }
+    };
+
+    function renderCharts(uniqueDates, regularLogs) {
+      const labels = uniqueDates.map(d => 'วันที่ ' + Number(d.slice(8, 10)));
+
+      const phDatasets = state.points.map(pt => ({
+        label: pt.point_name,
+        data: uniqueDates.map(d => {
+          const row = regularLogs.find(l => l.sample_date === d && l.point_id === pt.point_id);
+          return row ? Number(row.ph_value) : null;
+        }),
+        borderColor: pt.color,
+        backgroundColor: pt.color,
+        borderWidth: 2.5,
+        pointRadius: 4,
+        pointHoverRadius: 6,
+        tension: 0.2,
+        spanGaps: true
+      }));
+
+      const salDatasets = state.points.map(pt => ({
+        label: pt.point_name,
+        data: uniqueDates.map(d => {
+          const row = regularLogs.find(l => l.sample_date === d && l.point_id === pt.point_id);
+          return row ? Number(row.salinity_ppt) : null;
+        }),
+        backgroundColor: pt.bg,
+        borderColor: pt.color,
+        borderWidth: 1,
+        borderRadius: 4
+      }));
+
+      if (state.charts.ph) state.charts.ph.destroy();
+      if (state.charts.sal) state.charts.sal.destroy();
+
+      const phCtx = document.getElementById('phChart').getContext('2d');
+      state.charts.ph = new Chart(phCtx, {
+        type: 'line',
+        data: { labels, datasets: phDatasets },
+        plugins: [thresholdPlugin],
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8, padding: 14, color: '#334155', font: { family: 'IBM Plex Sans Thai', size: 12 } } },
+            thresholdLines: {
+              lines: [
+                { value: 8.9, label: 'สูงสุด 8.9', color: '#BE123C' },
+                { value: 7.5, label: 'ต่ำสุด 7.5', color: '#B45309' }
+              ]
+            }
+          },
+          scales: {
+            y: { min: 7.2, max: 9.1, grid: { color: '#E2E8F0' }, ticks: { color: '#475569', font: { size: 12 } } },
+            x: { grid: { display: false }, ticks: { color: '#475569', font: { family: 'IBM Plex Sans Thai', size: 12 } } }
+          }
+        }
+      });
+
+      const salCtx = document.getElementById('salChart').getContext('2d');
+      state.charts.sal = new Chart(salCtx, {
+        type: 'bar',
+        data: { labels, datasets: salDatasets },
+        plugins: [thresholdPlugin],
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8, padding: 14, color: '#334155', font: { family: 'IBM Plex Sans Thai', size: 12 } } },
+            thresholdLines: {
+              lines: [
+                { value: 35, label: 'สูงสุด 35 ppt', color: '#BE123C' },
+                { value: 29, label: 'เกณฑ์ต่ำสุด 29 ppt', color: '#B45309' }
+              ]
+            }
+          },
+          scales: {
+            y: { min: 20, max: 38, grid: { color: '#E2E8F0' }, ticks: { color: '#475569', font: { size: 12 } } },
+            x: { grid: { display: false }, ticks: { color: '#475569', font: { family: 'IBM Plex Sans Thai', size: 12 } } }
+          }
+        }
+      });
+    }
+
+    function renderReportTab() {
+      const monthLabel = formatThaiMonth(state.selectedMonth);
+      document.getElementById('reportHeading').textContent = 'รายงานผลวิเคราะห์คุณภาพน้ำ ประจำเดือน' + monthLabel;
+      document.getElementById('phTableTitle').textContent = 'ผลการวิเคราะห์คุณภาพน้ำ ประจำเดือน' + monthLabel + ' (ค่าความเป็นกรด - ด่าง: 7.5 - 8.9)';
+      document.getElementById('salTableTitle').textContent = 'ผลการวิเคราะห์คุณภาพน้ำ ประจำเดือน' + monthLabel + ' (ค่าความเค็ม: 29 - 35 ppt)';
+
+      const monthLogs = getMonthLogs();
+      const regularLogs = monthLogs.filter(l => l.check_type !== 'SPECIAL');
+      const dates = Array.from(new Set(regularLogs.map(l => l.sample_date))).sort();
+
+      function buildMatrix(tableEl, field, minV, maxV, decimals) {
+        let html = '<thead><tr class="bg-[#0B1F3A] text-white text-sm">';
+        html += '<th class="py-3 px-3.5 text-left sticky left-0 bg-[#0B1F3A] z-10 min-w-[110px] font-semibold">จุดตรวจ \\ วันที่</th>';
+        dates.forEach(d => {
+          html += `<th class="py-3 px-3 min-w-[54px] font-semibold">${Number(d.slice(8, 10))}</th>`;
+        });
+        html += '<th class="py-3 px-3.5 bg-[#123663] min-w-[72px] font-semibold">เฉลี่ย</th></tr></thead><tbody class="divide-y divide-slate-200">';
+
+        state.points.forEach((pt, idx) => {
+          const rowBg = idx % 2 === 0 ? 'bg-white' : 'bg-slate-50';
+          html += `<tr class="${rowBg}">`;
+          html += `<td class="py-3 px-3.5 text-left font-semibold text-slate-900 sticky left-0 ${rowBg} border-r border-slate-200">${escapeHtml(pt.point_name)}</td>`;
+          let sum = 0, cnt = 0;
+          dates.forEach(d => {
+            const rec = regularLogs.find(l => l.sample_date === d && l.point_id === pt.point_id);
+            if (!rec) {
+              html += '<td class="py-3 px-3 text-slate-400">-</td>';
+            } else {
+              const v = Number(rec[field]);
+              sum += v; cnt++;
+              const outOfRange = v < minV || v > maxV;
+              const cellCls = (outOfRange && state.highlightAlertsOnly)
+                ? 'bg-amber-100 text-amber-900 font-bold'
+                : 'text-slate-800';
+              const disp = decimals ? v.toFixed(decimals) : String(v);
+              html += `<td class="py-3 px-3 ${cellCls}">${disp}</td>`;
+            }
+          });
+          const avg = cnt ? (sum / cnt).toFixed(decimals || 1) : '-';
+          html += `<td class="py-3 px-3.5 font-bold text-blue-900 bg-blue-50/60">${avg}</td></tr>`;
+        });
+        html += '</tbody>';
+        tableEl.innerHTML = html;
+      }
+
+      buildMatrix(document.getElementById('phMatrixTable'), 'ph_value', 7.5, 8.9, 2);
+      buildMatrix(document.getElementById('salMatrixTable'), 'salinity_ppt', 29, 35, 0);
+
+      // Monthly Note Display
+      const note = getMonthNote();
+      const noteDisplay = document.getElementById('monthlyNoteDisplay');
+      let noteHtml = note.summary_note
+        ? `<p>${escapeHtml(note.summary_note)}</p>`
+        : `<p class="text-slate-600">ยังไม่มีหมายเหตุสรุปประจำเดือนนี้</p>`;
+      if (note.special_alert_note) {
+        noteHtml += `<div class="p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-950 font-medium">${escapeHtml(note.special_alert_note)}</div>`;
+      }
+      noteDisplay.innerHTML = noteHtml;
+      document.getElementById('inputSummaryNote').value = note.summary_note || '';
+      document.getElementById('inputSpecialNote').value = note.special_alert_note || '';
+
+      // Detailed Logs Table
+      const filtered = state.filterPoint === 'ALL' ? monthLogs : monthLogs.filter(l => l.point_id === state.filterPoint);
+      const tbody = document.getElementById('detailedLogBody');
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="6" class="py-8 text-center text-slate-600">ยังไม่มีรายการบันทึกในเดือนนี้</td></tr>';
+      } else {
+        tbody.innerHTML = filtered.slice().reverse().map(rec => {
+          const phWarn = rec.ph_status !== 'ปกติ';
+          const salWarn = rec.salinity_status !== 'ปกติ';
+          const isSp = rec.check_type === 'SPECIAL';
+          const actionsHtml = state.user.canWrite
+            ? `<div class="flex items-center justify-end gap-1">
+                <button type="button" data-action="edit" data-id="${escapeHtml(rec.log_id)}" class="btn-interactive w-10 h-10 rounded-xl text-blue-700 hover:bg-blue-50 inline-flex items-center justify-center" title="แก้ไข" aria-label="แก้ไขรายการ"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+                <button type="button" data-action="delete" data-id="${escapeHtml(rec.log_id)}" class="btn-interactive w-10 h-10 rounded-xl text-rose-700 hover:bg-rose-50 inline-flex items-center justify-center" title="ลบรายการ" aria-label="ลบรายการ"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+              </div>`
+            : '<span class="text-slate-500">-</span>';
+          return `
+            <tr class="hover:bg-slate-50">
+              <td class="py-3 px-4 font-medium text-slate-900 whitespace-nowrap">${escapeHtml(formatThaiDateShort(rec.sample_date))}</td>
+              <td class="py-3 px-4 font-semibold text-slate-900 whitespace-nowrap">${escapeHtml(rec.point_name)}</td>
+              <td class="py-3 px-4 text-center ${phWarn ? 'text-rose-700 font-bold' : 'text-slate-800'}">${Number(rec.ph_value).toFixed(2)}</td>
+              <td class="py-3 px-4 text-center ${salWarn ? 'text-amber-900 font-bold bg-amber-50' : 'text-slate-800'}">${rec.salinity_ppt}</td>
+              <td class="py-3 px-4 text-sm text-slate-700">
+                <span class="font-semibold ${isSp ? 'text-amber-800' : 'text-slate-700'}">${isSp ? 'สุ่มตรวจพิเศษ' : 'รอบปกติ'}</span>
+                ${rec.event_note ? ': ' + escapeHtml(rec.event_note) : ''}
+              </td>
+              <td class="py-3 px-4 text-right whitespace-nowrap">${actionsHtml}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    /* Pattern 5: Inline Validation Helpers (Validate on Blur, Clear on Input) */
+    function validateRangeInput(inp, minV, maxV, label) {
+      const errEl = document.getElementById(inp.getAttribute('aria-describedby'));
+      const raw = inp.value.trim();
+      let msg = '';
+      if (!raw) {
+        msg = 'กรุณากรอกค่า ' + label;
+      } else {
+        const n = Number(raw);
+        if (isNaN(n) || n < minV || n > maxV) {
+          msg = label + ' ต้องอยู่ระหว่าง ' + minV + ' ถึง ' + maxV;
+        }
+      }
+      inp.classList.toggle('is-invalid', Boolean(msg));
+      if (errEl) {
+        errEl.textContent = msg;
+        errEl.classList.toggle('hidden', !msg);
+      }
+      return !msg;
+    }
+
+    function buildRecordFormInputs() {
+      const container = document.getElementById('regularPointsInputs');
+      container.innerHTML = state.points.map(pt => `
+        <div class="rounded-xl border border-slate-200 p-4 bg-slate-50/70 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full" style="background:${pt.color}"></span>
+              <span class="font-bold text-slate-900 text-base">${escapeHtml(pt.point_name)}</span>
+            </div>
+            <span id="liveBadge_${pt.point_id}" class="text-sm font-semibold text-slate-600">รอระบุค่า</span>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="inPh_${pt.point_id}" class="block text-sm font-medium text-slate-700 mb-1">pH (7.5 ถึง 8.9)</label>
+              <input id="inPh_${pt.point_id}" data-pid="${pt.point_id}" data-field="ph" type="number" step="0.01" min="0" max="14" placeholder="8.50" required aria-describedby="errPh_${pt.point_id}" class="live-eval field-input w-full px-3 py-2 min-h-[44px] num-tabular">
+              <p id="errPh_${pt.point_id}" class="hidden text-xs text-rose-700 mt-1"></p>
+            </div>
+            <div>
+              <label for="inSal_${pt.point_id}" class="block text-sm font-medium text-slate-700 mb-1">ความเค็ม (29 ถึง 35)</label>
+              <input id="inSal_${pt.point_id}" data-pid="${pt.point_id}" data-field="sal" type="number" step="0.1" min="0" max="60" placeholder="30" required aria-describedby="errSal_${pt.point_id}" class="live-eval field-input w-full px-3 py-2 min-h-[44px] num-tabular">
+              <p id="errSal_${pt.point_id}" class="hidden text-xs text-rose-700 mt-1"></p>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      ['spPoint', 'editPoint', 'filterPointLogs'].forEach(selId => {
+        const sel = document.getElementById(selId);
+        if (!sel) return;
+        sel.innerHTML = selId === 'filterPointLogs' ? '<option value="ALL">ทุกจุดตรวจ</option>' : '';
+        state.points.forEach(pt => {
+          const opt = document.createElement('option');
+          opt.value = pt.point_id;
+          opt.textContent = pt.point_name;
+          sel.appendChild(opt);
+        });
+      });
+
+      const today = getTodayIso();
+      document.getElementById('regDate').value = today;
+      document.getElementById('spDate').value = today;
+      document.getElementById('regDateBePreview').textContent = formatThaiDateFull(today);
+      document.getElementById('spDateBePreview').textContent = formatThaiDateFull(today);
+
+      // Attach blur validation + live status evaluation
+      container.querySelectorAll('.live-eval').forEach(inp => {
+        const isPh = inp.dataset.field === 'ph';
+        inp.addEventListener('blur', () => {
+          if (inp.value.trim() !== '') {
+            validateRangeInput(inp, 0, isPh ? 14 : 60, isPh ? 'pH' : 'ความเค็ม');
+          }
+        });
+        inp.addEventListener('input', () => {
+          if (inp.classList.contains('is-invalid')) {
+            validateRangeInput(inp, 0, isPh ? 14 : 60, isPh ? 'pH' : 'ความเค็ม');
+          }
+          const pid = inp.dataset.pid;
+          const pt = getPointMeta(pid);
+          const phVal = parseFloat(document.getElementById('inPh_' + pid).value);
+          const salVal = parseFloat(document.getElementById('inSal_' + pid).value);
+          const badge = document.getElementById('liveBadge_' + pid);
+          if (isNaN(phVal) && isNaN(salVal)) {
+            badge.textContent = 'รอระบุค่า';
+            badge.className = 'text-sm font-semibold text-slate-600';
+            return;
+          }
+          const phOk = isNaN(phVal) || (phVal >= pt.ph_min && phVal <= pt.ph_max);
+          const salOk = isNaN(salVal) || (salVal >= pt.salinity_min && salVal <= pt.salinity_max);
+          if (phOk && salOk) {
+            badge.textContent = 'ปกติ';
+            badge.className = 'text-sm font-semibold text-emerald-700';
+          } else {
+            badge.textContent = !phOk && !salOk ? 'pH และความเค็มนอกเกณฑ์' : (!phOk ? 'pH นอกเกณฑ์' : 'ความเค็มนอกเกณฑ์');
+            badge.className = 'text-sm font-semibold text-amber-800';
+          }
+        });
+      });
+
+      // Blur validation on Special Form
+      const spPh = document.getElementById('spPh');
+      const spSal = document.getElementById('spSal');
+      const spNote = document.getElementById('spNote');
+      spPh.addEventListener('blur', () => validateRangeInput(spPh, 0, 14, 'pH'));
+      spPh.addEventListener('input', () => { if (spPh.classList.contains('is-invalid')) validateRangeInput(spPh, 0, 14, 'pH'); });
+      spSal.addEventListener('blur', () => validateRangeInput(spSal, 0, 60, 'ความเค็ม'));
+      spSal.addEventListener('input', () => { if (spSal.classList.contains('is-invalid')) validateRangeInput(spSal, 0, 60, 'ความเค็ม'); });
+      spNote.addEventListener('blur', () => {
+        const empty = !spNote.value.trim();
+        spNote.classList.toggle('is-invalid', empty);
+        const err = document.getElementById('spNoteErr');
+        err.textContent = empty ? 'กรุณาระบุเหตุการณ์หรือมาตรการที่ดำเนินการ' : '';
+        err.classList.toggle('hidden', !empty);
+      });
+      spNote.addEventListener('input', () => {
+        if (spNote.classList.contains('is-invalid') && spNote.value.trim()) {
+          spNote.classList.remove('is-invalid');
+          document.getElementById('spNoteErr').classList.add('hidden');
+        }
+      });
+    }
+
+    function renderAll() {
+      renderMonthSelector();
+      renderDashboard();
+      renderReportTab();
+    }
+
+    /* ===================== EXPORT EXCEL (.XLSX) ===================== */
+    function exportMonthlyExcel() {
+      if (typeof XLSX === 'undefined') {
+        showToast('ไม่พบไลบรารีส่งออก Excel กรุณาลองใหม่อีกครั้ง', 'error');
+        return;
+      }
+      const ym = state.selectedMonth;
+      const monthLabel = formatThaiMonth(ym);
+      const monthLogs = getMonthLogs();
+      const regularLogs = monthLogs.filter(l => l.check_type !== 'SPECIAL');
+      const dates = Array.from(new Set(regularLogs.map(l => l.sample_date))).sort();
+      const note = getMonthNote();
+
+      const aoa = [];
+      aoa.push(['ผลการวิเคราะห์คุณภาพน้ำ ประจำเดือน' + monthLabel + ' (ค่าความเป็น กรด - ด่าง)']);
+      aoa.push([]);
+      aoa.push(['จุดตรวจ', 'pH (7.5 - 8.9) วันที่', ...dates.slice(1).map(() => ''), 'ค่าเฉลี่ย']);
+      aoa.push(['', ...dates.map(d => Number(d.slice(8, 10))), '']);
+      state.points.forEach(pt => {
+        const vals = dates.map(d => {
+          const rec = regularLogs.find(l => l.sample_date === d && l.point_id === pt.point_id);
+          return rec ? Number(rec.ph_value) : '';
+        });
+        const nums = vals.filter(v => v !== '');
+        const avg = nums.length ? Number((nums.reduce((a, b) => a + b, 0) / nums.length).toFixed(2)) : '';
+        aoa.push([pt.point_name, ...vals, avg]);
+      });
+
+      aoa.push([]);
+      aoa.push(['ผลการวิเคราะห์คุณภาพน้ำ ประจำเดือน' + monthLabel + ' (ค่าความเค็ม)']);
+      aoa.push([]);
+      aoa.push(['จุดตรวจ', 'ความเค็ม (29 - 35 ppt) วันที่', ...dates.slice(1).map(() => ''), 'ค่าเฉลี่ย']);
+      aoa.push(['', ...dates.map(d => Number(d.slice(8, 10))), '']);
+      state.points.forEach(pt => {
+        const vals = dates.map(d => {
+          const rec = regularLogs.find(l => l.sample_date === d && l.point_id === pt.point_id);
+          return rec ? Number(rec.salinity_ppt) : '';
+        });
+        const nums = vals.filter(v => v !== '');
+        const avg = nums.length ? Number((nums.reduce((a, b) => a + b, 0) / nums.length).toFixed(1)) : '';
+        aoa.push([pt.point_name, ...vals, avg]);
+      });
+
+      aoa.push([]);
+      if (note.summary_note) aoa.push([note.summary_note]);
+      if (note.special_alert_note) aoa.push([note.special_alert_note]);
+
+      const wb = XLSX.utils.book_new();
+      const wsReport = XLSX.utils.aoa_to_sheet(aoa);
+      wsReport['!cols'] = [{ wch: 16 }, ...dates.map(() => ({ wch: 10 })), { wch: 12 }];
+      XLSX.utils.book_append_sheet(wb, wsReport, 'รายงานประจำเดือน');
+
+      const rawRows = monthLogs.map(r => ({
+        'รหัสรายการ': r.log_id,
+        'วันที่': r.sample_date,
+        'ประเภท': r.check_type === 'SPECIAL' ? 'สุ่มตรวจพิเศษ' : 'ปกติ',
+        'จุดตรวจ': r.point_name,
+        'ค่า pH': Number(r.ph_value),
+        'สถานะ pH': r.ph_status,
+        'ความเค็ม (ppt)': Number(r.salinity_ppt),
+        'สถานะความเค็ม': r.salinity_status,
+        'หมายเหตุ': r.event_note || '',
+        'ผู้บันทึก': r.recorded_by_name || ''
+      }));
+      const wsRaw = XLSX.utils.json_to_sheet(rawRows);
+      XLSX.utils.book_append_sheet(wb, wsRaw, 'ข้อมูลดิบ');
+
+      const shortBe = String(Number(ym.slice(0, 4)) + 543).slice(-2);
+      const shortMo = THAI_MONTHS_SHORT[Number(ym.slice(5, 7)) - 1];
+      XLSX.writeFile(wb, `ผลงานน้ำ_${shortMo}${shortBe}_AquaLab.xlsx`);
+      showToast('ส่งออกไฟล์ Excel ประจำเดือน' + monthLabel + ' เรียบร้อยแล้ว', 'success');
+    }
+
+    /* ===================== EVENT HANDLERS ===================== */
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      ['dashboard', 'record', 'report'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== tabName);
+      });
+      document.querySelectorAll('[data-tab]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+      if (tabName === 'dashboard') renderDashboard();
+      if (tabName === 'report') renderReportTab();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setupEventListeners() {
+      document.querySelectorAll('[data-tab]').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      document.getElementById('selectMonth').addEventListener('change', (e) => {
+        state.selectedMonth = e.target.value;
+        renderAll();
+      });
+
+      // Pattern 8: Visible Refresh Button + Touch Pull-to-Refresh
+      document.getElementById('btnRefreshNow').addEventListener('click', () => syncFromCloud(false));
+      let touchStartY = 0;
+      const pullEl = document.getElementById('pullRefreshIndicator');
+      window.addEventListener('touchstart', (e) => {
+        if (window.scrollY === 0 && e.touches.length === 1) touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+      window.addEventListener('touchmove', (e) => {
+        if (!touchStartY) return;
+        const dy = e.touches[0].clientY - touchStartY;
+        if (dy > 20 && window.scrollY === 0) {
+          pullEl.style.height = Math.min(44, Math.round(dy * 0.4)) + 'px';
+        }
+      }, { passive: true });
+      window.addEventListener('touchend', () => {
+        if (parseInt(pullEl.style.height || '0', 10) >= 36) {
+          syncFromCloud(false);
+        }
+        pullEl.style.height = '0px';
+        touchStartY = 0;
+      }, { passive: true });
+
+      // Pattern 1: Immediate Effect Switches
+      document.getElementById('toggleThresholds').addEventListener('click', (e) => {
+        const btn = e.currentTarget;
+        state.showThresholds = !state.showThresholds;
+        btn.setAttribute('aria-checked', String(state.showThresholds));
+        persistPrefs();
+        renderDashboard();
+      });
+      document.getElementById('toggleAlertHighlight').addEventListener('click', (e) => {
+        const btn = e.currentTarget;
+        state.highlightAlertsOnly = !state.highlightAlertsOnly;
+        btn.setAttribute('aria-checked', String(state.highlightAlertsOnly));
+        persistPrefs();
+        renderReportTab();
+      });
+
+      // Pattern 7: Copy Feedback for Monthly Summary
+      document.getElementById('btnCopyNote').addEventListener('click', async () => {
+        const btn = document.getElementById('btnCopyNote');
+        const note = getMonthNote();
+        const text = [
+          'สรุปคุณภาพน้ำ พิพิธภัณฑ์สัตว์น้ำหว้ากอ ประจำเดือน' + formatThaiMonth(state.selectedMonth),
+          note.summary_note || '',
+          note.special_alert_note || ''
+        ].filter(Boolean).join('\n\n');
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+          }
+          const orig = btn.innerHTML;
+          btn.innerHTML = '<i data-lucide="check" class="w-4 h-4 text-emerald-700"></i><span class="text-emerald-700">คัดลอกแล้ว!</span>';
+          if (window.lucide) lucide.createIcons();
+          announceSr('คัดลอกสรุปประจำเดือนเรียบร้อยแล้ว');
+          setTimeout(() => { btn.innerHTML = orig; if (window.lucide) lucide.createIcons(); }, 2000);
+        } catch (err) {
+          showToast('ไม่สามารถคัดลอกข้อความได้', 'error');
+        }
+      });
+
+      // Export & Print
+      document.getElementById('btnExportExcelTop').addEventListener('click', exportMonthlyExcel);
+      document.getElementById('btnExportExcelRep').addEventListener('click', exportMonthlyExcel);
+      const doPrint = () => { switchTab('report'); setTimeout(() => window.print(), 200); };
+      document.getElementById('btnPrintTop').addEventListener('click', doPrint);
+      document.getElementById('btnPrintRep').addEventListener('click', doPrint);
+
+      // Role toggle (preview/demo when no SSO token)
+      document.getElementById('btnRoleToggle').addEventListener('click', () => {
+        if (state.user.token) {
+          showToast('กำลังใช้สิทธิ์จาก Waghor Central SSO: ' + state.user.fullName, 'info');
+          return;
+        }
+        state.user.canWrite = !state.user.canWrite;
+        state.user.role = state.user.canWrite ? 'ADMIN' : 'VIEWER';
+        state.user.fullName = state.user.canWrite ? 'เจ้าหน้าที่งานคุณภาพน้ำ (โหมดตัวอย่าง)' : 'ผู้ชมทั่วไป (โหมดดูอย่างเดียว)';
+        updateUserUi();
+        renderReportTab();
+        showToast(state.user.canWrite ? 'สลับเป็นสิทธิ์: บันทึกและแก้ไขได้' : 'สลับเป็นสิทธิ์: ดูข้อมูลอย่างเดียว (Read-Only)', 'info');
+      });
+
+      // Record mode toggle
+      const btnReg = document.getElementById('btnModeRegular');
+      const btnSp = document.getElementById('btnModeSpecial');
+      btnReg.addEventListener('click', () => {
+        state.recordMode = 'regular';
+        document.getElementById('formRegular').classList.remove('hidden');
+        document.getElementById('formSpecial').classList.add('hidden');
+        btnReg.setAttribute('aria-selected', 'true');
+        btnSp.setAttribute('aria-selected', 'false');
+        btnReg.className = 'btn-interactive flex-1 sm:flex-initial rounded-xl py-2 px-4 text-sm font-semibold bg-[#0B1F3A] text-white flex items-center justify-center gap-2';
+        btnSp.className = 'btn-interactive flex-1 sm:flex-initial rounded-xl py-2 px-4 text-sm font-semibold text-slate-600 hover:bg-slate-100 flex items-center justify-center gap-2';
+      });
+      btnSp.addEventListener('click', () => {
+        state.recordMode = 'special';
+        document.getElementById('formRegular').classList.add('hidden');
+        document.getElementById('formSpecial').classList.remove('hidden');
+        btnSp.setAttribute('aria-selected', 'true');
+        btnReg.setAttribute('aria-selected', 'false');
+        btnSp.className = 'btn-interactive flex-1 sm:flex-initial rounded-xl py-2 px-4 text-sm font-semibold bg-amber-700 text-white flex items-center justify-center gap-2';
+        btnReg.className = 'btn-interactive flex-1 sm:flex-initial rounded-xl py-2 px-4 text-sm font-semibold text-slate-600 hover:bg-slate-100 flex items-center justify-center gap-2';
+      });
+
+      // Date BE Previews
+      document.getElementById('regDate').addEventListener('change', (e) => {
+        document.getElementById('regDateBePreview').textContent = formatThaiDateFull(e.target.value);
+      });
+      document.getElementById('spDate').addEventListener('change', (e) => {
+        document.getElementById('spDateBePreview').textContent = formatThaiDateFull(e.target.value);
+      });
+
+      // Reset Regular Form
+      document.getElementById('btnResetRegular').addEventListener('click', () => {
+        document.getElementById('formRegular').reset();
+        const today = getTodayIso();
+        document.getElementById('regDate').value = today;
+        document.getElementById('regDateBePreview').textContent = formatThaiDateFull(today);
+        document.querySelectorAll('#regularPointsInputs .is-invalid').forEach(el => el.classList.remove('is-invalid'));
+        document.querySelectorAll('#regularPointsInputs p[id^="err"]').forEach(el => el.classList.add('hidden'));
+        state.points.forEach(pt => {
+          const b = document.getElementById('liveBadge_' + pt.point_id);
+          if (b) { b.textContent = 'รอระบุค่า'; b.className = 'text-sm font-semibold text-slate-600'; }
+        });
+      });
+
+      // Submit Regular Round (with Inline Validation + Pattern 2 Loading Button)
+      document.getElementById('formRegular').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!state.user.canWrite) return showToast('บัญชีของคุณไม่มีสิทธิ์บันทึกข้อมูล', 'error');
+
+        let allValid = true;
+        state.points.forEach(pt => {
+          const phOk = validateRangeInput(document.getElementById('inPh_' + pt.point_id), 0, 14, 'pH');
+          const salOk = validateRangeInput(document.getElementById('inSal_' + pt.point_id), 0, 60, 'ความเค็ม');
+          if (!phOk || !salOk) allValid = false;
+        });
+        if (!allValid) {
+          showToast('กรุณาตรวจสอบค่าที่กรอกให้ครบถ้วนและอยู่ในช่วงที่ถูกต้อง', 'warning');
+          return;
+        }
+
+        const btn = document.getElementById('btnSubmitRegular');
+        setButtonLoading(btn, true, 'กำลังบันทึก...');
+        try {
+          const sampleDate = document.getElementById('regDate').value;
+          const periodYm = sampleDate.slice(0, 7);
+          const beY = Number(sampleDate.slice(0, 4)) + 543;
+          const compact = String(beY) + sampleDate.slice(5, 7) + sampleDate.slice(8, 10);
+          const items = state.points.map(pt => {
+            const ph = parseFloat(document.getElementById('inPh_' + pt.point_id).value);
+            const sal = parseFloat(document.getElementById('inSal_' + pt.point_id).value);
+            return {
+              log_id: 'WL-' + compact + '-' + pt.point_id,
+              sample_date: sampleDate,
+              period_ym: periodYm,
+              check_type: 'REGULAR',
+              point_id: pt.point_id,
+              point_name: pt.point_name,
+              ph_value: ph,
+              salinity_ppt: sal,
+              ph_status: evalStatus(ph, pt.ph_min, pt.ph_max),
+              salinity_status: evalStatus(sal, pt.salinity_min, pt.salinity_max),
+              event_note: '',
+              recorded_by_id: state.user.staffId,
+              recorded_by_name: state.user.fullName,
+              updated_at: new Date().toISOString()
+            };
+          });
+
+          if (state.apiUrl) {
+            await callBackendApi('saveRound', { sample_date: sampleDate, items: items });
+          }
+          items.forEach(item => {
+            const idx = state.logs.findIndex(l => l.log_id === item.log_id);
+            if (idx >= 0) state.logs[idx] = item;
+            else state.logs.push(item);
+          });
+          persistLocalData();
+          state.selectedMonth = periodYm;
+          renderAll();
+          showToast('บันทึกผลตรวจทั้ง 4 จุดเรียบร้อยแล้ว', 'success');
+          switchTab('dashboard');
+        } catch (err) {
+          console.error(err);
+          showToast('บันทึกไม่สำเร็จ: ' + err.message, 'error');
+        } finally {
+          setButtonLoading(btn, false);
+        }
+      });
+
+      // Submit Special Check
+      document.getElementById('formSpecial').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!state.user.canWrite) return showToast('บัญชีของคุณไม่มีสิทธิ์บันทึกข้อมูล', 'error');
+
+        const phOk = validateRangeInput(document.getElementById('spPh'), 0, 14, 'pH');
+        const salOk = validateRangeInput(document.getElementById('spSal'), 0, 60, 'ความเค็ม');
+        const noteEl = document.getElementById('spNote');
+        const noteOk = Boolean(noteEl.value.trim());
+        noteEl.classList.toggle('is-invalid', !noteOk);
+        document.getElementById('spNoteErr').textContent = noteOk ? '' : 'กรุณาระบุเหตุการณ์หรือมาตรการที่ดำเนินการ';
+        document.getElementById('spNoteErr').classList.toggle('hidden', noteOk);
+        if (!phOk || !salOk || !noteOk) {
+          showToast('กรุณากรอกข้อมูลการสุ่มตรวจพิเศษให้ครบถ้วน', 'warning');
+          return;
+        }
+
+        const btn = document.getElementById('btnSubmitSpecial');
+        setButtonLoading(btn, true, 'กำลังบันทึก...');
+        try {
+          const sampleDate = document.getElementById('spDate').value;
+          const periodYm = sampleDate.slice(0, 7);
+          const pid = document.getElementById('spPoint').value;
+          const pt = getPointMeta(pid);
+          const ph = parseFloat(document.getElementById('spPh').value);
+          const sal = parseFloat(document.getElementById('spSal').value);
+          const noteText = noteEl.value.trim();
+          const beY = Number(sampleDate.slice(0, 4)) + 543;
+          const logId = 'WL-' + beY + sampleDate.slice(5, 7) + sampleDate.slice(8, 10) + '-' + pid + '-SP' + Math.random().toString(36).slice(2, 6).toUpperCase();
+
+          const rec = {
+            log_id: logId,
+            sample_date: sampleDate,
+            period_ym: periodYm,
+            check_type: 'SPECIAL',
+            point_id: pid,
+            point_name: pt.point_name,
+            ph_value: ph,
+            salinity_ppt: sal,
+            ph_status: evalStatus(ph, pt.ph_min, pt.ph_max),
+            salinity_status: evalStatus(sal, pt.salinity_min, pt.salinity_max),
+            event_note: noteText,
+            recorded_by_id: state.user.staffId,
+            recorded_by_name: state.user.fullName,
+            updated_at: new Date().toISOString()
+          };
+
+          if (state.apiUrl) {
+            await callBackendApi('saveSpecialCheck', rec);
+          }
+          state.logs.push(rec);
+          persistLocalData();
+          state.selectedMonth = periodYm;
+          document.getElementById('formSpecial').reset();
+          document.getElementById('spDate').value = getTodayIso();
+          renderAll();
+          showToast('บันทึกผลสุ่มตรวจพิเศษเรียบร้อยแล้ว', 'success');
+          switchTab('dashboard');
+        } catch (err) {
+          console.error(err);
+          showToast('บันทึกไม่สำเร็จ: ' + err.message, 'error');
+        } finally {
+          setButtonLoading(btn, false);
+        }
+      });
+
+      // Monthly Note Edit
+      document.getElementById('btnEditNote').addEventListener('click', () => {
+        document.getElementById('monthlyNoteForm').classList.remove('hidden');
+      });
+      document.getElementById('btnCancelNote').addEventListener('click', () => {
+        document.getElementById('monthlyNoteForm').classList.add('hidden');
+      });
+      document.getElementById('monthlyNoteForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('btnSaveNote');
+        setButtonLoading(btn, true, 'กำลังบันทึก...');
+        try {
+          const noteObj = {
+            period_ym: state.selectedMonth,
+            month_label_th: formatThaiMonth(state.selectedMonth),
+            summary_note: document.getElementById('inputSummaryNote').value.trim(),
+            special_alert_note: document.getElementById('inputSpecialNote').value.trim(),
+            updated_by: state.user.fullName,
+            updated_at: new Date().toISOString()
+          };
+          if (state.apiUrl) {
+            await callBackendApi('saveMonthlyNote', noteObj);
+          }
+          const idx = state.notes.findIndex(n => n.period_ym === noteObj.period_ym);
+          if (idx >= 0) state.notes[idx] = noteObj;
+          else state.notes.push(noteObj);
+          persistLocalData();
+          document.getElementById('monthlyNoteForm').classList.add('hidden');
+          renderAll();
+          showToast('บันทึกหมายเหตุประจำเดือนเรียบร้อยแล้ว', 'success');
+        } catch (err) {
+          console.error(err);
+          showToast('บันทึกหมายเหตุไม่สำเร็จ: ' + err.message, 'error');
+        } finally {
+          setButtonLoading(btn, false);
+        }
+      });
+
+      // Filter detailed logs
+      document.getElementById('filterPointLogs').addEventListener('change', (e) => {
+        state.filterPoint = e.target.value;
+        renderReportTab();
+      });
+
+      // Delegate Edit & Pattern 4 Instant Delete + 5-Second Undo Toast
+      document.getElementById('detailedLogBody').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const id = btn.dataset.id;
+        const rec = state.logs.find(l => l.log_id === id);
+        if (!rec) return;
+
+        if (btn.dataset.action === 'edit') {
+          document.getElementById('editLogId').value = rec.log_id;
+          document.getElementById('editDate').value = rec.sample_date;
+          document.getElementById('editPoint').value = rec.point_id;
+          document.getElementById('editPh').value = rec.ph_value;
+          document.getElementById('editSal').value = rec.salinity_ppt;
+          document.getElementById('editNote').value = rec.event_note || '';
+          document.getElementById('modalEditLog').classList.remove('hidden');
+        } else if (btn.dataset.action === 'delete') {
+          // Commit any previous pending undo immediately
+          if (state.undoTimer) {
+            clearTimeout(state.undoTimer);
+            state.undoTimer = null;
+          }
+          const deletedRec = Object.assign({}, rec);
+          state.logs = state.logs.filter(l => l.log_id !== id);
+          persistLocalData();
+          renderAll();
+
+          state.undoTimer = setTimeout(async () => {
+            state.undoTimer = null;
+            if (state.apiUrl) {
+              try {
+                await callBackendApi('deleteLog', { log_id: id });
+              } catch (err) {
+                console.error('Deferred delete failed:', err);
+                state.logs.push(deletedRec);
+                persistLocalData();
+                renderAll();
+                showToast('ลบข้อมูลบน Google Sheets ไม่สำเร็จ คืนค่ารายการแล้ว', 'error');
+              }
+            }
+          }, 5000);
+
+          showToast(
+            'ลบรายการ ' + formatThaiDateShort(deletedRec.sample_date) + ' (' + deletedRec.point_name + ') แล้ว',
+            'info',
+            () => {
+              if (state.undoTimer) {
+                clearTimeout(state.undoTimer);
+                state.undoTimer = null;
+              }
+              state.logs.push(deletedRec);
+              persistLocalData();
+              renderAll();
+              showToast('คืนค่ารายการเรียบร้อยแล้ว', 'success');
+            }
+          );
+        }
+      });
+
+      // Edit Modal Submit & Close
+      const closeEdit = () => document.getElementById('modalEditLog').classList.add('hidden');
+      document.getElementById('btnCloseEditModal').addEventListener('click', closeEdit);
+      document.getElementById('btnCancelEdit').addEventListener('click', closeEdit);
+      document.getElementById('formEditLog').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('btnSaveEdit');
+        setButtonLoading(btn, true, 'กำลังบันทึก...');
+        try {
+          const logId = document.getElementById('editLogId').value;
+          const sampleDate = document.getElementById('editDate').value;
+          const pid = document.getElementById('editPoint').value;
+          const pt = getPointMeta(pid);
+          const ph = parseFloat(document.getElementById('editPh').value);
+          const sal = parseFloat(document.getElementById('editSal').value);
+          const noteText = document.getElementById('editNote').value.trim();
+
+          const idx = state.logs.findIndex(l => l.log_id === logId);
+          if (idx < 0) throw new Error('ไม่พบรายการ');
+          const updated = Object.assign({}, state.logs[idx], {
+            sample_date: sampleDate,
+            period_ym: sampleDate.slice(0, 7),
+            point_id: pid,
+            point_name: pt.point_name,
+            ph_value: ph,
+            salinity_ppt: sal,
+            ph_status: evalStatus(ph, pt.ph_min, pt.ph_max),
+            salinity_status: evalStatus(sal, pt.salinity_min, pt.salinity_max),
+            event_note: noteText,
+            recorded_by_id: state.user.staffId,
+            recorded_by_name: state.user.fullName,
+            updated_at: new Date().toISOString()
+          });
+          if (state.apiUrl) {
+            await callBackendApi('updateLog', updated);
+          }
+          state.logs[idx] = updated;
+          persistLocalData();
+          closeEdit();
+          renderAll();
+          showToast('แก้ไขข้อมูลเรียบร้อยแล้ว', 'success');
+        } catch (err) {
+          console.error(err);
+          showToast('แก้ไขไม่สำเร็จ: ' + err.message, 'error');
+        } finally {
+          setButtonLoading(btn, false);
+        }
+      });
+
+      // Settings Modal
+      const closeSettings = () => document.getElementById('modalSettings').classList.add('hidden');
+      document.getElementById('btnOpenSettings').addEventListener('click', () => {
+        document.getElementById('inputApiUrl').value = state.apiUrl;
+        document.getElementById('modalSettings').classList.remove('hidden');
+      });
+      document.getElementById('btnCloseSettings').addEventListener('click', closeSettings);
+      document.getElementById('btnSaveApiUrl').addEventListener('click', async () => {
+        const btn = document.getElementById('btnSaveApiUrl');
+        setButtonLoading(btn, true, 'กำลังซิงก์...');
+        try {
+          state.apiUrl = document.getElementById('inputApiUrl').value.trim();
+          safeSetStorage(STORAGE_KEY_API, state.apiUrl);
+          if (state.apiUrl) {
+            await syncFromCloud(false);
+          } else {
+            updateSyncPill(false);
+            showToast('สลับกลับเป็นโหมดข้อมูลในเครื่อง', 'info');
+          }
+          closeSettings();
+        } finally {
+          setButtonLoading(btn, false);
+        }
+      });
+      document.getElementById('btnResetDemoData').addEventListener('click', () => {
+        state.logs = JSON.parse(JSON.stringify(SEED_DATA.logs));
+        state.notes = JSON.parse(JSON.stringify(SEED_DATA.notes));
+        persistLocalData();
+        state.selectedMonth = '2026-11';
+        renderAll();
+        closeSettings();
+        showToast('รีเซ็ตข้อมูลย้อนหลัง ต.ค. ถึง พ.ย. 69 เรียบร้อยแล้ว', 'success');
+      });
+
+      // ESC key closes open modals
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeEdit();
+          closeSettings();
+        }
+      });
+
+      // WaghorHub Standalone Pull-Tab
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      const pullTab = document.getElementById('hubPullTab');
+      if (isStandalone && pullTab) {
+        pullTab.style.display = 'flex';
+        pullTab.addEventListener('click', () => {
+          window.location.href = '../WaghorHub/index.html';
+        });
+      }
+    }
+
+    /* ===================== BOOTSTRAP ===================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      initSsoSession();
+      loadLocalData();
+      buildRecordFormInputs();
+      setupEventListeners();
+      renderAll();
+      if (state.apiUrl) syncFromCloud(true);
+    });
+  </script>
+
+<style id="waghor-edge-back-css">#wg-eb-wrap{position:fixed;left:0;top:64%;transform:translateY(-50%);z-index:2147483000;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}#wg-eb-hit{padding:18px 22px 18px 0;display:flex;align-items:center;cursor:ew-resize}#wg-eb-bar{width:8px;height:55px;border-radius:0 999px 999px 0;opacity:0.05;transition:width .24s cubic-bezier(.22,1,.36,1),opacity .42s ease,box-shadow .28s ease}#wg-eb-bar.wg-awake{width:9px;opacity:0.88}#wg-eb-pill{position:fixed;left:12px;top:64%;transform:translateY(-50%);z-index:2147483001;display:none;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;font:700 13px/1 system-ui,-apple-system,"Noto Sans Thai",sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.32);-webkit-tap-highlight-color:transparent}#wg-eb-pill.wg-show{display:inline-flex}#wg-eb-svg{position:fixed;inset:0;width:100vw;height:100vh;z-index:2147482999;pointer-events:none;display:none}#wg-eb-badge{position:fixed;z-index:2147483002;pointer-events:none;display:none;align-items:center;gap:3px;font:700 12px/1 system-ui,-apple-system,"Noto Sans Thai",sans-serif}@media (hover:hover) and (pointer:fine){#wg-eb-hit:hover #wg-eb-bar{width:9px;opacity:0.88}}@media print{#wg-eb-wrap,#wg-eb-pill,#wg-eb-svg,#wg-eb-badge{display:none!important}}</style><script id="waghor-edge-back-js">(function(){try{var isStandalone=(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||window.navigator.standalone===true;if(!isStandalone||document.getElementById("wg-eb-wrap"))return;var CFG={sleepOp:0.05,sleepW:8,awakeOp:0.88,awakeW:9,h:55,topPct:64,threshold:48,delay:1500,glow:true,key:"waghor_edge_back_top"};var isLightBg=function(){try{var bg=window.getComputedStyle(document.body).backgroundColor;if(!bg||bg==="transparent"||bg==="rgba(0, 0, 0, 0)")bg=window.getComputedStyle(document.documentElement).backgroundColor;var m=String(bg||"").match(/\d+/g);if(!m||m.length<3)return false;return((+m[0]*299+ +m[1]*587+ +m[2]*114)/1000)>165;}catch(e){return false;}};var mount=function(){if(document.getElementById("wg-eb-wrap")||!document.body)return;try{var sv=Number(localStorage.getItem(CFG.key));if(sv>=20&&sv<=82)CFG.topPct=sv;}catch(e){}var light=isLightBg();var barCol=light?"#0f172a":"#38bdf8";var txtCol=light?"#ffffff":"#082f49";var glowCss=light?"0 0 10px rgba(15,23,42,.38)":"0 0 12px rgba(56,189,248,.68)";var wrap=document.createElement("div");wrap.id="wg-eb-wrap";wrap.style.top=CFG.topPct+"%";var hit=document.createElement("div");hit.id="wg-eb-hit";var bar=document.createElement("div");bar.id="wg-eb-bar";bar.style.backgroundColor=barCol;bar.style.height=CFG.h+"px";hit.appendChild(bar);wrap.appendChild(hit);var pill=document.createElement("a");pill.id="wg-eb-pill";pill.href="../WaghorHub/";pill.style.top=CFG.topPct+"%";pill.style.backgroundColor=barCol;pill.style.color=txtCol;pill.setAttribute("aria-label","กลับหน้าหลัก Waghor Hub");pill.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 19l-7-7 7-7"/></svg><span>Waghor Hub</span>';var ns="http://www.w3.org/2000/svg";var svg=document.createElementNS(ns,"svg");svg.id="wg-eb-svg";var path=document.createElementNS(ns,"path");svg.appendChild(path);var badge=document.createElement("div");badge.id="wg-eb-badge";badge.style.color=txtCol;badge.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 19l-7-7 7-7"/></svg><span id="wg-eb-lbl" style="display:none">Hub</span>';document.body.appendChild(svg);document.body.appendChild(wrap);document.body.appendChild(pill);document.body.appendChild(badge);var lbl=document.getElementById("wg-eb-lbl");var timer=null;var awake=false;var tapOpen=false;var hovering=false;var hidePill=function(){tapOpen=false;pill.classList.remove("wg-show");};var sleep=function(){awake=false;clearTimeout(timer);bar.classList.remove("wg-awake");bar.style.width=CFG.sleepW+"px";bar.style.opacity=String(CFG.sleepOp);bar.style.boxShadow="none";};var wake=function(hold){awake=true;bar.classList.add("wg-awake");bar.style.width=CFG.awakeW+"px";bar.style.opacity=String(CFG.awakeOp);bar.style.boxShadow=CFG.glow?glowCss:"none";clearTimeout(timer);if(!hold)timer=setTimeout(sleep,CFG.delay);};var clearCurve=function(){svg.style.display="none";badge.style.display="none";path.setAttribute("d","");};var drawCurve=function(dist,cy){var vh=window.innerHeight||700;var vw=window.innerWidth||390;svg.setAttribute("viewBox","0 0 "+vw+" "+vh);var d=Math.max(0,Math.min(dist,128));var w=Math.min(d*0.78,86);var hh=62+d*0.36;var ty=Math.max(40,cy-hh);var by=Math.min(vh-40,cy+hh);path.setAttribute("d","M 0 "+ty+" C 0 "+(cy-hh*0.45)+", "+w+" "+(cy-hh*0.32)+", "+w+" "+cy+" C "+w+" "+(cy+hh*0.32)+", 0 "+(cy+hh*0.45)+", 0 "+by+" Z");path.setAttribute("fill",barCol);path.setAttribute("fill-opacity",d>=CFG.threshold?"0.96":"0.78");svg.style.display="block";badge.style.display="flex";badge.style.left=Math.max(6,w-46)+"px";badge.style.top=(cy-9)+"px";badge.style.opacity=d>12?"1":"0";if(lbl)lbl.style.display=d>=CFG.threshold?"inline":"none";};var st={on:false,mode:null,sx:0,sy:0,sTop:CFG.topPct,dx:0,cy:0};hit.addEventListener("pointerdown",function(e){e.preventDefault();st={on:true,mode:null,sx:e.clientX,sy:e.clientY,sTop:CFG.topPct,dx:0,cy:e.clientY};try{hit.setPointerCapture(e.pointerId);}catch(err){}});hit.addEventListener("pointermove",function(e){if(!st.on)return;var dx=e.clientX-st.sx;var dy=e.clientY-st.sy;if(!st.mode&&(Math.abs(dx)>7||Math.abs(dy)>7)){if(dx>7&&Math.abs(dx)>=Math.abs(dy)){st.mode="pull";hidePill();clearTimeout(timer);bar.style.opacity="0";}else if(Math.abs(dy)>Math.abs(dx)){st.mode="move";hidePill();clearTimeout(timer);wake();}}if(st.mode==="pull"){st.dx=Math.max(0,dx);drawCurve(st.dx,st.cy);}else if(st.mode==="move"){var vh=window.innerHeight||700;CFG.topPct=Math.round(Math.max(20,Math.min(82,st.sTop+(dy/vh)*100)));wrap.style.top=CFG.topPct+"%";pill.style.top=CFG.topPct+"%";}});var endDrag=function(){if(!st.on)return;var m=st.mode;var d=st.dx;st.on=false;clearCurve();if(m==="pull"){if(d>=CFG.threshold){window.location.href="../WaghorHub/";return;}wake();}else if(m==="move"){try{localStorage.setItem(CFG.key,String(CFG.topPct));}catch(e){}wake();}else{tapOpen=!tapOpen;pill.classList.toggle("wg-show",tapOpen);if(tapOpen)wake();else sleep();}};hit.addEventListener("pointerup",endDrag);hit.addEventListener("pointercancel",endDrag);var canHover=window.matchMedia&&window.matchMedia("(hover: hover) and (pointer: fine)").matches;if(canHover){var lastEdgeTs=0;hit.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse"){hovering=true;wake(true);}});hit.addEventListener("pointerleave",function(e){if(e.pointerType==="mouse"){hovering=false;if(!st.on&&!tapOpen){clearTimeout(timer);timer=setTimeout(sleep,CFG.delay);}}});document.addEventListener("pointermove",function(e){if(e.pointerType!=="mouse"||st.on||hovering)return;if(e.clientX<=18){var now=Date.now();if(!awake||now-lastEdgeTs>400){lastEdgeTs=now;wake(false);}}},{passive:true});}document.addEventListener("pointerdown",function(e){if(tapOpen&&!pill.contains(e.target)&&!wrap.contains(e.target))hidePill();},true);var lastWinY=window.scrollY||0;var scMap=typeof WeakMap==="function"?new WeakMap():null;var onScroll=function(ev){var t=ev&&ev.target;var y=0;var prev=0;if(!t||t===document||t===window){y=window.scrollY||document.documentElement.scrollTop||0;prev=lastWinY;lastWinY=Math.max(0,y);}else if(typeof t.scrollTop==="number"){y=t.scrollTop;prev=scMap?(scMap.get(t)||0):0;if(scMap)scMap.set(t,Math.max(0,y));}else return;if(y>prev+8){if(tapOpen)hidePill();if(awake&&!hovering)sleep();}else if(y<prev-8){wake(false);}};window.addEventListener("scroll",onScroll,{passive:true});document.addEventListener("scroll",onScroll,{passive:true,capture:true});sleep();};if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",mount);}else{mount();}}catch(e){}})();</script>
+</body>
+</html>
