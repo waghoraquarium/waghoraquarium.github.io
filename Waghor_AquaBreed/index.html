@@ -8640,7 +8640,8 @@ button, .btn {
     if (!sel || !sel.value) return;
     const ym = sel.value;
     const saveLbl = document.getElementById('wp-save-btn-label');
-    if (saveLbl) saveLbl.textContent = `บันทึกข้อมูลเดือน ${fmtThaiMonthYear(ym)}`;
+    const saveBtn = document.getElementById('btn-save-wanpen-monthly');
+    if (saveLbl && !(saveBtn && saveBtn.disabled)) saveLbl.textContent = `บันทึกข้อมูลเดือน ${fmtThaiMonthYear(ym)}`;
 
     if (!forceReload && wpLoadedYm === ym) {
       renderWpPhotoList(ym, 'damsel', 'wp-damsel-photo-list');
@@ -10421,6 +10422,7 @@ button, .btn {
       showToast(err.message || 'บันทึกไม่สำเร็จ', true);
     } finally {
       btn.disabled = false;
+      if (saveLblEl) saveLblEl.textContent = prevSaveText || `บันทึกข้อมูลเดือน ${fmtThaiMonthYear(ym)}`;
     }
   });
 
@@ -10750,6 +10752,13 @@ button, .btn {
       });
     });
   }
+
+  // Expose live state & formatting helpers for companion report/export modules
+  Object.defineProperty(window, 'state', { get: () => state, configurable: true });
+  window.tankName = tankName;
+  window.fmtThaiDate = fmtThaiDate;
+  window.fmtThaiMonthYear = fmtThaiMonthYear;
+  window.esc = esc;
 })();
 
     /* === Apple Botanical Glass Theme Toggle (Light / Dark) === */
@@ -11429,29 +11438,58 @@ button, .btn {
           buildSvgBarChart('อาการ / สาเหตุหลัก', bySym, '#047857');
       }
 
-      function renderMovementsReport() {
+      function renderMovementsReport(syncFromMain) {
         const sel = document.getElementById('rep-mov-month');
         const repMonth = document.getElementById('report-month');
-        if (sel && repMonth && !sel.options.length) {
-          sel.innerHTML = repMonth.innerHTML;
-          sel.value = repMonth.value;
+        if (sel && repMonth) {
+          if (!sel.options.length || sel.options.length !== repMonth.options.length) {
+            sel.innerHTML = repMonth.innerHTML;
+            sel.value = repMonth.value;
+          } else if (syncFromMain && repMonth.value) {
+            sel.value = repMonth.value;
+          }
         }
         const ym = sel ? sel.value : (repMonth ? repMonth.value : '');
-        const list = (state.movements || []).filter(m => !ym || (m.move_date && m.move_date.startsWith(ym)));
+        const appState = typeof state !== 'undefined' ? state : window.state;
+        const allMoves = (appState && Array.isArray(appState.movements)) ? appState.movements : [];
+        const list = allMoves.filter(m => !ym || (m.move_date && String(m.move_date).startsWith(ym)));
         const wrap = document.getElementById('rep-mov-table-wrap');
         if (!wrap) return;
+        const escFn = typeof esc === 'function' ? esc : (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        const mLabel = (typeof fmtThaiMonthYear === 'function' && ym) ? fmtThaiMonthYear(ym) : (ym || 'ทั้งหมด');
         if (!list.length) {
-          wrap.innerHTML = '<div class="text-center py-8 text-slate-500">ไม่มีรายการรับเข้า-ย้ายออกในเดือนนี้</div>';
+          wrap.innerHTML = '<div class="text-center py-8 text-slate-500">ไม่มีรายการรับเข้า-ย้ายออกในเดือน' + escFn(mLabel) + '</div>';
           return;
         }
+        const tName = typeof tankName === 'function' ? tankName : (id) => id || '-';
+        let sumIn = 0, sumOut = 0, sumTrf = 0, rejectedCount = 0;
         const rowsHtml = list.map((m, i) => {
-          const st = window.WaghorSeniorUI ? window.WaghorSeniorUI.translateBadge(m.transfer_status) : m.transfer_status;
-          const escFn = typeof esc === 'function' ? esc : (s) => String(s ?? '');
-          const tName = typeof tankName === 'function' ? tankName : (id) => id || '-';
-          const dFmt = typeof fmtThaiDate === 'function' ? fmtThaiDate(m.move_date) : m.move_date;
-          return '<tr><td>' + (i + 1) + '</td><td>' + escFn(dFmt) + '</td><td>' + escFn(m.category) + '</td><td class="left">' + escFn(m.species_name_snapshot) + '</td><td>' + escFn(m.life_stage) + '</td><td>' + escFn(m.from_tank_id ? tName(m.from_tank_id) : '-') + '</td><td>' + escFn(m.to_tank_id ? tName(m.to_tank_id) : 'นอกระบบ') + '</td><td>' + Number(m.qty || 0) + '</td><td>' + escFn(st) + '</td><td class="left">' + escFn(m.note || '-') + '</td></tr>';
+          const isRejected = String(m.transfer_status || '').toUpperCase() === 'REJECTED';
+          const qty = Number(m.qty || 0);
+          if (isRejected) {
+            rejectedCount += 1;
+          } else if (m.direction === 'IN') {
+            sumIn += qty;
+          } else if (m.direction === 'OUT' || m.direction === 'EXPORT_DISPLAY') {
+            sumOut += qty;
+          } else if (m.direction === 'TRANSFER') {
+            sumTrf += qty;
+          }
+          const st = window.WaghorSeniorUI ? window.WaghorSeniorUI.translateBadge(m.transfer_status) : (m.transfer_status || '-');
+          const dFmt = typeof fmtThaiDate === 'function' ? fmtThaiDate(m.move_date) : (m.move_date || '-');
+          const cleanNote = String(m.note || '').replace(/\|?\s*(?:CREATED_LOT|CARRIED_LOTS):[^\n|]+/g, '').trim() || '-';
+          const rowStyle = isRejected ? ' style="opacity:0.6;text-decoration:line-through;"' : '';
+          return '<tr' + rowStyle + '><td>' + (i + 1) + '</td><td>' + escFn(dFmt) + '</td><td>' + escFn(m.category) + '</td><td class="left">' + escFn(m.species_name_snapshot) + '</td><td>' + escFn(m.life_stage) + '</td><td>' + escFn(m.from_tank_id ? tName(m.from_tank_id) : '-') + '</td><td>' + escFn(m.to_tank_id ? tName(m.to_tank_id) : 'นอกระบบ') + '</td><td>' + qty.toLocaleString('th-TH') + '</td><td>' + escFn(st) + '</td><td class="left">' + escFn(cleanNote) + '</td></tr>';
         }).join('');
-        wrap.innerHTML = '<div class="text-center font-bold text-lg mb-3">ตารางสรุปรายการรับเข้า-ย้าย-ส่งออกสัตว์น้ำ (งานเพาะเลี้ยง)</div><table class="memo-table"><thead><tr><th>ที่</th><th>วันที่</th><th>ประเภท</th><th>ชนิดสัตว์น้ำ</th><th>ช่วงวัย</th><th>ต้นทาง</th><th>ปลายทาง</th><th>จำนวน (ตัว)</th><th>สถานะ</th><th>หมายเหตุ</th></tr></thead><tbody>' + rowsHtml + '</tbody></table>';
+        const summaryParts = ['รับเข้า ' + sumIn.toLocaleString('th-TH') + ' ตัว', 'ส่งออก/ย้ายออก ' + sumOut.toLocaleString('th-TH') + ' ตัว'];
+        if (sumTrf > 0) summaryParts.push('ย้ายภายใน ' + sumTrf.toLocaleString('th-TH') + ' ตัว');
+        if (rejectedCount > 0) summaryParts.push('(ไม่นับรวมรายการที่ปฏิเสธ ' + rejectedCount + ' รายการ)');
+        wrap.innerHTML =
+          '<div class="text-center font-bold text-lg mb-1">ตารางสรุปรายการรับเข้า-ย้าย-ส่งออกสัตว์น้ำ (งานเพาะเลี้ยง)</div>' +
+          '<div class="text-center text-sm text-slate-600 mb-3">ประจำเดือน ' + escFn(mLabel) + ' • ' + escFn(summaryParts.join(' | ')) + '</div>' +
+          '<table class="memo-table"><thead><tr><th>ที่</th><th>วันที่</th><th>ประเภท</th><th>ชนิดสัตว์น้ำ</th><th>ช่วงวัย</th><th>ต้นทาง</th><th>ปลายทาง</th><th>จำนวน (ตัว)</th><th>สถานะ</th><th>หมายเหตุ</th></tr></thead><tbody>' +
+          rowsHtml +
+          '</tbody><tfoot><tr class="font-bold"><td colspan="7" class="left">สรุปยอดสุทธิ (เฉพาะรายการสำเร็จ/รอดำเนินการ)</td><td colspan="3" class="left">' + escFn(summaryParts.join(' | ')) + '</td></tr></tfoot></table>';
       }
 
       document.querySelectorAll('.report-sub-btn').forEach((b) => {
@@ -11465,7 +11503,7 @@ button, .btn {
               if (el) el.classList.add('hidden');
             });
             document.querySelectorAll('.report-sub-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.rmode === 'movements'));
-            renderMovementsReport();
+            renderMovementsReport(true);
           } else if (mode === 'mortality') {
             setTimeout(renderMortalityCharts, 40);
           }
@@ -11474,7 +11512,7 @@ button, .btn {
       const mortMonthSel = document.getElementById('mort-month');
       if (mortMonthSel) mortMonthSel.addEventListener('change', () => setTimeout(renderMortalityCharts, 40));
       const repMovMonth = document.getElementById('rep-mov-month');
-      if (repMovMonth) repMovMonth.addEventListener('change', renderMovementsReport);
+      if (repMovMonth) repMovMonth.addEventListener('change', () => renderMovementsReport(false));
 
       // Export buttons powered by WaghorExport
       function exportFullExcelBundle() {
