@@ -3863,6 +3863,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         category: "exhibit",
         url: "../Waghor_AquaTag/",
         badge: "New",
+        permKey: "Perm_AquaTag",
         color: "#0284C7",
         keywords: ["aquatag", "tag", "ป้ายชื่อ", "ป้ายปลา", "ป้ายจัดแสดง", "สัตว์น้ำ", "canva", "ออกแบบป้าย"]
       },
@@ -3967,12 +3968,13 @@ html[data-theme="dark"] .waka-pill-btn:hover,
     let currentUser = null;
 
     function getAuthUrl() {
+      const authUrlPattern = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/i;
       const override = (typeof window !== "undefined" && typeof window.WAGHOR_AUTH_URL === "string")
         ? window.WAGHOR_AUTH_URL.trim()
         : "";
-      if (override) return override;
-      const stored = safeGetStorage(localStorage, HUB_CONFIG.authUrlStorageKey, "");
-      if (stored && String(stored).trim()) return String(stored).trim();
+      if (override && authUrlPattern.test(override)) return override;
+      const stored = String(safeGetStorage(localStorage, HUB_CONFIG.authUrlStorageKey, "") || "").trim();
+      if (stored && authUrlPattern.test(stored)) return stored;
       return HUB_CONFIG.authUrl;
     }
 
@@ -5542,7 +5544,12 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       _inboxInFlight = (async () => {
         try {
           const url = `${HUB_CONFIG.pushGatewayUrl}/api/inbox?staff_id=${encodeURIComponent(currentUser.staffId)}`;
-          const res = await fetchWithTimeout(url, { method: "GET" }, 10000);
+          const res = await fetchWithTimeout(url, {
+            method: "GET",
+            headers: {
+              "X-Session-Token": (typeof WaghorAuth !== "undefined" && WaghorAuth.getToken()) || ""
+            }
+          }, 10000);
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const data = await res.json();
           if (!data || !data.ok) throw new Error((data && data.error) || "Inbox error");
@@ -5581,7 +5588,10 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       const body = Object.assign({ staff_id: currentUser.staffId }, payload);
       const res = await fetchWithTimeout(`${HUB_CONFIG.pushGatewayUrl}/api/inbox/read`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "X-Session-Token": (typeof WaghorAuth !== "undefined" && WaghorAuth.getToken()) || ""
+        },
         body: JSON.stringify(body)
       }, 10000);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -5616,7 +5626,10 @@ html[data-theme="dark"] .waka-pill-btn:hover,
     async function sendSubscriptionToGateway(sub, profile) {
       const res = await fetchWithTimeout(`${HUB_CONFIG.pushGatewayUrl}/api/subscribe`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "X-Session-Token": (typeof WaghorAuth !== "undefined" && WaghorAuth.getToken()) || ""
+        },
         body: JSON.stringify({
           staff_id: profile.staffId,
           full_name: profile.fullName || profile.staffId,
@@ -5761,7 +5774,10 @@ html[data-theme="dark"] .waka-pill-btn:hover,
           const endpoint = sub.endpoint;
           await fetchWithTimeout(`${HUB_CONFIG.pushGatewayUrl}/api/unsubscribe`, {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: {
+              "Content-Type": "application/json",
+              "X-Session-Token": (typeof WaghorAuth !== "undefined" && WaghorAuth.getToken()) || ""
+            },
             body: JSON.stringify({ endpoint })
           }, 10000).catch(err => console.warn("Unsubscribe gateway warning:", err));
           await sub.unsubscribe();

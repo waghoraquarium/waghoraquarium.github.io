@@ -277,6 +277,16 @@
     return arr;
   }
 
+  function bioRandomHex(byteLen) {
+    var bytes = bioRandomBytes(byteLen || 32);
+    var hex = '';
+    for (var i = 0; i < bytes.length; i++) {
+      var h = bytes[i].toString(16);
+      hex += (h.length === 1 ? '0' + h : h);
+    }
+    return hex;
+  }
+
   function readStoredPasskey() {
     var ls = getLocalStorageHandle();
     if (!ls) return null;
@@ -287,6 +297,7 @@
       if (!parsed || typeof parsed.credentialId !== 'string' || !parsed.credentialId.trim()) return null;
       return {
         credentialId: parsed.credentialId.trim(),
+        passkeySecret: parsed.passkeySecret ? String(parsed.passkeySecret).trim() : '',
         staffId: parsed.staffId ? String(parsed.staffId).trim() : '',
         fullName: parsed.fullName ? String(parsed.fullName).trim() : ''
       };
@@ -301,6 +312,7 @@
     try {
       ls.setItem(PASSKEY_STORAGE_KEY, JSON.stringify({
         credentialId: String(rec.credentialId).trim(),
+        passkeySecret: rec.passkeySecret ? String(rec.passkeySecret).trim() : '',
         staffId: String(rec.staffId || '').trim(),
         fullName: String(rec.fullName || '').trim(),
         savedAt: new Date().toISOString()
@@ -2645,7 +2657,8 @@
 
             var p = doc.createElement('p');
             p.className = 'waghor-auth-confirm-desc';
-            var activeUser = (state && state.user && (state.user.fullName || state.user.staffId)) ? (' (' + (state.user.fullName || state.user.staffId) + ')') : '';
+            var activeProfile = (state && state.activeSession && state.activeSession.profile) ? state.activeSession.profile : null;
+            var activeUser = (activeProfile && (activeProfile.fullName || activeProfile.staffId)) ? (' (' + (activeProfile.fullName || activeProfile.staffId) + ')') : '';
             p.textContent = 'ต้องการออกจากระบบกลางพิพิธภัณฑ์สัตว์น้ำหว้ากอ' + activeUser + ' ใช่หรือไม่?';
 
             var actions = doc.createElement('div');
@@ -2672,7 +2685,10 @@
             });
             okBtn.addEventListener('click', function () {
               removeLogoutConfirmDialog();
-              WaghorAuth.logout({ skipConfirm: true }).then(function () { resolve(true); });
+              WaghorAuth.logout({
+                skipConfirm: true,
+                clearPasskey: logoutOpts.clearPasskey === true
+              }).then(function () { resolve(true); });
             });
 
             actions.appendChild(cancelBtn);
@@ -2697,6 +2713,9 @@
       state.authEpoch += 1;
       var token = WaghorAuth.getToken();
       safeStorage.clear();
+      if (logoutOpts.clearPasskey === true) {
+        clearStoredPasskey();
+      }
       removeBadge();
       removeUnauthOverlay();
 
@@ -2790,18 +2809,22 @@
         }
       }).then(function (cred) {
         var credId = bioBufToBase64Url(cred.rawId);
+        var passkeySecret = bioRandomHex(32);
         return authPost({
           action: 'registerPasskey',
           sessionToken: token,
           credentialId: credId,
+          passkeySecret: passkeySecret,
           deviceLabel: getUserAgent().slice(0, 80),
           userAgent: getUserAgent()
         }).then(function (res) {
           if (!res || res.ok !== true) {
             throw new Error(mapErrorMessage(res && res.code, res && res.error));
           }
+          var savedSecret = (res && res.passkeySecret) ? String(res.passkeySecret).trim() : passkeySecret;
           writeStoredPasskey({
             credentialId: credId,
+            passkeySecret: savedSecret,
             staffId: user.staffId,
             fullName: user.fullName || user.staffId
           });
@@ -2837,6 +2860,7 @@
         return authPost({
           action: 'passkeyLogin',
           credentialId: credId,
+          passkeySecret: saved.passkeySecret || '',
           userAgent: getUserAgent()
         }).then(function (res) {
           if (!res || res.ok !== true) {
@@ -2862,6 +2886,31 @@
           }
           return savedSession;
         });
+      });
+    },
+
+    revokePasskey: function (credentialIdOpt) {
+      var saved = readStoredPasskey();
+      var credId = (credentialIdOpt !== undefined && credentialIdOpt !== null && String(credentialIdOpt).trim() !== '')
+        ? String(credentialIdOpt).trim()
+        : (saved && saved.credentialId ? saved.credentialId : '');
+      var token = WaghorAuth.getToken();
+      if (!saved || !credId || credId === saved.credentialId) {
+        clearStoredPasskey();
+      }
+      if (!token || !credId || !state.config.authUrl || !resolveFetch(state.config.fetchFn)) {
+        return Promise.resolve({ ok: true, revoked: false });
+      }
+      return authPost({
+        action: 'revokePasskey',
+        sessionToken: token,
+        credentialId: credId,
+        userAgent: getUserAgent()
+      }).then(function (res) {
+        if (saved && credId === saved.credentialId) {
+          clearStoredPasskey();
+        }
+        return res;
       });
     },
 

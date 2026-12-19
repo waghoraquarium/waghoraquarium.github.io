@@ -1276,6 +1276,8 @@ html[data-theme="dark"] .waka-pill-btn:hover,
     })(window, document);
   </script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <link rel="stylesheet" href="../shared/ui/waghor_senior_ui.css" />
+  <script defer src="../shared/ui/waghor_senior_ui.js"></script>
 <style id="waghor-no-zoom-css">*,*::before,*::after{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y;}html,body{touch-action:pan-x pan-y!important;-ms-touch-action:pan-x pan-y!important;}@supports (-webkit-touch-callout:none){input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:max(16px,1em)!important;}}</style><script id="waghor-no-zoom-js">(function(){var o={passive:false,capture:true};var p=function(e){if(e.cancelable!==false)e.preventDefault();};var t=function(e){if((e.touches&&e.touches.length>1)||(typeof e.scale==="number"&&e.scale!==1)){if(e.cancelable!==false)e.preventDefault();}};["gesturestart","gesturechange","gestureend"].forEach(function(ev){document.addEventListener(ev,p,o);window.addEventListener(ev,p,o);});document.addEventListener("touchstart",t,o);document.addEventListener("touchmove",t,o);})();</script>
 </head>
 <body>
@@ -1304,6 +1306,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
 
         <!-- Right Controls -->
         <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <div id="wsu-font-controls" class="hidden sm:flex items-center no-print"></div>
           <div id="waghor-user-badge" class="shrink-0"></div>
 
           <button id="lockModeBtn" type="button" aria-pressed="false" class="btn-press min-h-[44px] px-2.5 sm:px-3 rounded-xl border text-xs sm:text-sm font-medium flex items-center gap-1.5" style="background: var(--surface-solid); border-color: var(--orange-500); color: var(--orange-600);" aria-label="สลับโหมดล็อกการแก้ไข">
@@ -5717,6 +5720,17 @@ function sendWaghorPush(payload) {
         return '';
       }
 
+      const DEFAULT_SSO_AUTH_URL = 'https://script.google.com/macros/s/AKfycbwd1QzNACiolz6p1VJc_4_TYtrsXojE5TjwmqTf5ju6eKAUrJ-LBO4uaYgx81K9Ow/exec';
+      function getValidatedSsoAuthUrl() {
+        try {
+          const override = String(localStorage.getItem('waghor_sso_auth_url') || '').trim();
+          if (/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/i.test(override)) {
+            return override;
+          }
+        } catch (_) {}
+        return DEFAULT_SSO_AUTH_URL;
+      }
+
       function triggerSsoLogin(reason) {
         const msg = reason || 'กรุณาเข้าสู่ระบบ Waghor Central SSO เพื่อแก้ไขข้อมูล';
         if (window.WaghorAuth && typeof window.WaghorAuth.requireAuth === 'function') {
@@ -5725,6 +5739,7 @@ function sendWaghorPush(payload) {
           window.WaghorAuth.forceRelogin(msg);
         } else if (window.WaghorAuth && typeof window.WaghorAuth.init === 'function') {
           window.WaghorAuth.init({
+            authUrl: getValidatedSsoAuthUrl(),
             appKey: null,
             requireLogin: true,
             hubUrl: '../WaghorHub/index.html',
@@ -6033,8 +6048,21 @@ function sendWaghorPush(payload) {
         }
         const reqPromise = (async () => {
           try {
-            const nocacheParam = silent ? '' : '&nocache=1';
-            const res = await fetchWithTimeout(`${url}?sheet=${encodeURIComponent(sheetToFetch)}${nocacheParam}&_t=${Date.now()}`, { cache: 'no-store' }, 25000);
+            const ssoToken = getSsoToken();
+            if (!ssoToken) {
+              throw new Error('กรุณาเข้าสู่ระบบ Waghor Central SSO เพื่อโหลดข้อมูล');
+            }
+            const res = await fetchWithTimeout(url, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({
+                action: 'getSheet',
+                sheet: sheetToFetch,
+                nocache: !silent,
+                sessionToken: ssoToken
+              }),
+              cache: 'no-store'
+            }, 25000);
             if (!res.ok) throw new Error('HTTP ' + res.status);
             const rawText = await res.text();
             let json;
@@ -6124,6 +6152,7 @@ function sendWaghorPush(payload) {
           try { json = JSON.parse(text); } catch (_) { json = null; }
           if (json && json.ok === false) {
             const errMsg = json.error || 'Apps Script ปฏิเสธการบันทึก';
+            const isConflict = String(json.code || '').toUpperCase() === 'CONFLICT';
             const isAuthErr = Boolean((json.code && /^AUTH_/i.test(String(json.code))) || /SSO|Session|Token|ยืนยันตัวตน|หมดอายุ|ยกเลิก|ระงับ/i.test(errMsg));
             if (isAuthErr) {
               state.isLocked = true;
@@ -6131,7 +6160,7 @@ function sendWaghorPush(payload) {
               updateLockUI();
             }
             if (!silentToast) showToast('บันทึกลง Google Sheets ไม่สำเร็จ: ' + errMsg, 'error');
-            return { ok: false, authError: isAuthErr, networkError: false, error: errMsg };
+            return { ok: false, authError: isAuthErr, conflict: isConflict, networkError: false, error: errMsg };
           }
           return { ok: true };
         } catch (err) {
@@ -6343,6 +6372,8 @@ function sendWaghorPush(payload) {
           const targetSheet = state.currentSheet;
           const prevRecord = Object.assign({}, rows[idx]);
           record.rowNumber = prevRecord.rowNumber;
+          record.expectedOrg = prevRecord.org;
+          record.expectedDay = prevRecord.day;
 
           await WaghorMicroUX.withLoading(submitBtn, async () => {
             // Optimistic UI update immediately
@@ -6368,7 +6399,10 @@ function sendWaghorPush(payload) {
               saveState();
               renderAll();
               showToast('บันทึกลง Google Sheets ไม่สำเร็จ: ' + (result.error || 'เกิดข้อผิดพลาด'), 'error');
-              if (result.authError) {
+              if (result.conflict) {
+                closeBookingModal();
+                syncFromGas(targetSheet, { silent: false });
+              } else if (result.authError) {
                 closeBookingModal();
                 triggerSsoLogin('เซสชัน SSO หมดอายุ กรุณาเข้าสู่ระบบใหม่');
               }
@@ -6439,7 +6473,11 @@ function sendWaghorPush(payload) {
             renderAll();
             setAssignDisabled(true);
 
-            const updated = Object.assign({}, rec, { assignee: nextAssignee });
+            const updated = Object.assign({}, rec, {
+              assignee: nextAssignee,
+              expectedOrg: rec.org,
+              expectedDay: rec.day
+            });
             const result = await pushToGas('update', updated, targetSheet, { silentToast: true });
             if (result.ok) {
               sheetLastSyncedAt[targetSheet] = Date.now();
@@ -6453,7 +6491,8 @@ function sendWaghorPush(payload) {
               saveState();
               renderAll();
               showToast('มอบหมายไม่สำเร็จ: ' + (result.error || 'เกิดข้อผิดพลาด'), 'error');
-              if (result.authError) triggerSsoLogin('เซสชัน SSO หมดอายุ กรุณาเข้าสู่ระบบใหม่');
+              if (result.conflict) syncFromGas(targetSheet, { silent: false });
+              else if (result.authError) triggerSsoLogin('เซสชัน SSO หมดอายุ กรุณาเข้าสู่ระบบใหม่');
             }
           } finally {
             setAssignDisabled(Boolean(state.isLocked));
@@ -6470,7 +6509,10 @@ function sendWaghorPush(payload) {
           const idx = rows.findIndex(r => r.id === state.pendingDeleteId);
           if (idx < 0) { closeDeleteModal(); return; }
 
-          const target = Object.assign({}, rows[idx]);
+          const target = Object.assign({}, rows[idx], {
+            expectedOrg: rows[idx].org,
+            expectedDay: rows[idx].day
+          });
           rows.splice(idx, 1);
           saveState();
           closeDeleteModal();
@@ -6491,7 +6533,8 @@ function sendWaghorPush(payload) {
             saveState();
             renderAll();
             showToast('ลบข้อมูลไม่สำเร็จ: ' + (result.error || 'เกิดข้อผิดพลาด'), 'error');
-            if (result.authError) triggerSsoLogin('เซสชัน SSO หมดอายุ กรุณาเข้าสู่ระบบใหม่');
+            if (result.conflict) syncFromGas(targetSheet, { silent: false });
+            else if (result.authError) triggerSsoLogin('เซสชัน SSO หมดอายุ กรุณาเข้าสู่ระบบใหม่');
           }
         });
 
@@ -6798,6 +6841,7 @@ function sendWaghorPush(payload) {
 
       if (window.WaghorAuth && typeof window.WaghorAuth.init === 'function') {
         window.WaghorAuth.init({
+          authUrl: getValidatedSsoAuthUrl(),
           appKey: null,
           requireLogin: true,
           hubUrl: '../WaghorHub/index.html',
@@ -6815,6 +6859,16 @@ function sendWaghorPush(payload) {
             renderAll();
           }
         });
+      }
+
+      if (window.WaghorSeniorUI && typeof window.WaghorSeniorUI.init === 'function') {
+        window.WaghorSeniorUI.init({ app: 'aquaschedule' });
+      } else {
+        document.addEventListener('DOMContentLoaded', () => {
+          if (window.WaghorSeniorUI && typeof window.WaghorSeniorUI.init === 'function') {
+            window.WaghorSeniorUI.init({ app: 'aquaschedule' });
+          }
+        }, { once: true });
       }
 
       // Initialize App

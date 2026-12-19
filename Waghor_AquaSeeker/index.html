@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#050b0b">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://script.google.com https://script.googleusercontent.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' blob: mediastream: https:; connect-src 'self' https://cdn.jsdelivr.net https://unpkg.com https://script.google.com https://script.googleusercontent.com https://teachablemachine.withgoogle.com https://storage.googleapis.com blob: data:;">
   <title>Waghor AquaSeeker | ปฏิบัติการนักค้นหาสัตว์น้ำปริศนา</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2118,6 +2119,15 @@
               <button type="button" class="btn-secondary" id="btnResetDemo">ใช้โหมดจำลอง</button>
             </div>
             <div class="code-box" id="setupStatusBox" aria-live="polite">STATUS: DEMO MODE (2 เป้าหมาย: pacu_red, starfish + background)</div>
+            <div id="aiLoadProgressWrap" style="display:none;margin-top:6px;" aria-live="polite">
+              <div id="aiLoadProgressLabel" style="font-size:11.5px;color:#5eead4;margin-bottom:4px;">กำลังเตรียมระบบ AI…</div>
+              <div style="width:100%;height:6px;background:rgba(255,255,255,0.08);border:1px solid rgba(94,234,212,0.3);overflow:hidden;">
+                <div id="aiLoadProgressBar" style="width:10%;height:100%;background:#10b981;transition:width 0.25s ease;"></div>
+              </div>
+            </div>
+            <p id="appsScriptHint" style="font-size:11.5px;line-height:1.45;color:var(--c-muted);margin-top:6px;">
+              หมายเหตุสำหรับเจ้าหน้าที่: ยังไม่ได้ตั้งค่า URL ของ Google Apps Script ในระบบ (<code>DEFAULT_APPS_SCRIPT_URL</code>) — แอปยังทำงานในโหมดจำลองได้ปกติ กรุณาวาง Web App URL จากไฟล์ <code>AquaSeeker/Code.gs</code> เมื่อ Deploy เสร็จ
+            </p>
             <button type="button" class="btn-secondary full" id="btnRetrySetup" style="display:none;">ลองเชื่อมต่อ / โหลดโมเดลใหม่</button>
           </div>
 
@@ -3412,8 +3422,27 @@
         return sum / take;
       }
 
+      function setAiLoadProgress(pct, labelText) {
+        const wrap = document.getElementById('aiLoadProgressWrap');
+        const label = document.getElementById('aiLoadProgressLabel');
+        const bar = document.getElementById('aiLoadProgressBar');
+        if (!wrap) return;
+        if (pct === null) {
+          wrap.style.display = 'none';
+          return;
+        }
+        wrap.style.display = 'block';
+        if (label && labelText) label.textContent = labelText;
+        if (bar) bar.style.width = Math.max(0, Math.min(100, Number(pct) || 0)) + '%';
+        if (el.setupStatusBox && labelText) {
+          el.setupStatusBox.textContent = `LOADING (${Math.round(pct)}%): ${labelText}`;
+        }
+      }
+
       async function loadDirectTMCompatibleModel(cleanUrl) {
+        setAiLoadProgress(15, 'กำลังโหลดไลบรารี TensorFlow.js…');
         await ensureTfjsLoaded();
+        setAiLoadProgress(45, 'กำลังดาวน์โหลดข้อมูลคลาส (metadata.json)…');
         const metaRes = await fetch(cleanUrl + 'metadata.json', { cache: 'no-cache' });
         if (!metaRes.ok) throw new Error(`ไม่พบไฟล์ metadata.json (HTTP ${metaRes.status})`);
         const metadata = await metaRes.json();
@@ -3422,7 +3451,9 @@
         const oodConfig = metadata.oodConfig || null;
         const exemplarBank = decodeExemplarBank(metadata.exemplarBank);
         const hasOod = Boolean(metadata.dualOutput && oodConfig && exemplarBank);
+        setAiLoadProgress(72, 'กำลังโหลดโมเดล AI (model.json & weights)…');
         const layersModel = await window.tf.loadLayersModel(cleanUrl + 'model.json');
+        setAiLoadProgress(100, 'โหลดโมเดล AI เสร็จสมบูรณ์');
 
         const cropCanvas = document.createElement('canvas');
         cropCanvas.width = imageSize;

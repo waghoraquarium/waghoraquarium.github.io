@@ -4054,6 +4054,8 @@
     })(window, document);
   </script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <link rel="stylesheet" href="../shared/ui/waghor_senior_ui.css" />
+  <script defer src="../shared/ui/waghor_senior_ui.js"></script>
 <style id="waghor-no-zoom-css">*,*::before,*::after{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y;}html,body{touch-action:pan-x pan-y!important;-ms-touch-action:pan-x pan-y!important;}@supports (-webkit-touch-callout:none){input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:max(16px,1em)!important;}}</style><script id="waghor-no-zoom-js">(function(){var o={passive:false,capture:true};var p=function(e){if(e.cancelable!==false)e.preventDefault();};var t=function(e){if((e.touches&&e.touches.length>1)||(typeof e.scale==="number"&&e.scale!==1)){if(e.cancelable!==false)e.preventDefault();}};["gesturestart","gesturechange","gestureend"].forEach(function(ev){document.addEventListener(ev,p,o);window.addEventListener(ev,p,o);});document.addEventListener("touchstart",t,o);document.addEventListener("touchmove",t,o);})();</script>
 </head>
 <body>
@@ -4138,6 +4140,7 @@
           <p id="headerSubtitle">กลุ่มสนับสนุนและบริการ อุทยานวิทยาศาสตร์พระจอมเกล้า ณ หว้ากอ จังหวัดประจวบคีรีขันธ์</p>
         </div>
         <div class="header-actions-cluster">
+          <div id="wsu-font-controls" class="no-print" style="display:flex;align-items:center;"></div>
           <button type="button" id="themeToggleBtn" class="theme-toggle-btn" aria-label="สลับโหมดมืด/สว่าง" aria-pressed="false" title="สลับโหมดมืด/สว่าง">
             <svg id="themeIconSun" class="hidden" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
             <svg id="themeIconMoon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
@@ -5946,13 +5949,23 @@
         }
       }
 
-      const qs = new URLSearchParams({ action: 'getSummary', month: m, category: c });
-      if (forceRefresh) {
-        qs.set('nocache', '1');
+      const token = getAuthToken();
+      if (!token) {
+        throw new Error('กรุณาเข้าสู่ระบบก่อนโหลดข้อมูลสรุป');
       }
 
       const reqPromise = (async () => {
-        const res = await fetchWithTimeout(`${WEB_APP_URL}?${qs.toString()}`, { method: 'GET' }, 25000);
+        const res = await fetchWithTimeout(WEB_APP_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'getSummary',
+            month: m,
+            category: c,
+            nocache: !!forceRefresh,
+            sessionToken: token
+          })
+        }, 25000);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
         if (!data || !data.ok) {
@@ -5986,10 +5999,16 @@
       if (!token) {
         throw new Error('กรุณาเข้าสู่ระบบก่อนดึงรายชื่อช่าง');
       }
-      const qs = new URLSearchParams({ action: 'getSupportStaff', sessionToken: token });
-      if (forceRefresh) qs.set('nocache', '1');
       const reqPromise = (async () => {
-        const res = await fetchWithTimeout(`${WEB_APP_URL}?${qs.toString()}`, { method: 'GET' }, 25000);
+        const res = await fetchWithTimeout(WEB_APP_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'getSupportStaff',
+            nocache: !!forceRefresh,
+            sessionToken: token
+          })
+        }, 25000);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
         if (!data || !data.ok) {
@@ -6137,8 +6156,18 @@
       const endpoint = getApiUrl();
       if (!endpoint) return null;
       try {
-        const qs = new URLSearchParams({ action: 'checkSourceRef', ref: cleanRef });
-        const res = await fetchWithTimeout(`${endpoint}?${qs.toString()}`, { method: 'GET', redirect: 'follow' }, 12000);
+        const token = getAuthToken();
+        if (!token) return null;
+        const res = await fetchWithTimeout(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'checkSourceRef',
+            ref: cleanRef,
+            sessionToken: token
+          }),
+          redirect: 'follow'
+        }, 12000);
         if (!res.ok) return null;
         const data = await res.json();
         if (data && data.ok && data.exists && data.ticket) {
@@ -6467,7 +6496,20 @@
       }
       const reqPromise = (async () => {
         try {
-          const res = await fetchWithTimeout(`${WEB_APP_URL}?action=getStaff`, { method: 'GET' }, 25000);
+          const token = getAuthToken();
+          if (!token) {
+            staffSyncNote.textContent = staffMeta.staff ? `ข้อมูลแคชล่าสุด ${formatSyncClock(staffMeta.staff)}` : '';
+            if (isInitialSync && window.WaghorSplash) window.WaghorSplash.done();
+            return;
+          }
+          const res = await fetchWithTimeout(WEB_APP_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'getStaff',
+              sessionToken: token
+            })
+          }, 25000);
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const data = await res.json();
           if (data && data.ok && Array.isArray(data.staff) && data.staff.length > 0) {
@@ -9209,6 +9251,9 @@
     })();
 
     (function initSsoAndDeepLink_() {
+      if (window.WaghorSeniorUI && typeof window.WaghorSeniorUI.init === 'function') {
+        window.WaghorSeniorUI.init({ app: 'aquaservice' });
+      }
       deepLinkCtx = parseAquaServiceDeepLink_();
       if (window.WaghorAuth && typeof window.WaghorAuth.init === 'function') {
         const initPromise = window.WaghorAuth.init({

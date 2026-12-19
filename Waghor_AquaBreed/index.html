@@ -2,6 +2,7 @@
 <html lang="th" data-waghor-app="aquabreed">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://script.google.com https://script.googleusercontent.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self';" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta id="theme-color-meta" name="theme-color" content="#F3F8F5" />
   <meta name="description" content="Waghor AquaBreed ระบบบันทึกงานเพาะเลี้ยงสัตว์น้ำและแพลงก์ตอน พิพิธภัณฑ์สัตว์น้ำหว้ากอ" />
@@ -4586,15 +4587,31 @@ if (!window.WaghorSeniorUI) {
 
   function getSessionObj() {
     try {
+      const authProfile = (window.WaghorAuth && typeof window.WaghorAuth.getUser === 'function')
+        ? window.WaghorAuth.getUser()
+        : null;
+      const authTok = (window.WaghorAuth && typeof window.WaghorAuth.getToken === 'function')
+        ? window.WaghorAuth.getToken()
+        : '';
+      if (authProfile && typeof authProfile === 'object') {
+        return Object.assign({}, authProfile, authTok ? { sessionToken: authTok, token: authTok } : {});
+      }
       const raw = localStorage.getItem(SSO_STORAGE_KEY);
-      return raw ? JSON.parse(raw) : null;
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.profile && typeof parsed.profile === 'object') {
+        const tok = parsed.token || parsed.sessionToken || authTok || '';
+        return Object.assign({}, parsed.profile, tok ? { sessionToken: tok, token: tok } : {});
+      }
+      return parsed;
     } catch (e) { return null; }
   }
 
   function getSessionToken() {
-    const obj = getSessionObj();
     const authTok = (window.WaghorAuth && typeof window.WaghorAuth.getToken === 'function') ? window.WaghorAuth.getToken() : '';
-    return (obj && (obj.sessionToken || obj.token)) || authTok || '';
+    if (authTok) return authTok;
+    const obj = getSessionObj();
+    return (obj && (obj.sessionToken || obj.token)) || '';
   }
 
   function saveSessionObj(obj) {
@@ -7353,14 +7370,39 @@ if (!window.WaghorSeniorUI) {
     wrap.innerHTML = cards.length ? cards.join('') : '<div class="col-span-2 text-center py-8 text-slate-400 text-sm">ไม่พบข้อมูลตู้/บ่อที่ค้นหา</div>';
   }
 
-  function renderHistory() {
+  let _histRenderLimit = 50;
+  let _histRenderFilterKey = '';
+  function renderHistory(keepLimit) {
     const wrap = document.getElementById('history-list');
     const ym = document.getElementById('hist-month').value;
     const hq = (document.getElementById('hist-search')?.value || '').trim().toLowerCase();
     const matchQ = (...parts) => !hq || parts.join(' ').toLowerCase().includes(hq);
+    const filterKey = `${histMode}|${ym}|${hq}`;
+    if (!keepLimit && filterKey !== _histRenderFilterKey) {
+      _histRenderLimit = 50;
+      _histRenderFilterKey = filterKey;
+    }
+    const renderPaged = (list, emptyHtml, mapFn) => {
+      if (!list.length) {
+        wrap.innerHTML = emptyHtml;
+        return;
+      }
+      const visible = list.slice(0, _histRenderLimit);
+      const moreHtml = list.length > visible.length
+        ? `<div class="pt-2 text-center"><button type="button" id="btn-hist-load-more" class="min-h-[44px] px-5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold shadow-sm">แสดงเพิ่มเติม (โหลดเพิ่มอีก ${Math.min(50, list.length - visible.length)} รายการ) • แสดงอยู่ ${fmtNum(visible.length)} / ${fmtNum(list.length)}</button></div>`
+        : '';
+      wrap.innerHTML = visible.map(mapFn).join('') + moreHtml;
+      const btnMore = document.getElementById('btn-hist-load-more');
+      if (btnMore) {
+        btnMore.addEventListener('click', () => {
+          _histRenderLimit += 50;
+          renderHistory(true);
+        });
+      }
+    };
     if (histMode === 'death') {
       const list = state.mortality.filter(m => (!ym || (m.death_date && m.death_date.startsWith(ym))) && matchQ(m.species_name_snapshot, tankName(m.tank_id), m.symptoms, m.note, m.carcass_handling)).slice().reverse();
-      wrap.innerHTML = list.length ? list.map(d => {
+      renderPaged(list, '<div class="text-center py-8 text-slate-400 text-sm">ไม่มีประวัติการตายในเดือนนี้</div>', d => {
         const tk = state.tanks.find(t => t.tank_id === d.tank_id);
         const canCancel = canWriteTank(tk);
         const cleanNote = resolveMortalityDisplayNote(d);
@@ -7376,10 +7418,10 @@ if (!window.WaghorSeniorUI) {
             ${canCancel ? `<button data-cancel-death="${esc(d.death_id)}" class="btn-cancel-death mt-1 text-[11px] text-rose-600 underline font-semibold">ยกเลิกคืนสต็อก</button>` : ''}
           </div>
         </div>`;
-      }).join('') : '<div class="text-center py-8 text-slate-400 text-sm">ไม่มีประวัติการตายในเดือนนี้</div>';
+      });
     } else if (histMode === 'move') {
       const list = state.movements.filter(m => (!ym || (m.move_date && m.move_date.startsWith(ym))) && matchQ(m.species_name_snapshot, m.category, tankName(m.from_tank_id), tankName(m.to_tank_id), m.note)).slice().reverse();
-      wrap.innerHTML = list.length ? list.map(m => {
+      renderPaged(list, '<div class="text-center py-8 text-slate-400 text-sm">ไม่มีประวัติการรับเข้า-ย้ายออกในเดือนนี้</div>', m => {
         const statusTh = (window.WaghorSeniorUI ? window.WaghorSeniorUI.translateBadge(m.transfer_status) : m.transfer_status);
         const tkCheck = state.tanks.find(t => t.tank_id === (m.from_tank_id || m.to_tank_id));
         const canManageMove = m.transfer_status !== 'CANCELLED' && ((currentUser && currentUser.isAdmin) || canWriteTank(tkCheck));
@@ -7391,22 +7433,22 @@ if (!window.WaghorSeniorUI) {
           </div>
           ${canManageMove ? `<div class="flex items-center gap-1.5 shrink-0"><button type="button" data-edit-move="${esc(m.move_id)}" class="btn-edit-move min-h-[44px] px-3 py-1.5 rounded-lg border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-800 font-bold">แก้ไข</button><button type="button" data-cancel-move="${esc(m.move_id)}" class="btn-cancel-move min-h-[44px] px-3 py-1.5 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold">ยกเลิกคืนสต็อก</button></div>` : ''}
         </div>`;
-      }).join('') : '<div class="text-center py-8 text-slate-400 text-sm">ไม่มีประวัติการรับเข้า-ย้ายออกในเดือนนี้</div>';
+      });
     } else if (histMode === 'feed') {
       const list = state.live_feed.filter(f => (!ym || (f.log_date && f.log_date.startsWith(ym))) && matchQ(f.feed_type, f.destination, f.note, f.log_date)).slice().reverse();
       const canDel = canWriteScope('nattaphon');
-      wrap.innerHTML = list.length ? list.map(f => `
+      renderPaged(list, '<div class="text-center py-8 text-slate-400 text-sm">ยังไม่มีบันทึกผลผลิตอาร์ทีเมียในเดือนนี้</div>', f => `
         <div class="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-sm flex items-center justify-between gap-2 text-xs">
           <div>
             <div class="font-bold text-sm text-emerald-700">${fmtSciHtml(f.feed_type)}: ${fmtDec(f.amount_g)} ${getFeedUnit(f.feed_type)}</div>
             <div class="text-slate-600 mt-0.5">${fmtThaiDate(f.log_date)} • ส่งมอบให้: ${esc(f.destination)} ${f.note ? '• ' + esc(f.note) : ''}</div>
           </div>
           ${canDel ? `<div class="flex items-center gap-1.5 shrink-0"><button type="button" data-edit-feed="${esc(f.feed_id)}" class="btn-edit-feed min-h-[44px] px-3 py-1 rounded-lg border border-sky-200 text-sky-700 font-bold">แก้ไข</button><button type="button" data-del-feed="${esc(f.feed_id)}" class="btn-del-feed min-h-[44px] px-3 py-1 rounded-lg border border-rose-200 text-rose-600 font-bold">ลบ</button></div>` : ''}
-        </div>`).join('') : '<div class="text-center py-8 text-slate-400 text-sm">ยังไม่มีบันทึกผลผลิตอาร์ทีเมียในเดือนนี้</div>';
+        </div>`);
     } else if (histMode === 'plankton') {
       const list = (state.plankton_lab || []).filter(p => (!ym || (p.log_date && p.log_date.startsWith(ym))) && matchQ(p.log_date, p.note, p.lab_liters, p.field_liters)).slice().reverse();
       const canDel = canWriteScope('kanittha');
-      wrap.innerHTML = list.length ? list.map(p => {
+      renderPaged(list, '<div class="text-center py-8 text-slate-400 text-sm">ยังไม่มีบันทึกแพลงก์ตอนในแลปเดือนนี้</div>', p => {
         const tot = Number(p.lab_liters || 0) + Number(p.field_liters || 0) + Number(p.other_liters || 0);
         const fertParts = [];
         if (p.fertilizer_500 !== '' && p.fertilizer_500 !== undefined) fertParts.push(`500:${esc(p.fertilizer_500)}`);
@@ -7420,18 +7462,18 @@ if (!window.WaghorSeniorUI) {
           </div>
           ${canDel ? `<div class="flex items-center gap-1.5 shrink-0"><button type="button" data-edit-plk="${esc(p.log_id)}" class="btn-edit-plk min-h-[44px] px-3 py-1 rounded-lg border border-sky-200 text-sky-700 font-bold">แก้ไข</button><button type="button" data-del-plk="${esc(p.log_id)}" class="btn-del-plk min-h-[44px] px-3 py-1 rounded-lg border border-rose-200 text-rose-600 font-bold">ลบ</button></div>` : ''}
         </div>`;
-      }).join('') : '<div class="text-center py-8 text-slate-400 text-sm">ยังไม่มีบันทึกแพลงก์ตอนในแลปเดือนนี้</div>';
+      });
     } else {
       const list = (state.mass_algae || []).filter(a => (!ym || (a.log_date && a.log_date.startsWith(ym))) && matchQ(a.species_name, a.tank_name, a.water_status, a.destination, a.note)).slice().reverse();
       const canDel = canWriteScope('techin');
-      wrap.innerHTML = list.length ? list.map(a => `
+      renderPaged(list, '<div class="text-center py-8 text-slate-400 text-sm">ยังไม่มีบันทึกสาหร่ายแบบเลี้ยงรวมในเดือนนี้</div>', a => `
         <div class="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-sm flex items-center justify-between gap-2 text-xs">
           <div>
             <div class="font-bold text-sm text-sky-800">${esc(a.species_name)} (${esc(a.tank_name)}): เลี้ยง ${fmtDec(a.volume_liters)} ล. / จ่ายใช้ ${fmtDec(a.harvest_liters)} ล.</div>
             <div class="text-slate-600 mt-0.5">${fmtThaiDate(a.log_date)} • สภาพน้ำ: ${esc(a.water_status || '-')} ${a.destination ? '• ปลายทาง: ' + esc(a.destination) : ''} ${a.note ? '• ' + esc(a.note) : ''}</div>
           </div>
           ${canDel ? `<div class="flex items-center gap-1.5 shrink-0"><button type="button" data-edit-alg="${esc(a.algae_id)}" class="btn-edit-alg min-h-[44px] px-3 py-1 rounded-lg border border-sky-200 text-sky-700 font-bold">แก้ไข</button><button type="button" data-del-alg="${esc(a.algae_id)}" class="btn-del-alg min-h-[44px] px-3 py-1 rounded-lg border border-rose-200 text-rose-600 font-bold">ลบ</button></div>` : ''}
-        </div>`).join('') : '<div class="text-center py-8 text-slate-400 text-sm">ยังไม่มีบันทึกสาหร่ายแบบเลี้ยงรวมในเดือนนี้</div>';
+        </div>`);
     }
   }
 
@@ -10673,28 +10715,19 @@ if (!window.WaghorSeniorUI) {
           window.WaghorAuth.init({
             authUrl,
             appKey: 'Perm_Breeding',
-            requireLogin: false,
+            requireLogin: true,
             hubUrl: '../WaghorHub/index.html',
             badgeContainer: '#waghor-user-badge',
             onAuthenticated: (profile) => {
               try {
                 const hdr = document.querySelector('header.bot-header');
                 if (hdr) hdr.classList.add('sso-badge-mounted');
-                const tok = window.WaghorAuth.getToken ? window.WaghorAuth.getToken() : '';
-                if (tok && profile) {
-                  const raw = localStorage.getItem('waghor_sso_session');
-                  const cur = raw ? JSON.parse(raw) : {};
-                  if (!cur.sessionToken) {
-                    localStorage.setItem('waghor_sso_session', JSON.stringify(Object.assign({}, cur, profile, { sessionToken: tok })));
-                  }
-                }
               } catch (err) { console.error('SSO bridge sync error:', err); }
             },
             onLogout: () => {
               try {
                 const hdr = document.querySelector('header.bot-header');
                 if (hdr) hdr.classList.remove('sso-badge-mounted');
-                localStorage.removeItem('waghor_sso_session');
               } catch (err) { console.error('SSO logout sync error:', err); }
             }
           });

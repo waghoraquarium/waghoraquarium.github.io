@@ -10,6 +10,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-startup-image" href="/WaghorHub/icons/splash-waghor.png" />
+<link rel="stylesheet" href="../shared/auth/waghor_auth.css">
+<script src="../shared/auth/waghor_auth.js"></script>
 <style>html{background-color:#3f8db5}html,body{touch-action:pan-x pan-y}.pdpa-note{background:#f0f8fb;border:1px solid #c5d9e4;border-left:3.5px solid #2d7aa6;border-radius:10px;padding:8px 11px;margin:4px 0 12px;font-size:.78rem;line-height:1.45;color:var(--muted);text-align:left}
 
 /* ===== UI Page Transition & Staggered Float-Up Animations ===== */
@@ -2688,7 +2690,21 @@ function startReveal(gd,card,text,isLast,advance){
   return {refresh};
 }
 function medNote(){return '<div style="margin-top:10px;padding:8px 10px;border-radius:12px;background:#fff0f3;border:2px solid #ff5d73;color:#7a1b2b;font-size:.9rem">'+L('⚠️ <b>ไม่ใช่คำแนะนำทางการแพทย์</b> หากอาการรุนแรง โทร <b>1669</b> ทันที · ใช้น้ำอุ่นที่ทนได้ประมาณ 40-45°C ห้ามร้อนจนลวกผิว และพบแพทย์เสมอหากปวดมากหรือบวมลามขึ้น','⚠️ <b>Not medical advice.</b> For severe symptoms call <b>1669</b> (Thailand emergency medical services) immediately · Use only bearable warm water (about 40-45°C) to avoid scalding, and always see a doctor if pain is severe or swelling spreads.')+'</div>'}
-function isValidStaffPin(v){const pin=String(v||'').trim();return pin==='2411'||hashCodeStr(pin)===STAFF_PIN_HASH}
+function hasValidAdminSso(){
+  try{
+    return Boolean(
+      window.WaghorAuth &&
+      typeof window.WaghorAuth.getToken === 'function' &&
+      String(window.WaghorAuth.getToken() || '').trim()
+    );
+  }catch(_){
+    return false;
+  }
+}
+function isValidStaffPin(v){
+  // Hardcoded PIN bypass removed; admin actions require an authenticated Waghor Central SSO session.
+  return hasValidAdminSso();
+}
 
 /* =========================================================================
    3. ระบบบันทึกพาสปอร์ต (localStorage) & กฎการปลดล็อกด้วยรหัส 4 หลัก
@@ -3714,25 +3730,37 @@ function unlockStageSuccess(id){
 }
 
 let staffAuthOk=false, staffTargetAction='unlock';
+function runStaffAction_(mode){
+  staffAuthOk=true;
+  if(mode==='report') openFeedbackReport();
+  else if(mode==='qr') openAdminQrGallery();
+  else unlockAllForDemo();
+}
 function openStaffPin(mode='unlock'){
   staffTargetAction=mode;
-  const i=document.getElementById('staffPin');i.value='';
-  if(window._staffPinVal) window._staffPinVal.reset();
-  document.getElementById('staffModal').classList.add('show');
-  setTimeout(()=>i.focus(),50);
+  if(hasValidAdminSso()){
+    runStaffAction_(mode);
+    return;
+  }
+  const msg=L('กรุณาเข้าสู่ระบบผ่าน Waghor Central SSO ก่อนใช้งานโหมดเจ้าหน้าที่','Please sign in via Waghor Central SSO to access admin controls');
+  if(window.WaghorAuth && typeof window.WaghorAuth.requireAuth==='function'){
+    window.WaghorAuth.requireAuth(msg);
+  }else{
+    sfx.bad();toast(msg);
+  }
 }
 function closeStaffPin(){if(window._staffPinVal) window._staffPinVal.reset();document.getElementById('staffModal').classList.remove('show')}
 function confirmStaffPin(overrideMode){
-  const v=document.getElementById('staffPin').value.trim();
   const mode=overrideMode||staffTargetAction||'unlock';
-  if(isValidStaffPin(v)){
-    staffAuthOk=true;
+  if(hasValidAdminSso()){
     closeStaffPin();
-    if(mode==='report') openFeedbackReport();
-    else if(mode==='qr') openAdminQrGallery();
-    else unlockAllForDemo();
+    runStaffAction_(mode);
   }else{
-    sfx.bad();toast(L('รหัส PIN ไม่ถูกต้อง','Incorrect Staff PIN'));
+    const msg=L('ต้องยืนยันตัวตนผ่าน Waghor Central SSO ก่อน','Waghor Central SSO authentication required');
+    if(window.WaghorAuth && typeof window.WaghorAuth.requireAuth==='function'){
+      window.WaghorAuth.requireAuth(msg);
+    }
+    sfx.bad();toast(msg);
   }
 }
 function unlockAllForDemo(){
@@ -8598,6 +8626,18 @@ document.addEventListener('keydown', function(e){
     if (activeTl) { try { activeTl.kill(); } catch (_) {} activeTl = null; }
   });
 })();
+</script>
+<script>
+  (function () {
+    if (window.WaghorAuth && typeof window.WaghorAuth.init === 'function') {
+      window.WaghorAuth.init({
+        appKey: 'Perm_QuestAdmin',
+        requireLogin: true,
+        authUrl: 'https://script.google.com/macros/s/AKfycbwd1QzNACiolz6p1VJc_4_TYtrsXojE5TjwmqTf5ju6eKAUrJ-LBO4uaYgx81K9Ow/exec',
+        hubUrl: '../WaghorHub/'
+      });
+    }
+  })();
 </script>
 </body>
 </html>

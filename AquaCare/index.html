@@ -1462,6 +1462,8 @@ html[data-theme="dark"] .waka-pill-btn:hover,
   };
 })();
 </script>
+  <link rel="stylesheet" href="../shared/ui/waghor_senior_ui.css" />
+  <script defer src="../shared/ui/waghor_senior_ui.js"></script>
 <style id="waghor-no-zoom-css">*,*::before,*::after{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y;}html,body{touch-action:pan-x pan-y!important;-ms-touch-action:pan-x pan-y!important;}@supports (-webkit-touch-callout:none){input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:max(16px,1em)!important;}}</style><script id="waghor-no-zoom-js">(function(){var o={passive:false,capture:true};var p=function(e){if(e.cancelable!==false)e.preventDefault();};var t=function(e){if((e.touches&&e.touches.length>1)||(typeof e.scale==="number"&&e.scale!==1)){if(e.cancelable!==false)e.preventDefault();}};["gesturestart","gesturechange","gestureend"].forEach(function(ev){document.addEventListener(ev,p,o);window.addEventListener(ev,p,o);});document.addEventListener("touchstart",t,o);document.addEventListener("touchmove",t,o);})();</script>
 </head>
 <body>
@@ -1482,6 +1484,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         </div>
 
         <div class="flex items-center gap-1.5 flex-wrap justify-end shrink-0">
+          <div id="wsu-font-controls" class="hidden sm:flex items-center no-print"></div>
           <button id="btn-outbox-sync" type="button" aria-label="ซิงค์ข้อมูลค้างส่งขึ้น Google Sheets" class="hidden min-h-[44px] px-3 hairline-all bg-[#FFF7ED] border-[#EA580C] text-[#C2410C] text-xs font-bold items-center gap-1 shrink-0" title="ซิงค์ข้อมูลค้างส่งขึ้น Google Sheets">ซิงค์คิวค้าง (0)</button>
           <div id="waghor-user-badge" class="shrink-0"></div>
           <button id="btn-theme-toggle" type="button" aria-label="สลับโหมดมืด/สว่าง" aria-pressed="false" class="min-w-[44px] min-h-[44px] hairline-all bg-white hover:bg-[#F7F7F8] flex items-center justify-center text-[#4B5162]" title="สลับโหมดมืด/สว่าง">
@@ -2123,15 +2126,27 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       }
 
       function fetchBootstrapRaw(gasUrl, ym, nocache) {
-        let url = gasUrl + (gasUrl.indexOf('?') === -1 ? '?' : '&') + 'action=bootstrap&ym=' + encodeURIComponent(ym);
-        if (nocache) url += '&nocache=1';
-        return fetchWithTimeout(url, { method: 'GET', cache: 'no-store' }).then(function (res) {
+        const sessionToken = getAuthToken();
+        if (!sessionToken) {
+          return Promise.reject(new Error('กรุณาเข้าสู่ระบบ Waghor Central SSO เพื่อโหลดข้อมูล'));
+        }
+        return fetchWithTimeout(gasUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'bootstrap',
+            ym: ym,
+            nocache: !!nocache,
+            sessionToken: sessionToken
+          }),
+          cache: 'no-store'
+        }).then(function (res) {
           return res.json();
         });
       }
 
       function startBootstrapPrefetch(gasUrl, ym) {
-        if (!gasUrl || !ym) return;
+        if (!gasUrl || !ym || !getAuthToken()) return;
         const promise = fetchBootstrapRaw(gasUrl, ym, false).catch(function (err) {
           return { __prefetchError: err };
         });
@@ -4569,9 +4584,13 @@ html[data-theme="dark"] .waka-pill-btn:hover,
           flushOutbox(false);
         });
 
-        // Start non-authenticated bootstrap pre-fetch in parallel with WaghorAuth.init()
+        if (window.WaghorSeniorUI && typeof window.WaghorSeniorUI.init === 'function') {
+          window.WaghorSeniorUI.init({ app: 'aquacare' });
+        }
+
+        // Start bootstrap pre-fetch in parallel with WaghorAuth.init() only if a sessionToken already exists
         const bootGasUrl = safeGetLS(STORAGE_KEYS.GAS_URL, DEFAULT_GAS_URL) || DEFAULT_GAS_URL;
-        if (bootGasUrl) {
+        if (bootGasUrl && getAuthToken()) {
           startBootstrapPrefetch(bootGasUrl, state.selectedDate.slice(0, 7));
         }
 

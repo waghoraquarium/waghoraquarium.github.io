@@ -4999,12 +4999,18 @@ html[data-theme="dark"] .waka-pill-btn:hover,
               .getBootstrapData({ forceRefresh: nocache });
           });
         }
-        const sep = url.includes('?') ? '&' : '?';
-        const res = await fetchWithTimeout(url + sep + 'action=getBootstrap' + (nocache ? '&nocache=1' : '') + '&_t=' + Date.now(), {
-          method: 'GET',
+        const sessionToken = getAuthToken() || '';
+        const res = await fetchWithTimeout(url, {
+          method: 'POST',
           redirect: 'follow',
           cache: 'no-store',
-          credentials: 'omit'
+          credentials: 'omit',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'getBootstrap',
+            sessionToken,
+            nocache
+          })
         }, 25000);
         if (!res.ok) throw new Error('HTTP ' + res.status);
         return await res.json();
@@ -5031,13 +5037,17 @@ html[data-theme="dark"] .waka-pill-btn:hover,
           });
           if (data && data.alert_id) return data;
         } else if (url) {
-          const sep = url.includes('?') ? '&' : '?';
-          const tokenParam = sessionToken ? '&sessionToken=' + encodeURIComponent(sessionToken) : '';
-          const res = await fetchWithTimeout(url + sep + 'action=getMortalityAlert&alert_id=' + encodeURIComponent(cleanId) + tokenParam + '&_t=' + Date.now(), {
-            method: 'GET',
+          const res = await fetchWithTimeout(url, {
+            method: 'POST',
             redirect: 'follow',
             cache: 'no-store',
-            credentials: 'omit'
+            credentials: 'omit',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'getMortalityAlert',
+              alert_id: cleanId,
+              sessionToken
+            })
           }, 15000);
           if (res.ok) {
             const json = await res.json();
@@ -7328,7 +7338,9 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       }).join('');
     }
 
-    function renderLogsTab() {
+    let _logsRenderLimit = 50;
+    let _logsRenderFilterKey = '';
+    function renderLogsTab(keepLimit) {
       document.querySelectorAll('.logtype-btn').forEach(b => {
         const active = b.dataset.logtype === ui.logType;
         b.className = `logtype-btn tap-target px-3.5 py-2 rounded-xl text-xs font-semibold ${active ? 'bg-navy-900 text-white' : 'bg-slate-100 text-slate-600'}`;
@@ -7336,6 +7348,26 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       const ym = document.getElementById('log-month-filter').value;
       const q = document.getElementById('log-search').value.trim().toLowerCase();
       const box = document.getElementById('logs-container');
+      const filterKey = `${ui.logType}|${ym}|${q}`;
+      if (!keepLimit && filterKey !== _logsRenderFilterKey) {
+        _logsRenderLimit = 50;
+        _logsRenderFilterKey = filterKey;
+      }
+      const buildLoadMoreHtml = (shown, total) => {
+        if (total <= shown) return '';
+        const nextAdd = Math.min(50, total - shown);
+        return `<div class="pt-2 text-center"><button type="button" id="btn-logs-load-more" class="btn-press tap-target min-h-[44px] px-5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold shadow-sm">แสดงเพิ่มเติม (โหลดเพิ่มอีก ${nextAdd} รายการ) • แสดงอยู่ ${fmtNum(shown)} / ${fmtNum(total)}</button></div>`;
+      };
+      const bindLoadMore = () => {
+        const btnMore = document.getElementById('btn-logs-load-more');
+        if (btnMore) {
+          btnMore.addEventListener('click', () => {
+            _logsRenderLimit += 50;
+            renderLogsTab(true);
+            if (window.lucide) lucide.createIcons();
+          });
+        }
+      };
 
       if (ui.logType === 'mortality') {
         const rows = state.mortalityLogs.filter(m =>
@@ -7346,7 +7378,8 @@ html[data-theme="dark"] .waka-pill-btn:hover,
           box.innerHTML = `<div class="bg-white rounded-xl border border-slate-200 p-6 text-center text-sm text-slate-500">ไม่พบประวัติซากตามเงื่อนไข</div>`;
           return;
         }
-        box.innerHTML = rows.map(m => {
+        const visibleRows = rows.slice(0, _logsRenderLimit);
+        box.innerHTML = visibleRows.map(m => {
           const locked = isMonthLocked(m.death_date);
           const editable = canEditTank(m.tank_id);
           const ownerLabel = !editable ? getTankOwnerLabel(m.tank_id) : '';
@@ -7378,7 +7411,8 @@ html[data-theme="dark"] .waka-pill-btn:hover,
                 </button>`}
             </div>
           </div>`;
-        }).join('');
+        }).join('') + buildLoadMoreHtml(visibleRows.length, rows.length);
+        bindLoadMore();
       } else {
         const rows = state.movementLogs.filter(m =>
           (ym === 'ALL' || m.move_date.startsWith(ym)) &&
@@ -7388,7 +7422,8 @@ html[data-theme="dark"] .waka-pill-btn:hover,
           box.innerHTML = `<div class="bg-white rounded-xl border border-slate-200 p-6 text-center text-sm text-slate-500">ไม่พบประวัติรับเข้า-ย้ายออก</div>`;
           return;
         }
-        box.innerHTML = rows.map(m => {
+        const visibleRows = rows.slice(0, _logsRenderLimit);
+        box.innerHTML = visibleRows.map(m => {
           const locked = isMonthLocked(m.move_date);
           const cleanNote = String(m.note || '').split(' | LOTS:')[0].trim();
           const canCancel = !locked && !(m.direction === 'TRANSFER' && m.transfer_status === 'COMPLETED') && m.transfer_status !== 'REJECTED';
@@ -7425,7 +7460,8 @@ html[data-theme="dark"] .waka-pill-btn:hover,
                   </button>` : `<span class="text-xs text-slate-600">${m.direction === 'TRANSFER' && m.transfer_status === 'COMPLETED' ? 'ย้ายสมบูรณ์แล้ว (หากผิดให้ย้ายกลับ)' : 'ยกเลิกแล้ว'}</span>`}
               </div>
             </div>`;
-        }).join('');
+        }).join('') + buildLoadMoreHtml(visibleRows.length, rows.length);
+        bindLoadMore();
       }
     }
 

@@ -11,8 +11,10 @@
   'use strict';
 
   const KEY_FONT_SCALE = 'waghor_senior_font_scale';
-  const KEY_THEME = 'waghor_senior_theme';
+  const KEY_THEME = 'waghor_theme';
+  const LEGACY_THEME_KEYS = ['waghor_senior_theme', 'aquabreed_theme', 'aqualog_theme'];
   const VALID_SCALES = ['normal', 'large', 'xlarge'];
+  let storageListenerBound = false;
 
   const THAI_BADGE_MAP = {
     IN: 'รับเข้า',
@@ -88,8 +90,15 @@
 
   function getTheme() {
     let saved = safeGet(KEY_THEME, '');
-    if (!saved) {
-      saved = safeGet('aquabreed_theme', '') || safeGet('aqualog_theme', '') || 'light';
+    if (saved !== 'dark' && saved !== 'light') {
+      for (let i = 0; i < LEGACY_THEME_KEYS.length; i++) {
+        const legacy = safeGet(LEGACY_THEME_KEYS[i], '');
+        if (legacy === 'dark' || legacy === 'light') {
+          saved = legacy;
+          safeSet(KEY_THEME, saved);
+          break;
+        }
+      }
     }
     return saved === 'dark' ? 'dark' : 'light';
   }
@@ -98,8 +107,9 @@
     const next = theme === 'dark' ? 'dark' : 'light';
     document.documentElement.setAttribute('data-theme', next);
     safeSet(KEY_THEME, next);
-    safeSet('aquabreed_theme', next);
-    safeSet('aqualog_theme', next);
+    for (let i = 0; i < LEGACY_THEME_KEYS.length; i++) {
+      safeSet(LEGACY_THEME_KEYS[i], next);
+    }
     syncThemeButtons(next);
     return next;
   }
@@ -141,6 +151,16 @@
     const theme = getTheme();
     document.documentElement.setAttribute('data-font-scale', scale);
     document.documentElement.setAttribute('data-theme', theme);
+
+    if (!storageListenerBound && typeof global.addEventListener === 'function') {
+      storageListenerBound = true;
+      global.addEventListener('storage', (event) => {
+        if (event && event.key === KEY_THEME && (event.newValue === 'dark' || event.newValue === 'light')) {
+          document.documentElement.setAttribute('data-theme', event.newValue);
+          syncThemeButtons(event.newValue);
+        }
+      });
+    }
 
     const mount = () => {
       const slot = options.mountSelector ? document.querySelector(options.mountSelector) : document.getElementById('wsu-font-controls');
