@@ -16,8 +16,8 @@
   <link rel="preconnect" href="https://script.google.com" />
   <link rel="preconnect" href="https://script.googleusercontent.com" />
   <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../shared/auth/waghor_auth.css?v=20261216b" />
-  <script src="../shared/auth/waghor_auth.js?v=20261216b"></script>
+  <link rel="stylesheet" href="../shared/auth/waghor_auth.css?v=20261219" />
+  <script src="../shared/auth/waghor_auth.js?v=20261219"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
   <style>
     :root {
@@ -668,7 +668,7 @@
     .sign-title-thai {
       margin: 0;
       font-size: 4.6cqi;
-      font-weight: 800;
+      font-weight: 700;
       line-height: 1.18;
       white-space: nowrap;
       color: #FFF033;
@@ -708,7 +708,7 @@
     .sign-title-eng {
       margin: 0;
       font-size: 4.1cqi;
-      font-weight: 800;
+      font-weight: 700;
       line-height: 1.18;
       white-space: nowrap;
       color: #FFF033;
@@ -891,7 +891,7 @@
 
     .sign-fact-label {
       font-size: 1.85cqi;
-      font-weight: 800;
+      font-weight: 700;
       line-height: 1.15;
       color: #FFF033;
       -webkit-text-stroke: 0.18cqi #0A1520;
@@ -922,7 +922,7 @@
 
     .sign-bottom-label {
       font-size: 3.35cqi;
-      font-weight: 800;
+      font-weight: 700;
       color: #FFF033;
       line-height: 1.32;
       text-align: center;
@@ -1448,8 +1448,8 @@
       50% { opacity: 0.45; transform: scale(0.8); }
     }
   </style>
-  <link rel="stylesheet" href="../shared/splash/waghor_splash.css?v=20261216b" />
-  <script src="../shared/splash/waghor_splash.js?v=20261216b"></script>
+  <link rel="stylesheet" href="../shared/splash/waghor_splash.css?v=20261219" />
+  <script src="../shared/splash/waghor_splash.js?v=20261219"></script>
   <style id="waghor-micro-ux-css">
     .wmi-btn-loading {
       position: relative;
@@ -2114,6 +2114,47 @@
     })();
   </script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <link rel="stylesheet" href="../shared/ui/waghor_design_tokens.css?v=20261219">
+
+<style id="waghor-figma-design-upgrade">
+/* AquaTag — Items 2,5,6,9,10 (Scientific italic preserved by biology convention) */
+[data-theme="dark"] body {
+  background: #181818 !important;
+  color: #F5F5F5 !important;
+}
+[data-theme="dark"] .card,
+[data-theme="dark"] .panel,
+[data-theme="dark"] .species-list,
+[data-theme="dark"] .editor-panel {
+  background: #1F1F1F !important;
+  border-color: #313131 !important;
+  color: #F5F5F5 !important;
+}
+[data-theme="dark"] input,
+[data-theme="dark"] select,
+[data-theme="dark"] textarea {
+  background: #272727 !important;
+  border-color: #313131 !important;
+  color: #F5F5F5 !important;
+}
+.btn {
+  padding: 8px 12px !important;
+  min-height: 44px;
+  transition: background 300ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 150ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+.btn:active:not(:disabled) {
+  transform: scale(0.98);
+  filter: brightness(0.94);
+}
+.empty-state, .species-empty {
+  padding: 32px 16px;
+  text-align: center;
+  border: 1px dashed var(--wg-border-strong, #CBD5E1);
+  border-radius: 12px;
+  color: var(--wg-text-secondary, #475569);
+}
+</style>
 <style id="waghor-no-zoom-css">*,*::before,*::after{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y;}html,body{touch-action:pan-x pan-y!important;-ms-touch-action:pan-x pan-y!important;}@supports (-webkit-touch-callout:none){input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:max(16px,1em)!important;}}</style><script id="waghor-no-zoom-js">(function(){var o={passive:false,capture:true};var p=function(e){if(e.cancelable!==false)e.preventDefault();};var t=function(e){if((e.touches&&e.touches.length>1)||(typeof e.scale==="number"&&e.scale!==1)){if(e.cancelable!==false)e.preventDefault();}};["gesturestart","gesturechange","gestureend"].forEach(function(ev){document.addEventListener(ev,p,o);window.addEventListener(ev,p,o);});document.addEventListener("touchstart",t,o);document.addEventListener("touchmove",t,o);})();</script>
 </head>
 <body>
@@ -2121,7 +2162,7 @@
   <header class="topbar">
     <div class="brand">
       <div class="brand-icon" aria-hidden="true">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFE047" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFE047" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
           <path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z"/>
           <path d="M18 12v.5"/>
           <path d="M16 17.93a9.77 9.77 0 0 1 0-11.86"/>
@@ -2491,7 +2532,7 @@
                       <svg viewBox="0 0 64 64">
                         <circle cx="32" cy="32" r="32" fill="#8B7062"/>
                         <circle cx="32" cy="33" r="14" fill="#FFFFFF"/>
-                        <circle cx="32" cy="33" r="9.5" fill="none" stroke="#D7CCC8" stroke-width="2"/>
+                        <circle cx="32" cy="33" r="9.5" fill="none" stroke="#D7CCC8" stroke-width="1.75"/>
                         <path d="M11 19v11c0 2.5 2 4 3.5 4v13h2.8V34c1.5 0 3.2-1.5 3.2-4V19h-2.1v8h-1.6v-8h-2v8h-1.7v-8H11z" fill="#FFFFFF"/>
                         <path d="M48 19c-2.5 1.5-3.8 5-3.8 10.5V35h2.8v12h3V19h-2z" fill="#FFFFFF"/>
                       </svg>
@@ -2506,9 +2547,9 @@
                     <div class="sign-fact-icon icon-size" aria-hidden="true">
                       <svg viewBox="0 0 64 64">
                         <circle cx="32" cy="32" r="32" fill="#0747A6"/>
-                        <path d="M12 24h40M17 19l-5 5 5 5M47 19l5 5-5 5" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 24h40M17 19l-5 5 5 5M47 19l5 5-5 5" stroke="#FFFFFF" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
                         <rect x="11" y="32" width="42" height="12" rx="2" fill="#FFFFFF"/>
-                        <path d="M17 32v5M22 32v3.5M27 32v5M32 32v3.5M37 32v5M42 32v3.5M47 32v5" stroke="#0747A6" stroke-width="2.2" stroke-linecap="round"/>
+                        <path d="M17 32v5M22 32v3.5M27 32v5M32 32v3.5M37 32v5M42 32v3.5M47 32v5" stroke="#0747A6" stroke-width="1.75" stroke-linecap="round"/>
                       </svg>
                     </div>
                     <div class="sign-fact-text">

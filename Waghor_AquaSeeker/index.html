@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="/WaghorHub/icons/icon-192.png">
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=VT323&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     /* =====================================================================
        WAGHOR AQUASEEKER // MODERN MATRIX FUTURISTIC MARINE RESEARCH OS
@@ -29,7 +29,7 @@
       --c-text: #e7f8ed;
       --c-green: #a6ffbf;
       --c-muted: #83a995;
-      --c-dim: #628d76;
+      --c-dim: #7FB396;
       --c-acc: #4dff88;
       --c-acc-mid: #1d9c56;
       --c-acc-fg: #06140b;
@@ -1925,8 +1925,30 @@
   };
 })();
 </script>
-  <link rel="stylesheet" href="../shared/auth/waghor_auth.css?v=20261216b">
-  <script src="../shared/auth/waghor_auth.js?v=20261216b"></script>
+  <link rel="stylesheet" href="../shared/auth/waghor_auth.css?v=20261219">
+  <script src="../shared/auth/waghor_auth.js?v=20261219"></script>
+  <link rel="stylesheet" href="../shared/ui/waghor_design_tokens.css?v=20261219">
+
+<style id="waghor-figma-design-upgrade">
+/* AquaSeeker — Items 4,5,6,7,8,9,10 (Matrix theme preserved; contrast brightened) */
+:root {
+  --c-dim: #7FB396;
+}
+.clue-box,
+.hint-box,
+.field-error {
+  border: 1px solid var(--c-border, #2b754a) !important;
+  border-left-width: 1px !important;
+}
+.btn-primary,
+.btn-secondary,
+button {
+  min-height: 44px;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+.btn-primary { padding: 8px 16px !important; }
+.btn-secondary { padding: 8px 12px !important; }
+</style>
 <style id="waghor-no-zoom-css">*,*::before,*::after{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y;}html,body{touch-action:pan-x pan-y!important;-ms-touch-action:pan-x pan-y!important;}@supports (-webkit-touch-callout:none){input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:max(16px,1em)!important;}}</style><script id="waghor-no-zoom-js">(function(){var o={passive:false,capture:true};var p=function(e){if(e.cancelable!==false)e.preventDefault();};var t=function(e){if((e.touches&&e.touches.length>1)||(typeof e.scale==="number"&&e.scale!==1)){if(e.cancelable!==false)e.preventDefault();}};["gesturestart","gesturechange","gestureend"].forEach(function(ev){document.addEventListener(ev,p,o);window.addEventListener(ev,p,o);});document.addEventListener("touchstart",t,o);document.addEventListener("touchmove",t,o);})();</script>
 </head>
 <body>
@@ -2041,7 +2063,7 @@
           </div>
 
           <button type="button" class="btn-primary full" id="btnShutterScan">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
             <span id="btnShutterText">สแกนตรวจสอบ</span>
           </button>
 
@@ -2189,15 +2211,15 @@
       <!-- Bottom Navigation -->
       <nav class="bottom-nav" aria-label="เมนูหลัก">
         <button type="button" class="nav-btn active" data-tab="missions" data-hash="hunt" aria-current="page">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
           <span>MISSIONS</span>
         </button>
         <button type="button" class="nav-btn" data-tab="scanner" data-hash="dex">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg>
           <span>SCANNER</span>
         </button>
         <button type="button" class="nav-btn" data-tab="cert" data-hash="cert">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
           <span>CERT</span>
         </button>
       </nav>

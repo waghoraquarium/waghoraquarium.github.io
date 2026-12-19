@@ -18,10 +18,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="preconnect" href="https://unpkg.com" />
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
-  <link rel="stylesheet" href="../shared/auth/waghor_auth.css?v=20261216b" />
-  <script src="../shared/auth/waghor_auth.js?v=20261216b"></script>
-  <link rel="stylesheet" href="../shared/splash/waghor_splash.css?v=20261216b" />
-  <script src="../shared/splash/waghor_splash.js?v=20261216b"></script>
+  <link rel="stylesheet" href="../shared/auth/waghor_auth.css?v=20261219" />
+  <script src="../shared/auth/waghor_auth.js?v=20261219"></script>
+  <link rel="stylesheet" href="../shared/splash/waghor_splash.css?v=20261219" />
+  <script src="../shared/splash/waghor_splash.js?v=20261219"></script>
   <style id="wsu-inline-fallback-css">
 /* ============================================================================
  * Waghor Senior-Friendly UI Standard (40+ Accessible Design System)
@@ -64,9 +64,9 @@ html[data-waghor-app="aquabreed"] {
 
 /* Dark Mode Palette (>= 4.5:1 contrast guaranteed) */
 html[data-theme="dark"] {
-  --wsu-bg: #0B1520;
-  --wsu-surface: #122130;
-  --wsu-surface-alt: #1A2E42;
+  --wsu-bg: #181818;
+  --wsu-surface: #1F1F1F;
+  --wsu-surface-alt: #272727;
   --wsu-surface-glass: rgba(18, 33, 48, 0.94);
   --wsu-border: #2B4560;
   --wsu-text: #F1F5F9;
@@ -278,7 +278,7 @@ html[data-waghor-app="aquabreed"] .wsu-font-btn:hover {
   background: #F59E0B;
   color: #0F172A;
   font-size: 13px !important;
-  font-weight: 800;
+  font-weight: 700;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -304,7 +304,7 @@ html[data-waghor-app="aquabreed"] .wsu-font-btn:hover {
   background: var(--wsu-surface-alt);
   color: var(--wsu-text);
   font-size: 1.5rem;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1;
   display: inline-flex;
   align-items: center;
@@ -328,7 +328,7 @@ html[data-waghor-app="aquabreed"] .wsu-font-btn:hover {
 .wsu-stepper-input {
   min-height: 52px;
   font-size: 1.35rem !important;
-  font-weight: 800;
+  font-weight: 700;
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
@@ -382,7 +382,7 @@ html[data-theme="dark"] .wsu-date-bar.is-future {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--wsu-accent);
   font-size: 1.4rem;
 }
@@ -435,7 +435,7 @@ html[data-theme="dark"] .wsu-date-bar.is-future {
   background: #F59E0B;
   color: #0F172A;
   font-size: 0.9rem;
-  font-weight: 800;
+  font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
   flex-shrink: 0;
@@ -904,7 +904,7 @@ html[data-theme="dark"] #al-record-flow-root.is-transfer-mode .al-trf-node-dest 
   align-items: center;
   justify-content: center;
   font-size: 1rem;
-  font-weight: 800;
+  font-weight: 700;
   flex-shrink: 0;
   color: #FFFFFF;
 }
@@ -1068,8 +1068,8 @@ html[data-theme="dark"] .wsu-note-chip.is-active {
 }
 
 </style>
-  <link rel="stylesheet" href="../shared/ui/waghor_senior_ui.css?v=20261218u2" />
-  <script src="../shared/ui/waghor_senior_ui.js?v=20261218u2"></script>
+  <link rel="stylesheet" href="../shared/ui/waghor_senior_ui.css?v=20261219" />
+  <script src="../shared/ui/waghor_senior_ui.js?v=20261219"></script>
   <script id="wsu-inline-fallback-js">
 if (!window.WaghorSeniorUI) {
 /* ============================================================================
@@ -2745,6 +2745,27 @@ html[data-theme="dark"] .waka-pill-btn:hover,
 })();
 </script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <link rel="stylesheet" href="../shared/ui/waghor_design_tokens.css?v=20261219">
+
+<style id="waghor-figma-design-upgrade">
+/* AquaLog — Items 2,5,6,8,9,10 */
+[data-theme="dark"] {
+  --wsu-bg: #181818 !important;
+  --wsu-surface: #1F1F1F !important;
+  --wsu-surface-alt: #272727 !important;
+}
+.al-header-utility .wsu-font-btn {
+  min-width: 44px !important;
+  min-height: 44px !important;
+}
+input:invalid, select:invalid, textarea:invalid,
+[aria-invalid="true"] {
+  border-color: #B91C1C !important;
+}
+button, .btn {
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+</style>
 <style id="waghor-no-zoom-css">*,*::before,*::after{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y;}html,body{touch-action:pan-x pan-y!important;-ms-touch-action:pan-x pan-y!important;}@supports (-webkit-touch-callout:none){input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:max(16px,1em)!important;}}</style><script id="waghor-no-zoom-js">(function(){var o={passive:false,capture:true};var p=function(e){if(e.cancelable!==false)e.preventDefault();};var t=function(e){if((e.touches&&e.touches.length>1)||(typeof e.scale==="number"&&e.scale!==1)){if(e.cancelable!==false)e.preventDefault();}};["gesturestart","gesturechange","gestureend"].forEach(function(ev){document.addEventListener(ev,p,o);window.addEventListener(ev,p,o);});document.addEventListener("touchstart",t,o);document.addEventListener("touchmove",t,o);})();</script>
 </head>
 <body class="min-h-screen pb-36 md:pb-24">
@@ -3019,12 +3040,12 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         <!-- CONNECTOR 1 (SVG Dashed Arrow) -->
         <div id="al-trf-conn-1" class="al-trf-only hidden trf-connector" aria-hidden="true">
           <svg class="trf-connector-h" width="44" height="28" viewBox="0 0 44 28" fill="none">
-            <line x1="2" y1="14" x2="32" y2="14" stroke="currentColor" stroke-width="3" stroke-dasharray="5 4" stroke-linecap="round"/>
-            <path d="M28 6L39 14L28 22" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="2" y1="14" x2="32" y2="14" stroke="currentColor" stroke-width="1.75" stroke-dasharray="5 4" stroke-linecap="round"/>
+            <path d="M28 6L39 14L28 22" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
           <svg class="trf-connector-v" width="28" height="36" viewBox="0 0 28 36" fill="none">
-            <line x1="14" y1="2" x2="14" y2="25" stroke="currentColor" stroke-width="3" stroke-dasharray="5 4" stroke-linecap="round"/>
-            <path d="M6 21L14 32L22 21" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="14" y1="2" x2="14" y2="25" stroke="currentColor" stroke-width="1.75" stroke-dasharray="5 4" stroke-linecap="round"/>
+            <path d="M6 21L14 32L22 21" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </div>
 
@@ -3073,12 +3094,12 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         <!-- CONNECTOR 2 (SVG Dashed Arrow) -->
         <div id="al-trf-conn-2" class="al-trf-only hidden trf-connector" aria-hidden="true">
           <svg class="trf-connector-h" width="44" height="28" viewBox="0 0 44 28" fill="none">
-            <line x1="2" y1="14" x2="32" y2="14" stroke="currentColor" stroke-width="3" stroke-dasharray="5 4" stroke-linecap="round"/>
-            <path d="M28 6L39 14L28 22" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="2" y1="14" x2="32" y2="14" stroke="currentColor" stroke-width="1.75" stroke-dasharray="5 4" stroke-linecap="round"/>
+            <path d="M28 6L39 14L28 22" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
           <svg class="trf-connector-v" width="28" height="36" viewBox="0 0 28 36" fill="none">
-            <line x1="14" y1="2" x2="14" y2="25" stroke="currentColor" stroke-width="3" stroke-dasharray="5 4" stroke-linecap="round"/>
-            <path d="M6 21L14 32L22 21" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="14" y1="2" x2="14" y2="25" stroke="currentColor" stroke-width="1.75" stroke-dasharray="5 4" stroke-linecap="round"/>
+            <path d="M6 21L14 32L22 21" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </div>
 
@@ -3930,7 +3951,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
         <h2 class="text-base font-bold text-navy-900">ข้อมูลผู้ใช้งาน / เจ้าของตู้ / ตั้งค่า</h2>
         <button id="btn-close-settings" type="button" class="tap-target btn-press px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center gap-1.5 shrink-0" aria-label="ย้อนกลับ">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
           <span>ปิด</span>
         </button>
       </div>
@@ -4016,7 +4037,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       </div>
           <div class="px-5 py-3 border-t border-slate-200 bg-slate-50 flex items-center justify-end shrink-0">
         <button id="btn-close-settings-bottom" type="button" class="tap-target btn-press w-full sm:w-auto px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-bold flex items-center justify-center gap-2">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
           <span>ย้อนกลับ</span>
         </button>
       </div>

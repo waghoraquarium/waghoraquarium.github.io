@@ -1,0 +1,164 @@
+/* ==========================================================================
+   Waghor Project — Central 2-Layer Design Tokens (figma-designer standard)
+   Layer 1: Core Colors -> Layer 2: Color System (Light & Neutral Dark)
+   Version: 2026-12-19
+   ========================================================================== */
+:root {
+  /* Layer 1: Core Colors — Grayscale (Neutral Dark compliant steps) */
+  --wg-core-gray-00: #FFFFFF;
+  --wg-core-gray-50: #F8FAFC;
+  --wg-core-gray-100: #F1F5F9;
+  --wg-core-gray-150: #E8EEF5;
+  --wg-core-gray-200: #E2E8F0;
+  --wg-core-gray-300: #CBD5E1;
+  --wg-core-gray-400: #94A3B8;
+  --wg-core-gray-500: #64748B;
+  --wg-core-gray-600: #475569;
+  --wg-core-gray-700: #334155;
+  --wg-core-gray-750: #313131;
+  --wg-core-gray-800: #272727;
+  --wg-core-gray-850: #1F1F1F;
+  --wg-core-gray-870: #181818;
+  --wg-core-gray-900: #0F172A;
+  --wg-core-gray-1000: #000000;
+
+  /* Layer 1: Core Colors — Primary (Waghor Ocean Blue) */
+  --wg-core-primary-50: #EFF6FF;
+  --wg-core-primary-100: #DBEAFE;
+  --wg-core-primary-300: #60A5FA;
+  --wg-core-primary-400: #3B82F6;
+  --wg-core-primary-500: #1D4ED8;
+  --wg-core-primary-600: #1E40AF;
+  --wg-core-primary-700: #1E3A8A;
+
+  /* Layer 1: Core Colors — Semantic (WCAG AA Verified) */
+  --wg-core-green-50: #ECFDF5;
+  --wg-core-green-100: #D1FAE5;
+  --wg-core-green-400: #4ADE80;
+  --wg-core-green-700: #047857;
+  --wg-core-green-800: #065F46;
+
+  --wg-core-orange-50: #FFF7ED;
+  --wg-core-orange-400: #FB923C;
+  --wg-core-orange-700: #C2410C;
+
+  --wg-core-yellow-50: #FEFCE8;
+  --wg-core-yellow-400: #FACC15;
+  --wg-core-yellow-700: #854D0E;
+
+  --wg-core-red-50: #FEF2F2;
+  --wg-core-red-100: #FEE2E2;
+  --wg-core-red-400: #F87171;
+  --wg-core-red-600: #DC2626;
+  --wg-core-red-700: #B91C1C;
+
+  /* Layer 1: Core Colors — Grayscale Alpha (Overlays) */
+  --wg-core-alpha-700-16: rgba(51, 65, 85, 0.16);
+  --wg-core-alpha-700-24: rgba(51, 65, 85, 0.24);
+  --wg-core-alpha-700-40: rgba(51, 65, 85, 0.40);
+  --wg-core-alpha-700-64: rgba(51, 65, 85, 0.64);
+  --wg-core-alpha-700-80: rgba(51, 65, 85, 0.80);
+
+  /* Spacing Scale (4px system) */
+  --wg-sp-0: 0px;
+  --wg-sp-25: 2px;
+  --wg-sp-50: 4px;
+  --wg-sp-75: 8px;
+  --wg-sp-100: 12px;
+  --wg-sp-200: 16px;
+  --wg-sp-300: 24px;
+  --wg-sp-400: 32px;
+  --wg-sp-500: 40px;
+  --wg-sp-600: 48px;
+
+  /* Radius Scale */
+  --wg-r-0: 0px;
+  --wg-r-4: 4px;
+  --wg-r-6: 6px;
+  --wg-r-8: 8px;
+  --wg-r-12: 12px;
+  --wg-r-16: 16px;
+  --wg-r-24: 24px;
+  --wg-r-full: 9999px;
+
+  /* Motion Standard */
+  --wg-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --wg-dur-color: 300ms;
+  --wg-dur-layout: 500ms;
+
+  /* Layer 2: Color System — Light Mode (Aliases only) */
+  --wg-surface-primary: var(--wg-core-gray-50);
+  --wg-surface-secondary: var(--wg-core-gray-00);
+  --wg-surface-subtle: var(--wg-core-gray-100);
+  --wg-border-primary: var(--wg-core-gray-200);
+  --wg-border-strong: var(--wg-core-gray-300);
+  --wg-text-primary: var(--wg-core-gray-900);
+  --wg-text-secondary: var(--wg-core-gray-600);
+  --wg-text-tertiary: var(--wg-core-gray-500);
+  --wg-action-primary: var(--wg-core-primary-500);
+  --wg-action-primary-hover: var(--wg-core-primary-600);
+  --wg-action-primary-click: var(--wg-core-primary-700);
+  --wg-focus-ring: var(--wg-core-primary-500);
+  --wg-status-ok: var(--wg-core-green-700);
+  --wg-status-warn: var(--wg-core-orange-700);
+  --wg-status-amber: var(--wg-core-yellow-700);
+  --wg-status-error: var(--wg-core-red-700);
+  --wg-overlay-md: var(--wg-core-alpha-700-40);
+  --wg-overlay-lg: var(--wg-core-alpha-700-64);
+}
+
+[data-theme="dark"] {
+  /* Layer 2: Color System — Neutral Dark Mode (#181818 / #1F1F1F / #272727 / #313131) */
+  --wg-surface-primary: var(--wg-core-gray-870);
+  --wg-surface-secondary: var(--wg-core-gray-850);
+  --wg-surface-subtle: var(--wg-core-gray-800);
+  --wg-border-primary: var(--wg-core-gray-750);
+  --wg-border-strong: #444444;
+  --wg-text-primary: #F5F5F5;
+  --wg-text-secondary: #B5B5B5;
+  --wg-text-tertiary: #8E8E8E;
+  --wg-action-primary: var(--wg-core-primary-400);
+  --wg-action-primary-hover: var(--wg-core-primary-500);
+  --wg-action-primary-click: var(--wg-core-primary-600);
+  --wg-focus-ring: var(--wg-core-primary-300);
+  --wg-status-ok: var(--wg-core-green-400);
+  --wg-status-warn: var(--wg-core-orange-400);
+  --wg-status-amber: var(--wg-core-yellow-400);
+  --wg-status-error: var(--wg-core-red-400);
+}
+
+/* Uniform Icon Stroke Weight (Item 6) */
+svg.lucide,
+[data-lucide] svg {
+  stroke-width: 1.75 !important;
+}
+
+/* Accessible Focus Ring & Invalid Form State Defaults (Item 9) */
+:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--wg-focus-ring) !important;
+  outline-offset: 2px !important;
+}
+
+:where(input, select, textarea)[aria-invalid="true"],
+:where(input, select, textarea).is-invalid {
+  border-color: var(--wg-status-error) !important;
+  box-shadow: 0 0 0 2px rgba(185, 28, 28, 0.16) !important;
+}
+
+/* Reusable Empty State & Flat Skeleton (Item 9) */
+.wg-empty-state {
+  padding: var(--wg-sp-400) var(--wg-sp-200);
+  text-align: center;
+  border: 1px dashed var(--wg-border-strong);
+  border-radius: var(--wg-r-12);
+  color: var(--wg-text-secondary);
+  background: var(--wg-surface-subtle);
+  font-size: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

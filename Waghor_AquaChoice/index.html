@@ -612,7 +612,7 @@
     .tank-media {
       position: relative;
       aspect-ratio: 16 / 9;
-      background: #040D18;
+      background: #181818;
       overflow: hidden;
       cursor: pointer;
     }
@@ -761,7 +761,7 @@
     .map-viewport {
       position: relative;
       width: 100%;
-      background: #081C30;
+      background: #1F1F1F;
       overflow: hidden;
       touch-action: pan-y;
     }
@@ -1073,7 +1073,7 @@
       border-radius: 8px;
       object-fit: cover;
       flex-shrink: 0;
-      background: #040D18;
+      background: #181818;
     }
     .review-label {
       font-size: 0.74rem;
@@ -1266,7 +1266,7 @@
       --border-subtle: rgba(15, 35, 58, 0.08);
       --border-strong: rgba(15, 35, 58, 0.15);
 
-      --ink-primary: #10253A;
+      --ink-primary: #272727;
       --ink-secondary: #4B5D70;
       --ink-muted: #526071;
       --ink-on-accent: #FFFFFF;
@@ -1431,7 +1431,7 @@
     .tank-media {
       margin: 10px 10px 0;
       border-radius: 18px;
-      background: #10253A;
+      background: #272727;
     }
     .tank-body {
       padding: 14px 16px 10px;
@@ -1816,7 +1816,7 @@
     }
 
     .toast {
-      background: #10253A;
+      background: #272727;
       color: #FFFFFF;
       border-color: rgba(255, 255, 255, 0.18);
     }
@@ -1886,7 +1886,7 @@
       height: 54px;
       border-radius: 12px;
       object-fit: cover;
-      background: #10253A;
+      background: #272727;
       flex-shrink: 0;
     }
     .spotlight-kicker {
@@ -2531,10 +2531,10 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       font-size: 0.84rem;
     }
 </style>
-  <link rel="stylesheet" href="../shared/splash/waghor_splash.css?v=20261216b" />
-  <script src="../shared/splash/waghor_splash.js?v=20261216b"></script>
-  <link rel="stylesheet" href="../shared/auth/waghor_auth.css?v=20261216b" />
-  <script src="../shared/auth/waghor_auth.js?v=20261216b"></script>
+  <link rel="stylesheet" href="../shared/splash/waghor_splash.css?v=20261219" />
+  <script src="../shared/splash/waghor_splash.js?v=20261219"></script>
+  <link rel="stylesheet" href="../shared/auth/waghor_auth.css?v=20261219" />
+  <script src="../shared/auth/waghor_auth.js?v=20261219"></script>
   <style id="waghor-micro-ux-css">
     .wmi-btn-loading {
       position: relative;
@@ -3198,6 +3198,20 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       };
     })();
   </script>
+  <link rel="stylesheet" href="../shared/ui/waghor_design_tokens.css?v=20261219">
+
+<style id="waghor-figma-design-upgrade">
+/* AquaChoice — Items 2,5,6,8,10,11 (color-scheme reconciled) */
+[data-theme="dark"] {
+  --bg: #181818 !important;
+  --surface: #1F1F1F !important;
+  --surface-2: #272727 !important;
+}
+.btn, .btn-sm {
+  min-height: 44px !important;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+</style>
 <style id="waghor-no-zoom-css">*,*::before,*::after{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y;}html,body{touch-action:pan-x pan-y!important;-ms-touch-action:pan-x pan-y!important;}@supports (-webkit-touch-callout:none){input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:max(16px,1em)!important;}}</style><script id="waghor-no-zoom-js">(function(){var o={passive:false,capture:true};var p=function(e){if(e.cancelable!==false)e.preventDefault();};var t=function(e){if((e.touches&&e.touches.length>1)||(typeof e.scale==="number"&&e.scale!==1)){if(e.cancelable!==false)e.preventDefault();}};["gesturestart","gesturechange","gestureend"].forEach(function(ev){document.addEventListener(ev,p,o);window.addEventListener(ev,p,o);});document.addEventListener("touchstart",t,o);document.addEventListener("touchmove",t,o);})();</script>
 </head>
 <body>
@@ -3211,7 +3225,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         <div id="logoLongPressBtn" class="logo-btn" role="button" tabindex="0" aria-label="โลโก้พิพิธภัณฑ์สัตว์น้ำหว้ากอ แตะค้าง 3 วินาทีเพื่อเข้าโหมดเจ้าหน้าที่" title="แตะค้าง 3 วินาทีเพื่อเข้าโหมดเจ้าหน้าที่">
           <img src="images/logo.webp" alt="โลโก้พิพิธภัณฑ์สัตว์น้ำหว้ากอ" width="36" height="36" />
           <svg id="logoHoldRing" class="logo-hold-ring" viewBox="0 0 48 48" aria-hidden="true">
-            <circle id="logoHoldCircle" cx="24" cy="24" r="21" fill="none" stroke="#FBBF24" stroke-width="3.5" stroke-dasharray="132" stroke-dashoffset="132"></circle>
+            <circle id="logoHoldCircle" cx="24" cy="24" r="21" fill="none" stroke="#FBBF24" stroke-width="1.75" stroke-dasharray="132" stroke-dashoffset="132"></circle>
           </svg>
         </div>
         <div class="brand-text">
@@ -3222,7 +3236,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
 
       <div class="header-actions">
         <button type="button" id="btnOpenLeaderboard" class="btn btn-ghost" aria-label="ดูอันดับผลโหวต">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
           <span>อันดับผลโหวต</span>
         </button>
       </div>
@@ -3247,11 +3261,11 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       <div class="control-top">
         <div class="segmented" role="tablist" aria-label="รูปแบบการเลือกตู้">
           <button type="button" id="tabViewCards" class="seg-btn is-active" role="tab" aria-selected="true" data-view="cards">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
             <span>การ์ดตู้ปลา</span>
           </button>
           <button type="button" id="tabViewMap" class="seg-btn" role="tab" aria-selected="false" data-view="map">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" x2="9" y1="3" y2="18"/><line x1="15" x2="15" y1="6" y2="21"/></svg>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" x2="9" y1="3" y2="18"/><line x1="15" x2="15" y1="6" y2="21"/></svg>
             <span>แผนที่ 2 ชั้น</span>
           </button>
         </div>
@@ -3265,7 +3279,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       </div>
 
       <div id="btnOpenVoteGuide" class="vote-rule-note" role="button" tabindex="0" aria-label="คำชี้แจงกติกาการโหวต แตะเพื่อเปิดอ่านรายละเอียด">
-        <svg class="rule-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+        <svg class="rule-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
         <div>
           <strong>คำชี้แจง:</strong> เลือกตู้ที่ชอบที่สุดได้เพียง <strong>โซนละ 1 ตู้</strong>
           <span class="vote-rule-zones">
@@ -3283,11 +3297,11 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         </div>
 
         <div class="search-wrap" id="searchWrap">
-          <svg class="icon search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <svg class="icon search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           <label for="tankSearchInput" class="sr-only">ค้นหารหัสตู้หรือชื่อสัตว์น้ำ</label>
           <input type="search" id="tankSearchInput" name="waghor_tank_filter_q" class="search-input" placeholder="ค้นหารหัสตู้ หรือชื่อสัตว์น้ำ (เช่น เต่า, ฉลาม, B3)..." autocomplete="off" aria-autocomplete="none" data-lpignore="true" data-form-type="other" readonly />
           <button type="button" id="btnClearSearch" class="search-clear" aria-label="ล้างคำค้นหา">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
           </button>
         </div>
       </div>
@@ -3398,7 +3412,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
           <p id="detailMeta"></p>
         </div>
         <button type="button" class="close-btn" data-close-modal="tankDetailModal" aria-label="ปิดหน้าต่าง">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
       </div>
       <div class="sheet-body">
@@ -3427,7 +3441,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
           <p id="fixModalSub"></p>
         </div>
         <button type="button" class="close-btn" data-close-modal="fixModal" aria-label="ปิดหน้าต่าง">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
       </div>
       <div class="sheet-body">
@@ -3459,7 +3473,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
           <p>เลือกตู้ที่ชอบได้โซนละ 1 ตู้ (น้ำจืด 1 และน้ำเค็ม 1) หรือเลือกเฉพาะบางโซนก็ได้</p>
         </div>
         <button type="button" class="close-btn" data-close-modal="submitModal" aria-label="ปิดหน้าต่าง">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
       </div>
       <div class="sheet-body">
@@ -3509,7 +3523,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
     <div class="sheet">
       <div class="ty-body">
         <div class="ty-badge" aria-hidden="true">
-          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
             <path class="ty-check-path" d="M20 6 9 17l-5-5" />
           </svg>
         </div>
@@ -3529,7 +3543,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
   <div id="voteGuideModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="voteGuideTitle">
     <div class="guide-dialog">
       <div class="guide-badge-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
       </div>
 
       <div>
@@ -3580,10 +3594,10 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         </div>
         <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
           <button type="button" id="btnRefreshLeaderboard" class="close-btn" aria-label="รีเฟรชผลโหวตล่าสุด" title="รีเฟรชผลโหวตล่าสุด">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
           </button>
           <button type="button" class="close-btn" data-close-modal="leaderboardModal" aria-label="ปิดหน้าต่าง">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
           </button>
         </div>
       </div>
@@ -3616,7 +3630,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
           <p>วิเคราะห์ตู้ขวัญใจและจุดควรปรับปรุงแยกตามเดือนและโซน พร้อมส่งออกรายงาน</p>
         </div>
         <button type="button" class="close-btn" data-close-modal="staffDashModal" aria-label="ปิดหน้าต่าง">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
       </div>
       <div class="sheet-body">

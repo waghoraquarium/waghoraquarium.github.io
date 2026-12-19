@@ -21,8 +21,8 @@
   <link rel="preconnect" href="https://script.google.com">
   <link rel="preconnect" href="https://script.googleusercontent.com">
   <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../shared/auth/waghor_auth.css?v=20261216b">
-  <script src="../shared/auth/waghor_auth.js?v=20261216b"></script>
+  <link rel="stylesheet" href="../shared/auth/waghor_auth.css?v=20261219">
+  <script src="../shared/auth/waghor_auth.js?v=20261219"></script>
   <style>
     /* =====================================================================
        Waghor AquaService — Maintenance / Emergency Zone Design System
@@ -109,11 +109,11 @@
 
     /* Dark Mode Tokens (Carbon Asphalt + Hazard Amber/Orange/Red) */
     html[data-theme="dark"] {
-      --bg: #090A0C;
-      --surface: #13151A;
-      --surface-subtle: #1B1E25;
+      --bg: #181818;
+      --surface: #1F1F1F;
+      --surface-subtle: #272727;
       --navy: #141518;
-      --navy-deep: #090A0C;
+      --navy-deep: #181818;
       --navy-line: #2C2F36;
       --primary: #272A30;
       --primary-hover: #383C45;
@@ -1807,7 +1807,7 @@
     .spec-val.is-empty {
       color: #94A3B8;
       font-weight: 400;
-      font-style: italic;
+      font-style: normal;
     }
 
     /* Compact Mobile Live Summary Strip (< 920px) */
@@ -3400,8 +3400,8 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="../shared/splash/waghor_splash.css?v=20261216b" />
-  <script src="../shared/splash/waghor_splash.js?v=20261216b"></script>
+  <link rel="stylesheet" href="../shared/splash/waghor_splash.css?v=20261219" />
+  <script src="../shared/splash/waghor_splash.js?v=20261219"></script>
   <style id="waghor-micro-ux-css">
     @keyframes wmi-spin { to { transform: rotate(360deg); } }
     @keyframes wmi-pop { 0% { transform: scale(1); } 45% { transform: scale(1.06); } 100% { transform: scale(1); } }
@@ -4056,6 +4056,48 @@
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
   <link rel="stylesheet" href="../shared/ui/waghor_senior_ui.css" />
   <script defer src="../shared/ui/waghor_senior_ui.js"></script>
+  <link rel="stylesheet" href="../shared/ui/waghor_design_tokens.css?v=20261219">
+
+<style id="waghor-figma-design-upgrade">
+/* AquaService — Items 2,4,5,6,7,8,10 */
+[data-theme="dark"] {
+  --bg: #181818 !important;
+  --surface: #1F1F1F !important;
+  --surface-subtle: #272727 !important;
+}
+.kpi-card,
+.ticket-note-box {
+  border: 1px solid var(--wg-border-primary, #CBD5E1) !important;
+  border-left-width: 1px !important;
+}
+.side-user-kicker,
+.live-spec-kicker {
+  display: none !important;
+}
+.hazard-text,
+.status-pending-text {
+  color: #854D0E !important; /* WCAG AA 6.62:1 on #FEFCE8 / 7.09:1 on #FFF */
+}
+[data-theme="dark"] .hazard-text,
+[data-theme="dark"] .status-pending-text {
+  color: #FACC15 !important;
+}
+.del-btn {
+  min-width: 44px !important;
+  min-height: 44px !important;
+}
+.btn-doc-mini,
+.side-view-btn,
+.install-platform-tab,
+.view-switch-btn,
+.btn-reject-inline,
+.btn-status-inline {
+  min-height: 44px !important;
+}
+button, .btn, .kpi-card {
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+</style>
 <style id="waghor-no-zoom-css">*,*::before,*::after{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y;}html,body{touch-action:pan-x pan-y!important;-ms-touch-action:pan-x pan-y!important;}@supports (-webkit-touch-callout:none){input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:max(16px,1em)!important;}}</style><script id="waghor-no-zoom-js">(function(){var o={passive:false,capture:true};var p=function(e){if(e.cancelable!==false)e.preventDefault();};var t=function(e){if((e.touches&&e.touches.length>1)||(typeof e.scale==="number"&&e.scale!==1)){if(e.cancelable!==false)e.preventDefault();}};["gesturestart","gesturechange","gestureend"].forEach(function(ev){document.addEventListener(ev,p,o);window.addEventListener(ev,p,o);});document.addEventListener("touchstart",t,o);document.addEventListener("touchmove",t,o);})();</script>
 </head>
 <body>
@@ -4087,27 +4129,27 @@
 
       <nav class="side-nav-list" aria-label="สลับหน้าหลัก">
         <button type="button" class="side-nav-btn is-active" data-side-tab="form" aria-current="page">
-          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
           <span>แจ้งซ่อม / ติดตั้ง</span>
         </button>
         <button type="button" class="side-nav-btn" data-side-tab="my">
-          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
           <span>ติดตามงานของฉัน</span>
           <span id="sideMyBadge" class="side-nav-badge hidden">0</span>
         </button>
         <button type="button" class="side-nav-btn hidden" data-side-tab="support">
-          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
           <span>กระดานงานซ่อม</span>
           <span id="sideSupportBadge" class="side-nav-badge hidden">0</span>
         </button>
         <button type="button" class="side-nav-btn" data-side-tab="dash">
-          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
           <span>สรุปประจำเดือน</span>
         </button>
       </nav>
 
       <button type="button" id="sideInstallBtn" class="side-install-btn hidden" aria-label="ติดตั้งแอปลงหน้าจอโฮม">
-        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><path d="M12 7v7"/><path d="m9 11 3 3 3-3"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><path d="M12 7v7"/><path d="m9 11 3 3 3-3"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
         <span>ติดตั้งแอป</span>
       </button>
 
@@ -4142,11 +4184,11 @@
         <div class="header-actions-cluster">
           <div id="wsu-font-controls" class="no-print" style="display:flex;align-items:center;"></div>
           <button type="button" id="themeToggleBtn" class="theme-toggle-btn" aria-label="สลับโหมดมืด/สว่าง" aria-pressed="false" title="สลับโหมดมืด/สว่าง">
-            <svg id="themeIconSun" class="hidden" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-            <svg id="themeIconMoon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <svg id="themeIconSun" class="hidden" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            <svg id="themeIconMoon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
           </button>
           <button type="button" id="supportInstallBtn" class="support-install-btn hidden" aria-label="ติดตั้งแอป AquaService ลงหน้าจอโฮม">
-            <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><path d="M12 7v7"/><path d="m9 11 3 3 3-3"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><path d="M12 7v7"/><path d="m9 11 3 3 3-3"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
             <span>ติดตั้งแอป</span>
           </button>
           <div class="view-switcher hidden" id="headerViewSwitcher" role="group" aria-label="สลับมุมมองผู้ดูแลระบบ">
@@ -4218,7 +4260,7 @@
                 <div class="cat-selector-grid" role="group" aria-labelledby="categoryGroupLabel">
                   <button type="button" class="cat-selector-card is-selected" data-cat-value="งานอาคารสถานที่" aria-pressed="true">
                     <span class="cat-card-icon" aria-hidden="true">
-                      <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                         <rect x="4" y="2" width="16" height="20" rx="2"/>
                         <path d="M9 22v-4h6v4"/>
                         <path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/>
@@ -4234,7 +4276,7 @@
                   </button>
                   <button type="button" class="cat-selector-card" data-cat-value="งานช่างเทคนิค" aria-pressed="false">
                     <span class="cat-card-icon" aria-hidden="true">
-                      <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
                       </svg>
                     </span>
@@ -4257,21 +4299,21 @@
                     <label class="radio-item" for="typeRepair">
                       <input type="radio" id="typeRepair" name="requestType" value="แจ้งซ่อม" checked>
                       <span class="radio-icon" aria-hidden="true">
-                        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
                       </span>
                       <span>แจ้งซ่อม</span>
                     </label>
                     <label class="radio-item" for="typeInstall">
                       <input type="radio" id="typeInstall" name="requestType" value="แจ้งติดตั้ง">
                       <span class="radio-icon" aria-hidden="true">
-                        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
                       </span>
                       <span>แจ้งติดตั้ง</span>
                     </label>
                     <label class="radio-item" for="typeOther">
                       <input type="radio" id="typeOther" name="requestType" value="อื่น ๆ">
                       <span class="radio-icon" aria-hidden="true">
-                        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+                        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
                       </span>
                       <span>อื่น ๆ</span>
                     </label>
@@ -4318,7 +4360,7 @@
                 <span class="wizard-step-hint">STEP 01 / 03</span>
                 <button type="button" id="wizardNext1" class="wizard-btn-next">
                   <span>ถัดไป: อาการและภาพถ่าย</span>
-                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                 </button>
               </div>
             </div>
@@ -4350,7 +4392,7 @@
                   aria-label="คลิกหรือลากไฟล์ภาพมาวางเพื่อแนบรูปประกอบ สูงสุด 6 รูป"
                 >
                   <span class="upload-icon" aria-hidden="true">
-                    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                       <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
                       <circle cx="12" cy="13" r="4"/>
                     </svg>
@@ -4367,13 +4409,13 @@
               <div id="wizardErr2" class="wizard-error" role="alert"></div>
               <div class="wizard-nav">
                 <button type="button" id="wizardPrev2" class="wizard-btn-prev">
-                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
                   <span>ย้อนกลับ</span>
                 </button>
                 <span class="wizard-step-hint">STEP 02 / 03</span>
                 <button type="button" id="wizardNext2" class="wizard-btn-next">
                   <span>ถัดไป: ผู้แจ้งและยืนยัน</span>
-                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                 </button>
               </div>
             </div>
@@ -4411,7 +4453,7 @@
                   <span class="field-label" style="display:block; font-size:14px; font-weight:600; color:var(--ink); margin-bottom:7px;">การยืนยันตัวตน (Waghor SSO)</span>
                   <div class="sso-verified-box" id="ssoVerifiedBox" role="status" aria-live="polite">
                     <div class="sso-verified-title">
-                      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
                       <span>ยืนยันสิทธิ์ผ่าน Waghor SSO แล้ว</span>
                     </div>
                     <div class="sso-verified-meta" id="ssoVerifiedMeta">กำลังตรวจสอบบัญชีผู้ใช้งาน…</div>
@@ -4434,7 +4476,7 @@
 
               <div class="wizard-nav">
                 <button type="button" id="wizardPrev3" class="wizard-btn-prev">
-                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
                   <span>ย้อนกลับ</span>
                 </button>
                 <span class="wizard-step-hint">STEP 03 / 03</span>
@@ -4847,7 +4889,7 @@
         rel="noopener noreferrer"
         class="sheet-link"
       >
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="3" y="3" width="18" height="18" rx="2"/>
           <path d="M3 9h18"/>
           <path d="M9 21V9"/>

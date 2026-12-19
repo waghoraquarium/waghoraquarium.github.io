@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
   <!-- Waghor Central SSO stylesheet (relative path for /survey/ sibling to /shared/) -->
-  <link rel="stylesheet" href="../shared/auth/waghor_auth.css?v=20261217">
+  <link rel="stylesheet" href="../shared/auth/waghor_auth.css?v=20261219">
   <style>
     :root {
       --surface-page: #F2F9FC;
@@ -804,6 +804,45 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="../shared/ui/waghor_design_tokens.css?v=20261219">
+
+<style id="waghor-figma-design-upgrade">
+/* AquaVoice dashboard — Items 2,5,9,10 */
+[data-theme="dark"] body {
+  background: #181818 !important;
+  color: #F5F5F5 !important;
+}
+[data-theme="dark"] .kpi-card,
+[data-theme="dark"] .panel,
+[data-theme="dark"] .chart-card,
+[data-theme="dark"] .table-card {
+  background: #1F1F1F !important;
+  border-color: #313131 !important;
+  color: #F5F5F5 !important;
+}
+.btn-header,
+.btn-action {
+  min-height: 44px !important;
+  transition: background 300ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+.btn-header:active:not(:disabled),
+.btn-action:active:not(:disabled) {
+  transform: scale(0.98);
+  filter: brightness(0.94);
+}
+.btn-header:disabled,
+.btn-action:disabled {
+  opacity: 0.45 !important;
+  cursor: not-allowed !important;
+}
+.dash-skeleton {
+  height: 18px;
+  border-radius: 8px;
+  background: var(--wg-surface-subtle, #E2E8F0);
+  animation: wgPulse 1.4s ease-in-out infinite;
+}
+@keyframes wgPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+</style>
 <style id="waghor-no-zoom-css">*,*::before,*::after{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y;}html,body{touch-action:pan-x pan-y!important;-ms-touch-action:pan-x pan-y!important;}@supports (-webkit-touch-callout:none){input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:max(16px,1em)!important;}}</style><script id="waghor-no-zoom-js">(function(){var o={passive:false,capture:true};var p=function(e){if(e.cancelable!==false)e.preventDefault();};var t=function(e){if((e.touches&&e.touches.length>1)||(typeof e.scale==="number"&&e.scale!==1)){if(e.cancelable!==false)e.preventDefault();}};["gesturestart","gesturechange","gestureend"].forEach(function(ev){document.addEventListener(ev,p,o);window.addEventListener(ev,p,o);});document.addEventListener("touchstart",t,o);document.addEventListener("touchmove",t,o);})();</script>
 </head>
 <body>
@@ -977,7 +1016,7 @@
   <div id="dash-toast" class="dash-toast" role="status" aria-live="polite"></div>
 
   <!-- Waghor Central SSO SDK -->
-  <script src="../shared/auth/waghor_auth.js?v=20261217"></script>
+  <script src="../shared/auth/waghor_auth.js?v=20261219"></script>
   <script>
     (function () {
       'use strict';

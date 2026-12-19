@@ -20,10 +20,10 @@
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preconnect" href="https://script.googleusercontent.com">
 <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../shared/splash/waghor_splash.css?v=20261216b" />
-<script src="../shared/splash/waghor_splash.js?v=20261216b"></script>
-<link rel="stylesheet" href="../shared/auth/waghor_auth.css?v=20261216b" />
-<script src="../shared/auth/waghor_auth.js?v=20261216b"></script>
+<link rel="stylesheet" href="../shared/splash/waghor_splash.css?v=20261219" />
+<script src="../shared/splash/waghor_splash.js?v=20261219"></script>
+<link rel="stylesheet" href="../shared/auth/waghor_auth.css?v=20261219" />
+<script src="../shared/auth/waghor_auth.js?v=20261219"></script>
 <style>
 :root {
   /* พื้นหลังและพื้นผิว */
@@ -43,8 +43,8 @@
   --sky-500: #0EA5E9;
   --sky-300: #7DD3FC;
   --orange-500: #F97316;
-  --orange-600: #EA580C;
-  --emerald-600: #059669;
+  --orange-600: #C2410C;
+  --emerald-600: #047857;
 
   /* ตัวหนังสือ */
   --text-main: #0B1F3A;
@@ -2833,9 +2833,9 @@ h1, h2, h3, .tank-sheet-title, .modal-title, .sw-header .brand-text h1 {
 }
 
 html[data-theme="dark"] {
-  --sw-bg: #090A0F;
-  --sw-surface: #12141C;
-  --sw-surface-subtle: #1A1D28;
+  --sw-bg: #181818;
+  --sw-surface: #1F1F1F;
+  --sw-surface-subtle: #272727;
   --sw-rule: #262936;
   --sw-rule-strong: #373C4F;
   --sw-ink: #F4F4F5;
@@ -4135,6 +4135,45 @@ input:focus, select:focus, textarea:focus {
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
   <link rel="stylesheet" href="../shared/ui/waghor_senior_ui.css" />
   <script defer src="../shared/ui/waghor_senior_ui.js"></script>
+  <link rel="stylesheet" href="../shared/ui/waghor_design_tokens.css?v=20261219">
+
+<style id="waghor-figma-design-upgrade">
+/* AquaCheck — Items 2,6,7,8,9,10 */
+:root {
+  --warn: #C2410C;
+  --ok: #047857;
+}
+[data-theme="dark"] {
+  --sw-bg: #181818 !important;
+  --sw-surface: #1F1F1F !important;
+  --sw-surface-subtle: #272727 !important;
+}
+.asset-tag button,
+.clear-btn,
+.modal-close,
+.aq-zoom-btn {
+  min-width: 44px !important;
+  min-height: 44px !important;
+}
+.issue-cart-btn,
+.filter-btn,
+.zone-pill,
+.chip,
+.mode-seg-btn,
+.mort-sp-chip,
+.pick-asset-btn {
+  min-height: 44px !important;
+}
+button:disabled,
+.btn:disabled,
+[disabled] {
+  opacity: 0.45 !important;
+  cursor: not-allowed !important;
+}
+button, .btn, .filter-btn, .zone-pill {
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+</style>
 <style id="waghor-no-zoom-css">*,*::before,*::after{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y;}html,body{touch-action:pan-x pan-y!important;-ms-touch-action:pan-x pan-y!important;}@supports (-webkit-touch-callout:none){input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:max(16px,1em)!important;}}</style><script id="waghor-no-zoom-js">(function(){var o={passive:false,capture:true};var p=function(e){if(e.cancelable!==false)e.preventDefault();};var t=function(e){if((e.touches&&e.touches.length>1)||(typeof e.scale==="number"&&e.scale!==1)){if(e.cancelable!==false)e.preventDefault();}};["gesturestart","gesturechange","gestureend"].forEach(function(ev){document.addEventListener(ev,p,o);window.addEventListener(ev,p,o);});document.addEventListener("touchstart",t,o);document.addEventListener("touchmove",t,o);})();</script>
 </head>
 <body>
@@ -4159,12 +4198,12 @@ input:focus, select:focus, textarea:focus {
       <div class="header-actions">
         <div id="wsu-font-controls" class="no-print" style="display:flex;align-items:center;"></div>
         <button type="button" class="icon-btn" id="btn-cloud-settings" aria-label="ตั้งค่าการเชื่อมต่อ Google Sheets" title="เชื่อมต่อ Google Sheets">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
           <span class="sync-dot" id="sync-dot" aria-hidden="true"></span>
         </button>
         <button type="button" class="icon-btn" id="theme-toggle" role="switch" aria-checked="false" aria-label="สลับโหมดสว่างและมืด" title="สลับโหมดสว่าง/มืด" data-waghor-theme-toggle>
-          <svg id="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          <svg id="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg id="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg id="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
         </button>
       </div>
     </div>
@@ -4218,7 +4257,7 @@ input:focus, select:focus, textarea:focus {
 <div class="queue-banner" id="queue-banner" hidden>
   <div class="queue-banner-inner">
     <span class="queue-banner-text">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
       <span id="queue-text">รอซิงก์ขึ้น Google Sheet 0 รายการ</span>
     </span>
     <button type="button" class="btn btn-primary btn-sm" id="btn-sync-now" style="min-width:44px;min-height:44px">ซิงค์คิวค้าง (0)</button>
@@ -4244,7 +4283,7 @@ input:focus, select:focus, textarea:focus {
       <div class="sso-inspector-card">
         <div class="sso-inspector-info">
           <span class="sso-inspector-avatar" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
           </span>
           <div>
             <div class="sso-inspector-name" id="sso-inspector-name">กำลังเข้าสู่ระบบ...</div>
@@ -4254,7 +4293,7 @@ input:focus, select:focus, textarea:focus {
         <div id="waghor-user-badge" class="sso-badge-slot"></div>
       </div>
       <p class="field-error" id="insp-error" role="alert" hidden>
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
         <span>กรุณาเข้าสู่ระบบผ่าน Waghor SSO ก่อนบันทึกหรือส่งรายงาน</span>
       </p>
     </div>
@@ -4262,8 +4301,8 @@ input:focus, select:focus, textarea:focus {
     
     <div class="mode-switch-bar">
       <div class="mode-segmented" role="tablist" aria-label="โหมดการตรวจเช็ค">
-        <button type="button" class="mode-seg-btn is-active" id="btn-mode-map" data-check-mode="map" role="tab" aria-selected="true"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px;"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>แผนที่ 2 ชั้น</button>
-        <button type="button" class="mode-seg-btn" id="btn-mode-list" data-check-mode="list" role="tab" aria-selected="false"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px;"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>รายการ 9 ข้อ / 79 จุด</button>
+        <button type="button" class="mode-seg-btn is-active" id="btn-mode-map" data-check-mode="map" role="tab" aria-selected="true"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px;"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>แผนที่ 2 ชั้น</button>
+        <button type="button" class="mode-seg-btn" id="btn-mode-list" data-check-mode="list" role="tab" aria-selected="false"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px;"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>รายการ 9 ข้อ / 79 จุด</button>
       </div>
       <span class="map-issue-pill" id="map-issue-summary-pill">ปกติ (ยังไม่พบปัญหา)</span>
     </div>
@@ -4384,18 +4423,18 @@ input:focus, select:focus, textarea:focus {
     <div class="panel">
       <div class="asset-bar" id="main-asset-bar">
         <button type="button" class="pick-asset-btn" id="btn-pick-main-asset">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           <span>เลือกรหัสตู้ / สื่อ / Photoframe</span>
         </button>
         <div id="main-asset-tags" style="display:contents"></div>
       </div>
       <label class="field-label" for="notes">จุดที่พบปัญหาเพิ่มเติม (แตะชิปด่วนหรือพิมพ์ต่อ)</label>
       <div class="chips" id="main-chips">
-        <button type="button" class="chip" data-txt="Photoframe B13 กระพริบ"><span class="chip-check" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Photoframe B13 กระพริบ</button>
-        <button type="button" class="chip" data-txt="ตู้ปลาวัว C4 คราบเกลือ"><span class="chip-check" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>ตู้ปลาวัว C4 คราบเกลือ</button>
-        <button type="button" class="chip" data-txt="B10 หญ้าทะเลมีตะไคร่"><span class="chip-check" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>B10 หญ้าทะเลมีตะไคร่</button>
-        <button type="button" class="chip" data-txt="C1 กระจกขุ่น"><span class="chip-check" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>C1 กระจกขุ่น</button>
-        <button type="button" class="chip" data-txt="อุโมงค์ไฟดับ 1 ดวง"><span class="chip-check" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>อุโมงค์ไฟดับ 1 ดวง</button>
+        <button type="button" class="chip" data-txt="Photoframe B13 กระพริบ"><span class="chip-check" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Photoframe B13 กระพริบ</button>
+        <button type="button" class="chip" data-txt="ตู้ปลาวัว C4 คราบเกลือ"><span class="chip-check" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>ตู้ปลาวัว C4 คราบเกลือ</button>
+        <button type="button" class="chip" data-txt="B10 หญ้าทะเลมีตะไคร่"><span class="chip-check" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>B10 หญ้าทะเลมีตะไคร่</button>
+        <button type="button" class="chip" data-txt="C1 กระจกขุ่น"><span class="chip-check" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>C1 กระจกขุ่น</button>
+        <button type="button" class="chip" data-txt="อุโมงค์ไฟดับ 1 ดวง"><span class="chip-check" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>อุโมงค์ไฟดับ 1 ดวง</button>
       </div>
       <textarea id="notes" placeholder="เช่น PF-B13 กระพริบ, ตู้ C4 คราบเกลือ, B10 หญ้าทะเลมีตะไคร่"></textarea>
     </div>
@@ -4405,10 +4444,10 @@ input:focus, select:focus, textarea:focus {
     <div class="preview-card">
       <button type="button" class="preview-toggle" id="preview-toggle" aria-expanded="false" aria-controls="preview-body">
         <span class="preview-toggle-left">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/></svg>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/></svg>
           <span>ตัวอย่างข้อความรายงานส่ง LINE</span>
         </span>
-        <svg class="preview-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        <svg class="preview-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
       </button>
       <div class="preview-body" id="preview-body" hidden>
         <pre class="report-pre" id="live-preview"></pre>
@@ -4417,34 +4456,34 @@ input:focus, select:focus, textarea:focus {
 
     <div class="actions">
       <button type="button" class="btn btn-line" id="share-line">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
         <span>แชร์เข้า LINE ทันที</span>
       </button>
 
       <div class="actions-grid">
         <button type="button" class="btn btn-primary" id="copy">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
           <span>คัดลอกรายงาน</span>
         </button>
         <button type="button" class="btn btn-dark" id="save">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
           <span>บันทึกผลวันนี้</span>
         </button>
       </div>
 
       <div class="actions-grid">
         <a class="btn btn-ghost btn-sm" id="repair" href="https://waghoraquarium.github.io/Waghor_Maintenance-Request/" target="_blank" rel="noopener">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
           <span>แจ้งซ่อม / ติดตั้ง</span>
         </a>
         <a class="btn btn-ghost btn-sm" id="open-sheet" href="https://docs.google.com/spreadsheets/d/19-m8-pHpKZsnWCWAP8T0j771cM2eYypaQce9HgOkECY/edit" target="_blank" rel="noopener">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/></svg>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/></svg>
           <span>เปิด Google Sheet</span>
         </a>
       </div>
 
       <button type="button" class="btn btn-danger-ghost btn-sm" id="reset">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
         <span>ล้างค่าเริ่มตรวจใหม่</span>
       </button>
     </div>
@@ -4477,11 +4516,11 @@ input:focus, select:focus, textarea:focus {
       </div>
       <div style="display:inline-flex;gap:8px;align-items:center;">
         <button type="button" class="btn btn-ghost btn-sm" id="btn-refresh-hist" title="ดึงประวัติล่าสุดจากชีตกลาง">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
           <span>อัปเดต</span>
         </button>
         <button type="button" class="btn btn-ghost btn-sm" id="btn-export">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
           <span>ส่งออก CSV</span>
         </button>
       </div>
@@ -4508,7 +4547,7 @@ input:focus, select:focus, textarea:focus {
         <button type="button" class="filter-btn" data-stats-src="cloud" aria-pressed="false">ชีตกลาง (เดือนนี้)</button>
       </div>
       <button type="button" class="btn btn-ghost btn-sm" id="btn-refresh-stats">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
         <span>อัปเดต</span>
       </button>
     </div>
@@ -4540,7 +4579,7 @@ input:focus, select:focus, textarea:focus {
     </div>
     <div style="margin-top:14px">
       <a class="btn btn-ghost btn-sm" href="https://docs.google.com/spreadsheets/d/19-m8-pHpKZsnWCWAP8T0j771cM2eYypaQce9HgOkECY/edit" target="_blank" rel="noopener" style="width:100%">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/></svg>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/></svg>
         <span>เปิดดูสถิติและข้อมูลทั้งหมดใน Google Sheet</span>
       </a>
     </div>
@@ -4576,7 +4615,7 @@ input:focus, select:focus, textarea:focus {
     <div class="modal-head">
       <h3 class="modal-title" id="modal-title">ล้างข้อมูลและเริ่มตรวจใหม่</h3>
       <button type="button" class="modal-close" id="modal-x" aria-label="ปิดหน้าต่าง">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
       </button>
     </div>
     <p class="modal-desc" id="modal-desc">รายการตรวจเช็ค รหัสตู้ที่เลือก และบันทึกปัญหาทั้งหมดจะถูกรีเซ็ตกลับเป็น "ปกติ" (ระบบจะคงชื่อผู้ตรวจเช็คไว้ให้)</p>
@@ -4593,12 +4632,12 @@ input:focus, select:focus, textarea:focus {
     <div class="modal-head">
       <h3 class="modal-title" id="asset-modal-title">เลือกรหัสตู้ / สื่อ / Photoframe</h3>
       <button type="button" class="modal-close" id="asset-close" aria-label="ปิดหน้าต่างเลือกจุดตรวจ">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
       </button>
     </div>
     <div class="input-wrap">
       <span class="input-icon" aria-hidden="true">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
       </span>
       <input type="search" id="asset-search" aria-label="ค้นหารหัสตู้ อุปกรณ์ หรือชื่อสัตว์น้ำ" placeholder="พิมพ์ค้นหา เช่น B13, PF-B13, ปลาวัว, อุโมงค์">
     </div>
@@ -4617,7 +4656,7 @@ input:focus, select:focus, textarea:focus {
     <div class="modal-head">
       <h3 class="modal-title" id="cloud-title">เชื่อมต่อ Google Sheets กลาง</h3>
       <button type="button" class="modal-close" id="cloud-close" aria-label="ปิดหน้าต่างตั้งค่า">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
       </button>
     </div>
     <div id="conn-status-pill" class="conn-pill off">ยังไม่ได้เชื่อมต่อ (โหมดในเครื่อง)</div>

@@ -172,14 +172,14 @@ body.is-offline .offline-pill{display:block}
 
 /* Emphasize QR scan over backup PIN */
 .qr-btn-row{flex-direction:column;gap:8px}
-#ulScanBtn{min-height:54px;font-size:1.08rem;font-weight:800;padding:12px 16px;box-shadow:0 4px 0 rgba(18,90,54,.28),0 8px 18px rgba(47,138,90,.28)}
+#ulScanBtn{min-height:54px;font-size:1.08rem;font-weight:700;padding:12px 16px;box-shadow:0 4px 0 rgba(18,90,54,.28),0 8px 18px rgba(47,138,90,.28)}
 #ulPhotoBtn{min-height:44px;font-size:.9rem;padding:8px 12px}
 .qr-or-lbl{margin:10px 0 6px;font-size:.78rem}
 </style>
 <title>WAGHOR AQUA QUEST ภารกิจพิชิตโลกใต้น้ำ · พิพิธภัณฑ์สัตว์น้ำหว้ากอ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Prompt:wght@400;600;700;800&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Prompt:wght@400;600;700&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --deep:#062a4a;--ocean:#0b4f7c;--sea:#1385b8;--aqua:#3cc6d9;--foam:#e8fbff;
@@ -239,7 +239,7 @@ input{width:100%;padding:13px;border-radius:12px;border:2px solid #cfe6f2;font-s
 .fish-body{display:inline-block;animation:wag 1.1s ease-in-out infinite}
 .fish.turbo .fish-body{animation:turboWag .38s ease-in-out infinite;filter:drop-shadow(0 0 10px rgba(255,255,255,.85))}
 .fish-body img{height:auto!important;object-fit:contain;pointer-events:none;display:block}
-.pop{position:absolute;font-family:Prompt,Sarabun,Thonburi,Tahoma,sans-serif;font-weight:800;font-size:1.15rem;pointer-events:none;z-index:5;animation:popup .85s forwards;text-shadow:0 2px 4px rgba(0,0,0,.45)}
+.pop{position:absolute;font-family:Prompt,Sarabun,Thonburi,Tahoma,sans-serif;font-weight:700;font-size:1.15rem;pointer-events:none;z-index:5;animation:popup .85s forwards;text-shadow:0 2px 4px rgba(0,0,0,.45)}
 @keyframes popup{to{transform:translateY(-50px);opacity:0}}
 .legend{display:flex;flex-wrap:wrap;gap:6px;font-size:.88rem;margin-top:8px}
 .legend span{background:#eef6fb;padding:5px 10px;border-radius:10px;font-weight:600}
@@ -310,7 +310,7 @@ input{width:100%;padding:13px;border-radius:12px;border:2px solid #cfe6f2;font-s
 .card-type-tag{
   font-family:Prompt,Sarabun,Thonburi,Tahoma,sans-serif;
   font-size:clamp(.62rem, 2.2vw, .76rem);
-  font-weight:800;
+  font-weight:700;
   padding:3px 5px;
   border-radius:8px;
   width:100%;
@@ -338,7 +338,7 @@ input{width:100%;padding:13px;border-radius:12px;border:2px solid #cfe6f2;font-s
 .mcard .b .card-title{
   font-size:clamp(.72rem, 2.4vw, .88rem);
   font-family:Prompt,Sarabun,Thonburi,Tahoma,sans-serif;
-  font-weight:800;
+  font-weight:700;
   line-height:1.15;
   color:var(--txt);
   width:100%;
@@ -367,13 +367,13 @@ input{width:100%;padding:13px;border-radius:12px;border:2px solid #cfe6f2;font-s
 .s4-drag-txt{min-width:0;flex:1}
 .s4-drag-name{font-weight:700;font-size:.84rem;line-height:1.18;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis;word-break:break-word}
 .s4-drag-role{color:var(--muted);font-size:.72rem;line-height:1.15;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#floatingDragGhost{position:fixed;z-index:9999;pointer-events:none;transform:translate(-50%,-50%) scale(1.08);background:var(--gold);color:#4a3400;font-family:Prompt,Sarabun,Thonburi,Tahoma,sans-serif;font-weight:800;padding:10px 16px;border-radius:16px;box-shadow:0 14px 28px rgba(0,0,0,.32);white-space:nowrap}
+#floatingDragGhost{position:fixed;z-index:9999;pointer-events:none;transform:translate(-50%,-50%) scale(1.08);background:var(--gold);color:#4a3400;font-family:Prompt,Sarabun,Thonburi,Tahoma,sans-serif;font-weight:700;padding:10px 16px;border-radius:16px;box-shadow:0 14px 28px rgba(0,0,0,.32);white-space:nowrap}
 /* Food Chain Drag Slots */
 .slot-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}
 .slot-box{position:relative;background:#f0f9ff;border:2.5px dashed #7cc4e8;border-radius:16px;padding:8px 6px;height:96px;min-height:96px;max-height:96px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;transition: background-color .15s, border-color .15s, color .15s, transform .15s, opacity .15s;text-align:center}
 .slot-box.filled{background:#e6fcf5;border-style:solid;border-color:var(--ok)}
 .slot-box.slot-locked{cursor:default}
-.slot-num{position:absolute;top:6px;left:6px;width:24px;height:24px;border-radius:7px;background:var(--gold);color:#4a3400;font-family:Prompt,Sarabun,Thonburi,Tahoma,sans-serif;font-size:.76rem;font-weight:800;display:grid;place-items:center;flex-shrink:0;z-index:2}
+.slot-num{position:absolute;top:6px;left:6px;width:24px;height:24px;border-radius:7px;background:var(--gold);color:#4a3400;font-family:Prompt,Sarabun,Thonburi,Tahoma,sans-serif;font-size:.76rem;font-weight:700;display:grid;place-items:center;flex-shrink:0;z-index:2}
 .s4-slot-name{font-family:Prompt,Sarabun,Thonburi,Tahoma,sans-serif;font-weight:700;font-size:.82rem;line-height:1.16;color:var(--txt);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis;max-width:100%;word-break:break-word;padding:0 4px}
 .choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
 .choice-chip{background:#fff;border:2px solid #bce3f5;border-radius:16px;padding:14px 12px;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;font-family:Prompt,Sarabun,Thonburi,Tahoma,sans-serif;font-size:1rem;font-weight:700;box-shadow:0 4px 10px rgba(0,20,40,.08);transition:transform .1s;text-align:center}
@@ -399,7 +399,7 @@ input{width:100%;padding:13px;border-radius:12px;border:2px solid #cfe6f2;font-s
   padding:10px 12px;
   border-radius:16px;
   font-family:Prompt,Sarabun,Thonburi,Tahoma,sans-serif;
-  font-weight:800;
+  font-weight:700;
   font-size:.95rem;
   display:flex;
   align-items:center;
@@ -445,7 +445,7 @@ input{width:100%;padding:13px;border-radius:12px;border:2px solid #cfe6f2;font-s
 .arrow-pill{cursor:pointer;user-select:none;transition:transform .12s}
 .arrow-pill:active{transform:scale(.96)}
 .swipe-btn-row{display:flex;gap:10px;width:100%;margin-top:8px}
-.swipe-btn-row .btn{flex:1;min-height:44px;padding:10px 12px;font-size:.95rem;font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:16px}
+.swipe-btn-row .btn{flex:1;min-height:44px;padding:10px 12px;font-size:.95rem;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:16px}
 .swipe-card-full h3{margin:10px 0;font-size:1.5rem;line-height:1.4;color:var(--deep)}
 .swipe-card-full p{margin:6px 0 0;color:var(--muted);font-size:1.08rem}
 .swipe-guide-footer{
@@ -470,10 +470,10 @@ input{width:100%;padding:13px;border-radius:12px;border:2px solid #cfe6f2;font-s
 .hg-bar-bg{flex:1;height:14px;background:#e2e8f0;border-radius:10px;overflow:hidden}
 .hg-bar-fill{height:100%;background:linear-gradient(90deg,var(--ok),var(--gold));transition:width .1s linear}
 .hg-wrap.danger .hg-bar-fill{background:linear-gradient(90deg,var(--coral),var(--bad))}
-.hg-sec{font-family:Prompt,Sarabun,Thonburi,Tahoma,sans-serif;font-weight:800;font-size:1.1rem;min-width:52px;text-align:right;color:var(--deep)}
+.hg-sec{font-family:Prompt,Sarabun,Thonburi,Tahoma,sans-serif;font-weight:700;font-size:1.1rem;min-width:52px;text-align:right;color:var(--deep)}
 .hg-wrap.danger .hg-sec{color:var(--bad)}
 /* ปุ่ม "ข้อต่อไป" หน้าเฉลยด่าน 5–6 (มีแถบเวลาเด้งอัตโนมัติ) */
-.next-btn{position:relative;overflow:hidden;width:100%;max-width:340px;font-family:Prompt,Sarabun,Thonburi,Tahoma,sans-serif;font-weight:800;font-size:1.15rem;color:#5a3a00;background:linear-gradient(180deg,#ffe27a,#ffb800);border:3px solid #e29a00;border-radius:999px;padding:13px 18px;box-shadow:0 6px 0 #c47f00,0 12px 22px rgba(0,20,40,.28);cursor:pointer;animation:nextPulse 1.1s ease-in-out infinite;user-select:none;-webkit-tap-highlight-color:transparent}
+.next-btn{position:relative;overflow:hidden;width:100%;max-width:340px;font-family:Prompt,Sarabun,Thonburi,Tahoma,sans-serif;font-weight:700;font-size:1.15rem;color:#5a3a00;background:linear-gradient(180deg,#ffe27a,#ffb800);border:3px solid #e29a00;border-radius:999px;padding:13px 18px;box-shadow:0 6px 0 #c47f00,0 12px 22px rgba(0,20,40,.28);cursor:pointer;animation:nextPulse 1.1s ease-in-out infinite;user-select:none;-webkit-tap-highlight-color:transparent}
 .next-btn:active{animation:none;transform:translateY(4px);box-shadow:0 2px 0 #c47f00}
 .next-btn .next-fill{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,255,255,.5);transition:width .1s linear;pointer-events:none}
 .next-btn .next-txt{position:relative;z-index:1}
@@ -568,7 +568,7 @@ header.top{color:var(--deep)}header.top p{opacity:.85}
 .start-wrap p,#startInfo{color:rgba(255,255,255,.92)}
 .start-logo{box-shadow:none;border-radius:0}.start-logo img{width:100%!important;height:100%!important;object-fit:contain;filter:drop-shadow(0 12px 28px rgba(10,35,60,.35))}
 .start-dots i{background:rgba(255,255,255,.35)}.start-dots i.on{background:#8be0b4}
-.start-wrap .btn{background:#fff;color:#1d4a68;font-weight:800;box-shadow:0 10px 26px rgba(10,35,60,.35)}
+.start-wrap .btn{background:#fff;color:#1d4a68;font-weight:700;box-shadow:0 10px 26px rgba(10,35,60,.35)}
 .sdec{position:absolute;z-index:1;width:clamp(48px,11vw,92px);height:auto;opacity:.92;animation:bob 4s ease-in-out infinite}
 .sdec.d1{top:5%;left:5%}.sdec.d2{top:9%;right:5%;animation-delay:-1.3s}.sdec.d3{bottom:30%;right:7%;animation-delay:-2.4s}
 @keyframes bob{50%{transform:translateY(-10px)}}
@@ -602,7 +602,7 @@ header.top{color:var(--deep)}header.top p{opacity:.85}
 .stage,.fact-item{animation:cin .5s cubic-bezier(.2,.9,.3,1) backwards}
 .stage:nth-child(1),.fact-item:nth-child(1){animation-delay:0.12s}.stage:nth-child(2),.fact-item:nth-child(2){animation-delay:0.19s}.stage:nth-child(3),.fact-item:nth-child(3){animation-delay:0.26s}.stage:nth-child(4),.fact-item:nth-child(4){animation-delay:0.33s}.stage:nth-child(5),.fact-item:nth-child(5){animation-delay:0.40s}.stage:nth-child(6),.fact-item:nth-child(6){animation-delay:0.47s}.stage:nth-child(7),.fact-item:nth-child(7){animation-delay:0.54s}.stage:nth-child(8),.fact-item:nth-child(8){animation-delay:0.61s}.stage:nth-child(9),.fact-item:nth-child(9){animation-delay:0.68s}
 .result{position:relative}
-.stamp{position:absolute;top:14px;right:12px;font-family:Prompt,Sarabun,Thonburi,Tahoma,sans-serif;font-weight:800;font-size:1.05rem;line-height:1.2;color:#0b7a63;border:3px double #0b7a63;border-radius:12px;padding:6px 12px;background:rgba(214,247,239,.9);transform:rotate(-12deg);pointer-events:none;animation:stampIn .45s cubic-bezier(.2,1.3,.4,1) .1s backwards}
+.stamp{position:absolute;top:14px;right:12px;font-family:Prompt,Sarabun,Thonburi,Tahoma,sans-serif;font-weight:700;font-size:1.05rem;line-height:1.2;color:#0b7a63;border:3px double #0b7a63;border-radius:12px;padding:6px 12px;background:rgba(214,247,239,.9);transform:rotate(-12deg);pointer-events:none;animation:stampIn .45s cubic-bezier(.2,1.3,.4,1) .1s backwards}
 .stamp small{display:block;font-size:.6rem;font-weight:600;opacity:.8}
 @keyframes stampIn{from{opacity:0;transform:scale(3.4) rotate(-35deg)}}
 .thump{animation:thump .3s}@keyframes thump{30%{transform:translateY(6px) scale(.992)}}
@@ -617,7 +617,7 @@ header.top{color:var(--deep)}header.top p{opacity:.85}
   background:linear-gradient(135deg,#ff9a3c,#ff5d73)!important;
   color:#fff!important;
   border:none!important;
-  font-weight:800;
+  font-weight:700;
   padding:4px 10px!important;
   border-radius:20px!important;
   box-shadow:0 3px 10px rgba(255,93,115,.35)!important;
@@ -722,7 +722,7 @@ header.top{color:var(--deep)}header.top p{opacity:.85}
   padding:6px 14px;
   border-radius:12px;
   font-family:Prompt,Sarabun,Thonburi,Tahoma,sans-serif;
-  font-weight:800;
+  font-weight:700;
   font-size:1.15rem;
   pointer-events:none;
   opacity:0;
@@ -882,7 +882,7 @@ header.top{padding:26px 0 4px}
 /* ===== ด่าน 1.4.5: วิวัฒนาการไต่ห่วงโซ่ (Food Chain Evolution) ===== */
 #s45App{width:100%;max-width:min(100%,520px);min-width:0;margin:0 auto;padding:42px 4px 6px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;height:calc(100dvh - 28px);max-height:calc(100dvh - 28px);overflow:hidden;box-sizing:border-box;user-select:none;-webkit-user-select:none;position:relative}
 #s45Top{display:flex;align-items:center;justify-content:space-between;gap:6px;position:relative;z-index:25;flex-shrink:0;min-height:38px}
-#s45Rd{font-family:Prompt,Sarabun,Thonburi,Tahoma,sans-serif;font-weight:800;font-size:.86rem;background:#fff;border:1px solid #c5d9e4;border-radius:999px;padding:5px 12px;color:var(--deep);box-shadow:0 2px 8px rgba(0,0,0,.12);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+#s45Rd{font-family:Prompt,Sarabun,Thonburi,Tahoma,sans-serif;font-weight:700;font-size:.86rem;background:#fff;border:1px solid #c5d9e4;border-radius:999px;padding:5px 12px;color:var(--deep);box-shadow:0 2px 8px rgba(0,0,0,.12);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
 #s45Lad{display:flex;align-items:center;justify-content:center;gap:4px;background:rgba(255,255,255,.94);border-radius:16px;padding:5px 8px;box-shadow:0 2px 8px rgba(0,0,0,.15);flex-shrink:0;position:relative;z-index:20;width:100%;max-width:100%;box-sizing:border-box;overflow:hidden}
 .s45-chip{width:42px;height:42px;border-radius:12px;background:#e6f1f7;display:flex;align-items:center;justify-content:center;opacity:.45;position:relative;flex-shrink:0}
 .s45-chip img{max-width:34px;max-height:34px;display:block}
@@ -892,7 +892,7 @@ header.top{padding:26px 0 4px}
 .s45-chip.dangc{outline:2px dashed #ff4d5e;outline-offset:1px;opacity:.95}
 .s45-chip.pulse{animation:s45cpulse .9s ease-out 1}
 @keyframes s45cpulse{0%{transform:scale(1.08)}35%{transform:scale(1.45);filter:brightness(1.3)}100%{transform:scale(1.08)}}
-.s45-arr{color:#7aa;font-weight:800;font-size:.95rem}
+.s45-arr{color:#7aa;font-weight:700;font-size:.95rem}
 #s45Dots{display:flex;gap:4px;margin-left:6px;justify-content:center;align-items:center;flex-wrap:nowrap}
 #s45Dots i{width:11px;height:11px;border-radius:50%;background:#cfdde6;display:block;flex-shrink:0;transition:transform .15s,background .15s}
 #s45Dots i.f{background:#f4b942;box-shadow:0 0 6px #f4b942;transform:scale(1.15)}
@@ -927,9 +927,9 @@ header.top{padding:26px 0 4px}
   0%,75%{inset:-16px;border:3.5px solid #f4b942;box-shadow:0 0 32px #f4b942,inset 0 0 16px #fff}
   100%{inset:-5px;border:2px solid #fff;box-shadow:0 0 12px #fff9}
 }
-#s45Hint{position:absolute;left:0;right:0;top:28%;text-align:center;font-family:Prompt,Sarabun,Thonburi,Tahoma,sans-serif;font-weight:800;color:#fff;text-shadow:0 0 4px #0b3b5c,0 0 6px #0b3b5c,0 2px 8px #0b3b5c;pointer-events:none;font-size:1.05rem}
+#s45Hint{position:absolute;left:0;right:0;top:28%;text-align:center;font-family:Prompt,Sarabun,Thonburi,Tahoma,sans-serif;font-weight:700;color:#fff;text-shadow:0 0 4px #0b3b5c,0 0 6px #0b3b5c,0 2px 8px #0b3b5c;pointer-events:none;font-size:1.05rem}
 #s45Hint b{display:block;font-size:2.4rem;animation:bob 1s ease-in-out infinite}
-#s45Lbl{position:absolute;left:0;right:0;top:14%;padding:0 12px;text-align:center;font-family:Prompt,Sarabun,Thonburi,Tahoma,sans-serif;font-weight:800;font-size:1.25rem;color:#fff;text-shadow:0 0 4px #0b3b5c,0 0 6px #0b3b5c,0 2px 10px #0b3b5c;pointer-events:none;opacity:0}
+#s45Lbl{position:absolute;left:0;right:0;top:14%;padding:0 12px;text-align:center;font-family:Prompt,Sarabun,Thonburi,Tahoma,sans-serif;font-weight:700;font-size:1.25rem;color:#fff;text-shadow:0 0 4px #0b3b5c,0 0 6px #0b3b5c,0 2px 10px #0b3b5c;pointer-events:none;opacity:0}
 #s45Lbl small{display:block;font-size:.82rem;font-weight:700;margin-top:3px}
 #s45Flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
 #s45Vig{position:absolute;inset:0;pointer-events:none;border-radius:20px;box-shadow:inset 0 0 38px 8px #ff3b4e;opacity:0;transition:opacity .12s}
@@ -940,7 +940,7 @@ header.top{padding:26px 0 4px}
 .s45-evo-box{background:linear-gradient(180deg,rgba(16,60,96,.96),rgba(9,36,60,.96));border:2.5px solid #f4b942;border-radius:24px;padding:16px 20px 14px;text-align:center;color:#fff;box-shadow:0 14px 38px rgba(0,0,0,.65),0 0 32px rgba(244,185,66,.5);width:86%;max-width:320px;font-family:'Prompt',sans-serif;overflow:hidden;position:relative}
 #s45EvoFx.on .s45-evo-box{animation:s45EvoPop 3.4s cubic-bezier(.22,1,.36,1) forwards}
 @keyframes s45EvoPop{0%{transform:scale(.5) translateY(20px);opacity:0}10%{transform:scale(1.04) translateY(0);opacity:1}18%{transform:scale(1);opacity:1}88%{transform:scale(1);opacity:1}100%{transform:scale(.92) translateY(-8px);opacity:0}}
-.s45-evo-tag{display:inline-block;background:linear-gradient(90deg,#ffe082,#f4b942);color:#4a2c00;font-weight:800;font-size:1rem;letter-spacing:.8px;padding:4px 16px;border-radius:999px;box-shadow:0 0 16px rgba(244,185,66,.8);margin-bottom:10px}
+.s45-evo-tag{display:inline-block;background:linear-gradient(90deg,#ffe082,#f4b942);color:#4a2c00;font-weight:700;font-size:1rem;letter-spacing:.8px;padding:4px 16px;border-radius:999px;box-shadow:0 0 16px rgba(244,185,66,.8);margin-bottom:10px}
 .s45-evo-row{display:flex;align-items:center;justify-content:center;gap:14px;margin:6px 0 10px}
 .s45-evo-st{display:flex;align-items:center;justify-content:center;border-radius:18px;padding:8px;position:relative}
 .s45-evo-st.old{width:62px;height:62px;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.25);animation:s45EvoOldFade 3.4s ease-out forwards}
@@ -953,9 +953,9 @@ header.top{padding:26px 0 4px}
   65%{transform:scale(1.08);filter:drop-shadow(0 0 8px #fff);opacity:1}
   82%,100%{transform:scale(1);filter:none;opacity:1}
 }
-.s45-evo-arr{font-size:1.5rem;color:#f4b942;font-weight:800;text-shadow:0 0 12px rgba(244,185,66,.9);animation:s45EvoArr .55s ease-in-out infinite alternate}
+.s45-evo-arr{font-size:1.5rem;color:#f4b942;font-weight:700;text-shadow:0 0 12px rgba(244,185,66,.9);animation:s45EvoArr .55s ease-in-out infinite alternate}
 @keyframes s45EvoArr{0%{transform:translateX(-4px) scale(.95)}100%{transform:translateX(5px) scale(1.1)}}
-.s45-evo-title{font-size:1.28rem;font-weight:800;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.65);margin:4px 0 6px}
+.s45-evo-title{font-size:1.28rem;font-weight:700;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.65);margin:4px 0 6px}
 .s45-evo-guides{display:flex;flex-direction:column;gap:5px;align-items:center;margin-top:4px}
 .s45-evo-pill{font-size:.84rem;font-weight:700;padding:4px 12px;border-radius:99px;display:inline-flex;align-items:center;gap:5px;width:fit-content;max-width:100%}
 .s45-evo-pill.eat{background:rgba(53,208,127,.22);border:1px solid rgba(94,224,160,.6);color:#bfffe0}
@@ -1918,6 +1918,29 @@ button.arrow-pill.right-ok{background:#e6f6ee;border:1.5px solid #7ecaa2;color:#
 }
 </style>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+
+<style id="waghor-figma-design-upgrade">
+/* Waghor Aqua Quest — Items 4,5,6,8,9,10 (Zoom lock & gradients strictly preserved) */
+.pdpa-note,
+.stage,
+.fact,
+.fact-item,
+.instant-explain,
+.swipe-feedback-bar,
+.fb-item,
+.no-refresh-warn {
+  border: 1px solid rgba(45, 122, 166, 0.35) !important;
+  border-left-width: 1px !important;
+}
+.btn, .s45-seg button, button.arrow-pill {
+  min-height: 44px !important;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+:focus-visible {
+  outline: 2px solid #2d7aa6 !important;
+  outline-offset: 2px !important;
+}
+</style>
 </head>
 <body>
 <div id="wg-splash-overlay" class="noprint" role="presentation" aria-hidden="true">
@@ -2002,7 +2025,7 @@ button.arrow-pill.right-ok{background:#e6f6ee;border:1.5px solid #7ecaa2;color:#
     <h1 id="stMainTitle"><span style="display:block;letter-spacing:1px;font-size:0.86em">WAGHOR AQUA QUEST</span><span style="display:block;font-size:0.56em;font-weight:600;margin-top:2px;letter-spacing:0.5px">ภารกิจพิชิตโลกใต้น้ำ</span></h1>
     <p id="stSubTitle">พิพิธภัณฑ์สัตว์น้ำหว้ากอ</p>
     <div class="start-dots" id="startDots"></div>
-    <div class="no-refresh-warn start-banner" id="startWarnBanner" role="status"><svg class="nrw-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span><span class="nrw-t">บันทึกความคืบหน้าอัตโนมัติ</span><span class="nrw-s">หากรีเฟรชกลางด่านจะต้องเริ่มเล่นด่านนั้นใหม่</span></span></div>
+    <div class="no-refresh-warn start-banner" id="startWarnBanner" role="status"><svg class="nrw-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span><span class="nrw-t">บันทึกความคืบหน้าอัตโนมัติ</span><span class="nrw-s">หากรีเฟรชกลางด่านจะต้องเริ่มเล่นด่านนั้นใหม่</span></span></div>
     <button class="btn full" id="startBtn" onclick="enterApp()">🌊 เริ่มผจญภัย</button>
     <div class="snd-note" id="sndNote"></div>
     <small id="startInfo"></small>
@@ -2015,7 +2038,7 @@ button.arrow-pill.right-ok{background:#e6f6ee;border:1.5px solid #7ecaa2;color:#
   <header class="top"><div id="staffLogo" style="margin:0 auto 4px"></div>
     <h1 id="mapMainTitle" style="letter-spacing:0.3px">WAGHOR AQUA QUEST<br><span style="font-size:0.82em;font-weight:600">ภารกิจพิชิตโลกใต้น้ำ</span></h1><p id="mapSubTitle"> · พิพิธภัณฑ์สัตว์น้ำหว้ากอ · </p></header>
   <div class="card">
-    <div class="no-refresh-warn" id="mapWarnBanner" role="status"><svg class="nrw-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span><span class="nrw-t">บันทึกความคืบหน้าอัตโนมัติ</span><span class="nrw-s">หากรีเฟรชกลางด่านจะต้องเริ่มเล่นด่านนั้นใหม่</span></span></div>
+    <div class="no-refresh-warn" id="mapWarnBanner" role="status"><svg class="nrw-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span><span class="nrw-t">บันทึกความคืบหน้าอัตโนมัติ</span><span class="nrw-s">หากรีเฟรชกลางด่านจะต้องเริ่มเล่นด่านนั้นใหม่</span></span></div>
     <div id="hello" style="font-family:Prompt,Sarabun,Thonburi,Tahoma,sans-serif;font-weight:600;margin-bottom:8px;font-size:1.05rem"></div>
     <div class="progress"><i id="progBar" style="width:0"></i></div>
     <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:.92rem;color:var(--muted)">
@@ -2086,7 +2109,7 @@ button.arrow-pill.right-ok{background:#e6f6ee;border:1.5px solid #7ecaa2;color:#
 <div class="modal" id="unlockModal" role="dialog" aria-modal="true" aria-labelledby="ulTitle"><div class="card" style="text-align:center;max-width:380px;padding:24px 20px">
   <img class="waka" id="ulWaka" data-waka="point" alt="" style="--ww:96px;margin-bottom:6px">
   <h3 id="ulTitle" style="margin:0 0 6px;font-size:1.3rem">🔑 ปลดล็อกด่าน</h3>
-  <div class="no-refresh-warn compact" id="ulWarnBanner" role="status"><svg class="nrw-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span><span class="nrw-t">ด่านที่ปลดล็อกและคะแนนจะถูกบันทึกไว้ 8 ชั่วโมง</span><span class="nrw-s">หากรีเฟรชกลางด่านจะต้องเริ่มเล่นด่านนั้นใหม่</span></span></div>
+  <div class="no-refresh-warn compact" id="ulWarnBanner" role="status"><svg class="nrw-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span><span class="nrw-t">ด่านที่ปลดล็อกและคะแนนจะถูกบันทึกไว้ 8 ชั่วโมง</span><span class="nrw-s">หากรีเฟรชกลางด่านจะต้องเริ่มเล่นด่านนั้นใหม่</span></span></div>
   <p id="ulDesc" style="color:var(--muted);margin:10px 0 12px;font-size:.92rem;line-height:1.4">
     สแกน <b>QR Code</b> หรือกรอก <b>รหัส 4 หลัก</b> ณ ฐานกิจกรรมเพื่อเริ่มภารกิจ
   </p>
