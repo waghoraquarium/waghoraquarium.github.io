@@ -2262,90 +2262,143 @@ if (!window.WaghorSeniorUI) {
 
     /* === Waghor Central SSO Badge — Balanced 2-Row Mobile / 1-Row Desktop Header === */
     .bot-header-inner {
-      min-height: 3.75rem;
+      min-height: 3.5rem;
       padding-top: 0.5rem;
       padding-bottom: 0.5rem;
-      display: flex;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
       align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
+      column-gap: 0.5rem;
+      row-gap: 0.45rem;
     }
     .bot-header-brand {
       display: flex;
       align-items: center;
-      gap: 0.625rem;
+      gap: 0.5rem;
       min-width: 0;
-      flex: 1 1 auto;
     }
     .bot-header-actions {
       display: flex;
       align-items: center;
-      gap: 0.375rem;
+      justify-content: flex-end;
+      gap: 0.3rem;
       flex-shrink: 0;
     }
+    .bot-header-actions .tap-target {
+      min-width: 38px;
+      min-height: 38px;
+      padding: 0.4rem;
+    }
+    .bot-header-actions .waghor-sync-pill-btn {
+      padding: 0.25rem 0.55rem;
+      font-size: 0.7rem;
+      min-height: 32px;
+      white-space: nowrap;
+    }
     .bot-header-utility {
+      grid-column: 1 / -1;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.5rem;
+      gap: 0.4rem;
       width: 100%;
-      padding-top: 0.375rem;
+      padding-top: 0.4rem;
       border-top: 1px solid var(--bot-border);
     }
     .bot-header-utility #waghor-user-badge {
       flex: 1 1 auto;
       min-width: 0;
+      order: 1;
+    }
+    .bot-header-utility #wsu-font-controls {
+      flex: 0 0 auto;
+      order: 2;
     }
     .bot-header-utility #waghor-user-badge .waghor-auth-badge {
       width: 100%;
       justify-content: space-between;
-      padding: 3px 6px 3px 10px;
-      gap: 6px;
-      min-height: 36px;
+      padding: 3px 5px 3px 9px;
+      gap: 5px;
+      min-height: 34px;
+      border-radius: 9999px;
+    }
+    .bot-header-utility #waghor-user-badge .waghor-auth-badge-info {
+      flex: 1 1 auto;
+      min-width: 0;
     }
     .bot-header-utility #waghor-user-badge .waghor-auth-badge-name {
-      max-width: 112px;
-      font-size: 0.78rem;
+      max-width: 100%;
+      font-size: 0.75rem;
+    }
+    .bot-header-utility #waghor-user-badge .waghor-auth-badge-role {
+      font-size: 0.625rem;
     }
     .bot-header-utility #waghor-user-badge .waghor-auth-badge-bio,
     .bot-header-utility #waghor-user-badge .waghor-auth-badge-logout {
-      min-height: 28px;
-      padding: 0 8px;
-      font-size: 0.7rem;
+      min-height: 26px;
+      padding: 0 7px;
+      font-size: 0.6875rem;
+      flex-shrink: 0;
     }
     .bot-header-utility .wsu-ctrl-group {
       padding: 2px;
       gap: 2px;
     }
     .bot-header-utility .wsu-font-btn {
-      min-width: 30px;
-      min-height: 30px;
-      padding: 0 6px;
-      font-size: 0.78rem;
+      min-width: 26px;
+      min-height: 28px;
+      padding: 0 5px;
+      font-size: 0.74rem;
     }
     @media (min-width: 768px) {
       .bot-header-inner {
+        display: flex;
         flex-wrap: nowrap;
+        justify-content: space-between;
         gap: 0.75rem;
       }
       .bot-header-brand {
         flex: 0 1 auto;
+      }
+      .bot-header-actions {
+        gap: 0.375rem;
+      }
+      .bot-header-actions .tap-target {
+        min-width: 40px;
+        min-height: 40px;
+        padding: 0.5rem;
       }
       .bot-header-utility {
         width: auto;
         padding-top: 0;
         border-top: none;
         justify-content: flex-end;
+        gap: 0.5rem;
       }
       .bot-header-utility #waghor-user-badge {
         flex: 0 0 auto;
       }
       .bot-header-utility #waghor-user-badge .waghor-auth-badge {
         width: auto;
+        padding: 4px 6px 4px 12px;
+        gap: 8px;
+        min-height: 38px;
       }
       .bot-header-utility #waghor-user-badge .waghor-auth-badge-name {
         max-width: 150px;
+        font-size: 0.8125rem;
+      }
+      .bot-header-utility #waghor-user-badge .waghor-auth-badge-bio,
+      .bot-header-utility #waghor-user-badge .waghor-auth-badge-logout {
+        min-height: 30px;
+        padding: 0 10px;
+        font-size: 0.75rem;
+      }
+      .bot-header-utility .wsu-font-btn {
+        min-width: 30px;
+        min-height: 30px;
+        padding: 0 6px;
+        font-size: 0.78rem;
       }
     }
 
@@ -2479,21 +2532,7 @@ if (!window.WaghorSeniorUI) {
       border-color: rgba(251, 113, 133, 0.45);
       color: #FFE4E6;
     }
-    @media (max-width: 767px) {
-      #waghor-user-badge {
-        width: 100%;
-        order: 3;
-      }
-      #waghor-user-badge .waghor-auth-badge {
-        width: 100%;
-        justify-content: space-between;
-        border-radius: 14px;
-        padding: 5px 8px 5px 12px;
-      }
-      #waghor-user-badge .waghor-auth-badge-name {
-        max-width: 170px;
-      }
-    }
+
 
   </style>
 <script id="waghor-micro-ux-js">
@@ -4615,7 +4654,44 @@ if (!window.WaghorSeniorUI) {
   }
 
   function saveSessionObj(obj) {
-    try { localStorage.setItem(SSO_STORAGE_KEY, JSON.stringify(obj)); } catch (e) { console.error("SSO storage write failed:", e); }
+    if (!obj || typeof obj !== 'object') return;
+    try {
+      let existing = null;
+      const raw = localStorage.getItem(SSO_STORAGE_KEY);
+      if (raw) {
+        try { existing = JSON.parse(raw); } catch (_) { existing = null; }
+      }
+      const existingProfile = (existing && existing.profile && typeof existing.profile === 'object')
+        ? existing.profile
+        : (existing && (existing.staffId || existing.fullName) ? existing : {});
+      const incomingProfile = (obj.profile && typeof obj.profile === 'object')
+        ? obj.profile
+        : obj;
+      const authTok = (window.WaghorAuth && typeof window.WaghorAuth.getToken === 'function')
+        ? String(window.WaghorAuth.getToken() || '').trim()
+        : '';
+      const token = String(
+        obj.token ||
+        obj.sessionToken ||
+        (existing && (existing.token || existing.sessionToken)) ||
+        authTok ||
+        ''
+      ).trim();
+      if (!token) return;
+      const mergedProfile = Object.assign({}, existingProfile, incomingProfile);
+      delete mergedProfile.token;
+      delete mergedProfile.sessionToken;
+      delete mergedProfile.profile;
+      delete mergedProfile.expiresAt;
+      delete mergedProfile.savedAt;
+      const canonical = {
+        token,
+        profile: mergedProfile,
+        expiresAt: obj.expiresAt || (existing && existing.expiresAt) || null,
+        savedAt: (existing && existing.savedAt) || new Date().toISOString()
+      };
+      localStorage.setItem(SSO_STORAGE_KEY, JSON.stringify(canonical));
+    } catch (e) { console.error("SSO storage write failed:", e); }
   }
 
   function getApiUrl() {
@@ -10722,6 +10798,9 @@ if (!window.WaghorSeniorUI) {
               try {
                 const hdr = document.querySelector('header.bot-header');
                 if (hdr) hdr.classList.add('sso-badge-mounted');
+                if (!currentUser && typeof bootstrapAuth === 'function') {
+                  bootstrapAuth();
+                }
               } catch (err) { console.error('SSO bridge sync error:', err); }
             },
             onLogout: () => {

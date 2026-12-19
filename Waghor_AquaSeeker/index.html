@@ -997,6 +997,29 @@
       gap: 8px;
       flex-wrap: wrap;
     }
+    .seeker-sso-badge-slot {
+      margin-bottom: 12px;
+    }
+    .seeker-sso-badge-slot:empty {
+      display: none;
+    }
+    .seeker-sso-badge-slot .waghor-auth-badge {
+      position: static !important;
+      width: 100%;
+      justify-content: space-between;
+      background: rgba(2, 28, 9, 0.92);
+      border: 1px solid rgba(0, 255, 65, 0.35);
+      border-radius: 0;
+      color: #d7ffe2;
+      box-shadow: none;
+      padding: 6px 10px;
+    }
+    .seeker-sso-badge-slot .waghor-auth-badge-name {
+      color: #00ff41;
+    }
+    .seeker-sso-badge-slot .waghor-auth-badge-role {
+      color: #ffd27a;
+    }
     .admin-test-bar {
       display: none;
       align-items: center;
@@ -2100,6 +2123,7 @@
               <button type="button" class="btn-secondary" id="btnExitSetupMode" style="min-height:44px;padding:6px 12px;font-size:12px;">ออกจากโหมดตั้งค่า</button>
             </div>
           </div>
+          <div id="seekerSsoBadgeSlot" class="seeker-sso-badge-slot"></div>
           <div class="card">
             <div class="card-head">
               <span>GOOGLE SHEETS &amp; TEACHABLE MACHINE</span>
@@ -3866,7 +3890,7 @@
             appKey: null,
             requireLogin: false,
             hubUrl: '../WaghorHub/index.html',
-            badgeContainer: null
+            badgeContainer: '#seekerSsoBadgeSlot'
           }).catch((err) => {
             console.warn('[AquaSeeker SSO] silent init warning:', err);
           });
