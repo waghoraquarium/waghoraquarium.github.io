@@ -1,0 +1,26 @@
+{
+  "name": "Waghor AquaSchedule — ตารางนำชมพิพิธภัณฑ์สัตว์น้ำหว้ากอ",
+  "short_name": "AquaSchedule",
+  "description": "ระบบจัดการตารางนำชมและนัดหมายคณะเข้าชม พิพิธภัณฑ์สัตว์น้ำหว้ากอ",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F6F8FB",
+  "theme_color": "#0B1F3A",
+  "lang": "th",
+  "icons": [
+    {
+      "src": "../WaghorHub/icons/app-schedule.png?v=2",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "../WaghorHub/icons/app-schedule.png?v=2",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

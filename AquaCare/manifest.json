@@ -1,0 +1,26 @@
+{
+  "name": "Waghor AquaCare — บันทึกการดูแลตู้จัดแสดงประจำวัน",
+  "short_name": "AquaCare",
+  "description": "ระบบบันทึกการดูแลตู้จัดแสดงประจำวัน พิพิธภัณฑ์สัตว์น้ำหว้ากอ",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F7F7F8",
+  "theme_color": "#002FA7",
+  "lang": "th",
+  "icons": [
+    {
+      "src": "/WaghorHub/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/WaghorHub/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
