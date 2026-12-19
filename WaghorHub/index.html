@@ -8138,10 +8138,14 @@ button, .app-card, .btn-launch, .btn-small, .btn-mini {
         const u = window.WaghorAuth.getUser();
         if (u && u.staffId) return { user: u, token: (window.WaghorAuth.getToken && window.WaghorAuth.getToken()) || "" };
       }
-      const rawUser = localStorage.getItem("waghor_sso_user") || localStorage.getItem("waghor_auth_user");
-      const token = localStorage.getItem("waghor_sso_token") || localStorage.getItem("waghor_auth_token") || "";
-      if (rawUser) return { user: JSON.parse(rawUser), token: token };
-    } catch (_) {}
+      const rawSess = localStorage.getItem("waghor_sso_session");
+      if (rawSess) {
+        const parsed = JSON.parse(rawSess);
+        const profile = (parsed && parsed.profile && typeof parsed.profile === "object") ? parsed.profile : parsed;
+        const token = String((parsed && (parsed.token || parsed.sessionToken)) || "").trim();
+        if (profile && profile.staffId) return { user: profile, token: token };
+      }
+    } catch (e) { console.error("readAuthSession error:", e); }
     return null;
   }
 

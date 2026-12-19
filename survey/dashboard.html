@@ -2003,7 +2003,7 @@
 
       /* ===== Waghor Central SSO Bootstrap (ADMIN Only) ===== */
       function initAuth() {
-        if (state.isDemoMode || typeof window.WaghorAuth === 'undefined') {
+        if (state.isDemoMode) {
           const pill = document.getElementById('admin-user-pill');
           if (pill) {
             pill.textContent = 'โหมดตัวอย่าง (ADMIN)';
@@ -2013,12 +2013,21 @@
           return;
         }
 
+        if (typeof window.WaghorAuth === 'undefined') {
+          showGate(
+            'ไม่สามารถโหลดระบบยืนยันตัวตนได้',
+            'กรุณารีเฟรชหน้าจอหรือเปิดใหม่อีกครั้งผ่าน WaghorHub',
+            true
+          );
+          return;
+        }
+
         window.WaghorAuth.init({
           authUrl: CENTRAL_AUTH_URL,
           requireLogin: true,
           hubUrl: HUB_URL,
-          onAuthenticated: function (session) {
-            const profile = (session && session.profile) || window.WaghorAuth.getUser() || {};
+          onAuthenticated: function (profileArg) {
+            const profile = (profileArg && profileArg.profile) || (profileArg && profileArg.staffId ? profileArg : null) || window.WaghorAuth.getUser() || {};
             const role = String(profile.role || '').trim().toUpperCase();
             if (role !== 'ADMIN') {
               showGate(
@@ -2028,7 +2037,7 @@
               );
               return;
             }
-            state.sessionToken = (session && session.token) || window.WaghorAuth.getToken() || '';
+            state.sessionToken = window.WaghorAuth.getToken() || (profileArg && profileArg.token) || '';
             state.adminProfile = profile;
             const pill = document.getElementById('admin-user-pill');
             const refreshBtn = document.getElementById('btn-refresh');

@@ -1,16 +1,22 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="th" data-waghor-app="aqualog">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="theme-color" content="#0B1F3A">
+  <link rel="stylesheet" href="../shared/auth/waghor_auth.css?v=20261219">
+  <script src="../shared/auth/waghor_auth.js?v=20261219"></script>
+  <link rel="stylesheet" href="../shared/splash/waghor_splash.css?v=20261219">
+  <script src="../shared/splash/waghor_splash.js?v=20261219"></script>
+  <link rel="stylesheet" href="../shared/ui/waghor_senior_ui.css?v=20261219">
+  <script src="../shared/ui/waghor_senior_ui.js?v=20261219"></script>
   <title>Waghor AquaLab: ระบบบันทึกและวิเคราะห์คุณภาพน้ำ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style id="waghor-tailwind-static">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width:640px){.container{max-width:640px}}@media (min-width:768px){.container{max-width:768px}}@media (min-width:1024px){.container{max-width:1024px}}@media (min-width:1280px){.container{max-width:1280px}}@media (min-width:1536px){.container{max-width:1536px}}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}.visible{visibility:visible}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.bottom-0{bottom:0}.bottom-20{bottom:5rem}.left-0{left:0}.left-4{left:1rem}.right-0{right:0}.right-4{right:1rem}.top-0{top:0}.z-10{z-index:10}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.z-\[70\]{z-index:70}.mx-auto{margin-left:auto;margin-right:auto}.mb-0\.5{margin-bottom:.125rem}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.ml-1{margin-left:.25rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-1{height:.25rem}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-2\.5{height:.625rem}.h-3{height:.75rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-72{height:18rem}.min-h-\[40px\]{min-height:40px}.min-h-\[44px\]{min-height:44px}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-2\.5{width:.625rem}.w-3{width:.75rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-full{width:100%}.min-w-0{min-width:0}.min-w-\[110px\]{min-width:110px}.min-w-\[140px\]{min-width:140px}.min-w-\[200px\]{min-width:200px}.min-w-\[220px\]{min-width:220px}.min-w-\[54px\]{min-width:54px}.min-w-\[72px\]{min-width:72px}.max-w-5xl{max-width:64rem}.max-w-\[75ch\]{max-width:75ch}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.max-w-xs{max-width:20rem}.flex-1{flex:1 1 0%}.flex-shrink{flex-shrink:1}.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.items-baseline{align-items:baseline}.items-stretch{align-items:stretch}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-3\.5{gap:.875rem}.gap-4{gap:1rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-3\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.875rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.875rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem*var(--tw-space-y-reverse))}.divide-x>:not([hidden])~:not([hidden]){--tw-divide-x-reverse:0;border-right-width:calc(1px*var(--tw-divide-x-reverse));border-left-width:calc(1px*(1 - var(--tw-divide-x-reverse)))}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-slate-200>:not([hidden])~:not([hidden]){--tw-divide-opacity:1;border-color:rgb(226 232 240/var(--tw-divide-opacity,1))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-r{border-right-width:1px}.border-t{border-top-width:1px}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77/var(--tw-border-opacity,1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240/var(--tw-border-opacity,1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225/var(--tw-border-opacity,1))}.border-slate-900{--tw-border-opacity:1;border-color:rgb(15 23 42/var(--tw-border-opacity,1))}.border-transparent{border-color:transparent}.border-white\/15{border-color:hsla(0,0%,100%,.15)}.border-white\/20{border-color:hsla(0,0%,100%,.2)}.bg-\[\#059669\]{--tw-bg-opacity:1;background-color:rgb(5 150 105/var(--tw-bg-opacity,1))}.bg-\[\#071529\]{--tw-bg-opacity:1;background-color:rgb(7 21 41/var(--tw-bg-opacity,1))}.bg-\[\#0B1F3A\]{--tw-bg-opacity:1;background-color:rgb(11 31 58/var(--tw-bg-opacity,1))}.bg-\[\#123663\]{--tw-bg-opacity:1;background-color:rgb(18 54 99/var(--tw-bg-opacity,1))}.bg-\[\#1D4ED8\]{--tw-bg-opacity:1;background-color:rgb(29 78 216/var(--tw-bg-opacity,1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199/var(--tw-bg-opacity,1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235/var(--tw-bg-opacity,1))}.bg-amber-50\/80{background-color:rgba(255,251,235,.8)}.bg-amber-700{--tw-bg-opacity:1;background-color:rgb(180 83 9/var(--tw-bg-opacity,1))}.bg-amber-800{--tw-bg-opacity:1;background-color:rgb(146 64 14/var(--tw-bg-opacity,1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255/var(--tw-bg-opacity,1))}.bg-blue-50\/60{background-color:rgba(239,246,255,.6)}.bg-cyan-400{--tw-bg-opacity:1;background-color:rgb(34 211 238/var(--tw-bg-opacity,1))}.bg-rose-700{--tw-bg-opacity:1;background-color:rgb(190 18 60/var(--tw-bg-opacity,1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.bg-slate-900\/50{background-color:rgba(15,23,42,.5)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/20{background-color:hsla(0,0%,100%,.2)}.bg-white\/95{background-color:hsla(0,0%,100%,.95)}.p-1\.5{padding:.375rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-24{padding-bottom:6rem}.pb-3{padding-bottom:.75rem}.pb-4{padding-bottom:1rem}.pb-8{padding-bottom:2rem}.pl-3\.5{padding-left:.875rem}.pr-3{padding-right:.75rem}.pt-2{padding-top:.5rem}.pt-2\.5{padding-top:.625rem}.pt-3{padding-top:.75rem}.pt-4{padding-top:1rem}.pt-6{padding-top:1.5rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[13px\]{font-size:13px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9/var(--tw-text-opacity,1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14/var(--tw-text-opacity,1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15/var(--tw-text-opacity,1))}.text-amber-900\/90{color:rgba(120,53,15,.9)}.text-amber-950{--tw-text-opacity:1;color:rgb(69 26 3/var(--tw-text-opacity,1))}.text-blue-700{--tw-text-opacity:1;color:rgb(29 78 216/var(--tw-text-opacity,1))}.text-blue-800{--tw-text-opacity:1;color:rgb(30 64 175/var(--tw-text-opacity,1))}.text-blue-900{--tw-text-opacity:1;color:rgb(30 58 138/var(--tw-text-opacity,1))}.text-cyan-200{--tw-text-opacity:1;color:rgb(165 243 252/var(--tw-text-opacity,1))}.text-cyan-300{--tw-text-opacity:1;color:rgb(103 232 249/var(--tw-text-opacity,1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183/var(--tw-text-opacity,1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87/var(--tw-text-opacity,1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60/var(--tw-text-opacity,1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240/var(--tw-text-opacity,1))}.text-slate-200\/90{color:rgba(226,232,240,.9)}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color)}.outline-none{outline:2px solid transparent;outline-offset:2px}.outline{outline-style:solid}.blur{--tw-blur:blur(8px)}.blur,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur{--tw-backdrop-blur:blur(8px)}.backdrop-blur,.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.hover\:bg-\[\#047857\]:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87/var(--tw-bg-opacity,1))}.hover\:bg-\[\#123663\]:hover{--tw-bg-opacity:1;background-color:rgb(18 54 99/var(--tw-bg-opacity,1))}.hover\:bg-amber-800:hover{--tw-bg-opacity:1;background-color:rgb(146 64 14/var(--tw-bg-opacity,1))}.hover\:bg-blue-100:hover{--tw-bg-opacity:1;background-color:rgb(219 234 254/var(--tw-bg-opacity,1))}.hover\:bg-blue-50:hover{--tw-bg-opacity:1;background-color:rgb(239 246 255/var(--tw-bg-opacity,1))}.hover\:bg-rose-50:hover{--tw-bg-opacity:1;background-color:rgb(255 241 242/var(--tw-bg-opacity,1))}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.hover\:bg-white\/30:hover{background-color:hsla(0,0%,100%,.3)}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.focus\:ring-cyan-400:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(34 211 238/var(--tw-ring-opacity,1))}@media (min-width:640px){.sm\:inline{display:inline}.sm\:hidden{display:none}.sm\:w-auto{width:auto}.sm\:flex-initial{flex:0 1 auto}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-end{align-items:flex-end}.sm\:items-center{align-items:center}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:px-5{padding-left:1.25rem;padding-right:1.25rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}}@media (min-width:768px){.md\:bottom-6{bottom:1.5rem}.md\:left-auto{left:auto}.md\:right-6{right:1.5rem}.md\:block{display:block}.md\:hidden{display:none}.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:items-end{align-items:flex-end}.md\:pb-12{padding-bottom:3rem}}@media (min-width:1024px){.lg\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.lg\:divide-x>:not([hidden])~:not([hidden]){--tw-divide-x-reverse:0;border-right-width:calc(1px*var(--tw-divide-x-reverse));border-left-width:calc(1px*(1 - var(--tw-divide-x-reverse)))}.lg\:divide-y-0>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(0px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(0px*var(--tw-divide-y-reverse))}}</style>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -330,6 +336,166 @@
       th, td { padding: 4px 6px !important; }
     }
     .print-only { display: none; }
+
+    /* === Waghor Senior UI & AquaLog-Style Recording UX === */
+    .al-point-card {
+      background: var(--wsu-surface, #FFFFFF);
+      border: 2px solid var(--wsu-border, #CBD5E1);
+      border-top-width: 4px;
+      border-radius: 1rem;
+      padding: 1rem;
+      transition: border-color 180ms var(--ease-out-expo), box-shadow 180ms var(--ease-out-expo);
+    }
+    .al-point-card:focus-within {
+      box-shadow: 0 0 0 3px rgba(3, 105, 161, 0.16);
+    }
+    .al-point-card.is-warn {
+      border-color: #D97706 !important;
+      background: #FFFBEB;
+    }
+    .al-point-card.is-ok {
+      border-color: #059669;
+    }
+    .al-prev-hint {
+      font-size: 13px;
+      color: var(--wsu-muted, #475569);
+      margin-top: 0.25rem;
+    }
+    .al-quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+    .al-chip-btn {
+      min-height: 40px;
+      padding: 0.35rem 0.85rem;
+      border-radius: 9999px;
+      border: 1px solid var(--wsu-border, #CBD5E1);
+      background: var(--wsu-surface-alt, #F1F5F9);
+      color: var(--wsu-text-secondary, #334155);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 120ms ease, background 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+    .al-chip-btn:hover {
+      border-color: var(--wsu-accent, #0369A1);
+      color: var(--wsu-accent, #0369A1);
+    }
+    .al-chip-btn:active {
+      transform: scale(0.96);
+    }
+    .al-chip-btn.is-active {
+      background: var(--wsu-accent-soft, #E0F2FE);
+      border-color: var(--wsu-accent, #0369A1);
+      color: var(--wsu-accent, #0369A1);
+    }
+
+    /* Sticky Action Bar (AquaLog Style) */
+    #recordStickyBar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 64px;
+      z-index: 35;
+      background: var(--wsu-surface-glass, rgba(255, 255, 255, 0.96));
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--wsu-border, #CBD5E1);
+      box-shadow: var(--wsu-dock-shadow, 0 8px 28px rgba(15, 23, 42, 0.16));
+      padding: 0.65rem 0.9rem;
+    }
+    @media (min-width: 768px) {
+      #recordStickyBar {
+        bottom: 16px;
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+        width: min(920px, calc(100vw - 32px));
+        border: 1px solid var(--wsu-border, #CBD5E1);
+        border-radius: 1rem;
+        padding: 0.7rem 1rem;
+      }
+    }
+    .wsu-header-strip {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: nowrap;
+    }
+    .wsu-theme-btn {
+      min-height: 40px;
+      min-width: 40px;
+      padding: 0 0.65rem;
+      border-radius: 0.75rem;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      cursor: pointer;
+    }
+    .wsu-theme-btn:hover { background: rgba(255, 255, 255, 0.2); }
+
+    /* Dark Mode compatibility for AquaLab surfaces */
+    html[data-theme="dark"] body {
+      background-color: var(--wsu-bg, #181818);
+      color: var(--wsu-text, #F1F5F9);
+    }
+    html[data-theme="dark"] .surface-card,
+    html[data-theme="dark"] nav.sticky,
+    html[data-theme="dark"] nav.fixed {
+      background-color: var(--wsu-surface, #1F1F1F) !important;
+      border-color: var(--wsu-border, #2B4560) !important;
+      color: var(--wsu-text, #F1F5F9);
+    }
+    html[data-theme="dark"] .field-input {
+      background-color: #16202C;
+      border-color: #334E68;
+      color: #F1F5F9;
+    }
+    html[data-theme="dark"] .al-point-card.is-warn {
+      background: rgba(180, 83, 9, 0.18);
+      border-color: #F59E0B !important;
+    }
+    html[data-theme="dark"] .text-slate-900,
+    html[data-theme="dark"] .text-slate-800 {
+      color: #F1F5F9 !important;
+    }
+    html[data-theme="dark"] .text-slate-700,
+    html[data-theme="dark"] .text-slate-600 {
+      color: #CBD5E1 !important;
+    }
+    html[data-theme="dark"] .bg-slate-50,
+    html[data-theme="dark"] .bg-slate-50\/70,
+    html[data-theme="dark"] .bg-slate-100 {
+      background-color: #252E3A !important;
+    }
+    html[data-theme="dark"] .border-slate-200,
+    html[data-theme="dark"] .border-slate-300 {
+      border-color: #2B4560 !important;
+    }
+    html[data-theme="dark"] #tab-record .al-chip-btn {
+      background: #252E3A;
+      border-color: #334E68;
+      color: #E2E8F0;
+    }
+    html[data-theme="dark"] #tab-record .al-chip-btn.is-active {
+      background: #0C2D48;
+      border-color: #38BDF8;
+      color: #E0F2FE;
+    }
+    body.on-record-tab {
+      padding-bottom: 152px !important;
+    }
+    @media (min-width: 768px) {
+      body.on-record-tab { padding-bottom: 108px !important; }
+    }
   </style>
 <style id="waghor-no-zoom-css">*,*::before,*::after{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y;}html,body{touch-action:pan-x pan-y!important;-ms-touch-action:pan-x pan-y!important;}@supports (-webkit-touch-callout:none){input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:max(16px,1em)!important;}}</style><script id="waghor-no-zoom-js">(function(){var o={passive:false,capture:true};var p=function(e){if(e.cancelable!==false)e.preventDefault();};var t=function(e){if((e.touches&&e.touches.length>1)||(typeof e.scale==="number"&&e.scale!==1)){if(e.cancelable!==false)e.preventDefault();}};["gesturestart","gesturechange","gestureend"].forEach(function(ev){document.addEventListener(ev,p,o);window.addEventListener(ev,p,o);});document.addEventListener("touchstart",t,o);document.addEventListener("touchmove",t,o);})();</script>
 </head>
@@ -403,7 +569,15 @@
           <select id="selectMonth" class="flex-1 max-w-xs bg-white text-slate-900 rounded-xl px-3.5 py-2 font-semibold text-sm border border-transparent focus:ring-2 focus:ring-cyan-400 outline-none min-h-[44px]">
           </select>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2 flex-wrap">
+          <div class="wsu-header-strip">
+            <div id="wsu-font-controls"></div>
+            <button type="button" id="btn-theme-toggle" data-wsu-theme-toggle class="wsu-theme-btn" aria-pressed="false" title="สลับเป็นโหมดมืด">
+              <i id="theme-icon-sun" data-lucide="sun" class="w-4 h-4 hidden"></i>
+              <i id="theme-icon-moon" data-lucide="moon" class="w-4 h-4"></i>
+              <span class="wsu-theme-lbl hidden sm:inline">มืด</span>
+            </button>
+          </div>
           <button id="btnExportExcelTop" type="button" class="btn-interactive px-4 rounded-xl bg-[#059669] hover:bg-[#047857] text-white text-sm font-semibold flex items-center gap-2">
             <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
             <span>ส่งออก Excel</span>
@@ -536,6 +710,18 @@
 
           <div id="regularPointsInputs" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
 
+          <div class="pt-2 space-y-1.5">
+            <label for="regNote" class="block text-sm font-semibold text-slate-700">หมายเหตุรอบตรวจ (ถ้ามี)</label>
+            <input id="regNote" type="text" placeholder="แตะชิปด้านล่างหรือพิมพ์เหตุการณ์สั้นๆ เช่น ฝนตกต่อเนื่อง" class="field-input w-full px-3.5 py-2.5 min-h-[44px]">
+            <div class="al-quick-chips" data-target="regNote" aria-label="ตัวเลือกหมายเหตุที่ใช้บ่อย">
+              <button type="button" class="al-chip-btn" data-chip="ฝนตกต่อเนื่อง">ฝนตกต่อเนื่อง</button>
+              <button type="button" class="al-chip-btn" data-chip="แพลงก์ตอนบลูม">แพลงก์ตอนบลูม</button>
+              <button type="button" class="al-chip-btn" data-chip="งดสูบน้ำทะเลชั่วคราว">งดสูบน้ำทะเลชั่วคราว</button>
+              <button type="button" class="al-chip-btn" data-chip="สูบน้ำดิบเข้าบ่อปกติ">สูบน้ำดิบเข้าบ่อปกติ</button>
+              <button type="button" class="al-chip-btn" data-chip="น้ำใสปกติ">น้ำใสปกติ</button>
+            </div>
+          </div>
+
           <div class="pt-3 border-t border-slate-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-3">
             <button id="btnResetRegular" type="button" class="btn-interactive px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50">
               ล้างค่าฟอร์ม
@@ -579,6 +765,12 @@
           <div>
             <label for="spNote" class="block text-sm font-semibold text-slate-700 mb-1.5">เหตุการณ์ / มาตรการที่ดำเนินการ *</label>
             <textarea id="spNote" rows="3" required aria-describedby="spNoteErr" placeholder="เช่น สุ่มตรวจเพิ่มเติมเนื่องจากแพลงก์ตอนบลูม งดสูบน้ำทะเลชั่วคราว" class="field-input w-full px-3.5 py-2.5"></textarea>
+            <div class="al-quick-chips" data-target="spNote" aria-label="ตัวเลือกเหตุการณ์ที่ใช้บ่อย">
+              <button type="button" class="al-chip-btn" data-chip="แพลงก์ตอนบลูม">แพลงก์ตอนบลูม</button>
+              <button type="button" class="al-chip-btn" data-chip="ฝนตกต่อเนื่อง">ฝนตกต่อเนื่อง</button>
+              <button type="button" class="al-chip-btn" data-chip="งดสูบน้ำทะเลชั่วคราว">งดสูบน้ำทะเลชั่วคราว</button>
+              <button type="button" class="al-chip-btn" data-chip="ตรวจซ้ำก่อนสูบน้ำเข้าบ่อ">ตรวจซ้ำก่อนสูบน้ำเข้าบ่อ</button>
+            </div>
             <p id="spNoteErr" class="hidden text-sm text-rose-700 mt-1"></p>
           </div>
 
@@ -701,6 +893,20 @@
       <p>พัฒนาโดย นราธิป ลีธีระ (นักวิชาการศึกษา) งานส่งเสริมวิชาการ และพัฒนาสื่อ กลุ่มพิพิธภัณฑ์สัตว์น้ำ</p>
     </footer>
   </main>
+
+  <!-- AquaLog-Style Sticky Recording Action Bar -->
+  <div id="recordStickyBar" class="hidden no-print" role="region" aria-label="สรุปและปุ่มบันทึกผลด่วน">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <div id="stickySummaryTitle" class="text-sm font-bold text-slate-900 truncate">กรอกแล้ว 0/4 จุด</div>
+        <div id="stickySummarySub" class="text-xs text-slate-600 truncate">ระบบประเมินเกณฑ์ pH และความเค็มอัตโนมัติ</div>
+      </div>
+      <button id="btnStickySubmit" type="button" class="btn-interactive shrink-0 px-4 sm:px-5 py-2.5 min-h-[44px] rounded-xl bg-[#0B1F3A] hover:bg-[#123663] text-white font-semibold text-sm flex items-center gap-2">
+        <i data-lucide="save" class="w-4 h-4"></i>
+        <span id="stickySubmitLabel">บันทึกผล 4 จุด</span>
+      </button>
+    </div>
+  </div>
 
   <!-- Mobile Bottom Navigation Bar -->
   <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur border-t border-slate-200 px-3 py-2 z-40 no-print" aria-label="เมนูหลักมือถือ" style="padding-bottom: max(0.5rem, env(safe-area-inset-bottom));">
@@ -831,10 +1037,10 @@
       undoTimer: null,
       undoSnapshot: null,
       user: {
-        staffId: 'STF002',
-        fullName: 'เจ้าหน้าที่งานคุณภาพน้ำ (โหมดตัวอย่าง)',
-        role: 'ADMIN',
-        canWrite: true,
+        staffId: '',
+        fullName: 'ยังไม่ได้เข้าสู่ระบบ',
+        role: 'GUEST',
+        canWrite: false,
         token: ''
       },
       charts: { ph: null, sal: null }
@@ -948,16 +1154,22 @@
       if (raw) {
         try {
           const sess = JSON.parse(raw);
-          if (sess && sess.staffId) {
-            const role = String(sess.role || 'STAFF').toUpperCase();
+          const profile = (sess && sess.profile && typeof sess.profile === 'object') ? sess.profile : sess;
+          const staffId = String((profile && profile.staffId) || '').trim();
+          const token = String((sess && (sess.token || sess.sessionToken)) || (profile && (profile.token || profile.sessionToken)) || '').trim();
+          if (staffId && token) {
+            const role = String((profile && profile.role) || 'STAFF').toUpperCase();
             const isAdmin = role === 'ADMIN';
-            const canWrite = isAdmin || Boolean(sess.permAquaLab) || ['STF002','STF009','STF004','STF005'].includes(sess.staffId);
+            const perms = (profile && profile.permissions && typeof profile.permissions === 'object') ? profile.permissions : {};
+            const permLab = perms.Perm_AquaLab !== undefined ? perms.Perm_AquaLab : (profile && profile.permAquaLab);
+            const permLabStr = String(permLab === null || permLab === undefined ? '' : permLab).trim().toUpperCase();
+            const canWrite = isAdmin || permLabStr === 'EDIT' || ['STF002', 'STF009', 'STF012', 'STF003'].includes(staffId);
             state.user = {
-              staffId: sess.staffId,
-              fullName: sess.fullName || sess.staffId,
+              staffId: staffId,
+              fullName: String((profile && profile.fullName) || staffId),
               role: role,
               canWrite: canWrite,
-              token: sess.sessionToken || sess.token || ''
+              token: token
             };
           }
         } catch (e) { console.error('SSO parse error:', e); }
@@ -967,10 +1179,18 @@
 
     function updateUserUi() {
       const u = state.user;
-      document.getElementById('userBadgeText').textContent = u.canWrite ? (u.fullName.split(' ')[0] + ' (บันทึกได้)') : (u.fullName.split(' ')[0] + ' (ดูอย่างเดียว)');
-      document.getElementById('userBadgeShort').textContent = u.canWrite ? (u.role === 'ADMIN' ? 'ADMIN' : 'EDITOR') : 'VIEW';
-      document.getElementById('settingsUserInfo').textContent =
-        u.fullName + ' (' + u.staffId + ') สิทธิ์: ' + (u.canWrite ? 'บันทึกและแก้ไขได้' : 'ดูข้อมูลอย่างเดียว');
+      const isLoggedIn = Boolean(u.staffId && u.token);
+      const firstName = (u.fullName || 'ผู้ใช้งาน').split(' ')[0];
+      if (!isLoggedIn) {
+        document.getElementById('userBadgeText').textContent = 'กรุณาเข้าสู่ระบบผ่าน Hub';
+        document.getElementById('userBadgeShort').textContent = 'LOGIN';
+        document.getElementById('settingsUserInfo').textContent = 'ยังไม่ได้เข้าสู่ระบบ (กรุณาเปิดผ่าน WaghorHub)';
+      } else {
+        document.getElementById('userBadgeText').textContent = u.canWrite ? (firstName + ' (บันทึกได้)') : (firstName + ' (ดูอย่างเดียว)');
+        document.getElementById('userBadgeShort').textContent = u.canWrite ? (u.role === 'ADMIN' ? 'ADMIN' : 'EDITOR') : 'VIEW';
+        document.getElementById('settingsUserInfo').textContent =
+          u.fullName + ' (' + u.staffId + ') สิทธิ์: ' + (u.canWrite ? 'บันทึกและแก้ไขได้' : 'ดูข้อมูลอย่างเดียว');
+      }
 
       document.getElementById('readOnlyBanner').classList.toggle('hidden', u.canWrite);
       document.getElementById('recordFormWrapper').classList.toggle('hidden', !u.canWrite);
@@ -1469,29 +1689,39 @@
 
     function buildRecordFormInputs() {
       const container = document.getElementById('regularPointsInputs');
-      container.innerHTML = state.points.map(pt => `
-        <div class="rounded-xl border border-slate-200 p-4 bg-slate-50/70 space-y-3">
+      const latestByPoint = {};
+      state.logs.slice().sort((a, b) => String(a.sample_date).localeCompare(String(b.sample_date))).forEach(l => {
+        latestByPoint[l.point_id] = l;
+      });
+      container.innerHTML = state.points.map(pt => {
+        const prev = latestByPoint[pt.point_id];
+        const prevPhTxt = prev ? ('รอบก่อน: ' + Number(prev.ph_value).toFixed(2) + ' (' + formatThaiDateShort(prev.sample_date) + ')') : 'ยังไม่มีค่ารอบก่อน';
+        const prevSalTxt = prev ? ('รอบก่อน: ' + prev.salinity_ppt + ' ppt') : 'ยังไม่มีค่ารอบก่อน';
+        return `
+        <div id="pointCard_${pt.point_id}" class="al-point-card space-y-3" style="border-top-color:${pt.color}">
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-2">
-              <span class="w-2.5 h-2.5 rounded-full" style="background:${pt.color}"></span>
+              <span class="w-3 h-3 rounded-full shrink-0" style="background:${pt.color}"></span>
               <span class="font-bold text-slate-900 text-base">${escapeHtml(pt.point_name)}</span>
             </div>
             <span id="liveBadge_${pt.point_id}" class="text-sm font-semibold text-slate-600">รอระบุค่า</span>
           </div>
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label for="inPh_${pt.point_id}" class="block text-sm font-medium text-slate-700 mb-1">pH (7.5 ถึง 8.9)</label>
-              <input id="inPh_${pt.point_id}" data-pid="${pt.point_id}" data-field="ph" type="number" step="0.01" min="0" max="14" placeholder="8.50" required aria-describedby="errPh_${pt.point_id}" class="live-eval field-input w-full px-3 py-2 min-h-[44px] num-tabular">
+              <label for="inPh_${pt.point_id}" class="block text-sm font-semibold text-slate-700 mb-1">pH (${pt.ph_min}–${pt.ph_max})</label>
+              <input id="inPh_${pt.point_id}" data-pid="${pt.point_id}" data-field="ph" type="number" step="0.01" min="0" max="14" placeholder="${prev ? Number(prev.ph_value).toFixed(2) : '8.50'}" required aria-describedby="errPh_${pt.point_id}" class="live-eval field-input w-full px-3 py-2 min-h-[44px] num-tabular">
+              <p class="al-prev-hint">${escapeHtml(prevPhTxt)}</p>
               <p id="errPh_${pt.point_id}" class="hidden text-xs text-rose-700 mt-1"></p>
             </div>
             <div>
-              <label for="inSal_${pt.point_id}" class="block text-sm font-medium text-slate-700 mb-1">ความเค็ม (29 ถึง 35)</label>
-              <input id="inSal_${pt.point_id}" data-pid="${pt.point_id}" data-field="sal" type="number" step="0.1" min="0" max="60" placeholder="30" required aria-describedby="errSal_${pt.point_id}" class="live-eval field-input w-full px-3 py-2 min-h-[44px] num-tabular">
+              <label for="inSal_${pt.point_id}" class="block text-sm font-semibold text-slate-700 mb-1">ความเค็ม (${pt.salinity_min}–${pt.salinity_max})</label>
+              <input id="inSal_${pt.point_id}" data-pid="${pt.point_id}" data-field="sal" type="number" step="0.1" min="0" max="60" placeholder="${prev ? prev.salinity_ppt : '30'}" required aria-describedby="errSal_${pt.point_id}" class="live-eval field-input w-full px-3 py-2 min-h-[44px] num-tabular">
+              <p class="al-prev-hint">${escapeHtml(prevSalTxt)}</p>
               <p id="errSal_${pt.point_id}" class="hidden text-xs text-rose-700 mt-1"></p>
             </div>
           </div>
-        </div>
-      `).join('');
+        </div>`;
+      }).join('');
 
       ['spPoint', 'editPoint', 'filterPointLogs'].forEach(selId => {
         const sel = document.getElementById(selId);
@@ -1528,9 +1758,12 @@
           const phVal = parseFloat(document.getElementById('inPh_' + pid).value);
           const salVal = parseFloat(document.getElementById('inSal_' + pid).value);
           const badge = document.getElementById('liveBadge_' + pid);
+          const cardEl = document.getElementById('pointCard_' + pid);
           if (isNaN(phVal) && isNaN(salVal)) {
             badge.textContent = 'รอระบุค่า';
             badge.className = 'text-sm font-semibold text-slate-600';
+            if (cardEl) { cardEl.classList.remove('is-ok', 'is-warn'); }
+            updateStickyBar();
             return;
           }
           const phOk = isNaN(phVal) || (phVal >= pt.ph_min && phVal <= pt.ph_max);
@@ -1538,10 +1771,13 @@
           if (phOk && salOk) {
             badge.textContent = 'ปกติ';
             badge.className = 'text-sm font-semibold text-emerald-700';
+            if (cardEl) { cardEl.classList.add('is-ok'); cardEl.classList.remove('is-warn'); }
           } else {
             badge.textContent = !phOk && !salOk ? 'pH และความเค็มนอกเกณฑ์' : (!phOk ? 'pH นอกเกณฑ์' : 'ความเค็มนอกเกณฑ์');
             badge.className = 'text-sm font-semibold text-amber-800';
+            if (cardEl) { cardEl.classList.add('is-warn'); cardEl.classList.remove('is-ok'); }
           }
+          updateStickyBar();
         });
       });
 
@@ -1566,6 +1802,71 @@
           document.getElementById('spNoteErr').classList.add('hidden');
         }
       });
+    }
+
+    function updateStickyBar() {
+      const bar = document.getElementById('recordStickyBar');
+      const titleEl = document.getElementById('stickySummaryTitle');
+      const subEl = document.getElementById('stickySummarySub');
+      const lblEl = document.getElementById('stickySubmitLabel');
+      const btn = document.getElementById('btnStickySubmit');
+      if (!bar || !titleEl || !subEl || !lblEl || !btn) return;
+      const showBar = state.activeTab === 'record' && state.user.canWrite;
+      bar.classList.toggle('hidden', !showBar);
+      document.body.classList.toggle('on-record-tab', showBar);
+      if (!showBar) return;
+
+      if (state.recordMode === 'special') {
+        const pid = (document.getElementById('spPoint') && document.getElementById('spPoint').value) || 'P1';
+        const pt = getPointMeta(pid);
+        titleEl.textContent = 'สุ่มตรวจพิเศษ: ' + pt.point_name;
+        subEl.textContent = 'กรอก pH, ความเค็ม และเหตุการณ์ที่พบ';
+        lblEl.textContent = 'บันทึกตรวจพิเศษ';
+        btn.className = 'btn-interactive shrink-0 px-4 sm:px-5 py-2.5 min-h-[44px] rounded-xl bg-amber-700 hover:bg-amber-800 text-white font-semibold text-sm flex items-center gap-2';
+        return;
+      }
+
+      let filled = 0;
+      let phWarn = 0;
+      let salWarn = 0;
+      state.points.forEach(pt => {
+        const phEl = document.getElementById('inPh_' + pt.point_id);
+        const salEl = document.getElementById('inSal_' + pt.point_id);
+        const phV = phEl ? parseFloat(phEl.value) : NaN;
+        const salV = salEl ? parseFloat(salEl.value) : NaN;
+        if (!isNaN(phV) && !isNaN(salV)) filled++;
+        if (!isNaN(phV) && (phV < pt.ph_min || phV > pt.ph_max)) phWarn++;
+        if (!isNaN(salV) && (salV < pt.salinity_min || salV > pt.salinity_max)) salWarn++;
+      });
+      titleEl.textContent = 'กรอกแล้ว ' + filled + '/' + state.points.length + ' จุดตรวจ';
+      if (filled === 0) {
+        subEl.textContent = 'เทียบค่ารอบก่อนใต้ช่องกรอกได้ทันที';
+      } else {
+        const phTxt = phWarn === 0 ? 'pH ปกติ' : ('pH เฝ้าระวัง ' + phWarn);
+        const salTxt = salWarn === 0 ? 'ความเค็มปกติ' : ('ความเค็มเฝ้าระวัง ' + salWarn);
+        subEl.textContent = phTxt + ' • ' + salTxt;
+      }
+      lblEl.textContent = 'บันทึกผล 4 จุด';
+      btn.className = 'btn-interactive shrink-0 px-4 sm:px-5 py-2.5 min-h-[44px] rounded-xl bg-[#0B1F3A] hover:bg-[#123663] text-white font-semibold text-sm flex items-center gap-2';
+    }
+
+    function applySsoProfile(profile, token) {
+      const staffId = String((profile && profile.staffId) || '').trim();
+      const role = String((profile && profile.role) || 'STAFF').toUpperCase();
+      const isAdmin = role === 'ADMIN';
+      const perms = (profile && profile.permissions && typeof profile.permissions === 'object') ? profile.permissions : {};
+      const permLab = perms.Perm_AquaLab !== undefined ? perms.Perm_AquaLab : (profile && profile.permAquaLab);
+      const permLabStr = String(permLab === null || permLab === undefined ? '' : permLab).trim().toUpperCase();
+      const canWrite = isAdmin || permLabStr === 'EDIT' || ['STF002', 'STF009', 'STF012', 'STF003'].includes(staffId);
+      state.user = {
+        staffId: staffId,
+        fullName: String((profile && profile.fullName) || staffId),
+        role: role,
+        canWrite: canWrite,
+        token: String(token || '').trim()
+      };
+      updateUserUi();
+      updateStickyBar();
     }
 
     function renderAll() {
@@ -1658,6 +1959,7 @@
       });
       if (tabName === 'dashboard') renderDashboard();
       if (tabName === 'report') renderReportTab();
+      updateStickyBar();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -1771,6 +2073,7 @@
         btnSp.setAttribute('aria-selected', 'false');
         btnReg.className = 'btn-interactive flex-1 sm:flex-initial rounded-xl py-2 px-4 text-sm font-semibold bg-[#0B1F3A] text-white flex items-center justify-center gap-2';
         btnSp.className = 'btn-interactive flex-1 sm:flex-initial rounded-xl py-2 px-4 text-sm font-semibold text-slate-600 hover:bg-slate-100 flex items-center justify-center gap-2';
+        updateStickyBar();
       });
       btnSp.addEventListener('click', () => {
         state.recordMode = 'special';
@@ -1780,6 +2083,7 @@
         btnReg.setAttribute('aria-selected', 'false');
         btnSp.className = 'btn-interactive flex-1 sm:flex-initial rounded-xl py-2 px-4 text-sm font-semibold bg-amber-700 text-white flex items-center justify-center gap-2';
         btnReg.className = 'btn-interactive flex-1 sm:flex-initial rounded-xl py-2 px-4 text-sm font-semibold text-slate-600 hover:bg-slate-100 flex items-center justify-center gap-2';
+        updateStickyBar();
       });
 
       // Date BE Previews
@@ -1801,7 +2105,11 @@
         state.points.forEach(pt => {
           const b = document.getElementById('liveBadge_' + pt.point_id);
           if (b) { b.textContent = 'รอระบุค่า'; b.className = 'text-sm font-semibold text-slate-600'; }
+          const c = document.getElementById('pointCard_' + pt.point_id);
+          if (c) c.classList.remove('is-ok', 'is-warn');
         });
+        document.querySelectorAll('.al-chip-btn.is-active').forEach(ch => ch.classList.remove('is-active'));
+        updateStickyBar();
       });
 
       // Submit Regular Round (with Inline Validation + Pattern 2 Loading Button)
@@ -1841,7 +2149,7 @@
               salinity_ppt: sal,
               ph_status: evalStatus(ph, pt.ph_min, pt.ph_max),
               salinity_status: evalStatus(sal, pt.salinity_min, pt.salinity_max),
-              event_note: '',
+              event_note: (document.getElementById('regNote') && document.getElementById('regNote').value.trim()) || '',
               recorded_by_id: state.user.staffId,
               recorded_by_name: state.user.fullName,
               updated_at: new Date().toISOString()
@@ -2006,8 +2314,7 @@
           persistLocalData();
           renderAll();
 
-          state.undoTimer = setTimeout(async () => {
-            state.undoTimer = null;
+          const commitDelete = async () => {
             if (state.apiUrl) {
               try {
                 await callBackendApi('deleteLog', { log_id: id });
@@ -2019,22 +2326,29 @@
                 showToast('ลบข้อมูลบน Google Sheets ไม่สำเร็จ คืนค่ารายการแล้ว', 'error');
               }
             }
-          }, 5000);
-
-          showToast(
-            'ลบรายการ ' + formatThaiDateShort(deletedRec.sample_date) + ' (' + deletedRec.point_name + ') แล้ว',
-            'info',
-            () => {
-              if (state.undoTimer) {
-                clearTimeout(state.undoTimer);
-                state.undoTimer = null;
-              }
-              state.logs.push(deletedRec);
-              persistLocalData();
-              renderAll();
-              showToast('คืนค่ารายการเรียบร้อยแล้ว', 'success');
-            }
-          );
+          };
+          const undoDelete = () => {
+            state.logs.push(deletedRec);
+            persistLocalData();
+            renderAll();
+            showToast('คืนค่ารายการเรียบร้อยแล้ว', 'success');
+          };
+          const delMsg = 'ลบรายการ ' + formatThaiDateShort(deletedRec.sample_date) + ' (' + deletedRec.point_name + ') แล้ว';
+          if (window.WaghorSeniorUI && typeof window.WaghorSeniorUI.showUndoToast === 'function') {
+            window.WaghorSeniorUI.showUndoToast({
+              message: delMsg,
+              undoLabel: 'ยกเลิกการลบ',
+              durationMs: 5000,
+              onUndo: undoDelete,
+              onCommit: commitDelete
+            });
+          } else {
+            state.undoTimer = setTimeout(() => { state.undoTimer = null; commitDelete(); }, 5000);
+            showToast(delMsg, 'info', () => {
+              if (state.undoTimer) { clearTimeout(state.undoTimer); state.undoTimer = null; }
+              undoDelete();
+            });
+          }
         }
       });
 
@@ -2121,6 +2435,44 @@
         showToast('รีเซ็ตข้อมูลย้อนหลัง ต.ค. ถึง พ.ย. 69 เรียบร้อยแล้ว', 'success');
       });
 
+      // Quick-Note Chips (AquaLog Style)
+      document.querySelectorAll('.al-quick-chips').forEach(group => {
+        const targetId = group.dataset.target;
+        const targetEl = document.getElementById(targetId);
+        if (!targetEl) return;
+        group.querySelectorAll('.al-chip-btn').forEach(chip => {
+          chip.addEventListener('click', () => {
+            const phrase = chip.dataset.chip || '';
+            if (!phrase) return;
+            const current = targetEl.value.trim();
+            const parts = current ? current.split(/\s*•\s*/).filter(Boolean) : [];
+            const idx = parts.indexOf(phrase);
+            if (idx >= 0) {
+              parts.splice(idx, 1);
+              chip.classList.remove('is-active');
+            } else {
+              parts.push(phrase);
+              chip.classList.add('is-active');
+            }
+            targetEl.value = parts.join(' • ');
+            targetEl.dispatchEvent(new Event('input', { bubbles: true }));
+          });
+        });
+      });
+
+      const spPointSel = document.getElementById('spPoint');
+      if (spPointSel) spPointSel.addEventListener('change', updateStickyBar);
+
+      const stickyBtn = document.getElementById('btnStickySubmit');
+      if (stickyBtn) {
+        stickyBtn.addEventListener('click', () => {
+          const targetBtn = state.recordMode === 'special'
+            ? document.getElementById('btnSubmitSpecial')
+            : document.getElementById('btnSubmitRegular');
+          if (targetBtn) targetBtn.click();
+        });
+      }
+
       // ESC key closes open modals
       window.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
@@ -2142,12 +2494,36 @@
 
     /* ===================== BOOTSTRAP ===================== */
     window.addEventListener('DOMContentLoaded', () => {
-      initSsoSession();
+      if (window.WaghorSeniorUI && typeof window.WaghorSeniorUI.init === 'function') {
+        window.WaghorSeniorUI.init({ app: 'aqualog' });
+      }
       loadLocalData();
       buildRecordFormInputs();
       setupEventListeners();
+      initSsoSession();
       renderAll();
-      if (state.apiUrl) syncFromCloud(true);
+      if (window.WaghorAuth && typeof window.WaghorAuth.init === 'function') {
+        window.WaghorAuth.init({
+          authUrl: 'https://script.google.com/macros/s/AKfycbwd1QzNACiolz6p1VJc_4_TYtrsXojE5TjwmqTf5ju6eKAUrJ-LBO4uaYgx81K9Ow/exec',
+          appKey: 'Perm_AquaLab',
+          requireLogin: true,
+          hubUrl: '../WaghorHub/index.html',
+          onAuthenticated: function (profileArg) {
+            const profile = (profileArg && profileArg.profile) || (profileArg && profileArg.staffId ? profileArg : null) || window.WaghorAuth.getUser();
+            const token = window.WaghorAuth.getToken() || (profileArg && profileArg.token) || '';
+            if (profile && profile.staffId) applySsoProfile(profile, token);
+            if (state.apiUrl) syncFromCloud(true);
+          },
+          onLogout: function () {
+            state.user = { staffId: '', fullName: 'ยังไม่ได้เข้าสู่ระบบ', role: 'GUEST', canWrite: false, token: '' };
+            updateUserUi();
+            updateStickyBar();
+          }
+        });
+      } else if (state.apiUrl && state.user.token) {
+        syncFromCloud(true);
+      }
+      if (window.lucide) lucide.createIcons();
     });
   </script>
 
