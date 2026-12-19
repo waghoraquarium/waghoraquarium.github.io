@@ -6945,7 +6945,7 @@ button, .app-card, .btn-launch, .btn-small, .btn-mini {
             method: "POST",
             headers: { "Content-Type": "text/plain;charset=utf-8" },
             body: JSON.stringify({ secret, mode })
-          }, 60000);
+          }, 180000);
           const data = await resp.json();
           if (!data || !data.ok) {
             showSyncResult("err", "ซิงก์ไม่สำเร็จ: " + ((data && data.error) || `HTTP ${resp.status}`));
@@ -6968,7 +6968,14 @@ button, .app-card, .btn-launch, .btn-small, .btn-mini {
             toast("ซิงก์ขึ้น GitHub Pages สำเร็จ!");
           }
         } catch (err) {
-          showSyncResult("err", "เชื่อมต่อไม่สำเร็จ: " + (err && err.message ? err.message : String(err)));
+          const errMsg = err && err.message ? err.message : String(err);
+          const isTimeout = (err && err.name === "AbortError") || errMsg.includes("หมดเวลาเชื่อมต่อเซิร์ฟเวอร์");
+          showSyncResult(
+            "err",
+            isTimeout
+              ? "เบราว์เซอร์รอการตอบกลับครบ 3 นาทีแล้ว แต่งานอาจยังทำงานต่อบนเซิร์ฟเวอร์ กรุณาเช็กประวัติ Commit บน GitHub ก่อนกดซิงก์ซ้ำ"
+              : "เชื่อมต่อไม่สำเร็จ: " + errMsg
+          );
         } finally {
           setSyncingButtons(false, mode);
         }
