@@ -2047,6 +2047,73 @@ button.arrow-pill.right-ok{background:#e6f6ee;border:1.5px solid #7ecaa2;color:#
   outline-offset: 2px !important;
 }
 </style>
+<style id="waghor-admin-auth-layout-fix">
+/* Dedicated non-overlapping top strip for WaghorAuth floating bar (Admin only) */
+.waghor-auth-floating{
+  position:fixed!important;
+  top:0!important;
+  left:0!important;
+  right:0!important;
+  z-index:15000!important;
+  max-width:none!important;
+  width:100%!important;
+  padding:calc(env(safe-area-inset-top,0px) + 6px) max(10px,env(safe-area-inset-right,0px)) 6px max(10px,env(safe-area-inset-left,0px))!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  background:rgba(255,255,255,.78)!important;
+  backdrop-filter:blur(10px)!important;
+  -webkit-backdrop-filter:blur(10px)!important;
+  border-bottom:1px solid rgba(11,79,124,.10)!important;
+  box-sizing:border-box!important;
+  pointer-events:none;
+}
+.waghor-auth-floating .waghor-auth-badge{
+  pointer-events:auto;
+  max-width:100%!important;
+  padding:3px 4px 3px 10px!important;
+  gap:8px!important;
+  box-shadow:0 2px 6px rgba(15,39,68,.08)!important;
+}
+.waghor-auth-floating .waghor-auth-badge-name{
+  font-size:12.5px!important;
+  line-height:1.2!important;
+}
+.waghor-auth-floating .waghor-auth-badge-role{
+  font-size:10.5px!important;
+  line-height:1.15!important;
+}
+.waghor-auth-floating .waghor-auth-badge-logout{
+  min-height:32px!important;
+  padding:4px 10px!important;
+  font-size:11.5px!important;
+}
+/* Push non-stage UI down below the top auth strip */
+body:not(.in-stage) .snd,
+body:not(.in-stage) .lang-btn{
+  top:calc(env(safe-area-inset-top,0px) + 62px)!important;
+}
+body:not(.in-stage) .wrap{
+  padding-top:calc(env(safe-area-inset-top,0px) + 64px)!important;
+}
+body:not(.in-stage) #viewStart .start-wrap{
+  padding-top:calc(env(safe-area-inset-top,0px) + 68px)!important;
+}
+body:not(.in-stage) .sdec.d1{
+  top:calc(env(safe-area-inset-top,0px) + 114px)!important;
+}
+body:not(.in-stage) .sdec.d2{
+  top:calc(env(safe-area-inset-top,0px) + 118px)!important;
+}
+/* Hide floating auth bar during active stage gameplay so it never overlaps HUD */
+body.in-stage:not(.is-paused) .waghor-auth-floating{
+  display:none!important;
+}
+body.in-stage.is-paused .snd,
+body.in-stage.is-paused .lang-btn{
+  top:calc(env(safe-area-inset-top,0px) + 62px)!important;
+}
+</style>
 </head>
 <body>
 <div id="wg-splash-overlay" class="noprint" role="presentation" aria-hidden="true">
@@ -2133,6 +2200,7 @@ button.arrow-pill.right-ok{background:#e6f6ee;border:1.5px solid #7ecaa2;color:#
     <div class="start-dots" id="startDots"></div>
     <div class="no-refresh-warn start-banner" id="startWarnBanner" role="status"><svg class="nrw-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span><span class="nrw-t">บันทึกความคืบหน้าอัตโนมัติ</span><span class="nrw-s">หากรีเฟรชกลางด่านจะต้องเริ่มเล่นด่านนั้นใหม่</span></span></div>
     <button class="btn full" id="startBtn" onclick="enterApp()">🌊 เริ่มผจญภัย</button>
+    <button type="button" class="btn gold" id="startAdminReportBtn" onclick="openStaffPin('report')" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;width:auto;min-height:36px;padding:6px 16px;margin:10px auto 0;font-size:.82rem;font-weight:600;border-radius:999px;box-shadow:0 2px 6px rgba(74,52,0,.14)">📊 ดูสรุปผล</button>
     <div class="snd-note" id="sndNote"></div>
     <small id="startInfo"></small>
     <small id="devCredit" style="display:block;margin-top:2px;font-size:.76rem;opacity:.68;color:var(--muted);letter-spacing:0"></small>
@@ -3114,6 +3182,7 @@ function applyStaticLang(){
 
   setHtml('stMainTitle','<span style="display:block;letter-spacing:1px;font-size:0.86em">WAGHOR AQUA QUEST</span><span style="display:block;font-size:0.56em;font-weight:600;margin-top:2px;letter-spacing:0.5px">ภารกิจพิชิตโลกใต้น้ำ</span>','<span style="display:block;letter-spacing:1px;font-size:0.86em">WAGHOR AQUA QUEST</span><span style="display:block;font-size:0.56em;font-weight:600;margin-top:2px;letter-spacing:0.5px">Underwater Adventure</span>');
   setTxt('stSubTitle','พิพิธภัณฑ์สัตว์น้ำหว้ากอ','Waghor Aquarium · Prachuap Khiri Khan');
+  setTxt('startAdminReportBtn','📊 ดูสรุปผล','📊 Summary');
   setHtml('mapMainTitle','WAGHOR AQUA QUEST<br><span style="font-size:0.82em;font-weight:600">ภารกิจพิชิตโลกใต้น้ำ</span>','WAGHOR AQUA QUEST<br><span style="font-size:0.82em;font-weight:600">Underwater Adventure</span>');
   setTxt('mapSubTitle','พิพิธภัณฑ์สัตว์น้ำหว้ากอ','Waghor Aquarium');
   setTxt('certBtn','🏅 รับเกียรติบัตร (เมื่อผ่านครบ 7 ด่าน)','🏅 Claim Explorer Certificate (Pass all 7 stages)');
