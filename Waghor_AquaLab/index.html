@@ -554,26 +554,128 @@
     }
     .al-sync-badge.is-pending .al-sync-dot { background: #FBBF24; }
 
+    .al-header-utility {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.375rem;
+      width: 100%;
+      padding-top: 0.4rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .al-header-utility #waghor-auth-slot {
+      flex: 1 1 auto;
+      min-width: 0;
+      width: auto !important;
+    }
+    .al-header-utility #waghor-auth-slot:empty {
+      display: none;
+    }
+    .al-header-utility #waghor-auth-slot .waghor-auth-badge {
+      position: static !important;
+      width: 100%;
+      justify-content: space-between;
+      border-radius: 9999px !important;
+      padding: 3px 5px 3px 9px !important;
+      gap: 5px !important;
+      min-height: 34px !important;
+      background: rgba(255, 255, 255, 0.12) !important;
+      border: 1px solid rgba(255, 255, 255, 0.2) !important;
+      box-shadow: none !important;
+    }
+    .al-header-utility #waghor-auth-slot .waghor-auth-badge-info {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+    .al-header-utility #waghor-auth-slot .waghor-auth-badge-name {
+      max-width: 100%;
+      font-size: 0.75rem !important;
+      font-weight: 700 !important;
+      color: #FFFFFF !important;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .al-header-utility #waghor-auth-slot .waghor-auth-badge-role {
+      font-size: 0.64rem !important;
+      font-weight: 600 !important;
+      color: #CFFAFE !important;
+      background: transparent !important;
+      padding: 0 !important;
+      border: none !important;
+      width: auto !important;
+      display: inline-block !important;
+    }
+    .al-header-utility #waghor-auth-slot .waghor-auth-badge-bio,
+    .al-header-utility #waghor-auth-slot .waghor-auth-badge-logout {
+      min-height: 26px !important;
+      padding: 0 7px !important;
+      font-size: 0.68rem !important;
+      border-radius: 9999px !important;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .al-header-utility .wsu-ctrl-group {
+      background: rgba(255, 255, 255, 0.12) !important;
+      border: 1px solid rgba(255, 255, 255, 0.2) !important;
+      border-radius: 9999px !important;
+      padding: 2px !important;
+      gap: 2px !important;
+    }
+    .al-header-utility .wsu-font-btn {
+      min-width: 30px !important;
+      min-height: 30px !important;
+      padding: 0 6px !important;
+      font-size: 0.76rem !important;
+      border-radius: 9999px !important;
+      color: rgba(207, 250, 254, 0.94) !important;
+    }
+    .al-header-utility .wsu-font-btn.active {
+      background: #22D3EE !important;
+      color: #083344 !important;
+      font-weight: 700 !important;
+    }
+
     .al-header-toolbar {
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       align-items: center;
       justify-content: space-between;
       gap: 0.5rem;
-      padding-top: 0.55rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.13);
+      padding-top: 0.4rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
     }
     .al-month-stepper {
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
-      flex: 1 1 200px;
-      max-width: 340px;
+      flex: 1 1 auto;
+      width: 100%;
+    }
+    @media (min-width: 768px) {
+      .al-month-stepper {
+        max-width: 340px;
+      }
+      .al-header-utility #waghor-auth-slot {
+        flex: 0 1 auto;
+      }
+      .al-header-utility #waghor-auth-slot .waghor-auth-badge {
+        width: auto;
+        padding: 4px 8px 4px 12px !important;
+        gap: 8px !important;
+        min-height: 36px !important;
+      }
+      .al-header-utility #waghor-auth-slot .waghor-auth-badge-name {
+        max-width: 180px;
+      }
     }
     .al-month-nav-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 0.7rem;
+      width: 38px;
+      height: 38px;
+      border-radius: 0.65rem;
       background: rgba(255, 255, 255, 0.12);
       border: 1px solid rgba(255, 255, 255, 0.2);
       color: #FFFFFF;
@@ -589,9 +691,9 @@
     .al-month-select {
       flex: 1 1 auto;
       min-width: 0;
-      min-height: 40px;
-      padding: 0.35rem 0.65rem;
-      border-radius: 0.7rem;
+      min-height: 38px;
+      padding: 0.3rem 0.65rem;
+      border-radius: 0.65rem;
       background: rgba(255, 255, 255, 0.96);
       color: #0F172A;
       font-weight: 700;
@@ -608,22 +710,25 @@
       display: none;
       align-items: center;
       gap: 0.5rem;
+      flex-shrink: 0;
     }
     @media (min-width: 768px) {
       .al-desktop-export-group { display: inline-flex; }
     }
-    /* Keep header font scaler compact on mobile so 2-row header stays slim */
     @media (max-width: 639px) {
-      .brand-header .wsu-font-btn {
-        min-width: 36px;
-        min-height: 38px;
-        padding: 0 5px;
-        font-size: 13px;
+      .al-brand-icon-wrap {
+        width: 40px;
+        height: 40px;
+        border-radius: 11px;
+      }
+      .brand-header .header-control {
+        width: 38px;
+        height: 38px;
       }
       .brand-header .wsu-theme-btn {
-        min-width: 38px;
-        min-height: 38px;
-        padding: 0 8px;
+        min-width: 38px !important;
+        min-height: 38px !important;
+        padding: 0 !important;
       }
       #btnRoleToggle {
         display: none;
@@ -1122,11 +1227,9 @@
   </div>
 
   <!-- Sleek 2-Row Brand Header with 3D Icon & Zero Mobile Bloat -->
-  <header class="brand-header text-white pt-3 pb-3 px-3.5 sm:px-4 no-print">
-    <div class="max-w-5xl mx-auto space-y-2.5">
-      <div id="waghor-auth-slot"></div>
-
-      <!-- Row 1: 3D App Emblem + Uncrushed Brand Title + Compact Action Controls -->
+  <header class="brand-header text-white pt-2.5 pb-2.5 px-3 sm:px-4 no-print">
+    <div class="max-w-5xl mx-auto space-y-2">
+      <!-- Row 1: 3D App Emblem + Brand Title + Compact Action Controls (Theme, Sync, Settings) -->
       <div class="al-header-top">
         <div class="al-brand-block">
           <div class="al-brand-icon-wrap">
@@ -1141,12 +1244,16 @@
                 <span class="al-sync-dot" aria-hidden="true"></span>
                 <span id="syncStatusText">โหมดในเครื่อง</span>
               </span>
-              <span class="hidden sm:inline text-xs text-slate-200/80 truncate">ตรวจวิเคราะห์คุณภาพน้ำ หว้ากอ</span>
+              <span class="hidden sm:inline text-xs text-cyan-100/80 truncate">ตรวจวิเคราะห์คุณภาพน้ำ หว้ากอ</span>
             </div>
           </div>
         </div>
 
         <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" id="btn-theme-toggle" data-wsu-theme-toggle class="btn-interactive header-control wsu-theme-btn w-10 h-10 rounded-xl flex items-center justify-center text-white" aria-pressed="false" aria-label="สลับโหมดสว่างและโหมดมืด" title="สลับโหมดสว่าง / มืด">
+            <i id="theme-icon-sun" data-lucide="sun" class="w-4 h-4 hidden"></i>
+            <i id="theme-icon-moon" data-lucide="moon" class="w-4 h-4"></i>
+          </button>
           <button id="btnRefreshNow" type="button" class="btn-interactive header-control w-10 h-10 rounded-xl flex items-center justify-center text-white" aria-label="ซิงก์และรีเฟรชข้อมูล" title="ซิงก์และรีเฟรชข้อมูลล่าสุด">
             <i data-lucide="refresh-cw" class="w-4 h-4"></i>
           </button>
@@ -1161,7 +1268,13 @@
         </div>
       </div>
 
-      <!-- Row 2: 1-Tap Month Stepper + Senior Font & Theme Strip + Desktop Export -->
+      <!-- Row 2: Compact SSO User Pill + Font Scaler (matches AquaLog/AquaBreed utility bar) -->
+      <div class="al-header-utility">
+        <div id="waghor-auth-slot"></div>
+        <div id="wsu-font-controls" class="shrink-0"></div>
+      </div>
+
+      <!-- Row 3: Slim 1-Tap Month Stepper + Desktop Export -->
       <div class="al-header-toolbar">
         <div class="al-month-stepper" role="group" aria-label="เลือกเดือนรายงาน">
           <button id="btnPrevMonth" type="button" class="al-month-nav-btn" aria-label="เดือนก่อนหน้า" title="เดือนก่อนหน้า">
@@ -1174,25 +1287,15 @@
           </button>
         </div>
 
-        <div class="flex items-center gap-2 shrink-0">
-          <div class="wsu-header-strip">
-            <div id="wsu-font-controls"></div>
-            <button type="button" id="btn-theme-toggle" data-wsu-theme-toggle class="wsu-theme-btn" aria-pressed="false" aria-label="สลับโหมดสว่างและโหมดมืด" title="สลับเป็นโหมดมืด">
-              <i id="theme-icon-sun" data-lucide="sun" class="w-4 h-4 hidden"></i>
-              <i id="theme-icon-moon" data-lucide="moon" class="w-4 h-4"></i>
-              <span class="wsu-theme-lbl hidden sm:inline">มืด</span>
-            </button>
-          </div>
-          <div class="al-desktop-export-group">
-            <button id="btnExportExcelTop" type="button" class="btn-interactive px-3.5 h-10 rounded-xl bg-[#059669] hover:bg-[#047857] text-white text-sm font-semibold flex items-center gap-1.5">
-              <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
-              <span>ส่งออก Excel</span>
-            </button>
-            <button id="btnPrintTop" type="button" class="btn-interactive header-control px-3 h-10 rounded-xl text-white text-sm font-semibold flex items-center gap-1.5" aria-label="พิมพ์รายงานหรือบันทึกเป็น PDF">
-              <i data-lucide="printer" class="w-4 h-4"></i>
-              <span>พิมพ์ / PDF</span>
-            </button>
-          </div>
+        <div class="al-desktop-export-group">
+          <button id="btnExportExcelTop" type="button" class="btn-interactive px-3.5 h-9 rounded-xl bg-[#059669] hover:bg-[#047857] text-white text-sm font-semibold flex items-center gap-1.5">
+            <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+            <span>ส่งออก Excel</span>
+          </button>
+          <button id="btnPrintTop" type="button" class="btn-interactive header-control px-3 h-9 rounded-xl text-white text-sm font-semibold flex items-center gap-1.5" aria-label="พิมพ์รายงานหรือบันทึกเป็น PDF">
+            <i data-lucide="printer" class="w-4 h-4"></i>
+            <span>พิมพ์ / PDF</span>
+          </button>
         </div>
       </div>
     </div>

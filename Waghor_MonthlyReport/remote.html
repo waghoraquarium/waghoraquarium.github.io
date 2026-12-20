@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="theme-color" content="#0B1F3A" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com https://0.peerjs.com wss://0.peerjs.com https://*.peerjs.com wss://*.peerjs.com; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <title>AquaReport Remote — รีโมทคุมสไลด์ประชุมหว้ากอ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <style>
+    :root {
+      --bg: #071324;
+      --surface: #0E223D;
+      --surface-2: #152E50;
+      --border: rgba(148, 163, 184, 0.22);
+      --text: #F8FAFC;
+      --text-soft: #CBD5E1;
+      --text-muted: #94A3B8;
+      --ocean: #0284C7;
+      --ocean-glow: #38BDF8;
+      --teal: #0D9488;
+      --amber: #F59E0B;
+      --danger: #EF4444;
+      --success: #10B981;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'IBM Plex Sans Thai', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior: none;
+    }
+
+    .app-shell {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding: max(12px, env(safe-area-inset-top)) 14px max(14px, env(safe-area-inset-bottom));
+      gap: 12px;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 14px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--amber);
+      flex-shrink: 0;
+    }
+    .status-dot.is-online { background: var(--success); box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2); }
+    .status-dot.is-offline { background: var(--danger); }
+
+    .timer-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ocean-glow);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 999px;
+      padding: 5px 10px;
+      min-height: 36px;
+      cursor: pointer;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Pairing View */
+    .pair-card {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      text-align: center;
+      padding: 28px 20px;
+      margin-top: 16px;
+    }
+    .pair-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0;
+    }
+    .pair-sub {
+      font-size: 14px;
+      color: var(--text-soft);
+      margin: 0;
+      line-height: 1.5;
+    }
+    .room-input {
+      width: 100%;
+      min-height: 58px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      text-align: center;
+      color: var(--text);
+      background: var(--bg);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 14px;
+      outline: none;
+    }
+    .room-input:focus { border-color: var(--ocean-glow); }
+
+    .btn-primary {
+      width: 100%;
+      min-height: 52px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--ocean), var(--teal));
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.2s ease;
+    }
+    .btn-primary:active { transform: scale(0.98); }
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .pair-error {
+      font-size: 13px;
+      color: #FCA5A5;
+      min-height: 18px;
+    }
+
+    /* Slide Info & Swipe Zone */
+    .slide-card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      touch-action: pan-y;
+      position: relative;
+    }
+    .slide-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .slide-counter {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ocean-glow);
+    }
+    .month-badge {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(13, 148, 136, 0.2);
+      color: #5EEAD4;
+      border: 1px solid rgba(94, 234, 212, 0.25);
+    }
+    .slide-title {
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.35;
+      margin: 0;
+    }
+    .slide-next-hint {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Speaker Notes */
+    .notes-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text-soft);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 0;
+      cursor: pointer;
+      min-height: 36px;
+    }
+    .notes-list {
+      margin: 6px 0 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-soft);
+    }
+
+    /* Big Thumb Controls */
+    .nav-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 10px;
+    }
+    .nav-btn {
+      min-height: 92px;
+      border-radius: 22px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease;
+      user-select: none;
+    }
+    .nav-btn:active { transform: scale(0.96); }
+    .nav-btn-prev {
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 16px;
+    }
+    .nav-btn-next {
+      background: linear-gradient(135deg, #0284C7, #0D9488);
+      color: #FFFFFF;
+      border-color: rgba(56, 189, 248, 0.45);
+      font-size: 18px;
+      box-shadow: 0 10px 24px rgba(2, 132, 199, 0.28);
+    }
+    .nav-arrow { font-size: 24px; line-height: 1; }
+    .nav-btn:disabled { opacity: 0.4; }
+
+    /* Jump Grid */
+    .section-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .jump-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .chip-btn {
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-soft);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .chip-btn.is-active {
+      background: rgba(2, 132, 199, 0.22);
+      border-color: var(--ocean-glow);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    /* Edu Sub-Tabs (Slide 5) */
+    .edu-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Tools & Month Row */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .tool-btn {
+      min-height: 48px;
+      padding: 8px 4px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-soft);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+    .tool-btn.is-active {
+      background: rgba(245, 158, 11, 0.2);
+      border-color: var(--amber);
+      color: #FDE68A;
+    }
+    .tool-btn.is-danger-active {
+      background: rgba(239, 68, 68, 0.24);
+      border-color: var(--danger);
+      color: #FECACA;
+    }
+
+    .month-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .month-btn {
+      min-height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-soft);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .month-btn.is-active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    .disconnect-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .link-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+      border-radius: 10px;
+      padding: 6px 12px;
+      min-height: 36px;
+      font-family: inherit;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    footer {
+      margin-top: auto;
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      padding-top: 6px;
+      line-height: 1.5;
+    }
+  </style>
+<style id="waghor-no-zoom-css">*,*::before,*::after{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y;}html,body{touch-action:pan-x pan-y!important;-ms-touch-action:pan-x pan-y!important;}@supports (-webkit-touch-callout:none){input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:max(16px,1em)!important;}}</style><script id="waghor-no-zoom-js">(function(){var o={passive:false,capture:true};var p=function(e){if(e.cancelable!==false)e.preventDefault();};var t=function(e){if((e.touches&&e.touches.length>1)||(typeof e.scale==="number"&&e.scale!==1)){if(e.cancelable!==false)e.preventDefault();}};["gesturestart","gesturechange","gestureend"].forEach(function(ev){document.addEventListener(ev,p,o);window.addEventListener(ev,p,o);});document.addEventListener("touchstart",t,o);document.addEventListener("touchmove",t,o);})();</script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="status-pill">
+        <span id="status-dot" class="status-dot"></span>
+        <span id="status-text">ยังไม่เชื่อมต่อ</span>
+      </div>
+      <button id="timer-btn" type="button" class="timer-box" title="แตะเพื่อเริ่ม/หยุด หรือกดค้างเพื่อรีเซ็ต">
+        <span id="timer-icon">▶</span>
+        <span id="timer-display">00:00</span>
+      </button>
+    </header>
+
+    <!-- PAIRING VIEW -->
+    <section id="pair-view" class="card pair-card">
+      <div>
+        <h1 class="pair-title">รีโมท AquaReport</h1>
+        <p class="pair-sub">กรอกรหัสห้อง 4 หลักที่แสดงบนหน้าจอคอมห้องประชุม หรือสแกน QR Code เพื่อเชื่อมต่ออัตโนมัติ</p>
+      </div>
+      <input id="room-code-input" class="room-input" type="text" inputmode="numeric" maxlength="6" placeholder="0000" autocomplete="off" aria-label="รหัสห้อง 4 หลัก" />
+      <button id="connect-btn" type="button" class="btn-primary">เชื่อมต่อโปรเจกเตอร์</button>
+      <div id="pair-error" class="pair-error" role="alert"></div>
+    </section>
+
+    <!-- REMOTE CONTROL VIEW -->
+    <main id="remote-view" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
+      <!-- Current Slide + Swipe Area -->
+      <section id="swipe-card" class="card slide-card">
+        <div class="slide-meta-row">
+          <div id="slide-counter" class="slide-counter">1 / 6</div>
+          <div id="month-badge" class="month-badge">ธันวาคม 2569</div>
+        </div>
+        <h2 id="slide-title" class="slide-title">หน้าปก : พิพิธภัณฑ์สัตว์น้ำหว้ากอ</h2>
+        <div id="slide-next-hint" class="slide-next-hint">ถัดไป: ภาพรวม 5 กลุ่มงาน (AquaHub)</div>
+      </section>
+
+      <!-- Big One-Handed Navigation Buttons -->
+      <div class="nav-grid">
+        <button id="prev-btn" type="button" class="nav-btn nav-btn-prev" aria-label="สไลด์ก่อนหน้า">
+          <span class="nav-arrow">↑</span>
+          <span>ก่อนหน้า</span>
+        </button>
+        <button id="next-btn" type="button" class="nav-btn nav-btn-next" aria-label="สไลด์ถัดไป">
+          <span class="nav-arrow">↓</span>
+          <span>สไลด์ถัดไป</span>
+        </button>
+      </div>
+
+      <!-- Speaker Notes (Visible on Phone Only) -->
+      <section class="card" style="padding: 12px 16px;">
+        <button id="notes-toggle-btn" type="button" class="notes-toggle">
+          <span>โพยพูดสไลด์นี้ (เห็นเฉพาะบนมือถือ)</span>
+          <span id="notes-chevron">ซ่อน</span>
+        </button>
+        <ul id="speaker-notes-list" class="notes-list"></ul>
+      </section>
+
+      <!-- Quick Slide Jump -->
+      <section class="card">
+        <div class="section-label">
+          <span>ข้ามไปสไลด์ที่ต้องการ</span>
+          <span>ปัดซ้าย-ขวาบนการ์ดบนได้</span>
+        </div>
+        <div id="jump-grid" class="jump-grid">
+          <button type="button" class="chip-btn is-active" data-goto="0">1. หน้าปก</button>
+          <button type="button" class="chip-btn" data-goto="1">2. ภาพรวม 5 งาน</button>
+          <button type="button" class="chip-btn" data-goto="2">3. AquaLog</button>
+          <button type="button" class="chip-btn" data-goto="3">4. AquaBreed</button>
+          <button type="button" class="chip-btn" data-goto="4">5. AquaLab</button>
+          <button type="button" class="chip-btn" data-goto="5">6. วิชาการฯ</button>
+        </div>
+
+        <div id="edu-tabs-box" class="edu-row hidden">
+          <button type="button" class="chip-btn" data-edu="AquaSchedule">AquaSchedule</button>
+          <button type="button" class="chip-btn" data-edu="AquaVoice">AquaVoice</button>
+          <button type="button" class="chip-btn" data-edu="AquaQuest">AquaQuest</button>
+          <button type="button" class="chip-btn" data-edu="Future">แอปอนาคต</button>
+        </div>
+      </section>
+
+      <!-- Meeting Room Controls & Month Switch -->
+      <section class="card">
+        <div class="section-label"><span>ควบคุมห้องประชุม & เลือกเดือน</span></div>
+        <div class="tools-grid">
+          <button id="tool-brief" type="button" class="tool-btn">สรุป ผอ.</button>
+          <button id="tool-notes" type="button" class="tool-btn">หมายเหตุ</button>
+          <button id="tool-chrome" type="button" class="tool-btn">ซ่อนเมนู</button>
+          <button id="tool-blackout" type="button" class="tool-btn">จอดำ</button>
+        </div>
+        <div class="month-row">
+          <button type="button" class="month-btn" data-month="2026-10">ต.ค. 69</button>
+          <button type="button" class="month-btn" data-month="2026-11">พ.ย. 69</button>
+          <button type="button" class="month-btn is-active" data-month="2026-12">ธ.ค. 69</button>
+        </div>
+      </section>
+
+      <div class="disconnect-row">
+        <span id="room-label">ห้อง: ----</span>
+        <div style="display:flex; gap:8px;">
+          <button id="reconnect-btn" type="button" class="link-btn">เชื่อมใหม่</button>
+          <button id="change-room-btn" type="button" class="link-btn">เปลี่ยนห้อง</button>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      พัฒนาโดย นราธิป ลีธีระ • กลุ่มพิพิธภัณฑ์สัตว์น้ำ อุทยานวิทยาศาสตร์พระจอมเกล้า ณ หว้ากอ
+    </footer>
+  </div>
+
+  <script>
+    (function initAquaReportRemoteClient() {
+      const PEER_PREFIX = 'waghor-aquareport-';
+      const statusDot = document.getElementById('status-dot');
+      const statusText = document.getElementById('status-text');
+      const pairView = document.getElementById('pair-view');
+      const remoteView = document.getElementById('remote-view');
+      const roomInput = document.getElementById('room-code-input');
+      const connectBtn = document.getElementById('connect-btn');
+      const pairError = document.getElementById('pair-error');
+      const roomLabel = document.getElementById('room-label');
+
+      const slideCounterEl = document.getElementById('slide-counter');
+      const monthBadgeEl = document.getElementById('month-badge');
+      const slideTitleEl = document.getElementById('slide-title');
+      const slideNextHintEl = document.getElementById('slide-next-hint');
+      const notesListEl = document.getElementById('speaker-notes-list');
+      const notesToggleBtn = document.getElementById('notes-toggle-btn');
+      const notesChevron = document.getElementById('notes-chevron');
+      const eduTabsBox = document.getElementById('edu-tabs-box');
+
+      const prevBtn = document.getElementById('prev-btn');
+      const nextBtn = document.getElementById('next-btn');
+      const toolBrief = document.getElementById('tool-brief');
+      const toolNotes = document.getElementById('tool-notes');
+      const toolChrome = document.getElementById('tool-chrome');
+      const toolBlackout = document.getElementById('tool-blackout');
+
+      let peer = null;
+      let conn = null;
+      let currentRoom = '';
+      let notesVisible = true;
+      let remoteState = { slide: 0, totalSlides: 6, titles: [], month: '2026-12', eduApp: 'AquaSchedule' };
+
+      function haptic(ms) {
+        if (navigator.vibrate) {
+          try { navigator.vibrate(ms || 15); } catch (err) { /* ignore unsupported */ }
+        }
+      }
+
+      function setStatus(mode, text) {
+        statusDot.classList.remove('is-online', 'is-offline');
+        if (mode === 'online') statusDot.classList.add('is-online');
+        else if (mode === 'offline') statusDot.classList.add('is-offline');
+        statusText.textContent = text;
+      }
+
+      function sendCmd(payload) {
+        if (!conn || !conn.open) {
+          setStatus('offline', 'การเชื่อมต่อหลุด กด "เชื่อมใหม่"');
+          return;
+        }
+        haptic(15);
+        try {
+          conn.send(payload);
+        } catch (err) {
+          console.error('[RemoteClient] send error:', err);
+          setStatus('offline', 'ส่งคำสั่งไม่สำเร็จ');
+        }
+      }
+
+      function renderRemoteState(s) {
+        remoteState = s;
+        const idx = typeof s.slide === 'number' ? s.slide : 0;
+        const total = s.totalSlides || 6;
+        const titles = Array.isArray(s.titles) && s.titles.length ? s.titles : [
+          'หน้าปก : พิพิธภัณฑ์สัตว์น้ำหว้ากอ',
+          'ภาพรวม 5 กลุ่มงาน (AquaHub)',
+          'งานจัดหาและจัดแสดง (AquaLog)',
+          'งานเพาะเลี้ยง (AquaBreed)',
+          'งานคุณภาพน้ำ (AquaLab)',
+          'งานส่งเสริมวิชาการและพัฒนาสื่อ'
+        ];
+
+        slideCounterEl.textContent = (idx + 1) + ' / ' + total;
+        monthBadgeEl.textContent = s.monthName || s.month || '';
+        slideTitleEl.textContent = titles[idx] || ('สไลด์ ' + (idx + 1));
+        slideNextHintEl.textContent = idx + 1 < total ? ('ถัดไป: ' + (titles[idx + 1] || '')) : 'สไลด์สุดท้ายแล้ว';
+
+        prevBtn.disabled = idx <= 0;
+        nextBtn.disabled = idx >= total - 1;
+
+        document.querySelectorAll('#jump-grid .chip-btn').forEach(btn => {
+          btn.classList.toggle('is-active', Number(btn.dataset.goto) === idx);
+        });
+
+        eduTabsBox.classList.toggle('hidden', idx !== 5);
+        document.querySelectorAll('#edu-tabs-box .chip-btn').forEach(btn => {
+          btn.classList.toggle('is-active', btn.dataset.edu === s.eduApp);
+        });
+
+        document.querySelectorAll('.month-btn').forEach(btn => {
+          btn.classList.toggle('is-active', btn.dataset.month === s.month);
+        });
+
+        toolBrief.classList.toggle('is-active', Boolean(s.briefOpen));
+        toolNotes.classList.toggle('is-active', Boolean(s.notesOpen));
+        toolChrome.classList.toggle('is-active', Boolean(s.chromeHidden));
+        toolBlackout.classList.toggle('is-danger-active', Boolean(s.blackout));
+
+        notesListEl.textContent = '';
+        const notes = Array.isArray(s.speakerNotes) && s.speakerNotes.length ? s.speakerNotes : ['ไม่มีข้อความสรุปเพิ่มเติมในสไลด์นี้'];
+        notes.forEach(line => {
+          const li = document.createElement('li');
+          li.textContent = line;
+          notesListEl.appendChild(li);
+        });
+      }
+
+      function connectToRoom(rawCode) {
+        const code = String(rawCode || '').trim().replace(/[^0-9A-Za-z]/g, '');
+        if (!code) {
+          pairError.textContent = 'กรุณากรอกรหัสห้อง 4 หลักจากหน้าจอคอมพิวเตอร์';
+          return;
+        }
+        if (typeof window.Peer !== 'function') {
+          pairError.textContent = 'ไม่สามารถโหลดไลบรารี PeerJS ได้ กรุณาตรวจสอบอินเทอร์เน็ต';
+          return;
+        }
+
+        currentRoom = code;
+        roomInput.value = code;
+        pairError.textContent = '';
+        connectBtn.disabled = true;
+        connectBtn.textContent = 'กำลังเชื่อมต่อ...';
+        setStatus('connecting', 'กำลังเชื่อมห้อง ' + code + '...');
+
+        if (peer) {
+          try { peer.destroy(); } catch (err) { console.error('[RemoteClient] destroy error:', err); }
+          peer = null;
+          conn = null;
+        }
+
+        peer = new window.Peer(undefined, {
+          debug: 1,
+          config: {
+            iceServers: [
+              { urls: 'stun:stun.l.google.com:19302' },
+              { urls: 'stun:stun1.l.google.com:19302' }
+            ]
+          }
+        });
+
+        const connectTimeout = setTimeout(() => {
+          if (!conn || !conn.open) {
+            setStatus('offline', 'เชื่อมต่อไม่สำเร็จ (หมดเวลา)');
+            pairError.textContent = 'ไม่พบห้อง ' + code + ' กรุณาเปิดหน้าต่าง QR บนคอมห้องประชุมแล้วลองใหม่';
+            connectBtn.disabled = false;
+            connectBtn.textContent = 'เชื่อมต่อโปรเจกเตอร์';
+          }
+        }, 10000);
+
+        peer.on('open', () => {
+          conn = peer.connect(PEER_PREFIX + code, { reliable: true });
+          conn.on('open', () => {
+            clearTimeout(connectTimeout);
+            haptic(25);
+            setStatus('online', 'เชื่อมต่อแล้ว (' + code + ')');
+            roomLabel.textContent = 'ห้อง: ' + code;
+            pairView.classList.add('hidden');
+            remoteView.classList.remove('hidden');
+            connectBtn.disabled = false;
+            connectBtn.textContent = 'เชื่อมต่อโปรเจกเตอร์';
+            conn.send({ cmd: 'sync' });
+          });
+
+          conn.on('data', (data) => {
+            if (data && data.type === 'state') renderRemoteState(data);
+          });
+
+          conn.on('close', () => {
+            setStatus('offline', 'หลุดการเชื่อมต่อจากคอมพิวเตอร์');
+          });
+
+          conn.on('error', (err) => {
+            console.error('[RemoteClient] conn error:', err);
+            setStatus('offline', 'การเชื่อมต่อขัดข้อง');
+          });
+        });
+
+        peer.on('error', (err) => {
+          clearTimeout(connectTimeout);
+          console.error('[RemoteClient] peer error:', err);
+          setStatus('offline', 'เชื่อมต่อไม่สำเร็จ');
+          pairError.textContent = err && err.type === 'peer-unavailable'
+            ? 'ไม่พบรหัสห้อง ' + code + ' กรุณาเช็ครหัสบนคอมห้องประชุม'
+            : 'เกิดข้อผิดพลาดในการเชื่อมต่อ กรุณาลองใหม่อีกครั้ง';
+          connectBtn.disabled = false;
+          connectBtn.textContent = 'เชื่อมต่อโปรเจกเตอร์';
+        });
+      }
+
+      // Button Bindings
+      connectBtn.addEventListener('click', () => connectToRoom(roomInput.value));
+      roomInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') connectToRoom(roomInput.value); });
+
+      prevBtn.addEventListener('click', () => sendCmd({ cmd: 'prev' }));
+      nextBtn.addEventListener('click', () => sendCmd({ cmd: 'next' }));
+
+      document.querySelectorAll('#jump-grid .chip-btn').forEach(btn => {
+        btn.addEventListener('click', () => sendCmd({ cmd: 'goto', index: Number(btn.dataset.goto) }));
+      });
+      document.querySelectorAll('#edu-tabs-box .chip-btn').forEach(btn => {
+        btn.addEventListener('click', () => sendCmd({ cmd: 'eduApp', app: btn.dataset.edu }));
+      });
+      document.querySelectorAll('.month-btn').forEach(btn => {
+        btn.addEventListener('click', () => sendCmd({ cmd: 'month', month: btn.dataset.month }));
+      });
+
+      toolBrief.addEventListener('click', () => sendCmd({ cmd: 'toggleBrief' }));
+      toolNotes.addEventListener('click', () => sendCmd({ cmd: 'toggleNotes' }));
+      toolChrome.addEventListener('click', () => sendCmd({ cmd: 'toggleChrome' }));
+      toolBlackout.addEventListener('click', () => sendCmd({ cmd: 'toggleBlackout' }));
+
+      notesToggleBtn.addEventListener('click', () => {
+        notesVisible = !notesVisible;
+        notesListEl.classList.toggle('hidden', !notesVisible);
+        notesChevron.textContent = notesVisible ? 'ซ่อน' : 'แสดง';
+      });
+
+      document.getElementById('reconnect-btn').addEventListener('click', () => {
+        if (currentRoom) connectToRoom(currentRoom);
+      });
+      document.getElementById('change-room-btn').addEventListener('click', () => {
+        if (peer) { try { peer.destroy(); } catch (err) { /* ignore */ } peer = null; conn = null; }
+        remoteView.classList.add('hidden');
+        pairView.classList.remove('hidden');
+        setStatus('offline', 'ยังไม่เชื่อมต่อ');
+      });
+
+      // Swipe Gesture on Slide Card
+      let touchStartX = 0;
+      let touchStartY = 0;
+      const swipeCard = document.getElementById('swipe-card');
+      swipeCard.addEventListener('touchstart', (e) => {
+        if (!e.touches || !e.touches.length) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+      swipeCard.addEventListener('touchend', (e) => {
+        if (!e.changedTouches || !e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) {
+          if (dx < 0) sendCmd({ cmd: 'next' });
+          else sendCmd({ cmd: 'prev' });
+        }
+      }, { passive: true });
+
+      // Presentation Timer (Tap = Start/Pause, Long-press = Reset)
+      const timerBtn = document.getElementById('timer-btn');
+      const timerDisplay = document.getElementById('timer-display');
+      const timerIcon = document.getElementById('timer-icon');
+      let timerRunning = false;
+      let elapsedSec = 0;
+      let timerInterval = null;
+      let pressTimer = null;
+      let didLongPress = false;
+
+      function formatTime(sec) {
+        const m = String(Math.floor(sec / 60)).padStart(2, '0');
+        const s = String(sec % 60).padStart(2, '0');
+        return m + ':' + s;
+      }
+
+      timerBtn.addEventListener('pointerdown', () => {
+        didLongPress = false;
+        pressTimer = setTimeout(() => {
+          didLongPress = true;
+          clearInterval(timerInterval);
+          timerRunning = false;
+          elapsedSec = 0;
+          timerDisplay.textContent = '00:00';
+          timerIcon.textContent = '▶';
+          haptic(30);
+        }, 650);
+      });
+      timerBtn.addEventListener('pointerup', () => clearTimeout(pressTimer));
+      timerBtn.addEventListener('pointerleave', () => clearTimeout(pressTimer));
+      timerBtn.addEventListener('click', () => {
+        if (didLongPress) return;
+        haptic(10);
+        if (timerRunning) {
+          clearInterval(timerInterval);
+          timerRunning = false;
+          timerIcon.textContent = '▶';
+        } else {
+          timerRunning = true;
+          timerIcon.textContent = '⏸';
+          timerInterval = setInterval(() => {
+            elapsedSec += 1;
+            timerDisplay.textContent = formatTime(elapsedSec);
+          }, 1000);
+        }
+      });
+
+      // Auto-connect if ?room=XXXX is present from QR Code
+      const params = new URLSearchParams(window.location.search);
+      const roomParam = params.get('room');
+      if (roomParam) {
+        connectToRoom(roomParam);
+      }
+    })();
+  </script>
+
+<style id="waghor-edge-back-css">#wg-eb-wrap{position:fixed;left:0;top:64%;transform:translateY(-50%);z-index:2147483000;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}#wg-eb-hit{padding:18px 22px 18px 0;display:flex;align-items:center;cursor:ew-resize}#wg-eb-bar{width:8px;height:55px;border-radius:0 999px 999px 0;opacity:0.05;transition:width .24s cubic-bezier(.22,1,.36,1),opacity .42s ease,box-shadow .28s ease}#wg-eb-bar.wg-awake{width:9px;opacity:0.88}#wg-eb-pill{position:fixed;left:12px;top:64%;transform:translateY(-50%);z-index:2147483001;display:none;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;font:700 13px/1 system-ui,-apple-system,"Noto Sans Thai",sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.32);-webkit-tap-highlight-color:transparent}#wg-eb-pill.wg-show{display:inline-flex}#wg-eb-svg{position:fixed;inset:0;width:100vw;height:100vh;z-index:2147482999;pointer-events:none;display:none}#wg-eb-badge{position:fixed;z-index:2147483002;pointer-events:none;display:none;align-items:center;gap:3px;font:700 12px/1 system-ui,-apple-system,"Noto Sans Thai",sans-serif}@media (hover:hover) and (pointer:fine){#wg-eb-hit:hover #wg-eb-bar{width:9px;opacity:0.88}}@media print{#wg-eb-wrap,#wg-eb-pill,#wg-eb-svg,#wg-eb-badge{display:none!important}}</style><script id="waghor-edge-back-js">(function(){try{var isStandalone=(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||window.navigator.standalone===true;if(!isStandalone||document.getElementById("wg-eb-wrap"))return;var CFG={sleepOp:0.05,sleepW:8,awakeOp:0.88,awakeW:9,h:55,topPct:64,threshold:48,delay:1500,glow:true,key:"waghor_edge_back_top"};var isLightBg=function(){try{var bg=window.getComputedStyle(document.body).backgroundColor;if(!bg||bg==="transparent"||bg==="rgba(0, 0, 0, 0)")bg=window.getComputedStyle(document.documentElement).backgroundColor;var m=String(bg||"").match(/\d+/g);if(!m||m.length<3)return false;return((+m[0]*299+ +m[1]*587+ +m[2]*114)/1000)>165;}catch(e){return false;}};var mount=function(){if(document.getElementById("wg-eb-wrap")||!document.body)return;try{var sv=Number(localStorage.getItem(CFG.key));if(sv>=20&&sv<=82)CFG.topPct=sv;}catch(e){}var light=isLightBg();var barCol=light?"#0f172a":"#38bdf8";var txtCol=light?"#ffffff":"#082f49";var glowCss=light?"0 0 10px rgba(15,23,42,.38)":"0 0 12px rgba(56,189,248,.68)";var wrap=document.createElement("div");wrap.id="wg-eb-wrap";wrap.style.top=CFG.topPct+"%";var hit=document.createElement("div");hit.id="wg-eb-hit";var bar=document.createElement("div");bar.id="wg-eb-bar";bar.style.backgroundColor=barCol;bar.style.height=CFG.h+"px";hit.appendChild(bar);wrap.appendChild(hit);var pill=document.createElement("a");pill.id="wg-eb-pill";pill.href="../WaghorHub/";pill.style.top=CFG.topPct+"%";pill.style.backgroundColor=barCol;pill.style.color=txtCol;pill.setAttribute("aria-label","กลับหน้าหลัก Waghor Hub");pill.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 19l-7-7 7-7"/></svg><span>Waghor Hub</span>';var ns="http://www.w3.org/2000/svg";var svg=document.createElementNS(ns,"svg");svg.id="wg-eb-svg";var path=document.createElementNS(ns,"path");svg.appendChild(path);var badge=document.createElement("div");badge.id="wg-eb-badge";badge.style.color=txtCol;badge.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 19l-7-7 7-7"/></svg><span id="wg-eb-lbl" style="display:none">Hub</span>';document.body.appendChild(svg);document.body.appendChild(wrap);document.body.appendChild(pill);document.body.appendChild(badge);var lbl=document.getElementById("wg-eb-lbl");var timer=null;var awake=false;var tapOpen=false;var hovering=false;var hidePill=function(){tapOpen=false;pill.classList.remove("wg-show");};var sleep=function(){awake=false;clearTimeout(timer);bar.classList.remove("wg-awake");bar.style.width=CFG.sleepW+"px";bar.style.opacity=String(CFG.sleepOp);bar.style.boxShadow="none";};var wake=function(hold){awake=true;bar.classList.add("wg-awake");bar.style.width=CFG.awakeW+"px";bar.style.opacity=String(CFG.awakeOp);bar.style.boxShadow=CFG.glow?glowCss:"none";clearTimeout(timer);if(!hold)timer=setTimeout(sleep,CFG.delay);};var clearCurve=function(){svg.style.display="none";badge.style.display="none";path.setAttribute("d","");};var drawCurve=function(dist,cy){var vh=window.innerHeight||700;var vw=window.innerWidth||390;svg.setAttribute("viewBox","0 0 "+vw+" "+vh);var d=Math.max(0,Math.min(dist,128));var w=Math.min(d*0.78,86);var hh=62+d*0.36;var ty=Math.max(40,cy-hh);var by=Math.min(vh-40,cy+hh);path.setAttribute("d","M 0 "+ty+" C 0 "+(cy-hh*0.45)+", "+w+" "+(cy-hh*0.32)+", "+w+" "+cy+" C "+w+" "+(cy+hh*0.32)+", 0 "+(cy+hh*0.45)+", 0 "+by+" Z");path.setAttribute("fill",barCol);path.setAttribute("fill-opacity",d>=CFG.threshold?"0.96":"0.78");svg.style.display="block";badge.style.display="flex";badge.style.left=Math.max(6,w-46)+"px";badge.style.top=(cy-9)+"px";badge.style.opacity=d>12?"1":"0";if(lbl)lbl.style.display=d>=CFG.threshold?"inline":"none";};var st={on:false,mode:null,sx:0,sy:0,sTop:CFG.topPct,dx:0,cy:0};hit.addEventListener("pointerdown",function(e){e.preventDefault();st={on:true,mode:null,sx:e.clientX,sy:e.clientY,sTop:CFG.topPct,dx:0,cy:e.clientY};try{hit.setPointerCapture(e.pointerId);}catch(err){}});hit.addEventListener("pointermove",function(e){if(!st.on)return;var dx=e.clientX-st.sx;var dy=e.clientY-st.sy;if(!st.mode&&(Math.abs(dx)>7||Math.abs(dy)>7)){if(dx>7&&Math.abs(dx)>=Math.abs(dy)){st.mode="pull";hidePill();clearTimeout(timer);bar.style.opacity="0";}else if(Math.abs(dy)>Math.abs(dx)){st.mode="move";hidePill();clearTimeout(timer);wake();}}if(st.mode==="pull"){st.dx=Math.max(0,dx);drawCurve(st.dx,st.cy);}else if(st.mode==="move"){var vh=window.innerHeight||700;CFG.topPct=Math.round(Math.max(20,Math.min(82,st.sTop+(dy/vh)*100)));wrap.style.top=CFG.topPct+"%";pill.style.top=CFG.topPct+"%";}});var endDrag=function(){if(!st.on)return;var m=st.mode;var d=st.dx;st.on=false;clearCurve();if(m==="pull"){if(d>=CFG.threshold){window.location.href="../WaghorHub/";return;}wake();}else if(m==="move"){try{localStorage.setItem(CFG.key,String(CFG.topPct));}catch(e){}wake();}else{tapOpen=!tapOpen;pill.classList.toggle("wg-show",tapOpen);if(tapOpen)wake();else sleep();}};hit.addEventListener("pointerup",endDrag);hit.addEventListener("pointercancel",endDrag);var canHover=window.matchMedia&&window.matchMedia("(hover: hover) and (pointer: fine)").matches;if(canHover){var lastEdgeTs=0;hit.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse"){hovering=true;wake(true);}});hit.addEventListener("pointerleave",function(e){if(e.pointerType==="mouse"){hovering=false;if(!st.on&&!tapOpen){clearTimeout(timer);timer=setTimeout(sleep,CFG.delay);}}});document.addEventListener("pointermove",function(e){if(e.pointerType!=="mouse"||st.on||hovering)return;if(e.clientX<=18){var now=Date.now();if(!awake||now-lastEdgeTs>400){lastEdgeTs=now;wake(false);}}},{passive:true});}document.addEventListener("pointerdown",function(e){if(tapOpen&&!pill.contains(e.target)&&!wrap.contains(e.target))hidePill();},true);var lastWinY=window.scrollY||0;var scMap=typeof WeakMap==="function"?new WeakMap():null;var onScroll=function(ev){var t=ev&&ev.target;var y=0;var prev=0;if(!t||t===document||t===window){y=window.scrollY||document.documentElement.scrollTop||0;prev=lastWinY;lastWinY=Math.max(0,y);}else if(typeof t.scrollTop==="number"){y=t.scrollTop;prev=scMap?(scMap.get(t)||0):0;if(scMap)scMap.set(t,Math.max(0,y));}else return;if(y>prev+8){if(tapOpen)hidePill();if(awake&&!hovering)sleep();}else if(y<prev-8){wake(false);}};window.addEventListener("scroll",onScroll,{passive:true});document.addEventListener("scroll",onScroll,{passive:true,capture:true});sleep();};if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",mount);}else{mount();}}catch(e){}})();</script>
+</body>
+</html>

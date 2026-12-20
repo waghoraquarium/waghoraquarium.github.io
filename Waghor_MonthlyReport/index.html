@@ -1,0 +1,2465 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com https://script.google.com https://script.googleusercontent.com https://0.peerjs.com wss://0.peerjs.com https://*.peerjs.com wss://*.peerjs.com; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <link rel="stylesheet" href="../shared/auth/waghor_auth.css?v=20261219" />
+  <script src="../shared/auth/waghor_auth.js?v=20261219"></script>
+  <title>พิพิธภัณฑ์สัตว์น้ำหว้ากอ : สไลด์รายงานผลการปฏิบัติงานประจำเดือน (16:9 Scroll-Snap Deck)</title>
+  
+  <style id="waghor-tailwind-static">
+    /* Static Zero-CDN Utility Layer (Waghor Production Guardrail) */
+    *, *::before, *::after { box-sizing: border-box; border-width: 0; border-style: solid; border-color: #e2e8f0; }
+    button, input, select, textarea { font-family: inherit; font-size: 100%; line-height: inherit; color: inherit; margin: 0; padding: 0; }
+    button { background-color: transparent; background-image: none; cursor: pointer; }
+    img, svg { display: block; max-width: 100%; }
+    h1, h2, h3, h4, p, ul, ol, pre { margin: 0; }
+
+    .hidden { display: none !important; }
+    .block { display: block; }
+    .inline-block { display: inline-block; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .grid { display: grid; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-1 { flex: 1 1 0%; }
+    .shrink-0 { flex-shrink: 0; }
+    .items-start { align-items: flex-start; }
+    .items-center { align-items: center; }
+    .items-end { align-items: flex-end; }
+    .items-baseline { align-items: baseline; }
+    .justify-center { justify-content: center; }
+    .justify-between { justify-content: space-between; }
+    .justify-end { justify-content: flex-end; }
+
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .col-span-4 { grid-column: span 4 / span 4; }
+    .col-span-5 { grid-column: span 5 / span 5; }
+    .col-span-6 { grid-column: span 6 / span 6; }
+    .col-span-7 { grid-column: span 7 / span 7; }
+    .col-span-8 { grid-column: span 8 / span 8; }
+
+    @media (min-width: 640px) {
+      .sm\:p-8 { padding: 2rem; }
+      .sm\:text-5xl { font-size: 3rem; line-height: 1; }
+      .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    }
+    @media (min-width: 1024px) {
+      .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .lg\:col-span-5 { grid-column: span 5 / span 5; }
+      .lg\:col-span-7 { grid-column: span 7 / span 7; }
+    }
+
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-3\.5 { gap: 0.875rem; }
+    .gap-4 { gap: 1rem; }
+    .gap-5 { gap: 1.25rem; }
+    .gap-6 { gap: 1.5rem; }
+    .gap-7 { gap: 1.75rem; }
+    .gap-8 { gap: 2rem; }
+
+    .space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.25rem; }
+    .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
+    .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+    .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
+    .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+    .space-y-3\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.875rem; }
+    .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+    .space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.25rem; }
+
+    .p-1 { padding: 0.25rem; }
+    .p-1\.5 { padding: 0.375rem; }
+    .p-2 { padding: 0.5rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .p-6 { padding: 1.5rem; }
+    .px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .px-10 { padding-left: 2.5rem; padding-right: 2.5rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .pt-1 { padding-top: 0.25rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pt-4 { padding-top: 1rem; }
+    .pt-5 { padding-top: 1.25rem; }
+    .pt-8 { padding-top: 2rem; }
+    .pb-7 { padding-bottom: 1.75rem; }
+
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-1\.5 { margin-top: 0.375rem; }
+    .mt-3 { margin-top: 0.75rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mb-1\.5 { margin-bottom: 0.375rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .mb-3 { margin-bottom: 0.75rem; }
+
+    .w-3\.5 { width: 0.875rem; }
+    .w-4 { width: 1rem; }
+    .w-5 { width: 1.25rem; }
+    .w-11 { width: 2.75rem; }
+    .w-full { width: 100%; }
+    .max-w-xl { max-width: 36rem; }
+    .max-w-2xl { max-width: 42rem; }
+    .max-w-5xl { max-width: 64rem; }
+
+    .h-3\.5 { height: 0.875rem; }
+    .h-4 { height: 1rem; }
+    .h-5 { height: 1.25rem; }
+    .h-11 { height: 2.75rem; }
+    .h-full { height: 100%; }
+    .h-\[220px\] { height: 220px; }
+    .h-\[225px\] { height: 225px; }
+    .h-\[240px\] { height: 240px; }
+    .h-\[285px\] { height: 285px; }
+    .h-\[300px\] { height: 300px; }
+    .h-\[305px\] { height: 305px; }
+    .min-h-0 { min-height: 0px; }
+    .max-h-\[55vh\] { max-height: 55vh; }
+    .max-h-\[65vh\] { max-height: 65vh; }
+
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .fixed { position: fixed; }
+    .inset-0 { inset: 0px; }
+    .z-10 { z-index: 10; }
+    .z-50 { z-index: 50; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-auto { overflow: auto; }
+    .overflow-y-auto { overflow-y: auto; }
+    .object-cover { object-fit: cover; }
+    .pointer-events-none { pointer-events: none; }
+    .pointer-events-auto { pointer-events: auto; }
+    .cursor-pointer { cursor: pointer; }
+    .cursor-default { cursor: default; }
+
+    .text-\[10px\] { font-size: 10px; line-height: 1.35; }
+    .text-\[11px\] { font-size: 11px; line-height: 1.4; }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    .text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+    .text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+    .font-normal { font-weight: 400; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .leading-tight { line-height: 1.25; }
+    .leading-snug { line-height: 1.375; }
+    .leading-relaxed { line-height: 1.625; }
+    .leading-\[1\.06\] { line-height: 1.06; }
+    .tracking-tight { letter-spacing: -0.025em; }
+    .tracking-widest { letter-spacing: 0.1em; }
+    .text-left { text-align: left; }
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+
+    .bg-white { background-color: #ffffff; }
+    .bg-white\/65 { background-color: rgba(255, 255, 255, 0.65); }
+    .bg-white\/85 { background-color: rgba(255, 255, 255, 0.85); }
+    .opacity-75 { opacity: 0.75; }
+    .border { border-width: 1px; }
+    .border-t { border-top-width: 1px; }
+    .border-dashed { border-style: dashed; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-3xl { border-radius: 1.5rem; }
+    .rounded-full { border-radius: 9999px; }
+    .rounded-t-2xl { border-top-left-radius: 1rem; border-top-right-radius: 1rem; }
+
+    .shadow { box-shadow: 0 1px 3px 0 rgba(0,0,0,.1), 0 1px 2px -1px rgba(0,0,0,.1); }
+    .shadow-sm { box-shadow: 0 1px 2px 0 rgba(0,0,0,.05); }
+    .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0,0,0,.25); }
+    .backdrop-blur-md { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+
+    .transition-all { transition-property: all; transition-timing-function: cubic-bezier(.4,0,.2,1); transition-duration: 150ms; }
+    .transition-colors { transition-property: color, background-color, border-color; transition-timing-function: cubic-bezier(.4,0,.2,1); transition-duration: 150ms; }
+    .transition-transform { transition-property: transform; transition-timing-function: cubic-bezier(.4,0,.2,1); transition-duration: 150ms; }
+    .hover\:-translate-y-1:hover { transform: translateY(-0.25rem); }
+    .hover\:bg-sky-50:hover { background-color: #f0f9ff; }
+    .hover\:bg-slate-100:hover { background-color: #f1f5f9; }
+    .hover\:bg-slate-200\/70:hover { background-color: rgba(226, 232, 240, 0.7); }
+    .hover\:border-sky-400:hover { border-color: #38bdf8; }
+    .focus\:border-sky-600:focus { border-color: #0284c7; outline: none; }
+
+    /* Print / Export PDF 16:9 Landscape Slide-Per-Page */
+    @page { size: 16in 9in landscape; margin: 0; }
+    @media print {
+      html, body { background: #ffffff !important; height: auto !important; overflow: visible !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      #login-gate, #top-chrome, #vertical-slide-rail, #unhide-chrome-btn, dialog { display: none !important; }
+      #app-deck { display: block !important; height: auto !important; overflow: visible !important; }
+      #deck-scroller { height: auto !important; overflow: visible !important; scroll-snap-type: none !important; }
+      .slide-slot { height: 9in !important; width: 16in !important; page-break-after: always; break-after: page; display: flex !important; align-items: center !important; justify-content: center !important; padding: 0 !important; background: #F2F6FB !important; }
+      .ppt-frame { transform: none !important; width: 1280px !important; height: 720px !important; box-shadow: none !important; border-radius: 0 !important; }
+    }
+  </style>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --desk-bg: #DCE5F0;
+      --canvas: #F2F6FB;
+      --surface: #FAFCFF;
+      --ink: #0B1F3A;
+      --ink-soft: #475A73;
+      --ink-muted: #7688A1;
+      --ocean: #0284C7;
+      --ocean-deep: #075985;
+      --teal: #0D9488;
+      --amber: #D97706;
+      --slate-line: rgba(11, 31, 58, 0.11);
+      --slate-strong: rgba(2, 132, 199, 0.40);
+      --font-display: 'Anuphan', sans-serif;
+      --font-body: 'IBM Plex Sans Thai', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: var(--font-body);
+      background:
+        radial-gradient(circle at 20% 20%, rgba(250, 252, 255, 0.72), transparent 55%),
+        linear-gradient(135deg, #DDE7F3 0%, #CFDCEB 100%);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .font-display { font-family: var(--font-display); }
+    .font-mono-sci { font-family: var(--font-mono); }
+
+    /* =========================================================
+       NATIVE VERTICAL SCROLL-SNAP DECK (1 SCREEN = 1 16:9 SLIDE)
+       ========================================================= */
+    #deck-scroller {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .slide-slot {
+      width: 100%;
+      height: 100vh;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Exact 1280 x 720 PowerPoint 16:9 Frame Auto-Scaled to Fit 100% Inside 100vh */
+    .ppt-frame {
+      width: 1280px;
+      height: 720px;
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      background: var(--surface);
+      box-shadow:
+        0 34px 72px -24px rgba(11, 31, 58, 0.30),
+        0 0 0 1px rgba(11, 31, 58, 0.10);
+      transform-origin: center center;
+      flex-shrink: 0;
+      will-change: transform;
+    }
+
+    /* Per-Slide Multi-Depth 2.5D Parallax Layers (Driven by Scroll + Pointer) */
+    .px-far, .px-mid, .px-near {
+      will-change: transform;
+    }
+
+    .slide-bg-decor {
+      position: absolute;
+      inset: -48px;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        linear-gradient(to right, rgba(11, 31, 58, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(11, 31, 58, 0.035) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    .slide-stripe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      z-index: 10;
+    }
+
+    /* =========================================================
+       SLIDE 0: 3-PLANE 2.5D PARALLAX COVER (1280x720)
+       ========================================================= */
+    .hero-layer {
+      position: absolute;
+      inset: -6%;
+      width: 112%;
+      height: 112%;
+      object-fit: cover;
+      will-change: transform;
+      user-select: none;
+      pointer-events: none;
+    }
+    #hero-z-scene { z-index: 1; }
+    #hero-z-title {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: 86px;
+      text-align: center;
+      pointer-events: none;
+      will-change: transform;
+    }
+    #hero-z-title::before {
+      content: "";
+      position: absolute;
+      top: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 980px;
+      height: 310px;
+      background: radial-gradient(closest-side, rgba(250, 252, 255, 0.80) 0%, rgba(250, 252, 255, 0.38) 54%, rgba(250, 252, 255, 0) 100%);
+      z-index: -1;
+    }
+    #hero-z-mid { z-index: 3; }
+    #hero-z-near { z-index: 4; }
+
+    /* =========================================================
+       KINETIC ANIMATIONS & SVG ECOSYSTEM
+       ========================================================= */
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -28; }
+    }
+    .eco-flow-line {
+      stroke-dasharray: 6 8;
+      animation: dashFlow 1.6s linear infinite;
+    }
+    .eco-node {
+      cursor: pointer;
+      transition: transform 0.2s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .eco-node:hover { transform: scale(1.05); }
+
+    /* =========================================================
+       TOP BAR + VERTICAL RIGHT-EDGE SLIDE NAVIGATOR
+       ========================================================= */
+    #presenter-top-bar {
+      position: fixed;
+      top: 10px;
+      left: 16px;
+      right: 16px;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    #vertical-slide-rail {
+      position: fixed;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 6px;
+      border-radius: 999px;
+      background: rgba(250, 252, 255, 0.92);
+      border: 1px solid var(--slate-line);
+      box-shadow: 0 12px 28px -10px rgba(11, 31, 58, 0.18);
+      backdrop-filter: blur(12px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    body.chrome-hidden #presenter-top-bar {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-16px);
+    }
+    body.chrome-hidden #vertical-slide-rail {
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(20px, -50%);
+    }
+
+    #unhide-chrome-btn {
+      position: fixed;
+      bottom: 12px;
+      right: 16px;
+      z-index: 45;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    body.chrome-hidden #unhide-chrome-btn {
+      opacity: 0.72;
+      pointer-events: auto;
+    }
+    body.chrome-hidden #unhide-chrome-btn:hover { opacity: 1; }
+
+    .v-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(11, 31, 58, 0.30);
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+    .v-dot:hover { border-color: var(--ocean); transform: scale(1.15); }
+    .v-dot.is-active {
+      height: 26px;
+      background: var(--ink);
+      border-color: var(--ink);
+    }
+
+    /* Subtle sleek scrollbar */
+    #deck-scroller::-webkit-scrollbar { width: 6px; }
+    #deck-scroller::-webkit-scrollbar-track { background: transparent; }
+    #deck-scroller::-webkit-scrollbar-thumb { background: rgba(11, 31, 58, 0.20); border-radius: 999px; }
+
+    dialog {
+      background: transparent;
+      border: none;
+      padding: 0;
+      max-width: 92vw;
+      overflow: visible;
+    }
+    dialog::backdrop {
+      background: rgba(11, 31, 58, 0.48);
+      backdrop-filter: blur(6px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #deck-scroller { scroll-behavior: auto; }
+      .hero-layer, #hero-z-title, .px-far, .px-mid, .px-near { transform: none !important; }
+      .eco-flow-line { animation: none !important; }
+    }
+  
+    /* PeerJS Mobile Remote Control UI */
+    #remote-blackout-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9990;
+      background: #071324;
+      color: rgba(248, 250, 252, 0.45);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+    #remote-blackout-overlay.is-active { display: flex; }
+    #remote-toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 9995;
+      background: rgba(11, 31, 58, 0.94);
+      color: #F8FAFC;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 12px 30px rgba(11, 31, 58, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    #remote-toast.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    #remote-qr-box {
+      width: 212px;
+      height: 212px;
+      padding: 10px;
+      background: #FFFFFF;
+      border-radius: 18px;
+      border: 1px solid var(--slate-line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+    }
+    #remote-qr-box img, #remote-qr-box canvas {
+      width: 192px !important;
+      height: 192px !important;
+    }
+    #remote-status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #94A3B8;
+      display: inline-block;
+      transition: background 0.2s ease;
+    }
+    #remote-status-dot.is-ready { background: #0284C7; }
+    #remote-status-dot.is-connected { background: #10B981; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25); }
+    #remote-status-dot.is-error { background: #EF4444; }
+    @media print {
+      #remote-blackout-overlay, #remote-toast, #remote-dialog { display: none !important; }
+    }
+  </style>
+<style id="waghor-no-zoom-css">*,*::before,*::after{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y;}html,body{touch-action:pan-x pan-y!important;-ms-touch-action:pan-x pan-y!important;}@supports (-webkit-touch-callout:none){input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:max(16px,1em)!important;}}</style><script id="waghor-no-zoom-js">(function(){var o={passive:false,capture:true};var p=function(e){if(e.cancelable!==false)e.preventDefault();};var t=function(e){if((e.touches&&e.touches.length>1)||(typeof e.scale==="number"&&e.scale!==1)){if(e.cancelable!==false)e.preventDefault();}};["gesturestart","gesturechange","gestureend"].forEach(function(ev){document.addEventListener(ev,p,o);window.addEventListener(ev,p,o);});document.addEventListener("touchstart",t,o);document.addEventListener("touchmove",t,o);})();</script>
+</head>
+<body>
+
+  <!-- =========================================================
+       LOGIN GATE (WAGHOR CENTRAL SSO)
+       ========================================================= -->
+  <div id="login-gate" class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8 overflow-y-auto">
+    <img src="assets/hero_scene.webp" alt=""
+         class="fixed inset-0 w-full h-full object-cover scale-105 filter brightness-95" />
+    <div class="fixed inset-0" style="background: linear-gradient(135deg, rgba(242, 246, 251, 0.88) 0%, rgba(242, 246, 251, 0.72) 55%, rgba(11, 31, 58, 0.35) 100%); backdrop-filter: blur(8px);"></div>
+
+    <div class="relative z-10 max-w-5xl w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 space-y-4">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium border"
+             style="background: var(--surface); border-color: var(--slate-line); color: var(--ocean-deep);">
+          <i data-lucide="waves" class="w-3.5 h-3.5"></i>
+          <span>กลุ่มพิพิธภัณฑ์สัตว์น้ำ อุทยานวิทยาศาสตร์พระจอมเกล้า ณ หว้ากอ</span>
+        </div>
+
+        <h1 class="font-display text-3xl sm:text-5xl font-bold leading-tight tracking-tight" style="color: var(--ink);">
+          สไลด์นำเสนอผลการปฏิบัติงาน<br />ประจำเดือนผ่าน AquaHub
+        </h1>
+
+        <p class="text-base leading-relaxed max-w-xl" style="color: var(--ink-soft);">
+          สรุปผลการปฏิบัติงานประจำเดือนทั้ง 5 กลุ่มงาน แยก 1 หน้าต่อ 1 งาน อ้างอิงข้อมูลจากรายงานประจำเดือนจริง
+        </p>
+
+        <div class="flex flex-wrap gap-2 pt-1 text-xs font-mono-sci" style="color: var(--ink-soft);">
+          <span class="px-3 py-1 rounded-lg border bg-white/85" style="border-color: var(--slate-line);">AquaLog</span>
+          <span class="px-3 py-1 rounded-lg border bg-white/85" style="border-color: var(--slate-line);">AquaBreed</span>
+          <span class="px-3 py-1 rounded-lg border bg-white/85" style="border-color: var(--slate-line);">AquaLab</span>
+          <span class="px-3 py-1 rounded-lg border bg-white/85" style="border-color: var(--slate-line);">Schedule / Voice / Quest</span>
+          <span class="px-3 py-1 rounded-lg border border-dashed bg-white/65" style="border-color: var(--slate-strong); color: var(--ink-muted);">สุขภาพสัตว์น้ำ (Coming Soon)</span>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="rounded-3xl p-6 sm:p-8 space-y-5 border shadow-2xl" style="background: rgba(250, 252, 255, 0.95); border-color: var(--slate-line);">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0"
+                 style="background: var(--ink); color: var(--surface);">
+              <i data-lucide="shield-check" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h2 class="font-display font-bold text-lg">Waghor Central SSO</h2>
+              <p class="text-xs" style="color: var(--ink-muted);">ยืนยันตัวตนเพื่อเปิดสไลด์นำเสนอ ผอ.</p>
+            </div>
+          </div>
+
+          <form id="sso-login-form" class="space-y-4">
+            <div>
+              <label for="sso-id" class="block text-xs font-medium mb-1.5" style="color: var(--ink-soft);">รหัสเจ้าหน้าที่ / ผู้บริหาร</label>
+              <input id="sso-id" type="text" value="DIRECTOR_WAGHOR"
+                     class="w-full px-4 py-2.5 rounded-xl text-sm font-mono-sci border outline-none focus:border-sky-600"
+                     style="background: var(--canvas); border-color: var(--slate-line); color: var(--ink);" />
+            </div>
+            <div>
+              <label for="sso-pass" class="block text-xs font-medium mb-1.5" style="color: var(--ink-soft);">รหัสผ่าน (Demo)</label>
+              <input id="sso-pass" type="password" value="256900"
+                     class="w-full px-4 py-2.5 rounded-xl text-sm font-mono-sci border outline-none focus:border-sky-600"
+                     style="background: var(--canvas); border-color: var(--slate-line); color: var(--ink);" />
+            </div>
+
+            <button type="submit"
+                    class="w-full py-3 px-5 rounded-xl font-display font-semibold text-sm flex items-center justify-center gap-2 transition-transform active:scale-[0.98]"
+                    style="background: var(--ink); color: var(--surface);">
+              <i data-lucide="presentation" class="w-4 h-4"></i>
+              <span>เปิดสไลด์นำเสนอ 16:9 (Demo ผอ.)</span>
+            </button>
+
+            <button id="faceid-login-btn" type="button"
+                    class="w-full py-2.5 px-5 rounded-xl text-xs font-medium flex items-center justify-center gap-2 border transition-colors hover:bg-sky-50"
+                    style="background: var(--surface); border-color: var(--slate-line); color: var(--ocean-deep);">
+              <i data-lucide="scan-face" class="w-4 h-4"></i>
+              <span>จำลองยืนยันตัวตนด้วย Face ID / Touch ID</span>
+            </button>
+          </form>
+
+          <p id="sso-status-msg" class="text-center text-xs h-4 font-medium" style="color: var(--teal);"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       NATIVE VERTICAL SCROLL-SNAP POWERPOINT DECK
+       ========================================================= -->
+  <div id="app-deck" class="hidden">
+    <!-- Top Floating Bar -->
+    <header id="presenter-top-bar">
+      <div class="pointer-events-auto flex items-center gap-2">
+        <button id="wordmark-top-btn" type="button"
+                class="flex items-center gap-2 px-3.5 py-1.5 rounded-full border backdrop-blur-md text-xs font-display font-bold shadow-sm"
+                style="background: rgba(250, 252, 255, 0.92); border-color: var(--slate-line); color: var(--ink);">
+          <i data-lucide="waves" class="w-3.5 h-3.5" style="color: var(--ocean);"></i>
+          <span>WAGHOR AQUARIUM</span>
+        </button>
+        <span id="top-slide-title" class="px-3.5 py-1.5 rounded-full border text-xs font-display font-medium backdrop-blur-md"
+              style="background: rgba(250, 252, 255, 0.90); border-color: var(--slate-line); color: var(--ink-soft);">
+          หน้าปก : พิพิธภัณฑ์สัตว์น้ำหว้ากอ
+        </span>
+      </div>
+
+      <div class="pointer-events-auto flex items-center gap-2">
+        <div class="flex items-center p-1 rounded-full border backdrop-blur-md text-xs shadow-sm"
+             style="background: rgba(250, 252, 255, 0.92); border-color: var(--slate-line);">
+          <button type="button" data-month="2026-10" class="month-pill px-2.5 py-1 rounded-full font-medium">ต.ค. 69</button>
+          <button type="button" data-month="2026-11" class="month-pill px-2.5 py-1 rounded-full font-medium">พ.ย. 69</button>
+          <button type="button" data-month="2026-12" class="month-pill px-2.5 py-1 rounded-full font-medium" style="background: var(--ink); color: var(--surface);">ธ.ค. 69</button>
+        </div>
+
+        <button id="open-brief-dialog-btn" type="button"
+                class="px-3.5 py-1.5 rounded-full text-xs font-display font-semibold flex items-center gap-1.5 shadow-sm"
+                style="background: var(--ocean); color: var(--surface);">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          <span>สรุปให้ ผอ.</span>
+        </button>
+
+        <button id="open-notes-dialog-btn" type="button" title="หมายเหตุและข้อเสนอแนะเต็ม"
+                class="px-3 py-1.5 rounded-full border backdrop-blur-md text-xs font-display font-medium flex items-center gap-1.5 shadow-sm"
+                style="background: rgba(250, 252, 255, 0.92); border-color: var(--slate-line); color: var(--ink);">
+          <i data-lucide="message-square-text" class="w-3.5 h-3.5" style="color: var(--teal);"></i>
+          <span>หมายเหตุเต็ม</span>
+        </button>
+
+        <button id="sync-live-btn" type="button" title="สถานะข้อมูล / ซิงก์จาก Google Sheets"
+                class="px-2.5 py-1.5 rounded-full border backdrop-blur-md text-xs font-mono-sci font-medium flex items-center gap-1.5 shadow-sm"
+                style="background: rgba(250, 252, 255, 0.92); border-color: var(--slate-line); color: var(--ink-soft);">
+          <span id="data-source-dot" style="width:7px;height:7px;border-radius:999px;background:#D97706;display:inline-block;"></span>
+          <span id="data-source-label">Demo</span>
+        </button>
+
+        <button id="print-pdf-btn" type="button" title="พิมพ์ / บันทึกเป็น PDF (16:9)"
+                class="p-2 rounded-full border backdrop-blur-md shadow-sm"
+                style="background: rgba(250, 252, 255, 0.92); border-color: var(--slate-line); color: var(--ink-soft);">
+          <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+        </button>
+
+        <button id="remote-btn" type="button" title="รีโมทคุมสไลด์ผ่านมือถือ (R)"
+                class="px-3 py-1.5 rounded-full border backdrop-blur-md text-xs font-display font-medium flex items-center gap-1.5 shadow-sm"
+                style="background: rgba(250, 252, 255, 0.92); border-color: var(--slate-line); color: var(--ink);">
+          <span id="remote-status-dot"></span>
+          <i data-lucide="smartphone" class="w-3.5 h-3.5" style="color: var(--ocean);"></i>
+          <span id="remote-btn-label">รีโมท</span>
+        </button>
+
+        <button id="fullscreen-btn" type="button" title="โหมดเต็มจอห้องประชุม (F)"
+                class="p-2 rounded-full border backdrop-blur-md shadow-sm"
+                style="background: rgba(250, 252, 255, 0.92); border-color: var(--slate-line); color: var(--ink-soft);">
+          <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+        </button>
+
+        <button id="open-json-dialog-btn" type="button" title="โครงสร้าง Auto-Sync JSON"
+                class="p-2 rounded-full border backdrop-blur-md shadow-sm"
+                style="background: rgba(250, 252, 255, 0.92); border-color: var(--slate-line); color: var(--ink-soft);">
+          <i data-lucide="braces" class="w-3.5 h-3.5"></i>
+        </button>
+
+        <button id="hide-chrome-btn" type="button" title="ซ่อนแถบควบคุม"
+                class="p-2 rounded-full border backdrop-blur-md shadow-sm"
+                style="background: rgba(250, 252, 255, 0.92); border-color: var(--slate-line); color: var(--ink-soft);">
+          <i data-lucide="eye-off" class="w-3.5 h-3.5"></i>
+        </button>
+
+        <button id="signout-btn" type="button" title="กลับหน้า Central SSO"
+                class="p-2 rounded-full border backdrop-blur-md shadow-sm"
+                style="background: rgba(250, 252, 255, 0.92); border-color: var(--slate-line); color: var(--ink-soft);">
+          <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Right-Edge Vertical Slide Navigator -->
+    <nav id="vertical-slide-rail" aria-label="แถบเลื่อนสไลด์แนวตั้ง">
+      <button id="prev-slide-btn" type="button" class="p-1.5 rounded-full hover:bg-slate-200/70 transition-colors" title="เลื่อนขึ้น (↑)">
+        <i data-lucide="chevron-up" class="w-4 h-4"></i>
+      </button>
+
+      <button type="button" class="v-dot is-active" data-nav-slide="0" title="หน้าปก"></button>
+      <button type="button" class="v-dot" data-nav-slide="1" title="ภาพรวม 5 กลุ่มงาน"></button>
+      <button type="button" class="v-dot" data-nav-slide="2" title="งานจัดหาและจัดแสดง (AquaLog)"></button>
+      <button type="button" class="v-dot" data-nav-slide="3" title="งานเพาะเลี้ยง (AquaBreed)"></button>
+      <button type="button" class="v-dot" data-nav-slide="4" title="งานคุณภาพน้ำ (AquaLab)"></button>
+      <button type="button" class="v-dot" data-nav-slide="5" title="งานส่งเสริมวิชาการและพัฒนาสื่อ"></button>
+
+      <button id="next-slide-btn" type="button" class="p-1.5 rounded-full hover:bg-slate-200/70 transition-colors" title="เลื่อนลง (↓)">
+        <i data-lucide="chevron-down" class="w-4 h-4"></i>
+      </button>
+    </nav>
+
+    <button id="unhide-chrome-btn" type="button"
+            class="px-3 py-1.5 rounded-full border text-xs font-display font-medium flex items-center gap-1.5 shadow"
+            style="background: var(--surface); border-color: var(--slate-line); color: var(--ink);">
+      <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+      <span>แสดงแถบควบคุม</span>
+    </button>
+
+    <!-- =========================================================
+         NATIVE VERTICAL SCROLL-SNAP CONTAINER (6 SLIDES x 100vh)
+         ========================================================= -->
+    <main id="deck-scroller" tabindex="0">
+
+      <!-- SLIDE 0: 3-PLANE 2.5D PARALLAX COVER -->
+      <section class="slide-slot" data-slide="0" aria-label="หน้าปกนำเสนอ">
+        <div class="ppt-frame">
+          <img id="hero-z-scene" class="hero-layer"
+               src="assets/hero_scene.webp"
+               alt="โถงจัดแสดงใต้น้ำพิพิธภัณฑ์สัตว์น้ำหว้ากอ" />
+
+          <div id="hero-z-title">
+            <p id="cover-month-badge" class="font-mono-sci text-sm font-semibold tracking-widest uppercase mb-3"
+               style="color: var(--ocean-deep);">
+              AQUAHUB AUTO-SYNC · ธันวาคม 2569
+            </p>
+            <h1 class="font-display font-bold tracking-tight leading-[1.06]" style="font-size: 74px; color: var(--ink);">
+              พิพิธภัณฑ์สัตว์น้ำหว้ากอ
+            </h1>
+            <p class="font-display text-2xl font-medium mt-3" style="color: var(--ink-soft);">
+              รายงานผลการปฏิบัติงานประจำเดือนของทั้ง 5 กลุ่มงาน
+            </p>
+          </div>
+
+          <img id="hero-z-mid" class="hero-layer"
+               src="assets/hero_mid.webp" alt="" />
+          <img id="hero-z-near" class="hero-layer"
+               src="assets/hero_near.webp" alt="" />
+        </div>
+      </section>
+
+      <!-- SLIDE 1: EXECUTIVE HUB & 5-UNIT ECOSYSTEM DIAGRAM -->
+      <section class="slide-slot" data-slide="1" aria-label="ภาพรวม 5 กลุ่มงาน">
+        <div class="ppt-frame">
+          <div class="slide-bg-decor px-far"></div>
+          <div class="slide-stripe" style="background: linear-gradient(90deg, #0B1F3A, #0284C7, #0D9488);"></div>
+          <div class="relative z-10 h-full w-full px-10 pt-8 pb-7 flex flex-col justify-between gap-5">
+            <div class="grid grid-cols-12 gap-7 items-center flex-1 min-h-0">
+              <div class="col-span-5 space-y-4 px-mid">
+                <div class="font-mono-sci text-xs font-semibold" style="color: var(--ocean);">AQUAHUB MONTHLY REPORT AGGREGATOR</div>
+                <h2 class="font-display text-4xl font-bold leading-tight">
+                  ภาพรวม 5 กลุ่มงาน<br />บน AquaHub
+                </h2>
+                <p id="hub-summary-copy" class="text-sm leading-relaxed" style="color: var(--ink-soft);"></p>
+
+                <div class="grid grid-cols-3 gap-3 pt-1 px-near">
+                  <div class="rounded-2xl p-3.5 border shadow-sm" style="background: var(--canvas); border-color: var(--slate-line);">
+                    <div class="text-[11px] font-mono-sci" style="color: var(--ink-muted);">KPI รวม</div>
+                    <div id="kpi-overall" class="font-display text-2xl font-bold mt-0.5" style="color: var(--ocean);">96.4%</div>
+                  </div>
+                  <div class="rounded-2xl p-3.5 border shadow-sm" style="background: var(--canvas); border-color: var(--slate-line);">
+                    <div class="text-[11px] font-mono-sci" style="color: var(--ink-muted);">เชื่อมต่อแล้ว</div>
+                    <div class="font-display text-2xl font-bold mt-0.5" style="color: var(--teal);">4 / 5</div>
+                  </div>
+                  <div class="rounded-2xl p-3.5 border shadow-sm" style="background: var(--canvas); border-color: var(--slate-line);">
+                    <div class="text-[11px] font-mono-sci" style="color: var(--ink-muted);">Auto-Sync</div>
+                    <div id="kpi-sync-short" class="font-display text-lg font-bold mt-1.5 leading-tight">20 ธ.ค.</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-span-7 rounded-3xl p-4 border flex flex-col justify-center h-full px-near shadow-sm"
+                   style="background: var(--canvas); border-color: var(--slate-line);">
+                <div class="flex items-center justify-between mb-1 px-1">
+                  <span class="font-display font-bold text-xs">แผนผังจุดรวมยอดกลาง AquaHub (คลิกโหนดเพื่อเลื่อนไปยังงานนั้น)</span>
+                  <span id="eco-hover-hint" class="font-mono-sci text-[11px] px-2.5 py-0.5 rounded-full bg-white" style="color: var(--ocean-deep);">พร้อมซิงก์อัตโนมัติ</span>
+                </div>
+                <svg id="ecosystem-svg" viewBox="0 0 760 320" class="w-full h-[300px] select-none" role="img" aria-label="แผนผังเชื่อมโยง 5 กลุ่มงาน">
+                  <line x1="380" y1="154" x2="120" y2="62" stroke="#0284C7" stroke-width="2" class="eco-flow-line" opacity="0.55" />
+                  <line x1="380" y1="154" x2="640" y2="62" stroke="#0D9488" stroke-width="2" class="eco-flow-line" opacity="0.55" />
+                  <line x1="380" y1="154" x2="120" y2="246" stroke="#075985" stroke-width="2" class="eco-flow-line" opacity="0.55" />
+                  <line x1="380" y1="154" x2="640" y2="246" stroke="#D97706" stroke-width="2" class="eco-flow-line" opacity="0.55" />
+                  <line x1="380" y1="154" x2="380" y2="282" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 5" opacity="0.65" />
+                  <circle cx="380" cy="154" r="102" fill="none" stroke="rgba(11,31,58,0.06)" stroke-width="1" />
+
+                  <g id="eco-center">
+                    <circle cx="380" cy="154" r="52" fill="#0B1F3A" />
+                    <circle cx="380" cy="154" r="60" fill="none" stroke="#0284C7" stroke-width="1.5" opacity="0.4" />
+                    <text x="380" y="148" text-anchor="middle" fill="#FAFCFF" font-family="Anuphan" font-weight="700" font-size="16">AquaHub</text>
+                    <text id="eco-center-sub" x="380" y="169" text-anchor="middle" fill="#7DD3FC" font-family="JetBrains Mono" font-size="11">AUTO-SYNC</text>
+                  </g>
+
+                  <g class="eco-node" data-go-slide="2" data-label="AquaLog : เปิดสไลด์งานจัดหาฯ">
+                    <rect x="18" y="24" width="204" height="72" rx="16" fill="#FAFCFF" stroke="#0284C7" stroke-width="1.5" />
+                    <text x="36" y="53" fill="#0B1F3A" font-family="Anuphan" font-weight="700" font-size="15">จัดหาและจัดแสดง</text>
+                    <text x="36" y="76" fill="#0284C7" font-family="JetBrains Mono" font-size="12">AquaLog</text>
+                  </g>
+
+                  <g class="eco-node" data-go-slide="3" data-label="AquaBreed : เปิดสไลด์งานเพาะเลี้ยง">
+                    <rect x="538" y="24" width="204" height="72" rx="16" fill="#FAFCFF" stroke="#0D9488" stroke-width="1.5" />
+                    <text x="556" y="53" fill="#0B1F3A" font-family="Anuphan" font-weight="700" font-size="15">งานเพาะเลี้ยง</text>
+                    <text x="556" y="76" fill="#0D9488" font-family="JetBrains Mono" font-size="12">AquaBreed</text>
+                  </g>
+
+                  <g class="eco-node" data-go-slide="4" data-label="AquaLab : เปิดสไลด์งานคุณภาพน้ำ">
+                    <rect x="18" y="210" width="204" height="72" rx="16" fill="#FAFCFF" stroke="#075985" stroke-width="1.5" />
+                    <text x="36" y="239" fill="#0B1F3A" font-family="Anuphan" font-weight="700" font-size="15">งานคุณภาพน้ำ</text>
+                    <text x="36" y="262" fill="#075985" font-family="JetBrains Mono" font-size="12">AquaLab</text>
+                  </g>
+
+                  <g class="eco-node" data-go-slide="5" data-label="Schedule / Voice / Quest : เปิดสไลด์งานส่งเสริมฯ">
+                    <rect x="538" y="210" width="204" height="72" rx="16" fill="#FAFCFF" stroke="#D97706" stroke-width="1.5" />
+                    <text x="556" y="239" fill="#0B1F3A" font-family="Anuphan" font-weight="700" font-size="15">ส่งเสริมวิชาการฯ</text>
+                    <text x="556" y="262" fill="#D97706" font-family="JetBrains Mono" font-size="11">Schedule · Voice · Quest</text>
+                  </g>
+
+                  <g class="eco-node" data-label="งานสุขภาพสัตว์น้ำ : Coming Soon">
+                    <rect x="278" y="270" width="204" height="42" rx="13" fill="#FAFCFF" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5 4" />
+                    <text x="380" y="296" text-anchor="middle" fill="#64748B" font-family="Anuphan" font-weight="600" font-size="13">สุขภาพสัตว์น้ำ (Coming Soon)</text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+
+            <div id="overview-cards-grid" class="grid grid-cols-5 gap-3.5 shrink-0 px-mid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: งานจัดหาและจัดแสดง (AquaLog) -->
+      <section class="slide-slot" data-slide="2" aria-label="งานจัดหาและจัดแสดง">
+        <div class="ppt-frame">
+          <div class="slide-bg-decor px-far"></div>
+          <div class="slide-stripe" style="background: var(--ocean);"></div>
+          <div class="relative z-10 h-full w-full px-10 pt-8 pb-7 flex flex-col justify-between gap-4">
+            <div class="grid grid-cols-12 gap-5 items-center shrink-0 px-mid">
+              <div class="col-span-5 space-y-1">
+                <span class="font-mono-sci text-xs font-semibold px-3 py-1 rounded-full border inline-block"
+                      style="background: var(--canvas); border-color: var(--slate-line); color: var(--ocean);">AquaLog · สรุปรายงานประจำเดือน (46 ตู้จัดแสดง)</span>
+                <h2 class="font-display text-3xl font-bold">งานจัดหาและจัดแสดง</h2>
+                <p class="text-xs" style="color: var(--ink-soft);">อ้างอิงโครงสร้างบันทึกข้อความสรุปยอดสัตว์น้ำประจำเดือน (135 ชนิดมาตรฐาน)</p>
+              </div>
+              <div id="acq-stock-flow" class="col-span-7 grid grid-cols-4 gap-2.5 px-near"></div>
+            </div>
+
+            <div id="acq-intake-grid" class="grid grid-cols-4 gap-3.5 shrink-0 px-near"></div>
+
+            <div class="grid grid-cols-12 gap-6 flex-1 min-h-0 px-mid">
+              <div class="col-span-6 rounded-3xl p-5 border flex flex-col justify-center" style="background: var(--canvas); border-color: var(--slate-line);">
+                <h3 class="font-display font-bold text-sm mb-2">สัดส่วนการรับเข้าสัตว์น้ำตาม 4 หมวดมาตรฐาน (ตัว)</h3>
+                <div class="relative h-[220px] w-full">
+                  <canvas id="chart-acquisition"></canvas>
+                </div>
+              </div>
+              <div class="col-span-6 rounded-3xl p-6 border flex flex-col justify-center space-y-3.5" style="background: var(--canvas); border-color: var(--slate-line);">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-display font-bold text-base">สรุปรายงานตู้จัดแสดงและการสูญเสีย</h3>
+                  <span id="acq-species-split" class="font-mono-sci text-xs px-2.5 py-1 rounded-lg bg-white" style="color: var(--ocean-deep);">น้ำจืด 54 · น้ำเค็ม 81 ชนิด</span>
+                </div>
+                <ul id="acq-highlights" class="space-y-2.5 text-sm leading-relaxed" style="color: var(--ink-soft);"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: งานเพาะเลี้ยง (AquaBreed) -->
+      <section class="slide-slot" data-slide="3" aria-label="งานเพาะเลี้ยง">
+        <div class="ppt-frame">
+          <div class="slide-bg-decor px-far"></div>
+          <div class="slide-stripe" style="background: var(--teal);"></div>
+          <div class="relative z-10 h-full w-full px-10 pt-8 pb-7 grid grid-cols-12 gap-7 items-center">
+            <div class="col-span-6 rounded-3xl p-6 border flex flex-col justify-between h-full px-near shadow-sm"
+                 style="background: var(--canvas); border-color: var(--slate-line);">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 class="font-display font-bold text-lg">งานผลิตแพลงก์ตอนและอาหารมีชีวิต</h3>
+                  <p class="text-xs" style="color: var(--ink-muted);">PlanktonLab_Logs · MassAlgae_Logs · LiveFeed_Logs</p>
+                </div>
+                <div id="breed-total-badge" class="font-display font-bold text-2xl" style="color: var(--teal);">1,420 ลิตร</div>
+              </div>
+
+              <div id="breed-kinetic-bars" class="grid grid-cols-4 gap-5 items-end h-[285px] pt-5 px-2"></div>
+
+              <div id="breed-feed-kpis" class="pt-4 border-t grid grid-cols-3 gap-3" style="border-color: var(--slate-line);"></div>
+            </div>
+
+            <div class="col-span-6 flex flex-col justify-between h-full py-1 px-mid">
+              <div class="space-y-2">
+                <span class="font-mono-sci text-xs font-semibold px-3 py-1 rounded-full border inline-block"
+                      style="background: var(--canvas); border-color: var(--slate-line); color: var(--teal);">AquaBreed · รายงานประจำเดือน (3 โซนน้ำจืด · 16 บ่อน้ำเค็ม)</span>
+                <h2 class="font-display text-3xl font-bold leading-tight">งานเพาะเลี้ยงและอนุบาลสัตว์น้ำ</h2>
+                <p class="text-sm leading-relaxed" style="color: var(--ink-soft);">
+                  สรุปยอดพ่อแม่พันธุ์ ลูกพันธุ์ สัตว์น้ำพร้อมจัดแสดง และการโอนส่งเข้าตู้จัดแสดง AquaLog (ไม่รวมรายการที่ปฏิเสธรับเข้า)
+                </p>
+              </div>
+
+              <div id="breed-stage-grid" class="grid grid-cols-2 gap-3 px-near"></div>
+
+              <div class="rounded-3xl p-5 border space-y-2.5" style="background: var(--canvas); border-color: var(--slate-line);">
+                <h3 class="font-display font-bold text-sm">หมายเหตุจากบันทึกข้อความประจำเดือน</h3>
+                <ul id="breed-highlights" class="space-y-2 text-xs sm:text-sm leading-relaxed" style="color: var(--ink-soft);"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: งานคุณภาพน้ำ (AquaLab) -->
+      <section class="slide-slot" data-slide="4" aria-label="งานคุณภาพน้ำ">
+        <div class="ppt-frame">
+          <div class="slide-bg-decor px-far"></div>
+          <div class="slide-stripe" style="background: var(--ocean-deep);"></div>
+          <div class="relative z-10 h-full w-full px-10 pt-8 pb-7 flex flex-col justify-between gap-4">
+            <div class="flex items-end justify-between shrink-0 px-mid">
+              <div class="space-y-1">
+                <span class="font-mono-sci text-xs font-semibold px-3 py-1 rounded-full border inline-block"
+                      style="background: var(--canvas); border-color: var(--slate-line); color: var(--ocean-deep);">AquaLab · รายงานสรุปคุณภาพน้ำประจำเดือน (4 จุดตรวจหลัก)</span>
+                <h2 class="font-display text-4xl font-bold">งานคุณภาพน้ำและมาตรฐานสิ่งแวดล้อม</h2>
+              </div>
+              <div id="water-round-badge" class="rounded-2xl px-5 py-2.5 border text-right px-near" style="background: var(--canvas); border-color: var(--slate-line);"></div>
+            </div>
+
+            <div id="water-points-grid" class="grid grid-cols-4 gap-3.5 shrink-0 px-near"></div>
+
+            <div class="grid grid-cols-12 gap-6 flex-1 min-h-0 px-mid">
+              <div class="col-span-8 rounded-3xl p-5 border flex flex-col justify-center" style="background: var(--canvas); border-color: var(--slate-line);">
+                <div class="flex items-center justify-between mb-2">
+                  <h3 class="font-display font-bold text-sm">ค่าเฉลี่ยความเค็ม (ppt) และค่า pH ทั้ง 4 จุดตรวจวัด</h3>
+                  <span class="font-mono-sci text-[11px]" style="color: var(--ink-muted);">เกณฑ์มาตรฐาน: pH 7.5 - 8.9 | Salinity 29 - 35 ppt</span>
+                </div>
+                <div class="relative h-[240px] w-full">
+                  <canvas id="chart-water"></canvas>
+                </div>
+              </div>
+              <div class="col-span-4 rounded-3xl p-5 border flex flex-col justify-center space-y-3" style="background: var(--canvas); border-color: var(--slate-line);">
+                <h3 class="font-display font-bold text-sm" style="color: var(--ocean-deep);">หมายเหตุรายงานประจำเดือน (AquaLab)</h3>
+                <ul id="water-highlights" class="space-y-2.5 text-xs sm:text-sm leading-relaxed" style="color: var(--ink-soft);"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: งานส่งเสริมวิชาการและพัฒนาสื่อ -->
+      <section class="slide-slot" data-slide="5" aria-label="งานส่งเสริมวิชาการและพัฒนาสื่อ">
+        <div class="ppt-frame">
+          <div class="slide-bg-decor px-far"></div>
+          <div class="slide-stripe" style="background: var(--amber);"></div>
+          <div class="relative z-10 h-full w-full px-10 pt-8 pb-7 flex flex-col justify-between gap-4">
+            <div class="flex items-center justify-between shrink-0 px-mid">
+              <div class="space-y-1">
+                <span class="font-mono-sci text-xs font-semibold px-3 py-1 rounded-full border inline-block"
+                      style="background: var(--canvas); border-color: var(--slate-line); color: var(--amber);">AquaSchedule · AquaVoice (x̄ / S.D.) · AquaQuest · + แอปอนาคต</span>
+                <h2 class="font-display text-4xl font-bold">งานส่งเสริมวิชาการและพัฒนาสื่อ</h2>
+              </div>
+              <div id="edu-headline-box" class="rounded-2xl px-6 py-2.5 border text-right px-near" style="background: var(--canvas); border-color: var(--slate-line);"></div>
+            </div>
+
+            <div class="grid grid-cols-12 gap-6 flex-1 min-h-0">
+              <div class="col-span-5 flex flex-col justify-between gap-3.5 h-full px-near">
+                <div class="rounded-3xl overflow-hidden border h-[305px] shadow-sm" style="border-color: var(--slate-line);">
+                  <img id="edu-photo" src="assets/edu_activity.webp"
+                       alt="กิจกรรมนำชมพิพิธภัณฑ์สัตว์น้ำหว้ากอ" class="w-full h-full object-cover" />
+                </div>
+
+                <div class="rounded-3xl p-4 border flex-1 flex flex-col justify-center space-y-2" style="background: var(--canvas); border-color: var(--slate-line);">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-display font-bold text-xs">ข้อเสนอแนะเด่นจาก AquaVoice</span>
+                    <span id="edu-voice-stats" class="font-mono-sci text-[11px] font-semibold px-2.5 py-0.5 rounded-full"
+                          style="background: #FEF3C7; color: #92400E;">x̄ 4.86 · S.D. 0.34 (มากที่สุด)</span>
+                  </div>
+                  <p id="edu-voice-quote" class="text-xs sm:text-sm leading-relaxed italic" style="color: var(--ink-soft);"></p>
+                </div>
+              </div>
+
+              <div class="col-span-7 rounded-3xl p-6 border flex flex-col justify-between gap-4 h-full px-mid"
+                   style="background: var(--canvas); border-color: var(--slate-line);">
+                <div class="space-y-3">
+                  <div id="edu-app-tabs" class="flex flex-wrap gap-2"></div>
+                  <div id="edu-app-panel" class="rounded-2xl p-4 border space-y-1 shadow-sm"
+                       style="background: var(--surface); border-color: var(--slate-line);"></div>
+                </div>
+
+                <div class="space-y-1.5">
+                  <h3 class="font-display font-bold text-sm">สถิติผู้เข้าชมหมู่คณะและผู้เล่น AquaQuest รายสัปดาห์</h3>
+                  <div class="relative h-[225px] w-full">
+                    <canvas id="chart-education"></canvas>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- NATIVE DIALOG 1: AI EXECUTIVE BRIEF -->
+  <dialog id="brief-dialog">
+    <div class="rounded-3xl max-w-2xl w-full p-6 sm:p-8 space-y-5 border shadow-2xl" style="background: var(--surface); border-color: var(--slate-line);">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <h3 class="font-display font-bold text-xl">บทสรุปผู้บริหารประจำเดือน</h3>
+          <p id="brief-dialog-month" class="font-mono-sci text-xs mt-1" style="color: var(--ocean);">ธันวาคม 2569</p>
+        </div>
+        <button id="close-brief-dialog" type="button" class="p-2 rounded-xl border hover:bg-slate-100" style="border-color: var(--slate-line);">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="brief-dialog-list" class="space-y-3 text-sm leading-relaxed" style="color: var(--ink-soft);"></div>
+      <div class="flex justify-end pt-2">
+        <button id="ok-brief-dialog" type="button" class="px-5 py-2.5 rounded-xl text-xs font-display font-semibold"
+                style="background: var(--ink); color: var(--surface);">ปิดหน้าต่าง</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- NATIVE DIALOG 2: AUTO-SYNC JSON -->
+  
+    <!-- Full Notes & Visitor Feedback Dialog (Director Meeting Room) -->
+    <dialog id="notes-dialog" class="rounded-3xl p-0 max-w-2xl w-full shadow-2xl border" style="border-color: var(--slate-line); background: var(--surface); color: var(--ink);">
+      <div class="p-6 border-b flex items-center justify-between" style="border-color: var(--slate-line); background: var(--canvas);">
+        <div>
+          <h3 class="font-display font-bold text-lg">หมายเหตุรายเดือนและข้อเสนอแนะฉบับเต็ม</h3>
+          <p id="notes-dialog-month" class="text-xs" style="color: var(--ink-muted);">ประจำเดือน ธันวาคม 2569</p>
+        </div>
+        <button id="close-notes-dialog" type="button" class="p-2 rounded-full hover:bg-slate-200/70">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="notes-dialog-body" class="p-6 space-y-4 max-h-[65vh] overflow-y-auto text-sm"></div>
+      <div class="p-4 border-t flex items-center justify-between text-xs" style="border-color: var(--slate-line); background: var(--canvas); color: var(--ink-muted);">
+        <span>พัฒนาโดย นราธิป ลีธีระ • กลุ่มพิพิธภัณฑ์สัตว์น้ำ อุทยานวิทยาศาสตร์พระจอมเกล้า ณ หว้ากอ</span>
+        <button id="ok-notes-dialog" type="button" class="px-4 py-1.5 rounded-full font-display font-semibold" style="background: var(--ink); color: var(--surface);">ปิดหน้าต่าง</button>
+      </div>
+    </dialog>
+
+  <dialog id="json-dialog">
+    <div class="rounded-3xl max-w-2xl w-full p-6 sm:p-8 space-y-4 border shadow-2xl" style="background: var(--surface); border-color: var(--slate-line);">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <h3 class="font-display font-bold text-lg">โครงสร้างจุดรวมยอดรายเดือน (Auto-Sync JSON)</h3>
+          <p class="text-xs mt-1" style="color: var(--ink-muted);">อิงโครงสร้างหน้าส่งออกรายงานประจำเดือนจริงของ AquaLog, AquaBreed, AquaLab, AquaSchedule, AquaVoice และ AquaQuest</p>
+        </div>
+        <button id="close-json-dialog" type="button" class="p-2 rounded-xl border hover:bg-slate-100" style="border-color: var(--slate-line);">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <pre id="json-dialog-pre" class="p-4 rounded-2xl text-xs font-mono-sci overflow-auto max-h-[55vh] border"
+           style="background: var(--ink); color: #7DD3FC; border-color: var(--slate-line);"></pre>
+    </div>
+  </dialog>
+
+  <!-- NATIVE DIALOG 3: PEERJS MOBILE REMOTE PAIRING -->
+  <dialog id="remote-dialog">
+    <div class="rounded-3xl max-w-md w-full p-6 space-y-5 border shadow-2xl" style="background: var(--surface); border-color: var(--slate-line); color: var(--ink);">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 class="font-display font-bold text-lg flex items-center gap-2">
+            <i data-lucide="smartphone" class="w-5 h-5" style="color: var(--ocean);"></i>
+            <span>รีโมทคุมสไลด์ผ่านมือถือ</span>
+          </h3>
+          <p class="text-xs mt-1" style="color: var(--ink-muted);">สแกน QR Code ด้วยมือถือเพื่อเลื่อนสไลด์และดูโพยพูดแบบ Real-time</p>
+        </div>
+        <button id="close-remote-dialog" type="button" class="p-2 rounded-xl border hover:bg-slate-100" style="border-color: var(--slate-line);">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="p-4 rounded-2xl border text-center space-y-3" style="background: var(--canvas); border-color: var(--slate-line);">
+        <div id="remote-qr-box" aria-label="QR Code สำหรับเชื่อมต่อรีโมทมือถือ">
+          <span class="text-xs" style="color: var(--ink-muted);">กำลังสร้างรหัสห้อง...</span>
+        </div>
+        <div>
+          <div class="text-xs" style="color: var(--ink-muted);">รหัสห้องเชื่อมต่อ (Room PIN)</div>
+          <div id="remote-room-code" class="font-mono-sci font-bold text-3xl tracking-widest mt-0.5" style="color: var(--ink);">----</div>
+        </div>
+        <div id="remote-conn-status" class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium" style="background: rgba(2, 132, 199, 0.1); color: var(--ocean-deep);">
+          กำลังเชื่อมต่อ PeerJS...
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between gap-2">
+        <button id="copy-remote-url-btn" type="button" class="flex-1 px-3 py-2.5 rounded-xl border text-xs font-display font-semibold flex items-center justify-center gap-1.5" style="background: var(--surface); border-color: var(--slate-line); color: var(--ink);">
+          <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+          <span>คัดลอกลิงก์รีโมท</span>
+        </button>
+        <button id="regen-remote-room-btn" type="button" class="px-3 py-2.5 rounded-xl border text-xs font-display font-medium flex items-center justify-center gap-1.5" style="background: var(--surface); border-color: var(--slate-line); color: var(--ink-soft);">
+          <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+          <span>รหัสใหม่</span>
+        </button>
+      </div>
+
+      <p class="text-xs leading-relaxed" style="color: var(--ink-muted);">
+        รองรับการใช้งานข้ามเครือข่าย (คอมห้องประชุมต่อ LAN / มือถือใช้ 4G-5G) กดคีย์ลัด <b>R</b> เปิดหน้าต่างนี้ หรือ <b>B</b> เพื่อพักจอดำ
+      </p>
+    </div>
+  </dialog>
+
+  <div id="remote-blackout-overlay" role="button" tabindex="0" aria-label="พักหน้าจอการนำเสนอ">
+    <div style="font-size: 15px; font-weight: 600;">พักหน้าจอการนำเสนอ</div>
+    <div style="font-size: 12px; opacity: 0.75;">กดปุ่มจอดำบนมือถือ คลิกหน้าจอ หรือกดปุ่ม B เพื่อกลับมาแสดงสไลด์</div>
+  </div>
+
+  <div id="remote-toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const SLIDE_TITLES = [
+      'หน้าปก : พิพิธภัณฑ์สัตว์น้ำหว้ากอ',
+      'ภาพรวม 5 กลุ่มงาน (AquaHub)',
+      'งานจัดหาและจัดแสดง (AquaLog)',
+      'งานเพาะเลี้ยง (AquaBreed)',
+      'งานคุณภาพน้ำ (AquaLab)',
+      'งานส่งเสริมวิชาการและพัฒนาสื่อ'
+    ];
+
+    const SNAPSHOTS = {
+      '2026-12': {
+        monthName: 'ธันวาคม 2569', shortDate: '20 ธ.ค.', syncedAt: '20 ธ.ค. 2569 · 09:00 น.', overallKpi: '96.4%',
+        summaryIntro: 'สรุปผลรายงานประจำเดือนธันวาคม 2569 จากหน้าส่งออกรายงานของ 4 กลุ่มงานใน AquaHub (งานสุขภาพสัตว์น้ำรอเชื่อมต่อในระยะถัดไป)',
+        briefPoints: [
+          'งานจัดหาและจัดแสดง (AquaLog): ยอดยกมา 3,275 ตัว รับเข้าใหม่ 186 ตัว (4 หมวดมาตรฐาน) ตาย/จำหน่าย 41 ตัว คงเหลือปลายเดือน 3,420 ตัว ใน 46 ตู้จัดแสดง',
+          'งานเพาะเลี้ยง (AquaBreed): พ่อแม่พันธุ์ 312 ตัว ลูกพันธุ์ 1,840 ตัว พร้อมจัดแสดง 145 ตัว โอนส่ง AquaLog 85 ตัว | แพลงก์ตอน 1,420 ลิตร อาร์ทีเมีย 4,850 กรัม',
+          'งานคุณภาพน้ำ (AquaLab): ตรวจวัด 38 รอบ ครบ 4 จุดหลัก (น้ำดาดฟ้า, น้ำดิบ 1, น้ำดิบ 2, น้ำชายฝั่ง) ค่า pH 8.08 - 8.21 และความเค็ม 31.2 - 32.4 ppt อยู่ในเกณฑ์มาตรฐาน 98.1%',
+          'งานส่งเสริมวิชาการฯ (Schedule / Voice / Quest): นำชม 68 คณะ (4,850 คน) ความพึงพอใจ x̄ 4.86 (S.D. 0.34 ระดับมากที่สุด) และผู้เล่น AquaQuest 1,940 รอบ'
+        ],
+        acquisition: {
+          headline: '3,420 ตัว', delta: '+145 ตัวสุทธิ',
+          stockFlow: [
+            { label: 'ยอดยกมาต้นเดือน', val: '3,275', unit: 'ตัว', color: 'var(--ink)' },
+            { label: 'รับเข้าใหม่รวม', val: '+186', unit: 'ตัว (4 หมวด)', color: 'var(--teal)' },
+            { label: 'ตาย / จำหน่ายออก', val: '-41', unit: 'ตัว (1.2%)', color: 'var(--amber)' },
+            { label: 'คงเหลือปลายเดือน', val: '3,420', unit: 'ตัว (46 ตู้)', color: 'var(--ocean)' }
+          ],
+          intakeCategories: [
+            { cat: '1. จัดซื้อ', count: 42, unit: 'ตัว', note: 'ปลาสินสมุทรและปลาทะเลจัดแสดง' },
+            { cat: '2. รับบริจาค', count: 18, unit: 'ตัว', note: 'สัตว์น้ำจากประชาชนและหน่วยงาน' },
+            { cat: '3. จัดหา (ธรรมชาติ)', count: 41, unit: 'ตัว', note: 'สัตว์น้ำชายฝั่งประจวบคีรีขันธ์' },
+            { cat: '4. เพาะเลี้ยง (AquaBreed)', count: 85, unit: 'ตัว', note: 'โอนรับจากงานเพาะเลี้ยงครบ 2 ขั้นตอน' }
+          ],
+          highlights: [
+            'บันทึกวันรับเข้าและระยะเวลาที่จัดแสดงครบทุกรายการในหน้าสรุปการตายประจำเดือน',
+            'รับโอนปลาการ์ตูนส้มขาวและม้าน้ำจาก AquaBreed เข้าตู้จัดแสดง 85 ตัว',
+            'ซิงก์ชนิดสัตว์น้ำกับชีตกลาง 135 ชนิด (น้ำจืด 54 ชนิด, น้ำเค็ม 81 ชนิด) ตรงกัน 100%'
+          ]
+        },
+        aquaculture: {
+          headline: '1,420 ลิตร', delta: 'อาร์ทีเมีย 4,850 ก.',
+          weeklyPlankton: [{ label: 'สัปดาห์ 1', val: 320 }, { label: 'สัปดาห์ 2', val: 360 }, { label: 'สัปดาห์ 3', val: 355 }, { label: 'สัปดาห์ 4', val: 385 }],
+          feedKpis: [
+            { label: 'อาร์ทีเมียตัวเต็มวัย', val: '4,850 ก.' },
+            { label: 'ใช้ปุ๋ย 500 / 1000', val: '28 / 16 ครั้ง' },
+            { label: 'บันทึกซาก (เก็บ/ไม่เก็บ)', val: '4 / 19 ตัว' }
+          ],
+          stages: [
+            { label: 'พ่อแม่พันธุ์ (Broodstock)', val: '312 ตัว', note: '3 โซนน้ำจืด · 16 บ่อน้ำเค็ม' },
+            { label: 'ลูกพันธุ์ / อนุบาล', val: '1,840 ตัว', note: 'อัตรารอดเฉลี่ย 86.5%' },
+            { label: 'พร้อมจัดแสดง (Ready)', val: '145 ตัว', note: 'พร้อมโอนขึ้นตู้จัดแสดง' },
+            { label: 'โอนส่ง AquaLog เดือนนี้', val: '85 ตัว', note: 'ตัดรายการปฏิเสธรับเข้าแล้ว' }
+          ],
+          highlights: [
+            'เลื่อนระยะชีวิต (Promote Stage) ลูกปลาการ์ตูนรุ่น 14 ขึ้นสถานะพร้อมจัดแสดง 60 ตัว',
+            'ตัดรายการปฏิเสธรับเข้าออกจากตารางสรุปเข้า-ออกประจำเดือนแล้ว'
+          ]
+        },
+        water: {
+          headline: '98.1%', delta: '38 รอบตรวจ',
+          roundCount: '38 รอบตรวจ · 4 จุดหลัก',
+          points: [
+            { name: 'น้ำดาดฟ้า', ph: 8.18, sal: 31.8, status: 'ปกติ' },
+            { name: 'น้ำดิบ 1', ph: 8.12, sal: 32.1, status: 'ปกติ' },
+            { name: 'น้ำดิบ 2', ph: 8.14, sal: 31.9, status: 'ปกติ' },
+            { name: 'น้ำชายฝั่ง', ph: 8.08, sal: 31.2, status: 'ปกติ' }
+          ],
+          highlights: [
+            'ค่า pH ทั้ง 4 จุดอยู่ระหว่าง 8.08 - 8.18 (อยู่ในเกณฑ์มาตรฐาน 7.5 - 8.9 ตลอดเดือน)',
+            'ความเค็มอยู่ระหว่าง 31.2 - 32.1 ppt พร้อมสูบเข้าตู้จัดแสดงได้ตลอดเดือน',
+            'ส่งแจ้งเตือนสถานะคุณภาพน้ำอัตโนมัติผ่าน Waghor Push Gateway ครบทุกรอบตรวจ'
+          ]
+        },
+        education: {
+          headline: '4,850 คน', delta: 'x̄ 4.86 (มากที่สุด)',
+          voiceStats: 'x̄ 4.86 · S.D. 0.34 (มากที่สุด)',
+          quote: '"วิทยากรอธิบายสนุก เด็ก ๆ ชอบเล่นเกม AquaQuest มาก ทำให้เดินดูตู้ปลาได้ความรู้มากกว่าเดิมเยอะเลยครับ"',
+          weeklyLabels: ['สัปดาห์ 1', 'สัปดาห์ 2', 'สัปดาห์ 3', 'สัปดาห์ 4'], weeklyValues: [1120, 1490, 1820, 2360],
+          apps: {
+            AquaSchedule: { title: 'ตารางนำชมหมู่คณะ (AquaSchedule)', metric: '68 คณะ / 4,850 คน', desc: 'โรงเรียน 52 คณะ, หน่วยงานภาครัฐ 11 คณะ และเอกชน 5 คณะ พร้อมลิงก์หนังสือขอเข้าชมครบทุกคณะ' },
+            AquaVoice: { title: 'รายงานความพึงพอใจ (AquaVoice .docx)', metric: 'x̄ 4.86 · S.D. 0.34 (618 ชุด)', desc: 'ออนไลน์ 492 ชุด + กระดาษ 126 ชุด ระดับความพึงพอใจ "มากที่สุด" (ร้อยละ 97.2)' },
+            AquaQuest: { title: 'ภารกิจพิชิตโลกใต้น้ำ (AquaQuest)', metric: '1,940 รอบการเล่น (+28%)', desc: 'ผู้เล่นผ่านครบทั้ง 6 ด่าน 78% ช่วยเพิ่มเวลาการเรียนรู้หน้าตู้จัดแสดงเฉลี่ย +14 นาที' },
+            Future: { title: 'ช่องเชื่อมต่อแอปในอนาคต (+ แอปอนาคต)', metric: 'พร้อมเชื่อมต่อเพิ่ม', desc: 'เพิ่มยอดสรุปจาก AquaTag, AquaChoice หรือแอปใหม่ในอนาคตได้ทันที' }
+          }
+        }
+      },
+      '2026-11': {
+        monthName: 'พฤศจิกายน 2569', shortDate: '30 พ.ย.', syncedAt: '30 พ.ย. 2569 · 18:00 น.', overallKpi: '94.3%',
+        summaryIntro: 'สรุปผลรายงานประจำเดือนพฤศจิกายน 2569 จากหน้าส่งออกรายงานของ 4 กลุ่มงานใน AquaHub (อิงชุดข้อมูลสรุปงาน พ.ย. 69)',
+        briefPoints: [
+          'งานจัดหาและจัดแสดง (AquaLog): ยอดยกมา 3,185 ตัว รับเข้าใหม่ 138 ตัว ตาย/จำหน่าย 48 ตัว คงเหลือปลายเดือน 3,275 ตัว',
+          'งานเพาะเลี้ยง (AquaBreed): พ่อแม่พันธุ์ 308 ตัว ลูกพันธุ์ 1,620 ตัว โอนส่ง AquaLog 62 ตัว | แพลงก์ตอน 1,265 ลิตร อาร์ทีเมีย 4,310 กรัม',
+          'งานคุณภาพน้ำ (AquaLab): ตรวจวัด 36 รอบ ครบ 4 จุดหลัก ค่า pH 8.05 - 8.15 และความเค็ม 30.8 - 31.6 ppt ผ่านเกณฑ์ 96.8%',
+          'งานส่งเสริมวิชาการฯ: นำชม 54 คณะ (3,920 คน) ความพึงพอใจ x̄ 4.81 (S.D. 0.38 ระดับมากที่สุด) และผู้เล่น AquaQuest 1,515 รอบ'
+        ],
+        acquisition: {
+          headline: '3,275 ตัว', delta: '+90 ตัวสุทธิ',
+          stockFlow: [
+            { label: 'ยอดยกมาต้นเดือน', val: '3,185', unit: 'ตัว', color: 'var(--ink)' },
+            { label: 'รับเข้าใหม่รวม', val: '+138', unit: 'ตัว (4 หมวด)', color: 'var(--teal)' },
+            { label: 'ตาย / จำหน่ายออก', val: '-48', unit: 'ตัว (1.4%)', color: 'var(--amber)' },
+            { label: 'คงเหลือปลายเดือน', val: '3,275', unit: 'ตัว (46 ตู้)', color: 'var(--ocean)' }
+          ],
+          intakeCategories: [
+            { cat: '1. จัดซื้อ', count: 30, unit: 'ตัว', note: 'ปลาทะเลแนวปะการังชุดเสริมตู้' },
+            { cat: '2. รับบริจาค', count: 14, unit: 'ตัว', note: 'สัตว์น้ำรับบริจาคจากภายนอก' },
+            { cat: '3. จัดหา (ธรรมชาติ)', count: 32, unit: 'ตัว', note: 'จัดหาจากพื้นที่ชายฝั่ง' },
+            { cat: '4. เพาะเลี้ยง (AquaBreed)', count: 62, unit: 'ตัว', note: 'โอนรับจากงานเพาะเลี้ยง' }
+          ],
+          highlights: [
+            'ปรับปรุงตู้ปะการังโซน B แล้วเสร็จ 2 ตู้ และบันทึกการโอนย้ายข้ามตู้ครบถ้วน',
+            'ตรวจนับสต็อกสัตว์น้ำเทียบฐานข้อมูล AquaLog ตรงกัน 99.1%'
+          ]
+        },
+        aquaculture: {
+          headline: '1,265 ลิตร', delta: 'อาร์ทีเมีย 4,310 ก.',
+          weeklyPlankton: [{ label: 'สัปดาห์ 1', val: 295 }, { label: 'สัปดาห์ 2', val: 310 }, { label: 'สัปดาห์ 3', val: 325 }, { label: 'สัปดาห์ 4', val: 335 }],
+          feedKpis: [
+            { label: 'อาร์ทีเมียตัวเต็มวัย', val: '4,310 ก.' },
+            { label: 'ใช้ปุ๋ย 500 / 1000', val: '24 / 14 ครั้ง' },
+            { label: 'บันทึกซาก (เก็บ/ไม่เก็บ)', val: '3 / 22 ตัว' }
+          ],
+          stages: [
+            { label: 'พ่อแม่พันธุ์ (Broodstock)', val: '308 ตัว', note: '3 โซนน้ำจืด · 16 บ่อน้ำเค็ม' },
+            { label: 'ลูกพันธุ์ / อนุบาล', val: '1,620 ตัว', note: 'อัตรารอดเฉลี่ย 83.3%' },
+            { label: 'พร้อมจัดแสดง (Ready)', val: '112 ตัว', note: 'พร้อมโอนขึ้นตู้จัดแสดง' },
+            { label: 'โอนส่ง AquaLog เดือนนี้', val: '62 ตัว', note: 'ตัดรายการปฏิเสธรับเข้าแล้ว' }
+          ],
+          highlights: [
+            'อ้างอิงชุดข้อมูลสรุปงานเพาะเลี้ยง พ.ย. 69 ครบทั้ง 3 โซนน้ำจืดและ 16 บ่อน้ำเค็ม',
+            'เพิ่มอัตรารอดลูกสัตว์น้ำวัยอ่อนจากเดือนก่อน 1.4%'
+          ]
+        },
+        water: {
+          headline: '96.8%', delta: '36 รอบตรวจ',
+          roundCount: '36 รอบตรวจ · 4 จุดหลัก',
+          points: [
+            { name: 'น้ำดาดฟ้า', ph: 8.15, sal: 31.6, status: 'ปกติ' },
+            { name: 'น้ำดิบ 1', ph: 8.09, sal: 31.4, status: 'ปกติ' },
+            { name: 'น้ำดิบ 2', ph: 8.11, sal: 31.5, status: 'ปกติ' },
+            { name: 'น้ำชายฝั่ง', ph: 8.05, sal: 30.8, status: 'เฝ้าระวังฝน' }
+          ],
+          highlights: [
+            'ช่วงฝนตกปลายฤดูความเค็มน้ำชายฝั่งลดลงเล็กน้อยที่ 30.8 ppt แต่ยังอยู่ในเกณฑ์ 29 - 35 ppt',
+            'ค่า pH ทั้ง 4 จุดตรวจนิ่งอยู่ในเกณฑ์ตลอดเดือน'
+          ]
+        },
+        education: {
+          headline: '3,920 คน', delta: 'x̄ 4.81 (มากที่สุด)',
+          voiceStats: 'x̄ 4.81 · S.D. 0.38 (มากที่สุด)',
+          quote: '"สถานที่สะอาด ตู้ปลาใสชัดเจนมาก อยากให้เพิ่มรอบโชว์ให้อาหารปลาช่วงบ่ายอีกสักรอบค่ะ"',
+          weeklyLabels: ['สัปดาห์ 1', 'สัปดาห์ 2', 'สัปดาห์ 3', 'สัปดาห์ 4'], weeklyValues: [980, 1210, 1480, 1765],
+          apps: {
+            AquaSchedule: { title: 'ตารางนำชมหมู่คณะ (AquaSchedule)', metric: '54 คณะ / 3,920 คน', desc: 'เริ่มเข้าสู่ฤดูทัศนศึกษาของสถานศึกษาภาคกลางและภาคใต้' },
+            AquaVoice: { title: 'รายงานความพึงพอใจ (AquaVoice .docx)', metric: 'x̄ 4.81 · S.D. 0.38 (492 ชุด)', desc: 'รวมข้อมูลออนไลน์และกระดาษครบถ้วน ระดับความพึงพอใจ "มากที่สุด" (ร้อยละ 96.2)' },
+            AquaQuest: { title: 'ภารกิจพิชิตโลกใต้น้ำ (AquaQuest)', metric: '1,515 รอบการเล่น (+15%)', desc: 'เพิ่มเสียงประกอบในเกม นักเรียนประถมเล่นจบด่านมากขึ้น' },
+            Future: { title: 'ช่องเชื่อมต่อแอปในอนาคต (+ แอปอนาคต)', metric: 'พร้อมเชื่อมต่อเพิ่ม', desc: 'เพิ่มยอดสรุปจาก AquaTag, AquaChoice หรือแอปใหม่ในอนาคตได้ทันที' }
+          }
+        }
+      },
+      '2026-10': {
+        monthName: 'ตุลาคม 2569', shortDate: '31 ต.ค.', syncedAt: '31 ต.ค. 2569 · 18:00 น.', overallKpi: '93.1%',
+        summaryIntro: 'สรุปผลการปฏิบัติงานเดือนตุลาคม 2569 (ต้นปีงบประมาณ 2570) จากทั้ง 4 กลุ่มงานที่เชื่อมต่อแล้ว',
+        briefPoints: [
+          'งานจัดหาและจัดแสดง (AquaLog): ยอดยกมา 3,140 ตัว รับเข้า 98 ตัว ตาย/จำหน่าย 53 ตัว คงเหลือปลายเดือน 3,185 ตัว',
+          'งานเพาะเลี้ยง (AquaBreed): แพลงก์ตอน 1,190 ลิตร อาร์ทีเมีย 3,980 กรัม โอนส่ง AquaLog 50 ตัว',
+          'งานคุณภาพน้ำ (AquaLab): ตรวจวัด 37 รอบ ครบ 4 จุดหลัก ผ่านเกณฑ์ 95.9%',
+          'งานส่งเสริมวิชาการฯ: นำชม 46 คณะ (3,240 คน) ความพึงพอใจ x̄ 4.78 (S.D. 0.41 ระดับมากที่สุด)'
+        ],
+        acquisition: {
+          headline: '3,185 ตัว', delta: '+45 ตัวสุทธิ',
+          stockFlow: [
+            { label: 'ยอดยกมาต้นเดือน', val: '3,140', unit: 'ตัว', color: 'var(--ink)' },
+            { label: 'รับเข้าใหม่รวม', val: '+98', unit: 'ตัว (4 หมวด)', color: 'var(--teal)' },
+            { label: 'ตาย / จำหน่ายออก', val: '-53', unit: 'ตัว (1.6%)', color: 'var(--amber)' },
+            { label: 'คงเหลือปลายเดือน', val: '3,185', unit: 'ตัว (46 ตู้)', color: 'var(--ocean)' }
+          ],
+          intakeCategories: [
+            { cat: '1. จัดซื้อ', count: 20, unit: 'ตัว', note: 'สัตว์น้ำชุดต้นปีงบประมาณ' },
+            { cat: '2. รับบริจาค', count: 10, unit: 'ตัว', note: 'สัตว์น้ำรับบริจาค' },
+            { cat: '3. จัดหา (ธรรมชาติ)', count: 18, unit: 'ตัว', note: 'จัดหาจากธรรมชาติ' },
+            { cat: '4. เพาะเลี้ยง (AquaBreed)', count: 50, unit: 'ตัว', note: 'โอนรับจากงานเพาะเลี้ยง' }
+          ],
+          highlights: ['ปิดยอดบัญชีสัตว์น้ำประจำปีและขึ้นรอบปีงบประมาณ 2570 เรียบร้อย']
+        },
+        aquaculture: {
+          headline: '1,190 ลิตร', delta: 'อาร์ทีเมีย 3,980 ก.',
+          weeklyPlankton: [{ label: 'สัปดาห์ 1', val: 280 }, { label: 'สัปดาห์ 2', val: 295 }, { label: 'สัปดาห์ 3', val: 305 }, { label: 'สัปดาห์ 4', val: 310 }],
+          feedKpis: [
+            { label: 'อาร์ทีเมียตัวเต็มวัย', val: '3,980 ก.' },
+            { label: 'ใช้ปุ๋ย 500 / 1000', val: '22 / 12 ครั้ง' },
+            { label: 'บันทึกซาก (เก็บ/ไม่เก็บ)', val: '2 / 18 ตัว' }
+          ],
+          stages: [
+            { label: 'พ่อแม่พันธุ์ (Broodstock)', val: '304 ตัว', note: '3 โซนน้ำจืด · 16 บ่อน้ำเค็ม' },
+            { label: 'ลูกพันธุ์ / อนุบาล', val: '1,480 ตัว', note: 'อัตรารอดเฉลี่ย 81.9%' },
+            { label: 'พร้อมจัดแสดง (Ready)', val: '96 ตัว', note: 'พร้อมโอนขึ้นตู้จัดแสดง' },
+            { label: 'โอนส่ง AquaLog เดือนนี้', val: '50 ตัว', note: 'ตัดรายการปฏิเสธรับเข้าแล้ว' }
+          ],
+          highlights: ['ปรับปรุงไฟส่องสว่างในห้องเพาะเลี้ยงแพลงก์ตอนแล้วเสร็จ']
+        },
+        water: {
+          headline: '95.9%', delta: '37 รอบตรวจ',
+          roundCount: '37 รอบตรวจ · 4 จุดหลัก',
+          points: [
+            { name: 'น้ำดาดฟ้า', ph: 8.11, sal: 31.3, status: 'ปกติ' },
+            { name: 'น้ำดิบ 1', ph: 8.07, sal: 31.1, status: 'ปกติ' },
+            { name: 'น้ำดิบ 2', ph: 8.09, sal: 31.2, status: 'ปกติ' },
+            { name: 'น้ำชายฝั่ง', ph: 8.02, sal: 30.4, status: 'เฝ้าระวังฝน' }
+          ],
+          highlights: ['เริ่มบันทึกย้อนหลังข้อมูลคุณภาพน้ำครบ 4 จุดตรวจในระบบ AquaLab']
+        },
+        education: {
+          headline: '3,240 คน', delta: 'x̄ 4.78 (มากที่สุด)',
+          voiceStats: 'x̄ 4.78 · S.D. 0.41 (มากที่สุด)',
+          quote: '"ช่วงปิดเทอมพาลูกมาเที่ยว ประทับใจอุโมงค์ปลามากค่ะ กิจกรรมเกมตอบคำถามช่วยให้ลูกตั้งใจอ่านป้ายปลา"',
+          weeklyLabels: ['สัปดาห์ 1', 'สัปดาห์ 2', 'สัปดาห์ 3', 'สัปดาห์ 4'], weeklyValues: [920, 1080, 1210, 1348],
+          apps: {
+            AquaSchedule: { title: 'ตารางนำชมหมู่คณะ (AquaSchedule)', metric: '46 คณะ / 3,240 คน', desc: 'กลุ่มครอบครัวและค่ายวิทยาศาสตร์ช่วงปิดภาคเรียน' },
+            AquaVoice: { title: 'รายงานความพึงพอใจ (AquaVoice .docx)', metric: 'x̄ 4.78 · S.D. 0.41 (410 ชุด)', desc: 'เริ่มเก็บข้อมูลแบบสอบถามดิจิทัลควบคู่กระดาษ ระดับ "มากที่สุด" (ร้อยละ 95.6)' },
+            AquaQuest: { title: 'ภารกิจพิชิตโลกใต้น้ำ (AquaQuest)', metric: '1,318 รอบการเล่น', desc: 'เด็กและเยาวชนเข้าเล่นต่อเนื่องตลอดช่วงปิดเทอม' },
+            Future: { title: 'ช่องเชื่อมต่อแอปในอนาคต (+ แอปอนาคต)', metric: 'พร้อมเชื่อมต่อเพิ่ม', desc: 'เพิ่มยอดสรุปจาก AquaTag, AquaChoice หรือแอปใหม่ในอนาคตได้ทันที' }
+          }
+        }
+      }
+    };
+
+    const state = {
+      loggedIn: false,
+      slide: 0,
+      totalSlides: 6,
+      month: '2026-12',
+      eduApp: 'AquaSchedule',
+      charts: [],
+      pointer: { x: 0, y: 0 },
+      smoothPointer: { x: 0, y: 0 },
+      reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    };
+
+    const scroller = document.getElementById('deck-scroller');
+
+    // =========================================================================
+    // 1. AUTO-SCALE ALL 6 1280x720 16:9 FRAMES TO FIT 100% INSIDE 100vh
+    // =========================================================================
+    function scaleAllFrames() {
+      const hiddenChrome = document.body.classList.contains('chrome-hidden');
+      const padX = hiddenChrome ? 12 : 96;
+      const padY = hiddenChrome ? 12 : 84;
+      const scale = Math.max(0.25, Math.min(
+        (window.innerWidth - padX) / 1280,
+        (window.innerHeight - padY) / 720
+      ));
+      document.querySelectorAll('.ppt-frame').forEach(frame => {
+        frame.style.transform = `scale(${scale})`;
+      });
+    }
+
+    window.addEventListener('resize', scaleAllFrames);
+
+    // =========================================================================
+    // 2. NATIVE SCROLL JUMP + ACTIVE SLIDE TRACKER
+    // =========================================================================
+    function scrollToSlide(index) {
+      const target = Math.max(0, Math.min(state.totalSlides - 1, index));
+      const vh = scroller.clientHeight || window.innerHeight;
+      scroller.scrollTo({ top: target * vh, behavior: 'smooth' });
+    }
+
+    function syncActiveSlideUI(idx) {
+      if (state.slide === idx) return;
+      state.slide = idx;
+      document.querySelectorAll('.v-dot').forEach(dot => {
+        dot.classList.toggle('is-active', Number(dot.dataset.navSlide) === idx);
+      });
+      document.getElementById('top-slide-title').textContent = SLIDE_TITLES[idx];
+      if (typeof window.__aquaReportBroadcastState === 'function') window.__aquaReportBroadcastState();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (!state.loggedIn) return;
+      if (document.getElementById('brief-dialog').open || document.getElementById('json-dialog').open || document.getElementById('remote-dialog').open) return;
+      if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') {
+        e.preventDefault();
+        scrollToSlide(state.slide + 1);
+      } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+        e.preventDefault();
+        scrollToSlide(state.slide - 1);
+      }
+    });
+
+    // =========================================================================
+    // 3. LIVE SCROLL-DRIVEN + POINTER-DRIVEN 2.5D PARALLAX ON EVERY SLIDE
+    // =========================================================================
+    window.addEventListener('mousemove', (e) => {
+      state.pointer.x = (e.clientX / window.innerWidth - 0.5) * 2;
+      state.pointer.y = (e.clientY / window.innerHeight - 0.5) * 2;
+    });
+
+    function parallaxLoop() {
+      if (state.loggedIn) {
+        const vh = scroller.clientHeight || window.innerHeight || 720;
+        const currentIdx = Math.max(0, Math.min(state.totalSlides - 1, Math.round(scroller.scrollTop / vh)));
+        syncActiveSlideUI(currentIdx);
+
+        if (!state.reducedMotion) {
+          state.smoothPointer.x += (state.pointer.x - state.smoothPointer.x) * 0.08;
+          state.smoothPointer.y += (state.pointer.y - state.smoothPointer.y) * 0.08;
+          const px = state.smoothPointer.x;
+          const py = state.smoothPointer.y;
+
+          document.querySelectorAll('.slide-slot').forEach((slot) => {
+            const idx = Number(slot.dataset.slide);
+            // Offset in [-1 .. +1]: 0 when perfectly centered in viewport
+            const rel = (scroller.scrollTop - idx * vh) / vh;
+            if (Math.abs(rel) > 1.25) return;
+
+            if (idx === 0) {
+              // 3-Plane Photographic 2.5D Parallax Cover driven by BOTH scroll & pointer
+              document.getElementById('hero-z-scene').style.transform =
+                `translate3d(${px * -10}px, ${py * -7 + rel * 45}px, 0) scale(${1.02 + Math.abs(rel) * 0.06})`;
+              document.getElementById('hero-z-title').style.transform =
+                `translate3d(${px * -4}px, ${py * -3 - rel * 95}px, 0)`;
+              document.getElementById('hero-z-mid').style.transform =
+                `translate3d(${px * 18 - rel * 70}px, ${py * 11 - rel * 55}px, 0) scale(${1 + Math.abs(rel) * 0.08})`;
+              document.getElementById('hero-z-near').style.transform =
+                `translate3d(${px * 30}px, ${py * 18 + rel * 75}px, 0) scale(${1 + Math.abs(rel) * 0.14})`;
+            } else {
+              // Per-Slide Multi-Depth 2.5D Parallax driven by BOTH scroll & pointer!
+              slot.querySelectorAll('.px-far').forEach(el => {
+                el.style.transform = `translate3d(${px * -9}px, ${py * -6 + rel * 55}px, 0)`;
+              });
+              slot.querySelectorAll('.px-mid').forEach(el => {
+                el.style.transform = `translate3d(${px * 4}px, ${py * 3 - rel * 24}px, 0)`;
+              });
+              slot.querySelectorAll('.px-near').forEach(el => {
+                el.style.transform = `translate3d(${px * 10}px, ${py * 7 - rel * 58}px, 0)`;
+              });
+            }
+          });
+        }
+      }
+      requestAnimationFrame(parallaxLoop);
+    }
+
+    // =========================================================================
+    // 4. DATA RENDERING & CHARTS
+    // =========================================================================
+    function destroyCharts() {
+      state.charts.forEach(c => c.destroy());
+      state.charts = [];
+    }
+
+    function renderAll() {
+      destroyCharts();
+      const d = SNAPSHOTS[state.month];
+
+      document.getElementById('cover-month-badge').textContent = `AQUAHUB AUTO-SYNC · ${d.monthName}`;
+      document.getElementById('hub-summary-copy').textContent = d.summaryIntro;
+      document.getElementById('kpi-overall').textContent = d.overallKpi;
+      document.getElementById('kpi-sync-short').textContent = d.shortDate;
+
+      const cardsData = [
+        { slide: 2, name: 'จัดหาและจัดแสดง', app: 'AquaLog', val: d.acquisition.headline, sub: d.acquisition.delta, color: 'var(--ocean)', soon: false },
+        { slide: 3, name: 'งานเพาะเลี้ยง', app: 'AquaBreed', val: d.aquaculture.headline, sub: d.aquaculture.delta, color: 'var(--teal)', soon: false },
+        { slide: 4, name: 'งานคุณภาพน้ำ', app: 'AquaLab', val: d.water.headline, sub: d.water.delta, color: 'var(--ocean-deep)', soon: false },
+        { slide: 5, name: 'ส่งเสริมวิชาการฯ', app: 'Schedule · Voice · Quest', val: d.education.headline, sub: d.education.delta, color: 'var(--amber)', soon: false },
+        { slide: null, name: 'งานสุขภาพสัตว์น้ำ', app: 'Coming Soon', val: 'Coming Soon', sub: 'รอเชื่อมต่อแอป', color: 'var(--ink-muted)', soon: true }
+      ];
+
+      const grid = document.getElementById('overview-cards-grid');
+      grid.innerHTML = cardsData.map(c => `
+        <button type="button" ${c.soon ? '' : `data-card-slide="${c.slide}"`}
+                class="text-left rounded-2xl p-4 border flex flex-col justify-between gap-2 transition-all ${c.soon ? 'border-dashed opacity-75 cursor-default' : 'hover:-translate-y-1 hover:border-sky-400 cursor-pointer shadow-sm'}"
+                style="background: var(--canvas); border-color: var(--slate-line);">
+          <div>
+            <div class="font-mono-sci text-[10px]" style="color: ${c.color};">${c.app}</div>
+            <h3 class="font-display font-bold text-sm mt-0.5">${c.name}</h3>
+          </div>
+          <div>
+            <div class="font-display ${c.soon ? 'text-lg' : 'text-2xl'} font-bold" style="color: ${c.color};">${c.val}</div>
+            <div class="text-[11px]" style="color: var(--ink-muted);">${c.sub}</div>
+          </div>
+        </button>
+      `).join('');
+
+      grid.querySelectorAll('[data-card-slide]').forEach(btn => {
+        btn.addEventListener('click', () => scrollToSlide(Number(btn.dataset.cardSlide)));
+      });
+
+      document.getElementById('acq-stock-flow').innerHTML = d.acquisition.stockFlow.map(f => `
+        <div class="rounded-2xl p-3 border shadow-sm" style="background: var(--canvas); border-color: var(--slate-line);">
+          <div class="text-[10px]" style="color: var(--ink-muted);">${f.label}</div>
+          <div class="font-display text-2xl font-bold mt-0.5" style="color: ${f.color};">${f.val}</div>
+          <div class="text-[10px] font-mono-sci" style="color: var(--ink-soft);">${f.unit}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('acq-intake-grid').innerHTML = d.acquisition.intakeCategories.map(c => `
+        <div class="rounded-2xl p-3.5 border shadow-sm space-y-1" style="background: var(--canvas); border-color: var(--slate-line);">
+          <div class="flex items-baseline justify-between gap-2">
+            <div class="font-display font-bold text-xs">${c.cat}</div>
+            <div class="font-display text-xl font-bold shrink-0" style="color: var(--ocean);">${c.count} <span class="text-xs font-normal">${c.unit}</span></div>
+          </div>
+          <p class="text-[11px] leading-snug" style="color: var(--ink-soft);">${c.note}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('acq-highlights').innerHTML = d.acquisition.highlights.map(h => `
+        <li class="flex items-start gap-2.5">
+          <i data-lucide="check-circle-2" class="w-4 h-4 mt-1 shrink-0" style="color: var(--ocean);"></i>
+          <span>${h}</span>
+        </li>
+      `).join('');
+
+      document.getElementById('breed-total-badge').textContent = d.aquaculture.headline;
+      const maxPlankton = Math.max(...d.aquaculture.weeklyPlankton.map(w => w.val), 400);
+      document.getElementById('breed-kinetic-bars').innerHTML = d.aquaculture.weeklyPlankton.map(w => {
+        const pct = Math.round((w.val / maxPlankton) * 100);
+        return `
+          <div class="flex flex-col items-center gap-2 h-full justify-end">
+            <span class="font-mono-sci text-xs font-semibold" style="color: var(--teal);">${w.val}</span>
+            <div class="w-full rounded-t-2xl transition-all duration-500"
+                 style="height: ${pct}%; background: linear-gradient(to top, #0D9488, #38BDF8);"></div>
+            <span class="text-xs" style="color: var(--ink-muted);">${w.label}</span>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('breed-feed-kpis').innerHTML = d.aquaculture.feedKpis.map(k => `
+        <div>
+          <div class="text-[10px]" style="color: var(--ink-muted);">${k.label}</div>
+          <div class="font-display font-bold text-base mt-0.5">${k.val}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('breed-stage-grid').innerHTML = d.aquaculture.stages.map(st => `
+        <div class="rounded-2xl p-4 border shadow-sm" style="background: var(--canvas); border-color: var(--slate-line);">
+          <div class="text-[11px]" style="color: var(--ink-muted);">${st.label}</div>
+          <div class="font-display text-2xl font-bold mt-0.5" style="color: var(--teal);">${st.val}</div>
+          <div class="text-[11px] mt-0.5" style="color: var(--ink-soft);">${st.note}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('breed-highlights').innerHTML = d.aquaculture.highlights.map(h => `
+        <li class="flex items-start gap-2">
+          <i data-lucide="check-circle-2" class="w-4 h-4 mt-0.5 shrink-0" style="color: var(--teal);"></i>
+          <span>${h}</span>
+        </li>
+      `).join('');
+
+      document.getElementById('water-round-badge').innerHTML = `
+        <div class="text-[10px] font-mono-sci" style="color: var(--ink-muted);">ผ่านเกณฑ์มาตรฐาน</div>
+        <div class="font-display text-2xl font-bold leading-tight" style="color: var(--ocean-deep);">${d.water.headline}</div>
+        <div class="text-[11px]" style="color: var(--teal);">${d.water.roundCount}</div>
+      `;
+
+      document.getElementById('water-points-grid').innerHTML = d.water.points.map(pt => `
+        <div class="rounded-2xl p-4 border shadow-sm space-y-2" style="background: var(--canvas); border-color: var(--slate-line);">
+          <div class="flex items-center justify-between">
+            <span class="font-display font-bold text-base">${pt.name}</span>
+            <span class="text-[10px] font-mono-sci px-2 py-0.5 rounded-full bg-white" style="color: var(--teal);">${pt.status}</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-1 border-t" style="border-color: var(--slate-line);">
+            <div>
+              <div class="text-[10px] font-mono-sci" style="color: var(--ink-muted);">pH</div>
+              <div class="font-display text-xl font-bold" style="color: var(--ocean-deep);">${pt.ph.toFixed(2)}</div>
+            </div>
+            <div>
+              <div class="text-[10px] font-mono-sci" style="color: var(--ink-muted);">Salinity</div>
+              <div class="font-display text-xl font-bold" style="color: var(--ocean);">${pt.sal.toFixed(1)} <span class="text-xs font-normal">ppt</span></div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('water-highlights').innerHTML = d.water.highlights.map(h => `
+        <li class="flex items-start gap-2">
+          <i data-lucide="droplets" class="w-4 h-4 mt-0.5 shrink-0" style="color: var(--ocean-deep);"></i>
+          <span>${h}</span>
+        </li>
+      `).join('');
+
+      document.getElementById('edu-headline-box').innerHTML = `
+        <div class="text-[10px] font-mono-sci" style="color: var(--ink-muted);">ผู้เข้าชมหมู่คณะ</div>
+        <div class="font-display text-2xl font-bold leading-tight" style="color: var(--amber);">${d.education.headline}</div>
+        <div class="text-[11px] font-medium" style="color: var(--teal);">${d.education.delta}</div>
+      `;
+      document.getElementById('edu-voice-stats').textContent = d.education.voiceStats;
+      document.getElementById('edu-voice-quote').textContent = d.education.quote;
+      renderEduTabs(d.education);
+
+      renderCharts(d);
+      lucide.createIcons();
+    }
+
+    function renderEduTabs(edu) {
+      const keys = Object.keys(edu.apps);
+      const tabsEl = document.getElementById('edu-app-tabs');
+      tabsEl.innerHTML = keys.map(k => {
+        const active = state.eduApp === k;
+        return `
+          <button type="button" data-edu-tab="${k}"
+                  class="px-3.5 py-1.5 rounded-full text-xs font-mono-sci border transition-colors"
+                  style="${active ? 'background: var(--ink); color: var(--surface); border-color: var(--ink);' : 'background: var(--surface); color: var(--ink-soft); border-color: var(--slate-line);'}">
+            ${k === 'Future' ? '+ แอปอนาคต' : k}
+          </button>
+        `;
+      }).join('');
+
+      tabsEl.querySelectorAll('[data-edu-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.eduApp = btn.dataset.eduTab;
+          renderEduTabs(SNAPSHOTS[state.month].education);
+        });
+      });
+
+      const current = edu.apps[state.eduApp] || edu.apps.AquaSchedule;
+      document.getElementById('edu-app-panel').innerHTML = `
+        <div class="text-[11px] font-mono-sci" style="color: var(--ink-muted);">${current.title}</div>
+        <div class="font-display text-2xl font-bold" style="color: var(--amber);">${current.metric}</div>
+        <p class="text-xs leading-relaxed" style="color: var(--ink-soft);">${current.desc}</p>
+      `;
+    }
+
+    function renderCharts(d) {
+      const font = { family: 'IBM Plex Sans Thai', size: 12 };
+
+      state.charts.push(new Chart(document.getElementById('chart-acquisition'), {
+        type: 'doughnut',
+        data: {
+          labels: d.acquisition.intakeCategories.map(c => c.cat),
+          datasets: [{
+            data: d.acquisition.intakeCategories.map(c => c.count),
+            backgroundColor: ['#0284C7', '#D97706', '#0B1F3A', '#0D9488'],
+            borderWidth: 0
+          }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false, cutout: '60%',
+          plugins: { legend: { position: 'right', labels: { color: '#475A73', font } } }
+        }
+      }));
+
+      state.charts.push(new Chart(document.getElementById('chart-water'), {
+        type: 'bar',
+        data: {
+          labels: d.water.points.map(p => p.name),
+          datasets: [
+            {
+              label: 'ความเค็ม Salinity (ppt)',
+              data: d.water.points.map(p => p.sal),
+              backgroundColor: 'rgba(2, 132, 199, 0.78)',
+              borderRadius: 10,
+              maxBarThickness: 54,
+              yAxisID: 'ySal'
+            },
+            {
+              type: 'line',
+              label: 'ค่า pH',
+              data: d.water.points.map(p => p.ph),
+              borderColor: '#0D9488',
+              backgroundColor: '#0D9488',
+              borderWidth: 3,
+              pointRadius: 6,
+              tension: 0.3,
+              yAxisID: 'yPh'
+            }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: '#475A73', font } } },
+          scales: {
+            x: { ticks: { color: '#475A73', font }, grid: { display: false } },
+            ySal: { type: 'linear', position: 'left', min: 28, max: 35, title: { display: true, text: 'ppt', color: '#0284C7' }, grid: { color: 'rgba(11,31,58,0.06)' } },
+            yPh: { type: 'linear', position: 'right', min: 7.4, max: 8.8, title: { display: true, text: 'pH', color: '#0D9488' }, grid: { display: false } }
+          }
+        }
+      }));
+
+      state.charts.push(new Chart(document.getElementById('chart-education'), {
+        type: 'bar',
+        data: {
+          labels: d.education.weeklyLabels,
+          datasets: [{ label: 'ผู้มีส่วนร่วม', data: d.education.weeklyValues, backgroundColor: '#D97706', borderRadius: 10, maxBarThickness: 48 }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { ticks: { color: '#475A73' }, grid: { color: 'rgba(11,31,58,0.06)' } },
+            x: { ticks: { color: '#475A73', font }, grid: { display: false } }
+          }
+        }
+      }));
+    }
+
+    // =========================================================================
+    // 5. EVENT BINDINGS
+    // =========================================================================
+    function unlockDeck(msg) {
+      document.getElementById('sso-status-msg').textContent = msg;
+      setTimeout(() => {
+        state.loggedIn = true;
+        document.getElementById('login-gate').classList.add('hidden');
+        document.getElementById('app-deck').classList.remove('hidden');
+        renderAll();
+        scaleAllFrames();
+        scroller.scrollTo({ top: 0, behavior: 'auto' });
+        scroller.focus();
+      }, 340);
+    }
+
+    document.getElementById('sso-login-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      unlockDeck('ยืนยันตัวตน Waghor Central SSO สำเร็จ');
+    });
+
+    document.getElementById('faceid-login-btn').addEventListener('click', () => {
+      unlockDeck('สแกน Face ID สำเร็จ ยินดีต้อนรับผู้อำนวยการ');
+    });
+
+    document.getElementById('signout-btn').addEventListener('click', () => {
+      state.loggedIn = false;
+      document.body.classList.remove('chrome-hidden');
+      document.getElementById('app-deck').classList.add('hidden');
+      document.getElementById('login-gate').classList.remove('hidden');
+      document.getElementById('sso-status-msg').textContent = '';
+    });
+
+    document.getElementById('wordmark-top-btn').addEventListener('click', () => scrollToSlide(0));
+    document.getElementById('prev-slide-btn').addEventListener('click', () => scrollToSlide(state.slide - 1));
+    document.getElementById('next-slide-btn').addEventListener('click', () => scrollToSlide(state.slide + 1));
+
+    document.querySelectorAll('.v-dot').forEach(dot => {
+      dot.addEventListener('click', () => scrollToSlide(Number(dot.dataset.navSlide)));
+    });
+
+    document.querySelectorAll('.eco-node').forEach(node => {
+      node.addEventListener('mouseenter', () => {
+        document.getElementById('eco-hover-hint').textContent = node.dataset.label;
+      });
+      node.addEventListener('mouseleave', () => {
+        document.getElementById('eco-hover-hint').textContent = 'พร้อมซิงก์อัตโนมัติ';
+      });
+      if (node.dataset.goSlide !== undefined) {
+        node.addEventListener('click', () => scrollToSlide(Number(node.dataset.goSlide)));
+      }
+    });
+
+    document.querySelectorAll('.month-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.month = btn.dataset.month;
+        document.querySelectorAll('.month-pill').forEach(b => {
+          b.style.background = 'transparent';
+          b.style.color = 'var(--ink-soft)';
+        });
+        btn.style.background = 'var(--ink)';
+        btn.style.color = 'var(--surface)';
+        renderAll();
+      });
+    });
+
+    document.getElementById('hide-chrome-btn').addEventListener('click', () => {
+      document.body.classList.add('chrome-hidden');
+      scaleAllFrames();
+    });
+    document.getElementById('unhide-chrome-btn').addEventListener('click', () => {
+      document.body.classList.remove('chrome-hidden');
+      scaleAllFrames();
+    });
+
+    const briefDialog = document.getElementById('brief-dialog');
+    const jsonDialog = document.getElementById('json-dialog');
+
+    document.getElementById('open-brief-dialog-btn').addEventListener('click', () => {
+      const d = SNAPSHOTS[state.month];
+      document.getElementById('brief-dialog-month').textContent = `ประจำเดือน ${d.monthName}`;
+      document.getElementById('brief-dialog-list').innerHTML = d.briefPoints.map(p => `
+        <div class="p-4 rounded-2xl border" style="background: var(--canvas); border-color: var(--slate-line);">${p}</div>
+      `).join('');
+      briefDialog.showModal();
+      lucide.createIcons();
+    });
+    document.getElementById('close-brief-dialog').addEventListener('click', () => briefDialog.close());
+    document.getElementById('ok-brief-dialog').addEventListener('click', () => briefDialog.close());
+
+    document.getElementById('open-json-dialog-btn').addEventListener('click', () => {
+      const d = SNAPSHOTS[state.month];
+      const payload = {
+        schema: 'waghor.aquahub.monthly_report_autosync.v2',
+        month: state.month,
+        auto_synced_at: d.syncedAt,
+        units: {
+          acquisition_AquaLog: { closing_stock: d.acquisition.headline, intake_categories: d.acquisition.intakeCategories.map(c => ({ [c.cat]: c.count })) },
+          aquaculture_AquaBreed: { plankton_liters: d.aquaculture.headline, stages: d.aquaculture.stages.map(s => ({ [s.label]: s.val })) },
+          water_quality_AquaLab: { pass_rate: d.water.headline, points: d.water.points },
+          education: { visitors: d.education.headline, aquavoice: d.education.voiceStats },
+          animal_health: 'coming_soon'
+        }
+      };
+      document.getElementById('json-dialog-pre').textContent = JSON.stringify(payload, null, 2);
+      jsonDialog.showModal();
+      lucide.createIcons();
+    });
+    document.getElementById('close-json-dialog').addEventListener('click', () => jsonDialog.close());
+
+
+    /* =========================================================================
+       PRODUCTION BRIDGE: Central SSO + Live Aggregator + Director Room Controls
+       ========================================================================= */
+    const REPORT_CONFIG = {
+      authUrl: 'https://script.google.com/macros/s/AKfycbwd1QzNACiolz6p1VJc_4_TYtrsXojE5TjwmqTf5ju6eKAUrJ-LBO4uaYgx81K9Ow/exec',
+      aggregatorUrl: 'https://script.google.com/macros/s/AKfycbx1vwrZH47c9XjL_t-jPA56Ds1uPYIwdfP2UXp5BflwycvjviPljrb-IhUAw6d10IEHuw/exec',
+      hubUrl: '../WaghorHub/',
+      cachePrefix: 'waghor_monthly_rep_cache_v1_'
+    };
+
+    const EXTRA_NOTES = {
+      '2026-12': {
+        water: [
+          'น้ำดาดฟ้าและน้ำดิบ 1 กับ 2 อยู่ในเกณฑ์มาตรฐานตลอด 38 รอบตรวจ (pH 8.12 ถึง 8.18, ความเค็ม 31.8 ถึง 32.1 ppt)',
+          'น้ำชายฝั่งมีฝนตกช่วงกลางเดือน ความเค็มลดลงมาที่ 31.2 ppt แต่ยังอยู่ในเกณฑ์ 29 ถึง 35 ppt'
+        ],
+        voice: [
+          '"อุโมงค์ปลาน้ำใสมาก เด็กๆ ชอบปลากระเบนกับเจ้าหน้าที่บรรยายให้ความรู้สนุกและเป็นกันเองครับ"',
+          '"เกม AquaQuest ช่วยให้เด็กๆ เดินดูตู้ปลาครบทุกโซน อยากให้มีจุดนั่งพักเพิ่มบริเวณทางออก"',
+          '"ห้องน้ำสะอาด ระบบจัดคิวคณะเข้าชมเป็นระเบียบมาก มาซ้ำเป็นครั้งที่ 3 แล้วค่ะ"'
+        ],
+        mortality: [
+          'ปลาผีเสื้อกระจิบปากยาว (ตู้จัดแสดงโซนแนวปะการัง), รับเข้า 14 ก.ค. 69 (จัดแสดง 148 วัน)',
+          'ปลานกขุนทองเหลือง (ตู้จัดแสดงโซนปลาสวยงาม), รับเข้า 02 พ.ค. 69 (จัดแสดง 224 วัน)'
+        ]
+      },
+      '2026-11': {
+        water: [
+          'ตรวจวัดครบ 36 รอบทั้ง 4 จุด ผ่านเกณฑ์ 96.8% มีช่วงฝนปลายฤดูที่ความเค็มน้ำชายฝั่งลดลงมาที่ 30.8 ppt และปรับสมดุลแล้ว'
+        ],
+        voice: [
+          '"ลูกชอบการแสดงให้อาหารปลาและป้ายข้อมูลอ่านง่ายชัดเจนมากครับ"',
+          '"เจ้าหน้าที่นำชมโรงเรียนอธิบายเข้าใจง่าย ตรงเวลาทุกฐาน"'
+        ],
+        mortality: [
+          'ปลาการ์ตูนส้มขาว (ตู้จัดแสดงโซนดอกไม้ทะเล), รับเข้า 19 มี.ค. 69 (จัดแสดง 238 วัน)'
+        ]
+      },
+      '2026-10': {
+        water: [
+          'ตรวจวัด 37 รอบช่วงปิดเทอม ผ่านเกณฑ์ 95.9% เฝ้าระวังความเค็มน้ำชายฝั่งช่วงฝนตกหนัก 2 วัน'
+        ],
+        voice: [
+          '"คุ้มค่ามากสำหรับครอบครัว พาเด็กๆ มาเรียนรู้วิทยาศาสตร์ทางทะเลได้ครบ"',
+          '"อยากให้เพิ่มรอบให้อาหารปลาช่วงบ่ายวันเสาร์-อาทิตย์"'
+        ],
+        mortality: [
+          'ปลาสินสมุทรจักรพรรดิ (ตู้จัดแสดงโซนทะเลลึก), รับเข้า 08 ม.ค. 69 (จัดแสดง 281 วัน)'
+        ]
+      }
+    };
+
+    function setDataSourceBadge(isLive, labelText) {
+      const dot = document.getElementById('data-source-dot');
+      const lbl = document.getElementById('data-source-label');
+      if (dot) dot.style.background = isLive ? '#059669' : '#D97706';
+      if (lbl) lbl.textContent = labelText || (isLive ? 'Live' : 'Demo');
+    }
+
+    async function fetchLiveMonthlySnapshot(monthKey, forceRefresh) {
+      let url = REPORT_CONFIG.aggregatorUrl;
+      try {
+        if (!url) url = localStorage.getItem('waghor_monthly_report_api_url') || '';
+      } catch (_) {}
+      if (!url) {
+        setDataSourceBadge(false, 'Demo');
+        return;
+      }
+
+      let token = '';
+      try {
+        const raw = localStorage.getItem('waghor_sso_session');
+        if (raw) token = (JSON.parse(raw).token || '').trim();
+      } catch (_) {}
+      if (!token) return;
+
+      const cacheKey = REPORT_CONFIG.cachePrefix + monthKey;
+      if (!forceRefresh) {
+        try {
+          const cachedRaw = localStorage.getItem(cacheKey);
+          if (cachedRaw) {
+            const cached = JSON.parse(cachedRaw);
+            if (cached && cached.data) {
+              applyLivePayloadToSnapshot(monthKey, cached);
+              setDataSourceBadge(true, 'Live');
+            }
+          }
+        } catch (_) {}
+      }
+
+      setDataSourceBadge(false, 'Sync...');
+      try {
+        const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), 10000) : null;
+        const reqUrl = `${url}?action=getMonthlyReport&month=${encodeURIComponent(monthKey)}&sessionToken=${encodeURIComponent(token)}${forceRefresh ? '&forceRefresh=1' : ''}`;
+        const resp = await fetch(reqUrl, ctrl ? { signal: ctrl.signal } : undefined);
+        if (timer) clearTimeout(timer);
+        const json = await resp.json();
+        if (json && json.ok && json.data) {
+          try { localStorage.setItem(cacheKey, JSON.stringify(json)); } catch (_) {}
+          applyLivePayloadToSnapshot(monthKey, json);
+          setDataSourceBadge(true, 'Live');
+          renderAll();
+        } else {
+          setDataSourceBadge(false, 'Demo');
+        }
+      } catch (err) {
+        console.error('Monthly Aggregator fetch failed:', err);
+        setDataSourceBadge(false, 'Offline');
+      }
+    }
+
+    function applyLivePayloadToSnapshot(monthKey, payload) {
+      const target = SNAPSHOTS[monthKey];
+      if (!target || !payload || !payload.data) return;
+      const d = payload.data;
+      if (d.aqualog) {
+        target.acquisition.headline = `${d.aqualog.closingStock.toLocaleString()} ตัว`;
+        target.acquisition.tanks = `${d.aqualog.tanksCount} ตู้จัดแสดง`;
+      }
+      if (d.aqualab && d.aqualab.passRate !== undefined) {
+        target.water.headline = `${d.aqualab.passRate}%`;
+      }
+      if (d.edu && d.edu.schedule) {
+        target.education.headline = `${d.edu.schedule.visitors.toLocaleString()} คน`;
+      }
+      if (d.aqualab && Array.isArray(d.aqualab.monthlyNotes) && d.aqualab.monthlyNotes.length) {
+        EXTRA_NOTES[monthKey] = EXTRA_NOTES[monthKey] || { water: [], voice: [], mortality: [] };
+        EXTRA_NOTES[monthKey].water = d.aqualab.monthlyNotes.map(n => `${n.date}: ${n.text}`);
+      }
+      if (d.edu && d.edu.voice && Array.isArray(d.edu.voice.feedbacks) && d.edu.voice.feedbacks.length) {
+        EXTRA_NOTES[monthKey] = EXTRA_NOTES[monthKey] || { water: [], voice: [], mortality: [] };
+        EXTRA_NOTES[monthKey].voice = d.edu.voice.feedbacks.map(f => `"${f.text}" (${f.date})`);
+      }
+    }
+
+    // Notes & Feedback Modal
+    const notesDialog = document.getElementById('notes-dialog');
+    function openNotesModal() {
+      const d = SNAPSHOTS[state.month];
+      const notes = EXTRA_NOTES[state.month] || { water: [], voice: [], mortality: [] };
+      document.getElementById('notes-dialog-month').textContent = `ประจำเดือน ${d.monthName}`;
+      const body = document.getElementById('notes-dialog-body');
+      body.textContent = '';
+
+      const sections = [
+        { title: 'หมายเหตุคุณภาพน้ำประจำเดือน (AquaLab)', color: '#0284C7', items: notes.water },
+        { title: 'ข้อเสนอแนะผู้เข้าชมฉบับเต็ม (AquaVoice)', color: '#0D9488', items: notes.voice },
+        { title: 'รายละเอียดการตายและระยะเวลาจัดแสดง (AquaLog)', color: '#D97706', items: notes.mortality }
+      ];
+
+      sections.forEach(sec => {
+        const box = document.createElement('div');
+        box.className = 'p-4 rounded-2xl border space-y-2';
+        box.style.background = 'var(--canvas)';
+        box.style.borderColor = 'var(--slate-line)';
+
+        const h = document.createElement('div');
+        h.className = 'font-display font-bold text-sm';
+        h.style.color = sec.color;
+        h.textContent = sec.title;
+        box.appendChild(h);
+
+        const ul = document.createElement('div');
+        ul.className = 'space-y-1.5 text-xs leading-relaxed';
+        (sec.items.length ? sec.items : ['ไม่มีรายการบันทึกเพิ่มเติมในเดือนนี้']).forEach(txt => {
+          const item = document.createElement('div');
+          item.className = 'p-2.5 rounded-xl bg-white border';
+          item.style.borderColor = 'var(--slate-line)';
+          item.textContent = txt;
+          ul.appendChild(item);
+        });
+        box.appendChild(ul);
+        body.appendChild(box);
+      });
+
+      notesDialog.showModal();
+      lucide.createIcons();
+    }
+
+    document.getElementById('open-notes-dialog-btn').addEventListener('click', openNotesModal);
+    document.getElementById('close-notes-dialog').addEventListener('click', () => notesDialog.close());
+    document.getElementById('ok-notes-dialog').addEventListener('click', () => notesDialog.close());
+
+    // Print / Export PDF
+    document.getElementById('print-pdf-btn').addEventListener('click', () => {
+      window.print();
+    });
+
+    // Fullscreen Presentation Mode
+    function togglePresentationFullscreen() {
+      if (!document.fullscreenElement) {
+        if (document.documentElement.requestFullscreen) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        }
+        document.body.classList.add('chrome-hidden');
+      } else {
+        if (document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        }
+        document.body.classList.remove('chrome-hidden');
+      }
+      setTimeout(scaleAllFrames, 120);
+    }
+    document.getElementById('fullscreen-btn').addEventListener('click', togglePresentationFullscreen);
+    document.addEventListener('fullscreenchange', () => {
+      if (!document.fullscreenElement) {
+        document.body.classList.remove('chrome-hidden');
+        setTimeout(scaleAllFrames, 120);
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (!state.loggedIn) return;
+      if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+      if (e.key === 'f' || e.key === 'F') { e.preventDefault(); togglePresentationFullscreen(); }
+      if (e.key === 'h' || e.key === 'H') { e.preventDefault(); document.body.classList.toggle('chrome-hidden'); scaleAllFrames(); }
+    });
+
+    // Live Sync Refresh Button
+    document.getElementById('sync-live-btn').addEventListener('click', () => {
+      fetchLiveMonthlySnapshot(state.month, true);
+    });
+
+    // Real Waghor Central SSO auto-bridge when running on GitHub Pages
+    window.addEventListener('load', () => {
+      if (typeof window.WaghorAuth !== 'undefined' && typeof window.WaghorAuth.init === 'function') {
+        document.getElementById('login-gate').classList.add('hidden');
+        window.WaghorAuth.init({
+          authUrl: REPORT_CONFIG.authUrl,
+          appKey: null,
+          requireLogin: true,
+          hubUrl: REPORT_CONFIG.hubUrl,
+          onAuthenticated: (profile) => {
+            if (typeof enterPresentation === 'function') enterPresentation();
+            else {
+              state.loggedIn = true;
+              document.getElementById('login-gate').classList.add('hidden');
+              document.getElementById('app-deck').classList.remove('hidden');
+              scaleAllFrames();
+              renderAll();
+            }
+            fetchLiveMonthlySnapshot(state.month, false);
+          },
+          onLogout: () => {
+            state.loggedIn = false;
+            document.getElementById('app-deck').classList.add('hidden');
+          }
+        });
+      }
+    });
+
+    window.addEventListener('load', () => {
+      lucide.createIcons();
+      scaleAllFrames();
+      requestAnimationFrame(parallaxLoop);
+    });
+  
+    /* =========================================================================
+       PEERJS MOBILE REMOTE HOST (Real-Time 2-Way Sync for Meeting Room)
+       ========================================================================= */
+    (function initAquaReportRemoteHost() {
+      const PEER_PREFIX = 'waghor-aquareport-';
+      const remoteDialog = document.getElementById('remote-dialog');
+      const remoteBtn = document.getElementById('remote-btn');
+      const remoteBtnLabel = document.getElementById('remote-btn-label');
+      const remoteStatusDot = document.getElementById('remote-status-dot');
+      const remoteRoomCodeEl = document.getElementById('remote-room-code');
+      const remoteConnStatusEl = document.getElementById('remote-conn-status');
+      const remoteQrBox = document.getElementById('remote-qr-box');
+      const blackoutOverlay = document.getElementById('remote-blackout-overlay');
+      const toastEl = document.getElementById('remote-toast');
+
+      let peer = null;
+      let roomCode = '';
+      let activeConns = [];
+      let toastTimer = null;
+
+      function showToast(message) {
+        if (!toastEl) return;
+        toastEl.textContent = message;
+        toastEl.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('is-visible'), 2600);
+      }
+
+      function generateRoomCode() {
+        return String(Math.floor(1000 + Math.random() * 9000));
+      }
+
+      function getRemoteUrl(code) {
+        try {
+          const u = new URL('remote.html', window.location.href);
+          u.searchParams.set('room', code);
+          return u.toString();
+        } catch (err) {
+          return 'https://waghoraquarium.github.io/Waghor_MonthlyReport/remote.html?room=' + encodeURIComponent(code);
+        }
+      }
+
+      function renderQr(url) {
+        remoteQrBox.textContent = '';
+        if (typeof window.QRCode === 'function') {
+          try {
+            new window.QRCode(remoteQrBox, {
+              text: url,
+              width: 192,
+              height: 192,
+              colorDark: '#0B1F3A',
+              colorLight: '#FFFFFF',
+              correctLevel: window.QRCode.CorrectLevel ? window.QRCode.CorrectLevel.M : 0
+            });
+            return;
+          } catch (err) {
+            console.error('[RemoteHost] QR render failed:', err);
+          }
+        }
+        const fallback = document.createElement('div');
+        fallback.className = 'text-xs p-3';
+        fallback.style.color = 'var(--ink-soft)';
+        fallback.textContent = 'ใช้รหัสห้องด้านล่างเชื่อมต่อผ่านหน้า remote.html';
+        remoteQrBox.appendChild(fallback);
+      }
+
+      function updateConnectionBadge() {
+        const count = activeConns.filter(c => c && c.open).length;
+        remoteStatusDot.classList.remove('is-ready', 'is-connected', 'is-error');
+        if (count > 0) {
+          remoteStatusDot.classList.add('is-connected');
+          remoteBtnLabel.textContent = 'รีโมท (' + count + ')';
+          remoteConnStatusEl.style.background = 'rgba(16, 185, 129, 0.14)';
+          remoteConnStatusEl.style.color = '#047857';
+          remoteConnStatusEl.textContent = 'เชื่อมต่อมือถือแล้ว ' + count + ' เครื่อง';
+        } else if (peer && peer.open) {
+          remoteStatusDot.classList.add('is-ready');
+          remoteBtnLabel.textContent = 'รีโมท';
+          remoteConnStatusEl.style.background = 'rgba(2, 132, 199, 0.1)';
+          remoteConnStatusEl.style.color = 'var(--ocean-deep)';
+          remoteConnStatusEl.textContent = 'พร้อมรับการเชื่อมต่อ — สแกน QR Code จากมือถือ';
+        } else {
+          remoteBtnLabel.textContent = 'รีโมท';
+        }
+      }
+
+      function buildSpeakerNotes(slideIdx) {
+        const d = SNAPSHOTS[state.month];
+        if (!d) return [];
+        switch (slideIdx) {
+          case 0:
+            return [
+              'รายงานผลการปฏิบัติงานประจำเดือน ' + d.monthName,
+              d.summaryIntro || 'สรุปผลการดำเนินงานครบทั้ง 5 กลุ่มงานหลักของพิพิธภัณฑ์สัตว์น้ำหว้ากอ'
+            ];
+          case 1:
+            return Array.isArray(d.briefPoints) ? d.briefPoints : [];
+          case 2:
+            return [
+              'สัตว์น้ำคงเหลือปลายเดือน: ' + d.acquisition.headline + ' (' + d.acquisition.delta + ')',
+              ...(d.acquisition.highlights || [])
+            ];
+          case 3:
+            return [
+              'ผลผลิตแพลงก์ตอน/เพาะเลี้ยง: ' + d.aquaculture.headline + ' (' + d.aquaculture.delta + ')',
+              ...(d.aquaculture.highlights || [])
+            ];
+          case 4:
+            return [
+              'คุณภาพน้ำผ่านเกณฑ์: ' + d.water.headline + ' (' + d.water.roundCount + ')',
+              ...(d.water.highlights || [])
+            ];
+          case 5: {
+            const appInfo = d.education.apps && d.education.apps[state.eduApp];
+            return [
+              'ผู้เข้าชมหมู่คณะ: ' + d.education.headline + ' | ความพึงพอใจ ' + d.education.voiceStats,
+              appInfo ? (appInfo.title + ': ' + appInfo.metric + ' — ' + appInfo.desc) : ''
+            ].filter(Boolean);
+          }
+          default:
+            return [];
+        }
+      }
+
+      function buildStatePayload() {
+        const d = SNAPSHOTS[state.month] || {};
+        return {
+          type: 'state',
+          slide: state.slide,
+          totalSlides: state.totalSlides,
+          titles: SLIDE_TITLES,
+          month: state.month,
+          monthName: d.monthName || state.month,
+          eduApp: state.eduApp,
+          chromeHidden: document.body.classList.contains('chrome-hidden'),
+          blackout: blackoutOverlay.classList.contains('is-active'),
+          briefOpen: briefDialog.open,
+          notesOpen: notesDialog.open,
+          speakerNotes: buildSpeakerNotes(state.slide)
+        };
+      }
+
+      function broadcastState() {
+        const openConns = activeConns.filter(c => c && c.open);
+        if (!openConns.length) return;
+        const payload = buildStatePayload();
+        openConns.forEach(conn => {
+          try { conn.send(payload); } catch (err) { console.error('[RemoteHost] send error:', err); }
+        });
+      }
+
+      window.__aquaReportBroadcastState = broadcastState;
+
+      function toggleBlackout(forceState) {
+        const next = typeof forceState === 'boolean' ? forceState : !blackoutOverlay.classList.contains('is-active');
+        blackoutOverlay.classList.toggle('is-active', next);
+        broadcastState();
+      }
+
+      function handleRemoteCommand(msg, conn) {
+        if (!msg || typeof msg !== 'object') return;
+        switch (msg.cmd) {
+          case 'next':
+            scrollToSlide(state.slide + 1);
+            break;
+          case 'prev':
+            scrollToSlide(state.slide - 1);
+            break;
+          case 'goto':
+            if (typeof msg.index === 'number') scrollToSlide(msg.index);
+            break;
+          case 'month': {
+            const targetBtn = document.querySelector('.month-pill[data-month="' + msg.month + '"]');
+            if (targetBtn) targetBtn.click();
+            setTimeout(broadcastState, 60);
+            break;
+          }
+          case 'eduApp':
+            if (SNAPSHOTS[state.month] && SNAPSHOTS[state.month].education.apps[msg.app]) {
+              state.eduApp = msg.app;
+              renderEduTabs(SNAPSHOTS[state.month].education);
+              broadcastState();
+            }
+            break;
+          case 'toggleChrome':
+            document.body.classList.toggle('chrome-hidden');
+            scaleAllFrames();
+            broadcastState();
+            break;
+          case 'toggleBrief':
+            if (briefDialog.open) {
+              briefDialog.close();
+            } else {
+              if (notesDialog.open) notesDialog.close();
+              document.getElementById('open-brief-dialog-btn').click();
+            }
+            broadcastState();
+            break;
+          case 'toggleNotes':
+            if (notesDialog.open) {
+              notesDialog.close();
+            } else {
+              if (briefDialog.open) briefDialog.close();
+              openNotesModal();
+            }
+            broadcastState();
+            break;
+          case 'toggleBlackout':
+            toggleBlackout();
+            break;
+          case 'sync':
+          case 'ping':
+            if (conn && conn.open) {
+              try { conn.send(buildStatePayload()); } catch (err) { console.error('[RemoteHost] ping reply error:', err); }
+            }
+            break;
+          default:
+            break;
+        }
+      }
+
+      function startPeerHost(forceNewCode) {
+        if (typeof window.Peer !== 'function') {
+          remoteStatusDot.classList.add('is-error');
+          remoteConnStatusEl.style.background = 'rgba(239, 68, 68, 0.12)';
+          remoteConnStatusEl.style.color = '#B91C1C';
+          remoteConnStatusEl.textContent = 'ไม่สามารถโหลด PeerJS ได้ (ตรวจสอบอินเทอร์เน็ต)';
+          return;
+        }
+        if (peer) {
+          try { peer.destroy(); } catch (err) { console.error('[RemoteHost] destroy error:', err); }
+          peer = null;
+          activeConns = [];
+        }
+        roomCode = forceNewCode || !roomCode ? generateRoomCode() : roomCode;
+        remoteRoomCodeEl.textContent = roomCode;
+        const remoteUrl = getRemoteUrl(roomCode);
+        renderQr(remoteUrl);
+        remoteConnStatusEl.style.background = 'rgba(2, 132, 199, 0.1)';
+        remoteConnStatusEl.style.color = 'var(--ocean-deep)';
+        remoteConnStatusEl.textContent = 'กำลังสร้างช่องสัญญาณ PeerJS...';
+
+        peer = new window.Peer(PEER_PREFIX + roomCode, {
+          debug: 1,
+          config: {
+            iceServers: [
+              { urls: 'stun:stun.l.google.com:19302' },
+              { urls: 'stun:stun1.l.google.com:19302' }
+            ]
+          }
+        });
+
+        peer.on('open', () => {
+          updateConnectionBadge();
+        });
+
+        peer.on('connection', (conn) => {
+          activeConns.push(conn);
+          conn.on('open', () => {
+            updateConnectionBadge();
+            broadcastState();
+            showToast('เชื่อมต่อรีโมทมือถือแล้ว');
+            if (remoteDialog.open) {
+              setTimeout(() => { if (remoteDialog.open) remoteDialog.close(); }, 850);
+            }
+          });
+          conn.on('data', (data) => handleRemoteCommand(data, conn));
+          conn.on('close', () => {
+            activeConns = activeConns.filter(c => c !== conn);
+            updateConnectionBadge();
+            showToast('รีโมทมือถือตัดการเชื่อมต่อ');
+          });
+          conn.on('error', (err) => {
+            console.error('[RemoteHost] conn error:', err);
+            activeConns = activeConns.filter(c => c !== conn);
+            updateConnectionBadge();
+          });
+        });
+
+        peer.on('error', (err) => {
+          console.error('[RemoteHost] peer error:', err);
+          if (err && err.type === 'unavailable-id') {
+            startPeerHost(true);
+            return;
+          }
+          remoteStatusDot.classList.remove('is-ready', 'is-connected');
+          remoteStatusDot.classList.add('is-error');
+          remoteConnStatusEl.style.background = 'rgba(239, 68, 68, 0.12)';
+          remoteConnStatusEl.style.color = '#B91C1C';
+          remoteConnStatusEl.textContent = 'เชื่อมต่อเซิร์ฟเวอร์ PeerJS ไม่สำเร็จ กด "รหัสใหม่" เพื่อลองอีกครั้ง';
+        });
+      }
+
+      function openRemoteModal() {
+        if (!peer || peer.destroyed) startPeerHost(false);
+        remoteDialog.showModal();
+        lucide.createIcons();
+      }
+
+      remoteBtn.addEventListener('click', openRemoteModal);
+      document.getElementById('close-remote-dialog').addEventListener('click', () => remoteDialog.close());
+      document.getElementById('regen-remote-room-btn').addEventListener('click', () => startPeerHost(true));
+      document.getElementById('copy-remote-url-btn').addEventListener('click', async () => {
+        if (!roomCode) return;
+        const url = getRemoteUrl(roomCode);
+        try {
+          await navigator.clipboard.writeText(url);
+          showToast('คัดลอกลิงก์รีโมทแล้ว');
+        } catch (err) {
+          console.error('[RemoteHost] clipboard error:', err);
+          showToast('รหัสห้องคือ ' + roomCode);
+        }
+      });
+
+      blackoutOverlay.addEventListener('click', () => toggleBlackout(false));
+      briefDialog.addEventListener('close', broadcastState);
+      notesDialog.addEventListener('close', broadcastState);
+
+      document.addEventListener('keydown', (e) => {
+        if (!state.loggedIn) return;
+        if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+        if (e.key === 'r' || e.key === 'R') {
+          e.preventDefault();
+          if (remoteDialog.open) remoteDialog.close();
+          else openRemoteModal();
+        } else if (e.key === 'b' || e.key === 'B') {
+          e.preventDefault();
+          toggleBlackout();
+        }
+      });
+    })();
+  </script>
+
+<style id="waghor-edge-back-css">#wg-eb-wrap{position:fixed;left:0;top:64%;transform:translateY(-50%);z-index:2147483000;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}#wg-eb-hit{padding:18px 22px 18px 0;display:flex;align-items:center;cursor:ew-resize}#wg-eb-bar{width:8px;height:55px;border-radius:0 999px 999px 0;opacity:0.05;transition:width .24s cubic-bezier(.22,1,.36,1),opacity .42s ease,box-shadow .28s ease}#wg-eb-bar.wg-awake{width:9px;opacity:0.88}#wg-eb-pill{position:fixed;left:12px;top:64%;transform:translateY(-50%);z-index:2147483001;display:none;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;font:700 13px/1 system-ui,-apple-system,"Noto Sans Thai",sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.32);-webkit-tap-highlight-color:transparent}#wg-eb-pill.wg-show{display:inline-flex}#wg-eb-svg{position:fixed;inset:0;width:100vw;height:100vh;z-index:2147482999;pointer-events:none;display:none}#wg-eb-badge{position:fixed;z-index:2147483002;pointer-events:none;display:none;align-items:center;gap:3px;font:700 12px/1 system-ui,-apple-system,"Noto Sans Thai",sans-serif}@media (hover:hover) and (pointer:fine){#wg-eb-hit:hover #wg-eb-bar{width:9px;opacity:0.88}}@media print{#wg-eb-wrap,#wg-eb-pill,#wg-eb-svg,#wg-eb-badge{display:none!important}}</style><script id="waghor-edge-back-js">(function(){try{var isStandalone=(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||window.navigator.standalone===true;if(!isStandalone||document.getElementById("wg-eb-wrap"))return;var CFG={sleepOp:0.05,sleepW:8,awakeOp:0.88,awakeW:9,h:55,topPct:64,threshold:48,delay:1500,glow:true,key:"waghor_edge_back_top"};var isLightBg=function(){try{var bg=window.getComputedStyle(document.body).backgroundColor;if(!bg||bg==="transparent"||bg==="rgba(0, 0, 0, 0)")bg=window.getComputedStyle(document.documentElement).backgroundColor;var m=String(bg||"").match(/\d+/g);if(!m||m.length<3)return false;return((+m[0]*299+ +m[1]*587+ +m[2]*114)/1000)>165;}catch(e){return false;}};var mount=function(){if(document.getElementById("wg-eb-wrap")||!document.body)return;try{var sv=Number(localStorage.getItem(CFG.key));if(sv>=20&&sv<=82)CFG.topPct=sv;}catch(e){}var light=isLightBg();var barCol=light?"#0f172a":"#38bdf8";var txtCol=light?"#ffffff":"#082f49";var glowCss=light?"0 0 10px rgba(15,23,42,.38)":"0 0 12px rgba(56,189,248,.68)";var wrap=document.createElement("div");wrap.id="wg-eb-wrap";wrap.style.top=CFG.topPct+"%";var hit=document.createElement("div");hit.id="wg-eb-hit";var bar=document.createElement("div");bar.id="wg-eb-bar";bar.style.backgroundColor=barCol;bar.style.height=CFG.h+"px";hit.appendChild(bar);wrap.appendChild(hit);var pill=document.createElement("a");pill.id="wg-eb-pill";pill.href="../WaghorHub/";pill.style.top=CFG.topPct+"%";pill.style.backgroundColor=barCol;pill.style.color=txtCol;pill.setAttribute("aria-label","กลับหน้าหลัก Waghor Hub");pill.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 19l-7-7 7-7"/></svg><span>Waghor Hub</span>';var ns="http://www.w3.org/2000/svg";var svg=document.createElementNS(ns,"svg");svg.id="wg-eb-svg";var path=document.createElementNS(ns,"path");svg.appendChild(path);var badge=document.createElement("div");badge.id="wg-eb-badge";badge.style.color=txtCol;badge.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 19l-7-7 7-7"/></svg><span id="wg-eb-lbl" style="display:none">Hub</span>';document.body.appendChild(svg);document.body.appendChild(wrap);document.body.appendChild(pill);document.body.appendChild(badge);var lbl=document.getElementById("wg-eb-lbl");var timer=null;var awake=false;var tapOpen=false;var hovering=false;var hidePill=function(){tapOpen=false;pill.classList.remove("wg-show");};var sleep=function(){awake=false;clearTimeout(timer);bar.classList.remove("wg-awake");bar.style.width=CFG.sleepW+"px";bar.style.opacity=String(CFG.sleepOp);bar.style.boxShadow="none";};var wake=function(hold){awake=true;bar.classList.add("wg-awake");bar.style.width=CFG.awakeW+"px";bar.style.opacity=String(CFG.awakeOp);bar.style.boxShadow=CFG.glow?glowCss:"none";clearTimeout(timer);if(!hold)timer=setTimeout(sleep,CFG.delay);};var clearCurve=function(){svg.style.display="none";badge.style.display="none";path.setAttribute("d","");};var drawCurve=function(dist,cy){var vh=window.innerHeight||700;var vw=window.innerWidth||390;svg.setAttribute("viewBox","0 0 "+vw+" "+vh);var d=Math.max(0,Math.min(dist,128));var w=Math.min(d*0.78,86);var hh=62+d*0.36;var ty=Math.max(40,cy-hh);var by=Math.min(vh-40,cy+hh);path.setAttribute("d","M 0 "+ty+" C 0 "+(cy-hh*0.45)+", "+w+" "+(cy-hh*0.32)+", "+w+" "+cy+" C "+w+" "+(cy+hh*0.32)+", 0 "+(cy+hh*0.45)+", 0 "+by+" Z");path.setAttribute("fill",barCol);path.setAttribute("fill-opacity",d>=CFG.threshold?"0.96":"0.78");svg.style.display="block";badge.style.display="flex";badge.style.left=Math.max(6,w-46)+"px";badge.style.top=(cy-9)+"px";badge.style.opacity=d>12?"1":"0";if(lbl)lbl.style.display=d>=CFG.threshold?"inline":"none";};var st={on:false,mode:null,sx:0,sy:0,sTop:CFG.topPct,dx:0,cy:0};hit.addEventListener("pointerdown",function(e){e.preventDefault();st={on:true,mode:null,sx:e.clientX,sy:e.clientY,sTop:CFG.topPct,dx:0,cy:e.clientY};try{hit.setPointerCapture(e.pointerId);}catch(err){}});hit.addEventListener("pointermove",function(e){if(!st.on)return;var dx=e.clientX-st.sx;var dy=e.clientY-st.sy;if(!st.mode&&(Math.abs(dx)>7||Math.abs(dy)>7)){if(dx>7&&Math.abs(dx)>=Math.abs(dy)){st.mode="pull";hidePill();clearTimeout(timer);bar.style.opacity="0";}else if(Math.abs(dy)>Math.abs(dx)){st.mode="move";hidePill();clearTimeout(timer);wake();}}if(st.mode==="pull"){st.dx=Math.max(0,dx);drawCurve(st.dx,st.cy);}else if(st.mode==="move"){var vh=window.innerHeight||700;CFG.topPct=Math.round(Math.max(20,Math.min(82,st.sTop+(dy/vh)*100)));wrap.style.top=CFG.topPct+"%";pill.style.top=CFG.topPct+"%";}});var endDrag=function(){if(!st.on)return;var m=st.mode;var d=st.dx;st.on=false;clearCurve();if(m==="pull"){if(d>=CFG.threshold){window.location.href="../WaghorHub/";return;}wake();}else if(m==="move"){try{localStorage.setItem(CFG.key,String(CFG.topPct));}catch(e){}wake();}else{tapOpen=!tapOpen;pill.classList.toggle("wg-show",tapOpen);if(tapOpen)wake();else sleep();}};hit.addEventListener("pointerup",endDrag);hit.addEventListener("pointercancel",endDrag);var canHover=window.matchMedia&&window.matchMedia("(hover: hover) and (pointer: fine)").matches;if(canHover){var lastEdgeTs=0;hit.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse"){hovering=true;wake(true);}});hit.addEventListener("pointerleave",function(e){if(e.pointerType==="mouse"){hovering=false;if(!st.on&&!tapOpen){clearTimeout(timer);timer=setTimeout(sleep,CFG.delay);}}});document.addEventListener("pointermove",function(e){if(e.pointerType!=="mouse"||st.on||hovering)return;if(e.clientX<=18){var now=Date.now();if(!awake||now-lastEdgeTs>400){lastEdgeTs=now;wake(false);}}},{passive:true});}document.addEventListener("pointerdown",function(e){if(tapOpen&&!pill.contains(e.target)&&!wrap.contains(e.target))hidePill();},true);var lastWinY=window.scrollY||0;var scMap=typeof WeakMap==="function"?new WeakMap():null;var onScroll=function(ev){var t=ev&&ev.target;var y=0;var prev=0;if(!t||t===document||t===window){y=window.scrollY||document.documentElement.scrollTop||0;prev=lastWinY;lastWinY=Math.max(0,y);}else if(typeof t.scrollTop==="number"){y=t.scrollTop;prev=scMap?(scMap.get(t)||0):0;if(scMap)scMap.set(t,Math.max(0,y));}else return;if(y>prev+8){if(tapOpen)hidePill();if(awake&&!hovering)sleep();}else if(y<prev-8){wake(false);}};window.addEventListener("scroll",onScroll,{passive:true});document.addEventListener("scroll",onScroll,{passive:true,capture:true});sleep();};if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",mount);}else{mount();}}catch(e){}})();</script>
+</body>
+</html>
