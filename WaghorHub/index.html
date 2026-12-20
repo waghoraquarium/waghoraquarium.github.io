@@ -3422,7 +3422,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
     })();
   </script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
-  <link rel="stylesheet" href="./shared/ui/waghor_design_tokens.css?v=20261219">
+  <link rel="stylesheet" href="../shared/ui/waghor_design_tokens.css?v=20261219">
 
 <style id="waghor-figma-design-upgrade">
 /* WaghorHub — Items 1,2,4,6,8,9,10 */
@@ -3452,10 +3452,598 @@ button, .app-card, .btn-launch, .btn-small, .btn-mini {
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 </style>
+
+<style id="waghor-hydrographic-rail-css">
+/* =========================================================================
+   WAGHOR HUB v2.3.0 — HYDROGRAPHIC RAIL + OPTION 4 PROFILE POPOVER
+   Impeccable Operate Mode + Strict Anti-Overlap & Anti-Overflow Guardrails
+   ========================================================================= */
+:root {
+  --hr-rail-w: 256px;
+  --hr-rail-bg: #06182C;
+  --hr-rail-border: rgba(125, 211, 252, 0.14);
+  --hr-rail-ink: #F1F5F9;
+  --hr-rail-muted: #93B4D1;
+  --hr-rail-active: rgba(56, 189, 248, 0.16);
+  --hr-ground: #EDF2F6;
+  --hr-surface: #FFFFFF;
+  --hr-border: #D5E0EA;
+  --hr-border-strong: #B8C9D9;
+  --hr-accent: #0284C7;
+  --hr-ok: #047857;
+  --hr-warn: #B45309;
+  --hr-crit: #BE123C;
+  --canvas: #EDF2F6;
+  --border: #D5E0EA;
+}
+
+[data-theme="dark"] {
+  --hr-rail-bg: #051120;
+  --hr-ground: #15191E;
+  --hr-surface: #1D2229;
+  --hr-border: #2C3440;
+  --hr-border-strong: #3B4656;
+  --canvas: #15191E !important;
+  --surface: #1D2229 !important;
+  --surface-2: #242B34 !important;
+  --surface-hover: #2C3540 !important;
+  --border: #2C3440 !important;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+
+::selection { background: rgba(2, 132, 199, 0.22); color: #06182C; }
+[data-theme="dark"] ::selection { background: rgba(56, 189, 248, 0.30); color: #F8FAFC; }
+input, textarea, select { caret-color: var(--hr-accent); }
+.lab-spark-heading { display: block; color: var(--ink, #0B1F3A); }
+[data-theme="dark"] .lab-spark-heading { color: #F1F5F9; }
+
+body {
+  background: var(--hr-ground) !important;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(11, 31, 58, 0.045) 1px, transparent 0) !important;
+  background-size: 24px 24px !important;
+}
+[data-theme="dark"] body {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(148, 163, 184, 0.06) 1px, transparent 0) !important;
+}
+
+/* Hide bulky middle Push + Face ID section & duplicate Hero logout (now inside Profile Popover!) */
+section.hub-action-pair#hubActionPair { display: none !important; }
+#heroLogoutBtn { display: none !important; }
+
+/* ===== HEADER ANTI-OVERLAP & ANTI-OVERFLOW GUARDRAILS ===== */
+header.app-header {
+  overflow: visible !important;
+  z-index: 80 !important;
+  background: var(--hr-surface) !important;
+  border-bottom: 1px solid var(--hr-border) !important;
+  box-shadow: none !important;
+}
+header.app-header .container {
+  max-width: 100% !important;
+  overflow: visible !important;
+}
+header.app-header .header-top {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  min-width: 0 !important;
+}
+header.app-header .brand {
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+  overflow: hidden !important;
+}
+header.app-header .brand-text {
+  min-width: 0 !important;
+  overflow: hidden !important;
+}
+header.app-header .brand-title,
+header.app-header .brand-sub {
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+header.app-header .header-actions {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  flex-shrink: 0 !important;
+  position: relative !important;
+}
+@media (max-width: 560px) {
+  header.app-header .brand-sub { display: none !important; }
+  header.app-header #netStatus .status-label { display: none !important; }
+  header.app-header #netStatus { padding: 0 8px !important; min-width: 34px !important; justify-content: center !important; }
+}
+@media (max-width: 420px) {
+  header.app-header #netStatus { display: none !important; }
+  header.app-header .header-actions { gap: 4px !important; }
+}
+
+/* ===== OPTION 4: PROFILE POPOVER MENU (Push + Face ID + Theme + Logout) ===== */
+#hrProfileWrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+#hrProfileBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 4px 11px 4px 5px;
+  border-radius: 999px;
+  border: 1px solid var(--hr-border-strong);
+  background: var(--hr-surface);
+  color: var(--ink, #0B1F3A);
+  font: 600 12.5px/1 var(--font-body);
+  cursor: pointer;
+  max-width: 196px;
+  transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+[data-theme="dark"] #hrProfileBtn {
+  color: #F1F5F9;
+  background: #242B34;
+}
+#hrProfileBtn:hover,
+#hrProfileBtn[aria-expanded="true"] {
+  border-color: var(--hr-accent);
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+}
+.hr-prof-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #06182C, #0284C7);
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
+  font: 700 13px/1 var(--font-head);
+  flex-shrink: 0;
+  position: relative;
+}
+.hr-prof-status-ring {
+  position: absolute;
+  bottom: -1px;
+  right: -1px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #94A3B8;
+  border: 2px solid var(--hr-surface);
+}
+.hr-prof-status-ring.is-on {
+  background: #10B981;
+}
+.hr-prof-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 112px;
+}
+.hr-prof-caret {
+  font-size: 10px;
+  opacity: 0.65;
+  flex-shrink: 0;
+}
+@media (max-width: 540px) {
+  #hrProfileBtn { padding: 4px 8px 4px 4px; gap: 4px; }
+  .hr-prof-label { display: none; }
+}
+
+#hrProfilePopover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(284px, calc(100vw - 24px));
+  background: var(--hr-surface);
+  color: var(--ink, #0B1F3A);
+  border: 1px solid var(--hr-border-strong);
+  border-radius: 14px;
+  padding: 10px;
+  box-shadow: 0 18px 44px rgba(6, 24, 44, 0.22);
+  z-index: 120;
+  display: none;
+}
+[data-theme="dark"] #hrProfilePopover {
+  color: #F1F5F9;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+}
+#hrProfilePopover.is-open {
+  display: block;
+}
+.hr-pop-header {
+  padding: 6px 8px 10px;
+  border-bottom: 1px solid var(--hr-border);
+  margin-bottom: 6px;
+}
+.hr-pop-name {
+  font: 700 13.5px/1.3 var(--font-head);
+  color: var(--ink, #0B1F3A);
+  overflow-wrap: anywhere;
+}
+[data-theme="dark"] .hr-pop-name { color: #FFFFFF; }
+.hr-pop-role {
+  font-size: 11.5px;
+  color: var(--muted, #64748B);
+  margin-top: 2px;
+  overflow-wrap: anywhere;
+}
+.hr-pop-section-label {
+  font: 600 10.5px/1 var(--font-mono);
+  letter-spacing: 0.06em;
+  color: var(--muted, #64748B);
+  padding: 6px 8px 4px;
+}
+.hr-pop-item {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  cursor: pointer;
+  font: 500 13px/1.25 var(--font-body);
+  transition: background 160ms ease;
+}
+.hr-pop-item:hover {
+  background: var(--hr-ground);
+}
+.hr-pop-item-text {
+  min-width: 0;
+  flex: 1;
+}
+.hr-pop-item-title {
+  display: block;
+  font-weight: 600;
+  font-size: 13px;
+}
+.hr-pop-item-sub {
+  display: block;
+  font-size: 11.5px;
+  color: var(--muted, #64748B);
+  margin-top: 2px;
+  overflow-wrap: anywhere;
+}
+.hr-pop-badge {
+  flex-shrink: 0;
+  font: 600 11px/1 var(--font-body);
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--hr-ground);
+  color: var(--muted, #64748B);
+  border: 1px solid var(--hr-border);
+}
+.hr-pop-badge.is-on {
+  background: rgba(4, 120, 87, 0.12);
+  color: var(--hr-ok);
+  border-color: rgba(4, 120, 87, 0.32);
+}
+[data-theme="dark"] .hr-pop-badge.is-on {
+  background: rgba(16, 185, 129, 0.18);
+  color: #6EE7B7;
+}
+.hr-pop-divider {
+  height: 1px;
+  background: var(--hr-border);
+  margin: 6px 4px;
+}
+.hr-pop-item.is-danger {
+  color: #BE123C;
+}
+[data-theme="dark"] .hr-pop-item.is-danger {
+  color: #FB7185;
+}
+
+/* ===== COMMITTED DEEP-NAVY LEFT RAIL (Desktop >= 960px) ===== */
+#wgHydroRail { display: none; }
+
+@media (min-width: 960px) {
+  #wgHydroRail {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: var(--hr-rail-w);
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(180deg, var(--hr-rail-bg) 0%, #081E36 62%, #051426 100%);
+    color: var(--hr-rail-ink);
+    border-right: 1px solid var(--hr-rail-border);
+    padding: 20px 16px 16px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    contain: layout style;
+  }
+  #wgHydroRail::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(125, 211, 252, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(125, 211, 252, 0.04) 1px, transparent 1px);
+    background-size: 32px 32px;
+    mask-image: linear-gradient(180deg, rgba(0,0,0,0.8), transparent 65%);
+  }
+  header.app-header,
+  main.container,
+  footer.site-footer,
+  .site-footer {
+    margin-left: var(--hr-rail-w) !important;
+    width: calc(100% - var(--hr-rail-w)) !important;
+    max-width: none !important;
+  }
+  main.container { padding: 18px 28px 56px !important; }
+}
+
+.hr-brand { position: relative; z-index: 1; display: flex; align-items: center; gap: 11px; padding-bottom: 16px; border-bottom: 1px solid var(--hr-rail-border); }
+.hr-brand-mark { width: 38px; height: 38px; border-radius: 10px; background: linear-gradient(135deg, #0284C7, #0369A1); border: 1px solid rgba(125,211,252,0.38); display: grid; place-items: center; font: 700 16px/1 var(--font-head); color: #fff; flex-shrink: 0; box-shadow: 0 4px 14px rgba(2,132,199,0.35); }
+.hr-brand-name { font: 700 16px/1.2 var(--font-head); letter-spacing: -0.02em; color: #fff; }
+.hr-brand-coord { font: 600 10.5px/1.2 var(--font-mono); letter-spacing: 0.04em; color: #7DD3FC; opacity: 0.85; margin-top: 2px; }
+.hr-staff-card { position: relative; z-index: 1; margin-top: 14px; padding: 12px; border-radius: 12px; background: rgba(255,255,255,0.055); border: 1px solid rgba(125,211,252,0.14); min-width: 0; }
+.hr-staff-name { font: 600 13.5px/1.3 var(--font-body); color: #fff; overflow-wrap: anywhere; }
+.hr-staff-role { font-size: 11.5px; color: var(--hr-rail-muted); margin-top: 2px; overflow-wrap: anywhere; }
+.hr-staff-actions { display: flex; gap: 6px; margin-top: 10px; }
+.hr-rail-mini-btn { flex: 1; min-height: 36px; padding: 4px 8px; border-radius: 8px; border: 1px solid rgba(125,211,252,0.18); background: rgba(255,255,255,0.06); color: #E2E8F0; font: 600 12px/1 var(--font-body); cursor: pointer; white-space: nowrap; transition: background 180ms ease, border-color 180ms ease; }
+.hr-rail-mini-btn:hover { background: rgba(56,189,248,0.18); border-color: rgba(125,211,252,0.42); }
+.hr-nav-label { position: relative; z-index: 1; margin: 18px 4px 8px; font: 600 10.5px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: #6E93B5; }
+.hr-nav-list { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.hr-nav-btn { width: 100%; min-height: 44px; padding: 8px 12px; border-radius: 10px; border: 1px solid transparent; background: transparent; color: #CBD5E1; font: 500 13.5px/1.25 var(--font-body); text-align: left; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; cursor: pointer; transition: background 180ms cubic-bezier(0.22,1,0.36,1), color 180ms ease, border-color 180ms ease; }
+.hr-nav-btn > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hr-nav-btn:hover { background: rgba(255,255,255,0.07); color: #fff; }
+.hr-nav-btn.is-active { background: var(--hr-rail-active); border-color: rgba(56,189,248,0.34); color: #fff; font-weight: 600; }
+.hr-nav-count { flex-shrink: 0; font: 600 11.5px/1 var(--font-mono); font-variant-numeric: tabular-nums; padding: 2px 7px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #93C5FD; }
+.hr-nav-btn.is-active .hr-nav-count { background: #0284C7; color: #fff; }
+.hr-rail-footer { position: relative; z-index: 1; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--hr-rail-border); display: flex; flex-direction: column; gap: 8px; }
+.hr-status-row { display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; color: var(--hr-rail-muted); }
+.hr-status-pill { font: 600 10.5px/1 var(--font-mono); padding: 2px 7px; border-radius: 999px; background: rgba(16,185,129,0.16); color: #6EE7B7; border: 1px solid rgba(16,185,129,0.3); }
+
+/* ===== COMPACT HYDROGRAPHIC HERO ===== */
+.hero#heroStage {
+  background: linear-gradient(125deg, #071A2F 0%, #0C2A4A 58%, #0E3B5E 100%) !important;
+  border: 1px solid rgba(125,211,252,0.20) !important;
+  border-radius: 16px !important;
+  padding: 15px 20px !important;
+  margin-bottom: 14px !important;
+  box-shadow: 0 4px 18px rgba(6,24,44,0.14) !important;
+  contain: layout style paint;
+}
+.hero#heroStage .hero-copy { min-width: 0 !important; }
+.hero#heroStage .hero-plane-mid,
+.hero#heroStage .hero-plane-front { opacity: 0.28 !important; }
+.hero#heroStage .hero-title { font-size: clamp(18px, 2vw, 23px) !important; letter-spacing: -0.025em !important; margin: 3px 0 3px !important; overflow-wrap: anywhere; }
+.hero#heroStage .hero-lead { font-size: 12.5px !important; opacity: 0.84 !important; margin: 0 !important; overflow-wrap: anywhere; }
+.hero#heroStage .hero-stats { margin-top: 12px !important; gap: 8px !important; flex-wrap: wrap !important; }
+.hero#heroStage .hero-stat { padding: 6px 12px !important; border-radius: 10px !important; background: rgba(255,255,255,0.08) !important; border: 1px solid rgba(125,211,252,0.18) !important; }
+.hero#heroStage .hero-stat dd { font-variant-numeric: tabular-nums; font-size: 19px !important; }
+
+/* ===== SIGNATURE MOVE: AQUARIUM LIVE DEPTH STRIP (Anti-Overflow Verified) ===== */
+#wgDepthStrip {
+  margin: 0 0 14px;
+  border-radius: 14px;
+  background: var(--hr-surface);
+  border: 1px solid var(--hr-border);
+  overflow: hidden;
+  contain: layout style;
+}
+.ds-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 15px; background: rgba(6,24,44,0.03); border-bottom: 1px solid var(--hr-border); }
+[data-theme="dark"] .ds-head { background: rgba(255,255,255,0.025); }
+.ds-head-left { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font: 700 13.5px/1.2 var(--font-head); color: var(--ink, #0B1F3A); min-width: 0; }
+[data-theme="dark"] .ds-head-left { color: #F1F5F9; }
+.ds-live-dot { width: 8px; height: 8px; border-radius: 50%; background: #10B981; box-shadow: 0 0 0 3px rgba(16,185,129,0.22); flex-shrink: 0; }
+.ds-coord-tag { font: 600 10.5px/1 var(--font-mono); color: #64748B; padding: 3px 8px; border-radius: 6px; background: var(--hr-ground); border: 1px solid var(--hr-border); }
+@media (max-width: 460px) { .ds-coord-tag { display: none; } }
+.ds-toggle-btn { min-height: 36px; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--hr-border-strong); background: var(--hr-surface); color: var(--ink, #0B1F3A); font: 600 12px/1 var(--font-body); cursor: pointer; flex-shrink: 0; }
+[data-theme="dark"] .ds-toggle-btn { color: #E2E8F0; }
+.ds-toggle-btn:hover { border-color: var(--hr-accent); color: var(--hr-accent); }
+
+.ds-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 760px) { .ds-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ds-cell {
+  min-width: 0;
+  padding: 13px 14px 14px;
+  border: 0;
+  border-right: 1px solid var(--hr-border);
+  border-bottom: 1px solid var(--hr-border);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  transition: background 200ms cubic-bezier(0.22,1,0.36,1);
+}
+.ds-cell:last-child { border-right: 0; }
+@media (min-width: 761px) { .ds-cell { border-bottom: 0; } }
+@media (max-width: 760px) { .ds-cell:nth-child(2n) { border-right: 0; } .ds-cell:nth-child(n+3) { border-bottom: 0; } }
+.ds-cell:hover { background: rgba(2,132,199,0.045); }
+[data-theme="dark"] .ds-cell:hover { background: rgba(56,189,248,0.06); }
+.ds-cell.is-selected { background: rgba(2,132,199,0.08); }
+.ds-gauge-track { height: 4px; border-radius: 999px; background: var(--hr-ground); overflow: hidden; margin-bottom: 9px; }
+.ds-gauge-fill { height: 100%; border-radius: 999px; background: #0284C7; transition: width 700ms cubic-bezier(0.22,1,0.36,1); }
+.ds-cell[data-status="ok"] .ds-gauge-fill { background: var(--hr-ok); }
+.ds-cell[data-status="warn"] .ds-gauge-fill { background: var(--hr-warn); }
+.ds-cell[data-status="crit"] .ds-gauge-fill { background: var(--hr-crit); }
+.ds-cell-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; }
+.ds-label { font-size: 12px; font-weight: 600; color: var(--ink-2, #475569); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+[data-theme="dark"] .ds-label { color: #94A3B8; }
+.ds-code { font: 600 10px/1 var(--font-mono); color: #64748B; letter-spacing: 0.04em; flex-shrink: 0; }
+@media (max-width: 420px) { .ds-code { display: none; } }
+.ds-val {
+  margin-top: 5px;
+  font: 700 clamp(16px, 1.9vw, 22px)/1.18 var(--font-head);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  color: var(--ink, #0B1F3A);
+  overflow-wrap: anywhere;
+}
+[data-theme="dark"] .ds-val { color: #F8FAFC; }
+.ds-sub {
+  margin-top: 4px;
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: var(--muted, #5B6B80);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+[data-theme="dark"] .ds-sub { color: #94A3B8; }
+
+.hub-workspace { display: block !important; min-width: 0 !important; }
+.hub-dashboard-col { width: 100% !important; max-width: none !important; position: static !important; margin-bottom: 14px !important; }
+.hub-dashboard-col .pulse-bar-wrap { display: none !important; }
+.hub-dashboard-col .today-deck { display: none !important; border: 1px solid var(--hr-border) !important; box-shadow: none !important; border-radius: 14px !important; }
+.hub-dashboard-col.is-expanded .today-deck { display: block !important; }
+@media (min-width: 760px) {
+  .hub-dashboard-col.is-expanded .today-ops-grid { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 12px !important; }
+}
+
+/* App Cards Grid & Text Overflow Guardrails */
+.app-grid { gap: 14px !important; }
+@media (min-width: 1180px) { .app-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } }
+.app-card {
+  min-width: 0 !important;
+  overflow: hidden !important;
+  border-radius: 14px !important;
+  border: 1px solid var(--hr-border) !important;
+  box-shadow: 0 1px 2px rgba(6,24,44,0.04) !important;
+  contain: layout style;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 186px;
+  --spot-x: 50%;
+  --spot-y: 0%;
+  --spot-opacity: 0;
+  position: relative;
+}
+.app-card h3, .app-card p, .app-card .app-name, .app-card .app-desc {
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+}
+.app-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  opacity: var(--spot-opacity);
+  transition: opacity 240ms cubic-bezier(0.22,1,0.36,1);
+  background: radial-gradient(240px circle at var(--spot-x) var(--spot-y), rgba(2,132,199,0.12), rgba(2,132,199,0.03) 48%, transparent 74%);
+}
+[data-theme="dark"] .app-card::before {
+  background: radial-gradient(240px circle at var(--spot-x) var(--spot-y), rgba(56,189,248,0.16), rgba(56,189,248,0.04) 48%, transparent 74%);
+}
+@media (hover: hover) and (pointer: fine) {
+  .app-card:hover {
+    transform: translateY(-2px) !important;
+    border-color: var(--hr-accent) !important;
+    box-shadow: 0 10px 24px rgba(6,24,44,0.08) !important;
+  }
+}
+
+.action-center, .pinned-shelf {
+  border: 1px solid var(--hr-border) !important;
+  box-shadow: 0 1px 2px rgba(6,24,44,0.035) !important;
+  border-radius: 14px !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+}
+.action-center-head {
+  flex-wrap: wrap !important;
+  row-gap: 8px !important;
+  align-items: center !important;
+}
+.action-center.is-zero .action-center-title-wrap {
+  display: none !important;
+}
+.action-center-title-wrap {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+.action-center-title {
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+}
+.action-zero-line {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+.action-zero-line > span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@supports (view-transition-name: none) {
+  #appGrid { view-transition-name: waghor-app-grid; }
+  ::view-transition-old(waghor-app-grid),
+  ::view-transition-new(waghor-app-grid) { animation-duration: 240ms; animation-timing-function: cubic-bezier(0.22,1,0.36,1); }
+  ::view-transition-old(waghor-app-grid) { animation-name: hrVtOut; }
+  ::view-transition-new(waghor-app-grid) { animation-name: hrVtIn; }
+}
+@keyframes hrVtOut { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(0.985); } }
+@keyframes hrVtIn { from { opacity: 0; transform: translateY(6px) scale(0.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+.action-zero-line:not([hidden]) { position: relative; overflow: hidden; border-radius: 10px; }
+.action-zero-line:not([hidden])::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(16,185,129,0.18) 50%, transparent 75%);
+  transform: translateX(-100%);
+  animation: hrZeroShimmer 2.6s cubic-bezier(0.22,1,0.36,1) 0.4s 1 forwards;
+  pointer-events: none;
+}
+@keyframes hrZeroShimmer { to { transform: translateX(100%); } }
+.is-tab-hidden * { animation-play-state: paused !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .app-card::before, .action-zero-line::after { display: none !important; }
+  ::view-transition-old(waghor-app-grid), ::view-transition-new(waghor-app-grid) { animation-duration: 1ms !important; }
+}
+</style>
+
 <style id="waghor-no-zoom-css">*,*::before,*::after{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y;}html,body{touch-action:pan-x pan-y!important;-ms-touch-action:pan-x pan-y!important;}@supports (-webkit-touch-callout:none){input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:max(16px,1em)!important;}}</style><script id="waghor-no-zoom-js">(function(){var o={passive:false,capture:true};var p=function(e){if(e.cancelable!==false)e.preventDefault();};var t=function(e){if((e.touches&&e.touches.length>1)||(typeof e.scale==="number"&&e.scale!==1)){if(e.cancelable!==false)e.preventDefault();}};["gesturestart","gesturechange","gestureend"].forEach(function(ev){document.addEventListener(ev,p,o);window.addEventListener(ev,p,o);});document.addEventListener("touchstart",t,o);document.addEventListener("touchmove",t,o);})();</script>
 </head>
 
 <body>
+
+  <!-- ===================== HYDROGRAPHIC LEFT RAIL (Desktop >= 960px) ===================== -->
+  <aside id="wgHydroRail" aria-label="แถบนำทางหลัก Waghor Hub">
+    <div class="hr-brand">
+      <div class="hr-brand-mark" aria-hidden="true">WH</div>
+      <div>
+        <div class="hr-brand-name">Waghor Hub</div>
+        <div class="hr-brand-coord">11°43'N 99°45'E • AQUARIUM</div>
+      </div>
+    </div>
+    <div class="hr-staff-card">
+      <div class="hr-staff-name" id="hrStaffName">ทีมพิพิธภัณฑ์สัตว์น้ำหว้ากอ</div>
+      <div class="hr-staff-role" id="hrStaffRole">ระบบปฏิบัติการเจ้าหน้าที่</div>
+      <div class="hr-staff-actions">
+        <button type="button" class="hr-rail-mini-btn" id="hrThemeToggle">สลับโหมดสี</button>
+        <button type="button" class="hr-rail-mini-btn" id="hrSearchJump">ค้นหา ⌘K</button>
+      </div>
+    </div>
+    <div class="hr-nav-label">หมวดหมู่ระบบงาน</div>
+    <nav class="hr-nav-list" id="hrNavList" aria-label="หมวดหมู่แอปพลิเคชัน"></nav>
+    <div class="hr-rail-footer">
+      <div class="hr-status-row">
+        <span>สถานะระบบ</span>
+        <span class="hr-status-pill" id="hrOnlinePill">ONLINE</span>
+      </div>
+      <button type="button" class="hr-rail-mini-btn" id="hrOpenInboxBtn">กล่องแจ้งเตือน 3 วัน</button>
+    </div>
+  </aside>
+
   <div id="wg-splash-overlay" role="presentation" aria-hidden="true">
     <img src="icons/splash-waghor.webp" alt="พิพิธภัณฑ์สัตว์น้ำหว้ากอ Waghor Aquarium" width="512" height="512" decoding="sync" fetchpriority="high" />
   </div>
@@ -3573,6 +4161,38 @@ button, .app-card, .btn-launch, .btn-small, .btn-mini {
             <span class="inbox-badge" id="inboxBadge" hidden></span>
             <span class="inbox-dot-optin" id="inboxOptinDot" hidden></span>
           </button>
+          <div id="hrProfileWrap">
+            <button type="button" id="hrProfileBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="hrProfilePopover" title="บัญชีและตั้งค่าอุปกรณ์">
+              <span class="hr-prof-avatar" id="hrProfAvatar">ว<span class="hr-prof-status-ring" id="hrProfStatusRing"></span></span>
+              <span class="hr-prof-label" id="hrProfLabel">เจ้าหน้าที่</span>
+              <span class="hr-prof-caret" aria-hidden="true">▾</span>
+            </button>
+            <div id="hrProfilePopover" role="menu" aria-label="เมนูผู้ใช้และตั้งค่าอุปกรณ์">
+              <div class="hr-pop-header">
+                <div class="hr-pop-name" id="hrPopName">ทีมพิพิธภัณฑ์สัตว์น้ำหว้ากอ</div>
+                <div class="hr-pop-role" id="hrPopRole">ระบบปฏิบัติการเจ้าหน้าที่</div>
+              </div>
+              <div class="hr-pop-section-label">ตั้งค่าอุปกรณ์นี้</div>
+              <button type="button" class="hr-pop-item" id="hrPopPushBtn" role="menuitem">
+                <span class="hr-pop-item-text">
+                  <span class="hr-pop-item-title">แจ้งเตือนมือถือ</span>
+                  <span class="hr-pop-item-sub" id="hrPopPushSub">ปิดอยู่ — แตะเพื่อเปิดรับแจ้งเตือน</span>
+                </span>
+                <span class="hr-pop-badge" id="hrPopPushBadge">ปิดอยู่</span>
+              </button>
+              <button type="button" class="hr-pop-item" id="hrPopBioBtn" role="menuitem">
+                <span class="hr-pop-item-text">
+                  <span class="hr-pop-item-title">Face ID / สแกนนิ้ว</span>
+                  <span class="hr-pop-item-sub" id="hrPopBioSub">ยังไม่ผูกอุปกรณ์นี้</span>
+                </span>
+                <span class="hr-pop-badge" id="hrPopBioBadge">ตั้งค่า</span>
+              </button>
+              <div class="hr-pop-divider" role="separator"></div>
+              <button type="button" class="hr-pop-item is-danger" id="hrPopLogoutBtn" role="menuitem">
+                <span class="hr-pop-item-text"><span class="hr-pop-item-title">ออกจากระบบ</span></span>
+              </button>
+            </div>
+          </div>
           <div id="waghorAuthBadge" hidden aria-hidden="true"></div>
         </div>
       </div>
@@ -3646,6 +4266,45 @@ button, .app-card, .btn-launch, .btn-small, .btn-mini {
 
         <!-- ===================== SPLIT WORKSPACE (Dashboard ซ้าย / แอปขวา บน Desktop) ===================== -->
     <div class="hub-workspace" id="hubWorkspace">
+
+      <!-- ===== SIGNATURE MOVE: AQUARIUM LIVE DEPTH STRIP (4-System Telemetry Ribbon) ===== -->
+      <section id="wgDepthStrip" aria-label="แถบสถานะด่วน 4 ระบบหลักพิพิธภัณฑ์สัตว์น้ำหว้ากอ">
+        <div class="ds-head">
+          <div class="ds-head-left">
+            <span class="ds-live-dot" aria-hidden="true"></span>
+            <span>สถานะพิพิธภัณฑ์วันนี้</span>
+            <span class="ds-coord-tag">LIVE DEPTH STRIP</span>
+          </div>
+          <button type="button" class="ds-toggle-btn" id="dsExpandBtn" aria-expanded="false">ดูรายละเอียดเต็ม</button>
+        </div>
+        <div class="ds-grid" role="group" aria-label="ตัวชี้วัด 4 ระบบหลัก">
+          <button type="button" class="ds-cell" data-ds-key="lab" data-status="ok">
+            <div class="ds-gauge-track"><div class="ds-gauge-fill" style="width:92%"></div></div>
+            <div class="ds-cell-top"><span class="ds-label">คุณภาพน้ำ</span><span class="ds-code">AQUALAB</span></div>
+            <div class="ds-val" id="dsValLab">กำลังโหลด...</div>
+            <div class="ds-sub" id="dsSubLab">ตรวจเช็คค่าความเค็มและ pH</div>
+          </button>
+          <button type="button" class="ds-cell" data-ds-key="schedule" data-status="info">
+            <div class="ds-gauge-track"><div class="ds-gauge-fill" style="width:74%"></div></div>
+            <div class="ds-cell-top"><span class="ds-label">คณะนำชมวันนี้</span><span class="ds-code">SCHEDULE</span></div>
+            <div class="ds-val" id="dsValSchedule">-</div>
+            <div class="ds-sub" id="dsSubSchedule">กำลังตรวจสอบตารางนำชม</div>
+          </button>
+          <button type="button" class="ds-cell" data-ds-key="care" data-status="ok">
+            <div class="ds-gauge-track"><div class="ds-gauge-fill" style="width:88%"></div></div>
+            <div class="ds-cell-top"><span class="ds-label">ดูแลตู้และกรอง</span><span class="ds-code">AQUACARE</span></div>
+            <div class="ds-val" id="dsValCare">-</div>
+            <div class="ds-sub" id="dsSubCare">สถานะตรวจประจำวัน</div>
+          </button>
+          <button type="button" class="ds-cell" data-ds-key="voice" data-status="info">
+            <div class="ds-gauge-track"><div class="ds-gauge-fill" style="width:96%"></div></div>
+            <div class="ds-cell-top"><span class="ds-label">ความพึงพอใจ</span><span class="ds-code">AQUAVOICE</span></div>
+            <div class="ds-val" id="dsValVoice">-</div>
+            <div class="ds-sub" id="dsSubVoice">คะแนนผู้เข้าชมล่าสุด</div>
+          </button>
+        </div>
+      </section>
+
       <aside class="hub-dashboard-col" id="hubDashboardCol" aria-label="ภาพรวมพิพิธภัณฑ์วันนี้" hidden>
         <!-- Mobile Pulse Bar (1 แถวกะทัดรัด ไม่ดันปุ่มแอปตกจอ) -->
         <div class="pulse-bar-wrap">
@@ -3692,7 +4351,7 @@ button, .app-card, .btn-launch, .btn-small, .btn-mini {
             <div class="lab-mini-grid" id="todayLabGrid"></div>
             <div class="lab-spark-wrap" id="todayLabSparkWrap" hidden>
               <div class="lab-spark-label">
-                <strong style="color:#0F172A;display:block">แนวโน้ม 6 รอบล่าสุด</strong>
+                <strong class="lab-spark-heading">แนวโน้ม 6 รอบล่าสุด</strong>
                 <span id="todayLabSparkSub">ค่าเฉลี่ยความเค็ม (ppt)</span>
               </div>
               <svg id="todayLabSparkSvg" width="136" height="36" viewBox="0 0 136 36" aria-hidden="true"></svg>
@@ -4069,7 +4728,7 @@ button, .app-card, .btn-launch, .btn-small, .btn-mini {
   const HUB_CONFIG = {
     name: "Waghor Hub",
     subtitle: "อุทยานวิทยาศาสตร์พระจอมเกล้า ณ หว้ากอ จ.ประจวบคีรีขันธ์",
-    version: "2.2.1",
+    version: "2.3.0",
     aqualabApiUrl: "https://script.google.com/macros/s/AKfycbzmysyXnWDb47Kgwfvw7wsNDYMDr03FQHa6OTa_Gjb5SBJh0Mqr9ANd81ryuEQulVq4/exec",
     aquavoiceApiUrl: "https://script.google.com/macros/s/AKfycbySbQ6bVgtBW7Dx5VkrngIG3iBRpYNrrFwCjpT6fNLXSmpKoYzf6_RLSFyFLSiA2xtb/exec",
     credit: "อุทยานวิทยาศาสตร์พระจอมเกล้า ณ หว้ากอ จังหวัดประจวบคีรีขันธ์",
@@ -4302,7 +4961,7 @@ button, .app-card, .btn-launch, .btn-small, .btn-mini {
         id: "monthly-report",
         title: "AquaReport",
         desc: "สไลด์นำเสนอผลการปฏิบัติงานประจำเดือน 5 กลุ่มงาน (16:9 Scroll Parallax สำหรับนำเสนอ ผอ.)",
-        icon: "icons/app-monthly-report.png?v=1",
+        icon: "icons/app-monthly-report.png?v=2",
         fallbackIcon: "i-bar-chart-3",
         category: "admin",
         url: "../Waghor_MonthlyReport/",
@@ -5172,7 +5831,11 @@ button, .app-card, .btn-launch, .btn-small, .btn-mini {
           const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
           chip.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth", block: "nearest", inline: "nearest" });
         }
-        renderApps();
+        if (typeof window.__wgViewTransition === "function") {
+          window.__wgViewTransition(renderApps);
+        } else {
+          renderApps();
+        }
       }
 
       el.filterBar.addEventListener("click", e => {
@@ -8446,6 +9109,245 @@ button, .app-card, .btn-launch, .btn-small, .btn-mini {
   document.addEventListener("DOMContentLoaded", syncVisibilityAndBoot);
 })();
 </script>
+
+
+  <script id="waghor-hydrographic-rail-js">
+  (() => {
+    "use strict";
+    const reduceQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+
+    window.__wgViewTransition = function (fn) {
+      if (typeof fn !== "function") return;
+      if (reduceQuery.matches || typeof document.startViewTransition !== "function") { fn(); return; }
+      try { document.startViewTransition(() => fn()); } catch (e) { console.error("ViewTransition fallback:", e); fn(); }
+    };
+
+    // Option 4: Profile Popover open/close + native Push/FaceID/Logout bridge
+    const profBtn = document.getElementById("hrProfileBtn");
+    const profPop = document.getElementById("hrProfilePopover");
+    const profWrap = document.getElementById("hrProfileWrap");
+
+    function setPopover(open) {
+      if (!profBtn || !profPop) return;
+      profPop.classList.toggle("is-open", open);
+      profBtn.setAttribute("aria-expanded", String(open));
+    }
+    if (profBtn && profPop) {
+      profBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setPopover(!profPop.classList.contains("is-open"));
+      });
+      document.addEventListener("click", (e) => {
+        if (profWrap && !profWrap.contains(e.target)) setPopover(false);
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") setPopover(false);
+      });
+    }
+
+    function wireProfilePopoverBridge() {
+      const nativePush = document.getElementById("quickPushBtn");
+      const nativeBio = document.getElementById("quickBioBtn");
+      const nativeLogout = document.getElementById("heroLogoutBtn");
+      const pushState = document.getElementById("quickPushState");
+      const bioState = document.getElementById("quickBioState");
+
+      const popPushBtn = document.getElementById("hrPopPushBtn");
+      const popBioBtn = document.getElementById("hrPopBioBtn");
+      const popLogoutBtn = document.getElementById("hrPopLogoutBtn");
+
+      if (popPushBtn) popPushBtn.addEventListener("click", () => { if (nativePush) nativePush.click(); });
+      if (popBioBtn) popBioBtn.addEventListener("click", () => { if (nativeBio) nativeBio.click(); });
+      if (popLogoutBtn) popLogoutBtn.addEventListener("click", () => {
+        setPopover(false);
+        if (nativeLogout) nativeLogout.click();
+        else if (window.WaghorAuth && typeof window.WaghorAuth.logout === "function") window.WaghorAuth.logout();
+      });
+
+      function syncPopoverStates() {
+        const pushTxt = pushState ? pushState.textContent.trim() : "ปิดอยู่";
+        const bioTxt = bioState ? bioState.textContent.trim() : "ยังไม่ผูก";
+        const pushOn = !!(nativePush && nativePush.getAttribute("aria-checked") === "true") || (/เปิด|พร้อม|active/i.test(pushTxt) && !/ปิด/i.test(pushTxt));
+        const bioOn = /ผูกแล้ว|พร้อม|เปิด/i.test(bioTxt) && !/ยังไม่/i.test(bioTxt);
+
+        const pb = document.getElementById("hrPopPushBadge");
+        const ps = document.getElementById("hrPopPushSub");
+        const bb = document.getElementById("hrPopBioBadge");
+        const bs = document.getElementById("hrPopBioSub");
+        const ring = document.getElementById("hrProfStatusRing");
+
+        if (pb) { pb.textContent = pushOn ? "เปิดอยู่" : "ปิดอยู่"; pb.classList.toggle("is-on", pushOn); }
+        if (ps) ps.textContent = pushOn ? "รับแจ้งเตือนงานด่วนบนมือถือแล้ว" : "ปิดอยู่ — แตะเพื่อเปิดรับแจ้งเตือน";
+        if (bb) { bb.textContent = bioOn ? "ผูกแล้ว" : "ตั้งค่า"; bb.classList.toggle("is-on", bioOn); }
+        if (bs) bs.textContent = bioOn ? "ผูกอุปกรณ์นี้แล้ว สแกนเข้าแอปได้ทันที" : "ยังไม่ผูกอุปกรณ์นี้";
+        if (ring) ring.classList.toggle("is-on", pushOn || bioOn);
+      }
+
+      const pair = document.getElementById("hubActionPair");
+      if (pair) new MutationObserver(syncPopoverStates).observe(pair, { childList: true, characterData: true, subtree: true, attributes: true });
+      syncPopoverStates();
+    }
+
+    // Sync Left Rail Navigation with #filterBar
+    const filterBar = document.getElementById("filterBar");
+    const hrNavList = document.getElementById("hrNavList");
+    function syncRailNav() {
+      if (!filterBar || !hrNavList) return;
+      const chips = Array.from(filterBar.querySelectorAll(".chip"));
+      if (!chips.length) return;
+      hrNavList.innerHTML = "";
+      chips.forEach((chip) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "hr-nav-btn" + (chip.classList.contains("active") || chip.getAttribute("aria-selected") === "true" ? " is-active" : "");
+        const countEl = chip.querySelector(".chip-count, .count");
+        const countText = countEl ? countEl.textContent.trim() : "";
+        const labelText = chip.textContent.replace(countText, "").trim();
+        const spanLabel = document.createElement("span");
+        spanLabel.textContent = labelText;
+        btn.appendChild(spanLabel);
+        if (countText) {
+          const spanCount = document.createElement("span");
+          spanCount.className = "hr-nav-count";
+          spanCount.textContent = countText;
+          btn.appendChild(spanCount);
+        }
+        btn.addEventListener("click", () => { chip.click(); setTimeout(syncRailNav, 40); });
+        hrNavList.appendChild(btn);
+      });
+    }
+    if (filterBar) {
+      new MutationObserver(syncRailNav).observe(filterBar, { childList: true, subtree: true, attributes: true });
+      filterBar.addEventListener("click", () => setTimeout(syncRailNav, 40));
+    }
+
+    // Mirror staff name/role into Rail + Topbar Profile Button + Popover
+    function syncStaffCard() {
+      const meta = document.getElementById("heroUserMeta");
+      const raw = meta ? meta.textContent.trim() : "";
+      if (!raw) return;
+      const parts = raw.split(/[•·|]/);
+      const fullName = (parts[0] || "").trim();
+      const role = (parts[1] || "").trim();
+      const shortName = fullName.split(/\s+/)[0] || fullName;
+      const initial = shortName ? Array.from(shortName)[0] : "ว";
+
+      const set = (id, v) => { const e = document.getElementById(id); if (e && v) e.textContent = v; };
+      set("hrStaffName", fullName);
+      set("hrStaffRole", role || "ระบบปฏิบัติการเจ้าหน้าที่");
+      set("hrPopName", fullName);
+      set("hrPopRole", role || "ระบบปฏิบัติการเจ้าหน้าที่");
+      set("hrProfLabel", shortName);
+      const av = document.getElementById("hrProfAvatar");
+      if (av && av.firstChild && av.firstChild.nodeType === 3) av.firstChild.nodeValue = initial;
+    }
+    const heroUserMeta = document.getElementById("heroUserMeta");
+    if (heroUserMeta) new MutationObserver(syncStaffCard).observe(heroUserMeta, { childList: true, characterData: true, subtree: true });
+
+    const hrThemeBtn = document.getElementById("hrThemeToggle");
+    if (hrThemeBtn) {
+      hrThemeBtn.addEventListener("click", () => {
+        const existing = document.getElementById("themeToggleBtn");
+        if (existing) existing.click();
+        else {
+          const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+          document.documentElement.dataset.theme = next;
+          try { localStorage.setItem("waghor_theme", next); } catch (_) {}
+        }
+      });
+    }
+
+    function focusSearch() {
+      const input = document.getElementById("searchInput");
+      if (!input) return;
+      input.scrollIntoView({ behavior: reduceQuery.matches ? "auto" : "smooth", block: "center" });
+      input.focus();
+      input.select();
+    }
+    const hrSearchBtn = document.getElementById("hrSearchJump");
+    if (hrSearchBtn) hrSearchBtn.addEventListener("click", focusSearch);
+    document.addEventListener("keydown", (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); focusSearch(); }
+    });
+
+    const hrInboxBtn = document.getElementById("hrOpenInboxBtn");
+    if (hrInboxBtn) {
+      hrInboxBtn.addEventListener("click", () => {
+        const bell = document.getElementById("openInboxBtn");
+        if (bell) bell.click();
+      });
+    }
+
+    const dashCol = document.getElementById("hubDashboardCol");
+    const dsExpandBtn = document.getElementById("dsExpandBtn");
+    function mirrorTelemetry() {
+      [
+        ["pulseValLab", "dsValLab", "todayLabMeta", "dsSubLab"],
+        ["todayScheduleMain", "dsValSchedule", "todayScheduleSub", "dsSubSchedule"],
+        ["todayCareMain", "dsValCare", "todayCareSub", "dsSubCare"],
+        ["todayVoiceMain", "dsValVoice", "todayVoiceSub", "dsSubVoice"]
+      ].forEach(([svId, dvId, ssId, dsId]) => {
+        const sv = document.getElementById(svId), dv = document.getElementById(dvId);
+        if (sv && dv && sv.textContent.trim()) dv.textContent = sv.textContent.trim();
+        const ss = document.getElementById(ssId), ds = document.getElementById(dsId);
+        if (ss && ds && ss.textContent.trim()) ds.textContent = ss.textContent.trim();
+      });
+    }
+    if (dashCol) new MutationObserver(mirrorTelemetry).observe(dashCol, { childList: true, characterData: true, subtree: true });
+
+    function toggleDepthDrawer(force) {
+      if (!dashCol || !dsExpandBtn) return;
+      window.__wgViewTransition(() => {
+        const next = typeof force === "boolean" ? force : !dashCol.classList.contains("is-expanded");
+        dashCol.classList.toggle("is-expanded", next);
+        dashCol.hidden = false;
+        dsExpandBtn.setAttribute("aria-expanded", String(next));
+        dsExpandBtn.textContent = next ? "ซ่อนรายละเอียด" : "ดูรายละเอียดเต็ม";
+      });
+    }
+    if (dsExpandBtn) dsExpandBtn.addEventListener("click", () => toggleDepthDrawer());
+    document.querySelectorAll(".ds-cell").forEach((cell) => {
+      cell.addEventListener("click", () => {
+        document.querySelectorAll(".ds-cell").forEach((c) => c.classList.remove("is-selected"));
+        cell.classList.add("is-selected");
+        toggleDepthDrawer(true);
+      });
+    });
+
+    if (!reduceQuery.matches && finePointer.matches) {
+      let activeCard = null, spotRaf = 0, lx = 0, ly = 0;
+      const paint = () => {
+        spotRaf = 0;
+        if (!activeCard) return;
+        const r = activeCard.getBoundingClientRect();
+        activeCard.style.setProperty("--spot-x", (lx - r.left).toFixed(1) + "px");
+        activeCard.style.setProperty("--spot-y", (ly - r.top).toFixed(1) + "px");
+        activeCard.style.setProperty("--spot-opacity", "1");
+      };
+      document.addEventListener("pointermove", (e) => {
+        const c = e.target && e.target.closest ? e.target.closest(".app-card") : null;
+        if (activeCard && activeCard !== c) activeCard.style.setProperty("--spot-opacity", "0");
+        activeCard = c;
+        if (!c) return;
+        lx = e.clientX; ly = e.clientY;
+        if (!spotRaf) spotRaf = requestAnimationFrame(paint);
+      }, { passive: true });
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      document.documentElement.classList.toggle("is-tab-hidden", document.hidden);
+    });
+    document.addEventListener("click", (e) => {
+      if (typeof navigator.vibrate !== "function") return;
+      if (e.target && e.target.closest && e.target.closest(".hr-nav-btn, .ds-cell, .hr-pop-item, [data-action='fav'], .chip")) {
+        try { navigator.vibrate(10); } catch (_) {}
+      }
+    }, { passive: true });
+
+    window.addEventListener("load", () => { wireProfilePopoverBridge(); syncRailNav(); syncStaffCard(); mirrorTelemetry(); });
+  })();
+  </script>
 
 </body>
 </html>
