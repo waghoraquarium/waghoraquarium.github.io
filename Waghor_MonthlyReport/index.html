@@ -797,6 +797,54 @@
       #presenter-top-bar, #sso-profile-popover, .waghor-auth-floating, #remote-blackout-overlay, #remote-toast, #remote-dialog, #remote-laser-dot, #partial-data-banner, #vertical-slide-rail { display: none !important; }
     }
 
+
+    /* === Slide Frame Inner Container & Complete Static Utilities === */
+    .slide-inner {
+      width: 100%;
+      height: 100%;
+      box-sizing: border-box;
+      overflow: hidden;
+      position: relative;
+      z-index: 2;
+    }
+    .p-9 { padding: 30px 36px; }
+    .p-10 { padding: 34px 40px; }
+    .p-2\.5 { padding: 10px; }
+    .pb-3 { padding-bottom: 12px; }
+    .pb-3\.5 { padding-bottom: 14px; }
+    .pt-2\.5 { padding-top: 10px; }
+    .py-4 { padding-top: 16px; padding-bottom: 16px; }
+    .mb-0\.5 { margin-bottom: 2px; }
+    .ml-1 { margin-left: 4px; }
+    .ml-1\.5 { margin-left: 6px; }
+    .mt-2 { margin-top: 8px; }
+    .my-2 { margin-top: 8px; margin-bottom: 8px; }
+    .my-3 { margin-top: 12px; margin-bottom: 12px; }
+    .my-auto { margin-top: auto; margin-bottom: auto; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .w-6 { width: 24px; }
+    .h-6 { height: 24px; }
+    .w-12 { width: 48px; }
+    .h-12 { height: 48px; }
+    .h-\[185px\] { height: 185px; }
+    .min-h-\[140px\] { min-height: 140px; }
+    .min-h-\[210px\] { min-height: 210px; }
+    .min-h-\[230px\] { min-height: 230px; }
+    .col-span-3 { grid-column: span 3 / span 3; }
+    .border-b { border-bottom-width: 1px; border-bottom-style: solid; }
+    .rounded-md { border-radius: 6px; }
+    .bg-slate-50 { background-color: #F8FAFC; }
+    .bg-slate-100 { background-color: #F1F5F9; }
+    .bg-sky-50 { background-color: #F0F9FF; }
+    .text-sky-700 { color: #0369A1; }
+    .text-slate-600 { color: #475569; }
+    .hover\:bg-slate-100:hover { background-color: #F1F5F9; }
+    .text-\[10\.5px\] { font-size: 10.5px; line-height: 1.3; }
+    .uppercase { text-transform: uppercase; }
+    .tracking-wider { letter-spacing: 0.05em; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: 24px; }
+
     /* === AquaReport v2.0.0 Executive Tables & Cards (No-Tab Overhaul) === */
     .exec-table-wrap {
       overflow: auto;
@@ -1198,7 +1246,7 @@
       <section class="slide-slot" data-slide="1" aria-label="ภาพรวมประจำเดือน">
         <div class="ppt-frame">
           <div class="slide-inner p-10 flex flex-col justify-between">
-            <div class="px-far flex items-end justify-between border-b pb-3.5" style="border-color: var(--slate-line);">
+            <div class="flex items-end justify-between border-b pb-3.5" style="border-color: var(--slate-line);">
               <div>
                 <p class="font-mono-sci text-xs uppercase tracking-widest" style="color: var(--ocean);">02 · EXECUTIVE SUMMARY HUB</p>
                 <h2 class="font-display font-bold text-3xl mt-1">ภาพรวมผลการดำเนินงานประจำเดือน</h2>
@@ -1215,7 +1263,7 @@
               </div>
             </div>
 
-            <div class="px-mid hub-grid-6 my-auto">
+            <div class="hub-grid-6 my-auto">
               <button type="button" class="hub-unit-card" data-jump-slide="2">
                 <div class="flex items-center justify-between mb-2">
                   <span class="font-mono-sci text-[11px] font-semibold px-2 py-0.5 rounded-md" style="background:#E0F2FE; color:#0369A1;">01 · AQUALOG</span>
@@ -1277,7 +1325,7 @@
               </button>
             </div>
 
-            <div class="px-near flex items-center justify-between text-xs pt-2 border-t" style="border-color: var(--slate-line); color: var(--ink-muted);">
+            <div class="flex items-center justify-between text-xs pt-2 border-t" style="border-color: var(--slate-line); color: var(--ink-muted);">
               <span>พิพิธภัณฑ์สัตว์น้ำหว้ากอ · อุทยานวิทยาศาสตร์พระจอมเกล้า ณ หว้ากอ จังหวัดประจวบคีรีขันธ์</span>
               <span id="s1-sync-stamp" class="font-mono-sci">อัปเดตล่าสุด: —</span>
             </div>
@@ -1289,7 +1337,7 @@
       <section class="slide-slot" data-slide="2" aria-label="1. งานจัดหาและจัดแสดง">
         <div class="ppt-frame">
           <div class="slide-inner p-9 flex flex-col gap-4">
-            <div class="px-far flex items-end justify-between border-b pb-3" style="border-color: var(--slate-line);">
+            <div class="flex items-end justify-between border-b pb-3" style="border-color: var(--slate-line);">
               <div>
                 <p class="font-mono-sci text-xs uppercase tracking-widest" style="color: var(--ocean);">03 · UNIT 01 · AQUALOG</p>
                 <h2 class="font-display font-bold text-2xl mt-0.5">1. งานจัดหาและจัดแสดง — ตารางสรุปประจำเดือน</h2>
@@ -1300,7 +1348,7 @@
               </div>
             </div>
 
-            <div class="px-mid kpi-mini-grid">
+            <div class="kpi-mini-grid">
               <div class="kpi-mini-card">
                 <div class="kpi-mini-label">ยอดสัตว์น้ำคงเหลือปลายเดือน</div>
                 <div id="s2-kpi-closing" class="kpi-mini-val" style="color: var(--ocean);">0 ตัว</div>
@@ -1323,7 +1371,7 @@
               </div>
             </div>
 
-            <div class="px-near grid grid-cols-12 gap-4 flex-1 min-h-0">
+            <div class="grid grid-cols-12 gap-4 flex-1 min-h-0">
               <div class="col-span-7 flex flex-col gap-3 min-h-0">
                 <div class="font-display font-semibold text-xs flex items-center justify-between" style="color: var(--ink-soft);">
                   <span>ตารางสรุปยอดสัตว์น้ำประจำเดือน (แยกตามประเภทน้ำ)</span>
@@ -1372,7 +1420,7 @@
       <section class="slide-slot" data-slide="3" aria-label="2. งานเพาะเลี้ยง">
         <div class="ppt-frame">
           <div class="slide-inner p-9 flex flex-col gap-4">
-            <div class="px-far flex items-end justify-between border-b pb-3" style="border-color: var(--slate-line);">
+            <div class="flex items-end justify-between border-b pb-3" style="border-color: var(--slate-line);">
               <div>
                 <p class="font-mono-sci text-xs uppercase tracking-widest" style="color: #0D9488;">04 · UNIT 02 · AQUABREED</p>
                 <h2 class="font-display font-bold text-2xl mt-0.5">2. งานเพาะเลี้ยง — สัตว์น้ำและแพลงก์ตอนประจำเดือน</h2>
@@ -1380,7 +1428,7 @@
               <span class="px-3 py-1 rounded-full text-xs font-mono-sci border" style="background: #CCFBF1; border-color: #99F6E4; color: #0F766E;">คัดกรองรายการ REJECTED ออกแล้ว</span>
             </div>
 
-            <div class="px-mid kpi-mini-grid">
+            <div class="kpi-mini-grid">
               <div class="kpi-mini-card">
                 <div class="kpi-mini-label">ยอดพ่อแม่พันธุ์คงเหลือ</div>
                 <div id="s3-kpi-brood" class="kpi-mini-val" style="color: #0F766E;">0 ตัว</div>
@@ -1403,7 +1451,7 @@
               </div>
             </div>
 
-            <div class="px-near grid grid-cols-12 gap-4 flex-1 min-h-0">
+            <div class="grid grid-cols-12 gap-4 flex-1 min-h-0">
               <div class="col-span-7 flex flex-col gap-3 min-h-0">
                 <div class="font-display font-semibold text-xs" style="color: var(--ink-soft);">ตารางสรุปยอดสัตว์น้ำงานเพาะเลี้ยงประจำเดือน</div>
                 <div class="exec-table-wrap">
@@ -1459,7 +1507,7 @@
       <section class="slide-slot" data-slide="4" aria-label="3. งานส่งเสริมวิชาการ (1/2)">
         <div class="ppt-frame">
           <div class="slide-inner p-9 flex flex-col gap-4">
-            <div class="px-far flex items-end justify-between border-b pb-3" style="border-color: var(--slate-line);">
+            <div class="flex items-end justify-between border-b pb-3" style="border-color: var(--slate-line);">
               <div>
                 <p class="font-mono-sci text-xs uppercase tracking-widest" style="color: #D97706;">05 · UNIT 03 (1/2) · PROMOTION &amp; EDUCATION</p>
                 <h2 class="font-display font-bold text-2xl mt-0.5">3. งานส่งเสริมฯ — ผู้เข้าชมขอวิทยากร ความพึงพอใจ และ AquaQuest</h2>
@@ -1467,7 +1515,7 @@
               <span class="px-3 py-1 rounded-full text-xs font-mono-sci border" style="background: #FEF3C7; border-color: #FDE68A; color: #92400E;">ข้อมูลจากตารางนำชม · รายงานประจำเดือน · AquaQuest</span>
             </div>
 
-            <div class="px-mid grid grid-cols-12 gap-4 flex-1 min-h-0">
+            <div class="grid grid-cols-12 gap-4 flex-1 min-h-0">
               <!-- Col 1: ผู้เข้าชมขอวิทยากร & สัดส่วน (ไม่มีจังหวัด/หน่วยงาน) -->
               <div class="col-span-4 p-4 rounded-2xl border flex flex-col justify-between" style="background: var(--surface); border-color: var(--slate-line);">
                 <div>
@@ -1537,7 +1585,7 @@
       <section class="slide-slot" data-slide="5" aria-label="3. งานส่งเสริมวิชาการ (2/2)">
         <div class="ppt-frame">
           <div class="slide-inner p-9 flex flex-col gap-4">
-            <div class="px-far flex items-end justify-between border-b pb-3" style="border-color: var(--slate-line);">
+            <div class="flex items-end justify-between border-b pb-3" style="border-color: var(--slate-line);">
               <div>
                 <p class="font-mono-sci text-xs uppercase tracking-widest" style="color: #EA580C;">06 · UNIT 03 (2/2) · ADMIN, MEDIA &amp; DEVELOPMENT</p>
                 <h2 class="font-display font-bold text-2xl mt-0.5">3. งานส่งเสริมฯ — งานธุรการ ยอด Facebook และการพัฒนางาน</h2>
@@ -1545,7 +1593,7 @@
               <span id="s5-source-pill" class="px-3 py-1 rounded-full text-xs font-mono-sci border" style="background: #FFEDD5; border-color: #FED7AA; color: #9A3412;">เชื่อมโยงข้อมูลจาก AquaEdia</span>
             </div>
 
-            <div class="px-mid grid grid-cols-12 gap-4 flex-1 min-h-0">
+            <div class="grid grid-cols-12 gap-4 flex-1 min-h-0">
               <!-- งานธุรการ -->
               <div class="col-span-5 p-5 rounded-2xl border flex flex-col justify-between" style="background: var(--surface); border-color: var(--slate-line);">
                 <div>
@@ -1617,7 +1665,7 @@
             </div>
 
             <!-- การพัฒนางาน (Auto-Hide when empty/disabled) -->
-            <div id="s5-dev-section" class="px-near p-4 rounded-2xl border" style="background: #F0FDF4; border-color: #BBF7D0;">
+            <div id="s5-dev-section" class="p-4 rounded-2xl border" style="background: #F0FDF4; border-color: #BBF7D0;">
               <div class="flex items-center justify-between mb-2">
                 <div class="flex items-center gap-2">
                   <i data-lucide="sparkles" class="w-4 h-4" style="color: #15803D;"></i>
@@ -1635,7 +1683,7 @@
       <section class="slide-slot" data-slide="6" aria-label="4. งานคุณภาพน้ำ">
         <div class="ppt-frame">
           <div class="slide-inner p-9 flex flex-col gap-3.5">
-            <div class="px-far flex items-end justify-between border-b pb-3" style="border-color: var(--slate-line);">
+            <div class="flex items-end justify-between border-b pb-3" style="border-color: var(--slate-line);">
               <div>
                 <p class="font-mono-sci text-xs uppercase tracking-widest" style="color: #4F46E5;">07 · UNIT 04 · AQUALAB</p>
                 <h2 class="font-display font-bold text-2xl mt-0.5">4. งานคุณภาพน้ำ — ค่าที่ตรวจวัดได้ประจำเดือน</h2>
@@ -1647,10 +1695,10 @@
             </div>
 
             <!-- 4 Sampling Points Avg Strip -->
-            <div id="s6-points-strip" class="px-mid grid grid-cols-4 gap-3"></div>
+            <div id="s6-points-strip" class="grid grid-cols-4 gap-3"></div>
 
             <!-- Full Monthly Measured Values Table -->
-            <div class="px-near flex flex-col gap-2 flex-1 min-h-0">
+            <div class="flex flex-col gap-2 flex-1 min-h-0">
               <div class="flex items-center justify-between text-xs" style="color: var(--ink-soft);">
                 <span class="font-display font-semibold">ตารางค่าที่วัดได้จริงรายรอบในเดือนนี้ (pH / ความเค็ม ppt)</span>
                 <span id="s6-rounds-count" class="font-mono-sci">0 รอบตรวจ</span>
@@ -1683,7 +1731,7 @@
       <section class="slide-slot" data-slide="7" aria-label="5. งานสุขภาพสัตว์น้ำ">
         <div class="ppt-frame">
           <div class="slide-inner p-10 flex flex-col justify-between">
-            <div class="px-far flex items-end justify-between border-b pb-3.5" style="border-color: var(--slate-line);">
+            <div class="flex items-end justify-between border-b pb-3.5" style="border-color: var(--slate-line);">
               <div>
                 <p class="font-mono-sci text-xs uppercase tracking-widest" style="color: #64748B;">08 · UNIT 05 · AQUAHEALTH</p>
                 <h2 class="font-display font-bold text-3xl mt-1">5. งานสุขภาพสัตว์น้ำ</h2>
@@ -1691,7 +1739,7 @@
               <span class="status-chip deferred">เว้นไว้ก่อน · รอเชื่อมต่อฐานข้อมูล</span>
             </div>
 
-            <div class="px-mid my-auto space-y-6">
+            <div class="my-auto space-y-6">
               <div class="p-6 rounded-3xl border text-center max-w-2xl mx-auto" style="background: #F8FAFC; border-color: var(--slate-line);">
                 <div class="w-12 h-12 rounded-2xl mx-auto flex items-center justify-center mb-3" style="background: #E2E8F0; color: #475569;">
                   <i data-lucide="heart-pulse" class="w-6 h-6"></i>
@@ -1716,7 +1764,7 @@
               </div>
             </div>
 
-            <div class="px-near text-xs text-right font-mono-sci" style="color: var(--ink-muted);">
+            <div class="text-xs text-right font-mono-sci" style="color: var(--ink-muted);">
               STATUS: DEFERRED · READY FOR FUTURE DATABASE HOOK
             </div>
           </div>
@@ -1727,7 +1775,7 @@
       <section class="slide-slot" data-slide="8" aria-label="รายการแจ้งซ่อมที่ยังไม่ได้ดำเนินการ">
         <div class="ppt-frame">
           <div class="slide-inner p-9 flex flex-col gap-4">
-            <div class="px-far flex items-end justify-between border-b pb-3" style="border-color: var(--slate-line);">
+            <div class="flex items-end justify-between border-b pb-3" style="border-color: var(--slate-line);">
               <div>
                 <p class="font-mono-sci text-xs uppercase tracking-widest" style="color: #E11D48;">09 · MAINTENANCE · AQUASERVICE</p>
                 <h2 class="font-display font-bold text-2xl mt-0.5">รายการแจ้งซ่อมที่ยังไม่ได้ดำเนินการ</h2>
@@ -1735,7 +1783,7 @@
               <span class="px-3 py-1 rounded-full text-xs font-mono-sci border" style="background: #FFF1F2; border-color: #FECDD3; color: #BE123C;">ดึงข้อมูลสดจากทะเบียนแจ้งซ่อม (อาคารสถานที่ + งานเทคนิค)</span>
             </div>
 
-            <div class="px-mid kpi-mini-grid">
+            <div class="kpi-mini-grid">
               <div class="kpi-mini-card">
                 <div class="kpi-mini-label">ค้างดำเนินการทั้งหมด</div>
                 <div id="s8-kpi-total" class="kpi-mini-val" style="color: var(--rose);">0 รายการ</div>
@@ -1758,7 +1806,7 @@
               </div>
             </div>
 
-            <div class="px-near flex flex-col gap-2 flex-1 min-h-0">
+            <div class="flex flex-col gap-2 flex-1 min-h-0">
               <div class="exec-table-wrap flex-1">
                 <table class="exec-table">
                   <thead>
