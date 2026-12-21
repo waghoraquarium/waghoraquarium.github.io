@@ -1858,7 +1858,7 @@
       `).join('');
 
       document.getElementById('breed-total-badge').textContent = d.aquaculture.headline;
-      const maxPlankton = Math.max(...d.aquaculture.weeklyPlankton.map(w => w.val), 400);
+      const maxPlankton = Math.max(...d.aquaculture.weeklyPlankton.map(w => Number(w.val) || 0), 1);
       document.getElementById('breed-kinetic-bars').innerHTML = d.aquaculture.weeklyPlankton.map(w => {
         const pct = Math.round((w.val / maxPlankton) * 100);
         return `
@@ -1908,11 +1908,11 @@
           <div class="grid grid-cols-2 gap-2 pt-1 border-t" style="border-color: var(--slate-line);">
             <div>
               <div class="text-[10px] font-mono-sci" style="color: var(--ink-muted);">pH</div>
-              <div class="font-display text-xl font-bold" style="color: var(--ocean-deep);">${escHtml(pt.ph.toFixed(2))}</div>
+              <div class="font-display text-xl font-bold" style="color: var(--ocean-deep);">${escHtml(typeof pt.ph === 'number' && !isNaN(pt.ph) ? pt.ph.toFixed(2) : '—')}</div>
             </div>
             <div>
               <div class="text-[10px] font-mono-sci" style="color: var(--ink-muted);">Salinity</div>
-              <div class="font-display text-xl font-bold" style="color: var(--ocean);">${escHtml(pt.sal.toFixed(1))} <span class="text-xs font-normal">ppt</span></div>
+              <div class="font-display text-xl font-bold" style="color: var(--ocean);">${escHtml(typeof pt.sal === 'number' && !isNaN(pt.sal) ? pt.sal.toFixed(1) : '—')} <span class="text-xs font-normal">ppt</span></div>
             </div>
           </div>
         </div>
@@ -2105,6 +2105,9 @@
         btn.style.background = 'var(--ink)';
         btn.style.color = 'var(--surface)';
         renderAll();
+        if (typeof fetchLiveMonthlySnapshot === 'function') {
+          fetchLiveMonthlySnapshot(state.month, false);
+        }
       });
     });
 
@@ -2160,7 +2163,7 @@
       authUrl: 'https://script.google.com/macros/s/AKfycbwd1QzNACiolz6p1VJc_4_TYtrsXojE5TjwmqTf5ju6eKAUrJ-LBO4uaYgx81K9Ow/exec',
       aggregatorUrl: 'https://script.google.com/macros/s/AKfycbx1vwrZH47c9XjL_t-jPA56Ds1uPYIwdfP2UXp5BflwycvjviPljrb-IhUAw6d10IEHuw/exec',
       hubUrl: '../WaghorHub/',
-      cachePrefix: 'waghor_monthly_rep_cache_v1_'
+      cachePrefix: 'waghor_monthly_rep_cache_v2_'
     };
 
     const EXTRA_NOTES = {
@@ -2265,7 +2268,8 @@
       setDataSourceBadge(false, 'Sync...');
       try {
         const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-        const timer = ctrl ? setTimeout(() => ctrl.abort(), 10000) : null;
+        // 35s timeout to accommodate cold-start Apps Script reading 6 production Sheets
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), 35000) : null;
         const reqUrl = `${url}?action=getMonthlyReport&month=${encodeURIComponent(monthKey)}&sessionToken=${encodeURIComponent(token)}${forceRefresh ? '&forceRefresh=1' : ''}`;
         const resp = await fetch(reqUrl, ctrl ? { signal: ctrl.signal } : undefined);
         if (timer) clearTimeout(timer);
@@ -2273,26 +2277,51 @@
         if (json && json.ok && json.data) {
           try { localStorage.setItem(cacheKey, JSON.stringify(json)); } catch (_) {}
           const missingUnits = applyLivePayloadToSnapshot(monthKey, json);
-          if (missingUnits.length > 0) {
+          const errKeys = json.unitErrors ? Object.keys(json.unitErrors) : [];
+          if (missingUnits.length > 0 || errKeys.length > 0) {
+            const errDetail = errKeys.length > 0
+              ? errKeys.map(k => `${k}: ${json.unitErrors[k]}`).join(' | ')
+              : missingUnits.join(', ');
             setDataSourceBadge(true, 'Partial');
-            setPartialDataBanner(true, `ข้อมูลบางกลุ่มงานยังไม่มา (${missingUnits.join(', ')}) — แสดงข้อมูลแคช/สำรองเดิมเพื่อให้นำเสนอต่อได้`);
+            setPartialDataBanner(true, `ดึงข้อมูลจริงได้บางส่วน (${errDetail})`);
           } else {
             setDataSourceBadge(true, 'Live');
             setPartialDataBanner(false);
           }
-          renderAll();
+          if (state.month === monthKey) renderAll();
         } else {
+          const reason = (json && json.error) ? ` (${json.error})` : '';
           setDataSourceBadge(false, hasCachedFallback ? 'Cached' : 'Demo');
           setPartialDataBanner(true, hasCachedFallback
-            ? 'ซิงก์ข้อมูลสดไม่สำเร็จ — กำลังใช้ข้อมูลแคชล่าสุดแทนเพื่อนำเสนอต่อได้ไม่สะดุด'
-            : 'ซิงก์ข้อมูลสดไม่สำเร็จ — กำลังแสดงข้อมูลสำรองประจำเดือนแทน');
+            ? `ซิงก์ข้อมูลสดไม่สำเร็จ${reason} — กำลังใช้ข้อมูลแคชล่าสุดแทน`
+            : `ซิงก์ข้อมูลสดไม่สำเร็จ${reason} — กำลังแสดงข้อมูลสำรองแทน`);
         }
       } catch (err) {
         console.error('Monthly Aggregator fetch failed:', err);
+        const isAbort = err && err.name === 'AbortError';
         setDataSourceBadge(false, hasCachedFallback ? 'Cached' : 'Offline');
         setPartialDataBanner(true, hasCachedFallback
-          ? 'การเชื่อมต่อขาดหาย — ใช้ข้อมูลแคชล่าสุดเพื่อให้สไลด์นำเสนอต่อได้ไม่สะดุด'
-          : 'การเชื่อมต่อขาดหาย — ใช้ข้อมูลสำรองในเครื่องเพื่อให้สไลด์นำเสนอต่อได้ไม่สะดุด');
+          ? (isAbort ? 'เชื่อมต่อช้าเกินกำหนด (35 วิ) — ใช้ข้อมูลแคชล่าสุดแทน' : 'การเชื่อมต่อขาดหาย — ใช้ข้อมูลแคชล่าสุดแทน')
+          : (isAbort ? 'เชื่อมต่อช้าเกินกำหนด (35 วิ) — กดปุ่ม Sync เพื่อลองใหม่' : 'การเชื่อมต่อขาดหาย — กดปุ่ม Sync เพื่อลองใหม่'));
+      }
+    }
+
+    function formatThaiSyncTimestamp(isoStr) {
+      try {
+        const dt = isoStr ? new Date(isoStr) : new Date();
+        if (isNaN(dt.getTime())) return { shortDate: 'วันนี้', full: 'อัปเดตล่าสุด' };
+        const months = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+        const d = dt.getDate();
+        const m = months[dt.getMonth()];
+        const y2 = String(dt.getFullYear() + 543).slice(-2);
+        const hh = String(dt.getHours()).padStart(2, '0');
+        const mm = String(dt.getMinutes()).padStart(2, '0');
+        return {
+          shortDate: `${d} ${m}`,
+          full: `${d} ${m} ${y2} · ${hh}:${mm} น.`
+        };
+      } catch (_) {
+        return { shortDate: 'วันนี้', full: 'อัปเดตล่าสุด' };
       }
     }
 
@@ -2305,24 +2334,238 @@
       if (!d.aquabreed) missingUnits.push('AquaBreed');
       if (!d.aqualab) missingUnits.push('AquaLab');
       if (!d.edu) missingUnits.push('ส่งเสริมวิชาการฯ');
+
+      const ts = formatThaiSyncTimestamp(payload.generatedAt);
+      if (payload.thaiFull) target.monthName = payload.thaiFull;
+      target.shortDate = ts.shortDate;
+      target.syncedAt = ts.full;
+      target.summaryIntro = `ข้อมูลจริงจาก Google Sheets ประจำเดือน${target.monthName} (ซิงก์อัตโนมัติ ${ts.full})`;
+
+      EXTRA_NOTES[monthKey] = EXTRA_NOTES[monthKey] || { water: [], voice: [], mortality: [] };
+      const liveBrief = [];
+
+      // 1) AquaLog (งานจัดหาและจัดแสดง)
       if (d.aqualog) {
-        target.acquisition.headline = `${d.aqualog.closingStock.toLocaleString()} ตัว`;
-        target.acquisition.tanks = `${d.aqualog.tanksCount} ตู้จัดแสดง`;
+        const al = d.aqualog;
+        const opening = Number(al.openingStock) || 0;
+        const intake = Number(al.intakeTotal) || 0;
+        const mort = Number(al.mortalityTotal) || 0;
+        const outOther = Number(al.outgoingOther) || 0;
+        const closing = Number(al.closingStock) || 0;
+        const tanks = Number(al.tanksCount) || 46;
+        const species = Number(al.activeSpeciesCount) || 0;
+        const totalOut = mort + outOther;
+        const net = intake - totalOut;
+        const outPct = (opening + intake) > 0 ? ((totalOut / (opening + intake)) * 100).toFixed(1) : '0.0';
+
+        target.acquisition.headline = `${closing.toLocaleString()} ตัว`;
+        target.acquisition.delta = `${net >= 0 ? '+' : ''}${net.toLocaleString()} ตัวสุทธิ · ${species} ชนิด`;
+        target.acquisition.tanks = `${tanks} ตู้จัดแสดง`;
+        target.acquisition.stockFlow = [
+          { label: 'ยอดยกมาต้นเดือน', val: opening.toLocaleString(), unit: 'ตัว', color: 'var(--ink)' },
+          { label: 'รับเข้าใหม่รวม', val: `+${intake.toLocaleString()}`, unit: 'ตัว (4 หมวด)', color: 'var(--teal)' },
+          { label: 'ตาย / จำหน่ายออก', val: `-${totalOut.toLocaleString()}`, unit: `ตัว (${outPct}%)`, color: 'var(--amber)' },
+          { label: 'คงเหลือปลายเดือน', val: closing.toLocaleString(), unit: `ตัว (${tanks} ตู้)`, color: 'var(--ocean)' }
+        ];
+
+        if (Array.isArray(al.intakeCategories) && al.intakeCategories.length) {
+          target.acquisition.intakeCategories = al.intakeCategories.map(cat => ({
+            cat: String(cat.label || 'อื่นๆ'),
+            count: Number(cat.count) || 0,
+            unit: 'ตัว',
+            note: (Number(cat.count) || 0) > 0 ? 'บันทึกจริงจาก Movement_Logs เดือนนี้' : 'ไม่มีรายการรับเข้าในหมวดนี้'
+          }));
+        }
+
+        const mortList = Array.isArray(al.mortalityDetails) ? al.mortalityDetails : [];
+        EXTRA_NOTES[monthKey].mortality = mortList.length
+          ? mortList.map(m => typeof m === 'string' ? m : `${m.date ? m.date + ': ' : ''}${m.species || m.text || JSON.stringify(m)}`)
+          : ['ไม่มีรายการบันทึกสัตว์น้ำตายในเดือนนี้'];
+
+        target.acquisition.highlights = [
+          `ยอดคงเหลือจริงปลายเดือน ${closing.toLocaleString()} ตัว ครอบคลุม ${species.toLocaleString()} ชนิด ใน ${tanks.toLocaleString()} ตู้จัดแสดง`,
+          `รับเข้าใหม่เดือนนี้ ${intake.toLocaleString()} ตัว (จัดซื้อ / บริจาค / ธรรมชาติ / เพาะเลี้ยง)`,
+          `บันทึกการตาย ${mort.toLocaleString()} ตัว และจำหน่าย/โอนออกอื่น ${outOther.toLocaleString()} ตัว`
+        ];
+        liveBrief.push(`งานจัดหาและจัดแสดง (AquaLog): ยอดยกมา ${opening.toLocaleString()} ตัว รับเข้า ${intake.toLocaleString()} ตัว ตาย/ออก ${totalOut.toLocaleString()} ตัว คงเหลือ ${closing.toLocaleString()} ตัว (${species} ชนิด ใน ${tanks} ตู้)`);
       }
-      if (d.aqualab && d.aqualab.passRate !== undefined) {
-        target.water.headline = `${d.aqualab.passRate}%`;
+
+      // 2) AquaBreed (งานเพาะเลี้ยง)
+      if (d.aquabreed) {
+        const ab = d.aquabreed;
+        const broodstock = Number(ab.broodstock) || 0;
+        const offspring = Number(ab.offspring) || 0;
+        const ready = Number(ab.readyForDisplay) || 0;
+        const transferred = Number(ab.transferredToExhibit) || 0;
+        const mort = Number(ab.mortalityCount) || 0;
+        const carcass = Number(ab.carcassKept) || 0;
+        const plankton = Number(ab.planktonRounds) || 0;
+        const massAlgae = Number(ab.massAlgaeRounds) || 0;
+        const f500 = Number(ab.fert500Count) || 0;
+        const f1000 = Number(ab.fert1000Count) || 0;
+        const artemia = Number(ab.artemiaGrams) || 0;
+        const totalPlanktonRounds = plankton + massAlgae;
+
+        target.aquaculture.headline = `${totalPlanktonRounds.toLocaleString()} รอบ`;
+        target.aquaculture.delta = `อาร์ทีเมีย ${artemia.toLocaleString()} ก.`;
+        target.aquaculture.weeklyPlankton = [
+          { label: 'แพลงก์ตอน', val: plankton },
+          { label: 'สาหร่าย Mass', val: massAlgae },
+          { label: 'ปุ๋ย 500', val: f500 },
+          { label: 'ปุ๋ย 1000', val: f1000 }
+        ];
+        target.aquaculture.feedKpis = [
+          { label: 'อาร์ทีเมียตัวเต็มวัย', val: `${artemia.toLocaleString()} ก.` },
+          { label: 'ใช้ปุ๋ย 500 / 1000', val: `${f500} / ${f1000} ครั้ง` },
+          { label: 'ตาย / เก็บซาก', val: `${mort} / ${carcass} ตัว` }
+        ];
+        target.aquaculture.stages = [
+          { label: 'พ่อแม่พันธุ์ (Broodstock)', val: `${broodstock.toLocaleString()} ตัว`, note: 'ข้อมูลจริงจากฐานข้อมูล AquaBreed' },
+          { label: 'ลูกพันธุ์ / อนุบาล', val: `${offspring.toLocaleString()} ตัว`, note: 'จำนวนคงเหลือในระบบอนุบาล' },
+          { label: 'พร้อมจัดแสดง (Ready)', val: `${ready.toLocaleString()} ตัว`, note: 'พร้อมโอนขึ้นตู้จัดแสดง' },
+          { label: 'โอนส่ง AquaLog เดือนนี้', val: `${transferred.toLocaleString()} ตัว`, note: 'ตัดรายการปฏิเสธรับเข้าแล้ว' }
+        ];
+        target.aquaculture.highlights = [
+          `ผลิตแพลงก์ตอน ${plankton.toLocaleString()} รอบ + สาหร่าย Mass ${massAlgae.toLocaleString()} รอบ และอาร์ทีเมีย ${artemia.toLocaleString()} กรัม`,
+          `โอนส่งตู้จัดแสดง (AquaLog) ${transferred.toLocaleString()} ตัว และพร้อมจัดแสดงอีก ${ready.toLocaleString()} ตัว (ตัดรายการปฏิเสธแล้ว)`
+        ];
+        liveBrief.push(`งานเพาะเลี้ยง (AquaBreed): พ่อแม่พันธุ์ ${broodstock.toLocaleString()} ตัว ลูกพันธุ์ ${offspring.toLocaleString()} ตัว พร้อมจัดแสดง ${ready.toLocaleString()} ตัว โอนส่ง AquaLog ${transferred.toLocaleString()} ตัว | แพลงก์ตอน/สาหร่าย ${totalPlanktonRounds.toLocaleString()} รอบ อาร์ทีเมีย ${artemia.toLocaleString()} กรัม`);
       }
-      if (d.edu && d.edu.schedule) {
-        target.education.headline = `${d.edu.schedule.visitors.toLocaleString()} คน`;
+
+      // 3) AquaLab (งานคุณภาพน้ำ)
+      if (d.aqualab) {
+        const wl = d.aqualab;
+        const rounds = Number(wl.totalRounds) || 0;
+        const checks = Number(wl.totalChecks) || 0;
+        const passRate = typeof wl.passRate === 'number' ? wl.passRate : null;
+
+        target.water.headline = checks > 0 && passRate !== null ? `${passRate}%` : 'รอข้อมูล';
+        target.water.delta = `${rounds.toLocaleString()} รอบตรวจ`;
+        target.water.roundCount = `${rounds.toLocaleString()} รอบตรวจ · ${checks.toLocaleString()} รายการ`;
+
+        const pts = Array.isArray(wl.points) ? wl.points : [];
+        target.water.points = pts.map(p => {
+          const samples = Number(p.samples) || 0;
+          const pr = typeof p.passRate === 'number' ? p.passRate : null;
+          let st = 'รอข้อมูล';
+          if (samples > 0) st = (pr === null || pr >= 95) ? 'ปกติ' : `ผ่าน ${pr}%`;
+          return {
+            name: String(p.name || 'จุดตรวจ'),
+            ph: typeof p.avgPh === 'number' ? p.avgPh : null,
+            sal: typeof p.avgSalinity === 'number' ? p.avgSalinity : null,
+            status: st
+          };
+        });
+
+        const validPh = target.water.points.map(p => p.ph).filter(v => typeof v === 'number');
+        const validSal = target.water.points.map(p => p.sal).filter(v => typeof v === 'number');
+        const th = wl.thresholds || { PH_MIN: 7.5, PH_MAX: 8.9, SALINITY_MIN: 29, SALINITY_MAX: 35 };
+
+        if (checks > 0) {
+          const phRange = validPh.length ? `${Math.min(...validPh).toFixed(2)} - ${Math.max(...validPh).toFixed(2)}` : '—';
+          const salRange = validSal.length ? `${Math.min(...validSal).toFixed(1)} - ${Math.max(...validSal).toFixed(1)} ppt` : '—';
+          target.water.highlights = [
+            `ค่า pH เฉลี่ยทั้ง 4 จุดอยู่ระหว่าง ${phRange} (เกณฑ์มาตรฐาน ${th.PH_MIN} - ${th.PH_MAX})`,
+            `ความเค็มเฉลี่ยอยู่ระหว่าง ${salRange} (เกณฑ์มาตรฐาน ${th.SALINITY_MIN} - ${th.SALINITY_MAX} ppt)`,
+            `ตรวจวัดจริง ${rounds.toLocaleString()} รอบ รวม ${checks.toLocaleString()} รายการ ผ่านเกณฑ์ ${passRate}%`
+          ];
+        } else {
+          target.water.highlights = [
+            `ยังไม่มีบันทึกผลการตรวจวัดคุณภาพน้ำในเดือน${target.monthName}`
+          ];
+        }
+
+        const wNotes = Array.isArray(wl.monthlyNotes) ? wl.monthlyNotes : [];
+        EXTRA_NOTES[monthKey].water = wNotes.length
+          ? wNotes.map(n => `${n.date ? n.date + ': ' : ''}${n.text}`)
+          : ['ไม่มีหมายเหตุคุณภาพน้ำเพิ่มเติมในเดือนนี้'];
+
+        liveBrief.push(`งานคุณภาพน้ำ (AquaLab): ตรวจวัดจริง ${rounds.toLocaleString()} รอบ (${checks.toLocaleString()} รายการ) ${checks > 0 ? `ผ่านเกณฑ์มาตรฐาน ${passRate}%` : 'ยังไม่มีข้อมูลบันทึกในเดือนนี้'}`);
       }
-      if (d.aqualab && Array.isArray(d.aqualab.monthlyNotes) && d.aqualab.monthlyNotes.length) {
-        EXTRA_NOTES[monthKey] = EXTRA_NOTES[monthKey] || { water: [], voice: [], mortality: [] };
-        EXTRA_NOTES[monthKey].water = d.aqualab.monthlyNotes.map(n => `${n.date}: ${n.text}`);
+
+      // 4) Education (งานส่งเสริมวิชาการฯ)
+      if (d.edu) {
+        const sch = d.edu.schedule || { groups: 0, visitors: 0 };
+        const vc = d.edu.voice || { respondents: 0, mean: 0, sd: 0, level: 'รอข้อมูล', feedbacks: [] };
+        const qs = d.edu.quest || { connected: false, plays: 0 };
+        const groups = Number(sch.groups) || 0;
+        const visitors = Number(sch.visitors) || 0;
+        const respondents = Number(vc.respondents) || 0;
+        const mean = Number(vc.mean) || 0;
+        const sd = Number(vc.sd) || 0;
+        const level = String(vc.level || (respondents > 0 ? 'มาก' : 'รอข้อมูล'));
+        const plays = Number(qs.plays) || 0;
+
+        target.education.headline = `${visitors.toLocaleString()} คน`;
+        target.education.delta = respondents > 0
+          ? `x̄ ${mean.toFixed(2)} (${level})`
+          : `${groups.toLocaleString()} คณะนำชม`;
+        target.education.voiceStats = respondents > 0
+          ? `x̄ ${mean.toFixed(2)} · S.D. ${sd.toFixed(2)} (${level} · ${respondents.toLocaleString()} ชุด)`
+          : 'ยังไม่มีแบบประเมินในเดือนนี้';
+
+        const fbs = Array.isArray(vc.feedbacks) ? vc.feedbacks : [];
+        target.education.quote = fbs.length
+          ? `"${fbs[0].text}"`
+          : 'ยังไม่มีข้อเสนอแนะจากผู้รับบริการในเดือนนี้';
+        EXTRA_NOTES[monthKey].voice = fbs.length
+          ? fbs.map(f => `"${f.text}"${f.date ? ` (${f.date})` : ''}`)
+          : ['ยังไม่มีข้อเสนอแนะจากผู้รับบริการในเดือนนี้'];
+
+        target.education.weeklyLabels = ['ผู้เข้าชม (คน)', 'คณะนำชม', 'แบบประเมิน', 'AquaQuest'];
+        target.education.weeklyValues = [visitors, groups, respondents, plays];
+
+        target.education.apps = {
+          AquaSchedule: {
+            title: 'ตารางนำชมหมู่คณะ (AquaSchedule)',
+            metric: `${groups.toLocaleString()} คณะ / ${visitors.toLocaleString()} คน`,
+            desc: groups > 0
+              ? `สรุปยอดจริงจากตารางนำชมประจำเดือน${target.monthName} รวม ${groups.toLocaleString()} คณะ ผู้เข้าชม ${visitors.toLocaleString()} คน`
+              : `ยังไม่มีรายการนำชมหมู่คณะในเดือน${target.monthName}`
+          },
+          AquaVoice: {
+            title: 'ความพึงพอใจผู้รับบริการ (AquaVoice)',
+            metric: respondents > 0 ? `x̄ ${mean.toFixed(2)} · S.D. ${sd.toFixed(2)} (${respondents.toLocaleString()} ชุด)` : 'ยังไม่มีแบบประเมิน',
+            desc: respondents > 0
+              ? `ระดับความพึงพอใจ "${level}" จากผู้ตอบแบบประเมินจริง ${respondents.toLocaleString()} ชุด`
+              : `ยังไม่มีข้อมูลแบบประเมินความพึงพอใจในเดือน${target.monthName}`
+          },
+          AquaQuest: {
+            title: 'ภารกิจพิชิตโลกใต้น้ำ (AquaQuest)',
+            metric: qs.connected ? `${plays.toLocaleString()} รอบการเล่น` : 'รอเชื่อมต่อชีตสถิติ',
+            desc: qs.connected
+              ? `สถิติการเข้าเล่นจริงในเดือน${target.monthName}`
+              : 'ยังไม่ได้เชื่อมต่อชีตเก็บสถิติผู้เล่น AquaQuest เข้ากับ Aggregator'
+          },
+          Future: {
+            title: 'ช่องเชื่อมต่อแอปในอนาคต (+ แอปอนาคต)',
+            metric: 'พร้อมเชื่อมต่อเพิ่ม',
+            desc: 'รองรับการเพิ่มยอดสรุปจาก AquaTag, AquaChoice หรือแอปใหม่ในอนาคตได้ทันที'
+          }
+        };
+
+        liveBrief.push(`งานส่งเสริมวิชาการฯ: นำชม ${groups.toLocaleString()} คณะ (${visitors.toLocaleString()} คน) · ความพึงพอใจ ${respondents > 0 ? `x̄ ${mean.toFixed(2)} (S.D. ${sd.toFixed(2)}, ${respondents.toLocaleString()} ชุด)` : 'ยังไม่มีแบบประเมิน'}`);
       }
-      if (d.edu && d.edu.voice && Array.isArray(d.edu.voice.feedbacks) && d.edu.voice.feedbacks.length) {
-        EXTRA_NOTES[monthKey] = EXTRA_NOTES[monthKey] || { water: [], voice: [], mortality: [] };
-        EXTRA_NOTES[monthKey].voice = d.edu.voice.feedbacks.map(f => `"${f.text}" (${f.date})`);
+
+      // 5) Recompute overall KPI from live metrics (never keep mock 96.4%)
+      const kpiParts = [];
+      if (d.aqualab && (Number(d.aqualab.totalChecks) || 0) > 0 && typeof d.aqualab.passRate === 'number') {
+        kpiParts.push(d.aqualab.passRate);
       }
+      if (d.edu && d.edu.voice && (Number(d.edu.voice.respondents) || 0) > 0 && (Number(d.edu.voice.mean) || 0) > 0) {
+        kpiParts.push((Number(d.edu.voice.mean) / 5) * 100);
+      }
+      if (kpiParts.length > 0) {
+        const avgKpi = kpiParts.reduce((a, b) => a + b, 0) / kpiParts.length;
+        target.overallKpi = `${avgKpi.toFixed(1)}%`;
+      } else {
+        target.overallKpi = 'LIVE';
+      }
+
+      if (liveBrief.length > 0) {
+        target.briefPoints = liveBrief;
+      }
+
       return missingUnits;
     }
 
