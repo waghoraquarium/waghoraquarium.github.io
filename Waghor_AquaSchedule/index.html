@@ -792,6 +792,94 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       user-select: none;
     }
 
+    /* Desktop Schedule Table: Fit 1 Page Without Horizontal Scroll */
+    #scheduleTable {
+      width: 100%;
+      table-layout: fixed;
+    }
+    #scheduleTable th,
+    #scheduleTable td {
+      padding: 0.65rem 0.45rem;
+      vertical-align: middle;
+      overflow-wrap: break-word;
+    }
+    #scheduleTable th {
+      font-size: 11.5px;
+      line-height: 1.25;
+      padding-top: 0.7rem;
+      padding-bottom: 0.7rem;
+    }
+    #scheduleTable th:first-child,
+    #scheduleTable td:first-child {
+      padding-left: 0.65rem;
+    }
+    #scheduleTable th:last-child,
+    #scheduleTable td:last-child {
+      padding-right: 0.65rem;
+    }
+    #scheduleTable .today-anchor-badge {
+      padding: 2px 6px;
+      font-size: 10px;
+      gap: 3px;
+      white-space: nowrap;
+    }
+    #scheduleTable .pdf-doc-btn-compact {
+      min-height: 32px;
+      height: 32px;
+      padding: 0 7px;
+      border-radius: 8px;
+      font-size: 11px;
+      gap: 3px;
+      white-space: nowrap;
+    }
+    #scheduleTable .pdf-doc-empty-compact {
+      min-height: 32px;
+      height: 32px;
+      padding: 0 6px;
+      border-radius: 8px;
+      font-size: 10.5px;
+      white-space: nowrap;
+    }
+    #scheduleTable .tbl-icon-btn {
+      width: 30px;
+      height: 30px;
+      min-width: 30px;
+      min-height: 30px;
+      padding: 0;
+      border-radius: 8px;
+    }
+    #scheduleTable select[data-assign-id] {
+      width: 100%;
+      min-width: 0;
+      padding: 0.35rem 0.45rem;
+      font-size: 11.5px;
+      text-overflow: ellipsis;
+    }
+    #scheduleTable .col-time {
+      font-size: 11.5px;
+      line-height: 1.3;
+      word-break: keep-all;
+    }
+    #scheduleTable .col-org {
+      font-size: 13px;
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    #scheduleTable .col-prov {
+      font-size: 11.5px;
+      line-height: 1.3;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    #scheduleTable .col-num {
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
     /* 1.2s Saved Row Highlight (Delight) */
     @keyframes waghorRowSavedFlash {
       0% { background-color: rgba(16, 185, 129, 0.30); box-shadow: inset 4px 0 0 var(--emerald-600); }
@@ -1856,21 +1944,34 @@ html[data-theme="dark"] .waka-pill-btn:hover,
 
         <!-- Desktop Table Container -->
         <div class="glass-card rounded-2xl overflow-hidden hidden md:block">
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse">
+          <div class="w-full overflow-hidden">
+            <table id="scheduleTable" class="w-full text-left border-collapse">
+              <colgroup>
+                <col style="width: 7.8%;" />
+                <col style="width: 7.5%;" />
+                <col style="width: 22.5%;" />
+                <col style="width: 8.2%;" />
+                <col style="width: 5.5%;" />
+                <col style="width: 5.5%;" />
+                <col style="width: 4.2%;" />
+                <col style="width: 4.5%;" />
+                <col style="width: 7.3%;" />
+                <col style="width: 13.0%;" />
+                <col style="width: 14.0%;" />
+              </colgroup>
               <thead>
                 <tr class="text-xs font-semibold border-b" style="background: var(--surface-2); border-color: var(--border); color: var(--ink-secondary);">
-                  <th class="py-3 px-3.5 w-24">วันที่/ลำดับ</th>
-                  <th class="py-3 px-3 w-28">เวลา</th>
-                  <th class="py-3 px-3">หน่วยงาน / สถานศึกษา</th>
-                  <th class="py-3 px-3 w-28">จังหวัด</th>
-                  <th class="py-3 px-2.5 text-right w-24">ในระบบ<br><span class="font-normal opacity-75">ครู / นร.</span></th>
-                  <th class="py-3 px-2.5 text-right w-24">นอกระบบ<br><span class="font-normal opacity-75">ครู / นร.</span></th>
-                  <th class="py-3 px-2.5 text-right w-16">ทั่วไป</th>
-                  <th class="py-3 px-3 text-right w-20">รวม</th>
-                  <th class="py-3 px-3 w-28">วิทยากร</th>
-                  <th class="py-3 px-3 w-36">ผู้รับผิดชอบ</th>
-                  <th class="py-3 px-3 text-right w-28">จัดการ</th>
+                  <th>วันที่/ลำดับ</th>
+                  <th>เวลา</th>
+                  <th>หน่วยงาน / สถานศึกษา</th>
+                  <th>จังหวัด</th>
+                  <th class="text-right">ในระบบ<br><span class="font-normal opacity-75">ครู/นร.</span></th>
+                  <th class="text-right">นอกระบบ<br><span class="font-normal opacity-75">ครู/นร.</span></th>
+                  <th class="text-right">ทั่วไป</th>
+                  <th class="text-right">รวม</th>
+                  <th>วิทยากร</th>
+                  <th>ผู้รับผิดชอบ</th>
+                  <th class="text-right">จัดการ</th>
                 </tr>
               </thead>
               <tbody id="scheduleTableBody" class="text-sm"></tbody>
@@ -5842,8 +5943,8 @@ function sendWaghorPush(payload) {
           const isPast = dateStatus === 'past';
           const isToday = dateStatus === 'today';
           const speakerBadge = r.speaker === 'ขอ'
-            ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold" style="background: var(--orange-soft); color: var(--orange-600);"><span class="w-1.5 h-1.5 rounded-full" style="background: var(--orange-500);"></span>ขอวิทยากร</span>`
-            : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium" style="background: var(--sky-soft); color: var(--blue-600);">ไม่ขอ</span>`;
+            ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold whitespace-nowrap" style="background: var(--orange-soft); color: var(--orange-600);"><span class="w-1.5 h-1.5 rounded-full shrink-0" style="background: var(--orange-500);"></span>ขอวิทยากร</span>`
+            : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium whitespace-nowrap" style="background: var(--sky-soft); color: var(--blue-600);">ไม่ขอ</span>`;
 
           const statusPill = isPast
             ? `<span class="inline-flex items-center gap-0.5 mt-1 px-1.5 py-0.5 rounded-full text-[11.5px] font-semibold whitespace-nowrap" style="background: var(--emerald-soft); color: var(--emerald-600);">✓ รับแล้ว</span>`
@@ -5866,38 +5967,38 @@ function sendWaghorPush(payload) {
           );
           return `
             <tr class="schedule-row${dayClass}${isPast ? ' is-past' : ''}${isToday ? ' is-today-row' : ''}${isJustSaved ? ' is-just-saved' : ''}${isHighlight ? ' ring-2 ring-blue-500 bg-blue-50/70' : ''}" data-row-id="${escapeHtml(r.id)}" data-row-day="${escapeHtml(r.day)}">
-              <td class="py-3 px-3.5 font-mono-num font-bold text-sm" style="color: ${isPast ? 'var(--emerald-600)' : 'var(--blue-600)'};">
+              <td class="font-mono-num font-bold text-sm" style="color: ${isPast ? 'var(--emerald-600)' : 'var(--blue-600)'};">
                 <div class="flex flex-col items-start leading-tight">
                   <span>${escapeHtml(r.day)}</span>
                   ${weekdayLabel}
                   ${statusPill}
                 </div>
               </td>
-              <td class="py-3 px-3 font-mono-num text-xs" style="color: var(--ink-secondary);">${escapeHtml(r.time || '—')}</td>
-              <td class="py-3 px-3 font-semibold max-w-xs truncate" title="${escapeHtml(r.org)}">${escapeHtml(r.org)}</td>
-              <td class="py-3 px-3 text-xs" style="color: var(--ink-secondary);">${escapeHtml(r.province || '—')}</td>
-              <td class="py-3 px-2.5 text-right font-mono-num text-xs">${r.ft || r.fs ? `${formatNum(r.ft)} / ${formatNum(r.fs)}` : '—'}</td>
-              <td class="py-3 px-2.5 text-right font-mono-num text-xs">${r.it || r.is ? `${formatNum(r.it)} / ${formatNum(r.is)}` : '—'}</td>
-              <td class="py-3 px-2.5 text-right font-mono-num text-xs">${r.gen ? formatNum(r.gen) : '—'}</td>
-              <td class="py-3 px-3 text-right font-mono-num font-bold">${formatNum(total)}</td>
-              <td class="py-3 px-3">${speakerBadge}</td>
-              <td class="py-3 px-3">
-                <select data-assign-id="${escapeHtml(r.id)}" ${state.isLocked ? 'disabled' : ''} class="w-full rounded-lg px-2 py-1.5 text-xs font-medium border cursor-pointer disabled:opacity-60" style="background: var(--surface-solid); border-color: var(--border-strong); color: var(--ink);" aria-label="เลือกวิทยากรผู้รับผิดชอบสำหรับ ${escapeHtml(r.org)}">
+              <td class="font-mono-num col-time" style="color: var(--ink-secondary);" title="${escapeHtml(r.time || '')}">${escapeHtml(String(r.time || '—').replace(/\s*-\s*/g, '–'))}</td>
+              <td title="${escapeHtml(r.org)}"><div class="font-semibold col-org">${escapeHtml(r.org)}</div></td>
+              <td class="col-prov" style="color: var(--ink-secondary);" title="${escapeHtml(r.province || '')}">${escapeHtml(r.province || '—')}</td>
+              <td class="text-right font-mono-num col-num">${r.ft || r.fs ? `${formatNum(r.ft)}/${formatNum(r.fs)}` : '—'}</td>
+              <td class="text-right font-mono-num col-num">${r.it || r.is ? `${formatNum(r.it)}/${formatNum(r.is)}` : '—'}</td>
+              <td class="text-right font-mono-num col-num">${r.gen ? formatNum(r.gen) : '—'}</td>
+              <td class="text-right font-mono-num font-bold col-num">${formatNum(total)}</td>
+              <td>${speakerBadge}</td>
+              <td>
+                <select data-assign-id="${escapeHtml(r.id)}" ${state.isLocked ? 'disabled' : ''} class="w-full rounded-lg border cursor-pointer disabled:opacity-60" style="background: var(--surface-solid); border-color: var(--border-strong); color: var(--ink);" aria-label="เลือกวิทยากรผู้รับผิดชอบสำหรับ ${escapeHtml(r.org)}">
                   ${staffOptions}
                 </select>
               </td>
-              <td class="py-3 px-3 text-right">
-                <div class="inline-flex items-center gap-1">
+              <td class="text-right">
+                <div class="inline-flex items-center justify-end gap-1 whitespace-nowrap">
                   ${safePdf
-                    ? `<a href="${escapeHtml(safePdf)}" target="_blank" rel="noopener noreferrer" class="pdf-doc-btn" title="เปิดหนังสือ (PDF)" aria-label="เปิดหนังสือ PDF ของ ${escapeHtml(r.org)}"><i data-lucide="file-text" class="w-3.5 h-3.5 shrink-0"></i><span>เปิดหนังสือ (PDF)</span></a>`
-                    : `<span class="pdf-doc-empty" title="ยังไม่แนบเอกสาร PDF" aria-label="ยังไม่แนบเอกสาร PDF">ยังไม่แนบ</span>`}
-                  <button type="button" data-copy-line="${escapeHtml(r.id)}" class="btn-compact min-w-[44px] min-h-[44px] rounded-lg flex items-center justify-center" style="background: var(--emerald-soft); color: var(--emerald-600);" title="คัดลอกแจ้งเตือน LINE" aria-label="คัดลอกแจ้งเตือน LINE ของ ${escapeHtml(r.org)}">
+                    ? `<a href="${escapeHtml(safePdf)}" target="_blank" rel="noopener noreferrer" class="pdf-doc-btn pdf-doc-btn-compact" title="เปิดหนังสือ (PDF)" aria-label="เปิดหนังสือ PDF ของ ${escapeHtml(r.org)}"><i data-lucide="file-text" class="w-3.5 h-3.5 shrink-0"></i><span>PDF</span></a>`
+                    : `<span class="pdf-doc-empty pdf-doc-empty-compact" title="ยังไม่แนบเอกสาร PDF" aria-label="ยังไม่แนบเอกสาร PDF">—</span>`}
+                  <button type="button" data-copy-line="${escapeHtml(r.id)}" class="btn-compact tbl-icon-btn flex items-center justify-center" style="background: var(--emerald-soft); color: var(--emerald-600);" title="คัดลอกแจ้งเตือน LINE" aria-label="คัดลอกแจ้งเตือน LINE ของ ${escapeHtml(r.org)}">
                     <i data-lucide="message-square-share" class="w-3.5 h-3.5"></i>
                   </button>
-                  <button type="button" data-edit-id="${escapeHtml(r.id)}" class="btn-compact min-w-[44px] min-h-[44px] rounded-lg flex items-center justify-center" style="background: var(--sky-soft); color: var(--blue-600);" title="แก้ไข" aria-label="แก้ไขรายการ ${escapeHtml(r.org)}">
+                  <button type="button" data-edit-id="${escapeHtml(r.id)}" class="btn-compact tbl-icon-btn flex items-center justify-center" style="background: var(--sky-soft); color: var(--blue-600);" title="แก้ไข" aria-label="แก้ไขรายการ ${escapeHtml(r.org)}">
                     <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
                   </button>
-                  <button type="button" data-delete-id="${escapeHtml(r.id)}" class="btn-compact min-w-[44px] min-h-[44px] rounded-lg flex items-center justify-center" style="background: var(--rose-soft); color: var(--rose-600);" title="ลบ" aria-label="ลบรายการ ${escapeHtml(r.org)}">
+                  <button type="button" data-delete-id="${escapeHtml(r.id)}" class="btn-compact tbl-icon-btn flex items-center justify-center" style="background: var(--rose-soft); color: var(--rose-600);" title="ลบ" aria-label="ลบรายการ ${escapeHtml(r.org)}">
                     <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                   </button>
                 </div>
