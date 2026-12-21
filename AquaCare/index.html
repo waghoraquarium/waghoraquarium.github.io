@@ -1668,6 +1668,81 @@ button, .m-cell-btn, .shift-pill {
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 </style>
+<style id="waghor-ui-bars-upgrade">
+
+/* === UI-BARS UPGRADE: 10-checklist + 05-label-reveal (Preserve Waka Mascot) === */
+.ac-checklist-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 14px 10px;
+  border-top: 1px solid rgba(226, 228, 233, 0.7);
+}
+html[data-theme="dark"] .ac-checklist-chips {
+  border-top-color: rgba(148, 163, 184, 0.16);
+}
+.ac-check-chip {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.06);
+  color: #475569;
+  font-variant-numeric: tabular-nums;
+}
+html[data-theme="dark"] .ac-check-chip {
+  background: rgba(148, 163, 184, 0.14);
+  color: #CBD5E1;
+}
+.ac-check-chip.is-done {
+  background: rgba(16, 185, 129, 0.14);
+  color: #047857;
+}
+html[data-theme="dark"] .ac-check-chip.is-done {
+  color: #34D399;
+}
+.ac-check-chip.is-warn {
+  background: rgba(245, 158, 11, 0.16);
+  color: #B45309;
+}
+html[data-theme="dark"] .ac-check-chip.is-warn {
+  color: #FBBF24;
+}
+.waka-pill-nav .waka-pill-btn {
+  flex-direction: row !important;
+  gap: 0 !important;
+  min-height: 48px !important;
+  padding: 0 11px !important;
+  border-radius: 999px !important;
+  transition: background 0.26s cubic-bezier(0.22, 1, 0.36, 1), color 0.24s ease, padding 0.26s cubic-bezier(0.22, 1, 0.36, 1), gap 0.26s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+.waka-pill-nav .waka-pill-btn span {
+  display: inline-block;
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  transition: max-width 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease !important;
+}
+.waka-pill-nav .waka-pill-btn.active,
+.waka-pill-nav .waka-pill-btn[aria-current="page"] {
+  gap: 6px !important;
+  padding: 0 14px !important;
+}
+.waka-pill-nav .waka-pill-btn.active span,
+.waka-pill-nav .waka-pill-btn[aria-current="page"] span {
+  max-width: 84px;
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .waka-pill-nav .waka-pill-btn, .waka-pill-nav .waka-pill-btn span {
+    transition: none !important;
+  }
+}
+
+</style>
 <style id="waghor-no-zoom-css">*,*::before,*::after{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y;}html,body{touch-action:pan-x pan-y!important;-ms-touch-action:pan-x pan-y!important;}@supports (-webkit-touch-callout:none){input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:max(16px,1em)!important;}}</style><script id="waghor-no-zoom-js">(function(){var o={passive:false,capture:true};var p=function(e){if(e.cancelable!==false)e.preventDefault();};var t=function(e){if((e.touches&&e.touches.length>1)||(typeof e.scale==="number"&&e.scale!==1)){if(e.cancelable!==false)e.preventDefault();}};["gesturestart","gesturechange","gestureend"].forEach(function(ev){document.addEventListener(ev,p,o);window.addEventListener(ev,p,o);});document.addEventListener("touchstart",t,o);document.addEventListener("touchmove",t,o);})();</script>
 </head>
 <body>
@@ -1735,6 +1810,11 @@ button, .m-cell-btn, .shift-pill {
         </div>
         <div class="ac-progress-track" role="progressbar" aria-label="ความคืบหน้าการดูแลตู้ประจำรอบ" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="daily-progress-bar">
           <div id="daily-progress-bar-fill" class="ac-progress-fill"></div>
+        </div>
+        <div id="daily-progress-chips" class="ac-checklist-chips" aria-live="polite">
+          <span class="ac-check-chip" id="chip-care-fraction">0/0 ตู้</span>
+          <span class="ac-check-chip" id="chip-care-shift">รอบเช้า</span>
+          <span class="ac-check-chip" id="chip-care-outbox">ออนไลน์พร้อมซิงก์</span>
         </div>
 
         <!-- Morning / Afternoon Shift Selector -->
@@ -3113,6 +3193,30 @@ button, .m-cell-btn, .shift-pill {
         if (progressFillEl) {
           progressFillEl.style.width = pct + '%';
           progressFillEl.classList.toggle('is-all-done', isAllDone);
+        }
+        const chipFrac = document.getElementById('chip-care-fraction');
+        const chipShift = document.getElementById('chip-care-shift');
+        const chipOutbox = document.getElementById('chip-care-outbox');
+        if (chipFrac) {
+          chipFrac.textContent = doneCount + '/' + totalMyTanks + ' ตู้ (' + pct + '%)';
+          chipFrac.classList.toggle('is-done', isAllDone);
+        }
+        if (chipShift) {
+          chipShift.textContent = state.shift === 'morning' ? 'รอบเช้า' : 'รอบบ่าย';
+          chipShift.classList.toggle('is-done', isAllDone);
+        }
+        if (chipOutbox) {
+          let pendingOutbox = 0;
+          try {
+            const rawOb = localStorage.getItem('waghor_aquacare_outbox_v1');
+            if (rawOb) {
+              const parsedOb = JSON.parse(rawOb);
+              pendingOutbox = Array.isArray(parsedOb) ? parsedOb.length : 0;
+            }
+          } catch (_) {}
+          chipOutbox.textContent = pendingOutbox > 0 ? ('รอซิงก์ ' + pendingOutbox + ' รายการ') : 'ซิงก์ออนไลน์ปกติ';
+          chipOutbox.classList.toggle('is-warn', pendingOutbox > 0);
+          chipOutbox.classList.toggle('is-done', pendingOutbox === 0);
         }
         if (doneBadgeEl) {
           doneBadgeEl.classList.toggle('hidden', !isAllDone);

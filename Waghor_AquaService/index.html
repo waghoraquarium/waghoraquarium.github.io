@@ -4436,6 +4436,133 @@
   <script defer src="../shared/ui/waghor_senior_ui.js?v=20261221"></script>
   <link rel="stylesheet" href="../shared/ui/waghor_design_tokens.css?v=20261219">
 
+<style id="waghor-ui-bars-upgrade">
+
+/* === UI-BARS UPGRADE: 04-step-dots + 09-badge-count (Preserve Waka Mascot) === */
+.guided-stepper {
+  position: relative;
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  align-items: start !important;
+  gap: 8px !important;
+  padding: 14px 12px 10px !important;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #e4e4e7);
+  border-radius: 16px;
+}
+html[data-theme="dark"] .guided-stepper {
+  background: #141518;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+.guided-stepper .as-step-track {
+  position: absolute;
+  left: 16.5%;
+  right: 16.5%;
+  top: 28px;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.28);
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.guided-stepper .as-step-fill {
+  height: 100%;
+  width: var(--as-step-pct, 0%);
+  background: linear-gradient(90deg, #F59E0B, #FACC15);
+  border-radius: 999px;
+  transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.guided-stepper .stepper-step {
+  position: relative;
+  z-index: 2;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 6px !important;
+  padding: 0 4px !important;
+  min-height: 54px;
+}
+.guided-stepper .stepper-step .stepper-num {
+  width: 30px !important;
+  height: 30px !important;
+  border-radius: 999px !important;
+  display: grid !important;
+  place-items: center !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  background: var(--surface, #ffffff) !important;
+  border: 2.5px solid rgba(148, 163, 184, 0.45) !important;
+  color: var(--ink-muted, #71717A) !important;
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+html[data-theme="dark"] .guided-stepper .stepper-step .stepper-num {
+  background: #141518 !important;
+}
+.guided-stepper .stepper-step.is-active .stepper-num {
+  background: #141518 !important;
+  border-color: #FACC15 !important;
+  color: #FACC15 !important;
+  box-shadow: 0 0 0 5px rgba(250, 204, 21, 0.28) !important;
+}
+.guided-stepper .stepper-step.is-complete .stepper-num {
+  background: #FACC15 !important;
+  border-color: #F59E0B !important;
+  color: #141518 !important;
+}
+.guided-stepper .stepper-step .stepper-label {
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  text-align: center !important;
+  line-height: 1.25 !important;
+}
+/* 09-badge-count for #wakaPillNav */
+#wakaPillNav {
+  border-radius: 20px !important;
+  padding: 4px 6px !important;
+}
+#wakaPillNav .waka-pill-btn {
+  position: relative;
+  min-height: 48px !important;
+  border-radius: 14px !important;
+}
+#wakaPillNav .waka-pill-btn.active::before,
+#wakaPillNav .waka-pill-btn[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 26px;
+  height: 3px;
+  border-radius: 0 0 4px 4px;
+  background: #F59E0B;
+}
+html[data-theme="dark"] #wakaPillNav .waka-pill-btn.active::before,
+html[data-theme="dark"] #wakaPillNav .waka-pill-btn[aria-current="page"]::before {
+  background: #FACC15;
+  box-shadow: 0 0 10px rgba(250, 204, 21, 0.55);
+}
+#wakaPillNav .waka-pill-badge {
+  background: #DC2626 !important;
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+  font-size: 10.5px !important;
+  min-width: 18px !important;
+  height: 18px !important;
+  padding: 0 5px !important;
+  border: 2px solid var(--waka-pill-bg, #ffffff) !important;
+  box-shadow: 0 2px 6px rgba(220, 38, 38, 0.4) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .guided-stepper .as-step-fill, .guided-stepper .stepper-step .stepper-num { transition: none !important; }
+}
+
+</style>
 <style id="waghor-no-zoom-css">*,*::before,*::after{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y;}html,body{touch-action:pan-x pan-y!important;-ms-touch-action:pan-x pan-y!important;}@supports (-webkit-touch-callout:none){input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:max(16px,1em)!important;}}</style><script id="waghor-no-zoom-js">(function(){var o={passive:false,capture:true};var p=function(e){if(e.cancelable!==false)e.preventDefault();};var t=function(e){if((e.touches&&e.touches.length>1)||(typeof e.scale==="number"&&e.scale!==1)){if(e.cancelable!==false)e.preventDefault();}};["gesturestart","gesturechange","gestureend"].forEach(function(ev){document.addEventListener(ev,p,o);window.addEventListener(ev,p,o);});document.addEventListener("touchstart",t,o);document.addEventListener("touchmove",t,o);})();</script>
 </head>
 <body>
@@ -4541,7 +4668,8 @@
       <div class="form-layout">
         <div class="form-main-col">
           <!-- Guided 3-Step Stepper -->
-          <div class="guided-stepper" role="navigation" aria-label="ขั้นตอนการกรอกใบแจ้งซ่อม">
+          <div class="guided-stepper" id="guidedStepperBar" role="navigation" aria-label="ขั้นตอนการกรอกใบแจ้งซ่อม">
+              <div class="as-step-track" aria-hidden="true"><div class="as-step-fill" id="asStepFill"></div></div>
             <button type="button" class="stepper-step is-active" data-step-target="stepCard1">
               <span class="stepper-num">01</span>
               <span class="stepper-label">ข้อมูลจุดชำรุด</span>
@@ -10072,11 +10200,19 @@
         }
 
         const doneFlags = [step1Done, step2Done, step3Done];
+        const stepFillEl = document.getElementById('asStepFill');
+        if (stepFillEl) {
+          const stepPct = Math.round((currentWizardStep / Math.max(1, stepBtns.length - 1)) * 100);
+          stepFillEl.style.setProperty('--as-step-pct', stepPct + '%');
+        }
         stepBtns.forEach((btn, i) => {
           const isCurrent = i === currentWizardStep;
+          const isDone = !isCurrent && (doneFlags[i] || i < currentWizardStep);
           btn.classList.toggle('is-active', isCurrent);
-          btn.classList.toggle('is-complete', !isCurrent && doneFlags[i]);
+          btn.classList.toggle('is-complete', isDone);
           btn.setAttribute('aria-current', isCurrent ? 'step' : 'false');
+          const numEl = btn.querySelector('.stepper-num');
+          if (numEl) numEl.textContent = isDone ? '✓' : ('0' + (i + 1));
         });
       }
 

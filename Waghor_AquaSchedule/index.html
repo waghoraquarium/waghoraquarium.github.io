@@ -5582,6 +5582,7 @@ function sendWaghorPush(payload) {
       }
 
       function renderSchedule() {
+        const allRows = getCurrentRows();
         const allFiltered = getFilteredRows();
         populateAssigneeFilter();
         const tbody = document.getElementById('scheduleTableBody');
@@ -5620,7 +5621,7 @@ function sendWaghorPush(payload) {
           }
         }
 
-        const totalInSheet = getCurrentRows().length;
+        const totalInSheet = allRows.length;
         if (state.loadingSheet === state.currentSheet && totalInSheet === 0) {
           if (pastBar) pastBar.classList.add('hidden');
           emptyState.classList.add('hidden');
@@ -5708,6 +5709,7 @@ function sendWaghorPush(payload) {
                 <p class="font-semibold text-sm">ไม่มีคณะที่กำลังจะมาถึงตามเงื่อนไขที่เลือก</p>
                 <p class="text-xs" style="color: var(--ink-muted);">มีรายการที่ผ่านวันไปแล้ว ${formatNum(pastCount)} คณะ กดปุ่ม "แสดงทั้งหมด" ด้านบนเพื่อดูย้อนหลัง</p>
               </div>`;
+            renderTodayLoadStrip(allRows);
             return;
           }
           const hasActiveFilters = Boolean(state.search.trim() || state.filterSpeaker !== 'all' || state.filterAssignee !== 'all' || state.filterCategory !== 'all');
