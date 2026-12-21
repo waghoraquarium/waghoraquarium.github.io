@@ -342,10 +342,11 @@
        ========================================================= */
     .hero-layer {
       position: absolute;
-      inset: -6%;
-      width: 112%;
-      height: 112%;
+      inset: -2%;
+      width: 104%;
+      height: 104%;
       object-fit: cover;
+      object-position: center center;
       user-select: none;
       pointer-events: none;
     }
@@ -797,7 +798,6 @@
       #presenter-top-bar, #sso-profile-popover, .waghor-auth-floating, #remote-blackout-overlay, #remote-toast, #remote-dialog, #remote-laser-dot, #partial-data-banner, #vertical-slide-rail { display: none !important; }
     }
 
-
     /* === Slide Frame Inner Container & Complete Static Utilities === */
     .slide-inner {
       width: 100%;
@@ -807,7 +807,7 @@
       position: relative;
       z-index: 2;
     }
-    .p-9 { padding: 30px 36px; }
+    .p-9 { padding: 28px 36px; }
     .p-10 { padding: 34px 40px; }
     .p-2\.5 { padding: 10px; }
     .pb-3 { padding-bottom: 12px; }
@@ -822,14 +822,15 @@
     .my-3 { margin-top: 12px; margin-bottom: 12px; }
     .my-auto { margin-top: auto; margin-bottom: auto; }
     .mx-auto { margin-left: auto; margin-right: auto; }
+    .w-2\.5 { width: 10px; }
+    .h-2\.5 { height: 10px; }
+    .mb-2\.5 { margin-bottom: 10px; }
     .w-6 { width: 24px; }
     .h-6 { height: 24px; }
     .w-12 { width: 48px; }
     .h-12 { height: 48px; }
     .h-\[185px\] { height: 185px; }
     .min-h-\[140px\] { min-height: 140px; }
-    .min-h-\[210px\] { min-height: 210px; }
-    .min-h-\[230px\] { min-height: 230px; }
     .col-span-3 { grid-column: span 3 / span 3; }
     .border-b { border-bottom-width: 1px; border-bottom-style: solid; }
     .rounded-md { border-radius: 6px; }
@@ -845,7 +846,7 @@
     .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: 24px; }
 
-    /* === AquaReport v2.0.0 Executive Tables & Cards (No-Tab Overhaul) === */
+    /* === AquaReport v2.1.0 Executive Tables, Cards & Visual Bars === */
     .exec-table-wrap {
       overflow: auto;
       border: 1px solid var(--slate-line);
@@ -855,8 +856,8 @@
     .exec-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 12px;
-      line-height: 1.35;
+      font-size: 13px;
+      line-height: 1.4;
     }
     .exec-table thead th {
       position: sticky;
@@ -866,19 +867,19 @@
       color: var(--ink-soft);
       font-family: 'Prompt', sans-serif;
       font-weight: 600;
-      font-size: 11px;
+      font-size: 11.5px;
       text-align: left;
-      padding: 7px 9px;
+      padding: 8px 12px;
       border-bottom: 1px solid var(--slate-line);
       white-space: nowrap;
     }
-    .exec-table thead th.num, .exec-table tbody td.num, .exec-table tfoot td.num {
+    .exec-table thead th.num, .exec-table tbody td.num {
       text-align: right;
       font-family: 'IBM Plex Mono', monospace;
       font-variant-numeric: tabular-nums;
     }
     .exec-table tbody td {
-      padding: 6px 9px;
+      padding: 8px 12px;
       border-bottom: 1px solid #EEF2F6;
       color: var(--ink);
       vertical-align: middle;
@@ -889,9 +890,6 @@
       font-weight: 700;
       border-top: 1.5px solid #CBD5E1;
       color: var(--ink);
-    }
-    .exec-table tbody tr.row-overdue td {
-      background: #FFF1F2;
     }
     .val-ok { color: #047857; font-weight: 600; }
     .val-warn {
@@ -919,6 +917,7 @@
       font-weight: 600;
       white-space: nowrap;
     }
+    .status-chip.ok { background: #DCFCE7; color: #166534; }
     .status-chip.pending { background: #FEF3C7; color: #92400E; }
     .status-chip.progress { background: #E0F2FE; color: #0369A1; }
     .status-chip.verify { background: #EDE9FE; color: #6D28D9; }
@@ -933,11 +932,11 @@
     .hub-grid-6 {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
+      gap: 16px;
     }
     .hub-unit-card {
       text-align: left;
-      padding: 16px 18px;
+      padding: 18px 20px;
       border-radius: 18px;
       border: 1px solid var(--slate-line);
       background: var(--surface);
@@ -960,24 +959,9 @@
       border: 1px solid var(--slate-line);
       background: var(--surface);
     }
-    .kpi-mini-label {
-      font-size: 11px;
-      color: var(--ink-muted);
-      font-weight: 500;
-    }
-    .kpi-mini-val {
-      font-family: 'Prompt', sans-serif;
-      font-weight: 700;
-      font-size: 22px;
-      line-height: 1.2;
-      margin-top: 2px;
-      color: var(--ink);
-    }
-    .kpi-mini-sub {
-      font-size: 11px;
-      color: var(--ink-soft);
-      margin-top: 2px;
-    }
+    .kpi-mini-label { font-size: 11px; color: var(--ink-muted); font-weight: 500; }
+    .kpi-mini-val { font-family: 'Prompt', sans-serif; font-weight: 700; font-size: 22px; line-height: 1.2; margin-top: 2px; color: var(--ink); }
+    .kpi-mini-sub { font-size: 11px; color: var(--ink-soft); margin-top: 2px; }
     .feedback-card {
       padding: 8px 10px;
       border-radius: 12px;
@@ -986,6 +970,35 @@
       font-size: 11.5px;
       line-height: 1.4;
       color: var(--ink-soft);
+    }
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: #E2E8F0;
+      overflow: hidden;
+      display: flex;
+    }
+    .repair-card {
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid #E2E8F0;
+      border-left-width: 4px;
+      border-left-color: #0284C7;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .repair-card.is-overdue {
+      border-left-color: #E11D48;
+      background: #FFFBFB;
+    }
+    .repair-card.is-tech {
+      border-left-color: #7C3AED;
+    }
+    .repair-card.is-tech.is-overdue {
+      border-left-color: #E11D48;
     }
   </style>
 <style id="waghor-no-zoom-css">*,*::before,*::after{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y;}html,body{touch-action:pan-x pan-y!important;-ms-touch-action:pan-x pan-y!important;}@supports (-webkit-touch-callout:none){input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:max(16px,1em)!important;}}</style><script id="waghor-no-zoom-js">(function(){var o={passive:false,capture:true};var p=function(e){if(e.cancelable!==false)e.preventDefault();};var t=function(e){if((e.touches&&e.touches.length>1)||(typeof e.scale==="number"&&e.scale!==1)){if(e.cancelable!==false)e.preventDefault();}};["gesturestart","gesturechange","gestureend"].forEach(function(ev){document.addEventListener(ev,p,o);window.addEventListener(ev,p,o);});document.addEventListener("touchstart",t,o);document.addEventListener("touchmove",t,o);})();</script>
@@ -1242,7 +1255,7 @@
       </section>
 
 
-      <!-- SLIDE 1: EXECUTIVE OVERVIEW (6 CLICKABLE CARDS) -->
+      <!-- SLIDE 1: EXECUTIVE OVERVIEW (6 CLEAN CARDS: 5 UNITS + REPAIRS) -->
       <section class="slide-slot" data-slide="1" aria-label="ภาพรวมประจำเดือน">
         <div class="ppt-frame">
           <div class="slide-inner p-10 flex flex-col justify-between">
@@ -1252,14 +1265,9 @@
                 <h2 class="font-display font-bold text-3xl mt-1">ภาพรวมผลการดำเนินงานประจำเดือน</h2>
                 <p id="s1-intro" class="text-sm mt-1" style="color: var(--ink-muted);">สรุปข้อมูลจากระบบงานจริงของพิพิธภัณฑ์สัตว์น้ำหว้ากอ คลิกที่การ์ดเพื่อไปยังสไลด์ของแต่ละงาน</p>
               </div>
-              <div class="flex items-center gap-3">
-                <button type="button" data-jump-slide="7" class="px-3 py-1.5 rounded-full text-xs font-display border hover:bg-slate-100 transition-colors" style="border-color: var(--slate-line); color: var(--ink-muted);">
-                  งานสุขภาพสัตว์น้ำ: เว้นไว้ก่อน
-                </button>
-                <div class="px-4 py-2 rounded-2xl border text-right" style="background: var(--surface); border-color: var(--slate-line);">
-                  <div class="text-[10px] font-mono-sci uppercase tracking-wider" style="color: var(--ink-muted);">OVERALL KPI</div>
-                  <div id="s1-kpi" class="font-display font-bold text-2xl" style="color: var(--ocean);">96.4%</div>
-                </div>
+              <div class="px-4 py-2 rounded-2xl border text-right" style="background: var(--surface); border-color: var(--slate-line);">
+                <div class="text-[10px] font-mono-sci uppercase tracking-wider" style="color: var(--ink-muted);">REPORT PERIOD</div>
+                <div id="s1-period-badge" class="font-display font-bold text-lg" style="color: var(--ocean);">ธันวาคม 2569</div>
               </div>
             </div>
 
@@ -1286,22 +1294,12 @@
 
               <button type="button" class="hub-unit-card" data-jump-slide="4">
                 <div class="flex items-center justify-between mb-2">
-                  <span class="font-mono-sci text-[11px] font-semibold px-2 py-0.5 rounded-md" style="background:#FEF3C7; color:#B45309;">03A · PROMOTION</span>
-                  <i data-lucide="users" class="w-4 h-4" style="color:#D97706;"></i>
+                  <span class="font-mono-sci text-[11px] font-semibold px-2 py-0.5 rounded-md" style="background:#FEF3C7; color:#B45309;">03 · PROMOTION</span>
+                  <i data-lucide="star" class="w-4 h-4" style="color:#D97706;"></i>
                 </div>
-                <div class="font-display font-bold text-base">งานส่งเสริมฯ (ผู้เข้าชม &amp; เกม)</div>
-                <div id="hub-edu1-val" class="font-display font-bold text-2xl mt-2" style="color: var(--ink);">4,850 คน</div>
-                <div id="hub-edu1-sub" class="text-xs mt-1" style="color: var(--ink-muted);">พึงพอใจ 4.86 · AquaQuest 128 คน</div>
-              </button>
-
-              <button type="button" class="hub-unit-card" data-jump-slide="5">
-                <div class="flex items-center justify-between mb-2">
-                  <span class="font-mono-sci text-[11px] font-semibold px-2 py-0.5 rounded-md" style="background:#FFEDD5; color:#C2410C;">03B · AQUAEDIA</span>
-                  <i data-lucide="megaphone" class="w-4 h-4" style="color:#EA580C;"></i>
-                </div>
-                <div class="font-display font-bold text-base">งานส่งเสริมฯ (ธุรการ &amp; สื่อ)</div>
-                <div id="hub-edu2-val" class="font-display font-bold text-2xl mt-2" style="color: var(--ink);">45 ฉบับ</div>
-                <div id="hub-edu2-sub" class="text-xs mt-1" style="color: var(--ink-muted);">Facebook 14 โพสต์ · Reach 28,400</div>
+                <div class="font-display font-bold text-base">งานส่งเสริมฯ (ความพึงพอใจ)</div>
+                <div id="hub-edu-val" class="font-display font-bold text-2xl mt-2" style="color: #0F766E;">4.86 / 5.00</div>
+                <div id="hub-edu-sub" class="text-xs mt-1" style="color: var(--ink-muted);">ความพึงพอใจระดับมากที่สุด</div>
               </button>
 
               <button type="button" class="hub-unit-card" data-jump-slide="6">
@@ -1310,8 +1308,18 @@
                   <i data-lucide="droplets" class="w-4 h-4" style="color:#4F46E5;"></i>
                 </div>
                 <div class="font-display font-bold text-base">งานคุณภาพน้ำ</div>
-                <div id="hub-water-val" class="font-display font-bold text-2xl mt-2" style="color: var(--ink);">98.1%</div>
-                <div id="hub-water-sub" class="text-xs mt-1" style="color: var(--ink-muted);">ตรวจวัด 12 รอบ · ครบ 4 จุดตรวจ</div>
+                <div id="hub-water-val" class="font-display font-bold text-2xl mt-2" style="color: var(--ink);">ตรวจวัด 9 รอบ</div>
+                <div id="hub-water-sub" class="text-xs mt-1" style="color: var(--ink-muted);">pH เฉลี่ย 8.15 · ความเค็ม 31.8 ppt</div>
+              </button>
+
+              <button type="button" class="hub-unit-card" data-jump-slide="7" style="border-style: dashed; background: #F8FAFC;">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-mono-sci text-[11px] font-semibold px-2 py-0.5 rounded-md" style="background:#E2E8F0; color:#475569;">05 · AQUAHEALTH</span>
+                  <i data-lucide="heart-pulse" class="w-4 h-4" style="color:#64748B;"></i>
+                </div>
+                <div class="font-display font-bold text-base">งานสุขภาพสัตว์น้ำ</div>
+                <div class="font-display font-bold text-xl mt-2" style="color: var(--ink-muted);">เว้นไว้ก่อน</div>
+                <div class="text-xs mt-1" style="color: var(--ink-muted);">รอเชื่อมต่อฐานข้อมูลในระยะถัดไป</div>
               </button>
 
               <button type="button" class="hub-unit-card" data-jump-slide="8">
@@ -1321,7 +1329,7 @@
                 </div>
                 <div class="font-display font-bold text-base">แจ้งซ่อมค้างดำเนินการ</div>
                 <div id="hub-repair-val" class="font-display font-bold text-2xl mt-2" style="color: var(--rose);">14 รายการ</div>
-                <div id="hub-repair-sub" class="text-xs mt-1" style="color: var(--ink-muted);">อาคารสถานที่ 8 · เทคนิค 6 · ค้าง ≥30 วัน: 3</div>
+                <div id="hub-repair-sub" class="text-xs mt-1" style="color: var(--ink-muted);">อาคารสถานที่ 8 · เทคนิค 6</div>
               </button>
             </div>
 
@@ -1333,10 +1341,10 @@
         </div>
       </section>
 
-      <!-- SLIDE 2: 1. งานจัดหาและจัดแสดง (AquaLog) -->
+      <!-- SLIDE 2: 1. งานจัดหาและจัดแสดง (AquaLog) — Full-Width Table + 4 Intake Cards + Mortality List (NO Chart) -->
       <section class="slide-slot" data-slide="2" aria-label="1. งานจัดหาและจัดแสดง">
         <div class="ppt-frame">
-          <div class="slide-inner p-9 flex flex-col gap-4">
+          <div class="slide-inner p-9 flex flex-col gap-3.5">
             <div class="flex items-end justify-between border-b pb-3" style="border-color: var(--slate-line);">
               <div>
                 <p class="font-mono-sci text-xs uppercase tracking-widest" style="color: var(--ocean);">03 · UNIT 01 · AQUALOG</p>
@@ -1345,6 +1353,7 @@
               <div class="flex items-center gap-2">
                 <span id="s2-tanks-pill" class="px-3 py-1 rounded-full text-xs font-mono-sci border" style="background: var(--surface); border-color: var(--slate-line); color: var(--ink-soft);">46 ตู้จัดแสดง</span>
                 <span id="s2-species-pill" class="px-3 py-1 rounded-full text-xs font-mono-sci border" style="background: #E0F2FE; border-color: #BAE6FD; color: #0369A1;">— ชนิด</span>
+                <span id="s2-lock-badge" class="px-3 py-1 rounded-full text-xs font-mono-sci bg-slate-100 text-slate-600">คำนวณสด</span>
               </div>
             </div>
 
@@ -1371,59 +1380,53 @@
               </div>
             </div>
 
+            <!-- Full-Width Monthly Summary Table -->
+            <div class="exec-table-wrap">
+              <table class="exec-table">
+                <thead>
+                  <tr>
+                    <th>ประเภทน้ำ</th>
+                    <th class="num">ชนิดคงเหลือ</th>
+                    <th class="num">ยอดยกมา</th>
+                    <th class="num">รับเข้าใหม่</th>
+                    <th class="num">ตาย (เก็บซาก)</th>
+                    <th class="num">ตาย (ไม่เก็บซาก)</th>
+                    <th class="num">จำหน่าย/โอนออก</th>
+                    <th class="num">คงเหลือปลายเดือน</th>
+                    <th class="num">มูลค่าซาก (บาท)</th>
+                  </tr>
+                </thead>
+                <tbody id="s2-summary-tbody"></tbody>
+              </table>
+            </div>
+
+            <!-- Bottom Row: 4-Category Intake Summary Cards + Expanded Mortality List -->
             <div class="grid grid-cols-12 gap-4 flex-1 min-h-0">
-              <div class="col-span-7 flex flex-col gap-3 min-h-0">
-                <div class="font-display font-semibold text-xs flex items-center justify-between" style="color: var(--ink-soft);">
-                  <span>ตารางสรุปยอดสัตว์น้ำประจำเดือน (แยกตามประเภทน้ำ)</span>
-                  <span id="s2-lock-badge" class="font-mono-sci text-[10px] px-2 py-0.5 rounded bg-slate-100 text-slate-600">คำนวณสด</span>
-                </div>
-                <div class="exec-table-wrap">
-                  <table class="exec-table">
-                    <thead>
-                      <tr>
-                        <th>ประเภทน้ำ</th>
-                        <th class="num">ชนิด</th>
-                        <th class="num">ยกมา</th>
-                        <th class="num">รับเข้า</th>
-                        <th class="num">ตาย(เก็บซาก)</th>
-                        <th class="num">ตาย(ไม่เก็บ)</th>
-                        <th class="num">จำหน่าย</th>
-                        <th class="num">คงเหลือ</th>
-                        <th class="num">มูลค่าซาก (฿)</th>
-                      </tr>
-                    </thead>
-                    <tbody id="s2-summary-tbody"></tbody>
-                  </table>
-                </div>
-                <div class="p-3.5 rounded-2xl border flex-1 min-h-0 flex flex-col" style="background: var(--surface); border-color: var(--slate-line);">
-                  <div class="font-display font-semibold text-xs mb-2" style="color: var(--ink-soft);">รายการสัตว์น้ำตายเด่น / มูลค่าซากในเดือนนี้</div>
-                  <div id="s2-mortality-list" class="scroll-panel space-y-1.5 flex-1 text-xs"></div>
-                </div>
+              <div class="col-span-4 p-4 rounded-2xl border flex flex-col justify-between" style="background: var(--surface); border-color: var(--slate-line);">
+                <div class="font-display font-bold text-sm" style="color: var(--ink);">แหล่งรับเข้าสัตว์น้ำ (4 หมวด)</div>
+                <div id="s2-intake-chips" class="grid grid-cols-2 gap-2.5 my-auto"></div>
               </div>
 
-              <div class="col-span-5 p-4 rounded-2xl border flex flex-col justify-between" style="background: var(--surface); border-color: var(--slate-line);">
-                <div>
-                  <div class="font-display font-bold text-sm">สัดส่วนรับเข้าสัตว์น้ำ 4 หมวดมาตรฐาน</div>
-                  <div class="text-xs mt-0.5" style="color: var(--ink-muted);">จัดซื้อ · รับบริจาค · จัดหาธรรมชาติ · เพาะเลี้ยง</div>
+              <div class="col-span-8 p-4 rounded-2xl border flex flex-col min-h-0" style="background: var(--surface); border-color: var(--slate-line);">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-display font-bold text-sm" style="color: var(--ink);">รายการสัตว์น้ำตายเด่นและมูลค่าซากประจำเดือน</span>
+                  <span class="text-xs font-mono-sci" style="color: var(--ink-muted);">เรียงตามลำดับล่าสุด</span>
                 </div>
-                <div class="relative flex-1 min-h-[210px] mt-2">
-                  <canvas id="chart-aqualog-intake"></canvas>
-                </div>
-                <div id="s2-intake-chips" class="grid grid-cols-2 gap-2 pt-2 border-t text-xs" style="border-color: var(--slate-line);"></div>
+                <div id="s2-mortality-list" class="scroll-panel space-y-1.5 flex-1 text-xs"></div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- SLIDE 3: 2. งานเพาะเลี้ยง (AquaBreed) -->
+      <!-- SLIDE 3: 2. งานเพาะเลี้ยง (AquaBreed) — Full-Width Table + Visual Plankton/LiveFeed Breakdown (NO Confusing Chart) -->
       <section class="slide-slot" data-slide="3" aria-label="2. งานเพาะเลี้ยง">
         <div class="ppt-frame">
-          <div class="slide-inner p-9 flex flex-col gap-4">
+          <div class="slide-inner p-9 flex flex-col gap-3.5">
             <div class="flex items-end justify-between border-b pb-3" style="border-color: var(--slate-line);">
               <div>
                 <p class="font-mono-sci text-xs uppercase tracking-widest" style="color: #0D9488;">04 · UNIT 02 · AQUABREED</p>
-                <h2 class="font-display font-bold text-2xl mt-0.5">2. งานเพาะเลี้ยง — สัตว์น้ำและแพลงก์ตอนประจำเดือน</h2>
+                <h2 class="font-display font-bold text-2xl mt-0.5">2. งานเพาะเลี้ยง — ผลผลิตสัตว์น้ำและแพลงก์ตอนประจำเดือน</h2>
               </div>
               <span class="px-3 py-1 rounded-full text-xs font-mono-sci border" style="background: #CCFBF1; border-color: #99F6E4; color: #0F766E;">คัดกรองรายการ REJECTED ออกแล้ว</span>
             </div>
@@ -1445,58 +1448,52 @@
                 <div id="s3-kpi-phyto-sub" class="kpi-mini-sub">Lab 0 ล. · ภาคสนาม 0 ล.</div>
               </div>
               <div class="kpi-mini-card">
-                <div class="kpi-mini-label">แพลงก์ตอนสัตว์ / อาร์ทีเมีย &amp; ยอดตาย</div>
+                <div class="kpi-mini-label">แพลงก์ตอนสัตว์ / อาร์ทีเมีย</div>
                 <div id="s3-kpi-zoo" class="kpi-mini-val" style="color: #D97706;">0 ล. / 0 ก.</div>
                 <div id="s3-kpi-dead" class="kpi-mini-sub">ยอดตาย 0 ตัว (เก็บซาก 0)</div>
               </div>
             </div>
 
-            <div class="grid grid-cols-12 gap-4 flex-1 min-h-0">
-              <div class="col-span-7 flex flex-col gap-3 min-h-0">
-                <div class="font-display font-semibold text-xs" style="color: var(--ink-soft);">ตารางสรุปยอดสัตว์น้ำงานเพาะเลี้ยงประจำเดือน</div>
-                <div class="exec-table-wrap">
-                  <table class="exec-table">
-                    <thead>
-                      <tr>
-                        <th>ประเภทน้ำ</th>
-                        <th class="num">พ่อแม่พันธุ์</th>
-                        <th class="num">ลูกพันธุ์</th>
-                        <th class="num">ผลผลิตเดือนนี้</th>
-                        <th class="num">ส่งจัดแสดง</th>
-                        <th class="num">ตาย (เก็บซาก)</th>
-                        <th class="num">คงเหลือรวม</th>
-                      </tr>
-                    </thead>
-                    <tbody id="s3-summary-tbody"></tbody>
-                  </table>
-                </div>
+            <!-- Full-Width Aquaculture Summary Table -->
+            <div class="exec-table-wrap">
+              <table class="exec-table">
+                <thead>
+                  <tr>
+                    <th>ประเภทน้ำ</th>
+                    <th class="num">พ่อแม่พันธุ์คงเหลือ</th>
+                    <th class="num">ลูกพันธุ์คงเหลือ</th>
+                    <th class="num">ผลผลิตลูกปลาเดือนนี้</th>
+                    <th class="num">ส่งมอบจัดแสดง</th>
+                    <th class="num">ยอดตาย (เก็บซาก)</th>
+                    <th class="num">คงเหลือรวมทั้งหมด</th>
+                  </tr>
+                </thead>
+                <tbody id="s3-summary-tbody"></tbody>
+              </table>
+            </div>
 
-                <div class="grid grid-cols-2 gap-3 flex-1">
-                  <div class="p-3.5 rounded-2xl border flex flex-col justify-between" style="background: #F0FDF4; border-color: #BBF7D0;">
-                    <div class="flex items-center justify-between">
-                      <span class="font-display font-bold text-xs" style="color: #166534;">แพลงก์ตอนพืช (Phytoplankton)</span>
-                      <i data-lucide="leaf" class="w-4 h-4" style="color: #16A34A;"></i>
-                    </div>
-                    <div id="s3-phyto-detail" class="space-y-1 text-xs mt-2" style="color: #14532D;"></div>
+            <!-- Bottom Row: Big Visual Plankton & Live Feed Production Cards -->
+            <div class="grid grid-cols-12 gap-4 flex-1 min-h-0">
+              <div class="col-span-6 p-4 rounded-2xl border flex flex-col justify-between" style="background: #F0FDF4; border-color: #BBF7D0;">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <div class="font-display font-bold text-base" style="color: #166534;">ผลผลิตแพลงก์ตอนพืช (Phytoplankton)</div>
+                    <div class="text-xs" style="color: #15803D;">สัดส่วนการผลิตในห้องปฏิบัติการ (Lab) เทียบกับภาคสนาม / บ่อขยาย</div>
                   </div>
-                  <div class="p-3.5 rounded-2xl border flex flex-col justify-between" style="background: #FFFBEB; border-color: #FDE68A;">
-                    <div class="flex items-center justify-between">
-                      <span class="font-display font-bold text-xs" style="color: #92400E;">แพลงก์ตอนสัตว์ &amp; อาหารมีชีวิต</span>
-                      <i data-lucide="sparkles" class="w-4 h-4" style="color: #D97706;"></i>
-                    </div>
-                    <div id="s3-zoo-detail" class="space-y-1 text-xs mt-2" style="color: #78350F;"></div>
-                  </div>
+                  <i data-lucide="leaf" class="w-5 h-5" style="color: #16A34A;"></i>
                 </div>
+                <div id="s3-phyto-visual" class="space-y-2.5 my-auto"></div>
               </div>
 
-              <div class="col-span-5 p-4 rounded-2xl border flex flex-col justify-between" style="background: var(--surface); border-color: var(--slate-line);">
-                <div>
-                  <div class="font-display font-bold text-sm">ภาพรวมสต็อกและผลผลิตงานเพาะเลี้ยง</div>
-                  <div class="text-xs mt-0.5" style="color: var(--ink-muted);">เปรียบเทียบพ่อแม่พันธุ์ · ลูกพันธุ์ · ผลผลิต · ส่งจัดแสดง · ยอดตาย</div>
+              <div class="col-span-6 p-4 rounded-2xl border flex flex-col justify-between" style="background: #FFFBEB; border-color: #FDE68A;">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <div class="font-display font-bold text-base" style="color: #92400E;">แพลงก์ตอนสัตว์ &amp; อาหารมีชีวิต (Zooplankton &amp; Live Feed)</div>
+                    <div class="text-xs" style="color: #B45309;">ผลผลิตอาหารมีชีวิตสำหรับอนุบาลลูกสัตว์น้ำประจำเดือน</div>
+                  </div>
+                  <i data-lucide="sparkles" class="w-5 h-5" style="color: #D97706;"></i>
                 </div>
-                <div class="relative flex-1 min-h-[230px] mt-2">
-                  <canvas id="chart-aquabreed"></canvas>
-                </div>
+                <div id="s3-zoo-visual" class="grid grid-cols-3 gap-2.5 my-auto"></div>
               </div>
             </div>
           </div>
@@ -1516,7 +1513,6 @@
             </div>
 
             <div class="grid grid-cols-12 gap-4 flex-1 min-h-0">
-              <!-- Col 1: ผู้เข้าชมขอวิทยากร & สัดส่วน (ไม่มีจังหวัด/หน่วยงาน) -->
               <div class="col-span-4 p-4 rounded-2xl border flex flex-col justify-between" style="background: var(--surface); border-color: var(--slate-line);">
                 <div>
                   <div class="flex items-center justify-between">
@@ -1532,7 +1528,6 @@
                 <div id="s4-ratio-list" class="space-y-1.5 text-xs border-t pt-2.5" style="border-color: var(--slate-line);"></div>
               </div>
 
-              <!-- Col 2: ความพึงพอใจจากรายงานประจำเดือน (AquaEdia) -->
               <div class="col-span-4 p-4 rounded-2xl border flex flex-col gap-3 min-h-0" style="background: var(--surface); border-color: var(--slate-line);">
                 <div class="flex items-start justify-between">
                   <div>
@@ -1552,7 +1547,6 @@
                 <div id="s4-sat-feedbacks" class="scroll-panel space-y-2 flex-1"></div>
               </div>
 
-              <!-- Col 3: รายงานผล AquaQuest -->
               <div class="col-span-4 p-4 rounded-2xl border flex flex-col gap-3 min-h-0" style="background: var(--surface); border-color: var(--slate-line);">
                 <div class="flex items-start justify-between">
                   <div>
@@ -1594,7 +1588,6 @@
             </div>
 
             <div class="grid grid-cols-12 gap-4 flex-1 min-h-0">
-              <!-- งานธุรการ -->
               <div class="col-span-5 p-5 rounded-2xl border flex flex-col justify-between" style="background: var(--surface); border-color: var(--slate-line);">
                 <div>
                   <div class="flex items-center justify-between">
@@ -1633,7 +1626,6 @@
                 </div>
               </div>
 
-              <!-- ยอดจาก Facebook -->
               <div class="col-span-7 p-5 rounded-2xl border flex flex-col justify-between" style="background: var(--surface); border-color: var(--slate-line);">
                 <div class="flex items-center justify-between">
                   <div>
@@ -1664,7 +1656,6 @@
               </div>
             </div>
 
-            <!-- การพัฒนางาน (Auto-Hide when empty/disabled) -->
             <div id="s5-dev-section" class="p-4 rounded-2xl border" style="background: #F0FDF4; border-color: #BBF7D0;">
               <div class="flex items-center justify-between mb-2">
                 <div class="flex items-center gap-2">
@@ -1679,49 +1670,49 @@
         </div>
       </section>
 
-      <!-- SLIDE 6: 4. งานคุณภาพน้ำ (AquaLab) — แสดงค่าที่วัดได้จริงในเดือนนั้นๆ -->
+      <!-- SLIDE 6: 4. งานคุณภาพน้ำ (AquaLab) — 2 Side-by-Side Line Charts (pH & Salinity) — NO TABLE -->
       <section class="slide-slot" data-slide="6" aria-label="4. งานคุณภาพน้ำ">
         <div class="ppt-frame">
           <div class="slide-inner p-9 flex flex-col gap-3.5">
             <div class="flex items-end justify-between border-b pb-3" style="border-color: var(--slate-line);">
               <div>
                 <p class="font-mono-sci text-xs uppercase tracking-widest" style="color: #4F46E5;">07 · UNIT 04 · AQUALAB</p>
-                <h2 class="font-display font-bold text-2xl mt-0.5">4. งานคุณภาพน้ำ — ค่าที่ตรวจวัดได้ประจำเดือน</h2>
+                <h2 class="font-display font-bold text-2xl mt-0.5">4. งานคุณภาพน้ำ — กราฟแนวโน้มค่าที่วัดได้ประจำเดือน</h2>
               </div>
               <div class="flex items-center gap-2">
-                <span class="px-3 py-1 rounded-full text-xs font-mono-sci border" style="background: var(--surface); border-color: var(--slate-line); color: var(--ink-soft);">เกณฑ์: pH 7.5–8.9 · ความเค็ม 29–35 ppt</span>
-                <span id="s6-pass-pill" class="px-3 py-1 rounded-full text-xs font-mono-sci font-bold" style="background: #DCFCE7; color: #166534;">ผ่านเกณฑ์ 98.1%</span>
+                <span class="px-3 py-1 rounded-full text-xs font-mono-sci border" style="background: var(--surface); border-color: var(--slate-line); color: var(--ink-soft);">เกณฑ์มาตรฐาน: pH 7.5–8.9 · ความเค็ม 29–35 ppt</span>
+                <span id="s6-rounds-pill" class="px-3 py-1 rounded-full text-xs font-mono-sci font-bold" style="background: #E0E7FF; color: #3730A3;">ตรวจวัด 0 รอบ</span>
               </div>
             </div>
 
-            <!-- 4 Sampling Points Avg Strip -->
+            <!-- 4 Sampling Points Avg Strip (No weird %) -->
             <div id="s6-points-strip" class="grid grid-cols-4 gap-3"></div>
 
-            <!-- Full Monthly Measured Values Table -->
-            <div class="flex flex-col gap-2 flex-1 min-h-0">
-              <div class="flex items-center justify-between text-xs" style="color: var(--ink-soft);">
-                <span class="font-display font-semibold">ตารางค่าที่วัดได้จริงรายรอบในเดือนนี้ (pH / ความเค็ม ppt)</span>
-                <span id="s6-rounds-count" class="font-mono-sci">0 รอบตรวจ</span>
+            <!-- Two Clean Side-by-Side Line Charts -->
+            <div class="grid grid-cols-12 gap-4 flex-1 min-h-0">
+              <div class="col-span-6 p-4 rounded-2xl border flex flex-col" style="background: var(--surface); border-color: var(--slate-line);">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-display font-bold text-sm" style="color: var(--ocean);">ค่าความเป็นกรด-ด่าง (pH) รายรอบ</span>
+                  <span class="font-mono-sci text-[11px]" style="color: var(--ink-muted);">เกณฑ์ 7.5 – 8.9</span>
+                </div>
+                <div class="relative flex-1 min-h-0">
+                  <canvas id="chart-water-ph"></canvas>
+                </div>
               </div>
-              <div class="exec-table-wrap flex-1">
-                <table class="exec-table">
-                  <thead>
-                    <tr>
-                      <th>วันที่ตรวจ</th>
-                      <th>ประเภท</th>
-                      <th class="num">น้ำดาดฟ้า (pH / ppt)</th>
-                      <th class="num">น้ำดิบ 1 (pH / ppt)</th>
-                      <th class="num">น้ำดิบ 2 (pH / ppt)</th>
-                      <th class="num">น้ำชายฝั่ง (pH / ppt)</th>
-                      <th>หมายเหตุ</th>
-                    </tr>
-                  </thead>
-                  <tbody id="s6-rounds-tbody"></tbody>
-                </table>
+
+              <div class="col-span-6 p-4 rounded-2xl border flex flex-col" style="background: var(--surface); border-color: var(--slate-line);">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-display font-bold text-sm" style="color: #0D9488;">ค่าความเค็ม (Salinity · ppt) รายรอบ</span>
+                  <span class="font-mono-sci text-[11px]" style="color: var(--ink-muted);">เกณฑ์ 29 – 35 ppt</span>
+                </div>
+                <div class="relative flex-1 min-h-0">
+                  <canvas id="chart-water-sal"></canvas>
+                </div>
               </div>
-              <div id="s6-notes-bar" class="text-xs px-3.5 py-2 rounded-xl border truncate" style="background: #F8FAFC; border-color: var(--slate-line); color: var(--ink-soft);">
-                หมายเหตุ: —
-              </div>
+            </div>
+
+            <div id="s6-notes-bar" class="text-xs px-3.5 py-2 rounded-xl border truncate" style="background: #F8FAFC; border-color: var(--slate-line); color: var(--ink-soft);">
+              หมายเหตุ: —
             </div>
           </div>
         </div>
@@ -1771,16 +1762,16 @@
         </div>
       </section>
 
-      <!-- SLIDE 8: รายการแจ้งซ่อมที่ยังไม่ได้ดำเนินการ (AquaService) -->
+      <!-- SLIDE 8: รายการแจ้งซ่อมที่ยังไม่ได้ดำเนินการ (AquaService) — 2-Column Clean Card Board (NO TABLE) -->
       <section class="slide-slot" data-slide="8" aria-label="รายการแจ้งซ่อมที่ยังไม่ได้ดำเนินการ">
         <div class="ppt-frame">
-          <div class="slide-inner p-9 flex flex-col gap-4">
+          <div class="slide-inner p-9 flex flex-col gap-3.5">
             <div class="flex items-end justify-between border-b pb-3" style="border-color: var(--slate-line);">
               <div>
                 <p class="font-mono-sci text-xs uppercase tracking-widest" style="color: #E11D48;">09 · MAINTENANCE · AQUASERVICE</p>
                 <h2 class="font-display font-bold text-2xl mt-0.5">รายการแจ้งซ่อมที่ยังไม่ได้ดำเนินการ</h2>
               </div>
-              <span class="px-3 py-1 rounded-full text-xs font-mono-sci border" style="background: #FFF1F2; border-color: #FECDD3; color: #BE123C;">ดึงข้อมูลสดจากทะเบียนแจ้งซ่อม (อาคารสถานที่ + งานเทคนิค)</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono-sci border" style="background: #FFF1F2; border-color: #FECDD3; color: #BE123C;">แยกตามหมวดงาน (อาคารสถานที่ / งานเทคนิค)</span>
             </div>
 
             <div class="kpi-mini-grid">
@@ -1802,25 +1793,32 @@
               <div class="kpi-mini-card">
                 <div class="kpi-mini-label">ค้างนาน ≥ 30 วัน (เร่งด่วน)</div>
                 <div id="s8-kpi-overdue" class="kpi-mini-val" style="color: #B91C1C;">0 รายการ</div>
-                <div class="kpi-mini-sub">เรียงลำดับจากค้างนานที่สุด</div>
+                <div class="kpi-mini-sub">แถบสีแดงด้านซ้ายการ์ด</div>
               </div>
             </div>
 
-            <div class="flex flex-col gap-2 flex-1 min-h-0">
-              <div class="exec-table-wrap flex-1">
-                <table class="exec-table">
-                  <thead>
-                    <tr>
-                      <th>วันที่แจ้ง</th>
-                      <th>หมวดงาน</th>
-                      <th>อาคาร / สถานที่</th>
-                      <th>รายการแจ้งซ่อม</th>
-                      <th>สถานะ</th>
-                      <th class="num">ค้างมาแล้ว</th>
-                    </tr>
-                  </thead>
-                  <tbody id="s8-repairs-tbody"></tbody>
-                </table>
+            <!-- 2-Column Clean Card Board (No Table!) -->
+            <div class="grid grid-cols-12 gap-4 flex-1 min-h-0">
+              <div class="col-span-6 p-3.5 rounded-2xl border flex flex-col min-h-0" style="background: #F8FAFC; border-color: var(--slate-line);">
+                <div class="flex items-center justify-between mb-2.5">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full" style="background: var(--ocean);"></span>
+                    <span class="font-display font-bold text-sm" style="color: var(--ink);">งานอาคารสถานที่</span>
+                  </div>
+                  <span id="s8-col-bldg-badge" class="font-mono-sci text-xs px-2 py-0.5 rounded-full bg-sky-50 text-sky-700">0 รายการ</span>
+                </div>
+                <div id="s8-bldg-cards" class="scroll-panel space-y-2 flex-1"></div>
+              </div>
+
+              <div class="col-span-6 p-3.5 rounded-2xl border flex flex-col min-h-0" style="background: #F8FAFC; border-color: var(--slate-line);">
+                <div class="flex items-center justify-between mb-2.5">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full" style="background: #7C3AED;"></span>
+                    <span class="font-display font-bold text-sm" style="color: var(--ink);">งานเทคนิค</span>
+                  </div>
+                  <span id="s8-col-tech-badge" class="font-mono-sci text-xs px-2 py-0.5 rounded-full" style="background:#EDE9FE; color:#6D28D9;">0 รายการ</span>
+                </div>
+                <div id="s8-tech-cards" class="scroll-panel space-y-2 flex-1"></div>
               </div>
             </div>
           </div>
@@ -1986,9 +1984,9 @@
         briefPoints: [
           `งานจัดหาและจัดแสดง (AquaLog): คงเหลือปลายเดือน ${totClose.toLocaleString()} ตัว รับเข้า 186 ตัว ตาย 41 ตัว (มูลค่าซาก 18,450 บาท)`,
           `งานเพาะเลี้ยง (AquaBreed): พ่อแม่พันธุ์ 312 ตัว ลูกพันธุ์ 1,840 ตัว ผลผลิตลูกปลา 420 ตัว แพลงก์ตอนพืช 1,420 ลิตร โรติเฟอร์ 360 ลิตร อาร์ทีเมีย 4,850 กรัม`,
-          `งานส่งเสริมฯ: ผู้เข้าชมขอวิทยากร ${visitors.toLocaleString()} คน (68 คณะ) ความพึงพอใจ 4.86/5.00 | AquaQuest 128 คน (★ 4.75) | หนังสือรับ-ส่ง 45 ฉบับ | Facebook 14 โพสต์`,
-          `งานคุณภาพน้ำ (AquaLab): ตรวจวัด 12 รอบ ครบ 4 จุด ผ่านเกณฑ์ 98.1%`,
-          `รายการแจ้งซ่อมค้างดำเนินการ (AquaService): 6 รายการ (อาคารสถานที่ 3 · งานเทคนิค 3 · ค้างนาน ≥ 30 วัน 2 รายการ)`
+          `งานส่งเสริมฯ: ผู้เข้าชมขอวิทยากร ${visitors.toLocaleString()} คน (68 คณะ) ความพึงพอใจ 4.86/5.00 | AquaQuest 128 คน (★ 4.75)`,
+          `งานคุณภาพน้ำ (AquaLab): ตรวจวัด 6 รอบ ครบ 4 จุดหลัก (pH เฉลี่ย 8.13 · ความเค็มเฉลี่ย 31.8 ppt)`,
+          `รายการแจ้งซ่อมค้างดำเนินการ (AquaService): 4 รายการ (อาคารสถานที่ 2 · งานเทคนิค 2)`
         ],
         acquisition: {
           headline: `${totClose.toLocaleString()} ตัว`,
@@ -2021,8 +2019,7 @@
             { date: '18 ธ.ค. 69', species: 'ปลาผีเสื้อกระจิบปากยาว', tank: 'ตู้ปะการัง 04', qty: 2, disposal: 'เก็บซาก', lossBaht: 3200, symptom: 'ไม่กินอาหาร' },
             { date: '12 ธ.ค. 69', species: 'ปลานกขุนทองเหลือง', tank: 'ตู้ทะเล 11', qty: 1, disposal: 'เก็บซาก', lossBaht: 2400, symptom: 'อ่อนแรง' },
             { date: '05 ธ.ค. 69', species: 'ปลาหมอสี', tank: 'ตู้น้ำจืด 07', qty: 3, disposal: 'ไม่เก็บซาก', lossBaht: 900, symptom: 'กัดกันในตู้' }
-          ],
-          highlights: ['รับเข้า 186 ตัว · ตาย 41 ตัว (เก็บซาก 24 · ไม่เก็บซาก 17)']
+          ]
         },
         aquaculture: {
           headline: '2,152 ตัว',
@@ -2085,25 +2082,13 @@
             avgRating: 4.75,
             comments: [
               { name: 'ด.ช.ต้นกล้า', score: 700, rating: 5, text: 'เกมสนุกมากครับ ทำให้เดินดูตู้ปลาครบทุกโซนเลย', date: '18 ธ.ค. 69' },
-              { name: 'น้องพลอย', score: 650, rating: 5, text: 'ภาพน่ารัก เล่นกับเพื่อนสนุกมากค่ะ', date: '14 ธ.ค. 69' },
-              { name: 'คุณแม่นก', score: 580, rating: 4, text: 'ลูกชอบมาก ได้ความรู้เรื่องปลาทะเลเพิ่มขึ้นเยอะ', date: '10 ธ.ค. 69' }
+              { name: 'น้องพลอย', score: 650, rating: 5, text: 'ภาพน่ารัก เล่นกับเพื่อนสนุกมากค่ะ', date: '14 ธ.ค. 69' }
             ]
           },
           adminSummaryText: 'รับ 32 (ใน 18 / นอก 14) · ส่ง 13 · รวม 45 ฉบับ',
-          admin: {
-            inInternal: 18,
-            inExternal: 14,
-            inTotal: 32,
-            outgoing: 13,
-            total: 45
-          },
+          admin: { inInternal: 18, inExternal: 14, inTotal: 32, outgoing: 13, total: 45 },
           fbSummaryText: '14 โพสต์ · Views 42,500 · Reach 28,400 · Interactions 3,120',
-          fb: {
-            posts: 14,
-            views: 42500,
-            reach: 28400,
-            interactions: 3120
-          },
+          fb: { posts: 14, views: 42500, reach: 28400, interactions: 3120 },
           dev: {
             enabled: true,
             hasDev: true,
@@ -2116,41 +2101,40 @@
           }
         },
         water: {
-          headline: '98.1%',
-          roundCount: '6 รอบตรวจ (ตัวอย่าง)',
+          roundCount: 'ตรวจวัด 6 รอบ',
+          avgSummaryText: 'pH เฉลี่ย 8.13 · ความเค็ม 31.8 ppt',
           totalRounds: 6,
           totalChecks: 24,
-          passRate: 98.1,
           points: [
-            { name: 'น้ำดาดฟ้า', avgPh: 8.15, avgSalinity: 32.0, samples: 6, abnormalCount: 0, passRate: 100 },
-            { name: 'น้ำดิบ 1', avgPh: 8.12, avgSalinity: 31.8, samples: 6, abnormalCount: 0, passRate: 100 },
-            { name: 'น้ำดิบ 2', avgPh: 8.16, avgSalinity: 32.1, samples: 6, abnormalCount: 0, passRate: 100 },
-            { name: 'น้ำชายฝั่ง', avgPh: 8.08, avgSalinity: 31.2, samples: 6, abnormalCount: 1, passRate: 83.3 }
+            { name: 'น้ำดาดฟ้า', avgPh: 8.15, avgSalinity: 32.0, samples: 6, abnormalCount: 0 },
+            { name: 'น้ำดิบ 1', avgPh: 8.12, avgSalinity: 31.8, samples: 6, abnormalCount: 0 },
+            { name: 'น้ำดิบ 2', avgPh: 8.16, avgSalinity: 32.1, samples: 6, abnormalCount: 0 },
+            { name: 'น้ำชายฝั่ง', avgPh: 8.08, avgSalinity: 31.2, samples: 6, abnormalCount: 1 }
           ],
           rounds: [
-            { date: '20 ธ.ค. 69', checkType: 'REGULAR', points: { 'น้ำดาดฟ้า': { ph: 8.16, sal: 32.0, phOk: true, salOk: true }, 'น้ำดิบ 1': { ph: 8.12, sal: 32.0, phOk: true, salOk: true }, 'น้ำดิบ 2': { ph: 8.15, sal: 32.1, phOk: true, salOk: true }, 'น้ำชายฝั่ง': { ph: 8.09, sal: 31.5, phOk: true, salOk: true } }, note: '' },
-            { date: '16 ธ.ค. 69', checkType: 'REGULAR', points: { 'น้ำดาดฟ้า': { ph: 8.14, sal: 32.0, phOk: true, salOk: true }, 'น้ำดิบ 1': { ph: 8.10, sal: 31.8, phOk: true, salOk: true }, 'น้ำดิบ 2': { ph: 8.18, sal: 32.2, phOk: true, salOk: true }, 'น้ำชายฝั่ง': { ph: 8.04, sal: 28.5, phOk: true, salOk: false } }, note: 'ฝนตกช่วงเช้า ความเค็มชายฝั่งลดลง' },
-            { date: '12 ธ.ค. 69', checkType: 'REGULAR', points: { 'น้ำดาดฟ้า': { ph: 8.15, sal: 32.1, phOk: true, salOk: true }, 'น้ำดิบ 1': { ph: 8.13, sal: 31.9, phOk: true, salOk: true }, 'น้ำดิบ 2': { ph: 8.16, sal: 32.0, phOk: true, salOk: true }, 'น้ำชายฝั่ง': { ph: 8.11, sal: 31.8, phOk: true, salOk: true } }, note: '' }
+            { date: '04 ธ.ค.', checkType: 'REGULAR', points: { 'น้ำดาดฟ้า': { ph: 8.14, sal: 32.1 }, 'น้ำดิบ 1': { ph: 8.11, sal: 31.9 }, 'น้ำดิบ 2': { ph: 8.16, sal: 32.0 }, 'น้ำชายฝั่ง': { ph: 8.10, sal: 31.8 } }, note: '' },
+            { date: '12 ธ.ค.', checkType: 'REGULAR', points: { 'น้ำดาดฟ้า': { ph: 8.15, sal: 32.1 }, 'น้ำดิบ 1': { ph: 8.13, sal: 31.9 }, 'น้ำดิบ 2': { ph: 8.16, sal: 32.0 }, 'น้ำชายฝั่ง': { ph: 8.11, sal: 31.8 } }, note: '' },
+            { date: '16 ธ.ค.', checkType: 'REGULAR', points: { 'น้ำดาดฟ้า': { ph: 8.14, sal: 32.0 }, 'น้ำดิบ 1': { ph: 8.10, sal: 31.8 }, 'น้ำดิบ 2': { ph: 8.18, sal: 32.2 }, 'น้ำชายฝั่ง': { ph: 8.04, sal: 28.5 } }, note: 'ฝนตกช่วงเช้า ความเค็มชายฝั่งลดลง' },
+            { date: '20 ธ.ค.', checkType: 'REGULAR', points: { 'น้ำดาดฟ้า': { ph: 8.16, sal: 32.0 }, 'น้ำดิบ 1': { ph: 8.12, sal: 32.0 }, 'น้ำดิบ 2': { ph: 8.15, sal: 32.1 }, 'น้ำชายฝั่ง': { ph: 8.09, sal: 31.5 } }, note: '' }
           ],
           monthlyNotes: [
             { date: '16 ธ.ค. 69', text: 'น้ำชายฝั่งมีฝนตกช่วงเช้า ความเค็มลดลงเล็กน้อยแต่ปรับสมดุลเรียบร้อยแล้ว' }
-          ],
-          highlights: ['ตรวจวัดครบ 4 จุดหลัก (pH 8.08–8.16, ความเค็ม 31.2–32.1 ppt)']
+          ]
         },
         repairs: {
-          headline: '6 รายการ',
-          totalPending: 6,
-          buildingPending: 3,
-          techPending: 3,
+          headline: '4 รายการ',
+          totalPending: 4,
+          buildingPending: 2,
+          techPending: 2,
           overdueCount: 2,
-          notStartedCount: 4,
-          inProgressCount: 2,
+          notStartedCount: 3,
+          inProgressCount: 1,
           awaitingVerifyCount: 0,
           items: [
-            { reportedDate: '08 ต.ค. 69', category: 'งานอาคารสถานที่', building: 'อาคารพิพิธภัณฑ์', location: 'โถงทางเข้า', detail: 'ซ่อมกระเบื้องพื้นชำรุดบริเวณประตูทางเข้าหลัก', status: 'รอดำเนินการ', daysPending: 73, isOverdue: true },
-            { reportedDate: '15 พ.ย. 69', category: 'งานเทคนิค', building: 'อาคารพิพิธภัณฑ์', location: 'ตู้ปลาทะเล 12', detail: 'ไฟส่องสว่าง LED ด้านบนตู้กระพริบ เปลี่ยนบัลลาสต์', status: 'กำลังดำเนินการ', daysPending: 35, isOverdue: true },
-            { reportedDate: '04 ธ.ค. 69', category: 'งานเทคนิค', building: 'โรงกรองน้ำ', location: 'ปั๊มน้ำดิบตัวที่ 2', detail: 'ตรวจสอบเสียงดังผิดปกติที่ลูกปืนมอเตอร์', status: 'รอดำเนินการ', daysPending: 16, isOverdue: false },
-            { reportedDate: '11 ธ.ค. 69', category: 'งานอาคารสถานที่', building: 'อาคารเพาะเลี้ยง', location: 'ห้องน้ำด้านข้าง', detail: 'เปลี่ยนกลอนประตูและก๊อกน้ำรั่วซึม', status: 'รอดำเนินการ', daysPending: 9, isOverdue: false }
+            { reportedDate: '08 ต.ค. 69', category: 'งานอาคารสถานที่', categoryKey: 'building', building: 'อาคารพิพิธภัณฑ์', location: 'โถงทางเข้า', detail: 'ซ่อมกระเบื้องพื้นชำรุดบริเวณประตูทางเข้าหลัก', status: 'รอดำเนินการ', daysPending: 73, isOverdue: true },
+            { reportedDate: '15 พ.ย. 69', category: 'งานเทคนิค', categoryKey: 'tech', building: 'อาคารพิพิธภัณฑ์', location: 'ตู้ปลาทะเล 12', detail: 'ไฟส่องสว่าง LED ด้านบนตู้กระพริบ เปลี่ยนบัลลาสต์', status: 'กำลังดำเนินการ', daysPending: 35, isOverdue: true },
+            { reportedDate: '04 ธ.ค. 69', category: 'งานเทคนิค', categoryKey: 'tech', building: 'โรงกรองน้ำ', location: 'ปั๊มน้ำดิบตัวที่ 2', detail: 'ตรวจสอบเสียงดังผิดปกติที่ลูกปืนมอเตอร์', status: 'รอดำเนินการ', daysPending: 16, isOverdue: false },
+            { reportedDate: '11 ธ.ค. 69', category: 'งานอาคารสถานที่', categoryKey: 'building', building: 'อาคารเพาะเลี้ยง', location: 'ห้องน้ำด้านข้าง', detail: 'เปลี่ยนกลอนประตูและก๊อกน้ำรั่วซึม', status: 'รอดำเนินการ', daysPending: 9, isOverdue: false }
           ]
         }
       };
@@ -2261,15 +2245,15 @@
             if (Math.abs(rel) > 1.25) return;
 
             if (idx === 0) {
-              // 3-Plane Photographic 2.5D Parallax Cover driven by BOTH scroll & pointer
+              // Gentle bounded 2.5D Parallax Cover (never clips or leaves edge gaps)
               document.getElementById('hero-z-scene').style.transform =
-                `translate3d(${px * -10}px, ${py * -7 + rel * 45}px, 0) scale(${1.02 + Math.abs(rel) * 0.06})`;
+                `translate3d(${px * -5}px, ${py * -4}px, 0) scale(1.02)`;
               document.getElementById('hero-z-title').style.transform =
-                `translate3d(${px * -4}px, ${py * -3 - rel * 95}px, 0)`;
+                `translate3d(${px * -2}px, ${py * -2 - rel * 36}px, 0)`;
               document.getElementById('hero-z-mid').style.transform =
-                `translate3d(${px * 18 - rel * 70}px, ${py * 11 - rel * 55}px, 0) scale(${1 + Math.abs(rel) * 0.08})`;
+                `translate3d(${px * 8}px, ${py * 5}px, 0) scale(1.02)`;
               document.getElementById('hero-z-near').style.transform =
-                `translate3d(${px * 30}px, ${py * 18 + rel * 75}px, 0) scale(${1 + Math.abs(rel) * 0.14})`;
+                `translate3d(${px * 12}px, ${py * 8}px, 0) scale(1.02)`;
             } else {
               // Per-Slide Multi-Depth 2.5D Parallax driven by BOTH scroll & pointer!
               slot.querySelectorAll('.px-far').forEach(el => {
@@ -2301,6 +2285,22 @@
       return (Number(n) || 0).toLocaleString('th-TH');
     }
 
+    function computeWaterAvgSummary(points) {
+      const phs = (points || []).map(p => p.avgPh).filter(v => v !== null && v !== undefined && !isNaN(v));
+      const sals = (points || []).map(p => p.avgSalinity).filter(v => v !== null && v !== undefined && !isNaN(v));
+      const avgPh = phs.length ? (phs.reduce((a, b) => a + Number(b), 0) / phs.length).toFixed(2) : '—';
+      const avgSal = sals.length ? (sals.reduce((a, b) => a + Number(b), 0) / sals.length).toFixed(1) : '—';
+      return `pH เฉลี่ย ${avgPh} · ความเค็ม ${avgSal} ppt`;
+    }
+
+    function sanitizeDaysPending(days) {
+      if (days === null || days === undefined || isNaN(Number(days))) return null;
+      const n = Number(days);
+      // Guard against legacy 1969 Google Sheets date misparse (20,800+ days)
+      if (n < 0 || n > 1000) return null;
+      return Math.floor(n);
+    }
+
     function renderAll() {
       const d = SNAPSHOTS[state.month];
       if (!d) return;
@@ -2309,25 +2309,30 @@
       const coverBadge = document.getElementById('cover-month-badge');
       if (coverBadge) coverBadge.textContent = `AQUAHUB AUTO-SYNC · ${d.monthName}`;
 
-      // Slide 1: Hub
+      // Slide 1: Hub (Clean 3x2: 5 Units + Pending Repairs; Water shows rounds+avg, Edu shows satisfaction ONLY)
       document.getElementById('s1-intro').textContent = d.summaryIntro;
-      document.getElementById('s1-kpi').textContent = d.overallKpi;
+      document.getElementById('s1-period-badge').textContent = d.monthName;
       document.getElementById('s1-sync-stamp').textContent = `อัปเดตล่าสุด: ${d.syncedAt}`;
 
       document.getElementById('hub-acq-val').textContent = d.acquisition.headline;
       document.getElementById('hub-acq-sub').textContent = `ตาย ${fmtNum(d.acquisition.mortalityTotal)} ตัว · มูลค่าซาก ${fmtNum(d.acquisition.carcassValueBaht)} ฿`;
+
       document.getElementById('hub-breed-val').textContent = d.aquaculture.headline;
       document.getElementById('hub-breed-sub').textContent = `พ่อแม่พันธุ์ ${fmtNum(d.aquaculture.broodstock)} · แพลงก์ตอนพืช ${fmtNum(d.aquaculture.plankton.phytoTotalLiters)} ล.`;
-      document.getElementById('hub-edu1-val').textContent = d.education.headline;
-      document.getElementById('hub-edu1-sub').textContent = `พึงพอใจ ${d.education.satScoreText} · AquaQuest ${fmtNum(d.education.quest.totalPlayers)} คน`;
-      document.getElementById('hub-edu2-val').textContent = `${fmtNum(d.education.admin.total)} ฉบับ`;
-      document.getElementById('hub-edu2-sub').textContent = `Facebook ${fmtNum(d.education.fb.posts)} โพสต์ · Reach ${fmtNum(d.education.fb.reach)}`;
-      document.getElementById('hub-water-val').textContent = d.water.headline;
-      document.getElementById('hub-water-sub').textContent = `ตรวจวัด ${fmtNum(d.water.totalRounds)} รอบ · ครบ 4 จุดตรวจ`;
-      document.getElementById('hub-repair-val').textContent = d.repairs.headline;
-      document.getElementById('hub-repair-sub').textContent = `อาคารสถานที่ ${fmtNum(d.repairs.buildingPending)} · เทคนิค ${fmtNum(d.repairs.techPending)} · ค้าง ≥30 วัน: ${fmtNum(d.repairs.overdueCount)}`;
 
-      // Slide 2: AquaLog
+      const satObj = d.education.satisfaction || {};
+      document.getElementById('hub-edu-val').textContent = satObj.mean > 0 ? `${Number(satObj.mean).toFixed(2)} / 5.00` : 'รอบันทึกข้อมูล';
+      document.getElementById('hub-edu-sub').textContent = satObj.mean > 0
+        ? `ความพึงพอใจระดับ${satObj.level || 'มากที่สุด'} · ผู้ประเมิน ${fmtNum(satObj.respondents)} คน`
+        : 'อ้างอิงจากรายงานประจำเดือน (AquaEdia)';
+
+      document.getElementById('hub-water-val').textContent = `ตรวจวัด ${fmtNum(d.water.totalRounds)} รอบ`;
+      document.getElementById('hub-water-sub').textContent = computeWaterAvgSummary(d.water.points);
+
+      document.getElementById('hub-repair-val').textContent = d.repairs.headline;
+      document.getElementById('hub-repair-sub').textContent = `อาคารสถานที่ ${fmtNum(d.repairs.buildingPending)} · งานเทคนิค ${fmtNum(d.repairs.techPending)}`;
+
+      // Slide 2: AquaLog (Full-Width Table + 4 Intake Cards + Mortality List)
       const acq = d.acquisition;
       document.getElementById('s2-tanks-pill').textContent = `${fmtNum(acq.tanksCount)} ตู้จัดแสดง`;
       document.getElementById('s2-species-pill').textContent = `${fmtNum(acq.activeSpeciesCount)} ชนิด`;
@@ -2340,8 +2345,7 @@
       document.getElementById('s2-kpi-mort-pct').textContent = `อัตราการตาย ${Number(acq.mortalityRatePct || 0).toFixed(2)}%`;
       document.getElementById('s2-lock-badge').textContent = acq.fromLockedSnapshot ? 'สรุปปิดยอดเดือนแล้ว' : 'คำนวณสดจากทะเบียน';
 
-      const s2Body = document.getElementById('s2-summary-tbody');
-      s2Body.innerHTML = (acq.summaryTable || []).map(row => {
+      document.getElementById('s2-summary-tbody').innerHTML = (acq.summaryTable || []).map(row => {
         const isTot = String(row.waterType || '').includes('รวม');
         return `<tr class="${isTot ? 'row-total' : ''}">
           <td>${escHtml(row.waterType)}</td>
@@ -2356,29 +2360,30 @@
         </tr>`;
       }).join('') || '<tr><td colspan="9" style="text-align:center;color:var(--ink-muted);">ยังไม่มีข้อมูลสรุปในเดือนนี้</td></tr>';
 
-      const s2Mort = document.getElementById('s2-mortality-list');
-      s2Mort.innerHTML = (acq.mortalityDetails && acq.mortalityDetails.length)
-        ? acq.mortalityDetails.slice(0, 8).map(item => `
-            <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border" style="background:#F8FAFC; border-color:#E2E8F0;">
+      const intakeColors = ['#0284C7', '#0D9488', '#D97706', '#6366F1'];
+      document.getElementById('s2-intake-chips').innerHTML = (acq.intakeCategories || []).map((c, idx) => `
+        <div class="p-3 rounded-xl bg-slate-50 border flex flex-col justify-between" style="border-color:var(--slate-line);">
+          <span class="text-[11px] truncate" style="color:var(--ink-muted);">${escHtml(c.label.replace(/^\d+\.\s*/, ''))}</span>
+          <strong class="font-display font-bold text-xl mt-1" style="color:${intakeColors[idx % 4]};">${fmtNum(c.count)} <span class="text-xs font-normal" style="color:var(--ink-muted);">ตัว</span></strong>
+        </div>`).join('');
+
+      document.getElementById('s2-mortality-list').innerHTML = (acq.mortalityDetails && acq.mortalityDetails.length)
+        ? acq.mortalityDetails.slice(0, 10).map(item => `
+            <div class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl border" style="background:#F8FAFC; border-color:#E2E8F0;">
               <div class="truncate">
-                <span class="font-mono-sci text-[10.5px]" style="color:var(--ink-muted);">${escHtml(item.date)}</span>
-                <strong class="ml-1">${escHtml(item.species)}</strong>
-                <span style="color:var(--ink-muted);">(${escHtml(item.tank || '-')})</span>
+                <span class="font-mono-sci text-[11px]" style="color:var(--ink-muted);">${escHtml(item.date)}</span>
+                <strong class="ml-1.5">${escHtml(item.species)}</strong>
+                <span class="ml-1" style="color:var(--ink-muted);">(${escHtml(item.tank || '-')})</span>
+                ${item.symptom ? `<span class="ml-1.5 text-[11px]" style="color:#64748B;">· ${escHtml(item.symptom)}</span>` : ''}
               </div>
-              <div class="shrink-0 font-mono-sci text-[11px]">
-                <span style="color:#BE123C;">${fmtNum(item.qty)} ตัว</span>
-                ${item.lossBaht > 0 ? `<span class="ml-1.5" style="color:#B45309;">${fmtNum(item.lossBaht)} ฿</span>` : ''}
+              <div class="shrink-0 font-mono-sci text-xs">
+                <span class="val-danger">${fmtNum(item.qty)} ตัว</span>
+                ${item.lossBaht > 0 ? `<span class="ml-1.5" style="color:#B45309; font-weight:700;">${fmtNum(item.lossBaht)} ฿</span>` : ''}
               </div>
             </div>`).join('')
         : '<div class="text-center py-4" style="color:var(--ink-muted);">ไม่มีรายการบันทึกสัตว์น้ำตายในเดือนนี้</div>';
 
-      document.getElementById('s2-intake-chips').innerHTML = (acq.intakeCategories || []).map(c => `
-        <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-50 border" style="border-color:var(--slate-line);">
-          <span class="truncate">${escHtml(c.label)}</span>
-          <strong class="font-mono-sci" style="color:var(--ocean);">${fmtNum(c.count)}</strong>
-        </div>`).join('');
-
-      // Slide 3: AquaBreed
+      // Slide 3: AquaBreed (Full-Width Table + Visual Plankton & Live Feed Cards)
       const br = d.aquaculture;
       const pk = br.plankton || {};
       document.getElementById('s3-kpi-brood').textContent = `${fmtNum(br.broodstock)} ตัว`;
@@ -2403,15 +2408,48 @@
         </tr>`;
       }).join('');
 
-      document.getElementById('s3-phyto-detail').innerHTML = `
-        <div class="flex justify-between"><span>ขยายเชื้อในห้อง Lab (${fmtNum(pk.labRounds)} รอบ)</span><strong class="font-mono-sci">${fmtNum(pk.phytoLabLiters)} ลิตร</strong></div>
-        <div class="flex justify-between"><span>เพาะเลี้ยงภาคสนาม / บ่อขยาย (${fmtNum(pk.massRounds)} รอบ)</span><strong class="font-mono-sci">${fmtNum(pk.phytoFieldLiters)} ลิตร</strong></div>
-        <div class="flex justify-between pt-1 border-t" style="border-color:#BBF7D0;"><span>เตรียมปุ๋ย 500 มล. / 1,000 มล.</span><strong class="font-mono-sci">${fmtNum(pk.fert500Count)} / ${fmtNum(pk.fert1000Count)} ขวด</strong></div>`;
+      const pTot = Math.max(1, (Number(pk.phytoLabLiters) || 0) + (Number(pk.phytoFieldLiters) || 0));
+      const labPct = Math.round(((Number(pk.phytoLabLiters) || 0) / pTot) * 100);
+      const fldPct = 100 - labPct;
+      document.getElementById('s3-phyto-visual').innerHTML = `
+        <div class="flex items-baseline justify-between">
+          <div>
+            <span class="font-display font-bold text-3xl" style="color:#14532D;">${fmtNum(pk.phytoTotalLiters)}</span>
+            <span class="text-sm font-medium ml-1" style="color:#15803D;">ลิตรรวม</span>
+          </div>
+          <span class="font-mono-sci text-xs px-2.5 py-0.5 rounded-full bg-white border" style="border-color:#BBF7D0; color:#166534;">ปุ๋ย 500 มล.: ${fmtNum(pk.fert500Count)} · 1,000 มล.: ${fmtNum(pk.fert1000Count)} ขวด</span>
+        </div>
+        <div class="bar-track">
+          <div style="width:${labPct}%; background:#10B981;"></div>
+          <div style="width:${fldPct}%; background:#047857;"></div>
+        </div>
+        <div class="grid grid-cols-2 gap-3 text-xs">
+          <div class="p-2.5 rounded-xl bg-white border" style="border-color:#BBF7D0;">
+            <div style="color:#15803D;">ห้องปฏิบัติการ (Lab · ${fmtNum(pk.labRounds)} รอบ)</div>
+            <div class="font-display font-bold text-lg mt-0.5" style="color:#14532D;">${fmtNum(pk.phytoLabLiters)} ลิตร <span class="text-xs font-normal">(${labPct}%)</span></div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-white border" style="border-color:#BBF7D0;">
+            <div style="color:#15803D;">ภาคสนาม / บ่อขยาย (${fmtNum(pk.massRounds)} รอบ)</div>
+            <div class="font-display font-bold text-lg mt-0.5" style="color:#14532D;">${fmtNum(pk.phytoFieldLiters)} ลิตร <span class="text-xs font-normal">(${fldPct}%)</span></div>
+          </div>
+        </div>`;
 
-      document.getElementById('s3-zoo-detail').innerHTML = `
-        <div class="flex justify-between"><span>แพลงก์ตอนสัตว์ / โรติเฟอร์ (${fmtNum(pk.rotiferRounds)} รอบ)</span><strong class="font-mono-sci">${fmtNum(pk.zooRotiferLiters)} ลิตร</strong></div>
-        <div class="flex justify-between"><span>อาร์ทีเมียตัวเต็มวัย</span><strong class="font-mono-sci">${fmtNum(pk.artemiaGrams)} กรัม</strong></div>
-        <div class="flex justify-between pt-1 border-t" style="border-color:#FDE68A;"><span>ไข่ปลาฉลามกบ</span><strong class="font-mono-sci">${fmtNum(pk.sharkEggs)} ฟอง</strong></div>`;
+      document.getElementById('s3-zoo-visual').innerHTML = `
+        <div class="p-3 rounded-xl bg-white border flex flex-col justify-between" style="border-color:#FDE68A;">
+          <div class="text-xs" style="color:#B45309;">โรติเฟอร์ (Rotifer)</div>
+          <div class="font-display font-bold text-2xl mt-1" style="color:#78350F;">${fmtNum(pk.zooRotiferLiters)}</div>
+          <div class="text-[11px]" style="color:#92400E;">ลิตร (${fmtNum(pk.rotiferRounds)} รอบ)</div>
+        </div>
+        <div class="p-3 rounded-xl bg-white border flex flex-col justify-between" style="border-color:#FDE68A;">
+          <div class="text-xs" style="color:#B45309;">อาร์ทีเมียตัวเต็มวัย</div>
+          <div class="font-display font-bold text-2xl mt-1" style="color:#78350F;">${fmtNum(pk.artemiaGrams)}</div>
+          <div class="text-[11px]" style="color:#92400E;">กรัม</div>
+        </div>
+        <div class="p-3 rounded-xl bg-white border flex flex-col justify-between" style="border-color:#FDE68A;">
+          <div class="text-xs" style="color:#B45309;">ไข่ปลาฉลามกบ</div>
+          <div class="font-display font-bold text-2xl mt-1" style="color:#78350F;">${fmtNum(pk.sharkEggs)}</div>
+          <div class="text-[11px]" style="color:#92400E;">ฟอง</div>
+        </div>`;
 
       // Slide 4: Education (1/2)
       const edu = d.education;
@@ -2452,7 +2490,7 @@
             </div>`).join('')
         : '<div class="feedback-card text-center">ยังไม่มีความคิดเห็นจากผู้เล่นในเดือนนี้</div>';
 
-      // Slide 5: Education (2/2) — Admin, FB, Dev (auto-hide if empty)
+      // Slide 5: Education (2/2)
       const adm = edu.admin || {};
       document.getElementById('s5-admin-in-int').textContent = fmtNum(adm.inInternal);
       document.getElementById('s5-admin-in-ext').textContent = fmtNum(adm.inExternal);
@@ -2482,77 +2520,75 @@
         devSec.classList.add('edu-dev-hidden');
       }
 
-      // Slide 6: AquaLab — Measured Values Table
+      // Slide 6: AquaLab (4 Point Cards + 2 Line Charts — NO TABLE!)
       const w = d.water;
-      document.getElementById('s6-pass-pill').textContent = `ผ่านเกณฑ์ ${Number(w.passRate || 0).toFixed(1)}%`;
-      document.getElementById('s6-rounds-count').textContent = `${fmtNum(w.totalRounds)} รอบตรวจ (${fmtNum(w.totalChecks)} ค่า)`;
-
-      document.getElementById('s6-points-strip').innerHTML = (w.points || []).map(p => `
+      document.getElementById('s6-rounds-pill').textContent = `ตรวจวัด ${fmtNum(w.totalRounds)} รอบ`;
+      document.getElementById('s6-points-strip').innerHTML = (w.points || []).map(p => {
+        const hasWarn = (Number(p.abnormalCount) || 0) > 0;
+        return `
         <div class="p-3 rounded-2xl border" style="background:var(--surface); border-color:var(--slate-line);">
           <div class="flex items-center justify-between">
             <span class="font-display font-bold text-xs">${escHtml(p.name)}</span>
-            <span class="font-mono-sci text-[10.5px] ${p.abnormalCount > 0 ? 'val-warn' : 'val-ok'}">${p.samples > 0 ? `${p.passRate}%` : '—'}</span>
+            <span class="status-chip ${p.samples > 0 ? (hasWarn ? 'pending' : 'ok') : 'deferred'}">${p.samples > 0 ? (hasWarn ? 'เฝ้าระวัง' : 'ปกติ') : 'ยังไม่ตรวจ'}</span>
           </div>
           <div class="flex items-baseline justify-between mt-1.5 font-mono-sci text-xs">
             <span>pH <strong>${p.avgPh !== null && p.avgPh !== undefined ? Number(p.avgPh).toFixed(2) : '—'}</strong></span>
             <span>เค็ม <strong>${p.avgSalinity !== null && p.avgSalinity !== undefined ? Number(p.avgSalinity).toFixed(1) : '—'}</strong> ppt</span>
           </div>
-        </div>`).join('');
-
-      const fmtCell = (pt) => {
-        if (!pt) return '<span style="color:#94A3B8;">—</span>';
-        const phStr = pt.ph !== null && pt.ph !== undefined
-          ? `<span class="${pt.phOk === false ? 'val-danger' : 'val-ok'}">${Number(pt.ph).toFixed(2)}</span>`
-          : '—';
-        const salStr = pt.sal !== null && pt.sal !== undefined
-          ? `<span class="${pt.salOk === false ? 'val-warn' : ''}">${Number(pt.sal).toFixed(1)}</span>`
-          : '—';
-        return `${phStr} <span style="color:#94A3B8;">/</span> ${salStr}`;
-      };
-
-      document.getElementById('s6-rounds-tbody').innerHTML = (w.rounds && w.rounds.length)
-        ? w.rounds.map(r => {
-            const pts = r.points || {};
-            const isSpecial = String(r.checkType || '').toUpperCase() === 'SPECIAL';
-            return `<tr>
-              <td class="font-mono-sci">${escHtml(r.date)}</td>
-              <td><span class="status-chip ${isSpecial ? 'pending' : 'progress'}">${isSpecial ? 'ตรวจพิเศษ' : 'รอบปกติ'}</span></td>
-              <td class="num">${fmtCell(pts['น้ำดาดฟ้า'])}</td>
-              <td class="num">${fmtCell(pts['น้ำดิบ 1'])}</td>
-              <td class="num">${fmtCell(pts['น้ำดิบ 2'])}</td>
-              <td class="num">${fmtCell(pts['น้ำชายฝั่ง'])}</td>
-              <td class="text-xs" style="color:var(--ink-muted); max-width:210px;">${escHtml(r.note || '—')}</td>
-            </tr>`;
-          }).join('')
-        : '<tr><td colspan="7" style="text-align:center;color:var(--ink-muted);padding:24px;">ยังไม่มีบันทึกค่าตรวจวัดคุณภาพน้ำในเดือนนี้</td></tr>';
+        </div>`;
+      }).join('');
 
       const noteTxt = (w.monthlyNotes && w.monthlyNotes.length)
         ? w.monthlyNotes.slice(0, 2).map(n => `[${n.date}] ${n.text}`).join('  |  ')
         : 'ไม่มีหมายเหตุคุณภาพน้ำเพิ่มเติมในเดือนนี้';
       document.getElementById('s6-notes-bar').textContent = `หมายเหตุประจำเดือน: ${noteTxt}`;
 
-      // Slide 8: AquaService Pending Repairs
+      // Slide 8: AquaService Pending Repairs — 2-Column Clean Card Board (NO TABLE!)
       const rep = d.repairs || { totalPending: 0, buildingPending: 0, techPending: 0, overdueCount: 0, notStartedCount: 0, inProgressCount: 0, items: [] };
+      const cleanItems = (rep.items || []).map(it => {
+        const dp = sanitizeDaysPending(it.daysPending);
+        return { ...it, daysPending: dp, isOverdue: dp !== null && dp >= 30 };
+      });
+      const bldgItems = cleanItems.filter(it => it.categoryKey === 'building' || String(it.category || '').includes('อาคาร'));
+      const techItems = cleanItems.filter(it => !(it.categoryKey === 'building' || String(it.category || '').includes('อาคาร')));
+      const cleanOverdue = cleanItems.filter(it => it.isOverdue).length;
+
       document.getElementById('s8-kpi-total').textContent = `${fmtNum(rep.totalPending)} รายการ`;
       document.getElementById('s8-kpi-status-sub').textContent = `รอดำเนินการ ${fmtNum(rep.notStartedCount)} · กำลังดำเนินการ ${fmtNum(rep.inProgressCount)}`;
       document.getElementById('s8-kpi-building').textContent = `${fmtNum(rep.buildingPending)} รายการ`;
       document.getElementById('s8-kpi-tech').textContent = `${fmtNum(rep.techPending)} รายการ`;
-      document.getElementById('s8-kpi-overdue').textContent = `${fmtNum(rep.overdueCount)} รายการ`;
+      document.getElementById('s8-kpi-overdue').textContent = `${fmtNum(cleanOverdue)} รายการ`;
+      document.getElementById('s8-col-bldg-badge').textContent = `${fmtNum(bldgItems.length)} รายการ`;
+      document.getElementById('s8-col-tech-badge').textContent = `${fmtNum(techItems.length)} รายการ`;
 
-      document.getElementById('s8-repairs-tbody').innerHTML = (rep.items && rep.items.length)
-        ? rep.items.map(it => {
-            const stClass = it.isOverdue ? 'overdue' : (String(it.status).includes('กำลัง') ? 'progress' : (String(it.status).includes('ตรวจรับ') ? 'verify' : 'pending'));
-            const daysTxt = it.daysPending !== null && it.daysPending !== undefined ? `${fmtNum(it.daysPending)} วัน` : '—';
-            return `<tr class="${it.isOverdue ? 'row-overdue' : ''}">
-              <td class="font-mono-sci" style="white-space:nowrap;">${escHtml(it.reportedDate)}</td>
-              <td style="white-space:nowrap;">${escHtml(it.category)}</td>
-              <td><strong>${escHtml(it.building)}</strong><div class="text-[11px]" style="color:var(--ink-muted);">${escHtml(it.location)}</div></td>
-              <td>${escHtml(it.detail)}</td>
-              <td><span class="status-chip ${stClass}">${escHtml(it.status)}</span></td>
-              <td class="num">${it.isOverdue ? `<span class="val-danger">${daysTxt}</span>` : daysTxt}</td>
-            </tr>`;
-          }).join('')
-        : '<tr><td colspan="6" style="text-align:center;color:#047857;padding:28px;font-weight:600;">ไม่มีรายการแจ้งซ่อมค้างดำเนินการในขณะนี้</td></tr>';
+      const renderRepairCard = (it, isTech) => {
+        const stClass = it.isOverdue ? 'overdue' : (String(it.status).includes('กำลัง') ? 'progress' : (String(it.status).includes('ตรวจรับ') ? 'verify' : 'pending'));
+        const daysBadge = it.daysPending !== null
+          ? `<span class="${it.isOverdue ? 'val-danger' : 'font-mono-sci'}" style="${it.isOverdue ? '' : 'color:var(--ink-muted);'}">ค้าง ${fmtNum(it.daysPending)} วัน</span>`
+          : `<span class="font-mono-sci" style="color:var(--ink-muted);">${escHtml(it.reportedDate || '—')}</span>`;
+        return `
+          <div class="repair-card ${isTech ? 'is-tech' : ''} ${it.isOverdue ? 'is-overdue' : ''}">
+            <div class="flex items-start justify-between gap-2">
+              <div class="font-display font-bold text-xs" style="color:var(--ink);">
+                ${escHtml(it.building)} <span class="font-normal" style="color:var(--ink-muted);">· ${escHtml(it.location)}</span>
+              </div>
+              <div class="shrink-0 text-[11px]">${daysBadge}</div>
+            </div>
+            <div class="text-xs leading-snug" style="color:var(--ink-soft);">${escHtml(it.detail)}</div>
+            <div class="flex items-center justify-between pt-1 text-[10.5px]" style="color:var(--ink-muted);">
+              <span class="status-chip ${stClass}">${escHtml(it.status)}</span>
+              <span class="font-mono-sci">แจ้งเมื่อ ${escHtml(it.reportedDate || '—')}</span>
+            </div>
+          </div>`;
+      };
+
+      document.getElementById('s8-bldg-cards').innerHTML = bldgItems.length
+        ? bldgItems.map(it => renderRepairCard(it, false)).join('')
+        : '<div class="text-center py-4 text-xs" style="color:#047857;">ไม่มีรายการค้างในหมวดอาคารสถานที่</div>';
+
+      document.getElementById('s8-tech-cards').innerHTML = techItems.length
+        ? techItems.map(it => renderRepairCard(it, true)).join('')
+        : '<div class="text-center py-4 text-xs" style="color:#047857;">ไม่มีรายการค้างในหมวดงานเทคนิค</div>';
 
       renderCharts(d);
       safeCreateIcons();
@@ -2564,65 +2600,11 @@
       Chart.defaults.font.family = "'Sarabun', sans-serif";
       Chart.defaults.color = '#475569';
 
-      // Chart 1: AquaLog 4-category intake
-      const c1 = document.getElementById('chart-aqualog-intake');
-      if (c1) {
-        const cats = d.acquisition.intakeCategories || [];
-        state.charts.push(new Chart(c1, {
-          type: 'bar',
-          data: {
-            labels: cats.map(c => c.label.replace(/^\d+\.\s*/, '')),
-            datasets: [{
-              label: 'จำนวนรับเข้า (ตัว)',
-              data: cats.map(c => c.count || 0),
-              backgroundColor: ['#0284C7', '#0D9488', '#F59E0B', '#6366F1'],
-              borderRadius: 8
-            }]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: { legend: { display: false } },
-            scales: {
-              y: { beginAtZero: true, grid: { color: '#EEF2F6' } },
-              x: { grid: { display: false } }
-            }
-          }
-        }));
-      }
-
-      // Chart 2: AquaBreed Overview
-      const c2 = document.getElementById('chart-aquabreed');
-      if (c2) {
-        const br = d.aquaculture;
-        state.charts.push(new Chart(c2, {
-          type: 'bar',
-          data: {
-            labels: ['พ่อแม่พันธุ์', 'ลูกพันธุ์', 'ผลผลิตเดือนนี้', 'ส่งจัดแสดง', 'ยอดตาย'],
-            datasets: [{
-              label: 'จำนวน (ตัว)',
-              data: [br.broodstock || 0, br.offspring || 0, br.producedFish || 0, br.transferredToExhibit || 0, br.mortalityCount || 0],
-              backgroundColor: ['#0F766E', '#0284C7', '#10B981', '#6366F1', '#E11D48'],
-              borderRadius: 8
-            }]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: { legend: { display: false } },
-            scales: {
-              y: { beginAtZero: true, grid: { color: '#EEF2F6' } },
-              x: { grid: { display: false } }
-            }
-          }
-        }));
-      }
-
-      // Chart 3: Education Visitor Ratio Doughnut
-      const c3 = document.getElementById('chart-edu-ratio');
-      if (c3) {
+      // Chart 1: Education Visitor Ratio Doughnut (Slide 4)
+      const cEdu = document.getElementById('chart-edu-ratio');
+      if (cEdu) {
         const edu = d.education;
-        state.charts.push(new Chart(c3, {
+        state.charts.push(new Chart(cEdu, {
           type: 'doughnut',
           data: {
             labels: ['ในระบบ', 'นอกระบบ', 'ทั่วไป'],
@@ -2642,11 +2624,11 @@
         }));
       }
 
-      // Chart 4: Facebook Metrics
-      const c4 = document.getElementById('chart-edu-fb');
-      if (c4) {
+      // Chart 2: Facebook Metrics (Slide 5)
+      const cFb = document.getElementById('chart-edu-fb');
+      if (cFb) {
         const fb = d.education.fb || {};
-        state.charts.push(new Chart(c4, {
+        state.charts.push(new Chart(cFb, {
           type: 'bar',
           data: {
             labels: ['Views (รับชม)', 'Reach (เข้าถึง)', 'Interactions (มีส่วนร่วม)'],
@@ -2668,15 +2650,80 @@
           }
         }));
       }
+
+      // Chart 3 & 4: Water Quality pH & Salinity Line Charts across 4 Sampling Points (Slide 6)
+      const rounds = (d.water && Array.isArray(d.water.rounds)) ? d.water.rounds : [];
+      const labels = rounds.map(r => r.date);
+      const seriesMeta = [
+        { key: 'น้ำดาดฟ้า', color: '#0284C7' },
+        { key: 'น้ำดิบ 1', color: '#0D9488' },
+        { key: 'น้ำดิบ 2', color: '#6366F1' },
+        { key: 'น้ำชายฝั่ง', color: '#F59E0B' }
+      ];
+
+      const cPh = document.getElementById('chart-water-ph');
+      if (cPh) {
+        state.charts.push(new Chart(cPh, {
+          type: 'line',
+          data: {
+            labels: labels.length ? labels : ['ยังไม่มีข้อมูล'],
+            datasets: seriesMeta.map(s => ({
+              label: s.key,
+              data: rounds.map(r => (r.points && r.points[s.key] && r.points[s.key].ph !== undefined) ? r.points[s.key].ph : null),
+              borderColor: s.color,
+              backgroundColor: s.color,
+              borderWidth: 2.2,
+              pointRadius: 3.5,
+              tension: 0.25,
+              spanGaps: true
+            }))
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } } },
+            scales: {
+              y: { suggestedMin: 7.2, suggestedMax: 9.0, grid: { color: '#EEF2F6' } },
+              x: { grid: { display: false }, ticks: { font: { size: 10.5 } } }
+            }
+          }
+        }));
+      }
+
+      const cSal = document.getElementById('chart-water-sal');
+      if (cSal) {
+        state.charts.push(new Chart(cSal, {
+          type: 'line',
+          data: {
+            labels: labels.length ? labels : ['ยังไม่มีข้อมูล'],
+            datasets: seriesMeta.map(s => ({
+              label: s.key,
+              data: rounds.map(r => (r.points && r.points[s.key] && r.points[s.key].sal !== undefined) ? r.points[s.key].sal : null),
+              borderColor: s.color,
+              backgroundColor: s.color,
+              borderWidth: 2.2,
+              pointRadius: 3.5,
+              tension: 0.25,
+              spanGaps: true
+            }))
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } } },
+            scales: {
+              y: { suggestedMin: 26, suggestedMax: 36, grid: { color: '#EEF2F6' } },
+              x: { grid: { display: false }, ticks: { font: { size: 10.5 } } }
+            }
+          }
+        }));
+      }
     }
 
-    // Wire month selector pills, nav dots, jump cards
     document.querySelectorAll('.month-pill').forEach(btn => {
       btn.addEventListener('click', () => {
         const m = btn.dataset.month;
-        if (!SNAPSHOTS[m]) {
-          SNAPSHOTS[m] = createDemoSnapshot(btn.textContent.trim(), 'ล่าสุด', 1);
-        }
+        if (!SNAPSHOTS[m]) SNAPSHOTS[m] = createDemoSnapshot(btn.textContent.trim(), 'ล่าสุด', 1);
         state.month = m;
         document.querySelectorAll('.month-pill').forEach(b => b.classList.toggle('is-active', b === btn));
         renderAll();
@@ -2735,14 +2782,14 @@
        ========================================================================= */
 
     /* =========================================================================
-       PRODUCTION BRIDGE v2.0.0: Central SSO + Live Aggregator + Director Room
+       PRODUCTION BRIDGE v2.1.0: Central SSO + Live Aggregator + Director Room
        ========================================================================= */
     const REPORT_CONFIG = {
       authUrl: 'https://script.google.com/macros/s/AKfycbwd1QzNACiolz6p1VJc_4_TYtrsXojE5TjwmqTf5ju6eKAUrJ-LBO4uaYgx81K9Ow/exec',
       aggregatorUrl: 'https://script.google.com/macros/s/AKfycbx1vwrZH47c9XjL_t-jPA56Ds1uPYIwdfP2UXp5BflwycvjviPljrb-IhUAw6d10IEHuw/exec',
       aquaEdiaUrl: 'https://script.google.com/macros/s/AKfycbxiK2m6ggtvEoDrCzJWaZgL-eM-MtGz4X9wHf9gr8I0r1qBHBy6lvLAmdpY0uynPk1b/exec',
       hubUrl: '../WaghorHub/',
-      cachePrefix: 'waghor_monthly_rep_cache_v4_'
+      cachePrefix: 'waghor_monthly_rep_cache_v5_'
     };
 
     const EXTRA_NOTES = {
@@ -2777,13 +2824,8 @@
 
     async function fetchLiveMonthlySnapshot(monthKey, forceRefresh) {
       let url = REPORT_CONFIG.aggregatorUrl;
-      try {
-        if (!url) url = localStorage.getItem('waghor_monthly_report_api_url') || '';
-      } catch (_) {}
-      if (!url) {
-        setDataSourceBadge(false, 'Demo');
-        return;
-      }
+      try { if (!url) url = localStorage.getItem('waghor_monthly_report_api_url') || ''; } catch (_) {}
+      if (!url) { setDataSourceBadge(false, 'Demo'); return; }
 
       let token = '';
       try {
@@ -2818,7 +2860,6 @@
         if (timer) clearTimeout(timer);
         const json = await resp.json();
         if (json && json.ok && json.data) {
-          // Direct AquaEdia fallback if Aggregator couldn't reach AquaEdia
           if (json.data.edu && (!json.data.edu.edia || !json.data.edu.edia.hasReport) && REPORT_CONFIG.aquaEdiaUrl && token) {
             try {
               const edRes = await fetch(REPORT_CONFIG.aquaEdiaUrl, {
@@ -2939,7 +2980,6 @@
 
       EXTRA_NOTES[monthKey] = { water: [], voice: [], mortality: [] };
 
-      // 1) AquaLog
       if (d.aqualog) {
         const a = d.aqualog;
         const net = (Number(a.intakeTotal) || 0) - (Number(a.mortalityTotal) || 0) - (Number(a.outgoingOther) || 0);
@@ -2961,8 +3001,7 @@
           fromLockedSnapshot: Boolean(a.fromLockedSnapshot),
           intakeCategories: Array.isArray(a.intakeCategories) ? a.intakeCategories : [],
           summaryTable: Array.isArray(a.summaryTable) ? a.summaryTable : [],
-          mortalityDetails: Array.isArray(a.mortalityDetails) ? a.mortalityDetails : [],
-          highlights: [`รับเข้า ${fmtNum(a.intakeTotal)} ตัว · ตาย ${fmtNum(a.mortalityTotal)} ตัว (เก็บซาก ${fmtNum(a.deadKept)})`]
+          mortalityDetails: Array.isArray(a.mortalityDetails) ? a.mortalityDetails : []
         };
         EXTRA_NOTES[monthKey].mortality = target.acquisition.mortalityDetails.map(m =>
           `${m.date} · ${m.species} (${m.tank || '-'}) จำนวน ${fmtNum(m.qty)} ตัว ${m.lossBaht ? `มูลค่า ${fmtNum(m.lossBaht)} ฿` : ''}`
@@ -2972,7 +3011,6 @@
         missingUnits.push('AquaLog');
       }
 
-      // 2) AquaBreed
       if (d.aquabreed) {
         const b = d.aquabreed;
         const pk = b.plankton || {};
@@ -3008,7 +3046,6 @@
         missingUnits.push('AquaBreed');
       }
 
-      // 3) Education (AquaSchedule + AquaEdia + AquaQuest)
       if (d.edu) {
         const sch = d.edu.schedule || {};
         const edia = d.edu.edia || {};
@@ -3069,62 +3106,50 @@
           }
         };
         EXTRA_NOTES[monthKey].voice = target.education.satisfaction.feedbacks.slice();
-        liveBrief.push(`งานส่งเสริมฯ: ผู้เข้าชมขอวิทยากร ${fmtNum(sch.visitors)} คน (${fmtNum(sch.groups)} คณะ) ความพึงพอใจ ${target.education.satScoreText} | AquaQuest ${fmtNum(q.totalPlayers)} คน | Facebook ${fmtNum(fb.posts)} โพสต์`);
+        liveBrief.push(`งานส่งเสริมฯ: ผู้เข้าชมขอวิทยากร ${fmtNum(sch.visitors)} คน (${fmtNum(sch.groups)} คณะ) ความพึงพอใจ ${target.education.satScoreText} | AquaQuest ${fmtNum(q.totalPlayers)} คน`);
       } else {
         missingUnits.push('Education');
       }
 
-      // 4) AquaLab
       if (d.aqualab) {
         const w = d.aqualab;
+        const pts = Array.isArray(w.points) ? w.points : [];
         target.water = {
-          headline: `${Number(w.passRate || 0).toFixed(1)}%`,
-          roundCount: `${fmtNum(w.totalRounds)} รอบตรวจ`,
+          roundCount: `ตรวจวัด ${fmtNum(w.totalRounds)} รอบ`,
+          avgSummaryText: computeWaterAvgSummary(pts),
           totalRounds: Number(w.totalRounds) || 0,
           totalChecks: Number(w.totalChecks) || 0,
-          passRate: Number(w.passRate) || 0,
-          points: Array.isArray(w.points) ? w.points : [],
+          points: pts,
           rounds: Array.isArray(w.rounds) ? w.rounds : [],
-          monthlyNotes: Array.isArray(w.monthlyNotes) ? w.monthlyNotes : [],
-          highlights: [`ตรวจวัด ${fmtNum(w.totalRounds)} รอบ (${fmtNum(w.totalChecks)} ค่า) ผ่านเกณฑ์ ${Number(w.passRate || 0).toFixed(1)}%`]
+          monthlyNotes: Array.isArray(w.monthlyNotes) ? w.monthlyNotes : []
         };
         EXTRA_NOTES[monthKey].water = target.water.monthlyNotes.map(n => `[${n.date}] ${n.text}`);
-        liveBrief.push(`งานคุณภาพน้ำ: ตรวจวัด ${fmtNum(w.totalRounds)} รอบ ผ่านเกณฑ์ ${Number(w.passRate || 0).toFixed(1)}%`);
+        liveBrief.push(`งานคุณภาพน้ำ: ตรวจวัด ${fmtNum(w.totalRounds)} รอบ (${target.water.avgSummaryText})`);
       } else {
         missingUnits.push('AquaLab');
       }
 
-      // 6) AquaService Pending Repairs
       if (d.repairs) {
         const r = d.repairs;
+        const items = (Array.isArray(r.items) ? r.items : []).map(it => {
+          const dp = sanitizeDaysPending(it.daysPending);
+          return { ...it, daysPending: dp, isOverdue: dp !== null && dp >= 30 };
+        });
         target.repairs = {
           headline: `${fmtNum(r.totalPending)} รายการ`,
           totalPending: Number(r.totalPending) || 0,
           buildingPending: Number(r.buildingPending) || 0,
           techPending: Number(r.techPending) || 0,
-          overdueCount: Number(r.overdueCount) || 0,
+          overdueCount: items.filter(x => x.isOverdue).length,
           notStartedCount: Number(r.notStartedCount) || 0,
           inProgressCount: Number(r.inProgressCount) || 0,
           awaitingVerifyCount: Number(r.awaitingVerifyCount) || 0,
-          items: Array.isArray(r.items) ? r.items : []
+          items
         };
-        liveBrief.push(`รายการแจ้งซ่อมค้างดำเนินการ: ${fmtNum(r.totalPending)} รายการ (อาคารสถานที่ ${fmtNum(r.buildingPending)} · เทคนิค ${fmtNum(r.techPending)} · ค้าง ≥ 30 วัน ${fmtNum(r.overdueCount)} รายการ)`);
+        liveBrief.push(`รายการแจ้งซ่อมค้างดำเนินการ: ${fmtNum(r.totalPending)} รายการ (อาคารสถานที่ ${fmtNum(r.buildingPending)} · เทคนิค ${fmtNum(r.techPending)})`);
       } else {
         missingUnits.push('AquaService');
       }
-
-      // Overall KPI
-      const kpiParts = [];
-      if (d.aqualab && (Number(d.aqualab.totalChecks) || 0) > 0) {
-        kpiParts.push(Number(d.aqualab.passRate) || 0);
-      }
-      const satMean = d.edu && d.edu.edia && d.edu.edia.satisfaction ? Number(d.edu.edia.satisfaction.mean) || 0 : 0;
-      if (satMean > 0) {
-        kpiParts.push((satMean / 5) * 100);
-      }
-      target.overallKpi = kpiParts.length > 0
-        ? `${(kpiParts.reduce((a, b) => a + b, 0) / kpiParts.length).toFixed(1)}%`
-        : 'LIVE';
 
       if (liveBrief.length > 0) target.briefPoints = liveBrief;
       return missingUnits;
@@ -3476,8 +3501,7 @@
           case 2:
             return [
               'สัตว์น้ำคงเหลือปลายเดือน: ' + d.acquisition.headline + ' (' + d.acquisition.delta + ')',
-              'มูลค่าซากรวม: ' + d.acquisition.carcassValueText,
-              ...(d.acquisition.highlights || [])
+              'มูลค่าซากรวม: ' + d.acquisition.carcassValueText
             ];
           case 3:
             return [
@@ -3496,8 +3520,7 @@
             ];
           case 6:
             return [
-              'คุณภาพน้ำผ่านเกณฑ์: ' + d.water.headline + ' (' + d.water.roundCount + ')',
-              ...(d.water.highlights || [])
+              'งานคุณภาพน้ำ: ' + d.water.roundCount + ' | ' + d.water.avgSummaryText
             ];
           case 7:
             return [
