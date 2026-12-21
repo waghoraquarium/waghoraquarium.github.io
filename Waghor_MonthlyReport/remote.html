@@ -30,6 +30,9 @@
 
     *, *::before, *::after { box-sizing: border-box; }
     html, body {
+      touch-action: pan-x pan-y;
+      -webkit-text-size-adjust: 100%;
+      overscroll-behavior: none;
       margin: 0;
       padding: 0;
       min-height: 100dvh;
@@ -348,6 +351,7 @@
       transition: transform 0.1s ease, background 0.15s ease;
       user-select: none;
     }
+    button, .nav-btn, .chip-btn, .tool-btn, .month-btn { touch-action: pan-x pan-y; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
     .nav-btn:active { transform: scale(0.96); }
     .nav-btn-prev {
       background: var(--surface-2);
@@ -717,11 +721,14 @@
         </div>
         <div id="jump-grid" class="jump-grid">
           <button type="button" class="chip-btn is-active" data-goto="0">1. หน้าปก</button>
-          <button type="button" class="chip-btn" data-goto="1">2. ภาพรวม 5 งาน</button>
-          <button type="button" class="chip-btn" data-goto="2">3. AquaLog</button>
-          <button type="button" class="chip-btn" data-goto="3">4. AquaBreed</button>
-          <button type="button" class="chip-btn" data-goto="4">5. AquaLab</button>
-          <button type="button" class="chip-btn" data-goto="5">6. วิชาการฯ</button>
+          <button type="button" class="chip-btn" data-goto="1">2. ภาพรวมประจำเดือน</button>
+          <button type="button" class="chip-btn" data-goto="2">3. จัดหาฯ (AquaLog)</button>
+          <button type="button" class="chip-btn" data-goto="3">4. เพาะเลี้ยง (AquaBreed)</button>
+          <button type="button" class="chip-btn" data-goto="4">5. ส่งเสริมฯ (1/2)</button>
+          <button type="button" class="chip-btn" data-goto="5">6. ส่งเสริมฯ (2/2)</button>
+          <button type="button" class="chip-btn" data-goto="6">7. คุณภาพน้ำ (AquaLab)</button>
+          <button type="button" class="chip-btn" data-goto="7">8. สุขภาพสัตว์น้ำ</button>
+          <button type="button" class="chip-btn" data-goto="8">9. แจ้งซ่อมค้าง</button>
         </div>
 
         <div id="edu-tabs-box" class="edu-row hidden">
@@ -802,7 +809,7 @@
       let currentRoom = '';
       let notesVisible = true;
       let wakeLockSentinel = null;
-      let remoteState = { slide: 0, totalSlides: 6, titles: [], month: '2026-12', eduApp: 'AquaSchedule' };
+      let remoteState = { slide: 0, totalSlides: 9, titles: [], month: '2026-12', eduApp: 'AquaSchedule' };
 
       function saveLastRoom(code) {
         try {
@@ -914,7 +921,7 @@
       function renderRemoteState(s) {
         remoteState = s;
         const idx = typeof s.slide === 'number' ? s.slide : 0;
-        const total = s.totalSlides || 6;
+        const total = s.totalSlides || 9;
         const titles = Array.isArray(s.titles) && s.titles.length ? s.titles : [
           'หน้าปก : พิพิธภัณฑ์สัตว์น้ำหว้ากอ',
           'ภาพรวม 5 กลุ่มงาน (AquaHub)',
@@ -936,7 +943,7 @@
           btn.classList.toggle('is-active', Number(btn.dataset.goto) === idx);
         });
 
-        eduTabsBox.classList.toggle('hidden', idx !== 5);
+        eduTabsBox.classList.add('hidden');
         document.querySelectorAll('#edu-tabs-box .chip-btn').forEach(btn => {
           btn.classList.toggle('is-active', btn.dataset.edu === s.eduApp);
         });
@@ -1053,6 +1060,15 @@
       // Button Bindings
       connectBtn.addEventListener('click', () => connectToRoom(roomInput.value));
       roomInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') connectToRoom(roomInput.value); });
+
+
+      // Lock pinch-zoom and double-tap zoom on iOS Safari / Android Chrome (without blocking rapid clicks)
+      ['gesturestart', 'gesturechange', 'gestureend'].forEach(ev => {
+        document.addEventListener(ev, (e) => e.preventDefault(), { passive: false });
+      });
+      document.addEventListener('dblclick', (e) => {
+        e.preventDefault();
+      }, { passive: false });
 
       prevBtn.addEventListener('click', () => sendCmd({ cmd: 'prev' }));
       nextBtn.addEventListener('click', () => sendCmd({ cmd: 'next' }));

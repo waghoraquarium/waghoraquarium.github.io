@@ -1268,8 +1268,6 @@
          NATIVE VERTICAL SCROLL-SNAP CONTAINER (6 SLIDES x 100vh)
          ========================================================= -->
     <main id="deck-scroller" tabindex="0">
-<main id="deck-scroller" tabindex="0">
-
       <!-- SLIDE 0: 3-PLANE 2.5D PARALLAX COVER -->
       <section class="slide-slot" data-slide="0" aria-label="หน้าปกนำเสนอ">
         <div class="ppt-frame">
@@ -2359,10 +2357,18 @@
     // =========================================================================
     // 2. NATIVE SCROLL JUMP + ACTIVE SLIDE TRACKER
     // =========================================================================
+    let _programmaticScrollUntil = 0;
     function scrollToSlide(index) {
       const target = Math.max(0, Math.min(state.totalSlides - 1, index));
-      const vh = scroller.clientHeight || window.innerHeight;
-      scroller.scrollTo({ top: target * vh, behavior: 'smooth' });
+      _programmaticScrollUntil = Date.now() + 480;
+      const targetSlot = document.querySelector(`.slide-slot[data-slide="${target}"]`);
+      if (targetSlot && typeof targetSlot.scrollIntoView === 'function') {
+        targetSlot.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        const vh = scroller.clientHeight || window.innerHeight;
+        scroller.scrollTo({ top: target * vh, behavior: 'smooth' });
+      }
+      syncActiveSlideUI(target);
     }
 
     function updatePlacardUI(idx) {
@@ -2408,8 +2414,10 @@
     function parallaxLoop() {
       if (state.loggedIn) {
         const vh = scroller.clientHeight || window.innerHeight || 720;
-        const currentIdx = Math.max(0, Math.min(state.totalSlides - 1, Math.round(scroller.scrollTop / vh)));
-        syncActiveSlideUI(currentIdx);
+        if (Date.now() > _programmaticScrollUntil) {
+          const currentIdx = Math.max(0, Math.min(state.totalSlides - 1, Math.round(scroller.scrollTop / vh)));
+          syncActiveSlideUI(currentIdx);
+        }
 
         if (!state.reducedMotion) {
           state.smoothPointer.x += (state.pointer.x - state.smoothPointer.x) * 0.08;
