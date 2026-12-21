@@ -4262,15 +4262,288 @@ header.app-header .header-actions {
    WAGHOR AI VOICE-TO-ACTION WORKLOG ROUTER (PHASE 1: AQUACARE + AQUASERVICE)
    Mobile-First iOS 16px Guardrails + Dark Mode + Color-Coded Review Cards
    ========================================================================= */
-#aiWorklogBar {
-  background: var(--hr-surface);
-  border: 1px solid var(--hr-border);
-  border-radius: 14px;
-  box-shadow: 0 1px 2px rgba(6, 24, 44, 0.035);
+/* Unified Search + Voice Omnibar (H1 + H3) */
+.search-wrap.has-ai-voice {
+  display: flex;
+  align-items: center;
+  min-height: 50px;
+  padding: 4px 5px 4px 14px;
+  gap: 6px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1.5px solid var(--border-strong);
+  box-shadow: var(--shadow);
+  transition: border-color var(--dur), box-shadow var(--dur);
 }
-[data-theme="dark"] #aiWorklogBar {
-  background: #1D2229;
-  border-color: #2C3440;
+.search-wrap.has-ai-voice:focus-within {
+  border-color: var(--teal-900);
+  box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.12);
+}
+html[data-theme="dark"] .search-wrap.has-ai-voice {
+  background: var(--surface);
+  border-color: var(--border-strong);
+}
+html[data-theme="dark"] .search-wrap.has-ai-voice:focus-within {
+  border-color: #38BDF8;
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.2);
+}
+.search-wrap.has-ai-voice svg.search-ic {
+  position: static;
+  transform: none;
+  flex-shrink: 0;
+}
+.search-wrap.has-ai-voice .search-input {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  padding: 0 4px;
+  border: none !important;
+  border-radius: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+  font-size: 16px;
+}
+.search-wrap.has-ai-voice .search-clear {
+  position: static;
+  transform: none;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 999px;
+}
+.ai-omni-slot {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.ai-omni-slot[hidden] {
+  display: none !important;
+}
+.ai-omni-divider {
+  width: 1px;
+  height: 22px;
+  background: var(--border-strong);
+  flex-shrink: 0;
+}
+.ai-omni-btn {
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(2, 132, 199, 0.22);
+  background: #E0F2FE;
+  color: #0369A1;
+  font-family: var(--font-head);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 180ms var(--ease), color 180ms var(--ease), transform 120ms var(--ease), border-color 180ms var(--ease);
+}
+.ai-omni-btn:hover {
+  background: #0284C7;
+  border-color: #0284C7;
+  color: #FFFFFF;
+}
+.ai-omni-btn:active {
+  transform: scale(0.96);
+}
+.ai-omni-btn:focus-visible {
+  outline: 2px solid #0284C7;
+  outline-offset: 2px;
+}
+html[data-theme="dark"] .ai-omni-btn {
+  background: rgba(56, 189, 248, 0.16);
+  border-color: rgba(56, 189, 248, 0.34);
+  color: #7DD3FC;
+}
+html[data-theme="dark"] .ai-omni-btn:hover {
+  background: #38BDF8;
+  border-color: #38BDF8;
+  color: #071527;
+}
+.ai-omni-mic-ic {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+.ai-omni-new-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #FEF3C7;
+  color: #92400E;
+  border: 1px solid #FCD34D;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+html[data-theme="dark"] .ai-omni-new-badge {
+  background: rgba(245, 158, 11, 0.2);
+  color: #FCD34D;
+  border-color: rgba(252, 211, 77, 0.42);
+}
+.ai-omni-new-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #F59E0B;
+  animation: wgAiNewPulse 2.2s ease-in-out infinite;
+}
+@keyframes wgAiNewPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.8); }
+}
+/* First-Time Coachmark (H3) */
+.ai-coachmark {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 4px;
+  width: min(272px, calc(100vw - 32px));
+  background: #0B1F3A;
+  color: #F8FAFC;
+  border-radius: 14px;
+  padding: 12px 13px;
+  box-shadow: 0 14px 36px rgba(7, 21, 39, 0.28);
+  z-index: 35;
+  animation: wgAiCmIn 220ms var(--ease);
+}
+.ai-coachmark[hidden] {
+  display: none !important;
+}
+html[data-theme="dark"] .ai-coachmark {
+  background: #163052;
+  border: 1px solid rgba(125, 211, 252, 0.28);
+}
+.ai-coachmark::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  right: 42px;
+  width: 12px;
+  height: 12px;
+  background: inherit;
+  transform: rotate(45deg);
+}
+@keyframes wgAiCmIn {
+  from { opacity: 0; transform: translateY(-6px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.ai-coachmark-title {
+  font-family: var(--font-head);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #FCD34D;
+  margin-bottom: 4px;
+}
+.ai-coachmark-body {
+  font-size: 0.78rem;
+  color: #E2E8F0;
+  line-height: 1.48;
+  margin-bottom: 10px;
+}
+.ai-coachmark-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.ai-cm-ghost {
+  border: none;
+  background: rgba(255, 255, 255, 0.14);
+  color: #E2E8F0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: 9px;
+  min-height: 32px;
+  cursor: pointer;
+}
+.ai-cm-primary {
+  border: none;
+  background: #38BDF8;
+  color: #071527;
+  font-family: var(--font-head);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 9px;
+  min-height: 32px;
+  cursor: pointer;
+}
+/* Smart Scroll-to-Thumb FAB (H1) */
+.ai-voice-fab {
+  position: fixed;
+  right: calc(16px + var(--sar, 0px));
+  bottom: calc(18px + var(--sab, 0px));
+  z-index: 42;
+  width: 50px;
+  height: 50px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  background: #0B1F3A;
+  color: #FFFFFF;
+  box-shadow: 0 10px 26px rgba(7, 21, 39, 0.30);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: opacity 220ms var(--ease), transform 240ms var(--ease), background 180ms var(--ease);
+}
+.ai-voice-fab[hidden] {
+  display: none !important;
+}
+.ai-voice-fab.is-hidden {
+  opacity: 0;
+  transform: translateY(16px) scale(0.75);
+  pointer-events: none;
+}
+.ai-voice-fab:hover {
+  background: #0284C7;
+  transform: translateY(-2px);
+}
+.ai-voice-fab:active {
+  transform: scale(0.94);
+}
+.ai-voice-fab:focus-visible {
+  outline: 2px solid #38BDF8;
+  outline-offset: 3px;
+}
+html[data-theme="dark"] .ai-voice-fab {
+  background: #38BDF8;
+  color: #071527;
+  border-color: rgba(7, 21, 39, 0.16);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+}
+.ai-voice-fab svg {
+  width: 21px;
+  height: 21px;
+}
+.ai-voice-fab-dot {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #F59E0B;
+  border: 1.5px solid #0B1F3A;
+}
+html[data-theme="dark"] .ai-voice-fab-dot {
+  border-color: #38BDF8;
+}
+@media (max-width: 400px) {
+  .ai-omni-btn {
+    padding: 0 10px;
+    font-size: 0.78rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ai-omni-new-dot, .ai-coachmark { animation: none; }
 }
 #aiWorklogModal .sheet {
   width: 100%;
@@ -4834,26 +5107,6 @@ header.app-header .header-actions {
       </aside>
 
       <div class="hub-apps-col">
-    <!-- AI Voice-to-Action Worklog Router Launcher (Visible only to Perm_AquaCare / Perm_Repair, hidden for SUP) -->
-    <section id="aiWorklogBar" class="mb-3.5 p-3.5 sm:px-4 sm:py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3" aria-label="บันทึกงานด้วยเสียงและ AI" hidden>
-      <div class="flex items-start sm:items-center gap-3 min-w-0">
-        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-sky-600 to-blue-800 text-white flex items-center justify-center shrink-0 shadow-sm" aria-hidden="true">
-          <svg class="w-5 h-5"><use href="#i-mic"/></svg>
-        </div>
-        <div class="min-w-0 flex-1">
-          <div class="flex flex-wrap items-center gap-2">
-            <h3 class="text-sm sm:text-[15px] font-bold leading-snug">บันทึกงานด้วยเสียง / AI</h3>
-            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-sky-100 text-sky-800" id="aiWorklogAppsBadge">AquaCare · AquaService</span>
-          </div>
-          <p class="text-xs text-slate-600 ai-wl-muted mt-0.5 leading-relaxed" id="aiWorklogBarSub">พูดหรือพิมพ์สรุปงานวันนี้ในช่องเดียว แล้วตรวจทานการ์ดก่อนบันทึกอัตโนมัติ</p>
-        </div>
-      </div>
-      <button type="button" id="openAiWorklogBtn" class="min-h-[44px] px-4 py-2.5 rounded-xl bg-gradient-to-r from-sky-600 to-blue-700 hover:from-sky-700 hover:to-blue-800 text-white text-sm font-bold inline-flex items-center justify-center gap-2 shrink-0 shadow-sm transition">
-        <svg class="w-4 h-4 shrink-0" aria-hidden="true"><use href="#i-sparkles"/></svg>
-        <span>บันทึกงานด้วยเสียง / AI</span>
-      </button>
-    </section>
-
     <!-- My Action Center: ศูนย์รวมงานค้างประจำวัน -->
     <section class="action-center" id="actionCenter" aria-labelledby="actionCenterTitle" hidden>
       <div class="action-center-head">
@@ -4897,15 +5150,31 @@ header.app-header .header-actions {
       <div class="pinned-list" id="pinnedList"></div>
     </section>
 
-    <!-- Search Bar -->
-    <div class="search-row">
-      <div class="search-wrap" role="search">
+    <!-- Search Bar + Compact AI Voice Omnibar (H1 + H3; voice hidden for SUP / unauthorized) -->
+    <div class="search-row" id="hubSearchRow">
+      <div class="search-wrap" id="hubSearchWrap" role="search">
         <label for="searchInput" class="sr-only">ค้นหาแอปพลิเคชัน</label>
         <svg class="search-ic"><use href="#i-search"/></svg>
         <input type="search" id="searchInput" class="search-input"
-               placeholder="ค้นหาแอป เช่น แจ้งซ่อม, ตารางนำชม, ตรวจเช็ค, สารบรรณ..."
+               placeholder="ค้นหาแอป เช่น แจ้งซ่อม, ตารางนำชม, ตรวจเช็ค..."
                autocomplete="off" enterkeyhint="search" />
         <button class="search-clear" id="searchClear" aria-label="ล้างคำค้นหา"><svg><use href="#i-x"/></svg></button>
+        <div class="ai-omni-slot" id="aiVoiceOmniSlot" hidden>
+          <span class="ai-omni-divider" aria-hidden="true"></span>
+          <button type="button" id="openAiWorklogBtn" class="ai-omni-btn" aria-label="บันทึกงานด้วยเสียง AI">
+            <svg class="ai-omni-mic-ic" aria-hidden="true"><use href="#i-mic"/></svg>
+            <span>พูดสั่งงาน</span>
+            <span class="ai-omni-new-badge" id="aiVoiceNewBadge"><span class="ai-omni-new-dot" aria-hidden="true"></span>ใหม่</span>
+          </button>
+        </div>
+        <div class="ai-coachmark" id="aiWorklogCoachmark" role="region" aria-label="แนะนำฟีเจอร์บันทึกงานด้วยเสียง" hidden>
+          <div class="ai-coachmark-title">ฟีเจอร์ใหม่! พูดบันทึกงาน AI</div>
+          <div class="ai-coachmark-body" id="aiCoachmarkBody">แตะไมค์นี้เพื่อพูดสรุปงาน AquaCare หรือแจ้งซ่อม AquaService ได้เลย (ช่องซ้ายใช้ค้นหาแอป)</div>
+          <div class="ai-coachmark-actions">
+            <button type="button" class="ai-cm-ghost" id="aiCoachmarkDismissBtn">ไว้ทีหลัง</button>
+            <button type="button" class="ai-cm-primary" id="aiCoachmarkTryBtn">ลองพูดเลย</button>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -5163,6 +5432,12 @@ header.app-header .header-actions {
     </div>
   </div>
 
+  <!-- Smart Scroll-to-Thumb AI Voice FAB (H1: appears only when Omnibar scrolls out of view) -->
+  <button type="button" id="aiWorklogFab" class="ai-voice-fab is-hidden" aria-label="บันทึกงานด้วยเสียง AI" title="พูดสั่งงาน AI" hidden>
+    <svg aria-hidden="true"><use href="#i-mic"/></svg>
+    <span class="ai-voice-fab-dot" id="aiWorklogFabDot" aria-hidden="true"></span>
+  </button>
+
   <!-- ===================== AI VOICE-TO-ACTION WORKLOG ROUTER MODAL ===================== -->
   <div class="modal-backdrop" id="aiWorklogModal" aria-hidden="true" inert>
     <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="aiWorklogModalTitle">
@@ -5298,7 +5573,7 @@ header.app-header .header-actions {
   const HUB_CONFIG = {
     name: "Waghor Hub",
     subtitle: "อุทยานวิทยาศาสตร์พระจอมเกล้า ณ หว้ากอ จ.ประจวบคีรีขันธ์",
-    version: "2.3.1",
+    version: "2.3.2",
     aiRouterUrl: "https://script.google.com/macros/s/AKfycby-69vDnmpGYhgeIyFdj1MSR_BCHWtApsCKe5D186lS4Zrk7X5rH3Gnp05moVQGfugRyw/exec",
     aiRouterUrlStorageKey: "waghor_ai_router_url",
     aqualabApiUrl: "https://script.google.com/macros/s/AKfycbzmysyXnWDb47Kgwfvw7wsNDYMDr03FQHa6OTa_Gjb5SBJh0Mqr9ANd81ryuEQulVq4/exec",
@@ -8948,16 +9223,51 @@ header.app-header .header-actions {
       return "";
     }
 
+    const AI_VOICE_SEEN_KEY = "waghor_ai_worklog_seen_v1";
+    const AI_VOICE_CM_DISMISSED_KEY = "waghor_ai_worklog_cm_dismissed_v1";
+
+    function isAiVoiceSeen() {
+      return safeGetStorage(localStorage, AI_VOICE_SEEN_KEY, "") === "1";
+    }
+
+    function isAiCoachmarkDismissed() {
+      return safeGetStorage(localStorage, AI_VOICE_CM_DISMISSED_KEY, "") === "1";
+    }
+
+    function syncAiVoiceOnboardingUI() {
+      const p = getAiWorklogPerms(currentUser);
+      const seen = isAiVoiceSeen();
+      const cmDismissed = isAiCoachmarkDismissed();
+      const newBadge = $("#aiVoiceNewBadge");
+      const fabDot = $("#aiWorklogFabDot");
+      const coachmark = $("#aiWorklogCoachmark");
+      if (newBadge) newBadge.hidden = seen;
+      if (fabDot) fabDot.hidden = seen;
+      if (coachmark) coachmark.hidden = !(p.allowed && !seen && !cmDismissed);
+    }
+
+    function markAiWorklogSeen() {
+      safeSetStorage(localStorage, AI_VOICE_SEEN_KEY, "1");
+      safeSetStorage(localStorage, AI_VOICE_CM_DISMISSED_KEY, "1");
+      syncAiVoiceOnboardingUI();
+    }
+
     function syncAiWorklogAccess() {
-      const bar = $("#aiWorklogBar");
-      const badge = $("#aiWorklogAppsBadge");
-      const sub = $("#aiWorklogBarSub");
+      const searchWrap = $("#hubSearchWrap");
+      const omniSlot = $("#aiVoiceOmniSlot");
+      const fab = $("#aiWorklogFab");
+      const cmBody = $("#aiCoachmarkBody");
       const addCareBtn = $("#aiAddCareBtn");
       const addServiceBtn = $("#aiAddServiceBtn");
       const p = getAiWorklogPerms(currentUser);
 
-      if (bar) bar.hidden = !p.allowed;
+      if (searchWrap) searchWrap.classList.toggle("has-ai-voice", p.allowed);
+      if (omniSlot) omniSlot.hidden = !p.allowed;
+      if (fab) fab.hidden = !p.allowed;
       if (!p.allowed) {
+        if (fab) fab.classList.add("is-hidden");
+        const cm = $("#aiWorklogCoachmark");
+        if (cm) cm.hidden = true;
         stopAiSpeechRecognition();
         const modal = $("#aiWorklogModal");
         if (modal && modal.classList.contains("open")) closeModalEl(modal);
@@ -8967,12 +9277,12 @@ header.app-header .header-actions {
       const appNames = [];
       if (p.canCare) appNames.push("AquaCare");
       if (p.canRepair) appNames.push("AquaService");
-      if (badge) badge.textContent = appNames.join(" · ");
-      if (sub) {
-        sub.textContent = `พูดหรือพิมพ์สรุปงานวันนี้ในช่องเดียว แล้วตรวจทานการ์ดก่อนบันทึกเข้า ${appNames.join(" และ ")} อัตโนมัติ`;
+      if (cmBody) {
+        cmBody.textContent = `แตะไมค์นี้เพื่อพูดสรุปงาน ${appNames.join(" หรือ ")} ได้เลย (ช่องซ้ายใช้ค้นหาแอป)`;
       }
       if (addCareBtn) addCareBtn.hidden = !p.canCare;
       if (addServiceBtn) addServiceBtn.hidden = !p.canRepair;
+      syncAiVoiceOnboardingUI();
     }
 
     function syncAiRouterUrlUI(forceExpandIfMissing) {
@@ -8993,7 +9303,15 @@ header.app-header .header-actions {
       }
     }
 
+    function clearAiSilenceTimer() {
+      if (aiWorklogState.silenceTimer) {
+        clearTimeout(aiWorklogState.silenceTimer);
+        aiWorklogState.silenceTimer = null;
+      }
+    }
+
     function stopAiSpeechRecognition() {
+      clearAiSilenceTimer();
       if (aiWorklogState.recognition) {
         try { aiWorklogState.recognition.stop(); } catch {}
       }
@@ -9019,7 +9337,107 @@ header.app-header .header-actions {
       box.hidden = false;
     }
 
-    function openAiWorklogModal() {
+    function startAiSpeechRecognition(opts) {
+      const autoStarted = Boolean(opts && opts.autoStarted);
+      const micBtn = $("#aiMicBtn");
+      const micLbl = $("#aiMicBtnLabel");
+      const textarea = $("#aiWorklogTextarea");
+      const charCounter = $("#aiCharCounter");
+      const interimEl = $("#aiInterimTranscript");
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+      if (!SpeechRec) {
+        showAiSpeechFallback("เบราว์เซอร์นี้ไม่รองรับปุ่มไมค์บนหน้าเว็บโดยตรง — กรุณาแตะช่องพิมพ์ด้านบนแล้วกดปุ่มไมโครโฟนบนแป้นพิมพ์มือถือเพื่อพูดภาษาไทยแทน");
+        if (textarea) textarea.focus();
+        return;
+      }
+      if (aiWorklogState.isListening) {
+        stopAiSpeechRecognition();
+        return;
+      }
+      try {
+        const rec = new SpeechRec();
+        rec.lang = "th-TH";
+        rec.continuous = true;
+        rec.interimResults = true;
+        let receivedSpeech = false;
+
+        rec.onstart = () => {
+          aiWorklogState.isListening = true;
+          if (micBtn) {
+            micBtn.classList.add("is-listening");
+            micBtn.setAttribute("aria-pressed", "true");
+          }
+          if (micLbl) micLbl.textContent = "หยุดฟังเสียง";
+          const fb = $("#aiSpeechFallbackBox");
+          if (fb) fb.hidden = true;
+          if (interimEl) {
+            interimEl.textContent = "กำลังฟังเสียง (ภาษาไทย)... พูดสรุปงานได้เลย";
+            interimEl.hidden = false;
+          }
+          clearAiSilenceTimer();
+          aiWorklogState.silenceTimer = setTimeout(() => {
+            if (aiWorklogState.isListening && !receivedSpeech) {
+              stopAiSpeechRecognition();
+              showAiSpeechFallback("ยังไม่ได้ยินเสียงภายใน 6 วินาที — แตะปุ่ม “พูดด้วยเสียง” เพื่อลองใหม่ หรือพิมพ์สรุปงานในช่องด้านบนได้เลย");
+            }
+          }, 6000);
+        };
+
+        rec.onresult = (event) => {
+          receivedSpeech = true;
+          clearAiSilenceTimer();
+          let finalChunk = "";
+          let interimChunk = "";
+          for (let i = event.resultIndex; i < event.results.length; i++) {
+            const tr = String(event.results[i][0].transcript || "").trim();
+            if (!tr) continue;
+            if (event.results[i].isFinal) finalChunk += (finalChunk ? " " : "") + tr;
+            else interimChunk += (interimChunk ? " " : "") + tr;
+          }
+          if (finalChunk && textarea) {
+            const cur = textarea.value.trim();
+            textarea.value = ((cur ? cur + " " : "") + finalChunk).slice(0, 3000);
+            if (charCounter) charCounter.textContent = `${textarea.value.length.toLocaleString("th-TH")} / 3,000`;
+          }
+          if (interimEl) {
+            if (interimChunk) {
+              interimEl.textContent = "กำลังฟัง: " + interimChunk;
+              interimEl.hidden = false;
+            } else {
+              interimEl.textContent = "";
+              interimEl.hidden = true;
+            }
+          }
+        };
+
+        rec.onerror = (ev) => {
+          const code = String((ev && ev.error) || "");
+          stopAiSpeechRecognition();
+          if (code === "not-allowed" || code === "service-not-allowed") {
+            showAiSpeechFallback("ไม่ได้รับอนุญาตให้ใช้ไมโครโฟนบนเบราว์เซอร์ — สามารถอนุญาตไมค์ที่แถบที่อยู่เว็บ หรือกดปุ่มไมโครโฟนบนแป้นพิมพ์มือถือแทนได้");
+          } else if (code === "no-speech") {
+            showAiSpeechFallback("ยังไม่ได้ยินเสียง — แตะปุ่ม “พูดด้วยเสียง” เพื่อลองใหม่ หรือพิมพ์สรุปงานในช่องด้านบนได้เลย");
+          } else if (code && code !== "aborted") {
+            showAiSpeechFallback("ระบบรับเสียงขัดข้อง (" + code + ") — แนะนำให้ใช้ปุ่มไมโครโฟนบนแป้นพิมพ์มือถือแทน");
+          }
+        };
+
+        rec.onend = () => {
+          stopAiSpeechRecognition();
+        };
+
+        aiWorklogState.recognition = rec;
+        rec.start();
+      } catch {
+        stopAiSpeechRecognition();
+        showAiSpeechFallback(autoStarted
+          ? "ไม่สามารถเปิดไมค์อัตโนมัติได้ — กรุณาแตะปุ่ม “พูดด้วยเสียง” อีกครั้ง หรือพิมพ์สรุปงานในช่องด้านบน"
+          : "ไม่สามารถเปิดไมโครโฟนได้ — กรุณาใช้ปุ่มไมโครโฟนบนแป้นพิมพ์มือถือแทน");
+      }
+    }
+
+    function openAiWorklogModal(opts) {
       const p = getAiWorklogPerms(currentUser);
       if (!p.allowed) {
         toast("บัญชีของคุณไม่มีสิทธิ์ใช้งานฟีเจอร์นี้");
@@ -9028,14 +9446,19 @@ header.app-header .header-actions {
       const modal = $("#aiWorklogModal");
       if (!modal) return;
 
+      markAiWorklogSeen();
       syncAiRouterUrlUI(true);
       const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SpeechRec) {
         showAiSpeechFallback("เบราว์เซอร์นี้ไม่รองรับ Web Speech API — สามารถแตะช่องพิมพ์แล้วกดปุ่มไมโครโฟนบนแป้นพิมพ์มือถือเพื่อพูดสรุปงานภาษาไทยแทนได้ทันที");
       }
       const url = getAiRouterUrl();
-      const focusTarget = url ? $("#aiWorklogTextarea") : $("#aiRouterUrlInput");
+      const autoListen = Boolean(opts && opts.autoListen) && Boolean(url);
+      const focusTarget = autoListen ? $("#aiMicBtn") : (url ? $("#aiWorklogTextarea") : $("#aiRouterUrlInput"));
       openModalEl(modal, focusTarget || $("#closeAiWorklogModal"));
+      if (autoListen) {
+        startAiSpeechRecognition({ autoStarted: true });
+      }
     }
 
     function closeAiWorklogModal() {
@@ -10064,7 +10487,45 @@ header.app-header .header-actions {
       const commitBtn = $("#aiCommitBtn");
       const resetFormBtn = $("#aiResetFormBtn");
 
-      if (openBtn) openBtn.addEventListener("click", openAiWorklogModal);
+      const fabBtn = $("#aiWorklogFab");
+      const cmTryBtn = $("#aiCoachmarkTryBtn");
+      const cmDismissBtn = $("#aiCoachmarkDismissBtn");
+      const searchRow = $("#hubSearchRow");
+
+      const triggerOneTapVoice = () => openAiWorklogModal({ autoListen: true });
+      if (openBtn) openBtn.addEventListener("click", triggerOneTapVoice);
+      if (fabBtn) fabBtn.addEventListener("click", triggerOneTapVoice);
+      if (cmTryBtn) cmTryBtn.addEventListener("click", triggerOneTapVoice);
+      if (cmDismissBtn) {
+        cmDismissBtn.addEventListener("click", () => {
+          safeSetStorage(localStorage, AI_VOICE_CM_DISMISSED_KEY, "1");
+          syncAiVoiceOnboardingUI();
+        });
+      }
+
+      if (fabBtn && searchRow) {
+        const updateFabVisibility = (omniVisible) => {
+          const p = getAiWorklogPerms(currentUser);
+          if (!p.allowed || fabBtn.hidden) {
+            fabBtn.classList.add("is-hidden");
+            return;
+          }
+          fabBtn.classList.toggle("is-hidden", omniVisible);
+        };
+        if ("IntersectionObserver" in window) {
+          const io = new IntersectionObserver((entries) => {
+            const entry = entries[0];
+            if (!entry) return;
+            updateFabVisibility(entry.isIntersecting || entry.boundingClientRect.top > 0);
+          }, { threshold: 0.05 });
+          io.observe(searchRow);
+        } else {
+          window.addEventListener("scroll", () => {
+            const rect = searchRow.getBoundingClientRect();
+            updateFabVisibility(rect.bottom > 0);
+          }, { passive: true });
+        }
+      }
       if (closeBtn) closeBtn.addEventListener("click", closeAiWorklogModal);
       if (modal) {
         modal.addEventListener("click", e => {
@@ -10136,78 +10597,7 @@ header.app-header .header-actions {
       }
 
       if (micBtn) {
-        micBtn.addEventListener("click", () => {
-          const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-          if (!SpeechRec) {
-            showAiSpeechFallback("เบราว์เซอร์นี้ไม่รองรับปุ่มไมค์บนหน้าเว็บโดยตรง — กรุณาแตะช่องพิมพ์ด้านบนแล้วกดปุ่มไมโครโฟนบนแป้นพิมพ์มือถือเพื่อพูดภาษาไทยแทน");
-            if (textarea) textarea.focus();
-            return;
-          }
-          if (aiWorklogState.isListening) {
-            stopAiSpeechRecognition();
-            return;
-          }
-          try {
-            const rec = new SpeechRec();
-            rec.lang = "th-TH";
-            rec.continuous = true;
-            rec.interimResults = true;
-
-            rec.onstart = () => {
-              aiWorklogState.isListening = true;
-              micBtn.classList.add("is-listening");
-              micBtn.setAttribute("aria-pressed", "true");
-              if (micLbl) micLbl.textContent = "หยุดฟังเสียง";
-              const fb = $("#aiSpeechFallbackBox");
-              if (fb) fb.hidden = true;
-            };
-
-            rec.onresult = (event) => {
-              let finalChunk = "";
-              let interimChunk = "";
-              for (let i = event.resultIndex; i < event.results.length; i++) {
-                const tr = String(event.results[i][0].transcript || "").trim();
-                if (!tr) continue;
-                if (event.results[i].isFinal) finalChunk += (finalChunk ? " " : "") + tr;
-                else interimChunk += (interimChunk ? " " : "") + tr;
-              }
-              if (finalChunk && textarea) {
-                const cur = textarea.value.trim();
-                textarea.value = ((cur ? cur + " " : "") + finalChunk).slice(0, 3000);
-                updateCharCount();
-              }
-              if (interimEl) {
-                if (interimChunk) {
-                  interimEl.textContent = "กำลังฟัง: " + interimChunk;
-                  interimEl.hidden = false;
-                } else {
-                  interimEl.textContent = "";
-                  interimEl.hidden = true;
-                }
-              }
-            };
-
-            rec.onerror = (ev) => {
-              const code = String((ev && ev.error) || "");
-              stopAiSpeechRecognition();
-              if (code === "not-allowed" || code === "service-not-allowed") {
-                showAiSpeechFallback("ไม่ได้รับอนุญาตให้ใช้ไมโครโฟนบนเบราว์เซอร์ — สามารถอนุญาตไมค์ที่แถบที่อยู่เว็บ หรือกดปุ่มไมโครโฟนบนแป้นพิมพ์มือถือแทนได้");
-              } else if (code && code !== "aborted" && code !== "no-speech") {
-                showAiSpeechFallback("ระบบรับเสียงขัดข้อง (" + code + ") — แนะนำให้ใช้ปุ่มไมโครโฟนบนแป้นพิมพ์มือถือแทน");
-              }
-            };
-
-            rec.onend = () => {
-              stopAiSpeechRecognition();
-            };
-
-            aiWorklogState.recognition = rec;
-            rec.start();
-          } catch {
-            stopAiSpeechRecognition();
-            showAiSpeechFallback("ไม่สามารถเปิดไมโครโฟนได้ — กรุณาใช้ปุ่มไมโครโฟนบนแป้นพิมพ์มือถือแทน");
-          }
-        });
+        micBtn.addEventListener("click", () => startAiSpeechRecognition({ autoStarted: false }));
       }
 
       if (analyzeBtn) analyzeBtn.addEventListener("click", handleAnalyzeAiWorklog);
