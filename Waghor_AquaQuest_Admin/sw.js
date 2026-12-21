@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'waghor-aquaquest-admin-';
-const CACHE_NAME = 'waghor-aquaquest-admin-v1.1.0';
+const CACHE_NAME = 'waghor-aquaquest-admin-v1.1.1';
 
 const ASSETS_TO_CACHE = [
   './',

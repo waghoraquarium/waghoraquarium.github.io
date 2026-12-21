@@ -1451,6 +1451,90 @@
   transition: background 300ms cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 </style>
+
+<style id="waghor-ui-bars-upgrade">
+/* AquaVoice Survey 04-step-dots */
+.av-step-bar {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 6px 16px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  border-top: 1px solid rgba(14, 116, 144, 0.12);
+}
+.site-header:not(.is-scrolled) .av-step-bar {
+  border-top-color: rgba(255, 255, 255, 0.18);
+}
+.av-step-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 0;
+  padding: 4px 6px;
+  border-radius: 999px;
+  color: inherit;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  opacity: 0.72;
+  transition: opacity 0.2s ease, transform 0.15s ease;
+  white-space: nowrap;
+}
+.av-step-btn:hover { opacity: 1; }
+.av-step-btn.is-active, .av-step-btn.is-done { opacity: 1; }
+.av-step-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  border: 2px solid currentColor;
+  flex-shrink: 0;
+  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.22s ease;
+}
+.av-step-btn.is-active .av-step-dot {
+  background: #0284c7;
+  border-color: #0284c7;
+  color: #ffffff;
+  transform: scale(1.08);
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.22);
+}
+.av-step-btn.is-done .av-step-dot {
+  background: #10b981;
+  border-color: #10b981;
+  color: #ffffff;
+}
+.av-step-line {
+  flex: 1 1 auto;
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.35);
+  overflow: hidden;
+  min-width: 12px;
+}
+.site-header:not(.is-scrolled) .av-step-line { background: rgba(255, 255, 255, 0.28); }
+.av-step-line-fill {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: #10b981;
+  transition: width 0.32s ease;
+}
+.av-step-line.is-filled .av-step-line-fill { width: 100%; }
+@media (max-width: 560px) {
+  .av-step-bar { padding: 5px 10px 7px; gap: 4px; }
+  .av-step-label { display: none; }
+  .av-step-btn.is-active .av-step-label { display: inline; font-size: 11.5px; }
+}
+</style>
+
 <style id="waghor-no-zoom-css">*,*::before,*::after{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y;}html,body{touch-action:pan-x pan-y!important;-ms-touch-action:pan-x pan-y!important;}@supports (-webkit-touch-callout:none){input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:max(16px,1em)!important;}}</style><script id="waghor-no-zoom-js">(function(){var o={passive:false,capture:true};var p=function(e){if(e.cancelable!==false)e.preventDefault();};var t=function(e){if((e.touches&&e.touches.length>1)||(typeof e.scale==="number"&&e.scale!==1)){if(e.cancelable!==false)e.preventDefault();}};["gesturestart","gesturechange","gestureend"].forEach(function(ev){document.addEventListener(ev,p,o);window.addEventListener(ev,p,o);});document.addEventListener("touchstart",t,o);document.addEventListener("touchmove",t,o);})();</script>
 </head>
 <body>
@@ -1465,6 +1549,23 @@
       <a href="#top" class="brand-wordmark">พิพิธภัณฑ์สัตว์น้ำหว้ากอ</a>
       <span id="header-progress" class="header-progress" aria-live="polite">ตอบแล้ว 0 / 14 ข้อ</span>
     </div>
+    <nav id="av-step-dots" class="av-step-bar" aria-label="ขั้นตอนแบบประเมิน">
+      <button type="button" class="av-step-btn is-active" data-step="1" data-target="section-demographics">
+        <span class="av-step-dot">1</span><span class="av-step-label">ข้อมูลทั่วไป</span>
+      </button>
+      <span class="av-step-line" data-line="1"><span class="av-step-line-fill"></span></span>
+      <button type="button" class="av-step-btn" data-step="2" data-target="section-satisfaction">
+        <span class="av-step-dot">2</span><span class="av-step-label">ความพึงพอใจ</span>
+      </button>
+      <span class="av-step-line" data-line="2"><span class="av-step-line-fill"></span></span>
+      <button type="button" class="av-step-btn" data-step="3" data-target="section-feedback">
+        <span class="av-step-dot">3</span><span class="av-step-label">ข้อเสนอแนะ</span>
+      </button>
+      <span class="av-step-line" data-line="3"><span class="av-step-line-fill"></span></span>
+      <button type="button" class="av-step-btn" data-step="4" data-target="submit-readiness">
+        <span class="av-step-dot">4</span><span class="av-step-label">ส่งผล</span>
+      </button>
+    </nav>
     <div id="header-progress-bar" class="header-progress-bar" aria-hidden="true"></div>
   </header>
 
@@ -2257,6 +2358,27 @@
 
         if (headerProg) headerProg.textContent = 'ตอบแล้ว ' + total + ' / 14 ข้อ';
         if (headerBar) headerBar.style.transform = 'scaleX(' + (total / 14) + ')';
+        var stepNav = document.getElementById('av-step-dots');
+        if (stepNav) {
+          var s1Done = demoCount >= 4;
+          var s2Done = scoreCount >= 10;
+          var fbInput = document.getElementById('feedback-text') || document.querySelector('#section-feedback textarea');
+          var s3Done = s1Done && s2Done && !!(fbInput && fbInput.value && fbInput.value.trim().length > 0);
+          var activeStep = !s1Done ? 1 : (!s2Done ? 2 : (s3Done ? 4 : 3));
+          stepNav.querySelectorAll('.av-step-btn').forEach(function(btn) {
+            var n = parseInt(btn.getAttribute('data-step'), 10);
+            var isDone = (n === 1 && s1Done) || (n === 2 && s2Done) || (n === 3 && s3Done);
+            btn.classList.toggle('is-done', isDone);
+            btn.classList.toggle('is-active', !isDone && n === activeStep);
+            var dot = btn.querySelector('.av-step-dot');
+            if (dot) dot.textContent = isDone ? '✓' : String(n);
+          });
+          stepNav.querySelectorAll('.av-step-line').forEach(function(line) {
+            var ln = parseInt(line.getAttribute('data-line'), 10);
+            var filled = (ln === 1 && s1Done) || (ln === 2 && s1Done && s2Done) || (ln === 3 && s1Done && s2Done);
+            line.classList.toggle('is-filled', filled);
+          });
+        }
         if (meterFill) meterFill.style.transform = 'scaleX(' + (total / 14) + ')';
         if (railCount) railCount.textContent = scoreCount + ' / 10 ข้อ';
         if (railFill) railFill.style.transform = 'scaleX(' + (scoreCount / 10) + ')';
@@ -2658,5 +2780,20 @@
       }
     })();
   </script>
+
+<script id="waghor-av-step-dots-js">
+(function() {
+  var nav = document.getElementById('av-step-dots');
+  if (!nav) return;
+  nav.querySelectorAll('.av-step-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var targetId = btn.getAttribute('data-target');
+      var el = targetId ? document.getElementById(targetId) : null;
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+})();
+</script>
+
 </body>
 </html>

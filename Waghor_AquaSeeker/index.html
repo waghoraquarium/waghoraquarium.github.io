@@ -2066,6 +2066,51 @@ button {
 .btn-primary { padding: 8px 16px !important; }
 .btn-secondary { padding: 8px 12px !important; }
 </style>
+
+<style id="waghor-ui-bars-upgrade">
+/* AquaSeeker v2.0 08-terminal-ascii Progress Bar */
+.as-ascii-wrap {
+  margin-top: 10px;
+  padding: 8px 10px;
+  background: rgba(0, 18, 6, 0.92);
+  border: 1px solid rgba(0, 255, 65, 0.45);
+  border-radius: 0;
+  font-family: ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #00FF41;
+  text-shadow: 0 0 8px rgba(0, 255, 65, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.as-ascii-bar {
+  letter-spacing: 0.06em;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.as-ascii-meta {
+  color: #FFB000;
+  font-weight: 700;
+  font-size: 11px;
+  text-shadow: 0 0 6px rgba(255, 176, 0, 0.4);
+  white-space: nowrap;
+}
+.as-ascii-cursor {
+  display: inline-block;
+  width: 7px;
+  height: 12px;
+  background: #00FF41;
+  vertical-align: middle;
+  margin-left: 4px;
+  animation: asAsciiBlink 1s steps(2, start) infinite;
+}
+@keyframes asAsciiBlink { to { visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { .as-ascii-cursor { animation: none; } }
+</style>
+
 <style id="waghor-no-zoom-css">*,*::before,*::after{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y;}html,body{touch-action:pan-x pan-y!important;-ms-touch-action:pan-x pan-y!important;}@supports (-webkit-touch-callout:none){input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:max(16px,1em)!important;}}</style><script id="waghor-no-zoom-js">(function(){var o={passive:false,capture:true};var p=function(e){if(e.cancelable!==false)e.preventDefault();};var t=function(e){if((e.touches&&e.touches.length>1)||(typeof e.scale==="number"&&e.scale!==1)){if(e.cancelable!==false)e.preventDefault();}};["gesturestart","gesturechange","gestureend"].forEach(function(ev){document.addEventListener(ev,p,o);window.addEventListener(ev,p,o);});document.addEventListener("touchstart",t,o);document.addEventListener("touchmove",t,o);})();</script>
 </head>
 <body>
@@ -2119,6 +2164,10 @@ button {
             </div>
             <div class="progress-track">
               <div class="progress-fill" id="missionProgressBar"></div>
+            </div>
+            <div class="as-ascii-wrap" id="seekerAsciiWrap" aria-live="polite">
+              <span class="as-ascii-bar" id="seekerAsciiBar">[░░░░░░░░░░] 0%</span>
+              <span class="as-ascii-meta"><span id="seekerAsciiMeta">0/2 TARGETS</span><span class="as-ascii-cursor" aria-hidden="true"></span></span>
             </div>
             <button type="button" class="btn-primary full" id="btnGoClaimCert" style="display:none;">
               ปลดล็อกครบแล้ว รับเกียรติบัตร (A4)
@@ -3076,6 +3125,14 @@ button {
         el.scanProgressHud.textContent = `${done} / ${total}`;
         el.missionBigCount.textContent = `${done} / ${total}`;
         el.missionProgressBar.style.width = `${pct}%`;
+        const asciiBarEl = document.getElementById('seekerAsciiBar');
+        const asciiMetaEl = document.getElementById('seekerAsciiMeta');
+        if (asciiBarEl && asciiMetaEl) {
+          const filledCells = Math.round((pct / 100) * 10);
+          const barStr = '█'.repeat(Math.max(0, Math.min(10, filledCells))) + '░'.repeat(Math.max(0, 10 - filledCells));
+          asciiBarEl.textContent = `[${barStr}] ${Math.round(pct)}%`;
+          asciiMetaEl.textContent = `${done}/${total} TARGETS // ${pct >= 100 ? 'COMPLETE' : 'SCANNING'}`;
+        }
         el.rankPreviewTag.textContent = `ยศปัจจุบัน: ${rk.letter}`;
         el.finalRankBadge.textContent = `${rk.code} • ${rk.title}`;
 

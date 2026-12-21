@@ -812,24 +812,128 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       animation: waghorRowSavedFlashDark 1.2s var(--ease-out) 1;
     }
 
-    /* Overdrive 4.2 — SVG Daily Load Timeline */
-    .wtl-svg text {
-      font-family: 'IBM Plex Sans Thai', system-ui, sans-serif;
+    /* Overdrive 4.2 — Responsive HTML/CSS Daily Load Timeline */
+    .wtl-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 2px;
     }
-    .wtl-mono {
+    .wtl-canvas {
+      position: relative;
+      min-width: 520px;
+      padding: 0 20px;
+      box-sizing: border-box;
+    }
+    .wtl-axis {
+      position: relative;
+      height: 20px;
+      margin-bottom: 4px;
+    }
+    .wtl-tick-label {
+      position: absolute;
+      top: 0;
+      transform: translateX(-50%);
       font-family: 'JetBrains Mono', ui-monospace, monospace;
       font-variant-numeric: tabular-nums;
+      font-size: 11px;
+      line-height: 18px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      user-select: none;
+    }
+    .wtl-lanes {
+      position: relative;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .wtl-gridline {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 0;
+      border-left: 1px dashed var(--border-strong);
+      opacity: 0.45;
+      pointer-events: none;
     }
     .wtl-bar {
+      position: absolute;
+      height: 30px;
+      min-width: 56px;
+      border-radius: 8px;
+      padding: 0 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-family: 'IBM Plex Sans Thai', system-ui, sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.1;
+      text-align: left;
       cursor: pointer;
-      transition: opacity 150ms ease, filter 150ms ease;
+      overflow: hidden;
+      white-space: nowrap;
+      box-sizing: border-box;
+      transition: transform 140ms ease, filter 140ms ease, box-shadow 140ms ease;
     }
-    .wtl-bar:hover {
-      filter: brightness(1.08);
+    .wtl-bar-speaker {
+      background: var(--orange-soft);
+      border: 1.25px solid var(--orange-500);
+      color: var(--orange-600);
+    }
+    .wtl-bar-self {
+      background: var(--sky-soft);
+      border: 1.25px solid var(--blue-500);
+      color: var(--blue-600);
     }
     .wtl-bar-unparsed {
-      stroke-dasharray: 4 3;
+      background: var(--surface-solid);
+      border: 1.25px dashed var(--border-strong);
+      color: var(--ink-muted);
     }
+    .wtl-bar:hover {
+      filter: brightness(0.97);
+      transform: translateY(-1px);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.09);
+      z-index: 2;
+    }
+    html[data-theme="dark"] .wtl-bar:hover {
+      filter: brightness(1.12);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+    .wtl-bar:focus-visible {
+      outline: 2px solid var(--blue-500);
+      outline-offset: 2px;
+      z-index: 3;
+    }
+    .wtl-bar-org {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .wtl-bar-count {
+      flex-shrink: 0;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: 11px;
+      font-weight: 600;
+      opacity: 0.88;
+    }
+    .wtl-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      vertical-align: middle;
+      margin-right: 3px;
+    }
+    .wtl-dot-speaker { background: var(--orange-500); }
+    .wtl-dot-self { background: var(--blue-500); }
 
     /* Overdrive 4.3 — Smooth Transitions (0fr->1fr & View Transitions) */
     .past-accordion {
@@ -1721,17 +1825,17 @@ html[data-theme="dark"] .waka-pill-btn:hover,
 
         <!-- Overdrive 4.2: Today Daily Load Timeline Strip (08:00-16:30) -->
         <div id="todayLoadCard" class="hidden glass-card rounded-2xl p-3.5 sm:p-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <button id="todayLoadToggleBtn" type="button" class="btn-compact min-h-[44px] inline-flex items-center gap-2 text-left font-bold text-sm" style="color: var(--ink);" aria-expanded="true" aria-controls="todayLoadAccordion">
+          <button id="todayLoadToggleBtn" type="button" class="btn-compact min-h-[44px] w-full flex items-center justify-between gap-2 text-left font-bold text-sm cursor-pointer" style="color: var(--ink);" aria-expanded="true" aria-controls="todayLoadAccordion">
+            <span class="flex flex-wrap items-center gap-2 min-w-0">
               <span class="today-anchor-badge mt-0"><span class="today-anchor-dot" aria-hidden="true"></span>TODAY</span>
               <span>ไทม์ไลน์ภาระงานวันนี้ (08:00–16:30)</span>
               <span id="todayLoadSummaryMeta" class="text-xs font-medium font-mono-num" style="color: var(--ink-muted);"></span>
-              <i id="todayLoadChevron" data-lucide="chevron-down" class="w-4 h-4 shrink-0 transition-transform" style="color: var(--ink-muted); transform: rotate(180deg);"></i>
-            </button>
-          </div>
+            </span>
+            <i id="todayLoadChevron" data-lucide="chevron-down" class="w-4 h-4 shrink-0 transition-transform" style="color: var(--ink-muted); transform: rotate(180deg);"></i>
+          </button>
           <div id="todayLoadAccordion" class="past-accordion is-open">
             <div class="past-accordion-inner">
-              <div id="todayLoadTimeline" class="pt-3"></div>
+              <div id="todayLoadTimeline" class="pt-2.5"></div>
             </div>
           </div>
         </div>
@@ -5954,34 +6058,37 @@ function sendWaghorPush(payload) {
           if (curV > peakV) peakV = curV;
         });
 
-        const W = 540, PAD_L = 12, PAD_R = 12, AXIS_Y = 22, LANE_H = 26, LANE_GAP = 6;
-        const plotW = W - PAD_L - PAD_R;
-        const H = AXIS_Y + 8 + laneEnds.length * (LANE_H + LANE_GAP) + 6;
-        const xFor = min => PAD_L + ((min - WTL_START_MIN) / WTL_SPAN_MIN) * plotW;
+        const LANE_H = 30, LANE_GAP = 6, PAD_Y = 7;
+        const lanesHeight = PAD_Y * 2 + laneEnds.length * LANE_H + Math.max(0, laneEnds.length - 1) * LANE_GAP;
+        const pctFor = min => Math.max(0, Math.min(100, ((min - WTL_START_MIN) / WTL_SPAN_MIN) * 100));
 
         const ticks = [8, 9, 10, 11, 12, 13, 14, 15, 16];
-        const gridSvg = ticks.map(h => {
-          const x = xFor(h * 60).toFixed(1);
+        const axisHtml = ticks.map(h => {
+          const left = pctFor(h * 60).toFixed(3);
           const lbl = String(h).padStart(2, '0') + ':00';
-          return `<line x1="${x}" y1="${AXIS_Y}" x2="${x}" y2="${H - 4}" stroke="var(--border-strong)" stroke-opacity="0.45" stroke-dasharray="2 3" /><text x="${x}" y="13" text-anchor="middle" fill="var(--ink-muted)" font-size="10" class="wtl-mono">${lbl}</text>`;
-        }).join('') + `<line x1="${xFor(WTL_END_MIN).toFixed(1)}" y1="${AXIS_Y}" x2="${xFor(WTL_END_MIN).toFixed(1)}" y2="${H - 4}" stroke="var(--border-strong)" stroke-opacity="0.45" stroke-dasharray="2 3" />`;
+          return `<span class="wtl-tick-label" style="left:${left}%;">${lbl}</span>`;
+        }).join('');
 
-        const barsSvg = items.map(it => {
-          const x = xFor(it.start);
-          const w = Math.max(24, xFor(it.end) - x);
-          const y = AXIS_Y + 6 + it.lane * (LANE_H + LANE_GAP);
+        const gridHtml = ticks.map(h => {
+          const left = pctFor(h * 60).toFixed(3);
+          return `<span class="wtl-gridline" style="left:${left}%;" aria-hidden="true"></span>`;
+        }).join('');
+
+        const barsHtml = items.map(it => {
+          const leftPct = pctFor(it.start);
+          const rightPct = pctFor(it.end);
+          const widthPct = Math.max(5.5, rightPct - leftPct);
+          const clampedLeft = Math.min(leftPct, 100 - widthPct);
+          const topPx = PAD_Y + it.lane * (LANE_H + LANE_GAP);
           const needsGuide = it.r.speaker === 'ขอ';
-          const fill = it.unparsed ? 'var(--surface-solid)' : (needsGuide ? 'var(--orange-soft)' : 'var(--sky-soft)');
-          const stroke = it.unparsed ? 'var(--border-strong)' : (needsGuide ? 'var(--orange-500)' : 'var(--blue-500)');
-          const ink = it.unparsed ? 'var(--ink-muted)' : (needsGuide ? 'var(--orange-600)' : 'var(--blue-600)');
-          const shortOrg = String(it.r.org || '').slice(0, w > 180 ? 28 : (w > 110 ? 16 : 9));
-          const titleTxt = `${it.r.org || ''} (${it.label}) · ${formatNum(it.visitors)} คน · ${it.r.speaker === 'ขอ' ? 'ขอวิทยากร' : 'ไม่ขอ'} · ${it.r.assignee || 'ยังไม่มอบหมาย'}`;
+          const toneCls = it.unparsed ? 'wtl-bar-unparsed' : (needsGuide ? 'wtl-bar-speaker' : 'wtl-bar-self');
+          const orgName = String(it.r.org || 'ไม่ระบุหน่วยงาน');
+          const titleTxt = `${orgName} (${it.label}) · ${formatNum(it.visitors)} คน · ${needsGuide ? 'ขอวิทยากร' : 'ไม่ขอ'} · ${it.r.assignee || 'ยังไม่มอบหมาย'}`;
           return `
-            <g class="wtl-bar${it.unparsed ? ' wtl-bar-unparsed' : ''}" data-edit-id="${escapeHtml(it.r.id)}" role="button" tabindex="0" aria-label="${escapeHtml(titleTxt)}">
-              <title>${escapeHtml(titleTxt)}</title>
-              <rect x="${x.toFixed(1)}" y="${y}" width="${w.toFixed(1)}" height="${LANE_H}" rx="7" fill="${fill}" stroke="${stroke}" stroke-width="1.25" />
-              <text x="${(x + 8).toFixed(1)}" y="${y + 16.5}" fill="${ink}" font-size="11" font-weight="600">${escapeHtml(shortOrg)} (${formatNum(it.visitors)})</text>
-            </g>`;
+            <button type="button" class="wtl-bar ${toneCls}" data-edit-id="${escapeHtml(it.r.id)}" style="left:${clampedLeft.toFixed(3)}%;width:${widthPct.toFixed(3)}%;top:${topPx}px;" title="${escapeHtml(titleTxt)}" aria-label="${escapeHtml(titleTxt)}">
+              <span class="wtl-bar-org">${escapeHtml(orgName)}</span>
+              <span class="wtl-bar-count">${formatNum(it.visitors)}</span>
+            </button>`;
         }).join('');
 
         const overlapBadge = peakG >= 2
@@ -5991,17 +6098,23 @@ function sendWaghorPush(payload) {
         return `
           <div class="space-y-2">
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-              <span class="font-semibold" style="color: var(--ink-secondary);">ไทม์ไลน์ช่วงเวลา (08:00–16:30)</span>
-              <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="font-medium" style="color: var(--ink-muted);">ช่วงเวลา 08:00–16:30 (คลิกแท่งเพื่อดู/แก้ไข)</span>
+              <div class="flex items-center gap-2 flex-wrap">
                 ${overlapBadge}
-                <span class="text-[11.5px]" style="color: var(--ink-muted);">● ส้ม = ขอวิทยากร · ฟ้า = ไม่ขอ</span>
+                <span class="text-[11.5px] inline-flex items-center gap-2" style="color: var(--ink-muted);">
+                  <span><span class="wtl-dot wtl-dot-speaker" aria-hidden="true"></span>ขอวิทยากร</span>
+                  <span><span class="wtl-dot wtl-dot-self" aria-hidden="true"></span>ไม่ขอ</span>
+                </span>
               </div>
             </div>
-            <div class="w-full overflow-x-auto">
-              <svg class="wtl-svg w-full min-w-[360px]" viewBox="0 0 ${W} ${H}" role="img" aria-label="กราฟไทม์ไลน์ภาระงานรายวัน 08:00 ถึง 16:30">
-                ${gridSvg}
-                ${barsSvg}
-              </svg>
+            <div class="wtl-scroll" role="region" aria-label="ไทม์ไลน์ภาระงานรายวัน 08:00 ถึง 16:30">
+              <div class="wtl-canvas">
+                <div class="wtl-axis" aria-hidden="true">${axisHtml}</div>
+                <div class="wtl-lanes" style="height:${lanesHeight}px;">
+                  ${gridHtml}
+                  ${barsHtml}
+                </div>
+              </div>
             </div>
           </div>`;
       }

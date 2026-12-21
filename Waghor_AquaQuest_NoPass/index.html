@@ -1923,6 +1923,68 @@ button.arrow-pill.right-ok{background:#e6f6ee;border:1.5px solid #7ecaa2;color:#
   outline-offset: 2px !important;
 }
 </style>
+
+<style id="waghor-ui-bars-upgrade">
+/* WAGHOR AQUA QUEST 09-xp-level-up Progress Bar */
+.aq-xp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+.aq-xp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  box-shadow: 0 3px 10px rgba(217, 119, 6, 0.30);
+}
+.aq-xp-rank {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #0369a1;
+}
+.progress.aq-xp-track {
+  position: relative;
+  height: 18px !important;
+  border-radius: 999px !important;
+  background: #e0f2fe !important;
+  border: 2px solid #bae6fd;
+  box-shadow: inset 0 2px 4px rgba(12, 74, 110, 0.12);
+  overflow: hidden;
+}
+.progress.aq-xp-track i#progBar {
+  position: relative;
+  background: linear-gradient(90deg, #0ea5e9 0%, #10b981 55%, #f59e0b 100%) !important;
+  border-radius: 999px;
+  transition: width 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 0 12px rgba(14, 165, 233, 0.45);
+}
+.progress.aq-xp-track i#progBar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.5) 50%, transparent 100%);
+  transform: translateX(-100%);
+  animation: aqXpShimmer 2.4s ease-in-out infinite;
+}
+@keyframes aqXpShimmer {
+  0% { transform: translateX(-100%); }
+  65%, 100% { transform: translateX(180%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .progress.aq-xp-track i#progBar::after { animation: none; }
+}
+</style>
+
 </head>
 <body>
 <div id="wg-splash-overlay" class="noprint" role="presentation" aria-hidden="true">
@@ -2022,7 +2084,11 @@ button.arrow-pill.right-ok{background:#e6f6ee;border:1.5px solid #7ecaa2;color:#
   <div class="card">
     <div class="no-refresh-warn" id="mapWarnBanner" role="status"><svg class="nrw-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span><span class="nrw-t">บันทึกความคืบหน้าอัตโนมัติ</span><span class="nrw-s">หากรีเฟรชกลางด่านจะต้องเริ่มเล่นด่านนั้นใหม่</span></span></div>
     <div id="hello" style="font-family:Prompt,Sarabun,Thonburi,Tahoma,sans-serif;font-weight:600;margin-bottom:8px;font-size:1.05rem"></div>
-    <div class="progress"><i id="progBar" style="width:0"></i></div>
+    <div class="aq-xp-header" id="aqXpHeader">
+      <span class="aq-xp-badge" id="aqXpLvlBadge">⭐ LV.1</span>
+      <span class="aq-xp-rank" id="aqXpRankTxt">นักสำรวจฝึกหัด</span>
+    </div>
+    <div class="progress aq-xp-track"><i id="progBar" style="width:0"></i></div>
     <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:.92rem;color:var(--muted)">
       <span id="progTxt">ผ่าน 0/7 ด่าน [เกณฑ์ผ่านด่าน 50% · (เฉพาะด่านที่ 5-6 ใช้ 60%)]</span><span id="scoreTxt">คะแนนรวม 0</span></div>
   </div>
@@ -3038,6 +3104,16 @@ function renderMap(){
   });
   const highPassIds=STAGES_DATA.filter(s=>(s.passRate||PASS_RATE)>0.5).map(s=>s.id).join('–');
   document.getElementById('progBar').style.width=(p/totalStages*100)+'%';
+  const aqLvlBadge=document.getElementById('aqXpLvlBadge');
+  const aqRankTxt=document.getElementById('aqXpRankTxt');
+  if(aqLvlBadge&&aqRankTxt){
+    const lv=Math.min(totalStages,p+1);
+    const ranksTh=['นักสำรวจฝึกหัด','นักดำน้ำมือใหม่','ผู้พิทักษ์แนวปะการัง','นักชีววิทยาทางทะเล','กัปตันทะเลลึก','ผู้เชี่ยวชาญโลกใต้น้ำ','ผู้พิชิตโลกใต้น้ำ 👑'];
+    const ranksEn=['Rookie Explorer','Junior Diver','Reef Guardian','Marine Biologist','Deep-Sea Captain','Ocean Specialist','Ocean Master 👑'];
+    const rIdx=Math.min(ranksTh.length-1,p);
+    aqLvlBadge.textContent=p>=totalStages?L('👑 MAX LV','👑 MAX LV'):`⭐ LV.${lv}/${totalStages}`;
+    aqRankTxt.textContent=L(ranksTh[rIdx],ranksEn[rIdx]);
+  }
   document.getElementById('progTxt').textContent=L(`ผ่าน ${p}/${totalStages} ด่าน (เกณฑ์ผ่านด่าน 50%${highPassIds?` · ด่าน ${highPassIds} ใช้ 60%`:''})`,`Passed ${p}/${totalStages} stages (50% to pass${highPassIds?`; Stages ${highPassIds} need 60%`:''})`);
   document.getElementById('scoreTxt').textContent=L(`คะแนนรวม ${tot}`,`Total Score: ${tot}`);
   document.getElementById('hello').textContent=S.name

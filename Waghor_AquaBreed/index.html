@@ -3426,6 +3426,67 @@ html[data-theme="dark"] {
 }
 
 </style>
+
+<style id="waghor-ui-bars-upgrade">
+/* AquaBreed 05-label-reveal Mobile Bottom Dock */
+@media (max-width: 767px) {
+  .bot-dock.wsu-bottom-dock {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px !important;
+    padding: 6px !important;
+  }
+  .bot-dock.wsu-bottom-dock .wsu-bottom-btn {
+    flex: 0 0 46px;
+    min-width: 44px;
+    min-height: 44px;
+    height: 44px;
+    flex-direction: row !important;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    padding: 0 8px !important;
+    border-radius: 16px !important;
+    overflow: visible;
+    transition: flex-grow 0.26s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.22s ease, color 0.22s ease, padding 0.22s ease;
+  }
+  .bot-dock.wsu-bottom-dock .wsu-bottom-btn .wsu-nav-lbl {
+    max-width: 0;
+    opacity: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    margin: 0 !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    transition: max-width 0.26s ease, opacity 0.2s ease, margin-left 0.22s ease;
+  }
+  .bot-dock.wsu-bottom-dock .wsu-bottom-btn.active {
+    flex: 1 1 auto !important;
+    padding: 0 12px !important;
+    background: linear-gradient(135deg, #047857, #059669) !important;
+    color: #ffffff !important;
+    box-shadow: 0 6px 16px rgba(4, 120, 87, 0.30);
+  }
+  .bot-dock.wsu-bottom-dock .wsu-bottom-btn.active svg,
+  .bot-dock.wsu-bottom-dock .wsu-bottom-btn.active i {
+    color: #ffffff !important;
+    stroke: #ffffff !important;
+    flex-shrink: 0;
+  }
+  .bot-dock.wsu-bottom-dock .wsu-bottom-btn.active .wsu-nav-lbl {
+    max-width: 118px;
+    opacity: 1;
+    margin-left: 6px !important;
+    color: #ffffff !important;
+  }
+  .bot-dock.wsu-bottom-dock .wsu-bottom-btn .wsu-bottom-badge {
+    top: 2px !important;
+    right: 2px !important;
+  }
+}
+</style>
+
 <style id="waghor-no-zoom-css">*,*::before,*::after{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y;}html,body{touch-action:pan-x pan-y!important;-ms-touch-action:pan-x pan-y!important;}@supports (-webkit-touch-callout:none){input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:max(16px,1em)!important;}}</style><script id="waghor-no-zoom-js">(function(){var o={passive:false,capture:true};var p=function(e){if(e.cancelable!==false)e.preventDefault();};var t=function(e){if((e.touches&&e.touches.length>1)||(typeof e.scale==="number"&&e.scale!==1)){if(e.cancelable!==false)e.preventDefault();}};["gesturestart","gesturechange","gestureend"].forEach(function(ev){document.addEventListener(ev,p,o);window.addEventListener(ev,p,o);});document.addEventListener("touchstart",t,o);document.addEventListener("touchmove",t,o);})();</script>
 </head>
 <body class="pb-28 md:pb-10">
