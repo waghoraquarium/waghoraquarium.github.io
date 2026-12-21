@@ -1,9 +1,12 @@
 const CACHE_PREFIX = 'waghor-aquaquest-pin-';
-const CACHE_NAME = 'waghor-aquaquest-pin-v1.0.3';
+const CACHE_NAME = 'waghor-aquaquest-pin-v1.1.0';
 
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
+  './WAGHOR_AQUA_QUEST_Password.html',
+  './manifest.json',
+  'https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js',
   '../shared/aquaquest/wg-splash.webp?v=1',
   '../shared/aquaquest/logo.webp?v=1',
   '../shared/aquaquest/s4_sun.webp?v=1',
@@ -31,6 +34,52 @@ const ASSETS_TO_CACHE = [
   '../shared/aquaquest/waka-think.webp?v=1',
   '../shared/aquaquest/waka-thumb.webp?v=1',
   '../shared/aquaquest/cert-template.webp?v=1',
+  '../shared/aquaquest/s4_striped_snakehead.webp?v=20261221',
+  '../shared/aquaquest/s4_fusilier.webp?v=20261221',
+  '../shared/aquaquest/shark.webp?v=20261221',
+  '../shared/aquaquest/puffer.webp?v=20261221',
+  '../shared/aquaquest/mahseer.webp?v=20261221',
+  '../shared/aquaquest/hab_waterfall.webp?v=20261221',
+  '../shared/aquaquest/s2_featherback.webp?v=20261221',
+  '../shared/aquaquest/hab_river.webp?v=20261221',
+  '../shared/aquaquest/mudskipper.webp?v=20261221',
+  '../shared/aquaquest/clownfish.webp?v=20261221',
+  '../shared/aquaquest/whaleshark.webp?v=20261221',
+  '../shared/aquaquest/hab_opensea.webp?v=20261221',
+  '../shared/aquaquest/s3_jellyfish.webp?v=20261221',
+  '../shared/aquaquest/aid_vinegar.webp?v=20261221',
+  '../shared/aquaquest/aid_hotwater.webp?v=20261221',
+  '../shared/aquaquest/g1_snakehead.webp?v=20261221',
+  '../shared/aquaquest/g1_parrot.webp?v=20261221',
+  '../shared/aquaquest/g1_blackchin.webp?v=20261221',
+  '../shared/aquaquest/g1_guppy.webp?v=20261221',
+  '../shared/aquaquest/g1_pacu.webp?v=20261221',
+  '../shared/aquaquest/g1_featherback.webp?v=20261221',
+  '../shared/aquaquest/g1_silverbarb.webp?v=20261221',
+  '../shared/aquaquest/g1_alligatorgar.webp?v=20261221',
+  '../shared/aquaquest/batfish.webp?v=20261221',
+  '../shared/aquaquest/dolphin.webp?v=20261221',
+  '../shared/aquaquest/dugong.webp?v=20261221',
+  '../shared/aquaquest/grouper.webp?v=20261221',
+  '../shared/aquaquest/seacucumber.webp?v=20261221',
+  '../shared/aquaquest/seahorse.webp?v=20261221',
+  '../shared/aquaquest/seastar.webp?v=20261221',
+  '../shared/aquaquest/stingray.webp?v=20261221',
+  '../shared/aquaquest/turtleside.webp?v=20261221',
+  '../shared/aquaquest/plasticbag.webp?v=20261221',
+  '../shared/aquaquest/bottle.webp?v=20261221',
+  '../shared/aquaquest/can.webp?v=20261221',
+  '../shared/aquaquest/battery.webp?v=20261221',
+  '../shared/aquaquest/fruit.webp?v=20261221',
+  '../shared/aquaquest/bulb.webp?v=20261221',
+  '../shared/aquaquest/foam.webp?v=20261221',
+  '../shared/aquaquest/leaves.webp?v=20261221',
+  '../shared/aquaquest/mask.webp?v=20261221',
+  '../shared/aquaquest/milkbox.webp?v=20261221',
+  '../shared/aquaquest/bin_hazard.webp?v=20261221',
+  '../shared/aquaquest/bin_organic.webp?v=20261221',
+  '../shared/aquaquest/bin_hard.webp?v=20261221',
+  '../shared/aquaquest/bin_easy.webp?v=20261221',
   '../shared/aquaquest/ear-ok_1.mp3?v=1',
   '../shared/aquaquest/ear-ok_2.mp3?v=1',
   '../shared/aquaquest/ear-ok_3.mp3?v=1',
@@ -38,6 +87,8 @@ const ASSETS_TO_CACHE = [
   '../shared/aquaquest/ear-lose.mp3?v=1',
   '../shared/aquaquest/ear-admin_reset.mp3?v=1',
   '../shared/aquaquest/ear-ambience_underwater.mp3?v=1',
+  '../shared/aquaquest/ear-admin_open.mp3?v=1',
+  '../shared/aquaquest/ear-admin_save.mp3?v=1',
   'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js',
   'https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Prompt:wght@400;600;700;800&family=Sarabun:wght@400;600;700&display=swap'
 ];
@@ -55,7 +106,7 @@ self.addEventListener('install', (event) => {
         Promise.allSettled(
           ASSETS_TO_CACHE.map((asset) =>
             cache.add(asset).catch((err) => {
-              console.warn('AquaQuest PIN SW pre-cache notice:', asset, err);
+              console.warn('AquaQuest Admin SW pre-cache notice:', asset, err);
               throw err;
             })
           )
@@ -90,7 +141,7 @@ function isCacheableResponse(response, url) {
 function offlineFallbackResponse(isNavigate) {
   if (isNavigate) {
     return new Response(
-      '<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><title>ออฟไลน์ - WAGHOR AQUA QUEST</title></head><body><h1>ไม่สามารถเชื่อมต่อเครือข่ายได้</h1><p>กรุณาตรวจสอบการเชื่อมต่ออินเทอร์เน็ตแล้วลองใหม่อีกครั้ง</p></body></html>',
+      '<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><title>ออฟไลน์ - WAGHOR AQUA QUEST (Admin)</title></head><body><h1>ไม่สามารถเชื่อมต่อเครือข่ายได้</h1><p>กรุณาตรวจสอบการเชื่อมต่ออินเทอร์เน็ตแล้วลองใหม่อีกครั้ง</p></body></html>',
       {
         status: 503,
         statusText: 'Service Unavailable',
@@ -133,6 +184,7 @@ self.addEventListener('fetch', (event) => {
         })
         .catch(() =>
           caches.match(request)
+            .then((cached) => cached || caches.match('./WAGHOR_AQUA_QUEST_Password.html'))
             .then((cached) => cached || caches.match('./index.html'))
             .then((cached) => cached || caches.match('./'))
             .then((cached) => cached || offlineFallbackResponse(true))

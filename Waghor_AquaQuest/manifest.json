@@ -1,0 +1,19 @@
+{
+  "name": "WAGHOR AQUA QUEST ภารกิจพิชิตโลกใต้น้ำ",
+  "short_name": "AquaQuest",
+  "description": "WAGHOR AQUA QUEST ภารกิจพิชิตโลกใต้น้ำ เกมการเรียนรู้ พิพิธภัณฑ์สัตว์น้ำหว้ากอ",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#3f8db5",
+  "background_color": "#cfe2eb",
+  "icons": [
+    {
+      "src": "../shared/aquaquest/logo.webp?v=1",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "any maskable"
+    }
+  ]
+}
