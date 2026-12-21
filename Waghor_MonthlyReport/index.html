@@ -1641,11 +1641,11 @@
                     <div id="s5-fb-views" class="font-display font-bold text-2xl mt-0.5" style="color: #1E3A8A;">0</div>
                   </div>
                   <div class="p-3 rounded-xl border" style="background: #ECFEFF; border-color: #A5F3FC;">
-                    <div class="text-[11px]" style="color: #0E7490;">Reach (การเข้าถึง)</div>
+                    <div class="text-[11px]" style="color: #0E7490;">Engagements (การโต้ตอบ)</div>
                     <div id="s5-fb-reach" class="font-display font-bold text-2xl mt-0.5" style="color: #164E63;">0</div>
                   </div>
                   <div class="p-3 rounded-xl border" style="background: #F5F3FF; border-color: #DDD6FE;">
-                    <div class="text-[11px]" style="color: #6D28D9;">Interactions (มีส่วนร่วม)</div>
+                    <div class="text-[11px]" style="color: #6D28D9;">Shares (การแชร์)</div>
                     <div id="s5-fb-inter" class="font-display font-bold text-2xl mt-0.5" style="color: #4C1D95;">0</div>
                   </div>
                 </div>
@@ -2088,7 +2088,7 @@
           adminSummaryText: 'รับ 32 (ใน 18 / นอก 14) · ส่ง 13 · รวม 45 ฉบับ',
           admin: { inInternal: 18, inExternal: 14, inTotal: 32, outgoing: 13, total: 45 },
           fbSummaryText: '14 โพสต์ · Views 42,500 · Reach 28,400 · Interactions 3,120',
-          fb: { posts: 14, views: 42500, reach: 28400, interactions: 3120 },
+          fb: { posts: 14, views: 42500, engagements: 3120, shares: 420, reach: 420, interactions: 3120 },
           dev: {
             enabled: true,
             hasDev: true,
@@ -2502,8 +2502,8 @@
       const fb = edu.fb || {};
       document.getElementById('s5-fb-posts-badge').textContent = `${fmtNum(fb.posts)} โพสต์`;
       document.getElementById('s5-fb-views').textContent = fmtNum(fb.views);
-      document.getElementById('s5-fb-reach').textContent = fmtNum(fb.reach);
-      document.getElementById('s5-fb-inter').textContent = fmtNum(fb.interactions);
+      document.getElementById('s5-fb-reach').textContent = fmtNum(fb.engagements !== undefined ? fb.engagements : fb.interactions);
+      document.getElementById('s5-fb-inter').textContent = fmtNum(fb.shares !== undefined ? fb.shares : fb.reach);
 
       const devSec = document.getElementById('s5-dev-section');
       const dev = edu.dev || {};
@@ -2632,9 +2632,9 @@
         state.charts.push(new Chart(cFb, {
           type: 'bar',
           data: {
-            labels: ['Views (รับชม)', 'Reach (เข้าถึง)', 'Interactions (มีส่วนร่วม)'],
+            labels: ['Views (รับชม)', 'Engagements (โต้ตอบ)', 'Shares (แชร์)'],
             datasets: [{
-              data: [fb.views || 0, fb.reach || 0, fb.interactions || 0],
+              data: [fb.views || 0, (fb.engagements !== undefined ? fb.engagements : fb.interactions) || 0, (fb.shares !== undefined ? fb.shares : fb.reach) || 0],
               backgroundColor: ['#2563EB', '#0891B2', '#7C3AED'],
               borderRadius: 8
             }]
@@ -2799,7 +2799,7 @@
       aggregatorUrl: 'https://script.google.com/macros/s/AKfycbx1vwrZH47c9XjL_t-jPA56Ds1uPYIwdfP2UXp5BflwycvjviPljrb-IhUAw6d10IEHuw/exec',
       aquaEdiaUrl: 'https://script.google.com/macros/s/AKfycbxiK2m6ggtvEoDrCzJWaZgL-eM-MtGz4X9wHf9gr8I0r1qBHBy6lvLAmdpY0uynPk1b/exec',
       hubUrl: '../WaghorHub/',
-      cachePrefix: 'waghor_monthly_rep_cache_v5_'
+      cachePrefix: 'waghor_monthly_rep_cache_v6_'
     };
 
     const EXTRA_NOTES = {
@@ -2875,12 +2875,12 @@
               const edRes = await fetch(REPORT_CONFIG.aquaEdiaUrl, {
                 method: 'POST',
                 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                body: JSON.stringify({ action: 'loadReport', token, monthKey })
+                body: JSON.stringify({ action: 'loadReport', token, month: monthKey })
               });
               if (edRes.ok) {
                 const edJson = await edRes.json();
                 if (edJson && edJson.ok && edJson.report) {
-                  const rep = edJson.report;
+                  const rep = (edJson.report.payload && typeof edJson.report.payload === 'object') ? edJson.report.payload : edJson.report;
                   const sat = rep.satisfaction || {};
                   const adm = rep.admin || {};
                   const med = rep.media || {};
@@ -2895,22 +2895,37 @@
                   const inInt = Number(adm.inInternal) || 0;
                   const inExt = Number(adm.inExternal) || 0;
                   const outD = Number(adm.outgoing) || 0;
+                  const fbViews = fbArr.reduce((s, r) => s + (Number(r.views) || 0), 0);
+                  const fbEng = fbArr.reduce((s, r) => s + (Number(r.engagements !== undefined ? r.engagements : r.interactions) || 0), 0);
+                  const fbShr = fbArr.reduce((s, r) => s + (Number(r.shares !== undefined ? r.shares : r.reach) || 0), 0);
                   json.data.edu.edia = {
                     connected: true,
                     hasReport: true,
-                    updatedAt: String(edJson.updatedAt || ''),
+                    updatedAt: String((edJson.report && edJson.report.updatedAt) || edJson.updatedAt || ''),
                     satisfaction: {
                       respondents: Number(sat.respondents) || 0,
                       mean: Number(sat.mean) || 0,
                       level: String(sat.level || '').trim(),
-                      feedbacks: Array.isArray(sat.feedbacks) ? sat.feedbacks.map(x => String(x || '').trim()).filter(Boolean) : []
+                      feedbacks: Array.isArray(sat.feedbacks)
+                        ? sat.feedbacks.map(x => {
+                            if (typeof x === 'string') return x.trim();
+                            if (x && typeof x === 'object') {
+                              const t = String(x.text || x.comment || x.detail || '').trim();
+                              const c = Number(x.count) || 0;
+                              return t ? (c > 1 ? `${t} (${c} คน)` : t) : '';
+                            }
+                            return '';
+                          }).filter(Boolean)
+                        : []
                     },
                     admin: { outgoing: outD, inInternal: inInt, inExternal: inExt, inTotal: inInt + inExt, total: outD + inInt + inExt },
                     fb: {
                       posts: fbArr.length,
-                      views: fbArr.reduce((s, r) => s + (Number(r.views) || 0), 0),
-                      reach: fbArr.reduce((s, r) => s + (Number(r.reach) || 0), 0),
-                      interactions: fbArr.reduce((s, r) => s + (Number(r.interactions) || 0), 0)
+                      views: fbViews,
+                      engagements: fbEng,
+                      shares: fbShr,
+                      reach: fbShr,
+                      interactions: fbEng
                     },
                     dev: {
                       enabled: Boolean(dev.enabled),
@@ -3101,12 +3116,14 @@
             outgoing: Number(adm.outgoing) || 0,
             total: Number(adm.total) || 0
           },
-          fbSummaryText: `${fmtNum(fb.posts)} โพสต์ · Views ${fmtNum(fb.views)} · Reach ${fmtNum(fb.reach)} · Interactions ${fmtNum(fb.interactions)}`,
+          fbSummaryText: `${fmtNum(fb.posts)} โพสต์ · Views ${fmtNum(fb.views)} · Engagements ${fmtNum(fb.engagements !== undefined ? fb.engagements : fb.interactions)} · Shares ${fmtNum(fb.shares !== undefined ? fb.shares : fb.reach)}`,
           fb: {
             posts: Number(fb.posts) || 0,
             views: Number(fb.views) || 0,
-            reach: Number(fb.reach) || 0,
-            interactions: Number(fb.interactions) || 0
+            engagements: Number(fb.engagements !== undefined ? fb.engagements : fb.interactions) || 0,
+            shares: Number(fb.shares !== undefined ? fb.shares : fb.reach) || 0,
+            reach: Number(fb.shares !== undefined ? fb.shares : fb.reach) || 0,
+            interactions: Number(fb.engagements !== undefined ? fb.engagements : fb.interactions) || 0
           },
           dev: {
             enabled: Boolean(dev.enabled),
