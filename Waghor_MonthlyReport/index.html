@@ -829,7 +829,7 @@
           <span class="px-3 py-1 rounded-lg border bg-white/85" style="border-color: var(--slate-line);">AquaLog</span>
           <span class="px-3 py-1 rounded-lg border bg-white/85" style="border-color: var(--slate-line);">AquaBreed</span>
           <span class="px-3 py-1 rounded-lg border bg-white/85" style="border-color: var(--slate-line);">AquaLab</span>
-          <span class="px-3 py-1 rounded-lg border bg-white/85" style="border-color: var(--slate-line);">Schedule / Voice / Quest</span>
+          <span class="px-3 py-1 rounded-lg border bg-white/85" style="border-color: var(--slate-line);">Schedule / Voice / Edia / Quest</span>
           <span class="px-3 py-1 rounded-lg border border-dashed bg-white/65" style="border-color: var(--slate-strong); color: var(--ink-muted);">สุขภาพสัตว์น้ำ (Coming Soon)</span>
         </div>
       </div>
@@ -1117,7 +1117,7 @@
                   <g class="eco-node" data-go-slide="5" data-label="Schedule / Voice / Quest : เปิดสไลด์งานส่งเสริมฯ">
                     <rect x="538" y="210" width="204" height="72" rx="16" fill="#FAFCFF" stroke="#D97706" stroke-width="1.5" />
                     <text x="556" y="239" fill="#0B1F3A" font-family="Anuphan" font-weight="700" font-size="15">ส่งเสริมวิชาการฯ</text>
-                    <text x="556" y="262" fill="#D97706" font-family="JetBrains Mono" font-size="11">Schedule · Voice · Quest</text>
+                    <text x="556" y="262" fill="#D97706" font-family="JetBrains Mono" font-size="11">Schedule · Voice · Edia · Quest</text>
                   </g>
 
                   <g class="eco-node" data-label="งานสุขภาพสัตว์น้ำ : Coming Soon">
@@ -1257,7 +1257,7 @@
             <div class="flex items-center justify-between shrink-0 px-mid">
               <div class="space-y-1">
                 <span class="font-mono-sci text-xs font-semibold px-3 py-1 rounded-full border inline-block"
-                      style="background: var(--canvas); border-color: var(--slate-line); color: var(--amber);">AquaSchedule · AquaVoice (x̄ / S.D.) · AquaQuest · + แอปอนาคต</span>
+                      style="background: var(--canvas); border-color: var(--slate-line); color: var(--amber);">AquaSchedule · AquaVoice · AquaEdia · AquaQuest · + แอปอนาคต</span>
                 <h2 class="font-display text-4xl font-bold">งานส่งเสริมวิชาการและพัฒนาสื่อ</h2>
               </div>
               <div id="edu-headline-box" class="rounded-2xl px-6 py-2.5 border text-right px-near" style="background: var(--canvas); border-color: var(--slate-line);"></div>
@@ -1808,7 +1808,7 @@
         { slide: 2, name: 'จัดหาและจัดแสดง', app: 'AquaLog', val: d.acquisition.headline, sub: d.acquisition.delta, color: 'var(--ocean)', soon: false },
         { slide: 3, name: 'งานเพาะเลี้ยง', app: 'AquaBreed', val: d.aquaculture.headline, sub: d.aquaculture.delta, color: 'var(--teal)', soon: false },
         { slide: 4, name: 'งานคุณภาพน้ำ', app: 'AquaLab', val: d.water.headline, sub: d.water.delta, color: 'var(--ocean-deep)', soon: false },
-        { slide: 5, name: 'ส่งเสริมวิชาการฯ', app: 'Schedule · Voice · Quest', val: d.education.headline, sub: d.education.delta, color: 'var(--amber)', soon: false },
+        { slide: 5, name: 'ส่งเสริมวิชาการฯ', app: 'Schedule · Voice · Edia · Quest', val: d.education.headline, sub: d.education.delta, color: 'var(--amber)', soon: false },
         { slide: null, name: 'งานสุขภาพสัตว์น้ำ', app: 'Coming Soon', val: 'Coming Soon', sub: 'รอเชื่อมต่อแอป', color: 'var(--ink-muted)', soon: true }
       ];
 
@@ -2162,8 +2162,9 @@
     const REPORT_CONFIG = {
       authUrl: 'https://script.google.com/macros/s/AKfycbwd1QzNACiolz6p1VJc_4_TYtrsXojE5TjwmqTf5ju6eKAUrJ-LBO4uaYgx81K9Ow/exec',
       aggregatorUrl: 'https://script.google.com/macros/s/AKfycbx1vwrZH47c9XjL_t-jPA56Ds1uPYIwdfP2UXp5BflwycvjviPljrb-IhUAw6d10IEHuw/exec',
+      aquaEdiaUrl: 'https://script.google.com/macros/s/AKfycbxiK2m6ggtvEoDrCzJWaZgL-eM-MtGz4X9wHf9gr8I0r1qBHBy6lvLAmdpY0uynPk1b/exec',
       hubUrl: '../WaghorHub/',
-      cachePrefix: 'waghor_monthly_rep_cache_v2_'
+      cachePrefix: 'waghor_monthly_rep_cache_v3_'
     };
 
     const EXTRA_NOTES = {
@@ -2275,6 +2276,37 @@
         if (timer) clearTimeout(timer);
         const json = await resp.json();
         if (json && json.ok && json.data) {
+          // Seamless direct AquaEdia fallback if Aggregator Code.gs is not yet updated to v1.0.2
+          if (json.data.edu && !json.data.edu.edia && REPORT_CONFIG.aquaEdiaUrl && token) {
+            try {
+              const edRes = await fetch(REPORT_CONFIG.aquaEdiaUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({ action: 'loadReport', token, monthKey })
+              });
+              if (edRes.ok) {
+                const edJson = await edRes.json();
+                if (edJson && edJson.ok) {
+                  const rep = edJson.report || null;
+                  const fb = rep && Array.isArray(rep.fbPosts) ? rep.fbPosts : [];
+                  json.data.edu.edia = {
+                    connected: true,
+                    hasReport: Boolean(rep),
+                    fbPosts: fb.length,
+                    fbViews: fb.reduce((s, r) => s + (Number(r.views) || 0), 0),
+                    fbReach: fb.reduce((s, r) => s + (Number(r.reach) || 0), 0),
+                    fbInteractions: fb.reduce((s, r) => s + (Number(r.interactions) || 0), 0),
+                    tours: rep && Array.isArray(rep.tours) ? rep.tours.length : 0,
+                    exhibitions: rep && Array.isArray(rep.exhibitions) ? rep.exhibitions.length : 0,
+                    mediaWorks: rep && Array.isArray(rep.mediaWorks) ? rep.mediaWorks.length : 0,
+                    problemsCount: rep && Array.isArray(rep.problems) ? rep.problems.length : 0,
+                    execSummary: rep && Array.isArray(rep.execSummary) ? rep.execSummary.map(x => String(x || '').trim()).filter(Boolean).slice(0, 3) : [],
+                    updatedAt: String(edJson.updatedAt || '')
+                  };
+                }
+              }
+            } catch (_) {}
+          }
           try { localStorage.setItem(cacheKey, JSON.stringify(json)); } catch (_) {}
           const missingUnits = applyLivePayloadToSnapshot(monthKey, json);
           const errKeys = json.unitErrors ? Object.keys(json.unitErrors) : [];
@@ -2537,14 +2569,44 @@
               ? `สถิติการเข้าเล่นจริงในเดือน${target.monthName}`
               : 'ยังไม่ได้เชื่อมต่อชีตเก็บสถิติผู้เล่น AquaQuest เข้ากับ Aggregator'
           },
-          Future: {
-            title: 'ช่องเชื่อมต่อแอปในอนาคต (+ แอปอนาคต)',
-            metric: 'พร้อมเชื่อมต่อเพิ่ม',
-            desc: 'รองรับการเพิ่มยอดสรุปจาก AquaTag, AquaChoice หรือแอปใหม่ในอนาคตได้ทันที'
-          }
+          AquaEdia: (() => {
+            const ed = d.edu.edia || { connected: false, hasReport: false, fbPosts: 0, fbViews: 0, fbReach: 0, fbInteractions: 0, exhibitions: 0, mediaWorks: 0, problemsCount: 0, execSummary: [] };
+            const fbPosts = Number(ed.fbPosts) || 0;
+            const fbViews = Number(ed.fbViews) || 0;
+            const fbReach = Number(ed.fbReach) || 0;
+            const fbInter = Number(ed.fbInteractions) || 0;
+            const prodCount = (Number(ed.exhibitions) || 0) + (Number(ed.mediaWorks) || 0);
+            if (ed.hasReport) {
+              const summaryLine = Array.isArray(ed.execSummary) && ed.execSummary.length
+                ? ` · ไฮไลต์: ${ed.execSummary[0]}`
+                : '';
+              return {
+                title: 'งานส่งเสริมวิชาการและพัฒนาสื่อ (AquaEdia)',
+                metric: `${fbPosts.toLocaleString()} โพสต์ FB · ${fbViews.toLocaleString()} วิว · ${prodCount.toLocaleString()} งานสื่อ/นิทรรศการ`,
+                desc: `การเข้าถึง ${fbReach.toLocaleString()} · โต้ตอบ ${fbInter.toLocaleString()} ครั้ง${summaryLine}`
+              };
+            }
+            return {
+              title: 'งานส่งเสริมวิชาการและพัฒนาสื่อ (AquaEdia)',
+              metric: ed.connected ? 'เชื่อมต่อแล้ว (รอบันทึกเดือนนี้)' : 'เชื่อมต่อ AquaEdia แล้ว',
+              desc: `บันทึกผลการปฏิบัติงานเดือน${target.monthName}ในแอป AquaEdia เพื่อให้แสดงผลอัตโนมัติบนสไลด์นี้`
+            };
+          })()
         };
 
-        liveBrief.push(`งานส่งเสริมวิชาการฯ: นำชม ${groups.toLocaleString()} คณะ (${visitors.toLocaleString()} คน) · ความพึงพอใจ ${respondents > 0 ? `x̄ ${mean.toFixed(2)} (S.D. ${sd.toFixed(2)}, ${respondents.toLocaleString()} ชุด)` : 'ยังไม่มีแบบประเมิน'}`);
+        const edData = d.edu.edia || null;
+        if (edData && edData.hasReport) {
+          const fbPosts = Number(edData.fbPosts) || 0;
+          const fbViews = Number(edData.fbViews) || 0;
+          const prodCount = (Number(edData.exhibitions) || 0) + (Number(edData.mediaWorks) || 0);
+          if (plays === 0 && fbPosts > 0) {
+            target.education.weeklyLabels = ['ผู้เข้าชม (คน)', 'คณะนำชม', 'แบบประเมิน', 'โพสต์ FB (Edia)'];
+            target.education.weeklyValues = [visitors, groups, respondents, fbPosts];
+          }
+          liveBrief.push(`งานส่งเสริมวิชาการฯ (AquaEdia): นำชม ${groups.toLocaleString()} คณะ (${visitors.toLocaleString()} คน) · สื่อ FB ${fbPosts} โพสต์ (${fbViews.toLocaleString()} วิว) · งานสื่อ/นิทรรศการ ${prodCount} รายการ · ความพึงพอใจ ${respondents > 0 ? `x̄ ${mean.toFixed(2)}` : 'รอข้อมูล'}`);
+        } else {
+          liveBrief.push(`งานส่งเสริมวิชาการฯ: นำชม ${groups.toLocaleString()} คณะ (${visitors.toLocaleString()} คน) · ความพึงพอใจ ${respondents > 0 ? `x̄ ${mean.toFixed(2)} (S.D. ${sd.toFixed(2)}, ${respondents.toLocaleString()} ชุด)` : 'ยังไม่มีแบบประเมิน'}`);
+        }
       }
 
       // 5) Recompute overall KPI from live metrics (never keep mock 96.4%)
