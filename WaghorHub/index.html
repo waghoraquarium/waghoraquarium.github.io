@@ -9063,7 +9063,7 @@ header.app-header .header-actions {
 <script>
 (function initAquariumTodayDashboard() {
   "use strict";
-  const CACHE_KEY = "waghor_hub_today_cache_v1";
+  const CACHE_KEY = "waghor_hub_today_cache_v1_v2";
   const FALLBACK_LAB = {
     hasData: true,
     latestDate: "2026-11-30",
@@ -9094,17 +9094,31 @@ header.app-header .header-actions {
 
   function readAuthSession() {
     try {
+      let user = null;
+      let token = "";
       if (window.WaghorAuth && typeof window.WaghorAuth.getUser === "function") {
         const u = window.WaghorAuth.getUser();
-        if (u && u.staffId) return { user: u, token: (window.WaghorAuth.getToken && window.WaghorAuth.getToken()) || "" };
+        if (u && u.staffId) user = u;
+        if (typeof window.WaghorAuth.getToken === "function") {
+          token = String(window.WaghorAuth.getToken() || "").trim();
+        }
       }
-      const rawSess = localStorage.getItem("waghor_sso_session");
-      if (rawSess) {
-        const parsed = JSON.parse(rawSess);
-        const profile = (parsed && parsed.profile && typeof parsed.profile === "object") ? parsed.profile : parsed;
-        const token = String((parsed && (parsed.token || parsed.sessionToken)) || "").trim();
-        if (profile && profile.staffId) return { user: profile, token: token };
+      if (!user || !token) {
+        const stores = [localStorage, sessionStorage];
+        for (const store of stores) {
+          try {
+            const rawSess = store.getItem("waghor_sso_session");
+            if (!rawSess) continue;
+            const parsed = JSON.parse(rawSess);
+            const profile = (parsed && parsed.profile && typeof parsed.profile === "object") ? parsed.profile : parsed;
+            const tok = String((parsed && (parsed.token || parsed.sessionToken || parsed.sso_token)) || "").trim();
+            if (!user && profile && profile.staffId) user = profile;
+            if (!token && tok) token = tok;
+            if (user && token) break;
+          } catch (_) {}
+        }
       }
+      if (user && user.staffId) return { user: user, token: token };
     } catch (e) { console.error("readAuthSession error:", e); }
     return null;
   }
@@ -9192,9 +9206,15 @@ header.app-header .header-actions {
     const sch = data && data.schedule;
     if (sch) {
       const cnt = Number(sch.count || 0);
-      if ($("pulseValSchedule")) $("pulseValSchedule").textContent = cnt > 0 ? (cnt + " คณะ") : "ว่าง";
-      if ($("todayScheduleMain")) $("todayScheduleMain").textContent = cnt > 0 ? (cnt + " คณะวันนี้") : "ไม่มีคณะนำชมวันนี้";
-      if ($("todayScheduleSub")) $("todayScheduleSub").textContent = sch.subtitle || (cnt > 0 ? "ตรวจสอบรายละเอียดและเวลานัดใน AquaSchedule" : "พร้อมรับคณะเข้าชมทั่วไป");
+      if (cnt < 0) {
+        if ($("pulseValSchedule")) $("pulseValSchedule").textContent = "โหลดไม่สำเร็จ";
+        if ($("todayScheduleMain")) $("todayScheduleMain").textContent = "ยังโหลดตารางไม่ได้";
+        if ($("todayScheduleSub")) $("todayScheduleSub").textContent = sch.subtitle || "กด ↻ อัปเดต หรือเปิด AquaSchedule เพื่อดูตารางล่าสุด";
+      } else {
+        if ($("pulseValSchedule")) $("pulseValSchedule").textContent = cnt > 0 ? (cnt + " คณะ") : "ว่าง";
+        if ($("todayScheduleMain")) $("todayScheduleMain").textContent = cnt > 0 ? (cnt + " คณะวันนี้") : "ไม่มีคณะนำชมวันนี้";
+        if ($("todayScheduleSub")) $("todayScheduleSub").textContent = sch.subtitle || (cnt > 0 ? "ตรวจสอบรายละเอียดและเวลานัดใน AquaSchedule" : "พร้อมรับคณะเข้าชมทั่วไป");
+      }
     } else {
       if ($("pulseValSchedule")) $("pulseValSchedule").textContent = "ดูตาราง";
       if ($("todayScheduleMain")) $("todayScheduleMain").textContent = "ตารางนำชมวันนี้";
@@ -9240,14 +9260,15 @@ header.app-header .header-actions {
     try { localStorage.setItem(CACHE_KEY, JSON.stringify(obj)); } catch (_) {}
   }
 
-  async function fetchJsonSafe(url, opts) {
+  async function fetchJsonSafe(url, opts, timeoutMs) {
     const ctrl = new AbortController();
-    const t = setTimeout(() => ctrl.abort(), 10000);
+    const t = setTimeout(() => ctrl.abort(), timeoutMs || 20000);
     try {
-      const res = await fetch(url, Object.assign({}, opts || {}, { signal: ctrl.signal }));
+      const res = await fetch(url, Object.assign({ cache: "no-store" }, opts || {}, { signal: ctrl.signal }));
       if (!res.ok) return null;
       return await res.json();
-    } catch (_) {
+    } catch (err) {
+      console.error("[WaghorHub] fetchJsonSafe error:", url, err);
       return null;
     } finally {
       clearTimeout(t);
@@ -9256,7 +9277,9 @@ header.app-header .header-actions {
 
   async function refreshDashboardData(session, forceRefresh) {
     const btn = $("todayRefreshBtn");
+    const dsBtn = $("dsRefreshBtn");
     if (btn) { btn.disabled = true; btn.textContent = "กำลังอัปเดต..."; }
+    if (dsBtn) { dsBtn.disabled = true; dsBtn.textContent = "↻ กำลังอัปเดต..."; }
     const current = loadCache() || {};
     const token = session && session.token ? session.token : "";
 
@@ -9272,7 +9295,7 @@ header.app-header .header-actions {
       );
     }
 
-    // 2. AquaSchedule summary (all visitor groups scheduled today in Asia/Bangkok)
+    // 2. AquaSchedule summary (all visitor groups scheduled today in Asia/Bangkok via POST getSheet)
     const schUrl = "https://script.google.com/macros/s/AKfycbz0Ed6qrZsusRUkj-386FgUwfbb0Ayy_AIo7Fww4m3cNVELV5D_MndkcQbnLJrl95Ebjg/exec";
     if (token) {
       const bkkNow = new Date(Date.now() + 7 * 3600000);
@@ -9281,9 +9304,17 @@ header.app-header .header-actions {
       const bkkDay = bkkNow.getUTCDate();
       const thaiMonths = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."];
       const sheetName = (thaiMonths[bkkMonthIdx] || "ม.ค.") + String((bkkYear + 543) % 100).padStart(2, "0");
-      const schQuery = schUrl + "?sheet=" + encodeURIComponent(sheetName) + "&token=" + encodeURIComponent(token) + (forceRefresh ? "&nocache=1" : "");
       tasks.push(
-        fetchJsonSafe(schQuery)
+        fetchJsonSafe(schUrl, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "getSheet",
+            sheet: sheetName,
+            nocache: Boolean(forceRefresh),
+            sessionToken: token
+          })
+        }, 25000)
           .then(res => {
             if (res && (res.ok || res.success)) {
               const rows = Array.isArray(res.rows) ? res.rows : (res.data && Array.isArray(res.data.rows) ? res.data.rows : []);
@@ -9309,8 +9340,18 @@ header.app-header .header-actions {
               }
               current.schedule = {
                 count: cnt,
-                subtitle: subtitle
+                subtitle: subtitle,
+                sheet: sheetName,
+                day: bkkDay
               };
+            } else {
+              console.error("[WaghorHub] AquaSchedule getSheet failed:", sheetName, res);
+              if (!current.schedule) {
+                current.schedule = {
+                  count: -1,
+                  subtitle: (res && res.error) ? ("โหลดตารางไม่สำเร็จ: " + res.error) : "โหลดตารางนำชมไม่สำเร็จ กด ↻ อัปเดต เพื่อลองใหม่"
+                };
+              }
             }
           })
       );
@@ -9358,6 +9399,7 @@ header.app-header .header-actions {
     saveCache(current);
     renderState(current);
     if (btn) { btn.disabled = false; btn.textContent = "อัปเดต"; }
+    if (dsBtn) { dsBtn.disabled = false; dsBtn.textContent = "↻ อัปเดต"; }
   }
 
   function setMobileTab(tab) {
