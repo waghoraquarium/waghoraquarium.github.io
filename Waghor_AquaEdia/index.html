@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://script.google.com https://script.googleusercontent.com https://fonts.googleapis.com https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; font-src 'self' https://fonts.gstatic.com data:;" />
   <meta name="description" content="ระบบบันทึกผลการปฏิบัติงาน งานส่งเสริมวิชาการและพัฒนาสื่อ พร้อมดึงข้อมูลอัตโนมัติและส่งออกรายงาน Word (.docx) กลุ่มพิพิธภัณฑ์สัตว์น้ำหว้ากอ" />
-  <title>AquaEdia — บันทึกผลการปฏิบัติงาน งานส่งเสริมวิชาการและพัฒนาสื่อ</title>
+  <title>AquaEdia : บันทึกผลการปฏิบัติงาน งานส่งเสริมวิชาการและพัฒนาสื่อ</title>
   <meta name="theme-color" content="#0B2545" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -1093,7 +1093,7 @@
           <div class="kpi-sub tabular-nums" id="kpiFbReach">รับชม 0 • โต้ตอบ 0 • แชร์ 0</div>
         </div>
         <div class="kpi-card accent-gold">
-          <div class="kpi-label">งานธุรการ (รับ–ส่ง)</div>
+          <div class="kpi-label">งานธุรการ (รับ-ส่ง)</div>
           <div class="kpi-val tabular-nums" id="kpiAdminOut">ส่ง 0 เรื่อง</div>
           <div class="kpi-sub tabular-nums" id="kpiAdminIn">รับภายใน 0 • ภายนอก 0</div>
         </div>
@@ -1157,7 +1157,7 @@
         <div class="card-header">
           <div>
             <h2 class="card-title">สถิติกิจกรรมนำชมอาคารพิพิธภัณฑ์สัตว์น้ำ (AquaSchedule)</h2>
-            <div class="card-desc">คำนวณยอดรวมในระบบ–นอกระบบ–ประชาชนทั่วไป และสรุปจำนวนคณะต่อวิทยากรอัตโนมัติ</div>
+            <div class="card-desc">รวมยอดในระบบ นอกระบบ และประชาชนทั่วไป พร้อมสรุปจำนวนคณะต่อวิทยากรให้อัตโนมัติ</div>
           </div>
           <button type="button" class="btn btn-primary btn-sm" id="btnAddTour">+ เพิ่มคณะเข้าชม</button>
         </div>
@@ -1216,7 +1216,7 @@
       <div class="card">
         <div class="card-header">
           <div>
-            <h2 class="card-title">สื่อที่เผยแพร่ผ่านเพจเฟซบุ๊ก “Waghor Aquarium”</h2>
+            <h2 class="card-title">สื่อที่เผยแพร่ผ่านเพจเฟซบุ๊ก "Waghor Aquarium"</h2>
             <div class="card-desc">กรอกครั้งเดียวจะออกทั้งหัวข้อ 1.2.1, 2.3, รูปตัวอย่าง และตารางสถิติเพจอัตโนมัติ</div>
           </div>
           <button type="button" class="btn btn-primary btn-sm" id="btnAddFb">+ เพิ่มเรื่องที่เผยแพร่</button>
@@ -1231,7 +1231,7 @@
         <div class="card-header">
           <div>
             <h2 class="card-title">ระดับความพึงพอใจของผู้รับบริการ (AquaVoice)</h2>
-            <div class="card-desc">รองรับการนำเข้าไฟล์ CSV แบบกระดาษมารวมค่าเฉลี่ยและข้อเสนอแนะเพิ่มเติม</div>
+            <div class="card-desc">นำเข้าไฟล์ CSV แบบกระดาษมารวมค่าเฉลี่ยและข้อเสนอแนะได้</div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <label class="btn btn-outline btn-sm" id="csvPaperLabel" style="cursor:pointer;">
@@ -1242,7 +1242,7 @@
         </div>
         <div class="form-grid" style="margin-bottom:14px;">
           <div class="field">
-            <label for="satMean">ค่าเฉลี่ยความพึงพอใจโดยรวม (0.00–5.00)</label>
+            <label for="satMean">ค่าเฉลี่ยความพึงพอใจโดยรวม (0.00 - 5.00)</label>
             <input type="number" step="0.01" min="0" max="5" inputmode="decimal" id="satMean" class="input tabular-nums" aria-describedby="err-satMean" />
             <div class="field-error" id="err-satMean" role="alert"></div>
           </div>
@@ -1266,7 +1266,7 @@
       <div class="card">
         <div class="card-header">
           <div>
-            <h2 class="card-title">งานธุรการ (หนังสือรับ–ส่ง)</h2>
+            <h2 class="card-title">งานธุรการ (หนังสือรับ-ส่ง)</h2>
           </div>
         </div>
         <div class="form-grid">
@@ -1720,7 +1720,7 @@
         const rect = btn.getBoundingClientRect ? btn.getBoundingClientRect() : { width: 0 };
         if (rect.width > 0) btn.style.minWidth = Math.ceil(rect.width) + 'px';
         btn.classList.add('btn-success-flash');
-        setBtnContent(btn, 'check', 'คัดลอกแล้ว!', 'ic-sm');
+        setBtnContent(btn, 'check', 'คัดลอกแล้ว', 'ic-sm');
         announce('คัดลอกข้อความเรียบร้อยแล้ว');
         setTimeout(() => {
           btn.classList.remove('btn-success-flash');
@@ -2041,7 +2041,7 @@
             saveLocalDraft(); renderToursTable(); renderReadiness();
           }
         });
-        emptyMount.appendChild(createEmptyState('users', 'ยังไม่มีข้อมูลคณะเข้าชมในเดือนนี้', 'ดึงข้อมูลคณะและวิทยากรจาก AquaSchedule ได้ทันที หรือกดเพิ่มรายการด้วยตนเอง', [syncBtn, addBtn]));
+        emptyMount.appendChild(createEmptyState('users', 'ยังไม่มีข้อมูลคณะเข้าชมในเดือนนี้', 'ดึงข้อมูลคณะและวิทยากรจาก AquaSchedule หรือกดเพิ่มรายการเองได้', [syncBtn, addBtn]));
       } else {
         wrap.style.display = 'block';
         state.tours.forEach((row, idx) => {
@@ -2326,7 +2326,7 @@
           type: 'button', className: 'btn btn-primary btn-sm', textContent: '+ เพิ่มรายการปัญหา',
           onClick: () => { state.problems.push({ issue: '', solution: '', action: '' }); saveLocalDraft(); renderProblemsSection(); renderKpis(); renderReadiness(); }
         });
-        box.appendChild(createEmptyState('alert-triangle', 'ยังไม่มีรายการปัญหาและอุปสรรค', 'ส่วนนี้จะถูกจัดเป็นตาราง 4 คอลัมน์ในรายงานฉบับส่ง ผอ.', [pullBtn, addBtn]));
+        box.appendChild(createEmptyState('alert-triangle', 'ยังไม่มีรายการปัญหาและอุปสรรค', 'ส่วนนี้จะจัดเป็นตาราง 4 คอลัมน์ในรายงานฉบับส่ง ผอ.', [pullBtn, addBtn]));
         return;
       }
       state.problems.forEach((p, idx) => {

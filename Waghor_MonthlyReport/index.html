@@ -1078,7 +1078,7 @@
               <div class="col-span-7 rounded-3xl p-4 border flex flex-col justify-center h-full px-near shadow-sm"
                    style="background: var(--canvas); border-color: var(--slate-line);">
                 <div class="flex items-center justify-between mb-1 px-1">
-                  <span class="font-display font-bold text-xs">แผนผังจุดรวมยอดกลาง AquaHub (คลิกโหนดเพื่อเลื่อนไปยังงานนั้น)</span>
+                  <span class="font-display font-bold text-xs">แผนผังจุดรวมยอดกลาง AquaHub (คลิกแต่ละงานเพื่อเปิดสไลด์)</span>
                   <span id="eco-hover-hint" class="font-mono-sci text-[11px] px-2.5 py-0.5 rounded-full bg-white" style="color: var(--ocean-deep);">พร้อมซิงก์อัตโนมัติ</span>
                 </div>
                 <svg id="ecosystem-svg" viewBox="0 0 760 320" class="w-full h-[300px] select-none" role="img" aria-label="แผนผังเชื่อมโยง 5 กลุ่มงาน">
@@ -1908,11 +1908,11 @@
           <div class="grid grid-cols-2 gap-2 pt-1 border-t" style="border-color: var(--slate-line);">
             <div>
               <div class="text-[10px] font-mono-sci" style="color: var(--ink-muted);">pH</div>
-              <div class="font-display text-xl font-bold" style="color: var(--ocean-deep);">${escHtml(typeof pt.ph === 'number' && !isNaN(pt.ph) ? pt.ph.toFixed(2) : '—')}</div>
+              <div class="font-display text-xl font-bold" style="color: var(--ocean-deep);">${escHtml(typeof pt.ph === 'number' && !isNaN(pt.ph) ? pt.ph.toFixed(2) : '-')}</div>
             </div>
             <div>
               <div class="text-[10px] font-mono-sci" style="color: var(--ink-muted);">Salinity</div>
-              <div class="font-display text-xl font-bold" style="color: var(--ocean);">${escHtml(typeof pt.sal === 'number' && !isNaN(pt.sal) ? pt.sal.toFixed(1) : '—')} <span class="text-xs font-normal">ppt</span></div>
+              <div class="font-display text-xl font-bold" style="color: var(--ocean);">${escHtml(typeof pt.sal === 'number' && !isNaN(pt.sal) ? pt.sal.toFixed(1) : '-')} <span class="text-xs font-normal">ppt</span></div>
             </div>
           </div>
         </div>
@@ -2325,16 +2325,16 @@
           const reason = (json && json.error) ? ` (${json.error})` : '';
           setDataSourceBadge(false, hasCachedFallback ? 'Cached' : 'Demo');
           setPartialDataBanner(true, hasCachedFallback
-            ? `ซิงก์ข้อมูลสดไม่สำเร็จ${reason} — กำลังใช้ข้อมูลแคชล่าสุดแทน`
-            : `ซิงก์ข้อมูลสดไม่สำเร็จ${reason} — กำลังแสดงข้อมูลสำรองแทน`);
+            ? `ซิงก์ข้อมูลสดไม่สำเร็จ${reason} ใช้ข้อมูลแคชล่าสุดแทน`
+            : `ซิงก์ข้อมูลสดไม่สำเร็จ${reason} แสดงข้อมูลสำรองแทน`);
         }
       } catch (err) {
         console.error('Monthly Aggregator fetch failed:', err);
         const isAbort = err && err.name === 'AbortError';
         setDataSourceBadge(false, hasCachedFallback ? 'Cached' : 'Offline');
         setPartialDataBanner(true, hasCachedFallback
-          ? (isAbort ? 'เชื่อมต่อช้าเกินกำหนด (35 วิ) — ใช้ข้อมูลแคชล่าสุดแทน' : 'การเชื่อมต่อขาดหาย — ใช้ข้อมูลแคชล่าสุดแทน')
-          : (isAbort ? 'เชื่อมต่อช้าเกินกำหนด (35 วิ) — กดปุ่ม Sync เพื่อลองใหม่' : 'การเชื่อมต่อขาดหาย — กดปุ่ม Sync เพื่อลองใหม่'));
+          ? (isAbort ? 'เชื่อมต่อช้าเกินกำหนด (35 วิ) ใช้ข้อมูลแคชล่าสุดแทน' : 'การเชื่อมต่อขาดหาย ใช้ข้อมูลแคชล่าสุดแทน')
+          : (isAbort ? 'เชื่อมต่อช้าเกินกำหนด (35 วิ) กดปุ่ม Sync เพื่อลองใหม่' : 'การเชื่อมต่อขาดหาย กดปุ่ม Sync เพื่อลองใหม่'));
       }
     }
 
@@ -2494,8 +2494,8 @@
         const th = wl.thresholds || { PH_MIN: 7.5, PH_MAX: 8.9, SALINITY_MIN: 29, SALINITY_MAX: 35 };
 
         if (checks > 0) {
-          const phRange = validPh.length ? `${Math.min(...validPh).toFixed(2)} - ${Math.max(...validPh).toFixed(2)}` : '—';
-          const salRange = validSal.length ? `${Math.min(...validSal).toFixed(1)} - ${Math.max(...validSal).toFixed(1)} ppt` : '—';
+          const phRange = validPh.length ? `${Math.min(...validPh).toFixed(2)} - ${Math.max(...validPh).toFixed(2)}` : '-';
+          const salRange = validSal.length ? `${Math.min(...validSal).toFixed(1)} - ${Math.max(...validSal).toFixed(1)} ppt` : '-';
           target.water.highlights = [
             `ค่า pH เฉลี่ยทั้ง 4 จุดอยู่ระหว่าง ${phRange} (เกณฑ์มาตรฐาน ${th.PH_MIN} - ${th.PH_MAX})`,
             `ความเค็มเฉลี่ยอยู่ระหว่าง ${salRange} (เกณฑ์มาตรฐาน ${th.SALINITY_MIN} - ${th.SALINITY_MAX} ppt)`,
@@ -2770,7 +2770,7 @@
       }
       if (btn) {
         const rolePart = profile.role ? ` (${profile.role})` : '';
-        btn.title = `${rawName}${rolePart} — คลิกเพื่อดูบัญชี / ออกจากระบบ`;
+        btn.title = `${rawName}${rolePart} (คลิกเพื่อดูบัญชีหรือออกจากระบบ)`;
       }
     }
 
@@ -2957,7 +2957,7 @@
           remoteBtnLabel.textContent = 'รีโมท';
           remoteConnStatusEl.style.background = 'rgba(2, 132, 199, 0.1)';
           remoteConnStatusEl.style.color = 'var(--ocean-deep)';
-          remoteConnStatusEl.textContent = 'พร้อมรับการเชื่อมต่อ — สแกน QR Code จากมือถือ';
+          remoteConnStatusEl.textContent = 'พร้อมรับการเชื่อมต่อ สแกน QR Code จากมือถือได้เลย';
         } else {
           remoteBtnLabel.textContent = 'รีโมท';
         }
@@ -2993,7 +2993,7 @@
             const appInfo = d.education.apps && d.education.apps[state.eduApp];
             return [
               'ผู้เข้าชมหมู่คณะ: ' + d.education.headline + ' | ความพึงพอใจ ' + d.education.voiceStats,
-              appInfo ? (appInfo.title + ': ' + appInfo.metric + ' — ' + appInfo.desc) : ''
+              appInfo ? (appInfo.title + ': ' + appInfo.metric + ' (' + appInfo.desc + ')') : ''
             ].filter(Boolean);
           }
           default:
