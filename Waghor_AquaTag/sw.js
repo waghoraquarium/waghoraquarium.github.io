@@ -1,14 +1,21 @@
 const CACHE_PREFIX = 'waghor-aquatag-';
-const CACHE_NAME = 'waghor-aquatag-v1.1.3';
+const CACHE_NAME = 'waghor-aquatag-v1.2.1';
 
 const ASSETS_TO_CACHE = [
   './manifest.json',
   './',
   './index.html',
-  '../shared/splash/waghor_splash.css',
-  '../shared/splash/waghor_splash.js',
-  'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js',
+  '../shared/splash/waghor_splash.css?v=20261221',
+  '../shared/splash/waghor_splash.js?v=20261221',
+  '/WaghorHub/icons/splash-dolphin-emblem.webp',
   'https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap'
+];
+
+const ECOSYSTEM_BG_FILES = [
+  '/bg_coral.webp',
+  '/bg_mangrove.webp',
+  '/bg_coast.webp',
+  '/bg_deepsea.webp'
 ];
 
 const ALLOWED_CDN_ORIGINS = new Set([
@@ -16,6 +23,13 @@ const ALLOWED_CDN_ORIGINS = new Set([
   'https://fonts.gstatic.com',
   'https://cdnjs.cloudflare.com'
 ]);
+
+function isEcosystemBgRequest(url) {
+  return (
+    url.origin === self.location.origin &&
+    ECOSYSTEM_BG_FILES.some((suffix) => url.pathname.endsWith(suffix))
+  );
+}
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -94,6 +108,25 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // Explicit cache-first strategy for ecosystem WebP backgrounds
+  if (isEcosystemBgRequest(url)) {
+    event.respondWith(
+      caches.open(CACHE_NAME).then((cache) =>
+        cache.match(request).then((cached) => {
+          if (cached) return cached;
+          return fetch(request).then((networkResponse) => {
+            if (isCacheableResponse(networkResponse, url)) {
+              cache.put(request, networkResponse.clone()).catch(() => {});
+            }
+            return networkResponse;
+          });
+        })
+      ).catch(() => offlineFallbackResponse(false))
+    );
+    return;
+  }
+
+  // Network-first for HTML navigations/documents
   if (request.mode === 'navigate' || request.destination === 'document') {
     event.respondWith(
       fetch(request)
@@ -115,6 +148,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // Default cache-first with runtime caching for same-origin & allowed CDN assets (incl. lazy JSZip)
   event.respondWith(
     caches.match(request)
       .then((cached) => {

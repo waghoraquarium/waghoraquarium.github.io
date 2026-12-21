@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0B1F3A">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <script>(function(){try{var t=localStorage.getItem('aquavoice_dash_theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#121212':'#0B1F3A');}}catch (err) { console.warn('[AquaVoice] Theme boot read failed:', err); }})();</script>
   <meta name="description" content="แดชบอร์ดสรุปผลความพึงพอใจผู้รับบริการแบบเรียลไทม์ พิพิธภัณฑ์สัตว์น้ำหว้ากอ (เฉพาะผู้ดูแลระบบ)">
   <title>AquaVoice — สรุปผลความพึงพอใจผู้รับบริการ | พิพิธภัณฑ์สัตว์น้ำหว้ากอ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -74,6 +77,31 @@
 
     :focus-visible {
       outline: 3px solid var(--ocean-primary);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      z-index: 100;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: var(--navy-deep);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transform: translateY(-200%);
+      transition: transform 160ms var(--ease-out);
+      box-shadow: 0 8px 24px rgba(11, 31, 58, 0.28);
+    }
+
+    .skip-link:focus,
+    .skip-link:focus-visible {
+      transform: translateY(0);
+      outline: 3px solid var(--ocean-bright);
       outline-offset: 2px;
     }
 
@@ -455,9 +483,11 @@
 
     .kpi-value {
       font-family: var(--font-display);
-      font-size: 1.9rem;
+      font-size: clamp(2.1rem, 3.6vw, 2.75rem);
       font-weight: 700;
-      line-height: 1.15;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
     }
 
     .kpi-sub {
@@ -467,6 +497,112 @@
 
     .kpi-card--accent .kpi-sub {
       color: var(--ink-on-dark-soft);
+    }
+
+    .kpi-compare {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      width: fit-content;
+    }
+
+    .kpi-compare[hidden] {
+      display: none;
+    }
+
+    .paper-helper {
+      margin: 8px 0 0;
+      font-size: 0.82rem;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+    }
+
+    /* Client-Side Keyword Topic Grouping */
+    .topic-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .topic-bar[hidden] {
+      display: none;
+    }
+
+    .topic-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-soft);
+      background: var(--surface-page);
+      color: var(--ink-primary);
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: pan-x pan-y;
+      transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), color 150ms var(--ease-out);
+    }
+
+    .topic-pill:hover {
+      background: var(--surface-soft);
+      border-color: var(--ocean-primary);
+    }
+
+    .topic-pill.is-active {
+      background: var(--ocean-primary);
+      border-color: var(--ocean-primary);
+      color: #FFFFFF;
+    }
+
+    .topic-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: var(--radius-pill);
+      background: rgba(11, 31, 58, 0.08);
+      font-size: 0.72rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .topic-pill.is-active .topic-count {
+      background: rgba(255, 255, 255, 0.24);
+      color: #FFFFFF;
+    }
+
+    .topic-tag {
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-display);
+      font-size: 0.74rem;
+      font-weight: 600;
+      background: #EEF2FF;
+      color: #3730A3;
+    }
+
+    .feedback-meta-tags {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     /* ===== Content Cards & Grid ===== */
@@ -832,28 +968,157 @@
   <link rel="stylesheet" href="../shared/ui/waghor_design_tokens.css?v=20261219">
 
 <style id="waghor-figma-design-upgrade">
-/* AquaVoice dashboard — Items 2,5,9,10 */
-[data-theme="dark"] body {
-  background: #181818 !important;
-  color: #F5F5F5 !important;
+/* AquaVoice dashboard — Items 2,5,9,10 + Dark Mode Surface & Contrast Fix */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --surface-page: #12161C;
+  --surface-card: #1B222C;
+  --surface-soft: #253040;
+  --ink-primary: #F1F5F9;
+  --ink-secondary: #B0BEC5;
+  --border-soft: #2F3B4D;
+  --border-control: #52647C;
+  --teal-soft: #134E4A;
+  --teal-paper: #5EEAD4;
+  --amber-bg: #451A03;
+  --amber-ink: #FCD34D;
+  --danger-bg: #450A0A;
+  --danger-ink: #FCA5A5;
+  --shadow-card: 0 8px 28px rgba(0, 0, 0, 0.32);
 }
-[data-theme="dark"] .kpi-card,
-[data-theme="dark"] .panel,
-[data-theme="dark"] .chart-card,
-[data-theme="dark"] .table-card {
-  background: #1F1F1F !important;
-  border-color: #313131 !important;
-  color: #F5F5F5 !important;
+[data-theme="dark"] body {
+  background: #12161C !important;
+  color: #F1F5F9 !important;
+}
+[data-theme="dark"] .panel-card,
+[data-theme="dark"] .toolbar-card,
+[data-theme="dark"] .gate-card,
+[data-theme="dark"] .kpi-card {
+  background: #1B222C !important;
+  border-color: #2F3B4D !important;
+  color: #F1F5F9 !important;
+}
+[data-theme="dark"] .kpi-card--accent {
+  background: linear-gradient(135deg, #0369A1 0%, #075985 100%) !important;
+  border-color: #0EA5E9 !important;
+  color: #FFFFFF !important;
+}
+[data-theme="dark"] .demo-box,
+[data-theme="dark"] .feedback-item,
+[data-theme="dark"] .empty-state {
+  background: #151B24 !important;
+  border-color: #2F3B4D !important;
+  color: #F1F5F9 !important;
+}
+[data-theme="dark"] .stats-table th {
+  background: #151B24 !important;
+  color: #CBD5E1 !important;
+  border-color: #2F3B4D !important;
+}
+[data-theme="dark"] .stats-table td {
+  color: #F1F5F9 !important;
+  border-color: #2F3B4D !important;
+}
+[data-theme="dark"] .select-input,
+[data-theme="dark"] .search-input,
+[data-theme="dark"] .btn-action:not(.btn-action--primary) {
+  background: #151B24 !important;
+  color: #F1F5F9 !important;
+  border-color: #4A5B73 !important;
+}
+[data-theme="dark"] .btn-action--teal {
+  color: #5EEAD4 !important;
+  border-color: #14B8A6 !important;
+}
+[data-theme="dark"] .btn-action--danger {
+  color: #FCA5A5 !important;
+  border-color: #EF4444 !important;
+}
+[data-theme="dark"] .source-pill {
+  background: #151B24;
+  color: #E2E8F0;
+  border-color: #4A5B73;
+}
+[data-theme="dark"] .source-pill.is-active {
+  background: #0284C7;
+  color: #FFFFFF;
+  border-color: #38BDF8;
+}
+[data-theme="dark"] .level-tag {
+  background: #253040;
+  color: #7DD3FC;
+}
+[data-theme="dark"] .level-tag--low {
+  background: #451A03;
+  color: #FCD34D;
+}
+[data-theme="dark"] .src-tag {
+  background: #253040;
+  color: #7DD3FC;
+}
+[data-theme="dark"] .src-tag--paper {
+  background: #134E4A;
+  color: #5EEAD4;
+}
+[data-theme="dark"] .topic-pill {
+  background: #151B24;
+  color: #E2E8F0;
+  border-color: #2F3B4D;
+}
+[data-theme="dark"] .topic-pill:hover {
+  background: #253040;
+  border-color: #38BDF8;
+}
+[data-theme="dark"] .topic-pill.is-active {
+  background: #0284C7;
+  border-color: #38BDF8;
+  color: #FFFFFF;
+}
+[data-theme="dark"] .topic-count {
+  background: rgba(255, 255, 255, 0.12);
+  color: #E2E8F0;
+}
+[data-theme="dark"] .topic-tag {
+  background: #312E81;
+  color: #C7D2FE;
+}
+[data-theme="dark"] .demo-bar-track,
+[data-theme="dark"] .bar-track {
+  background: #253040;
+}
+[data-theme="dark"] .bar-stat {
+  color: #38BDF8;
+}
+[data-theme="dark"] .panel-sub,
+[data-theme="dark"] .kpi-label,
+[data-theme="dark"] .kpi-sub,
+[data-theme="dark"] .field-label,
+[data-theme="dark"] .paper-helper,
+[data-theme="dark"] .paper-status,
+[data-theme="dark"] .dash-footer,
+[data-theme="dark"] .feedback-item-meta {
+  color: #B0BEC5;
+}
+[data-theme="dark"] .kpi-card--accent .kpi-label,
+[data-theme="dark"] .kpi-card--accent .kpi-sub {
+  color: #E0F2FE;
+}
+[data-theme="dark"] .dash-header {
+  border-bottom: 1px solid #2F3B4D;
+}
+[data-theme="dark"] .btn-theme-toggle {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.45);
 }
 .btn-header,
 .btn-action {
   min-height: 44px !important;
-  transition: background 300ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+  transition: background 300ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms cubic-bezier(0.22, 1, 0.36, 1), transform 160ms cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 .btn-header:active:not(:disabled),
 .btn-action:active:not(:disabled) {
   transform: scale(0.98);
-  filter: brightness(0.94);
+  opacity: 0.88;
 }
 .btn-header:disabled,
 .btn-action:disabled {
@@ -871,6 +1136,7 @@
 <style id="waghor-no-zoom-css">*,*::before,*::after{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y;}html,body{touch-action:pan-x pan-y!important;-ms-touch-action:pan-x pan-y!important;}@supports (-webkit-touch-callout:none){input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:max(16px,1em)!important;}}</style><script id="waghor-no-zoom-js">(function(){var o={passive:false,capture:true};var p=function(e){if(e.cancelable!==false)e.preventDefault();};var t=function(e){if((e.touches&&e.touches.length>1)||(typeof e.scale==="number"&&e.scale!==1)){if(e.cancelable!==false)e.preventDefault();}};["gesturestart","gesturechange","gestureend"].forEach(function(ev){document.addEventListener(ev,p,o);window.addEventListener(ev,p,o);});document.addEventListener("touchstart",t,o);document.addEventListener("touchmove",t,o);})();</script>
 </head>
 <body>
+  <a href="#dashboard-main" class="skip-link">ข้ามไปยังเนื้อหาหลัก</a>
   <!-- Standalone Left-Edge Pull-Tab back to WaghorHub (Admin Dashboard Only) -->
   <button
     type="button"
@@ -889,6 +1155,7 @@
       </div>
       <div class="dash-header-actions">
         <span id="admin-user-pill" class="admin-pill" hidden></span>
+        <button type="button" id="btn-theme-toggle" class="btn-header btn-theme-toggle" aria-pressed="false" aria-label="สลับโหมดสีมืด">โหมดมืด</button>
         <button type="button" id="btn-copy-survey-link" class="btn-header">คัดลอกลิงก์แบบสอบถาม</button>
         <a href="./index.html" target="_blank" rel="noopener noreferrer" class="btn-header">เปิดแบบสอบถาม</a>
         <button type="button" id="btn-refresh" class="btn-header" hidden>รีเฟรชข้อมูล</button>
@@ -897,7 +1164,7 @@
     </div>
   </header>
 
-  <main class="dash-main">
+  <main id="dashboard-main" class="dash-main" tabindex="-1">
     <div id="mode-banner" class="mode-banner" hidden>
       <span id="mode-banner-text"></span>
     </div>
@@ -938,9 +1205,9 @@
           <div class="field-stack">
             <span class="field-label">แหล่งข้อมูล</span>
             <div class="source-pills" role="group" aria-label="กรองตามแหล่งข้อมูล">
-              <button type="button" class="source-pill is-active" data-source="all">ทั้งหมด</button>
-              <button type="button" class="source-pill" data-source="online">ออนไลน์อย่างเดียว</button>
-              <button type="button" class="source-pill" data-source="paper">กระดาษอย่างเดียว</button>
+              <button type="button" class="source-pill is-active" data-source="all" aria-pressed="true">ทั้งหมด</button>
+              <button type="button" class="source-pill" data-source="online" aria-pressed="false">ออนไลน์อย่างเดียว</button>
+              <button type="button" class="source-pill" data-source="paper" aria-pressed="false">กระดาษอย่างเดียว</button>
             </div>
           </div>
         </div>
@@ -948,24 +1215,26 @@
         <div class="paper-bar">
           <div class="paper-status">
             <input type="file" id="paper-file-input" accept=".xlsx,.csv" hidden>
-            <button type="button" id="btn-upload-paper" class="btn-action btn-action--teal">นำเข้าไฟล์ Excel / CSV (กระดาษ)</button>
-            <span id="paper-badge" class="paper-badge" hidden></span>
-            <button type="button" id="btn-clear-paper" class="btn-action btn-action--danger" hidden>ล้างยอดกระดาษ</button>
+            <button type="button" id="btn-upload-paper" class="btn-action btn-action--teal" aria-describedby="paper-helper">นำเข้าไฟล์ Excel / CSV (กระดาษ)</button>
+            <span id="paper-badge" class="paper-badge" role="status" aria-live="polite" hidden></span>
+            <button type="button" id="btn-clear-paper" class="btn-action btn-action--danger" aria-label="ล้างยอดข้อมูลกระดาษชั่วคราว" hidden>ล้างยอดกระดาษ</button>
           </div>
 
           <div class="export-group">
-            <button type="button" id="btn-export-raw" class="btn-action">Export CSV ข้อมูลดิบ (16 คอลัมน์)</button>
-            <button type="button" id="btn-export-summary" class="btn-action btn-action--primary">Export CSV สรุปสถิติ</button>
+            <button type="button" id="btn-export-raw" class="btn-action" aria-label="ส่งออกไฟล์ CSV ข้อมูลดิบ 16 คอลัมน์">Export CSV ข้อมูลดิบ (16 คอลัมน์)</button>
+            <button type="button" id="btn-export-summary" class="btn-action btn-action--primary" aria-label="ส่งออกไฟล์ CSV ตารางสรุปสถิติ">Export CSV สรุปสถิติ</button>
           </div>
         </div>
+        <p id="paper-helper" class="paper-helper">รองรับ .xlsx / .csv (16 คอลัมน์): ประทับเวลา • เพศ • อายุ • การศึกษา • ประเภทผู้รับบริการ • คะแนนข้อ 1–10 (ค่า 1–5) • ข้อเสนอแนะเพิ่มเติม (ระบบข้ามแถวซ้ำอัตโนมัติเมื่อนำเข้า)</p>
       </section>
 
       <!-- 4 KPI Cards -->
-      <section class="kpi-grid" aria-label="ตัวชี้วัดหลัก">
+      <section class="kpi-grid" aria-label="ตัวชี้วัดหลัก" aria-live="polite">
         <article class="kpi-card kpi-card--accent">
           <span class="kpi-label">คะแนนเฉลี่ยรวม (x̄)</span>
           <span id="kpi-mean" class="kpi-value">0.00</span>
           <span id="kpi-level" class="kpi-sub">ยังไม่มีข้อมูลในช่วงที่เลือก</span>
+          <span id="kpi-compare" class="kpi-compare" hidden></span>
         </article>
         <article class="kpi-card">
           <span class="kpi-label">จำนวนผู้ตอบแบบสอบถาม</span>
@@ -999,7 +1268,8 @@
             <h2 id="title-feedback" class="panel-title">ข้อเสนอแนะเพิ่มเติม</h2>
             <input type="search" id="feedback-search" class="search-input" placeholder="ค้นหาคำในข้อเสนอแนะ..." aria-label="ค้นหาคำในข้อเสนอแนะ">
           </div>
-          <div id="feedback-list" class="feedback-list"></div>
+          <div id="feedback-topics" class="topic-bar" role="group" aria-label="กรองข้อเสนอแนะตามหัวข้อ"></div>
+          <div id="feedback-list" class="feedback-list" aria-live="polite"></div>
         </section>
       </div>
 
@@ -1010,13 +1280,13 @@
           <p class="panel-sub">ค่าเฉลี่ย (x̄), ส่วนเบี่ยงเบนมาตรฐาน (SD) และระดับความพึงพอใจ</p>
         </div>
         <div class="table-wrap">
-          <table class="stats-table">
+          <table class="stats-table" aria-label="ตารางรายละเอียดคะแนนรายข้อ 10 ข้อ">
             <thead>
               <tr>
-                <th>ข้อที่ / รายการประเมิน</th>
-                <th class="num">x̄</th>
-                <th class="num">SD</th>
-                <th>ระดับความพึงพอใจ</th>
+                <th scope="col">ข้อที่ / รายการประเมิน</th>
+                <th scope="col" class="num">x̄</th>
+                <th scope="col" class="num">SD</th>
+                <th scope="col">ระดับความพึงพอใจ</th>
               </tr>
             </thead>
             <tbody id="items-tbody"></tbody>
@@ -1137,14 +1407,51 @@
         }
       ];
 
+      const FEEDBACK_TOPICS = [
+        { id: 'all', label: 'ทั้งหมด', keywords: [] },
+        { id: 'climate', label: 'แอร์/อุณหภูมิ', keywords: ['แอร์', 'ร้อน', 'เย็น', 'หนาว', 'อากาศ', 'อบอ้าว', 'ระบายอากาศ', 'อุณหภูมิ'] },
+        { id: 'cleanliness', label: 'ความสะอาด', keywords: ['สะอาด', 'สกปรก', 'ขยะ', 'กลิ่น', 'เหม็น', 'ฝุ่น', 'เช็ด', 'คราบ', 'กระจกขุ่น'] },
+        { id: 'signage', label: 'ป้าย/ข้อมูล', keywords: ['ป้าย', 'ข้อมูล', 'แผนที่', 'บอกทาง', 'คำอธิบาย', 'ภาษาอังกฤษ', 'ชื่อปลา', 'สื่อ', 'qr', 'คิวอาร์'] },
+        { id: 'restroom', label: 'ห้องน้ำ', keywords: ['ห้องน้ำ', 'สุขา', 'ทิชชู่', 'กระดาษชำระ', 'สบู่', 'อ่างล้างมือ', 'น้ำไหล'] },
+        { id: 'staff', label: 'เจ้าหน้าที่/บริการ', keywords: ['เจ้าหน้าที่', 'พนักงาน', 'วิทยากร', 'บริการ', 'ต้อนรับ', 'สุภาพ', 'ยิ้ม', 'ครู', 'ดูแล'] },
+        { id: 'exhibits', label: 'สัตว์น้ำ/ตู้จัดแสดง', keywords: ['สัตว์น้ำ', 'ปลา', 'ตู้', 'อุโมงค์', 'โชว์', 'การแสดง', 'ให้อาหาร', 'ฉลาม', 'เต่า', 'ปะการัง', 'แสง', 'ไฟ', 'มืด', 'นิทรรศการ', 'จัดแสดง'] },
+        { id: 'other', label: 'อื่นๆ', keywords: [] }
+      ];
+
+      function classifyFeedback(text) {
+        const lower = String(text || '').toLowerCase();
+        for (let i = 0; i < FEEDBACK_TOPICS.length; i++) {
+          const t = FEEDBACK_TOPICS[i];
+          if (!t.keywords.length) continue;
+          for (let k = 0; k < t.keywords.length; k++) {
+            if (lower.includes(t.keywords[k])) return t;
+          }
+        }
+        return FEEDBACK_TOPICS[FEEDBACK_TOPICS.length - 1];
+      }
+
+      function buildPaperSignature(r) {
+        return [
+          r.isoDate || '',
+          r.gender || '',
+          r.age || '',
+          r.education || '',
+          r.visitorType || '',
+          Array.isArray(r.scores) ? r.scores.join(',') : '',
+          (r.feedback || '').trim()
+        ].join('|');
+      }
+
       const state = {
         onlineRows: [],
         paperRows: [],
+        paperImportNote: '',
         periodType: 'month',
         selectedMonth: getCurrentYearMonth(),
         selectedFiscal: String(getThaiFiscalYear(new Date())),
         sourceFilter: 'all',
         feedbackQuery: '',
+        feedbackTopic: 'all',
         sessionToken: '',
         adminProfile: null,
         isDemoMode: !APPS_SCRIPT_URL
@@ -1628,6 +1935,8 @@
         const paperCount = rows.filter(function (r) { return r.source === 'paper'; }).length;
 
         const allItemScores = [];
+        const onlineItemScores = [];
+        const paperItemScores = [];
         const perQuestion = QUESTIONS.map(function () { return []; });
 
         rows.forEach(function (r) {
@@ -1636,11 +1945,18 @@
             if (v >= 1 && v <= 5) {
               perQuestion[i].push(v);
               allItemScores.push(v);
+              if (r.source === 'paper') {
+                paperItemScores.push(v);
+              } else {
+                onlineItemScores.push(v);
+              }
             }
           }
         });
 
         const overall = calcMeanAndSD(allItemScores);
+        const onlineStats = calcMeanAndSD(onlineItemScores);
+        const paperStats = calcMeanAndSD(paperItemScores);
         const questionStats = QUESTIONS.map(function (label, idx) {
           const st = calcMeanAndSD(perQuestion[idx]);
           return {
@@ -1696,6 +2012,8 @@
           paperCount: paperCount,
           overallMean: overall.mean,
           overallSD: overall.sd,
+          onlineMean: onlineStats.mean,
+          paperMean: paperStats.mean,
           overallLevel: interpretLevel(overall.mean),
           domainStats: domainStats,
           questionStats: questionStats,
@@ -1713,6 +2031,21 @@
         document.getElementById('kpi-level').textContent = summary.total
           ? 'ระดับความพึงพอใจ: ' + summary.overallLevel
           : 'ยังไม่มีข้อมูลในช่วงที่เลือก';
+        const kpiCompare = document.getElementById('kpi-compare');
+        if (kpiCompare) {
+          if (summary.onlineCount > 0 && summary.paperCount > 0) {
+            kpiCompare.textContent = 'ออนไลน์ x̄ ' + summary.onlineMean.toFixed(2) + ' • กระดาษ x̄ ' + summary.paperMean.toFixed(2);
+            kpiCompare.hidden = false;
+          } else if (summary.onlineCount > 0) {
+            kpiCompare.textContent = 'ออนไลน์ x̄ ' + summary.onlineMean.toFixed(2) + ' • ยังไม่มียอดกระดาษ';
+            kpiCompare.hidden = false;
+          } else if (summary.paperCount > 0) {
+            kpiCompare.textContent = 'กระดาษ x̄ ' + summary.paperMean.toFixed(2) + ' • ยังไม่มียอดออนไลน์';
+            kpiCompare.hidden = false;
+          } else {
+            kpiCompare.hidden = true;
+          }
+        }
         document.getElementById('kpi-count').textContent = summary.total.toLocaleString('th-TH');
         document.getElementById('kpi-breakdown').textContent = 'ออนไลน์ ' + summary.onlineCount + ' • กระดาษ ' + summary.paperCount;
         document.getElementById('kpi-sd').textContent = summary.total ? summary.overallSD.toFixed(2) : '0.00';
@@ -1722,7 +2055,7 @@
         const paperBadge = document.getElementById('paper-badge');
         const clearBtn = document.getElementById('btn-clear-paper');
         if (state.paperRows.length > 0) {
-          paperBadge.textContent = 'นำเข้ายอดกระดาษแล้ว ' + state.paperRows.length + ' แถว (ชั่วคราว)';
+          paperBadge.textContent = 'ยอดกระดาษ ' + state.paperRows.length + ' แถว (ชั่วคราว)' + (state.paperImportNote ? ' • ' + state.paperImportNote : '');
           paperBadge.hidden = false;
           clearBtn.hidden = false;
         } else {
@@ -1736,7 +2069,7 @@
         if (!summary.total) {
           const empty = document.createElement('div');
           empty.className = 'empty-state';
-          empty.textContent = 'ยังไม่มีคำตอบในช่วงเวลาที่เลือก';
+          empty.textContent = 'ยังไม่มีคำตอบในช่วงเวลาที่เลือก — ลองเปลี่ยนช่วงเวลาหรือนำเข้าไฟล์ .xlsx / .csv (16 คอลัมน์: ประทับเวลา, เพศ, อายุ, การศึกษา, ประเภท, ข้อ 1–10, ข้อเสนอแนะ)';
           domainWrap.appendChild(empty);
         } else {
           summary.domainStats.forEach(function (d) {
@@ -1839,21 +2172,71 @@
           demoGrid.appendChild(box);
         });
 
-        // Feedback list
+        // Feedback topic grouping & list (Client-Side Keyword Grouping)
+        const classifiedFb = summary.feedbacks.map(function (r) {
+          return { row: r, topic: classifyFeedback(r.feedback) };
+        });
+        const topicCounts = { all: classifiedFb.length };
+        FEEDBACK_TOPICS.forEach(function (t) {
+          if (t.id !== 'all') topicCounts[t.id] = 0;
+        });
+        classifiedFb.forEach(function (item) {
+          topicCounts[item.topic.id] = (topicCounts[item.topic.id] || 0) + 1;
+        });
+
+        const topicBar = document.getElementById('feedback-topics');
+        if (topicBar) {
+          topicBar.replaceChildren();
+          if (classifiedFb.length === 0) {
+            topicBar.hidden = true;
+          } else {
+            topicBar.hidden = false;
+            FEEDBACK_TOPICS.forEach(function (t) {
+              const cnt = topicCounts[t.id] || 0;
+              if (t.id !== 'all' && cnt === 0) return;
+              const pill = document.createElement('button');
+              pill.type = 'button';
+              const isActive = state.feedbackTopic === t.id;
+              pill.className = 'topic-pill' + (isActive ? ' is-active' : '');
+              pill.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+              pill.setAttribute('data-topic', t.id);
+
+              const lbl = document.createElement('span');
+              lbl.textContent = t.label;
+              const badge = document.createElement('span');
+              badge.className = 'topic-count';
+              badge.textContent = String(cnt);
+
+              pill.appendChild(lbl);
+              pill.appendChild(badge);
+              pill.addEventListener('click', function () {
+                state.feedbackTopic = t.id;
+                renderDashboard();
+              });
+              topicBar.appendChild(pill);
+            });
+          }
+        }
+
         const fbWrap = document.getElementById('feedback-list');
         fbWrap.replaceChildren();
         const qText = state.feedbackQuery.trim().toLowerCase();
-        const filteredFb = summary.feedbacks.filter(function (r) {
-          return !qText || r.feedback.toLowerCase().includes(qText);
+        const filteredFb = classifiedFb.filter(function (item) {
+          const matchTopic = state.feedbackTopic === 'all' || item.topic.id === state.feedbackTopic;
+          const matchQuery = !qText || item.row.feedback.toLowerCase().includes(qText);
+          return matchTopic && matchQuery;
         });
 
         if (!filteredFb.length) {
           const empty = document.createElement('div');
           empty.className = 'empty-state';
-          empty.textContent = qText ? 'ไม่พบข้อเสนอแนะที่ตรงกับคำค้นหา' : 'ยังไม่มีข้อเสนอแนะในช่วงเวลานี้';
+          empty.textContent = (qText || state.feedbackTopic !== 'all')
+            ? 'ไม่พบข้อเสนอแนะที่ตรงกับหัวข้อหรือคำค้นหา'
+            : 'ยังไม่มีข้อเสนอแนะในช่วงเวลานี้';
           fbWrap.appendChild(empty);
         } else {
-          filteredFb.forEach(function (r) {
+          filteredFb.forEach(function (item) {
+            const r = item.row;
             const card = document.createElement('article');
             card.className = 'feedback-item';
 
@@ -1863,12 +2246,22 @@
             const dateSpan = document.createElement('span');
             dateSpan.textContent = r.ts || r.isoDate || '-';
 
+            const tagsWrap = document.createElement('span');
+            tagsWrap.className = 'feedback-meta-tags';
+
+            const topicTag = document.createElement('span');
+            topicTag.className = 'topic-tag';
+            topicTag.textContent = item.topic.label;
+
             const srcTag = document.createElement('span');
             srcTag.className = 'src-tag' + (r.source === 'paper' ? ' src-tag--paper' : '');
             srcTag.textContent = r.source === 'paper' ? 'กระดาษ' : 'ออนไลน์';
 
+            tagsWrap.appendChild(topicTag);
+            tagsWrap.appendChild(srcTag);
+
             meta.appendChild(dateSpan);
-            meta.appendChild(srcTag);
+            meta.appendChild(tagsWrap);
 
             const body = document.createElement('p');
             body.className = 'feedback-item-text';
@@ -2159,11 +2552,38 @@
           renderDashboard();
         });
 
+        const themeBtn = document.getElementById('btn-theme-toggle');
+        function applyTheme(theme) {
+          const isDark = theme === 'dark';
+          document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+          const metaTheme = document.querySelector('meta[name="theme-color"]');
+          if (metaTheme) metaTheme.setAttribute('content', isDark ? '#12161C' : '#0B1F3A');
+          if (themeBtn) {
+            themeBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+            themeBtn.setAttribute('aria-label', isDark ? 'สลับโหมดสีสว่าง' : 'สลับโหมดสีมืด');
+            themeBtn.textContent = isDark ? 'โหมดสว่าง' : 'โหมดมืด';
+          }
+          try { localStorage.setItem('aquavoice_dash_theme', isDark ? 'dark' : 'light'); } catch (err) { console.warn('[AquaVoice] Theme storage write failed:', err); }
+        }
+        try {
+          applyTheme(localStorage.getItem('aquavoice_dash_theme') === 'dark' ? 'dark' : 'light');
+        } catch (_) {
+          applyTheme('light');
+        }
+        if (themeBtn) {
+          themeBtn.addEventListener('click', function () {
+            const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            applyTheme(next);
+          });
+        }
+
         document.querySelectorAll('.source-pill').forEach(function (btn) {
           btn.addEventListener('click', function () {
             state.sourceFilter = btn.getAttribute('data-source') || 'all';
             document.querySelectorAll('.source-pill').forEach(function (b) {
-              b.classList.toggle('is-active', b === btn);
+              const active = b === btn;
+              b.classList.toggle('is-active', active);
+              b.setAttribute('aria-pressed', active ? 'true' : 'false');
             });
             renderDashboard();
           });
@@ -2199,10 +2619,24 @@
             if (!parsed.length) {
               throw new Error('ไม่พบแถวข้อมูล 16 คอลัมน์ที่มีคะแนน 1–5 ในไฟล์นี้');
             }
-            state.paperRows = parsed;
+            const existingSigs = new Set(state.paperRows.map(buildPaperSignature));
+            let added = 0;
+            let skipped = 0;
+            parsed.forEach(function (row) {
+              const sig = buildPaperSignature(row);
+              if (existingSigs.has(sig)) {
+                skipped++;
+              } else {
+                existingSigs.add(sig);
+                state.paperRows.push(row);
+                added++;
+              }
+            });
+            const summaryMsg = 'เพิ่ม ' + added + ' แถว • ข้ามซ้ำ ' + skipped + ' แถว';
+            state.paperImportNote = summaryMsg;
             populatePeriodSelectors();
             renderDashboard();
-            showToast('นำเข้าข้อมูลกระดาษเรียบร้อย ' + parsed.length + ' แถว (ชั่วคราว)');
+            showToast('นำเข้าข้อมูลกระดาษเรียบร้อย: ' + summaryMsg);
           } catch (err) {
             console.error('Paper upload error:', err);
             showToast(err && err.message ? err.message : 'ไม่สามารถอ่านไฟล์ได้ กรุณาตรวจสอบรูปแบบ 16 คอลัมน์');
@@ -2211,6 +2645,7 @@
 
         document.getElementById('btn-clear-paper').addEventListener('click', function () {
           state.paperRows = [];
+          state.paperImportNote = '';
           populatePeriodSelectors();
           renderDashboard();
           showToast('ล้างข้อมูลกระดาษออกแล้ว');

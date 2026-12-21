@@ -3,9 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#2563eb" />
+  <meta name="description" content="แปลงไฟล์รูปภาพ HEIC/HEIF จาก iPhone/iPad เป็น JPG, WebP หรือ PNG ทีละหลายไฟล์รวดเร็วในเครื่อง 100% ไม่อัปโหลดไฟล์" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://accounts.google.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' blob: data: https://cdn.jsdelivr.net https://www.googleapis.com https://accounts.google.com https://apis.google.com; worker-src 'self' blob:; frame-src https://docs.google.com https://accounts.google.com https://drive.google.com; object-src 'none'; base-uri 'self';" />
   <title>HEIC to JPG | แปลงไฟล์ HEIC เป็น JPG ทีละหลายไฟล์</title>
-  <style id="waghor-tailwind-static">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.bottom-4{bottom:1rem}.left-2\.5{left:.625rem}.right-2\.5{right:.625rem}.right-4{right:1rem}.top-0{top:0}.top-2\.5{top:.625rem}.z-30{z-index:30}.z-50{z-index:50}.m-3{margin:.75rem}.mx-auto{margin-left:auto;margin-right:auto}.mb-1\.5{margin-bottom:.375rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-2{margin-top:.5rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.aspect-\[16\/10\]{aspect-ratio:16/10}.h-1\.5{height:.375rem}.h-10{height:2.5rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-16{height:4rem}.h-2{height:.5rem}.h-2\.5{height:.625rem}.h-3{height:.75rem}.h-3\.5{height:.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-full{height:100%}.max-h-\[72vh\]{max-height:72vh}.max-h-\[90vh\]{max-height:90vh}.min-h-\[240px\]{min-height:240px}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-12{width:3rem}.w-14{width:3.5rem}.w-16{width:4rem}.w-2{width:.5rem}.w-3{width:.75rem}.w-3\.5{width:.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-\[calc\(100\%-2rem\)\]{width:calc(100% - 2rem)}.w-full{width:100%}.min-w-0{min-width:0}.max-w-4xl{max-width:56rem}.max-w-6xl{max-width:72rem}.max-w-full{max-width:100%}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes spin{to{transform:rotate(1turn)}}.animate-spin{animation:spin 1s linear infinite}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.resize{resize:both}.list-inside{list-style-position:inside}.list-decimal{list-style-type:decimal}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.items-stretch{align-items:stretch}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-3\.5{gap:.875rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-x-5{-moz-column-gap:1.25rem;column-gap:1.25rem}.gap-y-2{row-gap:.5rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-3\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.875rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.875rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.overflow-auto{overflow:auto}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-4{border-width:4px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138/var(--tw-border-opacity,1))}.border-amber-500{--tw-border-opacity:1;border-color:rgb(245 158 11/var(--tw-border-opacity,1))}.border-blue-100{--tw-border-opacity:1;border-color:rgb(219 234 254/var(--tw-border-opacity,1))}.border-blue-200{--tw-border-opacity:1;border-color:rgb(191 219 254/var(--tw-border-opacity,1))}.border-blue-200\/80{border-color:rgba(191,219,254,.8)}.border-blue-500{--tw-border-opacity:1;border-color:rgb(59 130 246/var(--tw-border-opacity,1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208/var(--tw-border-opacity,1))}.border-emerald-200\/80{border-color:rgba(167,243,208,.8)}.border-emerald-300{--tw-border-opacity:1;border-color:rgb(110 231 183/var(--tw-border-opacity,1))}.border-emerald-500{--tw-border-opacity:1;border-color:rgb(16 185 129/var(--tw-border-opacity,1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211/var(--tw-border-opacity,1))}.border-rose-500{--tw-border-opacity:1;border-color:rgb(244 63 94/var(--tw-border-opacity,1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240/var(--tw-border-opacity,1))}.border-slate-200\/80{border-color:rgba(226,232,240,.8)}.border-slate-200\/90{border-color:rgba(226,232,240,.9)}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225/var(--tw-border-opacity,1))}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59/var(--tw-border-opacity,1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235/var(--tw-bg-opacity,1))}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.bg-amber-600{--tw-bg-opacity:1;background-color:rgb(217 119 6/var(--tw-bg-opacity,1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255/var(--tw-bg-opacity,1))}.bg-blue-50\/80{background-color:rgba(239,246,255,.8)}.bg-blue-500{--tw-bg-opacity:1;background-color:rgb(59 130 246/var(--tw-bg-opacity,1))}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235/var(--tw-bg-opacity,1))}.bg-blue-600\/15{background-color:rgba(37,99,235,.15)}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245/var(--tw-bg-opacity,1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105/var(--tw-bg-opacity,1))}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229/var(--tw-bg-opacity,1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242/var(--tw-bg-opacity,1))}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94/var(--tw-bg-opacity,1))}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(225 29 72/var(--tw-bg-opacity,1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.bg-slate-50\/70{background-color:rgba(248,250,252,.7)}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1))}.bg-slate-900\/0{background-color:rgba(15,23,42,0)}.bg-slate-950\/70{background-color:rgba(2,6,23,.7)}.bg-slate-950\/80{background-color:rgba(2,6,23,.8)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/90{background-color:hsla(0,0%,100%,.9)}.bg-white\/95{background-color:hsla(0,0%,100%,.95)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-gradient-stops))}.from-blue-600{--tw-gradient-from:#2563eb var(--tw-gradient-from-position);--tw-gradient-to:rgba(37,99,235,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.to-emerald-500{--tw-gradient-to:#10b981 var(--tw-gradient-to-position)}.to-indigo-600{--tw-gradient-to:#4f46e5 var(--tw-gradient-to-position)}.object-contain{-o-object-fit:contain;object-fit:contain}.object-cover{-o-object-fit:cover;object-fit:cover}.p-1{padding:.25rem}.p-1\.5{padding:.375rem}.p-2{padding:.5rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-8{padding-left:2rem;padding-right:2rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-3{padding-bottom:.75rem}.pt-1{padding-top:.25rem}.pt-3{padding-top:.75rem}.pt-4{padding-top:1rem}.text-center{text-align:center}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9/var(--tw-text-opacity,1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14/var(--tw-text-opacity,1))}.text-blue-500{--tw-text-opacity:1;color:rgb(59 130 246/var(--tw-text-opacity,1))}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235/var(--tw-text-opacity,1))}.text-blue-700{--tw-text-opacity:1;color:rgb(29 78 216/var(--tw-text-opacity,1))}.text-blue-800{--tw-text-opacity:1;color:rgb(30 64 175/var(--tw-text-opacity,1))}.text-blue-900{--tw-text-opacity:1;color:rgb(30 58 138/var(--tw-text-opacity,1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105/var(--tw-text-opacity,1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87/var(--tw-text-opacity,1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70/var(--tw-text-opacity,1))}.text-rose-400{--tw-text-opacity:1;color:rgb(251 113 133/var(--tw-text-opacity,1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72/var(--tw-text-opacity,1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-0{opacity:0}.opacity-45{opacity:.45}.shadow{--tw-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color)}.shadow,.shadow-2xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-lg,.shadow-sm{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur{--tw-backdrop-blur:blur(8px)}.backdrop-blur,.backdrop-blur-sm{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-200{transition-duration:.2s}.duration-300{transition-duration:.3s}.placeholder\:text-slate-400::-moz-placeholder{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.placeholder\:text-slate-400::placeholder{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.hover\:border-blue-400:hover{--tw-border-opacity:1;border-color:rgb(96 165 250/var(--tw-border-opacity,1))}.hover\:border-slate-300:hover{--tw-border-opacity:1;border-color:rgb(203 213 225/var(--tw-border-opacity,1))}.hover\:bg-amber-100:hover{--tw-bg-opacity:1;background-color:rgb(254 243 199/var(--tw-bg-opacity,1))}.hover\:bg-blue-50\/30:hover{background-color:rgba(239,246,255,.3)}.hover\:bg-blue-700:hover{--tw-bg-opacity:1;background-color:rgb(29 78 216/var(--tw-bg-opacity,1))}.hover\:bg-emerald-50:hover{--tw-bg-opacity:1;background-color:rgb(236 253 245/var(--tw-bg-opacity,1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87/var(--tw-bg-opacity,1))}.hover\:bg-indigo-700:hover{--tw-bg-opacity:1;background-color:rgb(67 56 202/var(--tw-bg-opacity,1))}.hover\:bg-rose-50:hover{--tw-bg-opacity:1;background-color:rgb(255 241 242/var(--tw-bg-opacity,1))}.hover\:bg-rose-500:hover{--tw-bg-opacity:1;background-color:rgb(244 63 94/var(--tw-bg-opacity,1))}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.hover\:text-blue-600:hover{--tw-text-opacity:1;color:rgb(37 99 235/var(--tw-text-opacity,1))}.hover\:text-rose-600:hover{--tw-text-opacity:1;color:rgb(225 29 72/var(--tw-text-opacity,1))}.hover\:text-slate-700:hover{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.hover\:text-slate-800:hover{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.hover\:text-slate-900:hover{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.hover\:shadow-md:hover{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.focus\:border-blue-500:focus{--tw-border-opacity:1;border-color:rgb(59 130 246/var(--tw-border-opacity,1))}.focus\:border-emerald-500:focus{--tw-border-opacity:1;border-color:rgb(16 185 129/var(--tw-border-opacity,1))}.focus\:bg-white:focus{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-blue-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(59 130 246/var(--tw-ring-opacity,1))}.active\:scale-\[0\.99\]:active{--tw-scale-x:0.99;--tw-scale-y:0.99;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.disabled\:cursor-not-allowed:disabled{cursor:not-allowed}.disabled\:bg-slate-200:disabled{--tw-bg-opacity:1;background-color:rgb(226 232 240/var(--tw-bg-opacity,1))}.disabled\:text-slate-400:disabled{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.disabled\:opacity-40:disabled{opacity:.4}.group:hover .group-hover\:scale-\[1\.03\]{--tw-scale-x:1.03;--tw-scale-y:1.03;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:bg-slate-900\/20{background-color:rgba(15,23,42,.2)}.group:hover .group-hover\:opacity-100{opacity:1}@media (min-width:640px){.sm\:inline-flex{display:inline-flex}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:p-5{padding:1.25rem}.sm\:p-8{padding:2rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width:1024px){.lg\:col-span-5{grid-column:span 5/span 5}.lg\:col-span-7{grid-column:span 7/span 7}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}}</style>
-  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232563eb'/%3E%3Cstop offset='100%25' stop-color='%234f46e5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M35 12L18 35h12l-2 17 18-24H34l1-16z' fill='%23fff'/%3E%3C/svg%3E" />
+  <style id="waghor-tailwind-static">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.bottom-4{bottom:1rem}.left-2\.5{left:.625rem}.right-2\.5{right:.625rem}.right-4{right:1rem}.top-0{top:0}.top-2\.5{top:.625rem}.z-30{z-index:30}.z-50{z-index:50}.m-3{margin:.75rem}.mx-auto{margin-left:auto;margin-right:auto}.mb-1\.5{margin-bottom:.375rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-2{margin-top:.5rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.aspect-\[16\/10\]{aspect-ratio:16/10}.h-1\.5{height:.375rem}.h-10{height:2.5rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-16{height:4rem}.h-2{height:.5rem}.h-2\.5{height:.625rem}.h-3{height:.75rem}.h-3\.5{height:.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-full{height:100%}.max-h-\[72vh\]{max-height:72vh}.max-h-\[90vh\]{max-height:90vh}.min-h-\[240px\]{min-height:240px}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-12{width:3rem}.w-14{width:3.5rem}.w-16{width:4rem}.w-2{width:.5rem}.w-3{width:.75rem}.w-3\.5{width:.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-\[calc\(100\%-2rem\)\]{width:calc(100% - 2rem)}.w-full{width:100%}.min-w-0{min-width:0}.max-w-4xl{max-width:56rem}.max-w-6xl{max-width:72rem}.max-w-full{max-width:100%}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes spin{to{transform:rotate(1turn)}}.animate-spin{animation:spin 1s linear infinite}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.resize{resize:both}.list-inside{list-style-position:inside}.list-decimal{list-style-type:decimal}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.items-stretch{align-items:stretch}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-3\.5{gap:.875rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-x-5{-moz-column-gap:1.25rem;column-gap:1.25rem}.gap-y-2{row-gap:.5rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-3\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.875rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.875rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.overflow-auto{overflow:auto}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-4{border-width:4px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138/var(--tw-border-opacity,1))}.border-amber-500{--tw-border-opacity:1;border-color:rgb(245 158 11/var(--tw-border-opacity,1))}.border-blue-100{--tw-border-opacity:1;border-color:rgb(219 234 254/var(--tw-border-opacity,1))}.border-blue-200{--tw-border-opacity:1;border-color:rgb(191 219 254/var(--tw-border-opacity,1))}.border-blue-200\/80{border-color:rgba(191,219,254,.8)}.border-blue-500{--tw-border-opacity:1;border-color:rgb(59 130 246/var(--tw-border-opacity,1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208/var(--tw-border-opacity,1))}.border-emerald-200\/80{border-color:rgba(167,243,208,.8)}.border-emerald-300{--tw-border-opacity:1;border-color:rgb(110 231 183/var(--tw-border-opacity,1))}.border-emerald-500{--tw-border-opacity:1;border-color:rgb(16 185 129/var(--tw-border-opacity,1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211/var(--tw-border-opacity,1))}.border-rose-500{--tw-border-opacity:1;border-color:rgb(244 63 94/var(--tw-border-opacity,1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240/var(--tw-border-opacity,1))}.border-slate-200\/80{border-color:rgba(226,232,240,.8)}.border-slate-200\/90{border-color:rgba(226,232,240,.9)}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225/var(--tw-border-opacity,1))}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59/var(--tw-border-opacity,1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235/var(--tw-bg-opacity,1))}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.bg-amber-600{--tw-bg-opacity:1;background-color:rgb(217 119 6/var(--tw-bg-opacity,1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255/var(--tw-bg-opacity,1))}.bg-blue-50\/80{background-color:rgba(239,246,255,.8)}.bg-blue-500{--tw-bg-opacity:1;background-color:rgb(59 130 246/var(--tw-bg-opacity,1))}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235/var(--tw-bg-opacity,1))}.bg-blue-600\/15{background-color:rgba(37,99,235,.15)}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245/var(--tw-bg-opacity,1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105/var(--tw-bg-opacity,1))}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229/var(--tw-bg-opacity,1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242/var(--tw-bg-opacity,1))}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94/var(--tw-bg-opacity,1))}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(225 29 72/var(--tw-bg-opacity,1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.bg-slate-50\/70{background-color:rgba(248,250,252,.7)}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1))}.bg-slate-900\/0{background-color:rgba(15,23,42,0)}.bg-slate-950\/70{background-color:rgba(2,6,23,.7)}.bg-slate-950\/80{background-color:rgba(2,6,23,.8)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/90{background-color:hsla(0,0%,100%,.9)}.bg-white\/95{background-color:hsla(0,0%,100%,.95)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-gradient-stops))}.from-blue-600{--tw-gradient-from:#2563eb var(--tw-gradient-from-position);--tw-gradient-to:rgba(37,99,235,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.to-emerald-500{--tw-gradient-to:#10b981 var(--tw-gradient-to-position)}.to-indigo-600{--tw-gradient-to:#4f46e5 var(--tw-gradient-to-position)}.object-contain{-o-object-fit:contain;object-fit:contain}.object-cover{-o-object-fit:cover;object-fit:cover}.p-1{padding:.25rem}.p-1\.5{padding:.375rem}.p-2{padding:.5rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-8{padding-left:2rem;padding-right:2rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-3{padding-bottom:.75rem}.pt-1{padding-top:.25rem}.pt-3{padding-top:.75rem}.pt-4{padding-top:1rem}.text-center{text-align:center}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9/var(--tw-text-opacity,1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14/var(--tw-text-opacity,1))}.text-blue-500{--tw-text-opacity:1;color:rgb(59 130 246/var(--tw-text-opacity,1))}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235/var(--tw-text-opacity,1))}.text-blue-700{--tw-text-opacity:1;color:rgb(29 78 216/var(--tw-text-opacity,1))}.text-blue-800{--tw-text-opacity:1;color:rgb(30 64 175/var(--tw-text-opacity,1))}.text-blue-900{--tw-text-opacity:1;color:rgb(30 58 138/var(--tw-text-opacity,1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105/var(--tw-text-opacity,1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87/var(--tw-text-opacity,1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70/var(--tw-text-opacity,1))}.text-rose-400{--tw-text-opacity:1;color:rgb(251 113 133/var(--tw-text-opacity,1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72/var(--tw-text-opacity,1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-0{opacity:0}.opacity-45{opacity:.45}.shadow{--tw-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color)}.shadow,.shadow-2xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-lg,.shadow-sm{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur{--tw-backdrop-blur:blur(8px)}.backdrop-blur,.backdrop-blur-sm{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-200{transition-duration:.2s}.duration-300{transition-duration:.3s}.placeholder\:text-slate-400::-moz-placeholder{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.placeholder\:text-slate-400::placeholder{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.hover\:border-blue-400:hover{--tw-border-opacity:1;border-color:rgb(96 165 250/var(--tw-border-opacity,1))}.hover\:border-slate-300:hover{--tw-border-opacity:1;border-color:rgb(203 213 225/var(--tw-border-opacity,1))}.hover\:bg-amber-100:hover{--tw-bg-opacity:1;background-color:rgb(254 243 199/var(--tw-bg-opacity,1))}.hover\:bg-blue-50\/30:hover{background-color:rgba(239,246,255,.3)}.hover\:bg-blue-700:hover{--tw-bg-opacity:1;background-color:rgb(29 78 216/var(--tw-bg-opacity,1))}.hover\:bg-emerald-50:hover{--tw-bg-opacity:1;background-color:rgb(236 253 245/var(--tw-bg-opacity,1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87/var(--tw-bg-opacity,1))}.hover\:bg-indigo-700:hover{--tw-bg-opacity:1;background-color:rgb(67 56 202/var(--tw-bg-opacity,1))}.hover\:bg-rose-50:hover{--tw-bg-opacity:1;background-color:rgb(255 241 242/var(--tw-bg-opacity,1))}.hover\:bg-rose-500:hover{--tw-bg-opacity:1;background-color:rgb(244 63 94/var(--tw-bg-opacity,1))}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.hover\:text-blue-600:hover{--tw-text-opacity:1;color:rgb(37 99 235/var(--tw-text-opacity,1))}.hover\:text-rose-600:hover{--tw-text-opacity:1;color:rgb(225 29 72/var(--tw-text-opacity,1))}.hover\:text-slate-700:hover{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.hover\:text-slate-800:hover{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.hover\:text-slate-900:hover{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.hover\:shadow-md:hover{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.focus\:border-blue-500:focus{--tw-border-opacity:1;border-color:rgb(59 130 246/var(--tw-border-opacity,1))}.focus\:border-emerald-500:focus{--tw-border-opacity:1;border-color:rgb(16 185 129/var(--tw-border-opacity,1))}.focus\:bg-white:focus{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-blue-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(59 130 246/var(--tw-ring-opacity,1))}.active\:scale-\[0\.99\]:active{--tw-scale-x:0.99;--tw-scale-y:0.99;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.disabled\:cursor-not-allowed:disabled{cursor:not-allowed}.disabled\:bg-slate-200:disabled{--tw-bg-opacity:1;background-color:rgb(226 232 240/var(--tw-bg-opacity,1))}.disabled\:text-slate-400:disabled{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.disabled\:opacity-40:disabled{opacity:.4}.group:hover .group-hover\:scale-\[1\.03\]{--tw-scale-x:1.03;--tw-scale-y:1.03;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:bg-slate-900\/20{background-color:rgba(15,23,42,.2)}.group:hover .group-hover\:opacity-100{opacity:1}@media (min-width:640px){.sm\:inline-flex{display:inline-flex}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:p-5{padding:1.25rem}.sm\:p-8{padding:2rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width:1024px){.lg\:col-span-5{grid-column:span 5/span 5}.lg\:col-span-7{grid-column:span 7/span 7}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}}.bg-white\/80{background-color:hsla(0,0%,100%,.8)}.hover\:bg-rose-700:hover{--tw-bg-opacity:1;background-color:rgb(190 18 60/var(--tw-bg-opacity,1))}.min-h-\[64px\]{min-height:64px}.mt-6{margin-top:1.5rem}.pt-2{padding-top:.5rem}.px-1{padding-left:.25rem;padding-right:.25rem}@media (min-width:640px){.sm\:flex-row{flex-direction:row}}@media (min-width:640px){.sm\:hidden{display:none}}@media (min-width:640px){.sm\:text-left{text-align:left}}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}</style>
   <style>
     :root {
       font-family: "Inter", "Noto Sans Thai", "Sarabun", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -15,10 +19,52 @@
       color: #0f172a;
       -webkit-font-smoothing: antialiased;
     }
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 12px;
+      z-index: 100;
+      background: #1d4ed8;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(29, 78, 216, 0.35);
+      transition: top 0.15s ease;
+    }
+    .skip-link:focus {
+      top: 12px;
+      outline: 2px solid #ffffff;
+      outline-offset: 2px;
+    }
+    .icon {
+      display: inline-block;
+      vertical-align: middle;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
     .drop-active {
       border-color: #2563eb !important;
       background-color: #eff6ff !important;
-      transform: scale(1.005);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14) !important;
+      transform: scale(1.008);
+    }
+    .drop-active .drop-icon-wrap {
+      transform: scale(1.12) translateY(-2px);
+      background-color: #2563eb !important;
+      color: #ffffff !important;
+      border-color: #1d4ed8 !important;
+    }
+    .drop-icon-wrap {
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, color 0.2s ease;
     }
     .fade-in {
       animation: fadeIn 0.2s ease-out;
@@ -46,9 +92,28 @@
       background: #94a3b8;
     }
     button, a, input, select, textarea { touch-action: pan-x pan-y; }
-    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    .touch-target {
+      min-height: 44px;
+    }
+    .touch-icon {
+      min-width: 44px;
+      min-height: 44px;
+    }
+    @media (max-width: 639px) {
+      input:not([type="checkbox"]):not([type="range"]),
+      select,
+      textarea {
+        font-size: 16px !important;
+      }
+    }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
       outline: 2px solid #1d4ed8;
       outline-offset: 2px;
+    }
+    #dropZone:focus-visible {
+      border-color: #2563eb;
+      background-color: #eff6ff;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.18);
     }
     #offlineBanner {
       display: none;
@@ -70,17 +135,69 @@
     #driveRetryBtn:hover:not(:disabled) {
       background-color: #be123c;
     }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .drop-active, .drop-active .drop-icon-wrap {
+        transform: none !important;
+      }
+    }
   </style>
 <style id="waghor-no-zoom-css">*,*::before,*::after{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y;}html,body{touch-action:pan-x pan-y!important;-ms-touch-action:pan-x pan-y!important;}@supports (-webkit-touch-callout:none){input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:max(16px,1em)!important;}}</style><script id="waghor-no-zoom-js">(function(){var o={passive:false,capture:true};var p=function(e){if(e.cancelable!==false)e.preventDefault();};var t=function(e){if((e.touches&&e.touches.length>1)||(typeof e.scale==="number"&&e.scale!==1)){if(e.cancelable!==false)e.preventDefault();}};["gesturestart","gesturechange","gestureend"].forEach(function(ev){document.addEventListener(ev,p,o);window.addEventListener(ev,p,o);});document.addEventListener("touchstart",t,o);document.addEventListener("touchmove",t,o);})();</script>
 </head>
 <body class="min-h-screen flex flex-col">
-  <div id="offlineBanner" role="status" aria-live="polite">ออฟไลน์ — แปลงไฟล์ในเครื่องได้ตามปกติ (การเชื่อมต่อ Google Drive ต้องใช้อินเทอร์เน็ต)</div>
+  <a href="#mainContent" class="skip-link">ข้ามไปยังพื้นที่ทำงานหลัก</a>
+
+  <!-- Inline SVG Sprite (0 external icon requests) -->
+  <svg xmlns="http://www.w3.org/2000/svg" hidden aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+    <defs>
+      <symbol id="ic-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></symbol>
+      <symbol id="ic-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="ic-upload-cloud" viewBox="0 0 24 24"><path d="M12 13v8"/><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="m8 17 4-4 4 4"/></symbol>
+      <symbol id="ic-images" viewBox="0 0 24 24"><path d="M18 22H4a2 2 0 0 1-2-2V6"/><path d="m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18"/><circle cx="12" cy="8" r="2"/><rect width="16" height="16" x="6" y="2" rx="2"/></symbol>
+      <symbol id="ic-file-plus" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M9 15h6"/><path d="M12 18v-6"/></symbol>
+      <symbol id="ic-folder-open" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></symbol>
+      <symbol id="ic-folder-down" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/><path d="M12 10v6"/><path d="m15 13-3 3-3-3"/></symbol>
+      <symbol id="ic-hard-drive" viewBox="0 0 24 24"><line x1="22" x2="2" y1="12" y2="12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><line x1="6" x2="6.01" y1="16" y2="16"/><line x1="10" x2="10.01" y1="16" y2="16"/></symbol>
+      <symbol id="ic-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+      <symbol id="ic-sliders-horizontal" viewBox="0 0 24 24"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></symbol>
+      <symbol id="ic-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
+      <symbol id="ic-square" viewBox="0 0 24 24"><rect width="14" height="14" x="5" y="5" rx="2"/></symbol>
+      <symbol id="ic-archive" viewBox="0 0 24 24"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></symbol>
+      <symbol id="ic-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></symbol>
+      <symbol id="ic-refresh-cw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+      <symbol id="ic-rotate-cw" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></symbol>
+      <symbol id="ic-trash-2" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></symbol>
+      <symbol id="ic-layout-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></symbol>
+      <symbol id="ic-list" viewBox="0 0 24 24"><line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/></symbol>
+      <symbol id="ic-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+      <symbol id="ic-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+      <symbol id="ic-folder-search" viewBox="0 0 24 24"><path d="M10.7 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v4.1"/><path d="m21 21-1.9-1.9"/><circle cx="17" cy="17" r="3"/></symbol>
+      <symbol id="ic-cloud-download" viewBox="0 0 24 24"><path d="M12 13v8l-4-4"/><path d="m12 21 4-4"/><path d="M4.393 15.269A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.436 8.284"/></symbol>
+      <symbol id="ic-loader-2" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></symbol>
+      <symbol id="ic-check-circle-2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="ic-alert-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></symbol>
+      <symbol id="ic-alert-triangle" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+      <symbol id="ic-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+      <symbol id="ic-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></symbol>
+      <symbol id="ic-file-image" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><circle cx="10" cy="12" r="2"/><path d="m20 17-1.296-1.296a2.41 2.41 0 0 0-3.408 0L9 22"/></symbol>
+      <symbol id="ic-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="ic-zoom-in" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/></symbol>
+      <symbol id="ic-skip-forward" viewBox="0 0 24 24"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" x2="19" y1="5" y2="19"/></symbol>
+    </defs>
+  </svg>
+
+  <div id="offlineBanner" role="status" aria-live="polite">กำลังตรวจสอบสถานะออฟไลน์...</div>
 
   <!-- Full-page drag overlay -->
-  <div id="globalDropOverlay" class="fixed inset-0 z-50 hidden items-center justify-center bg-blue-600/15 backdrop-blur-sm border-4 border-dashed border-blue-500 m-3 rounded-3xl pointer-events-none">
+  <div id="globalDropOverlay" aria-hidden="true" class="fixed inset-0 z-50 hidden items-center justify-center bg-blue-600/15 backdrop-blur-sm border-4 border-dashed border-blue-500 m-3 rounded-3xl pointer-events-none">
     <div class="bg-white/95 shadow-2xl rounded-2xl px-8 py-6 text-center border border-blue-100">
       <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-blue-600 text-white flex items-center justify-center">
-        <i data-lucide="upload-cloud" class="w-7 h-7"></i>
+        <svg class="icon w-7 h-7" aria-hidden="true"><use href="#ic-upload-cloud"/></svg>
       </div>
       <p class="text-lg font-bold text-slate-900">ปล่อยไฟล์ HEIC ตรงนี้ได้เลย</p>
       <p class="text-sm text-slate-500 mt-1">รองรับการลากวางทีละหลายไฟล์หรือทั้งโฟลเดอร์</p>
@@ -89,70 +206,75 @@
 
   <!-- Header -->
   <header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-slate-200/80">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 min-h-[64px] py-2 flex flex-wrap items-center justify-between gap-2.5">
       <div class="flex items-center gap-3 min-w-0">
         <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center shadow-sm shrink-0">
-          <i data-lucide="zap" class="w-5 h-5"></i>
+          <svg class="icon w-5 h-5" aria-hidden="true"><use href="#ic-zap"/></svg>
         </div>
         <div class="min-w-0">
           <h1 class="text-base sm:text-lg font-bold text-slate-900 truncate leading-tight">HEIC to JPG</h1>
           <p class="text-xs text-slate-500 truncate">แปลงรูป iPhone ทีละหลายไฟล์รวดเร็วในเครื่อง</p>
         </div>
       </div>
-      <div class="flex items-center gap-2 shrink-0">
-        <span class="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-3 py-1.5 rounded-full">
-          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
-          ประมวลผลในเครื่อง 100% ไม่อัปโหลดไฟล์
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <span class="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2.5 py-1.5 rounded-full">
+          <svg class="icon w-3.5 h-3.5" aria-hidden="true"><use href="#ic-shield-check"/></svg>
+          <span class="hidden sm:inline">ประมวลผลในเครื่อง 100% ไม่อัปโหลดไฟล์</span>
+          <span class="sm:hidden">ในเครื่อง 100%</span>
         </span>
-        <span id="engineBadge" class="inline-flex items-center gap-1 text-xs font-medium text-slate-600 bg-slate-100 px-2.5 py-1.5 rounded-full">
-          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-          พร้อมใช้งาน
+        <span id="headerKpiPill" class="hidden items-center gap-1.5 text-xs font-semibold text-blue-700 bg-blue-50 border border-blue-200/80 px-2.5 py-1.5 rounded-full tabular-nums" aria-live="polite">
+          แปลงแล้ว 0/0 • 0 B
+        </span>
+        <span id="engineBadge" class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 bg-slate-100 px-2.5 py-1.5 rounded-full">
+          <span class="w-2 h-2 rounded-full bg-emerald-500" aria-hidden="true"></span>
+          <span>พร้อมใช้งาน</span>
         </span>
       </div>
     </div>
   </header>
 
   <!-- Main Content -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-5">
+  <main id="mainContent" tabindex="-1" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-5">
 
     <!-- Top Workspace: Dropzone + Settings -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
 
       <!-- Dropzone Card -->
-      <section class="lg:col-span-7 flex flex-col">
+      <section class="lg:col-span-7 flex flex-col" aria-label="นำเข้าไฟล์รูปภาพ">
         <div id="dropZone"
              role="button"
              tabindex="0"
              aria-label="พื้นที่เลือกหรือลากวางไฟล์ HEIC"
+             aria-describedby="dropZoneHint dropZonePrivacy"
              class="flex-1 min-h-[240px] bg-white border-2 border-dashed border-slate-300 hover:border-blue-400 hover:bg-blue-50/30 rounded-2xl p-6 sm:p-8 flex flex-col items-center justify-center text-center transition-all cursor-pointer shadow-sm">
-          <div class="w-16 h-16 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mb-4 border border-blue-100">
-            <i data-lucide="images" class="w-8 h-8"></i>
+          <div class="drop-icon-wrap w-16 h-16 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mb-4 border border-blue-100">
+            <svg class="icon w-8 h-8" aria-hidden="true"><use href="#ic-images"/></svg>
           </div>
           <h2 class="text-lg sm:text-xl font-bold text-slate-900">ลากไฟล์ HEIC มาวางที่นี่ หรือกดเลือกไฟล์</h2>
-          <p class="text-sm text-slate-500 mt-1.5 max-w-md">
+          <p id="dropZoneHint" class="text-sm text-slate-500 mt-1.5 max-w-md">
             รองรับไฟล์ <span class="font-semibold text-slate-700">.HEIC, .HEIF</span> จาก iPhone/iPad (รวมถึง iOS รุ่นใหม่) เลือกได้ทีละหลายสิบไฟล์พร้อมกัน
           </p>
 
           <div class="flex flex-wrap items-center justify-center gap-2.5 mt-5">
             <button id="selectFilesBtn" type="button"
-                    class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white text-sm font-semibold shadow-sm transition">
-              <i data-lucide="file-plus" class="w-4 h-4"></i>
+                    class="touch-target inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white text-sm font-semibold shadow-sm transition">
+              <svg class="icon w-4 h-4" aria-hidden="true"><use href="#ic-file-plus"/></svg>
               เลือกหลายไฟล์
             </button>
             <button id="selectFolderBtn" type="button"
-                    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-sm font-semibold transition">
-              <i data-lucide="folder-open" class="w-4 h-4"></i>
+                    class="touch-target inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-sm font-semibold transition">
+              <svg class="icon w-4 h-4" aria-hidden="true"><use href="#ic-folder-open"/></svg>
               เลือกทั้งโฟลเดอร์
             </button>
             <button id="openDriveModalBtn" type="button"
-                    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-emerald-50 text-emerald-700 border border-emerald-300 text-sm font-semibold transition">
-              <i data-lucide="hard-drive" class="w-4 h-4"></i>
+                    class="touch-target inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-emerald-50 text-emerald-700 border border-emerald-300 text-sm font-semibold transition">
+              <svg class="icon w-4 h-4" aria-hidden="true"><use href="#ic-hard-drive"/></svg>
               เพิ่มจาก Google Drive
             </button>
           </div>
 
-          <p class="text-xs text-slate-400 mt-4 flex items-center gap-1.5">
-            <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+          <p id="dropZonePrivacy" class="text-xs text-slate-500 mt-4 flex items-center gap-1.5">
+            <svg class="icon w-3.5 h-3.5" aria-hidden="true"><use href="#ic-lock"/></svg>
             ไฟล์ทั้งหมดถูกแปลงในเบราว์เซอร์ของคุณเท่านั้น ไม่ส่งออกอินเทอร์เน็ต
           </p>
 
@@ -162,14 +284,14 @@
       </section>
 
       <!-- Settings Panel -->
-      <section class="lg:col-span-5 bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 flex flex-col justify-between gap-4">
+      <section class="lg:col-span-5 bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 flex flex-col justify-between gap-4" aria-label="ตั้งค่าการแปลงไฟล์">
         <div class="space-y-4">
-          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-            <h3 class="text-sm font-bold text-slate-800 flex items-center gap-2">
-              <i data-lucide="sliders-horizontal" class="w-4 h-4 text-blue-600"></i>
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3 gap-2">
+            <h2 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+              <svg class="icon w-4 h-4 text-blue-600" aria-hidden="true"><use href="#ic-sliders-horizontal"/></svg>
               ตั้งค่าการแปลงไฟล์
-            </h3>
-            <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+            </h2>
+            <label class="touch-target inline-flex items-center gap-2 cursor-pointer select-none px-1">
               <input id="autoConvertToggle" type="checkbox" checked class="w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500" />
               <span class="text-xs font-medium text-slate-600">แปลงทันทีที่วางไฟล์</span>
             </label>
@@ -179,7 +301,7 @@
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label for="formatSelect" class="block text-xs font-semibold text-slate-600 mb-1.5">ไฟล์ปลายทาง</label>
-              <select id="formatSelect" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-800 focus:bg-white focus:border-blue-500 focus:outline-none">
+              <select id="formatSelect" class="touch-target w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-800 focus:bg-white focus:border-blue-500 focus:outline-none">
                 <option value="image/jpeg" selected>JPG (แนะนำ/เร็ว)</option>
                 <option value="image/webp">WebP (ไฟล์เล็ก)</option>
                 <option value="image/png">PNG (ไม่บีบอัด)</option>
@@ -187,7 +309,7 @@
             </div>
             <div>
               <label for="concurrencySelect" class="block text-xs font-semibold text-slate-600 mb-1.5">ความเร็ว (แปลงพร้อมกัน)</label>
-              <select id="concurrencySelect" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-800 focus:bg-white focus:border-blue-500 focus:outline-none">
+              <select id="concurrencySelect" class="touch-target w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-800 focus:bg-white focus:border-blue-500 focus:outline-none">
                 <option value="2">2 ไฟล์พร้อมกัน</option>
                 <option value="3" selected>3 ไฟล์พร้อมกัน (แนะนำ)</option>
                 <option value="4">4 ไฟล์พร้อมกัน (เร็วสุด)</option>
@@ -200,13 +322,13 @@
           <div id="qualityGroup">
             <div class="flex items-center justify-between mb-1.5">
               <label for="qualitySlider" class="text-xs font-semibold text-slate-600">คุณภาพรูปภาพ</label>
-              <span id="qualityValue" class="text-xs font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-md">90%</span>
+              <span id="qualityValue" class="text-xs font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-md tabular-nums">90%</span>
             </div>
-            <input id="qualitySlider" type="range" min="50" max="100" step="1" value="90" class="w-full h-2 bg-slate-200 rounded-lg cursor-pointer" />
+            <input id="qualitySlider" type="range" min="50" max="100" step="1" value="90" aria-valuemin="50" aria-valuemax="100" aria-valuenow="90" class="w-full h-2 bg-slate-200 rounded-lg cursor-pointer" />
             <div class="flex items-center justify-between gap-1.5 mt-2">
-              <button type="button" data-quality="75" class="quality-preset flex-1 text-xs py-1 rounded-lg border border-slate-200 hover:border-blue-400 hover:text-blue-600 text-slate-600 font-medium transition">ไฟล์เล็ก 75%</button>
-              <button type="button" data-quality="90" class="quality-preset flex-1 text-xs py-1 rounded-lg border border-blue-500 bg-blue-50 text-blue-700 font-semibold transition">สมดุล 90%</button>
-              <button type="button" data-quality="98" class="quality-preset flex-1 text-xs py-1 rounded-lg border border-slate-200 hover:border-blue-400 hover:text-blue-600 text-slate-600 font-medium transition">คมชัด 98%</button>
+              <button type="button" data-quality="75" aria-pressed="false" class="quality-preset touch-target flex-1 text-xs py-1 rounded-lg border border-slate-200 hover:border-blue-400 hover:text-blue-600 text-slate-600 font-medium transition">ไฟล์เล็ก 75%</button>
+              <button type="button" data-quality="90" aria-pressed="true" class="quality-preset touch-target flex-1 text-xs py-1 rounded-lg border border-blue-500 bg-blue-50 text-blue-700 font-semibold transition">สมดุล 90%</button>
+              <button type="button" data-quality="98" aria-pressed="false" class="quality-preset touch-target flex-1 text-xs py-1 rounded-lg border border-slate-200 hover:border-blue-400 hover:text-blue-600 text-slate-600 font-medium transition">คมชัด 98%</button>
             </div>
           </div>
 
@@ -214,7 +336,7 @@
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label for="resizeSelect" class="block text-xs font-semibold text-slate-600 mb-1.5">ย่อขนาดรูป (ด้านยาวสุด)</label>
-              <select id="resizeSelect" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-800 focus:bg-white focus:border-blue-500 focus:outline-none">
+              <select id="resizeSelect" class="touch-target w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-800 focus:bg-white focus:border-blue-500 focus:outline-none">
                 <option value="0" selected>ขนาดต้นฉบับ (เร็วสุด)</option>
                 <option value="2560">ไม่เกิน 2560 px</option>
                 <option value="1920">Full HD (1920 px)</option>
@@ -224,70 +346,90 @@
             <div>
               <label for="prefixInput" class="block text-xs font-semibold text-slate-600 mb-1.5">คำนำหน้าชื่อไฟล์ (ถ้ามี)</label>
               <input id="prefixInput" type="text" placeholder="เช่น trip_" maxlength="32"
-                     class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-800 placeholder:text-slate-400 focus:bg-white focus:border-blue-500 focus:outline-none" />
+                     class="touch-target w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-800 placeholder:text-slate-400 focus:bg-white focus:border-blue-500 focus:outline-none" />
             </div>
           </div>
         </div>
 
         <!-- Primary Action Bar inside Settings -->
-        <div class="pt-3 border-t border-slate-100 flex items-center gap-2">
-          <button id="convertAllBtn" type="button" disabled
-                  class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed text-white text-sm font-semibold transition">
-            <i data-lucide="play" class="w-4 h-4"></i>
-            แปลงไฟล์ที่รออยู่
-          </button>
-          <button id="downloadZipBtn" type="button" disabled
-                  class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed text-white text-sm font-semibold transition">
-            <i data-lucide="archive" class="w-4 h-4"></i>
-            โหลดทั้งหมด (.ZIP)
-          </button>
+        <div class="pt-3 border-t border-slate-100 space-y-2">
+          <div class="flex items-center gap-2">
+            <button id="convertAllBtn" type="button" disabled
+                    class="touch-target flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed text-white text-sm font-semibold transition">
+              <svg class="icon w-4 h-4" aria-hidden="true"><use href="#ic-play"/></svg>
+              <span>แปลงไฟล์ที่รออยู่</span>
+            </button>
+            <button id="cancelBatchBtn" type="button"
+                    class="hidden touch-target items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold transition">
+              <svg class="icon w-4 h-4" aria-hidden="true"><use href="#ic-square"/></svg>
+              <span>ยกเลิกคิว</span>
+            </button>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="downloadZipBtn" type="button" disabled
+                    class="touch-target flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed text-white text-sm font-semibold transition tabular-nums">
+              <svg class="icon w-4 h-4" aria-hidden="true"><use href="#ic-archive"/></svg>
+              <span>โหลดทั้งหมด (.ZIP)</span>
+            </button>
+            <button id="saveFolderBtn" type="button" disabled
+                    title="บันทึกไฟล์ทั้งหมดลงโฟลเดอร์บนเครื่องโดยตรง (หากเบราว์เซอร์ไม่รองรับจะดาวน์โหลดเป็น ZIP แทน)"
+                    class="touch-target inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white hover:bg-emerald-50 disabled:opacity-40 disabled:cursor-not-allowed text-emerald-700 border border-emerald-300 text-sm font-semibold transition">
+              <svg class="icon w-4 h-4" aria-hidden="true"><use href="#ic-folder-down"/></svg>
+              <span>เซฟลงโฟลเดอร์</span>
+            </button>
+          </div>
         </div>
       </section>
     </div>
 
     <!-- Batch Progress & Stats Strip -->
-    <section id="statsBar" class="hidden bg-white rounded-2xl border border-slate-200/90 shadow-sm p-4 sm:p-5 space-y-3 fade-in">
+    <section id="statsBar" aria-label="สรุปสถานะการแปลงไฟล์" class="hidden bg-white rounded-2xl border border-slate-200/90 shadow-sm p-4 sm:p-5 space-y-3 fade-in">
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm tabular-nums">
           <div class="flex items-center gap-2">
             <span class="text-slate-500">ทั้งหมด:</span>
             <span id="statTotal" class="font-bold text-slate-900">0</span>
           </div>
           <div class="flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span class="w-2 h-2 rounded-full bg-emerald-500" aria-hidden="true"></span>
             <span class="text-slate-500">สำเร็จ:</span>
             <span id="statDone" class="font-bold text-emerald-700">0</span>
           </div>
           <div class="flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-blue-500"></span>
-            <span class="text-slate-500">กำลังแปลง:</span>
+            <span class="w-2 h-2 rounded-full bg-blue-500" aria-hidden="true"></span>
+            <span class="text-slate-500">รอคิว/กำลังแปลง:</span>
             <span id="statProcessing" class="font-bold text-blue-700">0</span>
           </div>
           <div id="statErrorWrap" class="hidden items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+            <span class="w-2 h-2 rounded-full bg-rose-500" aria-hidden="true"></span>
             <span class="text-slate-500">ผิดพลาด:</span>
             <span id="statError" class="font-bold text-rose-600">0</span>
           </div>
-          <div class="flex items-center gap-1.5 text-xs text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">
-            <i data-lucide="hard-drive" class="w-3.5 h-3.5"></i>
-            <span id="statSizeSummary">0 KB</span>
+          <div class="flex items-center gap-1.5 text-xs text-slate-600 bg-slate-100 px-2.5 py-1 rounded-full tabular-nums">
+            <svg class="icon w-3.5 h-3.5" aria-hidden="true"><use href="#ic-hard-drive"/></svg>
+            <span id="statSizeSummary">0 B</span>
           </div>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
+          <button id="retryFailedBtn" type="button"
+                  class="hidden touch-target items-center gap-1.5 px-3 py-1.5 rounded-lg border border-amber-200 bg-amber-50 hover:bg-amber-100 text-xs font-semibold text-amber-800 transition">
+            <svg class="icon w-3.5 h-3.5" aria-hidden="true"><use href="#ic-rotate-cw"/></svg>
+            <span>ลองใหม่เฉพาะที่พลาด</span>
+          </button>
           <button id="downloadIndivBtn" type="button" disabled
-                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed text-xs font-semibold text-slate-700 transition">
-            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                  class="touch-target inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed text-xs font-semibold text-slate-700 transition">
+            <svg class="icon w-3.5 h-3.5" aria-hidden="true"><use href="#ic-download"/></svg>
             โหลดแยกทีละไฟล์
           </button>
           <button id="reconvertBtn" type="button" disabled
-                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed text-xs font-semibold text-slate-700 transition">
-            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                  class="touch-target inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed text-xs font-semibold text-slate-700 transition">
+            <svg class="icon w-3.5 h-3.5" aria-hidden="true"><use href="#ic-refresh-cw"/></svg>
             แปลงใหม่ตามค่าล่าสุด
           </button>
           <button id="clearAllBtn" type="button"
-                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs font-semibold transition">
-            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                  class="touch-target inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs font-semibold transition">
+            <svg class="icon w-3.5 h-3.5" aria-hidden="true"><use href="#ic-trash-2"/></svg>
             ล้างทั้งหมด
           </button>
         </div>
@@ -295,62 +437,69 @@
 
       <!-- Progress Bar -->
       <div class="space-y-1">
-        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+        <div id="overallProgressTrack" role="progressbar" aria-label="ความคืบหน้าการแปลงไฟล์" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
           <div id="overallProgressBar" class="h-full bg-gradient-to-r from-blue-600 to-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
         </div>
-        <div class="flex items-center justify-between text-xs text-slate-500">
-          <span id="progressStatusText">พร้อมแปลงไฟล์</span>
-          <span id="progressPercentText" class="font-semibold text-slate-700">0%</span>
+        <div class="flex items-center justify-between gap-2 text-xs text-slate-500">
+          <span id="progressStatusText" class="truncate" aria-live="polite">พร้อมแปลงไฟล์</span>
+          <span id="progressPercentText" class="font-semibold text-slate-700 shrink-0 tabular-nums">0%</span>
         </div>
       </div>
 
       <!-- Filter Tabs -->
       <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-        <div class="inline-flex items-center bg-slate-100 p-1 rounded-xl gap-1" role="tablist">
-          <button type="button" data-filter="all" class="filter-tab px-3 py-1 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition">ทั้งหมด</button>
-          <button type="button" data-filter="done" class="filter-tab px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">สำเร็จ</button>
-          <button type="button" data-filter="pending" class="filter-tab px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">รอคิว/กำลังแปลง</button>
-          <button type="button" data-filter="error" class="filter-tab px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">ผิดพลาด</button>
+        <div class="inline-flex flex-wrap items-center bg-slate-100 p-1 rounded-xl gap-1" role="tablist" aria-label="กรองสถานะไฟล์">
+          <button type="button" role="tab" aria-selected="true" data-filter="all" class="filter-tab touch-target px-3 py-1 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition">ทั้งหมด</button>
+          <button type="button" role="tab" aria-selected="false" data-filter="done" class="filter-tab touch-target px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">สำเร็จ</button>
+          <button type="button" role="tab" aria-selected="false" data-filter="pending" class="filter-tab touch-target px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">รอคิว/กำลังแปลง</button>
+          <button type="button" role="tab" aria-selected="false" data-filter="error" class="filter-tab touch-target px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">ผิดพลาด</button>
         </div>
-        <div class="inline-flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
-          <button id="viewGridBtn" type="button" title="มุมมองการ์ด" class="p-1.5 rounded-lg bg-white text-blue-600 shadow-sm transition">
-            <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+        <div class="inline-flex items-center gap-1 bg-slate-100 p-1 rounded-xl" role="group" aria-label="รูปแบบการแสดงผล">
+          <button id="viewGridBtn" type="button" title="มุมมองการ์ด" aria-label="มุมมองการ์ด" aria-pressed="true" class="touch-icon flex items-center justify-center rounded-lg bg-white text-blue-600 shadow-sm transition">
+            <svg class="icon w-4 h-4" aria-hidden="true"><use href="#ic-layout-grid"/></svg>
           </button>
-          <button id="viewListBtn" type="button" title="มุมมองรายการ" class="p-1.5 rounded-lg text-slate-500 hover:text-slate-800 transition">
-            <i data-lucide="list" class="w-3.5 h-3.5"></i>
+          <button id="viewListBtn" type="button" title="มุมมองรายการ" aria-label="มุมมองรายการ" aria-pressed="false" class="touch-icon flex items-center justify-center rounded-lg text-slate-500 hover:text-slate-800 transition">
+            <svg class="icon w-4 h-4" aria-hidden="true"><use href="#ic-list"/></svg>
           </button>
         </div>
       </div>
     </section>
 
     <!-- File Queue Container -->
-    <section id="fileListSection" class="hidden">
+    <section id="fileListSection" class="hidden" aria-label="รายการไฟล์ที่แปลง">
       <div id="fileGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
       <div id="emptyFilterState" class="hidden bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">
         ไม่มีไฟล์ในหมวดหมู่นี้
       </div>
     </section>
 
-
   </main>
 
+  <!-- Footer -->
+  <footer class="border-t border-slate-200/80 bg-white/80 mt-6">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 text-center sm:text-left">
+      <p>พัฒนาโดย <strong class="font-semibold text-slate-700">นราธิป ลีธีระ</strong> • กลุ่มพิพิธภัณฑ์สัตว์น้ำ อุทยานวิทยาศาสตร์พระจอมเกล้า ณ หว้ากอ</p>
+      <p class="text-slate-400">ประมวลผลในเบราว์เซอร์ 100% • ไม่ส่งรูปภาพออกนอกเครื่อง</p>
+    </div>
+  </footer>
+
   <!-- Image Preview Lightbox Modal -->
-  <div id="previewModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
+  <div id="previewModal" role="dialog" aria-modal="true" aria-labelledby="previewTitle" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
     <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
       <div class="px-4 py-3 border-b border-slate-200 flex items-center justify-between gap-3">
         <div class="min-w-0">
           <p id="previewTitle" class="text-sm font-bold text-slate-900 truncate"></p>
-          <p id="previewMeta" class="text-xs text-slate-500 truncate"></p>
+          <p id="previewMeta" class="text-xs text-slate-500 truncate tabular-nums"></p>
         </div>
         <div class="flex items-center gap-2 shrink-0">
           <button id="previewDownloadBtn" type="button"
-                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition">
-            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                  class="touch-target inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition">
+            <svg class="icon w-4 h-4" aria-hidden="true"><use href="#ic-download"/></svg>
             ดาวน์โหลด
           </button>
           <button id="closePreviewBtn" type="button" aria-label="ปิดหน้าต่างดูรูป"
-                  class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition">
-            <i data-lucide="x" class="w-5 h-5"></i>
+                  class="touch-icon flex items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition">
+            <svg class="icon w-5 h-5" aria-hidden="true"><use href="#ic-x"/></svg>
           </button>
         </div>
       </div>
@@ -361,36 +510,36 @@
   </div>
 
   <!-- Google Drive Import Modal -->
-  <div id="driveModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
+  <div id="driveModal" role="dialog" aria-modal="true" aria-labelledby="driveModalTitle" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
     <div class="bg-white rounded-2xl max-w-xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-slate-200 fade-in">
       <!-- Modal Header -->
       <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-3">
         <div class="flex items-center gap-2.5 min-w-0">
           <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-200 flex items-center justify-center shrink-0">
-            <i data-lucide="hard-drive" class="w-5 h-5"></i>
+            <svg class="icon w-5 h-5" aria-hidden="true"><use href="#ic-hard-drive"/></svg>
           </div>
           <div class="min-w-0">
-            <h3 class="text-base font-bold text-slate-900 truncate">นำเข้าไฟล์จาก Google Drive</h3>
+            <h3 id="driveModalTitle" class="text-base font-bold text-slate-900 truncate">นำเข้าไฟล์จาก Google Drive</h3>
             <p class="text-xs text-slate-500 truncate">ดึงไฟล์ HEIC/HEIF จากลิงก์แชร์ โฟลเดอร์ หรือบัญชี Drive ของคุณ</p>
           </div>
         </div>
         <button id="closeDriveModalBtn" type="button" aria-label="ปิดหน้าต่าง Google Drive"
-                class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700 transition">
-          <i data-lucide="x" class="w-5 h-5"></i>
+                class="touch-icon flex items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700 transition">
+          <svg class="icon w-5 h-5" aria-hidden="true"><use href="#ic-x"/></svg>
         </button>
       </div>
 
       <!-- Modal Tabs -->
       <div class="px-5 pt-4">
-        <div class="grid grid-cols-2 bg-slate-100 p-1 rounded-xl gap-1" role="tablist">
-          <button type="button" id="driveTabLinksBtn" data-drive-tab="links"
-                  class="drive-tab-btn py-2 px-3 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition flex items-center justify-center gap-1.5">
-            <i data-lucide="link" class="w-3.5 h-3.5"></i>
+        <div class="grid grid-cols-2 bg-slate-100 p-1 rounded-xl gap-1" role="tablist" aria-label="วิธีนำเข้าจาก Google Drive">
+          <button type="button" role="tab" aria-selected="true" id="driveTabLinksBtn" data-drive-tab="links"
+                  class="drive-tab-btn touch-target py-2 px-3 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition flex items-center justify-center gap-1.5">
+            <svg class="icon w-3.5 h-3.5" aria-hidden="true"><use href="#ic-link"/></svg>
             วางลิงก์ไฟล์ / โฟลเดอร์
           </button>
-          <button type="button" id="driveTabPickerBtn" data-drive-tab="picker"
-                  class="drive-tab-btn py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-1.5">
-            <i data-lucide="folder-search" class="w-3.5 h-3.5"></i>
+          <button type="button" role="tab" aria-selected="false" id="driveTabPickerBtn" data-drive-tab="picker"
+                  class="drive-tab-btn touch-target py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-1.5">
+            <svg class="icon w-3.5 h-3.5" aria-hidden="true"><use href="#ic-folder-search"/></svg>
             เลือกจากบัญชี Drive
           </button>
         </div>
@@ -417,12 +566,12 @@
               Google Drive API Key <span class="text-slate-400 font-normal">(บันทึกอัตโนมัติในเบราว์เซอร์)</span>
             </label>
             <input id="driveApiKeyInput" type="password" autocomplete="off" placeholder="AIzaSy..."
-                   class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-800 placeholder:text-slate-400 focus:bg-white focus:border-emerald-500 focus:outline-none" />
+                   class="touch-target w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-800 placeholder:text-slate-400 focus:bg-white focus:border-emerald-500 focus:outline-none" />
           </div>
 
           <button id="driveFetchLinksBtn" type="button"
-                  class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-200 disabled:text-slate-400 text-white text-sm font-semibold transition">
-            <i data-lucide="cloud-download" class="w-4 h-4"></i>
+                  class="touch-target w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-200 disabled:text-slate-400 text-white text-sm font-semibold transition">
+            <svg class="icon w-4 h-4" aria-hidden="true"><use href="#ic-cloud-download"/></svg>
             ดึงไฟล์จากลิงก์เข้าคิวแปลง
           </button>
         </div>
@@ -437,34 +586,34 @@
             <div>
               <label for="driveClientIdInput" class="block text-xs font-semibold text-slate-700 mb-1.5">OAuth Client ID</label>
               <input id="driveClientIdInput" type="text" autocomplete="off" placeholder="123456...apps.googleusercontent.com"
-                     class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-800 placeholder:text-slate-400 focus:bg-white focus:border-blue-500 focus:outline-none" />
+                     class="touch-target w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-800 placeholder:text-slate-400 focus:bg-white focus:border-blue-500 focus:outline-none" />
             </div>
             <div>
               <label for="drivePickerApiKeyInput" class="block text-xs font-semibold text-slate-700 mb-1.5">Google API Key</label>
               <input id="drivePickerApiKeyInput" type="password" autocomplete="off" placeholder="AIzaSy..."
-                     class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-800 placeholder:text-slate-400 focus:bg-white focus:border-blue-500 focus:outline-none" />
+                     class="touch-target w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-800 placeholder:text-slate-400 focus:bg-white focus:border-blue-500 focus:outline-none" />
             </div>
           </div>
 
           <button id="driveOpenPickerBtn" type="button"
-                  class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:bg-slate-200 disabled:text-slate-400 text-white text-sm font-semibold transition">
-            <i data-lucide="folder-search" class="w-4 h-4"></i>
+                  class="touch-target w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:bg-slate-200 disabled:text-slate-400 text-white text-sm font-semibold transition">
+            <svg class="icon w-4 h-4" aria-hidden="true"><use href="#ic-folder-search"/></svg>
             เชื่อมต่อและเปิดหน้าต่างเลือกไฟล์ Google Drive
           </button>
         </div>
 
         <!-- Fetch Progress / Status -->
-        <div id="driveStatusBox" class="hidden rounded-xl border p-3 text-xs space-y-1.5">
+        <div id="driveStatusBox" role="status" aria-live="polite" class="hidden rounded-xl border p-3 text-xs space-y-1.5">
           <div class="flex items-center justify-between gap-2">
             <span id="driveStatusText" class="font-semibold"></span>
-            <span id="driveStatusCount" class="font-mono text-[11px]"></span>
+            <span id="driveStatusCount" class="font-mono text-[11px] tabular-nums"></span>
           </div>
           <div id="driveProgressWrap" class="hidden w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
             <div id="driveProgressBar" class="h-full bg-emerald-600 rounded-full transition-all duration-200" style="width: 0%"></div>
           </div>
           <div id="driveRetryWrap" class="hidden pt-1">
-            <button id="driveRetryBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-semibold transition">
-              <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i>
+            <button id="driveRetryBtn" type="button" class="touch-target inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-semibold transition">
+              <svg class="icon w-3.5 h-3.5" aria-hidden="true"><use href="#ic-rotate-cw"/></svg>
               <span id="driveRetryLabel">ลองใหม่อีกครั้ง</span>
             </button>
           </div>
@@ -472,7 +621,7 @@
 
         <!-- Collapsible Setup Guide -->
         <details class="rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-xs text-slate-600">
-          <summary class="cursor-pointer font-semibold text-slate-700 select-none">วิธีสร้าง API Key / Client ID ใน Google Cloud (ทำครั้งเดียว)</summary>
+          <summary class="cursor-pointer font-semibold text-slate-700 select-none py-1">วิธีสร้าง API Key / Client ID ใน Google Cloud (ทำครั้งเดียว)</summary>
           <ol class="list-decimal list-inside space-y-1 mt-2 leading-relaxed text-[11px]">
             <li>เข้า Google Cloud Console แล้วเปิดใช้งาน <strong>Google Drive API</strong> (และ <strong>Google Picker API</strong> หากใช้แบบเลือกจากบัญชี)</li>
             <li>ไปที่เมนู Credentials แล้วสร้าง <strong>API Key</strong> เพื่อดึงไฟล์หรือโฟลเดอร์จากลิงก์แชร์</li>
@@ -484,7 +633,7 @@
   </div>
 
   <!-- Toast Container -->
-  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-[calc(100%-2rem)] pointer-events-none"></div>
+  <div id="toastContainer" aria-live="polite" aria-atomic="false" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-[calc(100%-2rem)] pointer-events-none"></div>
 
   <script>
     (function () {
@@ -496,10 +645,16 @@
         filter: 'all',
         viewMode: 'grid', // 'grid' | 'list'
         isRunning: false,
+        cancelRequested: false,
         isZipping: false,
+        isSavingFolder: false,
         previewItemId: null,
+        activeFileName: '',
+        workerMode: 'auto', // 'auto' | 'active' | 'fallback'
         nextId: 1
       };
+
+      const SUPPORTS_FS_ACCESS = typeof window.showDirectoryPicker === 'function';
 
       // --- DOM Refs ---
       const els = {
@@ -518,7 +673,10 @@
         resizeSelect: document.getElementById('resizeSelect'),
         prefixInput: document.getElementById('prefixInput'),
         convertAllBtn: document.getElementById('convertAllBtn'),
+        cancelBatchBtn: document.getElementById('cancelBatchBtn'),
         downloadZipBtn: document.getElementById('downloadZipBtn'),
+        saveFolderBtn: document.getElementById('saveFolderBtn'),
+        retryFailedBtn: document.getElementById('retryFailedBtn'),
         downloadIndivBtn: document.getElementById('downloadIndivBtn'),
         reconvertBtn: document.getElementById('reconvertBtn'),
         clearAllBtn: document.getElementById('clearAllBtn'),
@@ -529,13 +687,14 @@
         statErrorWrap: document.getElementById('statErrorWrap'),
         statError: document.getElementById('statError'),
         statSizeSummary: document.getElementById('statSizeSummary'),
+        headerKpiPill: document.getElementById('headerKpiPill'),
+        overallProgressTrack: document.getElementById('overallProgressTrack'),
         overallProgressBar: document.getElementById('overallProgressBar'),
         progressStatusText: document.getElementById('progressStatusText'),
         progressPercentText: document.getElementById('progressPercentText'),
         fileListSection: document.getElementById('fileListSection'),
         fileGrid: document.getElementById('fileGrid'),
         emptyFilterState: document.getElementById('emptyFilterState'),
-        emptyGuide: document.getElementById('emptyGuide'),
         viewGridBtn: document.getElementById('viewGridBtn'),
         viewListBtn: document.getElementById('viewListBtn'),
         previewModal: document.getElementById('previewModal'),
@@ -569,6 +728,35 @@
         driveRetryLabel: document.getElementById('driveRetryLabel')
       };
 
+      // --- Safe SVG & DOM Helpers ---
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+
+      function createSvgIcon(iconName, className = 'w-4 h-4') {
+        const svg = document.createElementNS(SVG_NS, 'svg');
+        svg.setAttribute('class', `icon ${className}`);
+        svg.setAttribute('aria-hidden', 'true');
+        const use = document.createElementNS(SVG_NS, 'use');
+        use.setAttribute('href', `#ic-${iconName}`);
+        svg.appendChild(use);
+        return svg;
+      }
+
+      function svgMarkup(iconName, className = 'w-4 h-4') {
+        return `<svg class="icon ${className}" aria-hidden="true"><use href="#ic-${iconName}"/></svg>`;
+      }
+
+      function setButtonContent(button, iconName, labelText, iconClass = 'w-4 h-4') {
+        button.textContent = '';
+        button.appendChild(createSvgIcon(iconName, iconClass));
+        const span = document.createElement('span');
+        span.textContent = labelText;
+        button.appendChild(span);
+      }
+
+      function yieldToMain() {
+        return new Promise((resolve) => setTimeout(resolve, 0));
+      }
+
       // --- Utilities ---
       function formatBytes(bytes) {
         if (!bytes || bytes <= 0 || Number.isNaN(bytes)) return '0 B';
@@ -595,6 +783,20 @@
         const base = originalName.replace(/\.[^/.]+$/, '');
         const ext = getExtensionForMime(mime);
         return `${cleanPrefix}${base}.${ext}`;
+      }
+
+      function dedupeFilename(fname, usedNames) {
+        const lower = fname.toLowerCase();
+        if (usedNames.has(lower)) {
+          const count = usedNames.get(lower) + 1;
+          usedNames.set(lower, count);
+          const dotIdx = fname.lastIndexOf('.');
+          return dotIdx > 0
+            ? `${fname.slice(0, dotIdx)}_${count}${fname.slice(dotIdx)}`
+            : `${fname}_${count}`;
+        }
+        usedNames.set(lower, 1);
+        return fname;
       }
 
       function isHeicLikeFile(file) {
@@ -628,7 +830,9 @@
         };
         const toast = document.createElement('div');
         toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg border text-sm font-medium flex items-center justify-between gap-3 fade-in ${colors[type] || colors.info}`;
-        toast.innerHTML = `<span>${escapeHtml(message)}</span>`;
+        const span = document.createElement('span');
+        span.textContent = String(message);
+        toast.appendChild(span);
         els.toastContainer.appendChild(toast);
         setTimeout(() => {
           toast.style.opacity = '0';
@@ -648,12 +852,6 @@
         setTimeout(() => URL.revokeObjectURL(url), 1500);
       }
 
-      function refreshIcons() {
-        if (window.lucide && typeof window.lucide.createIcons === 'function') {
-          window.lucide.createIcons();
-        }
-      }
-
       // --- Lazy Script Loader & Fetch Timeout Helpers ---
       const _scriptPromises = new Map();
       const LIB_URLS = {
@@ -668,6 +866,7 @@
           const s = document.createElement('script');
           s.src = src;
           s.async = true;
+          s.crossOrigin = 'anonymous';
           s.onload = () => resolve();
           s.onerror = () => {
             _scriptPromises.delete(src);
@@ -686,6 +885,7 @@
           updateEngineBadge();
           return typeof window.HeicTo === 'function';
         } catch (err) {
+          console.error('[HEICtoJPG] Failed to load heic-to:', err);
           return false;
         }
       }
@@ -697,6 +897,7 @@
           updateEngineBadge();
           return typeof window.heic2any === 'function';
         } catch (err) {
+          console.error('[HEICtoJPG] Failed to load heic2any:', err);
           return false;
         }
       }
@@ -707,6 +908,7 @@
           await loadScriptOnce(LIB_URLS.jszip);
           return typeof window.JSZip === 'function';
         } catch (err) {
+          console.error('[HEICtoJPG] Failed to load JSZip:', err);
           return false;
         }
       }
@@ -726,20 +928,257 @@
         }
       }
 
-      // --- Engine Check ---
+      // --- Engine Badge (Safe DOM) ---
       function updateEngineBadge() {
         const hasHeicTo = typeof window.HeicTo === 'function';
         const hasHeic2Any = typeof window.heic2any === 'function';
-        if (hasHeicTo) {
-          els.engineBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span> libheif พร้อมใช้`;
+        let label = 'libheif พร้อมโหลด';
+        if (state.workerMode === 'active') {
+          label = 'Worker Pool พร้อมใช้';
+        } else if (hasHeicTo) {
+          label = 'libheif พร้อมใช้';
         } else if (hasHeic2Any) {
-          els.engineBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span> heic2any พร้อมใช้`;
-        } else {
-          els.engineBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span> libheif พร้อมโหลด`;
+          label = 'heic2any พร้อมใช้';
         }
+        els.engineBadge.textContent = '';
+        const dot = document.createElement('span');
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+        dot.setAttribute('aria-hidden', 'true');
+        const text = document.createElement('span');
+        text.textContent = label;
+        els.engineBadge.appendChild(dot);
+        els.engineBadge.appendChild(text);
       }
 
-      // --- Image Decode + Optional Resize via Canvas ---
+      // --- Overdrive: Web Worker Batch Pool (1-2 Workers + Main Thread Fallback) ---
+      const WORKER_SOURCE = `
+        'use strict';
+        self.window = self;
+        let libLoaded = false;
+        let libFailed = false;
+
+        function ensureCanvasShim() {
+          if (typeof self.document === 'undefined' && typeof OffscreenCanvas !== 'undefined') {
+            self.document = {
+              createElement: function (tag) {
+                if (tag === 'canvas') {
+                  const c = new OffscreenCanvas(1, 1);
+                  c.toBlob = function (cb, type, q) {
+                    c.convertToBlob({ type: type || 'image/jpeg', quality: q }).then(cb).catch(() => cb(null));
+                  };
+                  return c;
+                }
+                return {};
+              }
+            };
+          }
+        }
+
+        function loadHeicLib(heicToUrl) {
+          if (libLoaded) return true;
+          if (libFailed) return false;
+          try {
+            ensureCanvasShim();
+            importScripts(heicToUrl);
+            if (typeof self.HeicTo === 'function') {
+              libLoaded = true;
+              return true;
+            }
+          } catch (e) {
+            // Fall through to main thread fallback
+          }
+          libFailed = true;
+          return false;
+        }
+
+        async function resizeInWorker(blob, targetMime, quality, maxDim) {
+          if (typeof createImageBitmap !== 'function' || typeof OffscreenCanvas === 'undefined') {
+            return null;
+          }
+          const bitmap = await createImageBitmap(blob);
+          try {
+            const origW = bitmap.width;
+            const origH = bitmap.height;
+            let targetW = origW;
+            let targetH = origH;
+            if (maxDim > 0 && Math.max(origW, origH) > maxDim) {
+              if (origW >= origH) {
+                targetW = maxDim;
+                targetH = Math.max(1, Math.round((origH * maxDim) / origW));
+              } else {
+                targetH = maxDim;
+                targetW = Math.max(1, Math.round((origW * maxDim) / origH));
+              }
+            }
+            if (targetW === origW && targetH === origH && blob.type === targetMime) {
+              return { blob, width: origW, height: origH };
+            }
+            const canvas = new OffscreenCanvas(targetW, targetH);
+            const ctx = canvas.getContext('2d');
+            if (targetMime === 'image/jpeg') {
+              ctx.fillStyle = '#ffffff';
+              ctx.fillRect(0, 0, targetW, targetH);
+            }
+            ctx.drawImage(bitmap, 0, 0, targetW, targetH);
+            const outBlob = await canvas.convertToBlob({
+              type: targetMime,
+              quality: targetMime === 'image/png' ? undefined : quality
+            });
+            return { blob: outBlob, width: targetW, height: targetH };
+          } finally {
+            bitmap.close();
+          }
+        }
+
+        self.onmessage = async function (ev) {
+          const msg = ev.data || {};
+          const { jobId, file, looksHeic, options, heicToUrl } = msg;
+          try {
+            let decodedBlob = file;
+            let engineUsed = 'worker-native';
+
+            if (looksHeic) {
+              if (!loadHeicLib(heicToUrl)) {
+                self.postMessage({ jobId, ok: false, fallbackMain: true });
+                return;
+              }
+              const convertMime = options.maxDim > 0 ? 'image/jpeg' : options.targetMime;
+              const convertQuality = options.maxDim > 0 ? Math.max(options.quality, 0.92) : options.quality;
+              const heicToType = convertMime === 'image/png' ? 'image/png' : 'image/jpeg';
+              decodedBlob = await self.HeicTo({
+                blob: file,
+                type: heicToType,
+                quality: convertQuality
+              });
+              engineUsed = 'worker-libheif';
+            }
+
+            const resized = await resizeInWorker(decodedBlob, options.targetMime, options.quality, options.maxDim);
+            if (!resized) {
+              self.postMessage({ jobId, ok: false, fallbackMain: true });
+              return;
+            }
+            const buffer = await resized.blob.arrayBuffer();
+            self.postMessage({
+              jobId,
+              ok: true,
+              buffer,
+              mime: resized.blob.type || options.targetMime,
+              width: resized.width,
+              height: resized.height,
+              engineUsed
+            }, [buffer]);
+          } catch (err) {
+            self.postMessage({
+              jobId,
+              ok: false,
+              fallbackMain: true,
+              error: err && err.message ? err.message : 'Worker error'
+            });
+          }
+        };
+      `;
+
+      const workerPool = {
+        workers: [],
+        blobUrl: null,
+        jobSeq: 1,
+        pending: new Map(),
+
+        canUse() {
+          return (
+            state.workerMode !== 'fallback' &&
+            typeof Worker !== 'undefined' &&
+            typeof OffscreenCanvas !== 'undefined' &&
+            typeof createImageBitmap === 'function'
+          );
+        },
+
+        ensurePool(desiredCount) {
+          if (!this.canUse()) return false;
+          const cap = Math.max(1, Math.min(2, desiredCount || 2));
+          if (!this.blobUrl) {
+            try {
+              const blob = new Blob([WORKER_SOURCE], { type: 'application/javascript' });
+              this.blobUrl = URL.createObjectURL(blob);
+            } catch (err) {
+              console.error('[HEICtoJPG] Cannot create worker blob URL:', err);
+              state.workerMode = 'fallback';
+              return false;
+            }
+          }
+          while (this.workers.length < cap) {
+            try {
+              const w = new Worker(this.blobUrl);
+              const entry = { worker: w, busy: false };
+              w.onmessage = (ev) => {
+                entry.busy = false;
+                const data = ev.data || {};
+                const req = this.pending.get(data.jobId);
+                if (req) {
+                  this.pending.delete(data.jobId);
+                  req.resolve(data);
+                }
+              };
+              w.onerror = (err) => {
+                console.error('[HEICtoJPG] Worker runtime error, switching to main thread:', err);
+                entry.busy = false;
+                state.workerMode = 'fallback';
+                updateEngineBadge();
+                for (const [jid, req] of this.pending.entries()) {
+                  if (req.entry === entry) {
+                    this.pending.delete(jid);
+                    req.resolve({ ok: false, fallbackMain: true });
+                  }
+                }
+              };
+              this.workers.push(entry);
+            } catch (err) {
+              console.error('[HEICtoJPG] Worker spawn failed, falling back to main thread:', err);
+              state.workerMode = 'fallback';
+              updateEngineBadge();
+              return false;
+            }
+          }
+          return this.workers.length > 0;
+        },
+
+        runJob(file, looksHeic, options, desiredCount) {
+          if (!this.ensurePool(desiredCount)) {
+            return Promise.resolve({ ok: false, fallbackMain: true });
+          }
+          const freeEntry = this.workers.find((e) => !e.busy) || this.workers[0];
+          freeEntry.busy = true;
+          const jobId = this.jobSeq++;
+          return new Promise((resolve) => {
+            this.pending.set(jobId, { resolve, entry: freeEntry });
+            freeEntry.worker.postMessage({
+              jobId,
+              file,
+              looksHeic,
+              options,
+              heicToUrl: LIB_URLS.heicTo
+            });
+          });
+        },
+
+        destroy() {
+          for (const entry of this.workers) {
+            try { entry.worker.terminate(); } catch {}
+          }
+          this.workers = [];
+          for (const [, req] of this.pending.entries()) {
+            req.resolve({ ok: false, fallbackMain: true });
+          }
+          this.pending.clear();
+          if (this.blobUrl) {
+            URL.revokeObjectURL(this.blobUrl);
+            this.blobUrl = null;
+          }
+        }
+      };
+
+      // --- Image Decode + Optional Resize via Canvas (Main Thread) ---
       async function decodeAndResizeBlob(blob, targetMime, quality, maxDim) {
         const url = URL.createObjectURL(blob);
         try {
@@ -765,7 +1204,6 @@
             }
           }
 
-          // If no resize needed and blob already matches targetMime, just return dimensions + blob
           if (targetW === origW && targetH === origH && blob.type === targetMime) {
             return { blob, width: origW, height: origH };
           }
@@ -794,7 +1232,7 @@
         }
       }
 
-      async function convertSingleFile(file, options) {
+      async function convertSingleFileMainThread(file, options) {
         const { targetMime, quality, maxDim } = options;
         let decodedBlob = null;
         let engineUsed = 'native';
@@ -804,7 +1242,6 @@
         const convertQuality = maxDim > 0 ? Math.max(quality, 0.92) : quality;
 
         if (looksHeic) {
-          // 1. Primary: HeicTo (libheif 1.23+, supports modern iOS HEIC) — lazy-loaded on first use
           if (typeof window.HeicTo !== 'function') {
             await ensureHeicTo();
           }
@@ -818,11 +1255,11 @@
               });
               engineUsed = 'libheif';
             } catch (errPrimary) {
+              console.warn('[HEICtoJPG] HeicTo failed, trying fallback:', errPrimary);
               decodedBlob = null;
             }
           }
 
-          // 2. Fallback: heic2any — lazy-loaded only if primary fails
           if (!decodedBlob && typeof window.heic2any !== 'function') {
             await ensureHeic2Any();
           }
@@ -836,11 +1273,11 @@
               decodedBlob = Array.isArray(res) ? res[0] : res;
               engineUsed = 'heic2any';
             } catch (errFallback) {
+              console.warn('[HEICtoJPG] heic2any failed, trying native decode:', errFallback);
               decodedBlob = null;
             }
           }
 
-          // 3. Last resort: native browser decode (e.g., Safari or misnamed JPG with .heic extension)
           if (!decodedBlob) {
             decodedBlob = file;
             engineUsed = 'native';
@@ -859,7 +1296,32 @@
         };
       }
 
-      // --- Queue & Worker Pool ---
+      async function convertSingleFile(file, options, concurrency) {
+        const looksHeic = isHeicLikeFile(file);
+        if (workerPool.canUse()) {
+          const workerRes = await workerPool.runJob(file, looksHeic, options, concurrency);
+          if (workerRes && workerRes.ok && workerRes.buffer) {
+            if (state.workerMode !== 'active') {
+              state.workerMode = 'active';
+              updateEngineBadge();
+            }
+            return {
+              blob: new Blob([workerRes.buffer], { type: workerRes.mime || options.targetMime }),
+              width: workerRes.width,
+              height: workerRes.height,
+              engineUsed: workerRes.engineUsed || 'worker'
+            };
+          }
+          // If Worker couldn't load library or decode in this browser, fall back gracefully
+          if (workerRes && workerRes.fallbackMain && looksHeic && state.workerMode === 'auto') {
+            state.workerMode = 'fallback';
+            updateEngineBadge();
+          }
+        }
+        return convertSingleFileMainThread(file, options);
+      }
+
+      // --- Queue & Batch Runner ---
       function addFiles(fileList) {
         const files = Array.from(fileList || []);
         if (!files.length) return;
@@ -872,7 +1334,6 @@
             skippedCount++;
             continue;
           }
-          // Avoid exact duplicate file name + size + lastModified already in list
           const isDup = state.items.some(
             (it) => it.file.name === file.name && it.file.size === file.size && it.file.lastModified === file.lastModified
           );
@@ -908,15 +1369,25 @@
         }
       }
 
+      function cancelBatchConversion() {
+        if (!state.isRunning) return;
+        state.cancelRequested = true;
+        els.cancelBatchBtn.disabled = true;
+        setButtonContent(els.cancelBatchBtn, 'loader-2', 'กำลังยกเลิก...', 'w-4 h-4 animate-spin');
+        showToast('กำลังหยุดคิวที่เหลือ (ไฟล์ที่แปลงเสร็จแล้วจะยังคงอยู่)', 'warning');
+      }
+
       async function startBatchConversion() {
         const pendingItems = state.items.filter((it) => it.status === 'pending');
         if (!pendingItems.length) return;
         if (state.isRunning) return;
 
         state.isRunning = true;
+        state.cancelRequested = false;
+        state.activeFileName = '';
         render();
 
-        const concurrency = Math.max(1, Math.min(6, parseInt(els.concurrencySelect.value, 10) || 3));
+        const requestedConcurrency = Math.max(1, Math.min(4, parseInt(els.concurrencySelect.value, 10) || 3));
         const options = {
           targetMime: els.formatSelect.value,
           quality: Math.max(0.5, Math.min(1, parseInt(els.qualitySlider.value, 10) / 100)),
@@ -927,19 +1398,31 @@
         let cursor = 0;
         const batchStart = performance.now();
 
-        async function worker() {
-          while (true) {
+        async function runWorkerSlot() {
+          while (!state.cancelRequested) {
             const nextItem = state.items.find((it) => it.status === 'pending');
             if (!nextItem) break;
 
             nextItem.status = 'converting';
             nextItem.errorMsg = '';
             nextItem.outputName = buildOutputName(nextItem.name, options.targetMime, options.prefix);
+            state.activeFileName = nextItem.name;
             render();
+
+            // Yield to main thread between files to keep UI responsive (INP)
+            await yieldToMain();
+            if (state.cancelRequested) {
+              nextItem.status = 'pending';
+              break;
+            }
 
             const t0 = performance.now();
             try {
-              const result = await convertSingleFile(nextItem.file, options);
+              const result = await convertSingleFile(nextItem.file, options, requestedConcurrency);
+              // Verify item still exists in queue (user might have cleared/removed during await)
+              const stillExists = state.items.includes(nextItem);
+              if (!stillExists) continue;
+
               if (nextItem.outputUrl) {
                 URL.revokeObjectURL(nextItem.outputUrl);
               }
@@ -952,25 +1435,36 @@
               nextItem.engineUsed = result.engineUsed;
               nextItem.status = 'done';
             } catch (err) {
+              console.error('[HEICtoJPG] Convert error for', nextItem.name, err);
               nextItem.status = 'error';
               nextItem.errorMsg = err && err.message ? err.message : 'ไม่สามารถแปลงไฟล์นี้ได้';
               nextItem.durationMs = performance.now() - t0;
             }
             cursor++;
             render();
+            await yieldToMain();
           }
         }
 
-        const workers = Array.from({ length: concurrency }, () => worker());
+        const workers = Array.from({ length: requestedConcurrency }, () => runWorkerSlot());
         await Promise.all(workers);
 
+        const wasCancelled = state.cancelRequested;
         state.isRunning = false;
+        state.cancelRequested = false;
+        state.activeFileName = '';
+        els.cancelBatchBtn.disabled = false;
+        setButtonContent(els.cancelBatchBtn, 'square', 'ยกเลิกคิว', 'w-4 h-4');
         render();
 
         const totalElapsed = performance.now() - batchStart;
         const doneNow = state.items.filter((it) => it.status === 'done').length;
         const errNow = state.items.filter((it) => it.status === 'error').length;
-        if (cursor > 0) {
+        const pendingLeft = state.items.filter((it) => it.status === 'pending').length;
+
+        if (wasCancelled) {
+          showToast(`หยุดคิวแล้ว: สำเร็จ ${doneNow} ไฟล์, ค้างรอ ${pendingLeft} ไฟล์`, 'info');
+        } else if (cursor > 0) {
           if (errNow === 0) {
             showToast(`แปลงสำเร็จครบ ${doneNow} ไฟล์ ใน ${formatDuration(totalElapsed)}`, 'success');
           } else {
@@ -988,30 +1482,51 @@
         startBatchConversion();
       }
 
+      function retryAllFailed() {
+        const failed = state.items.filter((it) => it.status === 'error');
+        if (!failed.length || state.isRunning) return;
+        for (const item of failed) {
+          item.status = 'pending';
+          item.errorMsg = '';
+        }
+        render();
+        startBatchConversion();
+      }
+
       function removeItem(id) {
         const idx = state.items.findIndex((it) => it.id === id);
         if (idx === -1) return;
         const [removed] = state.items.splice(idx, 1);
         if (removed.outputUrl) {
           URL.revokeObjectURL(removed.outputUrl);
+          removed.outputUrl = null;
         }
+        removed.outputBlob = null;
         if (state.previewItemId === id) {
           closePreviewModal();
         }
         render();
       }
 
-      function clearAllItems() {
+      function revokeAllObjectUrls() {
         for (const item of state.items) {
           if (item.outputUrl) {
             URL.revokeObjectURL(item.outputUrl);
+            item.outputUrl = null;
           }
+          item.outputBlob = null;
         }
+      }
+
+      function clearAllItems() {
+        state.cancelRequested = true;
+        revokeAllObjectUrls();
         state.items = [];
         state.isRunning = false;
+        state.activeFileName = '';
         closePreviewModal();
         render();
-        showToast('ล้างรายการทั้งหมดแล้ว', 'info');
+        showToast('ล้างรายการทั้งหมดและคืนหน่วยความจำแล้ว', 'info');
       }
 
       function reconvertAll() {
@@ -1030,24 +1545,70 @@
         startBatchConversion();
       }
 
+      // --- Overdrive: File System Access API (Direct Folder Save + ZIP Fallback) ---
+      async function saveAllToFolder() {
+        const doneItems = state.items.filter((it) => it.status === 'done' && it.outputBlob);
+        if (!doneItems.length || state.isSavingFolder) return;
+
+        if (!SUPPORTS_FS_ACCESS) {
+          showToast('เบราว์เซอร์นี้ยังไม่รองรับการบันทึกเข้าโฟลเดอร์โดยตรง กำลังสร้างไฟล์ .ZIP แทน', 'info');
+          downloadAllAsZip();
+          return;
+        }
+
+        let dirHandle;
+        try {
+          dirHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
+        } catch (err) {
+          if (err && err.name === 'AbortError') return; // User cancelled picker
+          console.error('[HEICtoJPG] showDirectoryPicker error:', err);
+          showToast('ไม่สามารถเปิดโฟลเดอร์ได้ กำลังสร้างไฟล์ .ZIP แทน', 'warning');
+          downloadAllAsZip();
+          return;
+        }
+
+        state.isSavingFolder = true;
+        els.saveFolderBtn.disabled = true;
+
+        try {
+          const usedNames = new Map();
+          let savedCount = 0;
+          for (let i = 0; i < doneItems.length; i++) {
+            const item = doneItems[i];
+            const fname = dedupeFilename(item.outputName, usedNames);
+            setButtonContent(els.saveFolderBtn, 'loader-2', `บันทึก ${i + 1}/${doneItems.length}...`, 'w-4 h-4 animate-spin');
+            const fileHandle = await dirHandle.getFileHandle(fname, { create: true });
+            const writable = await fileHandle.createWritable();
+            await writable.write(item.outputBlob);
+            await writable.close();
+            savedCount++;
+            if (i % 5 === 4) await yieldToMain();
+          }
+          showToast(`บันทึก ${savedCount} ไฟล์ลงโฟลเดอร์ "${dirHandle.name}" เรียบร้อย`, 'success');
+        } catch (err) {
+          console.error('[HEICtoJPG] Save to folder failed:', err);
+          showToast('บันทึกลงโฟลเดอร์ไม่สำเร็จ กรุณาลองโหลดเป็นไฟล์ .ZIP แทน', 'error');
+        } finally {
+          state.isSavingFolder = false;
+          setButtonContent(els.saveFolderBtn, 'folder-down', 'เซฟลงโฟลเดอร์', 'w-4 h-4');
+          render();
+        }
+      }
+
       async function downloadAllAsZip() {
         const doneItems = state.items.filter((it) => it.status === 'done' && it.outputBlob);
         if (!doneItems.length || state.isZipping) return;
 
         state.isZipping = true;
         els.downloadZipBtn.disabled = true;
-        const originalText = els.downloadZipBtn.innerHTML;
-        els.downloadZipBtn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i> กำลังรวมไฟล์ ZIP...`;
-        refreshIcons();
+        setButtonContent(els.downloadZipBtn, 'loader-2', 'กำลังรวมไฟล์ ZIP...', 'w-4 h-4 animate-spin');
 
         if (typeof window.JSZip !== 'function') {
           await ensureJSZip();
         }
         if (typeof window.JSZip !== 'function') {
           state.isZipping = false;
-          els.downloadZipBtn.disabled = false;
-          els.downloadZipBtn.innerHTML = originalText;
-          refreshIcons();
+          render();
           showToast('ไม่พบไลบรารี ZIP กำลังโหลดแยกทีละไฟล์แทน', 'warning');
           downloadAllIndividually();
           return;
@@ -1058,17 +1619,7 @@
           const usedNames = new Map();
 
           for (const item of doneItems) {
-            let fname = item.outputName;
-            if (usedNames.has(fname.toLowerCase())) {
-              const count = usedNames.get(fname.toLowerCase()) + 1;
-              usedNames.set(fname.toLowerCase(), count);
-              const dotIdx = fname.lastIndexOf('.');
-              fname = dotIdx > 0
-                ? `${fname.slice(0, dotIdx)}_${count}${fname.slice(dotIdx)}`
-                : `${fname}_${count}`;
-            } else {
-              usedNames.set(fname.toLowerCase(), 1);
-            }
+            const fname = dedupeFilename(item.outputName, usedNames);
             zip.file(fname, item.outputBlob);
           }
 
@@ -1077,12 +1628,12 @@
           const pad = (n) => String(n).padStart(2, '0');
           const stamp = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}_${pad(now.getHours())}${pad(now.getMinutes())}`;
           triggerDownload(zipBlob, `converted_images_${stamp}.zip`);
-          showToast(`ดาวน์โหลด ZIP (${doneItems.length} ไฟล์) เรียบร้อย`, 'success');
+          showToast(`ดาวน์โหลด ZIP (${doneItems.length} ไฟล์ • ${formatBytes(zipBlob.size)}) เรียบร้อย`, 'success');
         } catch (err) {
+          console.error('[HEICtoJPG] ZIP generation failed:', err);
           showToast('สร้างไฟล์ ZIP ไม่สำเร็จ กรุณาลองโหลดแยกทีละไฟล์', 'error');
         } finally {
           state.isZipping = false;
-          els.downloadZipBtn.innerHTML = originalText;
           render();
         }
       }
@@ -1109,6 +1660,7 @@
         els.previewMeta.textContent = `${item.width} × ${item.height} px • ${formatBytes(item.originalSize)} → ${formatBytes(item.outputSize)} (${formatDuration(item.durationMs)})`;
         els.previewModal.classList.remove('hidden');
         els.previewModal.classList.add('flex');
+        els.closePreviewBtn.focus();
       }
 
       function closePreviewModal() {
@@ -1129,9 +1681,8 @@
         const hasItems = total > 0;
         els.statsBar.classList.toggle('hidden', !hasItems);
         els.fileListSection.classList.toggle('hidden', !hasItems);
-        if (els.emptyGuide) els.emptyGuide.classList.toggle('hidden', hasItems);
 
-        // Stats
+        // Stats & KPI Strip
         els.statTotal.textContent = String(total);
         els.statDone.textContent = String(done);
         els.statProcessing.textContent = String(converting + pending);
@@ -1145,13 +1696,25 @@
           ? `${formatBytes(totalOrigBytes)} → ${formatBytes(totalOutBytes)}`
           : formatBytes(totalOrigBytes);
 
+        // Header KPI Pill
+        if (hasItems) {
+          els.headerKpiPill.classList.remove('hidden');
+          els.headerKpiPill.classList.add('inline-flex');
+          els.headerKpiPill.textContent = `แปลงแล้ว ${done}/${total} • ${formatBytes(done > 0 ? totalOutBytes : totalOrigBytes)}`;
+        } else {
+          els.headerKpiPill.classList.add('hidden');
+          els.headerKpiPill.classList.remove('inline-flex');
+        }
+
         // Progress
         const finished = done + errors;
         const pct = total > 0 ? Math.round((finished / total) * 100) : 0;
         els.overallProgressBar.style.width = `${pct}%`;
+        els.overallProgressTrack.setAttribute('aria-valuenow', String(pct));
         els.progressPercentText.textContent = `${pct}%`;
         if (converting > 0) {
-          els.progressStatusText.textContent = `กำลังแปลงไฟล์... (${finished}/${total} ไฟล์)`;
+          const activeLabel = state.activeFileName ? ` "${state.activeFileName}"` : '';
+          els.progressStatusText.textContent = `กำลังแปลง${activeLabel} (${finished + 1 > total ? total : finished + 1} / ${total} ไฟล์)`;
         } else if (pending > 0) {
           els.progressStatusText.textContent = `รอเริ่มแปลง ${pending} ไฟล์`;
         } else if (total > 0 && errors === 0) {
@@ -1160,27 +1723,44 @@
           els.progressStatusText.textContent = `เสร็จสิ้น: สำเร็จ ${done} ไฟล์, ผิดพลาด ${errors} ไฟล์`;
         }
 
-        // Buttons
+        // Primary & Batch Buttons
         els.convertAllBtn.disabled = pending === 0 || state.isRunning;
+        els.cancelBatchBtn.classList.toggle('hidden', !state.isRunning);
+        els.cancelBatchBtn.classList.toggle('inline-flex', state.isRunning);
+
         els.downloadZipBtn.disabled = done === 0 || state.isZipping;
+        if (!state.isZipping) {
+          const zipLabel = done > 0
+            ? `โหลดทั้งหมด (.ZIP • ${done} ไฟล์ • ${formatBytes(totalOutBytes)})`
+            : 'โหลดทั้งหมด (.ZIP)';
+          setButtonContent(els.downloadZipBtn, 'archive', zipLabel, 'w-4 h-4');
+        }
+
+        els.saveFolderBtn.disabled = done === 0 || state.isSavingFolder;
+        els.retryFailedBtn.classList.toggle('hidden', errors === 0 || state.isRunning);
+        els.retryFailedBtn.classList.toggle('inline-flex', errors > 0 && !state.isRunning);
         els.downloadIndivBtn.disabled = done === 0;
         els.reconvertBtn.disabled = !hasItems || state.isRunning;
 
-        // Filter tabs active styling
+        // Filter tabs active styling + aria-selected
         document.querySelectorAll('.filter-tab').forEach((btn) => {
           const active = btn.dataset.filter === state.filter;
+          btn.setAttribute('aria-selected', String(active));
           btn.className = active
-            ? 'filter-tab px-3 py-1 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition'
-            : 'filter-tab px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+            ? 'filter-tab touch-target px-3 py-1 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition'
+            : 'filter-tab touch-target px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
         });
 
-        // View mode buttons
-        els.viewGridBtn.className = state.viewMode === 'grid'
-          ? 'p-1.5 rounded-lg bg-white text-blue-600 shadow-sm transition'
-          : 'p-1.5 rounded-lg text-slate-500 hover:text-slate-800 transition';
-        els.viewListBtn.className = state.viewMode === 'list'
-          ? 'p-1.5 rounded-lg bg-white text-blue-600 shadow-sm transition'
-          : 'p-1.5 rounded-lg text-slate-500 hover:text-slate-800 transition';
+        // View mode buttons + aria-pressed
+        const isGrid = state.viewMode === 'grid';
+        els.viewGridBtn.setAttribute('aria-pressed', String(isGrid));
+        els.viewListBtn.setAttribute('aria-pressed', String(!isGrid));
+        els.viewGridBtn.className = isGrid
+          ? 'touch-icon flex items-center justify-center rounded-lg bg-white text-blue-600 shadow-sm transition'
+          : 'touch-icon flex items-center justify-center rounded-lg text-slate-500 hover:text-slate-800 transition';
+        els.viewListBtn.className = !isGrid
+          ? 'touch-icon flex items-center justify-center rounded-lg bg-white text-blue-600 shadow-sm transition'
+          : 'touch-icon flex items-center justify-center rounded-lg text-slate-500 hover:text-slate-800 transition';
 
         // Filtered items
         const filtered = state.items.filter((it) => {
@@ -1191,32 +1771,31 @@
         });
 
         els.emptyFilterState.classList.toggle('hidden', !hasItems || filtered.length > 0);
-        els.fileGrid.className = state.viewMode === 'grid'
+        els.fileGrid.className = isGrid
           ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5'
           : 'flex flex-col gap-2.5';
 
         els.fileGrid.innerHTML = filtered.map((item) => renderItemCard(item, state.viewMode)).join('');
-        refreshIcons();
       }
 
       function renderStatusBadge(item) {
         if (item.status === 'done') {
           return `<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
-            <i data-lucide="check-circle-2" class="w-3 h-3"></i> สำเร็จ
+            ${svgMarkup('check-circle-2', 'w-3 h-3')} สำเร็จ
           </span>`;
         }
         if (item.status === 'converting') {
           return `<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-full">
-            <i data-lucide="loader-2" class="w-3 h-3 animate-spin"></i> กำลังแปลง
+            ${svgMarkup('loader-2', 'w-3 h-3 animate-spin')} กำลังแปลง
           </span>`;
         }
         if (item.status === 'error') {
           return `<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-rose-700 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded-full">
-            <i data-lucide="alert-circle" class="w-3 h-3"></i> ผิดพลาด
+            ${svgMarkup('alert-circle', 'w-3 h-3')} ผิดพลาด
           </span>`;
         }
         return `<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-600 bg-slate-100 px-2 py-0.5 rounded-full">
-          <i data-lucide="clock" class="w-3 h-3"></i> รอคิว
+          ${svgMarkup('clock', 'w-3 h-3')} รอคิว
         </span>`;
       }
 
@@ -1234,15 +1813,15 @@
             <div class="bg-white rounded-xl border border-slate-200/90 p-3 flex items-center gap-3 shadow-sm hover:border-slate-300 transition" data-item-id="${item.id}">
               <div class="w-12 h-12 rounded-lg bg-slate-100 overflow-hidden flex items-center justify-center shrink-0 ${item.status === 'done' ? 'cursor-pointer' : ''}" data-action="${item.status === 'done' ? 'preview' : ''}">
                 ${item.outputUrl
-                  ? `<img src="${item.outputUrl}" alt="${safeName}" class="w-full h-full object-cover" />`
-                  : `<i data-lucide="${item.status === 'converting' ? 'loader-2' : 'image'}" class="w-5 h-5 text-slate-400 ${item.status === 'converting' ? 'animate-spin text-blue-500' : ''}"></i>`}
+                  ? `<img src="${item.outputUrl}" alt="${safeName}" loading="lazy" class="w-full h-full object-cover" />`
+                  : svgMarkup(item.status === 'converting' ? 'loader-2' : 'image', `w-5 h-5 ${item.status === 'converting' ? 'animate-spin text-blue-500' : 'text-slate-400'}`)}
               </div>
               <div class="min-w-0 flex-1">
                 <div class="flex items-center gap-2">
                   <p class="text-sm font-semibold text-slate-900 truncate" title="${safeName}">${safeName}</p>
                   ${renderStatusBadge(item)}
                 </div>
-                <p class="text-xs text-slate-500 mt-0.5 truncate">
+                <p class="text-xs text-slate-500 mt-0.5 truncate tabular-nums">
                   ${item.status === 'error'
                     ? `<span class="text-rose-600">${escapeHtml(item.errorMsg)}</span>`
                     : `${outMeta}${dimMeta ? ` • ${dimMeta}` : ''}${timeMeta ? ` • ${timeMeta}` : ''}`}
@@ -1250,21 +1829,25 @@
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
                 ${item.status === 'done' ? `
-                  <button type="button" data-action="preview" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition" title="ดูภาพขนาดเต็ม">
-                    <i data-lucide="eye" class="w-4 h-4"></i>
+                  <button type="button" data-action="preview" aria-label="ดูภาพขนาดเต็ม ${safeName}" class="touch-icon flex items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition" title="ดูภาพขนาดเต็ม">
+                    ${svgMarkup('eye', 'w-4 h-4')}
                   </button>
-                  <button type="button" data-action="download" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition">
-                    <i data-lucide="download" class="w-3.5 h-3.5"></i> โหลด
+                  <button type="button" data-action="download" aria-label="ดาวน์โหลด ${safeName}" class="touch-target inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition">
+                    ${svgMarkup('download', 'w-3.5 h-3.5')} โหลด
                   </button>
                 ` : ''}
                 ${item.status === 'error' ? `
-                  <button type="button" data-action="retry" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 text-xs font-semibold transition">
-                    <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i> ลองใหม่
+                  <button type="button" data-action="retry" aria-label="ลองแปลงใหม่ ${safeName}" class="touch-target inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 text-xs font-semibold transition">
+                    ${svgMarkup('rotate-cw', 'w-3.5 h-3.5')} ลองใหม่
                   </button>
-                ` : ''}
-                <button type="button" data-action="remove" class="p-2 rounded-lg text-slate-400 hover:bg-rose-50 hover:text-rose-600 transition" title="ลบออกจากรายการ">
-                  <i data-lucide="x" class="w-4 h-4"></i>
-                </button>
+                  <button type="button" data-action="remove" aria-label="ข้ามไฟล์ ${safeName}" class="touch-target inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 text-xs font-semibold transition">
+                    ${svgMarkup('skip-forward', 'w-3.5 h-3.5')} ข้าม
+                  </button>
+                ` : `
+                  <button type="button" data-action="remove" aria-label="ลบไฟล์ ${safeName}" class="touch-icon flex items-center justify-center rounded-lg text-slate-400 hover:bg-rose-50 hover:text-rose-600 transition" title="ลบออกจากรายการ">
+                    ${svgMarkup('x', 'w-4 h-4')}
+                  </button>
+                `}
               </div>
             </div>
           `;
@@ -1275,47 +1858,52 @@
           <div class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-sm hover:shadow-md hover:border-slate-300 transition flex flex-col" data-item-id="${item.id}">
             <div class="relative aspect-[16/10] bg-slate-100 flex items-center justify-center overflow-hidden ${item.status === 'done' ? 'cursor-pointer group' : ''}" data-action="${item.status === 'done' ? 'preview' : ''}">
               ${item.outputUrl
-                ? `<img src="${item.outputUrl}" alt="${safeName}" class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-300" />
+                ? `<img src="${item.outputUrl}" alt="${safeName}" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-300" />
                    <div class="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/20 transition flex items-center justify-center">
                      <span class="opacity-0 group-hover:opacity-100 transition bg-white/95 text-slate-900 text-xs font-semibold px-2.5 py-1 rounded-full shadow flex items-center gap-1">
-                       <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i> ดูภาพใหญ่
+                       ${svgMarkup('zoom-in', 'w-3.5 h-3.5')} ดูภาพใหญ่
                      </span>
                    </div>`
                 : `<div class="text-center p-4">
-                     <i data-lucide="${item.status === 'converting' ? 'loader-2' : item.status === 'error' ? 'alert-triangle' : 'file-image'}"
-                        class="w-8 h-8 mx-auto ${item.status === 'converting' ? 'text-blue-500 animate-spin' : item.status === 'error' ? 'text-rose-400' : 'text-slate-300'}"></i>
-                     <p class="text-xs text-slate-400 mt-1.5">${item.status === 'converting' ? 'กำลังแปลงไฟล์...' : item.status === 'error' ? 'แปลงไม่สำเร็จ' : 'รอแปลงไฟล์'}</p>
+                     ${svgMarkup(item.status === 'converting' ? 'loader-2' : item.status === 'error' ? 'alert-triangle' : 'file-image', `w-8 h-8 mx-auto ${item.status === 'converting' ? 'text-blue-500 animate-spin' : item.status === 'error' ? 'text-rose-400' : 'text-slate-300'}`)}
+                     <p class="text-xs text-slate-500 mt-1.5">${item.status === 'converting' ? 'กำลังแปลงไฟล์...' : item.status === 'error' ? 'แปลงไม่สำเร็จ' : 'รอแปลงไฟล์'}</p>
                    </div>`}
               <div class="absolute top-2.5 left-2.5">
                 ${renderStatusBadge(item)}
               </div>
-              <button type="button" data-action="remove" aria-label="ลบไฟล์นี้"
-                      class="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-white/90 hover:bg-rose-500 text-slate-600 hover:text-white shadow-sm flex items-center justify-center transition">
-                <i data-lucide="x" class="w-3.5 h-3.5"></i>
+              <button type="button" data-action="remove" aria-label="ลบไฟล์ ${safeName}"
+                      class="absolute top-2 right-2 w-9 h-9 rounded-full bg-white/90 hover:bg-rose-500 text-slate-600 hover:text-white shadow-sm flex items-center justify-center transition">
+                ${svgMarkup('x', 'w-4 h-4')}
               </button>
             </div>
             <div class="p-3.5 flex-1 flex flex-col justify-between gap-2.5">
               <div class="min-w-0">
                 <p class="text-sm font-bold text-slate-900 truncate" title="${safeName}">${safeName}</p>
-                <p class="text-xs text-slate-500 mt-0.5 truncate">
+                <p class="text-xs text-slate-500 mt-0.5 truncate tabular-nums">
                   ${item.status === 'error'
                     ? `<span class="text-rose-600">${escapeHtml(item.errorMsg)}</span>`
                     : `${outMeta}${dimMeta ? ` • ${dimMeta}` : ''}`}
                 </p>
               </div>
-              <div class="flex items-center justify-between gap-2 pt-1 border-t border-slate-100">
-                <span class="text-[11px] text-slate-400">${timeMeta ? `ใช้เวลา ${timeMeta}` : 'HEIC/HEIF'}</span>
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
+                <span class="text-[11px] text-slate-500 tabular-nums">${timeMeta ? `ใช้เวลา ${timeMeta}` : 'HEIC/HEIF'}</span>
                 ${item.status === 'done' ? `
-                  <button type="button" data-action="download"
-                          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition">
-                    <i data-lucide="download" class="w-3.5 h-3.5"></i> ดาวน์โหลด
+                  <button type="button" data-action="download" aria-label="ดาวน์โหลด ${safeName}"
+                          class="touch-target inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition">
+                    ${svgMarkup('download', 'w-3.5 h-3.5')} ดาวน์โหลด
                   </button>
                 ` : item.status === 'error' ? `
-                  <button type="button" data-action="retry"
-                          class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 text-xs font-semibold transition">
-                    <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i> ลองใหม่
-                  </button>
-                ` : `<span class="text-[11px] font-medium text-slate-400">${item.status === 'converting' ? 'กำลังทำงาน...' : 'อยู่ในคิว'}</span>`}
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" data-action="retry" aria-label="ลองแปลงใหม่ ${safeName}"
+                            class="touch-target inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 text-xs font-semibold transition">
+                      ${svgMarkup('rotate-cw', 'w-3.5 h-3.5')} ลองใหม่
+                    </button>
+                    <button type="button" data-action="remove" aria-label="ข้ามไฟล์ ${safeName}"
+                            class="touch-target inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 text-xs font-semibold transition">
+                      ${svgMarkup('skip-forward', 'w-3.5 h-3.5')} ข้าม
+                    </button>
+                  </div>
+                ` : `<span class="text-[11px] font-medium text-slate-500">${item.status === 'converting' ? 'กำลังทำงาน...' : 'อยู่ในคิว'}</span>`}
               </div>
             </div>
           </div>
@@ -1389,12 +1977,14 @@
       // Settings interactions
       function syncQualityUI(val) {
         els.qualitySlider.value = String(val);
+        els.qualitySlider.setAttribute('aria-valuenow', String(val));
         els.qualityValue.textContent = `${val}%`;
         document.querySelectorAll('.quality-preset').forEach((btn) => {
           const isMatch = parseInt(btn.dataset.quality, 10) === parseInt(val, 10);
+          btn.setAttribute('aria-pressed', String(isMatch));
           btn.className = isMatch
-            ? 'quality-preset flex-1 text-xs py-1 rounded-lg border border-blue-500 bg-blue-50 text-blue-700 font-semibold transition'
-            : 'quality-preset flex-1 text-xs py-1 rounded-lg border border-slate-200 hover:border-blue-400 hover:text-blue-600 text-slate-600 font-medium transition';
+            ? 'quality-preset touch-target flex-1 text-xs py-1 rounded-lg border border-blue-500 bg-blue-50 text-blue-700 font-semibold transition'
+            : 'quality-preset touch-target flex-1 text-xs py-1 rounded-lg border border-slate-200 hover:border-blue-400 hover:text-blue-600 text-slate-600 font-medium transition';
         });
       }
 
@@ -1407,11 +1997,15 @@
         const isPng = els.formatSelect.value === 'image/png';
         els.qualityGroup.classList.toggle('opacity-45', isPng);
         els.qualityGroup.classList.toggle('pointer-events-none', isPng);
+        els.qualityGroup.setAttribute('aria-disabled', String(isPng));
       });
 
       // Main action buttons
       els.convertAllBtn.addEventListener('click', () => startBatchConversion());
+      els.cancelBatchBtn.addEventListener('click', () => cancelBatchConversion());
       els.downloadZipBtn.addEventListener('click', () => downloadAllAsZip());
+      els.saveFolderBtn.addEventListener('click', () => saveAllToFolder());
+      els.retryFailedBtn.addEventListener('click', () => retryAllFailed());
       els.downloadIndivBtn.addEventListener('click', () => downloadAllIndividually());
       els.reconvertBtn.addEventListener('click', () => reconvertAll());
       els.clearAllBtn.addEventListener('click', () => clearAllItems());
@@ -1500,7 +2094,7 @@
             els.driveClientIdInput.value = cfg.clientId;
           }
         } catch (err) {
-          // Ignore storage errors in restricted environments
+          console.warn('[HEICtoJPG] Could not read saved Drive config:', err);
         }
       }
 
@@ -1511,7 +2105,7 @@
             clientId: clientId || ''
           }));
         } catch (err) {
-          // Ignore storage errors
+          console.warn('[HEICtoJPG] Could not save Drive config:', err);
         }
       }
 
@@ -1537,7 +2131,6 @@
         }
         if (canRetry && els.driveRetryLabel) {
           els.driveRetryLabel.textContent = retryLabel;
-          refreshIcons();
         }
       }
 
@@ -1551,7 +2144,7 @@
         clearDriveStatus();
         els.driveModal.classList.remove('hidden');
         els.driveModal.classList.add('flex');
-        refreshIcons();
+        els.closeDriveModalBtn.focus();
       }
 
       function closeDriveModal() {
@@ -1564,12 +2157,14 @@
         const isLinks = tab === 'links';
         els.driveTabLinks.classList.toggle('hidden', !isLinks);
         els.driveTabPicker.classList.toggle('hidden', isLinks);
+        els.driveTabLinksBtn.setAttribute('aria-selected', String(isLinks));
+        els.driveTabPickerBtn.setAttribute('aria-selected', String(!isLinks));
         els.driveTabLinksBtn.className = isLinks
-          ? 'drive-tab-btn py-2 px-3 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition flex items-center justify-center gap-1.5'
-          : 'drive-tab-btn py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-1.5';
+          ? 'drive-tab-btn touch-target py-2 px-3 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition flex items-center justify-center gap-1.5'
+          : 'drive-tab-btn touch-target py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-1.5';
         els.driveTabPickerBtn.className = !isLinks
-          ? 'drive-tab-btn py-2 px-3 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition flex items-center justify-center gap-1.5'
-          : 'drive-tab-btn py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-1.5';
+          ? 'drive-tab-btn touch-target py-2 px-3 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition flex items-center justify-center gap-1.5'
+          : 'drive-tab-btn touch-target py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-1.5';
         clearDriveStatus();
       }
 
@@ -1661,6 +2256,7 @@
             const fileObj = await downloadDriveFileAsFileObject(meta, authHeaders, apiKey);
             downloadedFiles.push(fileObj);
           } catch (err) {
+            console.error('[HEICtoJPG] Drive file download error:', err);
             failedMetas.push(meta);
             lastErrMsg = (err && err.message) ? err.message : '';
           }
@@ -1759,6 +2355,7 @@
 
           await importDriveFileMetas(allMetas, {}, apiKey);
         } catch (err) {
+          console.error('[HEICtoJPG] Drive fetch links error:', err);
           driveState.lastRetryFn = () => handleFetchDriveLinks();
           setDriveStatus('error', err && err.message ? err.message : 'เกิดข้อผิดพลาดในการเชื่อมต่อ Google Drive', '', null, 'ลองใหม่อีกครั้ง');
         } finally {
@@ -1868,6 +2465,7 @@
 
           picker.setVisible(true);
         } catch (err) {
+          console.error('[HEICtoJPG] Google Picker error:', err);
           driveState.lastRetryFn = () => handleOpenGooglePicker();
           setDriveStatus('error', err && err.message ? err.message : 'ไม่สามารถเปิด Google Picker ได้', '', null, 'ลองใหม่อีกครั้ง');
           driveState.isFetching = false;
@@ -1902,22 +2500,45 @@
         }
       });
 
-      // Init
+      // --- Truthful Offline Banner ---
+      const offlineBanner = document.getElementById('offlineBanner');
+      async function syncOfflineBanner() {
+        if (!offlineBanner) return;
+        const isOffline = !navigator.onLine;
+        offlineBanner.classList.toggle('show', isOffline);
+        if (!isOffline) return;
+
+        let engineReady = typeof window.HeicTo === 'function' || typeof window.heic2any === 'function';
+        if (!engineReady && 'caches' in window) {
+          try {
+            const [c1, c2] = await Promise.all([
+              caches.match(LIB_URLS.heicTo),
+              caches.match(LIB_URLS.heic2any)
+            ]);
+            engineReady = Boolean(c1 || c2);
+          } catch {
+            engineReady = false;
+          }
+        }
+        offlineBanner.textContent = engineReady
+          ? 'ออฟไลน์ — แคชเอนจินพร้อมใช้งาน แปลงไฟล์ HEIC ในเครื่องได้ตามปกติ (Google Drive ต้องใช้อินเทอร์เน็ต)'
+          : 'ออฟไลน์ — ยังไม่ได้แคชเอนจินแปลง HEIC กรุณาเชื่อมต่ออินเทอร์เน็ต 1 ครั้งก่อนแปลงไฟล์ .HEIC (JPG/PNG/WebP แปลงได้ปกติ)';
+      }
+
+      window.addEventListener('online', syncOfflineBanner);
+      window.addEventListener('offline', syncOfflineBanner);
+
+      // Cleanup Object URLs & Workers on page exit
+      window.addEventListener('pagehide', () => {
+        revokeAllObjectUrls();
+        workerPool.destroy();
+      });
+
+      // --- Init ---
       loadDriveConfig();
       updateEngineBadge();
       render();
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', refreshIcons, { once: true });
-      }
-      window.addEventListener('load', refreshIcons, { once: true });
-
-      const offlineBanner = document.getElementById('offlineBanner');
-      if (offlineBanner) {
-        const syncOfflineBanner = () => offlineBanner.classList.toggle('show', !navigator.onLine);
-        window.addEventListener('online', syncOfflineBanner);
-        window.addEventListener('offline', syncOfflineBanner);
-        syncOfflineBanner();
-      }
+      syncOfflineBanner();
 
       if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
         window.addEventListener('load', () => {

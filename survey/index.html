@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0369A1">
+  <link rel="preload" as="image" href="./hero-logo.webp">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://script.google.com https://script.googleusercontent.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://docs.google.com;">
   <meta name="description" content="แบบประเมินความพึงพอใจของผู้รับบริการที่มีต่อการจัดการศึกษาตามอัธยาศัย พิพิธภัณฑ์สัตว์น้ำหว้ากอ อุทยานวิทยาศาสตร์พระจอมเกล้า ณ หว้ากอ จังหวัดประจวบคีรีขันธ์">
   <title>แบบประเมินความพึงพอใจผู้รับบริการ | พิพิธภัณฑ์สัตว์น้ำหว้ากอ</title>
@@ -174,6 +176,27 @@
       top: 16px;
     }
 
+    /* ===== Overdrive 2: Progressive Bathymetric Completion Meter ===== */
+    .bathymetric-meter {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      z-index: 45;
+      pointer-events: none;
+      background: transparent;
+    }
+
+    .bathymetric-meter-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #38BDF8 0%, #0EA5E9 35%, #0369A1 70%, #0C4A6E 100%);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform var(--dur-mid) var(--ease-out);
+    }
+
     /* ===== Single-Line Friendly Header ===== */
     .site-header {
       position: fixed;
@@ -272,7 +295,6 @@
         radial-gradient(circle at 78% 24%, rgba(125, 211, 252, 0.32) 0%, rgba(125, 211, 252, 0) 48%),
         radial-gradient(circle at 18% 82%, rgba(56, 189, 248, 0.22) 0%, rgba(56, 189, 248, 0) 45%);
       transform: translate3d(0, calc(var(--sc-p) * 28px), 0);
-      will-change: transform;
       z-index: 1;
     }
 
@@ -285,7 +307,6 @@
       margin: 0 auto;
       padding: 72px 20px 112px;
       transform: translate3d(0, calc(var(--sc-p) * -24px), 0);
-      will-change: transform;
     }
 
     .hero-copy {
@@ -386,7 +407,6 @@
       z-index: 2;
       pointer-events: none;
       transform: translate3d(calc(var(--sc-p) * -24px), calc(var(--sc-p) * -64px), 0);
-      will-change: transform;
     }
 
     .hero-plane-subject img {
@@ -403,7 +423,57 @@
       pointer-events: none;
       opacity: 0.22;
       transform: translate3d(calc(var(--sc-p) * 30px), calc(var(--sc-p) * -80px), 0);
-      will-change: transform;
+    }
+
+    /* ===== Overdrive 1: CSS Scroll-Driven Animations (Hero Planes) ===== */
+    @keyframes heroBgParallax {
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(0, 28px, 0); }
+    }
+
+    @keyframes heroInnerParallax {
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(0, -24px, 0); }
+    }
+
+    @keyframes heroSubjectParallax {
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(-24px, -64px, 0); }
+    }
+
+    @keyframes heroAtmosphereParallax {
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(30px, -80px, 0); }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      @supports (animation-timeline: scroll()) {
+        .hero-plane-bg,
+        .hero-inner,
+        .hero-plane-subject,
+        .hero-plane-atmosphere {
+          animation-timeline: scroll(root);
+          animation-timing-function: linear;
+          animation-fill-mode: both;
+          animation-range: 0px 76dvh;
+        }
+
+        .hero-plane-bg {
+          animation-name: heroBgParallax;
+        }
+
+        .hero-inner {
+          animation-name: heroInnerParallax;
+        }
+
+        .hero-plane-subject {
+          animation-name: heroSubjectParallax;
+        }
+
+        .hero-plane-atmosphere {
+          animation-name: heroAtmosphereParallax;
+        }
+      }
     }
 
     .hero-wave {
@@ -857,12 +927,32 @@
     .bathymetric-fill {
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, #0369A1 0%, #075985 100%);
+      background: linear-gradient(90deg, #0369A1 0%, #056192 30%, #075985 60%, #09527A 80%, #0C4A6E 100%);
       transform-origin: left center;
       transform: scaleX(0);
       pointer-events: none;
       z-index: 1;
-      transition: transform var(--dur-fast) var(--ease-out);
+      transition: transform var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+    }
+
+    .bathymetric-scale[data-score="1"] .bathymetric-fill {
+      background: linear-gradient(90deg, #0369A1 0%, #0369A1 100%);
+    }
+
+    .bathymetric-scale[data-score="2"] .bathymetric-fill {
+      background: linear-gradient(90deg, #0369A1 0%, #056192 100%);
+    }
+
+    .bathymetric-scale[data-score="3"] .bathymetric-fill {
+      background: linear-gradient(90deg, #0369A1 0%, #075985 100%);
+    }
+
+    .bathymetric-scale[data-score="4"] .bathymetric-fill {
+      background: linear-gradient(90deg, #0369A1 0%, #075985 55%, #09527A 100%);
+    }
+
+    .bathymetric-scale[data-score="5"] .bathymetric-fill {
+      background: linear-gradient(90deg, #0369A1 0%, #075985 50%, #0C4A6E 100%);
     }
 
     .bathymetric-cell {
@@ -893,7 +983,7 @@
     }
 
     .bathymetric-cell:focus-visible {
-      outline: none;
+      outline: 2px solid transparent;
       box-shadow: inset 0 0 0 3px var(--ink-primary), inset 0 0 0 5px #FFFFFF;
     }
 
@@ -903,7 +993,7 @@
     }
 
     .bathymetric-cell.is-filled:focus-visible {
-      outline: none;
+      outline: 2px solid transparent;
       box-shadow: inset 0 0 0 3px #FFFFFF, inset 0 0 0 5px var(--ink-primary);
     }
 
@@ -1323,6 +1413,7 @@
       .radio-row,
       .radio-indicator::after,
       .quick-five-btn,
+      .bathymetric-meter-fill,
       .header-progress-bar,
       .live-toast,
       .site-header {
@@ -1363,6 +1454,9 @@
 <style id="waghor-no-zoom-css">*,*::before,*::after{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y;}html,body{touch-action:pan-x pan-y!important;-ms-touch-action:pan-x pan-y!important;}@supports (-webkit-touch-callout:none){input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:max(16px,1em)!important;}}</style><script id="waghor-no-zoom-js">(function(){var o={passive:false,capture:true};var p=function(e){if(e.cancelable!==false)e.preventDefault();};var t=function(e){if((e.touches&&e.touches.length>1)||(typeof e.scale==="number"&&e.scale!==1)){if(e.cancelable!==false)e.preventDefault();}};["gesturestart","gesturechange","gestureend"].forEach(function(ev){document.addEventListener(ev,p,o);window.addEventListener(ev,p,o);});document.addEventListener("touchstart",t,o);document.addEventListener("touchmove",t,o);})();</script>
 </head>
 <body>
+  <div id="bathymetric-meter" class="bathymetric-meter" aria-hidden="true">
+    <div class="bathymetric-meter-fill"></div>
+  </div>
   <a href="#section-demographics" class="skip-link">ข้ามไปยังแบบประเมิน</a>
 
   <!-- Single-Line Friendly Header -->
@@ -1796,6 +1890,9 @@
       function initScrollEngine() {
         const hero = document.getElementById('hero');
         const header = document.getElementById('site-header');
+        const supportsScrollTimeline = typeof CSS !== 'undefined' &&
+          typeof CSS.supports === 'function' &&
+          CSS.supports('animation-timeline', 'scroll()');
         let ticking = false;
 
         function updateScroll() {
@@ -1810,7 +1907,7 @@
             const refHeight = refEl ? refEl.offsetHeight : 380;
             header.classList.toggle('is-scrolled', scrollY > refHeight - 96);
           }
-          if (!reducedMotionQuery.matches && hero) {
+          if (!supportsScrollTimeline && !reducedMotionQuery.matches && hero) {
             const h = Math.max(hero.offsetHeight, 1);
             const p = Math.max(0, Math.min(1, scrollY / h));
             document.documentElement.style.setProperty('--sc-p', p.toFixed(4));
@@ -2076,7 +2173,15 @@
         const item = document.getElementById('item-' + qId);
         if (item) item.classList.remove('has-error');
         const scaleEl = document.getElementById('scale-' + qId);
-        if (scaleEl) scaleEl.removeAttribute('aria-invalid');
+        if (scaleEl) {
+          scaleEl.removeAttribute('aria-invalid');
+          const targetCell = scaleEl.querySelector('.bathymetric-cell[data-score="' + value + '"]');
+          if (targetCell && !reducedMotionQuery.matches) {
+            targetCell.classList.remove('is-pop');
+            void targetCell.offsetWidth;
+            targetCell.classList.add('is-pop');
+          }
+        }
         updateScaleUI(qId, value);
         updateDomainAverageUI(domainId);
         updateProgress();
@@ -2091,6 +2196,11 @@
           fill.style.transform = 'scaleX(' + (value / 5) + ')';
         }
         if (scale) {
+          if (value > 0) {
+            scale.setAttribute('data-score', String(value));
+          } else {
+            scale.removeAttribute('data-score');
+          }
           const cells = scale.querySelectorAll('.bathymetric-cell');
           const activeTabScore = isValidScore(value) ? value : 1;
           cells.forEach(function (cell) {
@@ -2140,12 +2250,14 @@
 
         const headerProg = document.getElementById('header-progress');
         const headerBar = document.getElementById('header-progress-bar');
+        const meterFill = document.querySelector('#bathymetric-meter .bathymetric-meter-fill');
         const railCount = document.getElementById('rail-count');
         const railFill = document.getElementById('rail-fill');
         const readiness = document.getElementById('submit-readiness');
 
         if (headerProg) headerProg.textContent = 'ตอบแล้ว ' + total + ' / 14 ข้อ';
         if (headerBar) headerBar.style.transform = 'scaleX(' + (total / 14) + ')';
+        if (meterFill) meterFill.style.transform = 'scaleX(' + (total / 14) + ')';
         if (railCount) railCount.textContent = scoreCount + ' / 10 ข้อ';
         if (railFill) railFill.style.transform = 'scaleX(' + (scoreCount / 10) + ')';
 
@@ -2538,6 +2650,12 @@
         initScrollEngine();
         initRevealObserver();
       });
+
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('./sw.js').catch(function (err) { console.warn('[AquaVoice] SW register failed:', err); });
+        });
+      }
     })();
   </script>
 </body>

@@ -50,6 +50,18 @@
       gap: 12px;
     }
 
+    button:focus-visible,
+    input:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--ocean-glow);
+      outline-offset: 2px;
+    }
+
+    @keyframes statusPulse {
+      0%, 100% { box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.22); }
+      50% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0.06); }
+    }
+
     .top-bar {
       display: flex;
       align-items: center;
@@ -58,7 +70,14 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 10px 14px;
+      padding: 8px 12px;
+    }
+
+    .status-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
     }
 
     .status-pill {
@@ -66,33 +85,72 @@
       align-items: center;
       gap: 8px;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: var(--text);
+      background: rgba(7, 19, 36, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 999px;
+      padding: 7px 12px;
+      min-height: 36px;
+      max-width: 100%;
+    }
+    .status-pill #status-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .status-dot {
-      width: 9px;
-      height: 9px;
+      width: 10px;
+      height: 10px;
       border-radius: 999px;
       background: var(--amber);
       flex-shrink: 0;
     }
-    .status-dot.is-online { background: var(--success); box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2); }
-    .status-dot.is-offline { background: var(--danger); }
+    .status-dot.is-online {
+      background: var(--success);
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.22);
+      animation: statusPulse 2.4s ease-in-out infinite;
+    }
+    .status-dot.is-offline { background: var(--danger); box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.18); }
+
+    .wakelock-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #6EE7B7;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 999px;
+      padding: 4px 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
 
     .timer-box {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 700;
+      font-variant-numeric: tabular-nums;
       color: var(--ocean-glow);
       background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.25);
+      border: 1px solid rgba(56, 189, 248, 0.32);
       border-radius: 999px;
-      padding: 5px 10px;
-      min-height: 36px;
+      padding: 6px 12px;
+      min-height: 44px;
       cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .timer-box.is-warning {
+      color: #FDE68A;
+      background: rgba(245, 158, 11, 0.18);
+      border-color: var(--amber);
     }
 
     .card {
@@ -108,38 +166,69 @@
     .pair-card {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 18px;
       text-align: center;
-      padding: 28px 20px;
-      margin-top: 16px;
+      padding: 32px 22px 26px;
+      margin-top: 20px;
+      background: linear-gradient(180deg, #0E223D 0%, #09182C 100%);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      box-shadow: 0 20px 48px rgba(2, 6, 23, 0.5);
+    }
+    .pair-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ocean-glow);
+      margin: 0 0 6px;
     }
     .pair-title {
-      font-size: 20px;
+      font-size: 22px;
       font-weight: 700;
+      letter-spacing: -0.01em;
       margin: 0;
     }
     .pair-sub {
       font-size: 14px;
       color: var(--text-soft);
-      margin: 0;
-      line-height: 1.5;
+      margin: 8px 0 0;
+      line-height: 1.55;
     }
     .room-input {
       width: 100%;
-      min-height: 58px;
+      min-height: 62px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 28px;
+      font-size: 30px;
       font-weight: 700;
+      font-variant-numeric: tabular-nums;
       letter-spacing: 0.3em;
       text-align: center;
       color: var(--text);
       background: var(--bg);
-      border: 2px solid var(--border);
+      border: 2px solid rgba(148, 163, 184, 0.28);
       border-radius: 16px;
       padding: 10px 14px;
-      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    .room-input:focus { border-color: var(--ocean-glow); }
+    .room-input:focus {
+      border-color: var(--ocean-glow);
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.16);
+    }
+    .btn-last-room {
+      width: 100%;
+      min-height: 46px;
+      border-radius: 14px;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      background: rgba(56, 189, 248, 0.12);
+      color: #E0F2FE;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-last-room:hover { background: rgba(56, 189, 248, 0.2); }
 
     .btn-primary {
       width: 100%;
@@ -177,11 +266,19 @@
       justify-content: space-between;
       gap: 8px;
     }
+    .slide-card {
+      border-color: rgba(56, 189, 248, 0.26);
+      background: linear-gradient(180deg, #0E223D 0%, #0A1A30 100%);
+    }
     .slide-counter {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 22px;
+      font-size: 36px;
+      line-height: 1;
       font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
       color: var(--ocean-glow);
+      text-shadow: 0 0 18px rgba(56, 189, 248, 0.32);
     }
     .month-badge {
       font-size: 12px;
@@ -294,7 +391,7 @@
       font-weight: 500;
       text-align: left;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -393,13 +490,135 @@
       cursor: pointer;
     }
 
+    /* 1-Tap Reconnect Banner */
+    .reconnect-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.42);
+      color: #FECACA;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .reconnect-banner-btn {
+      min-height: 38px;
+      padding: 6px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(254, 202, 202, 0.45);
+      background: var(--danger);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Laser Trackpad (Overdrive 5.2) */
+    .laser-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .laser-toggle-btn {
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-soft);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .laser-toggle-btn.is-active {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: var(--danger);
+      color: #FECACA;
+    }
+    .laser-pad-wrap {
+      margin-top: 10px;
+    }
+    .laser-pad {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background:
+        linear-gradient(to right, rgba(56, 189, 248, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.08) 1px, transparent 1px),
+        var(--bg);
+      background-size: 25% 25%, 25% 25%, 100% 100%;
+      border: 1.5px solid rgba(56, 189, 248, 0.35);
+      border-radius: 14px;
+      overflow: hidden;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: crosshair;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .laser-pad.is-active {
+      border-color: var(--danger);
+      box-shadow: inset 0 0 0 1px rgba(239, 68, 68, 0.35);
+    }
+    .laser-pad-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      pointer-events: none;
+      text-align: center;
+      padding: 0 12px;
+    }
+    .laser-dot {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: #EF4444;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 0 14px 4px rgba(239, 68, 68, 0.72);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      left: 50%;
+      top: 50%;
+    }
+    .laser-coords {
+      margin-top: 6px;
+      display: flex;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
     footer {
       margin-top: auto;
       text-align: center;
-      font-size: 11px;
+      font-size: 12px;
       color: var(--text-muted);
       padding-top: 6px;
       line-height: 1.5;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .status-dot.is-online {
+        animation: none !important;
+      }
     }
   </style>
 <style id="waghor-no-zoom-css">*,*::before,*::after{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y;}html,body{touch-action:pan-x pan-y!important;-ms-touch-action:pan-x pan-y!important;}@supports (-webkit-touch-callout:none){input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:max(16px,1em)!important;}}</style><script id="waghor-no-zoom-js">(function(){var o={passive:false,capture:true};var p=function(e){if(e.cancelable!==false)e.preventDefault();};var t=function(e){if((e.touches&&e.touches.length>1)||(typeof e.scale==="number"&&e.scale!==1)){if(e.cancelable!==false)e.preventDefault();}};["gesturestart","gesturechange","gestureend"].forEach(function(ev){document.addEventListener(ev,p,o);window.addEventListener(ev,p,o);});document.addEventListener("touchstart",t,o);document.addEventListener("touchmove",t,o);})();</script>
@@ -407,11 +626,14 @@
 <body>
   <div class="app-shell">
     <header class="top-bar">
-      <div class="status-pill">
-        <span id="status-dot" class="status-dot"></span>
-        <span id="status-text">ยังไม่เชื่อมต่อ</span>
+      <div class="status-group">
+        <div class="status-pill" role="status" aria-live="polite">
+          <span id="status-dot" class="status-dot"></span>
+          <span id="status-text">ยังไม่เชื่อมต่อ</span>
+        </div>
+        <span id="wakelock-badge" class="wakelock-badge hidden" title="ป้องกันหน้าจอดับอัตโนมัติขณะควบคุมสไลด์">จอไม่ดับ</span>
       </div>
-      <button id="timer-btn" type="button" class="timer-box" title="แตะเพื่อเริ่ม/หยุด หรือกดค้างเพื่อรีเซ็ต">
+      <button id="timer-btn" type="button" class="timer-box" title="แตะเพื่อเริ่ม/หยุด • กดค้างเพื่อรีเซ็ต • เตือนสีเหลืองเมื่อครบ 15 นาที">
         <span id="timer-icon">▶</span>
         <span id="timer-display">00:00</span>
       </button>
@@ -420,11 +642,13 @@
     <!-- PAIRING VIEW -->
     <section id="pair-view" class="card pair-card">
       <div>
+        <p class="pair-kicker">Stage Remote</p>
         <h1 class="pair-title">รีโมท AquaReport</h1>
         <p class="pair-sub">กรอกรหัสห้อง 4 หลักที่แสดงบนหน้าจอคอมห้องประชุม หรือสแกน QR Code เพื่อเชื่อมต่ออัตโนมัติ</p>
       </div>
       <input id="room-code-input" class="room-input" type="text" inputmode="numeric" maxlength="6" placeholder="0000" autocomplete="off" aria-label="รหัสห้อง 4 หลัก" />
       <button id="connect-btn" type="button" class="btn-primary">เชื่อมต่อโปรเจกเตอร์</button>
+      <button id="last-room-btn" type="button" class="btn-last-room hidden"></button>
       <div id="pair-error" class="pair-error" role="alert"></div>
     </section>
 
@@ -440,6 +664,12 @@
         <div id="slide-next-hint" class="slide-next-hint">ถัดไป: ภาพรวม 5 กลุ่มงาน (AquaHub)</div>
       </section>
 
+      <!-- 1-Tap Reconnect Banner (shown automatically when disconnected) -->
+      <div id="reconnect-banner" class="reconnect-banner hidden" role="alert">
+        <span id="reconnect-banner-text">การเชื่อมต่อหลุด</span>
+        <button id="reconnect-banner-btn" type="button" class="reconnect-banner-btn">เชื่อมใหม่</button>
+      </div>
+
       <!-- Big One-Handed Navigation Buttons -->
       <div class="nav-grid">
         <button id="prev-btn" type="button" class="nav-btn nav-btn-prev" aria-label="สไลด์ก่อนหน้า">
@@ -451,6 +681,24 @@
           <span>สไลด์ถัดไป</span>
         </button>
       </div>
+
+      <!-- Overdrive 5.2: Pointer Laser Trackpad (16:9) -->
+      <section class="card" style="padding: 12px 14px;">
+        <div class="laser-header">
+          <span class="section-label" style="margin-bottom:0;">เลเซอร์ชี้จุด (16:9)</span>
+          <button id="laser-toggle-btn" type="button" class="laser-toggle-btn" aria-expanded="false">เปิดแผ่นเลเซอร์</button>
+        </div>
+        <div id="laser-pad-wrap" class="laser-pad-wrap hidden">
+          <div id="laser-pad" class="laser-pad" role="application" aria-label="แผ่นแตะควบคุมจุดเลเซอร์ 16 ต่อ 9">
+            <span id="laser-pad-hint" class="laser-pad-hint">แตะค้างและลากเพื่อชี้เลเซอร์บนจอโปรเจกเตอร์</span>
+            <span id="laser-dot" class="laser-dot hidden"></span>
+          </div>
+          <div class="laser-coords">
+            <span id="laser-status">พร้อมใช้งาน</span>
+            <span id="laser-xy">x: 0.500, y: 0.500</span>
+          </div>
+        </div>
+      </section>
 
       <!-- Speaker Notes (Visible on Phone Only) -->
       <section class="card" style="padding: 12px 16px;">
@@ -517,14 +765,21 @@
   <script>
     (function initAquaReportRemoteClient() {
       const PEER_PREFIX = 'waghor-aquareport-';
+      const LAST_ROOM_KEY = 'aquareport_last_room';
+      const TIMER_WARN_SEC = 900; // 15 นาที
       const statusDot = document.getElementById('status-dot');
       const statusText = document.getElementById('status-text');
+      const wakeLockBadge = document.getElementById('wakelock-badge');
       const pairView = document.getElementById('pair-view');
       const remoteView = document.getElementById('remote-view');
       const roomInput = document.getElementById('room-code-input');
       const connectBtn = document.getElementById('connect-btn');
+      const lastRoomBtn = document.getElementById('last-room-btn');
       const pairError = document.getElementById('pair-error');
       const roomLabel = document.getElementById('room-label');
+      const reconnectBanner = document.getElementById('reconnect-banner');
+      const reconnectBannerText = document.getElementById('reconnect-banner-text');
+      const reconnectBannerBtn = document.getElementById('reconnect-banner-btn');
 
       const slideCounterEl = document.getElementById('slide-counter');
       const monthBadgeEl = document.getElementById('month-badge');
@@ -546,7 +801,87 @@
       let conn = null;
       let currentRoom = '';
       let notesVisible = true;
+      let wakeLockSentinel = null;
       let remoteState = { slide: 0, totalSlides: 6, titles: [], month: '2026-12', eduApp: 'AquaSchedule' };
+
+      function saveLastRoom(code) {
+        try {
+          if (code) localStorage.setItem(LAST_ROOM_KEY, code);
+        } catch (err) { /* ignore storage errors */ }
+      }
+
+      function loadLastRoom() {
+        try {
+          return localStorage.getItem(LAST_ROOM_KEY) || '';
+        } catch (err) {
+          return '';
+        }
+      }
+
+      function refreshLastRoomButton() {
+        const saved = loadLastRoom();
+        if (saved) {
+          lastRoomBtn.textContent = 'เชื่อมห้องล่าสุดอีกครั้ง (' + saved + ')';
+          lastRoomBtn.classList.remove('hidden');
+        } else {
+          lastRoomBtn.classList.add('hidden');
+        }
+      }
+
+      function updateWakeLockUI(active) {
+        if (!wakeLockBadge) return;
+        wakeLockBadge.classList.toggle('hidden', !active);
+      }
+
+      async function acquireWakeLock() {
+        if (!('wakeLock' in navigator) || !navigator.wakeLock || typeof navigator.wakeLock.request !== 'function') {
+          updateWakeLockUI(false);
+          return;
+        }
+        if (document.visibilityState !== 'visible') return;
+        try {
+          if (wakeLockSentinel && !wakeLockSentinel.released) return;
+          const sentinel = await navigator.wakeLock.request('screen');
+          wakeLockSentinel = sentinel;
+          updateWakeLockUI(true);
+          sentinel.addEventListener('release', () => {
+            if (wakeLockSentinel === sentinel) {
+              wakeLockSentinel = null;
+              updateWakeLockUI(false);
+            }
+          });
+        } catch (err) {
+          updateWakeLockUI(false);
+        }
+      }
+
+      async function releaseWakeLock() {
+        const sentinel = wakeLockSentinel;
+        wakeLockSentinel = null;
+        updateWakeLockUI(false);
+        if (sentinel) {
+          try { await sentinel.release(); } catch (err) { /* ignore */ }
+        }
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && conn && conn.open) {
+          acquireWakeLock();
+        }
+      });
+      window.addEventListener('pagehide', () => { releaseWakeLock(); });
+      window.addEventListener('beforeunload', () => { releaseWakeLock(); });
+
+      function showReconnectBanner(msg) {
+        if (!currentRoom) return;
+        reconnectBannerText.textContent = msg || ('หลุดจากห้อง ' + currentRoom);
+        reconnectBannerBtn.textContent = 'เชื่อมใหม่ (' + currentRoom + ')';
+        reconnectBanner.classList.remove('hidden');
+      }
+
+      function hideReconnectBanner() {
+        reconnectBanner.classList.add('hidden');
+      }
 
       function haptic(ms) {
         if (navigator.vibrate) {
@@ -563,7 +898,8 @@
 
       function sendCmd(payload) {
         if (!conn || !conn.open) {
-          setStatus('offline', 'การเชื่อมต่อหลุด กด "เชื่อมใหม่"');
+          setStatus('offline', 'การเชื่อมต่อหลุด');
+          showReconnectBanner('การเชื่อมต่อหลุดจากห้อง ' + (currentRoom || '----'));
           return;
         }
         haptic(15);
@@ -635,11 +971,13 @@
         }
 
         currentRoom = code;
+        saveLastRoom(code);
         roomInput.value = code;
         pairError.textContent = '';
+        hideReconnectBanner();
         connectBtn.disabled = true;
-        connectBtn.textContent = 'กำลังเชื่อมต่อ...';
-        setStatus('connecting', 'กำลังเชื่อมห้อง ' + code + '...');
+        connectBtn.textContent = 'กำลังหาห้อง ' + code + '...';
+        setStatus('connecting', 'กำลังหาห้อง ' + code + '...');
 
         if (peer) {
           try { peer.destroy(); } catch (err) { console.error('[RemoteClient] destroy error:', err); }
@@ -675,8 +1013,10 @@
             roomLabel.textContent = 'ห้อง: ' + code;
             pairView.classList.add('hidden');
             remoteView.classList.remove('hidden');
+            hideReconnectBanner();
             connectBtn.disabled = false;
             connectBtn.textContent = 'เชื่อมต่อโปรเจกเตอร์';
+            acquireWakeLock();
             conn.send({ cmd: 'sync' });
           });
 
@@ -685,12 +1025,16 @@
           });
 
           conn.on('close', () => {
+            releaseWakeLock();
             setStatus('offline', 'หลุดการเชื่อมต่อจากคอมพิวเตอร์');
+            showReconnectBanner('หลุดจากห้อง ' + code);
           });
 
           conn.on('error', (err) => {
             console.error('[RemoteClient] conn error:', err);
+            releaseWakeLock();
             setStatus('offline', 'การเชื่อมต่อขัดข้อง');
+            showReconnectBanner('ขัดข้องที่ห้อง ' + code);
           });
         });
 
@@ -734,13 +1078,24 @@
         notesChevron.textContent = notesVisible ? 'ซ่อน' : 'แสดง';
       });
 
+      lastRoomBtn.addEventListener('click', () => {
+        const saved = loadLastRoom();
+        if (saved) connectToRoom(saved);
+      });
+      reconnectBannerBtn.addEventListener('click', () => {
+        if (currentRoom) connectToRoom(currentRoom);
+      });
       document.getElementById('reconnect-btn').addEventListener('click', () => {
         if (currentRoom) connectToRoom(currentRoom);
       });
       document.getElementById('change-room-btn').addEventListener('click', () => {
+        releaseWakeLock();
+        stopLaser();
         if (peer) { try { peer.destroy(); } catch (err) { /* ignore */ } peer = null; conn = null; }
+        hideReconnectBanner();
         remoteView.classList.add('hidden');
         pairView.classList.remove('hidden');
+        refreshLastRoomButton();
         setStatus('offline', 'ยังไม่เชื่อมต่อ');
       });
 
@@ -788,6 +1143,7 @@
           elapsedSec = 0;
           timerDisplay.textContent = '00:00';
           timerIcon.textContent = '▶';
+          timerBtn.classList.remove('is-warning');
           haptic(30);
         }, 650);
       });
@@ -806,9 +1162,106 @@
           timerInterval = setInterval(() => {
             elapsedSec += 1;
             timerDisplay.textContent = formatTime(elapsedSec);
+            timerBtn.classList.toggle('is-warning', elapsedSec >= TIMER_WARN_SEC);
           }, 1000);
         }
       });
+
+      // Overdrive 5.2: Pointer Laser / Spotlight Trackpad (16:9)
+      const laserToggleBtn = document.getElementById('laser-toggle-btn');
+      const laserPadWrap = document.getElementById('laser-pad-wrap');
+      const laserPad = document.getElementById('laser-pad');
+      const laserPadHint = document.getElementById('laser-pad-hint');
+      const laserDot = document.getElementById('laser-dot');
+      const laserStatus = document.getElementById('laser-status');
+      const laserXY = document.getElementById('laser-xy');
+      let laserOpen = false;
+      let laserActive = false;
+      let lastLaserSend = 0;
+
+      function clampUnit(n) {
+        return Math.max(0, Math.min(1, n));
+      }
+
+      function sendLaserPacket(active, x, y) {
+        if (!conn || !conn.open) return;
+        const payload = active
+          ? {
+              cmd: 'laser',
+              active: true,
+              x: Number(clampUnit(x).toFixed(3)),
+              y: Number(clampUnit(y).toFixed(3))
+            }
+          : { cmd: 'laser', active: false };
+        try {
+          conn.send(payload);
+        } catch (err) {
+          console.error('[RemoteClient] laser send error:', err);
+        }
+      }
+
+      function updateLaserFromEvent(e, forceSend) {
+        const rect = laserPad.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const x = clampUnit((e.clientX - rect.left) / rect.width);
+        const y = clampUnit((e.clientY - rect.top) / rect.height);
+        const xf = Number(x.toFixed(3));
+        const yf = Number(y.toFixed(3));
+
+        laserDot.style.left = (xf * 100) + '%';
+        laserDot.style.top = (yf * 100) + '%';
+        laserDot.classList.remove('hidden');
+        laserXY.textContent = 'x: ' + xf.toFixed(3) + ', y: ' + yf.toFixed(3);
+
+        const now = Date.now();
+        if (forceSend || now - lastLaserSend >= 33) {
+          lastLaserSend = now;
+          sendLaserPacket(true, xf, yf);
+        }
+      }
+
+      function stopLaser() {
+        if (!laserActive) return;
+        laserActive = false;
+        laserPad.classList.remove('is-active');
+        laserDot.classList.add('hidden');
+        laserPadHint.classList.remove('hidden');
+        laserStatus.textContent = 'พร้อมใช้งาน';
+        sendLaserPacket(false);
+      }
+
+      laserToggleBtn.addEventListener('click', () => {
+        laserOpen = !laserOpen;
+        laserPadWrap.classList.toggle('hidden', !laserOpen);
+        laserToggleBtn.classList.toggle('is-active', laserOpen);
+        laserToggleBtn.setAttribute('aria-expanded', String(laserOpen));
+        laserToggleBtn.textContent = laserOpen ? 'ซ่อนแผ่นเลเซอร์' : 'เปิดแผ่นเลเซอร์';
+        if (!laserOpen) stopLaser();
+        haptic(10);
+      });
+
+      laserPad.addEventListener('pointerdown', (e) => {
+        laserActive = true;
+        laserPad.classList.add('is-active');
+        laserPadHint.classList.add('hidden');
+        laserStatus.textContent = 'กำลังชี้เลเซอร์';
+        if (laserPad.setPointerCapture) {
+          try { laserPad.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+        }
+        updateLaserFromEvent(e, true);
+      });
+
+      laserPad.addEventListener('pointermove', (e) => {
+        if (!laserActive) return;
+        updateLaserFromEvent(e, false);
+      });
+
+      laserPad.addEventListener('pointerup', stopLaser);
+      laserPad.addEventListener('pointercancel', stopLaser);
+      laserPad.addEventListener('pointerleave', stopLaser);
+
+      // Initialize last-room 1-tap button
+      refreshLastRoomButton();
 
       // Auto-connect if ?room=XXXX is present from QR Code
       const params = new URLSearchParams(window.location.search);

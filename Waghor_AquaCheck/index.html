@@ -6,7 +6,7 @@
   <meta name="description" content="ระบบตรวจเช็คนิทรรศการประจำวัน พิพิธภัณฑ์สัตว์น้ำหว้ากอ" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; manifest-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self';" />
-<meta name="theme-color" content="#09090B">
+<meta name="theme-color" content="#0B1F3A">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="ตรวจนิทรรศการ หว้ากอ">
@@ -20,8 +20,8 @@
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preconnect" href="https://script.googleusercontent.com">
 <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../shared/splash/waghor_splash.css?v=20261219" />
-<script src="../shared/splash/waghor_splash.js?v=20261219"></script>
+<link rel="stylesheet" href="../shared/splash/waghor_splash.css?v=20261221" />
+<script src="../shared/splash/waghor_splash.js?v=20261221"></script>
 <link rel="stylesheet" href="../shared/auth/waghor_auth.css?v=20261219" />
 <script src="../shared/auth/waghor_auth.js?v=20261219"></script>
 <style>
@@ -172,14 +172,7 @@ body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, "IBM Plex Sans Thai", "Noto Sans Thai", system-ui, sans-serif;
   background-color: var(--bg);
-  /* Rich marine-caustic refractive backdrop so translucent glass genuinely bends light */
-  background-image:
-    radial-gradient(540px circle at 14% 6%, rgba(14, 165, 233, 0.46), transparent 56%),
-    radial-gradient(460px circle at 88% 14%, rgba(29, 78, 216, 0.32), transparent 54%),
-    radial-gradient(520px circle at 80% 52%, rgba(125, 211, 252, 0.56), transparent 58%),
-    radial-gradient(500px circle at 12% 76%, rgba(14, 165, 233, 0.34), transparent 56%),
-    linear-gradient(180deg, #E8F2FC 0%, #F6F8FB 52%, #E6F0FA 100%);
-  background-attachment: fixed;
+  background: var(--canvas);
   color: var(--ink);
   font-size: 16px;
   line-height: 1.55;
@@ -2407,7 +2400,7 @@ html[data-theme="dark"] .mort-modal {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  transition: all 120ms ease;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease, transform 120ms ease;
 }
 html[data-theme="dark"] .mort-sp-chip {
   background: rgba(255, 255, 255, 0.06);
@@ -2571,8 +2564,7 @@ body {
   align-items: center !important;
   gap: 2px !important;
   background: var(--waka-pill-bg, rgba(255, 255, 255, 0.86)) !important;
-  backdrop-filter: blur(20px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  /* Flattened Swiss surface for smooth Android map zoom/pan */
   border: 1px solid var(--waka-pill-border, rgba(15, 23, 42, 0.12)) !important;
   box-shadow: var(--waka-pill-shadow, 0 12px 32px rgba(11, 31, 58, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.75)) !important;
   overflow: visible !important;
@@ -2602,7 +2594,7 @@ html[data-theme="dark"] .waka-pill-nav,
   justify-content: center !important;
   gap: 2px !important;
   font-family: inherit !important;
-  font-size: 10.5px !important;
+  font-size: 12px !important;
   font-weight: 600 !important;
   line-height: 1.1 !important;
   color: var(--waka-pill-ink, #475569) !important;
@@ -2651,7 +2643,10 @@ html[data-theme="dark"] .waka-pill-btn:hover,
   border-radius: 999px !important;
   background: #DC2626 !important;
   color: #FFFFFF !important;
-  font-size: 9.5px !important;
+  font-size: 12px !important;
+  min-width: 18px !important;
+  height: 18px !important;
+  line-height: 18px !important;
   font-weight: 700 !important;
   line-height: 16px !important;
   text-align: center !important;
@@ -2706,8 +2701,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
   padding: 8px !important;
   border-radius: 20px !important;
   background: var(--waka-pill-bg, rgba(255, 255, 255, 0.94)) !important;
-  backdrop-filter: blur(20px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  /* Flattened Swiss surface for smooth Android map zoom/pan */
   border: 1px solid var(--waka-pill-border, rgba(15, 23, 42, 0.12)) !important;
   box-shadow: 0 16px 40px rgba(11, 31, 58, 0.22) !important;
   z-index: 46 !important;
@@ -3099,7 +3093,7 @@ html[data-theme="dark"] .brand-logo.sw-app-icon {
   color: var(--sw-surface) !important;
   font-variant-numeric: tabular-nums !important;
   border-radius: 4px !important;
-  font-size: 11px !important;
+  font-size: 12px !important;
   font-weight: 700 !important;
   padding: 2px 7px !important;
 }
@@ -3479,6 +3473,468 @@ input:focus, select:focus, textarea:focus {
   color: #15803D;
   border-color: rgba(21, 128, 61, 0.25);
 }
+
+/* ===== IMPECCABLE UPGRADE: BOLDER + DELIGHT + OVERDRIVE ===== */
+
+/* --- BOLDER 1: Swiss Typographic Counter (.floor-tabs & pill) --- */
+.floor-tabs {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 !important;
+  background: var(--sw-surface) !important;
+  border: 1px solid var(--sw-rule-strong) !important;
+  border-radius: 10px !important;
+  overflow: hidden;
+}
+.floor-tab-btn {
+  position: relative;
+  min-height: 52px;
+  padding: 10px 14px 10px 18px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  border-left: 4px solid transparent !important;
+  background: var(--sw-surface) !important;
+  color: var(--sw-muted) !important;
+  font-family: 'Anuphan', 'IBM Plex Sans Thai', sans-serif !important;
+  font-weight: 700 !important;
+  justify-content: space-between !important;
+  text-align: left;
+  box-shadow: none !important;
+}
+.floor-tab-btn + .floor-tab-btn {
+  border-left: 4px solid transparent !important;
+  box-shadow: inset 1px 0 0 var(--sw-rule-strong) !important;
+}
+.floor-tab-btn.is-active {
+  background: var(--sw-accent-tint) !important;
+  color: var(--sw-accent) !important;
+  border-left-color: var(--sw-accent) !important;
+}
+.floor-tab-btn.has-issues {
+  border-left-color: var(--sw-danger) !important;
+  color: var(--sw-danger) !important;
+}
+.floor-tab-btn.is-active.has-issues {
+  background: var(--sw-danger-tint) !important;
+  border-left-color: var(--sw-danger) !important;
+  color: var(--sw-danger) !important;
+}
+.floor-badge {
+  font-family: 'Anuphan', 'IBM Plex Sans Thai', sans-serif !important;
+  font-weight: 700 !important;
+  font-variant-numeric: tabular-nums;
+  min-width: 26px !important;
+  height: 24px !important;
+  padding: 0 7px !important;
+  border-radius: 4px !important;
+  background: var(--sw-danger) !important;
+  color: #FFFFFF !important;
+  letter-spacing: -0.01em;
+}
+.floor-tab-btn.is-active:not(.has-issues) .floor-badge {
+  background: var(--sw-accent) !important;
+  color: #FFFFFF !important;
+}
+.floor-tab-btn.is-active.has-issues .floor-badge {
+  background: var(--sw-danger) !important;
+  color: #FFFFFF !important;
+}
+.floor-tab-btn:focus-visible {
+  outline: 2px solid var(--sw-accent);
+  outline-offset: -2px;
+}
+.map-issue-pill {
+  font-family: 'Anuphan', 'IBM Plex Sans Thai', sans-serif !important;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid var(--sw-rule-strong) !important;
+  border-left: 4px solid var(--sw-accent) !important;
+  color: var(--sw-accent) !important;
+  background: var(--sw-surface) !important;
+}
+.map-issue-pill.has-issues,
+.map-issue-pill.has-bad {
+  border-left-color: var(--sw-danger) !important;
+  border-color: var(--sw-danger) !important;
+  background: var(--sw-danger-tint) !important;
+  color: var(--sw-danger) !important;
+}
+
+/* --- BOLDER 2: Editorial Grid Index (#issue-cart-list) --- */
+.issue-cart-list {
+  gap: 0 !important;
+  border: 1px solid var(--sw-rule-strong);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--sw-surface);
+}
+.issue-cart-item {
+  border: 0 !important;
+  border-bottom: 1px solid var(--sw-rule-strong) !important;
+  border-left: 4px solid var(--sw-accent) !important;
+  border-radius: 0 !important;
+  background: var(--sw-surface) !important;
+  padding: 12px 14px !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+.issue-cart-item:last-child {
+  border-bottom: 0 !important;
+}
+.issue-cart-item.is-mortality,
+.issue-cart-item.is-urgent {
+  border: 1px dashed var(--sw-danger) !important;
+  border-left: 4px solid var(--sw-danger) !important;
+  background: var(--sw-danger-tint) !important;
+}
+.issue-cart-code-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  min-height: 28px;
+  padding: 2px 8px;
+  margin-right: 8px;
+  border-radius: 4px;
+  background: var(--sw-accent);
+  color: #FFFFFF;
+  font-family: 'Anuphan', 'IBM Plex Sans Thai', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  vertical-align: middle;
+}
+.issue-cart-item.is-mortality .issue-cart-code-badge,
+.issue-cart-item.is-urgent .issue-cart-code-badge {
+  background: var(--sw-danger);
+  color: #FFFFFF;
+}
+.issue-cart-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  color: var(--sw-ink) !important;
+}
+.issue-cart-tag.is-mortality {
+  background: var(--sw-danger) !important;
+  color: #FFFFFF !important;
+  border-radius: 4px !important;
+}
+.issue-cart-btns {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.issue-cart-btn {
+  min-width: 44px !important;
+  min-height: 44px !important;
+  padding: 0 12px !important;
+  border-radius: 6px !important;
+  border: 1px solid var(--sw-rule-strong) !important;
+  background: var(--sw-surface) !important;
+  color: var(--sw-ink) !important;
+  font-weight: 700 !important;
+  touch-action: pan-x pan-y;
+}
+.issue-cart-btn.del {
+  color: var(--sw-danger) !important;
+  border-color: var(--sw-danger) !important;
+}
+html[data-theme="dark"] .issue-cart-item.is-mortality,
+html[data-theme="dark"] .issue-cart-item.is-urgent {
+  background: rgba(220, 38, 38, 0.14) !important;
+}
+html[data-theme="dark"] .issue-cart-btn.del {
+  color: #FCA5A5 !important;
+  border-color: #DC2626 !important;
+}
+
+/* --- DELIGHT 1: Swiss Check-stamp Success Banner --- */
+.swiss-check-stamp {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  border: 1px solid var(--sw-success);
+  border-left: 4px solid var(--sw-success);
+  border-radius: 8px;
+  background: var(--sw-success-tint);
+  color: var(--sw-ink);
+  font-family: 'IBM Plex Sans Thai', sans-serif;
+}
+.swiss-check-stamp[hidden] { display: none !important; }
+.swiss-check-stamp-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  background: var(--sw-success);
+  color: #FFFFFF;
+  font-family: 'Anuphan', sans-serif;
+  font-weight: 800;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+.swiss-check-stamp-body { flex: 1; min-width: 0; }
+.swiss-check-stamp-title {
+  font-family: 'Anuphan', 'IBM Plex Sans Thai', sans-serif;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--sw-success);
+}
+.swiss-check-stamp-meta {
+  font-size: 0.82rem;
+  color: var(--sw-ink);
+  font-variant-numeric: tabular-nums;
+  margin-top: 2px;
+}
+.swiss-check-stamp-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.swiss-check-stamp-btn {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 12px;
+  border-radius: 6px;
+  border: 1px solid var(--sw-success);
+  background: var(--sw-surface);
+  color: var(--sw-success);
+  font-family: 'IBM Plex Sans Thai', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: pan-x pan-y;
+}
+.swiss-check-stamp-close {
+  border-color: var(--sw-rule-strong);
+  color: var(--sw-ink);
+  padding: 0;
+}
+html[data-theme="dark"] .swiss-check-stamp-title { color: #4ADE80; }
+html[data-theme="dark"] .swiss-check-stamp-btn:not(.swiss-check-stamp-close) {
+  color: #4ADE80;
+  border-color: #22C55E;
+}
+
+/* --- DELIGHT 2: Empty State Quick-action --- */
+.issue-cart-empty {
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 20px 16px !important;
+  background: var(--sw-surface);
+  color: var(--sw-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.issue-cart-empty-cta {
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 6px;
+  border: 1px solid var(--sw-accent);
+  background: var(--sw-accent);
+  color: #FFFFFF;
+  font-family: 'Anuphan', 'IBM Plex Sans Thai', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: pan-x pan-y;
+}
+
+/* --- DELIGHT 3: Offline Outbox Reassurance --- */
+.queue-banner-inner {
+  border-radius: 8px !important;
+  border: 1px solid var(--sw-rule-strong) !important;
+  border-left: 4px solid var(--sw-accent) !important;
+  box-shadow: none !important;
+}
+.queue-banner-sub {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--sw-muted);
+  margin-top: 2px;
+}
+
+/* --- OVERDRIVE 1: View Transitions API --- */
+#aq-map-card-upper,
+#aq-map-card-lower {
+  view-transition-name: aq-floor-card;
+}
+#tank-issue-backdrop .tank-sheet {
+  view-transition-name: aq-tank-sheet;
+}
+::view-transition-old(aq-floor-card),
+::view-transition-new(aq-floor-card) {
+  animation-duration: 180ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+::view-transition-old(aq-floor-card) { animation-name: aq-vt-fade-out; }
+::view-transition-new(aq-floor-card) { animation-name: aq-vt-fade-in; }
+::view-transition-old(aq-tank-sheet),
+::view-transition-new(aq-tank-sheet) {
+  animation-duration: 210ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+::view-transition-old(aq-tank-sheet) { animation-name: aq-vt-sheet-out; }
+::view-transition-new(aq-tank-sheet) { animation-name: aq-vt-sheet-in; }
+@keyframes aq-vt-fade-out {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-4px); }
+}
+@keyframes aq-vt-fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes aq-vt-sheet-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes aq-vt-sheet-out {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(14px); }
+}
+
+/* --- OVERDRIVE 2: SVG Spatial Heatmap (30-Day Defect Frequency) --- */
+.aq-heatmap-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 10px;
+}
+.aq-heatmap-toggle {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1.5px solid var(--sw-rule-strong);
+  background: var(--sw-surface);
+  color: var(--sw-ink);
+  font-family: 'Anuphan', 'IBM Plex Sans Thai', sans-serif;
+  font-size: 0.86rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  touch-action: pan-x pan-y;
+  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+.aq-heatmap-toggle:hover {
+  border-color: var(--sw-accent);
+  color: var(--sw-accent);
+}
+.aq-heatmap-toggle[aria-pressed="true"],
+.aq-heatmap-toggle.is-active {
+  background: var(--sw-danger);
+  border-color: var(--sw-danger);
+  color: #FFFFFF;
+}
+.aq-heatmap-toggle:focus-visible {
+  outline: 2.5px solid var(--sw-accent);
+  outline-offset: 2px;
+}
+.aq-heatmap-legend {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: var(--sw-surface);
+  border: 1px solid var(--sw-rule-strong);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--sw-muted);
+}
+.hm-leg-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.hm-swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid rgba(11, 31, 58, 0.14);
+}
+.hm-s1 { background: rgba(245, 158, 11, 0.42); }
+.hm-s2 { background: rgba(234, 88, 12, 0.56); }
+.hm-s3 { background: rgba(212, 0, 38, 0.72); }
+.aq-heatmap-layer,
+.aq-heatmap-halo {
+  pointer-events: none;
+}
+
+/* --- OVERDRIVE 3: Web Speech API (th-TH) Dictation --- */
+.aq-note-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.aq-mic-btn {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  border: 1.5px solid var(--sw-rule-strong);
+  background: var(--sw-surface);
+  color: var(--sw-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: pan-x pan-y;
+  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+.aq-mic-btn[hidden] { display: none; }
+.aq-mic-btn:hover {
+  border-color: var(--sw-accent);
+  background: var(--sw-accent-tint);
+}
+.aq-mic-btn.is-listening,
+.aq-mic-btn[aria-pressed="true"] {
+  border-color: var(--sw-danger);
+  background: var(--sw-danger);
+  color: #FFFFFF;
+}
+.aq-mic-btn:focus-visible {
+  outline: 2.5px solid var(--sw-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.01ms !important;
+  }
+  .swiss-check-stamp,
+  .floor-tab-btn,
+  .issue-cart-btn,
+  .issue-cart-empty-cta,
+  .aq-heatmap-toggle,
+  .aq-mic-btn {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
 </style>
 
   <style id="waghor-micro-ux-css">
@@ -4133,8 +4589,8 @@ input:focus, select:focus, textarea:focus {
     })(window, document);
   </script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
-  <link rel="stylesheet" href="../shared/ui/waghor_senior_ui.css" />
-  <script defer src="../shared/ui/waghor_senior_ui.js"></script>
+  <link rel="stylesheet" href="../shared/ui/waghor_senior_ui.css?v=20261219" />
+  <script defer src="../shared/ui/waghor_senior_ui.js?v=20261219"></script>
   <link rel="stylesheet" href="../shared/ui/waghor_design_tokens.css?v=20261219">
 
 <style id="waghor-figma-design-upgrade">
@@ -4258,7 +4714,10 @@ button, .btn, .filter-btn, .zone-pill {
   <div class="queue-banner-inner">
     <span class="queue-banner-text">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
-      <span id="queue-text">รอซิงก์ขึ้น Google Sheet 0 รายการ</span>
+      <span>
+        <span id="queue-text">รอซิงก์ขึ้น Google Sheet 0 รายการ</span>
+        <span class="queue-banner-sub" id="queue-sub">ข้อมูลยังอยู่ครบในเครื่อง ไม่หาย • ซิงก์ให้อัตโนมัติเมื่อมีสัญญาณ</span>
+      </span>
     </span>
     <button type="button" class="btn btn-primary btn-sm" id="btn-sync-now" style="min-width:44px;min-height:44px">ซิงค์คิวค้าง (0)</button>
   </div>
@@ -4319,6 +4778,18 @@ button, .btn, .filter-btn, .zone-pill {
         </button>
       </div>
 
+      <div class="aq-heatmap-toolbar" aria-label="ตัวกรองแผนที่ความร้อน 30 วัน">
+        <button type="button" id="btn-toggle-heatmap" class="aq-heatmap-toggle" aria-pressed="false">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg>
+          <span>Heatmap 30 วัน</span>
+        </button>
+        <div id="aq-heatmap-legend" class="aq-heatmap-legend" hidden aria-label="คำอธิบายความถี่จุดเสีย">
+          <span class="hm-leg-item"><i class="hm-swatch hm-s1"></i>1–2 ครั้ง</span>
+          <span class="hm-leg-item"><i class="hm-swatch hm-s2"></i>3–4 ครั้ง</span>
+          <span class="hm-leg-item"><i class="hm-swatch hm-s3"></i>5+ ครั้ง</span>
+        </div>
+      </div>
+
       <div id="aq-map-card-upper" class="aq-map-card" data-no-ptr="true">
         <div class="aq-map-head">
           <div>
@@ -4333,6 +4804,7 @@ button, .btn, .filter-btn, .zone-pill {
         <div id="aqMapViewportUpper" class="aq-map-viewport" data-no-ptr="true">
           <svg id="aqSvgMapUpper" class="aq-map-svg" viewBox="0 0 1024 1015">
             <image href="./hero-banner-1.webp" x="0" y="0" width="1024" height="1015" preserveAspectRatio="xMidYMid meet" />
+            <g id="aqHeatmapUpper" class="aq-heatmap-layer" hidden></g>
             <g id="aqPinsUpper"></g>
           </svg>
         </div>
@@ -4361,6 +4833,7 @@ button, .btn, .filter-btn, .zone-pill {
         <div id="aqMapViewportLower" class="aq-map-viewport" data-no-ptr="true">
           <svg id="aqSvgMapLower" class="aq-map-svg" viewBox="0 0 1024 1103">
             <image href="./hero-banner-2.webp" x="0" y="0" width="1024" height="1103" preserveAspectRatio="xMidYMid meet" />
+            <g id="aqHeatmapLower" class="aq-heatmap-layer" hidden></g>
             <g id="aqPinsLower"></g>
           </svg>
         </div>
@@ -4428,7 +4901,12 @@ button, .btn, .filter-btn, .zone-pill {
         </button>
         <div id="main-asset-tags" style="display:contents"></div>
       </div>
-      <label class="field-label" for="notes">จุดที่พบปัญหาเพิ่มเติม (แตะชิปด่วนหรือพิมพ์ต่อ)</label>
+      <div class="aq-note-label-row">
+        <label class="field-label" for="notes" style="margin-bottom:0">จุดที่พบปัญหาเพิ่มเติม (แตะชิปด่วนหรือพิมพ์ต่อ)</label>
+        <button type="button" id="btn-mic-main-note" class="aq-mic-btn" data-mic-target="notes" aria-pressed="false" aria-label="พูดเพื่อพิมพ์หมายเหตุเพิ่มเติม (ภาษาไทย)" hidden>
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+        </button>
+      </div>
       <div class="chips" id="main-chips">
         <button type="button" class="chip" data-txt="Photoframe B13 กระพริบ"><span class="chip-check" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Photoframe B13 กระพริบ</button>
         <button type="button" class="chip" data-txt="ตู้ปลาวัว C4 คราบเกลือ"><span class="chip-check" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>ตู้ปลาวัว C4 คราบเกลือ</button>
@@ -4454,7 +4932,19 @@ button, .btn, .filter-btn, .zone-pill {
       </div>
     </div>
 
-    <div class="actions">
+  <div class="swiss-check-stamp" id="save-check-stamp" role="status" aria-live="polite" hidden>
+    <span class="swiss-check-stamp-mark" aria-hidden="true">✓</span>
+    <div class="swiss-check-stamp-body">
+      <div class="swiss-check-stamp-title" id="save-stamp-title">บันทึกสำเร็จ</div>
+      <div class="swiss-check-stamp-meta" id="save-stamp-meta">ปกติครบทุกจุด</div>
+    </div>
+    <div class="swiss-check-stamp-actions">
+      <button type="button" class="swiss-check-stamp-btn" id="btn-stamp-copy">คัดลอกรายงาน</button>
+      <button type="button" class="swiss-check-stamp-btn swiss-check-stamp-close" id="btn-stamp-close" aria-label="ปิดแถบยืนยัน">✕</button>
+    </div>
+  </div>
+
+  <div class="actions">
       <button type="button" class="btn btn-line" id="share-line">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
         <span>แชร์เข้า LINE ทันที</span>
@@ -4528,7 +5018,7 @@ button, .btn, .filter-btn, .zone-pill {
 
     <div class="sync-meta-bar" id="hist-sync-meta" hidden>
       <span id="hist-sync-meta-text">กำลังตรวจสอบสถานะ...</span>
-      <button type="button" class="btn btn-ghost btn-sm" id="hist-retry-btn" hidden style="min-height:28px;padding:3px 10px;font-size:0.75rem;">ลองซิงค์ใหม่</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="hist-retry-btn" hidden style="padding:6px 12px;font-size:0.8rem;">ลองซิงค์ใหม่</button>
     </div>
 
     <div id="hist-deeplink-bar" style="display:none;margin-bottom:12px;padding:10px 14px;border-radius:12px;background:#EFF6FF;border:1px solid #BFDBFE;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:#1E3A8A;">
@@ -4572,7 +5062,7 @@ button, .btn, .filter-btn, .zone-pill {
         <h2><span class="section-num">TOP</span> อันดับจุดเสียซ้ำซาก</h2>
         <div style="display:inline-flex;align-items:center;gap:8px;">
           <span class="section-meta" id="st-source-lbl">จากประวัติในเครื่อง</span>
-          <button type="button" class="btn btn-ghost btn-sm" id="stats-retry-btn" hidden style="min-height:28px;padding:3px 10px;font-size:0.75rem;">ลองซิงค์ใหม่</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="stats-retry-btn" hidden style="padding:6px 12px;font-size:0.8rem;">ลองซิงค์ใหม่</button>
         </div>
       </div>
       <div id="st-top-assets"></div>
@@ -4699,8 +5189,13 @@ button, .btn, .filter-btn, .zone-pill {
       <p style="font-size:0.8rem;color:var(--ink-secondary);margin:0 0 6px;">แตะอาการที่พบบ่อย (ใส่ในหมายเหตุอัตโนมัติ):</p>
       <div class="chips" id="tank-subchips"></div>
     </div>
-    <label class="field-label" for="tank-issue-note">หมายเหตุเพิ่มเติม (ถ้ามี)</label>
-    <textarea id="tank-issue-note" placeholder="เช่น คราบเกลือมุมขวา, ไฟส่องสว่างดับ 1 ดวง..." style="min-height:74px"></textarea>
+    <div class="aq-note-label-row">
+      <label class="field-label" for="tank-issue-note" style="margin-bottom:0">หมายเหตุเพิ่มเติม (ถ้ามี)</label>
+      <button type="button" id="btn-mic-tank-note" class="aq-mic-btn" data-mic-target="tank-issue-note" aria-pressed="false" aria-label="พูดเพื่อพิมพ์หมายเหตุตู้ (ภาษาไทย)" hidden>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+      </button>
+    </div>
+    <textarea id="tank-issue-note" placeholder="เช่น คราบเกลือมุมขวา, ไฟส่องสว่างดับ 1 ดวง..." style="min-height:74px;font-size:16px"></textarea>
     <div id="tank-action-strip" class="sheet-action-strip" hidden>
       <div id="tank-aquacare-badge" class="route-badge-aquacare" hidden>
         <span>จะส่งเป็นงานเร่งด่วนเข้า AquaCare ของเจ้าของตู้</span>
@@ -5453,9 +5948,15 @@ function updateSyncUI() {
 
   const banner = $("#queue-banner");
   const syncNowBtn = $("#btn-sync-now");
+  const queueSub = $("#queue-sub");
   if (hasCloud && pending.length > 0) {
     banner.hidden = false;
     $("#queue-text").textContent = `รอซิงก์ขึ้น Google Sheet ${pending.length} รายการ`;
+    if (queueSub) {
+      queueSub.textContent = (typeof navigator !== "undefined" && navigator.onLine === false)
+        ? "ข้อมูลยังอยู่ครบในเครื่อง ไม่หาย • รอสัญญาณเน็ตเพื่อซิงก์อัตโนมัติ"
+        : "ข้อมูลยังอยู่ครบในเครื่อง ไม่หาย • แตะซิงค์คิวค้างเพื่อส่งทันที";
+    }
     if (syncNowBtn) {
       syncNowBtn.textContent = `ซิงค์คิวค้าง (${pending.length})`;
       syncNowBtn.disabled = isFlushingOutbox;
@@ -5718,6 +6219,7 @@ function closeAquaServicePromptModal_() {
   if (modal) closeModalTrap_(modal);
 }
 
+function safeHttpUrl_(u) { const s = String(u || "").trim(); return /^https?:\/\/|^\//i.test(s) ? s : "#"; }
 function showAquaServiceSyncBanner_(links) {
   const banner = document.getElementById("aquaservice-sync-banner");
   const box = document.getElementById("aquaservice-banner-links");
@@ -5732,7 +6234,7 @@ function showAquaServiceSyncBanner_(links) {
   }
   if (banner && box) {
     box.innerHTML = links.map(item => `
-      <a class="btn btn-primary btn-sm" href="${esc(item.url)}" target="_blank" rel="noopener">
+      <a class="btn btn-primary btn-sm" href="${esc(safeHttpUrl_(item.url))}" target="_blank" rel="noopener">
         ไปเปิดใบแจ้งซ่อมเลย (${esc(item.assetName)})
       </a>
     `).join("");
@@ -5745,7 +6247,7 @@ function showAquaServiceSyncBanner_(links) {
           <div class="as-prompt-item-title">${esc(item.assetName || "จุดแจ้งซ่อม")}</div>
           ${item.desc ? `<div class="as-prompt-item-desc">${esc(item.desc)}</div>` : ""}
         </div>
-        <a class="btn btn-primary btn-sm" href="${esc(item.url)}" target="_blank" rel="noopener" style="min-height:44px;display:inline-flex;align-items:center;flex-shrink:0">
+        <a class="btn btn-primary btn-sm" href="${esc(safeHttpUrl_(item.url))}" target="_blank" rel="noopener" style="min-height:44px;display:inline-flex;align-items:center;flex-shrink:0">
           แจ้งซ่อมเลย
         </a>
       </div>
@@ -6106,6 +6608,7 @@ function mergeCloudHistory_(historyList) {
   updateSyncUI();
   if (!$("#hist").hidden) renderHist();
   if (!$("#stats").hidden && statsSource === "local") refreshStatsView(true);
+  if (typeof renderHeatmapOverlay === "function") renderHeatmapOverlay();
   return merged;
 }
 
@@ -6498,6 +7001,12 @@ $("#groups").addEventListener("click", e => {
   if (st.items[k].bad === nextBad) return;
   st.items[k].bad = nextBad;
   render();
+  const toggledBtn = document.querySelector(`.item[data-k="${k}"] button[data-a="${nextBad ? "bad" : "ok"}"]`);
+  if (toggledBtn) {
+    toggledBtn.classList.remove("wmi-pop");
+    void toggledBtn.offsetWidth;
+    toggledBtn.classList.add("wmi-pop");
+  }
   draft();
   if (nextBad) {
     const t = document.querySelector(`textarea[data-t="${k}"]`);
@@ -6621,8 +7130,46 @@ $("#copy").addEventListener("click", async (e) => {
   toast(ok ? "คัดลอกรายงานแล้ว นำไปวางใน LINE ได้เลย" : "คัดลอกไม่สำเร็จ ลองคัดลอกจากหน้าประวัติ");
 });
 
+let _lastSavedRec = null;
+function showSaveCheckStamp_(rec) {
+  const el = document.getElementById("save-check-stamp");
+  const titleEl = document.getElementById("save-stamp-title");
+  const metaEl = document.getElementById("save-stamp-meta");
+  if (!el || !titleEl || !metaEl || !rec) return;
+  _lastSavedRec = rec;
+  const route = collectRoutePayloads_(rec.st);
+  const asCount = route.aquaServiceItems.length;
+  const acCount = route.aquaCareTasks.length;
+  const hasListBad = ALL.some(k => rec.st && rec.st.items && rec.st.items[k] && rec.st.items[k].bad);
+  const hasIssues = asCount > 0 || acCount > 0 || hasListBad || Object.keys((rec.st && rec.st.mapIssues) || {}).length > 0;
+  titleEl.textContent = isValidAppsScriptUrl(cloudCfg.url)
+    ? "บันทึกสำเร็จ (กำลังซิงก์ขึ้น Google Sheet)"
+    : "บันทึกสำเร็จในเครื่อง";
+  metaEl.textContent = (asCount > 0 || acCount > 0)
+    ? `ส่งต่อ AquaService ${asCount} รายการ • AquaCare ${acCount} รายการ`
+    : (hasIssues ? "บันทึกจุดที่พบปัญหาเรียบร้อย" : "ปกติครบทุกจุด");
+  el.hidden = false;
+  el.classList.remove("wmi-pop");
+  void el.offsetWidth;
+  el.classList.add("wmi-pop");
+}
+
+document.getElementById("btn-stamp-close")?.addEventListener("click", () => {
+  const el = document.getElementById("save-check-stamp");
+  if (el) el.hidden = true;
+});
+document.getElementById("btn-stamp-copy")?.addEventListener("click", async (e) => {
+  const rec = _lastSavedRec || persist();
+  if (!rec) return;
+  const ok = await copyText(report(rec), e.currentTarget);
+  toast(ok ? "คัดลอกรายงานแล้ว นำไปวางใน LINE ได้เลย" : "คัดลอกไม่สำเร็จ ลองคัดลอกจากหน้าประวัติ");
+});
+
 $("#save").addEventListener("click", () => {
-  if (persist()) toast(isValidAppsScriptUrl(cloudCfg.url) ? "บันทึกแล้ว กำลังซิงก์ขึ้น Google Sheet" : "บันทึกผลการตรวจวันนี้เรียบร้อย");
+  const rec = persist();
+  if (!rec) return;
+  showSaveCheckStamp_(rec);
+  toast(isValidAppsScriptUrl(cloudCfg.url) ? "บันทึกแล้ว กำลังซิงก์ขึ้น Google Sheet" : "บันทึกผลการตรวจวันนี้เรียบร้อย");
 });
 
 $("#btn-sync-now").addEventListener("click", () => syncPendingToCloud(false));
@@ -6958,7 +7505,7 @@ function renderStats(data, label) {
       <div class="stat-row">
         <div class="stat-row-top">
           <span class="stat-name"><span class="stat-code">${esc(row.code)}</span>${esc(info.name)}</span>
-          <span class="stat-cnt">${row.count} ครั้ง</span>
+          <span class="stat-cnt">${Number(row.count) || 0} ครั้ง</span>
         </div>
         <div class="stat-track">
           <div class="stat-fill" style="width:${pct}%;animation-delay:${idx * 50}ms"></div>
@@ -7065,15 +7612,28 @@ if ($("#btn-refresh-hist")) {
   });
 }
 
-/* Tab Switching */
+/* Tab Switching (Lazy Init + 60s Freshness Guard) */
+let histTabRenderedOnce_ = false;
+let statsTabRenderedOnce_ = false;
 document.querySelectorAll(".nav-tab").forEach(b => {
   b.addEventListener("click", () => {
     document.querySelectorAll(".nav-tab").forEach(x => { const isCur = x === b; x.classList.toggle("active", isCur); if (isCur) x.setAttribute("aria-current", "page"); else x.removeAttribute("aria-current"); });
     $("#check").hidden = b.dataset.v !== "check";
     $("#hist").hidden = b.dataset.v !== "hist";
     $("#stats").hidden = b.dataset.v !== "stats";
-    if (b.dataset.v === "hist") { renderHist(); pullCloudHistory(true); }
-    if (b.dataset.v === "stats") refreshStatsView(true);
+    if (b.dataset.v === "hist") {
+      if (!histTabRenderedOnce_ || !syncMeta.historyAt || Date.now() - syncMeta.historyAt > 60000) {
+        renderHist();
+        pullCloudHistory(true);
+        histTabRenderedOnce_ = true;
+      }
+    }
+    if (b.dataset.v === "stats") {
+      if (!statsTabRenderedOnce_ || (statsSource === "cloud" && (!syncMeta.statsAt || Date.now() - syncMeta.statsAt > 60000))) {
+        refreshStatsView(true);
+        statsTabRenderedOnce_ = true;
+      }
+    }
     window.scrollTo({ top: 0, behavior: "auto" });
   });
 });
@@ -7445,8 +8005,15 @@ function renderMapPins() {
 
   const bu = document.getElementById("badge-floor-upper");
   const bl = document.getElementById("badge-floor-lower");
+  const btnU = document.getElementById("btn-floor-upper");
+  const btnL = document.getElementById("btn-floor-lower");
   if (bu) { bu.textContent = upperIssues ? String(upperIssues) : ""; bu.setAttribute("data-count", String(upperIssues)); }
   if (bl) { bl.textContent = lowerIssues ? String(lowerIssues) : ""; bl.setAttribute("data-count", String(lowerIssues)); }
+  if (btnU) btnU.classList.toggle("has-issues", upperIssues > 0);
+  if (btnL) btnL.classList.toggle("has-issues", lowerIssues > 0);
+  if (typeof mapHeatmapVisible !== "undefined" && mapHeatmapVisible && typeof renderHeatmapOverlay === "function") {
+    renderHeatmapOverlay();
+  }
 }
 
 function renderIssueCart() {
@@ -7469,7 +8036,23 @@ function renderIssueCart() {
   }
 
   if (total === 0) {
-    listEl.innerHTML = '<div class="issue-cart-empty">ยังไม่มีจุดแจ้งปัญหา (ตู้ปกติไม่ต้องกด กดบันทึกได้เลยหากทุกจุดเรียบร้อย)</div>';
+    listEl.innerHTML = `
+      <div class="issue-cart-empty">
+        <div>เยี่ยมมาก! ยังไม่พบจุดเสีย — ตู้ปกติไม่ต้องกด บันทึกได้เลย</div>
+        <button type="button" class="issue-cart-empty-cta" id="btn-start-floor1">เริ่มตรวจแผนที่ชั้นบน</button>
+      </div>`;
+    const startBtn = document.getElementById("btn-start-floor1");
+    if (startBtn) {
+      startBtn.addEventListener("click", () => {
+        const floorBtn = document.getElementById("btn-floor-upper");
+        if (floorBtn) floorBtn.click();
+        const card = document.getElementById("aq-map-card-upper");
+        if (card) {
+          const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          card.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+        }
+      });
+    }
     return;
   }
 
@@ -7479,8 +8062,10 @@ function renderIssueCart() {
     const entry = st.mapIssues[tid];
     if (!t || !entry) return;
     const mortList = Array.isArray(entry.mortality) ? entry.mortality : [];
+    const cats = Array.isArray(entry.cats) ? entry.cats : [];
+    const isMort = mortList.length > 0 || cats.includes("mortality");
     const totalDeadQty = mortList.reduce((sum, m) => sum + (parseInt(m.qty, 10) || 1), 0);
-    const catTags = (Array.isArray(entry.cats) ? entry.cats : []).map(cid => {
+    const catTags = cats.map(cid => {
       if (cid === "mortality") {
         return `<span class="issue-cart-tag is-mortality">พบปลาตาย ${totalDeadQty || 1} ตัว</span>`;
       }
@@ -7488,15 +8073,15 @@ function renderIssueCart() {
       return c ? `<span class="issue-cart-tag">${esc(c.label)}</span>` : "";
     }).join("");
     const mortDetailHtml = mortList.length
-      ? `<div class="issue-cart-note" style="color:#B90020;font-weight:600">ปลาตาย: ${mortList.map(m => `${esc(m.speciesName)} ${m.qty || 1} ตัว${m.note ? " (" + esc(m.note) + ")" : ""}`).join(" • ")}</div>`
+      ? `<div class="issue-cart-note" style="color:var(--sw-danger);font-weight:700">ปลาตาย: ${mortList.map(m => `${esc(m.speciesName)} ${parseInt(m.qty, 10) || 1} ตัว${m.note ? " (" + esc(m.note) + ")" : ""}`).join(" • ")}</div>`
       : "";
     const routeBadges = [];
-    if (isTankCleaningIssue_(entry.cats, entry.note)) routeBadges.push('<span class="issue-cart-tag" style="background:rgba(0,47,167,0.08);color:#002FA7">ส่งเข้า AquaCare</span>');
-    if (entry.sendToAquaService) routeBadges.push('<span class="issue-cart-tag" style="background:rgba(0,47,167,0.08);color:#002FA7">ส่งต่อ AquaService</span>');
+    if (isTankCleaningIssue_(cats, entry.note)) routeBadges.push('<span class="issue-cart-tag" style="background:var(--sw-accent-tint);color:var(--sw-accent)">ส่งเข้า AquaCare</span>');
+    if (entry.sendToAquaService) routeBadges.push('<span class="issue-cart-tag" style="background:var(--sw-accent-tint);color:var(--sw-accent)">ส่งต่อ AquaService</span>');
     html += `
-      <div class="issue-cart-item">
+      <div class="issue-cart-item${isMort ? " is-mortality" : ""}">
         <div class="issue-cart-main">
-          <div class="issue-cart-title">${esc(t.code)} — ${esc(t.name)}</div>
+          <div class="issue-cart-title"><span class="issue-cart-code-badge">${esc(t.code)}</span><span>${esc(t.name)}</span></div>
           <div class="issue-cart-tags">${catTags}${routeBadges.join("")}</div>
           ${mortDetailHtml}
           ${entry.note ? `<div class="issue-cart-note">หมายเหตุ: ${esc(entry.note)}</div>` : ""}
@@ -7509,11 +8094,11 @@ function renderIssueCart() {
   });
 
   ntList.forEach(item => {
-    const asBadge = item.sendToAquaService ? '<span class="issue-cart-tag" style="background:rgba(0,47,167,0.08);color:#002FA7">ส่งต่อ AquaService</span>' : "";
+    const asBadge = item.sendToAquaService ? '<span class="issue-cart-tag" style="background:var(--sw-accent-tint);color:var(--sw-accent)">ส่งต่อ AquaService</span>' : "";
     html += `
       <div class="issue-cart-item">
         <div class="issue-cart-main">
-          <div class="issue-cart-title">${esc(item.label)}</div>
+          <div class="issue-cart-title"><span class="issue-cart-code-badge">จุด</span><span>${esc(item.label)}</span></div>
           <div class="issue-cart-tags"><span class="issue-cart-tag">จุดที่ไม่ใช่ตู้ปลา</span>${item.assetCode ? `<span class="issue-cart-tag">${esc(item.assetCode)}</span>` : ""}${asBadge}</div>
         </div>
         <div class="issue-cart-btns">
@@ -7523,6 +8108,272 @@ function renderIssueCart() {
   });
 
   listEl.innerHTML = html;
+}
+
+
+/* ===== OVERDRIVE 1: View Transitions API Helper ===== */
+function runViewTransition_(fn) {
+  if (typeof fn !== "function") return null;
+  const reducedMotion = typeof window.matchMedia === "function"
+    && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (typeof document.startViewTransition === "function" && !reducedMotion) {
+    try {
+      return document.startViewTransition(() => { fn(); });
+    } catch (_err) {
+      fn();
+      return null;
+    }
+  }
+  fn();
+  return null;
+}
+
+/* ===== OVERDRIVE 2: SVG Spatial Heatmap (30-Day Defect Frequency) ===== */
+let mapHeatmapVisible = false;
+
+function buildTankCodeLookup_() {
+  const lookup = new Map();
+  MAP_TANKS.forEach(t => {
+    [t.id, t.assetCode, t.code].forEach(k => {
+      const norm = String(k || "").trim().toUpperCase();
+      if (norm) lookup.set(norm, t.id);
+    });
+  });
+  return lookup;
+}
+
+function compute30DayTankDefectCounts_() {
+  const lookup = buildTankCodeLookup_();
+  const counts = {};
+  const hist = getRecentHistory();
+
+  hist.forEach(r => {
+    if (!r || !isRecordBad(r)) return;
+    const hitTankIds = new Set();
+
+    if (r.st) {
+      collectAllAssetCodes(r.st).forEach(code => {
+        const tid = lookup.get(String(code || "").trim().toUpperCase());
+        if (tid) hitTankIds.add(tid);
+      });
+      if (r.st.mapIssues && typeof r.st.mapIssues === "object") {
+        Object.keys(r.st.mapIssues).forEach(tid => {
+          const entry = r.st.mapIssues[tid];
+          if (!entry) return;
+          const hasCats = Array.isArray(entry.cats) && entry.cats.length > 0;
+          const hasMort = Array.isArray(entry.mortality) && entry.mortality.length > 0;
+          if (hasCats || hasMort) {
+            const resolved = lookup.get(String(tid).trim().toUpperCase());
+            if (resolved) hitTankIds.add(resolved);
+          }
+        });
+      }
+    }
+
+    if (r.cloud && r.cloud.assetCodes) {
+      String(r.cloud.assetCodes).split(",").forEach(raw => {
+        const tid = lookup.get(raw.trim().toUpperCase());
+        if (tid) hitTankIds.add(tid);
+      });
+    }
+
+    hitTankIds.forEach(tid => {
+      counts[tid] = (counts[tid] || 0) + 1;
+    });
+  });
+
+  return counts;
+}
+
+function renderHeatmapOverlay() {
+  const upperLayer = document.getElementById("aqHeatmapUpper");
+  const lowerLayer = document.getElementById("aqHeatmapLower");
+  const legendEl = document.getElementById("aq-heatmap-legend");
+  const btn = document.getElementById("btn-toggle-heatmap");
+  if (!upperLayer || !lowerLayer) return;
+
+  if (btn) {
+    btn.classList.toggle("is-active", mapHeatmapVisible);
+    btn.setAttribute("aria-pressed", String(mapHeatmapVisible));
+  }
+  if (legendEl) legendEl.hidden = !mapHeatmapVisible;
+
+  upperLayer.hidden = !mapHeatmapVisible;
+  lowerLayer.hidden = !mapHeatmapVisible;
+  upperLayer.innerHTML = "";
+  lowerLayer.innerHTML = "";
+  if (!mapHeatmapVisible) return;
+
+  const counts = compute30DayTankDefectCounts_();
+  const SVG_NS = "http://www.w3.org/2000/svg";
+
+  const makeCircleNode = (t, count) => {
+    let radius = 40;
+    let fill = "#F59E0B";
+    let outerOpacity = 0.24;
+    let innerOpacity = 0.40;
+    if (count >= 5) {
+      radius = 64;
+      fill = "#D40026";
+      outerOpacity = 0.34;
+      innerOpacity = 0.56;
+    } else if (count >= 3) {
+      radius = 52;
+      fill = "#EA580C";
+      outerOpacity = 0.28;
+      innerOpacity = 0.48;
+    }
+
+    const g = document.createElementNS(SVG_NS, "g");
+    g.setAttribute("class", "aq-heatmap-halo");
+    g.setAttribute("role", "img");
+    g.setAttribute("aria-label", `${t.code} พบปัญหา ${count} ครั้งใน 30 วันล่าสุด`);
+
+    const title = document.createElementNS(SVG_NS, "title");
+    title.textContent = `${t.code}: พบปัญหา ${count} ครั้ง (30 วันล่าสุด)`;
+    g.appendChild(title);
+
+    const outer = document.createElementNS(SVG_NS, "circle");
+    outer.setAttribute("cx", String(t.x));
+    outer.setAttribute("cy", String(t.y));
+    outer.setAttribute("r", String(radius));
+    outer.setAttribute("fill", fill);
+    outer.setAttribute("fill-opacity", String(outerOpacity));
+    g.appendChild(outer);
+
+    const core = document.createElementNS(SVG_NS, "circle");
+    core.setAttribute("cx", String(t.x));
+    core.setAttribute("cy", String(t.y));
+    core.setAttribute("r", String(Math.round(radius * 0.58)));
+    core.setAttribute("fill", fill);
+    core.setAttribute("fill-opacity", String(innerOpacity));
+    g.appendChild(core);
+
+    return g;
+  };
+
+  MAP_TANKS.forEach(t => {
+    const count = counts[t.id] || 0;
+    if (count <= 0) return;
+    if (t.floor === "upper" || t.floor === "both") {
+      upperLayer.appendChild(makeCircleNode(t, count));
+    }
+    if (t.floor === "lower" || t.floor === "both") {
+      lowerLayer.appendChild(makeCircleNode(t, count));
+    }
+  });
+}
+
+/* ===== OVERDRIVE 3: Web Speech API (th-TH) Rapid Defect Dictation ===== */
+function initVoiceDictation_() {
+  const SpeechCtor = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechCtor) return;
+
+  const btns = [
+    document.getElementById("btn-mic-tank-note"),
+    document.getElementById("btn-mic-main-note")
+  ].filter(Boolean);
+  if (!btns.length) return;
+
+  let activeRec = null;
+  let activeBtn = null;
+
+  const setBtnState = (btn, listening) => {
+    if (!btn) return;
+    btn.classList.toggle("is-listening", listening);
+    btn.setAttribute("aria-pressed", String(listening));
+  };
+
+  const stopActive = () => {
+    if (activeRec) {
+      try { activeRec.stop(); } catch (_err) {}
+    }
+    setBtnState(activeBtn, false);
+    activeRec = null;
+    activeBtn = null;
+  };
+
+  btns.forEach(btn => {
+    btn.hidden = false;
+    btn.addEventListener("click", () => {
+      const targetId = btn.dataset.micTarget;
+      const textarea = targetId ? document.getElementById(targetId) : null;
+      if (!textarea) return;
+
+      if (activeBtn === btn && activeRec) {
+        stopActive();
+        toast("หยุดฟังเสียงแล้ว");
+        return;
+      }
+      if (activeRec) stopActive();
+
+      let rec;
+      try {
+        rec = new SpeechCtor();
+      } catch (err) {
+        console.error("[AquaCheck] SpeechRecognition init error:", err);
+        toast("ไม่สามารถเปิดระบบรับเสียงได้");
+        return;
+      }
+
+      rec.lang = "th-TH";
+      rec.continuous = false;
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+
+      activeRec = rec;
+      activeBtn = btn;
+      setBtnState(btn, true);
+      toast("กำลังฟังเสียงภาษาไทย... พูดอาการได้เลย");
+
+      rec.onresult = evt => {
+        const transcript = (
+          evt && evt.results && evt.results[0] && evt.results[0][0]
+            ? String(evt.results[0][0].transcript || "")
+            : ""
+        ).trim();
+        if (!transcript) {
+          toast("ไม่ได้ยินข้อความชัดเจน กรุณาลองอีกครั้ง");
+          return;
+        }
+        const cur = textarea.value.trim();
+        textarea.value = cur ? `${cur}, ${transcript}` : transcript;
+        textarea.dispatchEvent(new Event("input", { bubbles: true }));
+        textarea.focus({ preventScroll: true });
+        toast(`เพิ่มข้อความ: "${transcript}"`);
+      };
+
+      rec.onerror = evt => {
+        const code = evt && evt.error ? String(evt.error) : "unknown";
+        console.warn("[AquaCheck] SpeechRecognition error:", code);
+        if (code === "not-allowed" || code === "service-not-allowed") {
+          toast("ไม่ได้รับอนุญาตให้ใช้ไมโครโฟน กรุณาเปิดสิทธิ์ในเบราว์เซอร์");
+        } else if (code === "no-speech") {
+          toast("ไม่ได้ยินเสียงพูด กรุณาลองแตะไมค์อีกครั้ง");
+        } else if (code === "network") {
+          toast("เครือข่ายขัดข้อง ไม่สามารถแปลงเสียงเป็นข้อความได้");
+        } else if (code !== "aborted") {
+          toast(`เกิดข้อผิดพลาดจากไมโครโฟน (${code})`);
+        }
+      };
+
+      rec.onend = () => {
+        if (activeRec === rec) {
+          setBtnState(activeBtn, false);
+          activeRec = null;
+          activeBtn = null;
+        }
+      };
+
+      try {
+        rec.start();
+      } catch (err) {
+        console.error("[AquaCheck] SpeechRecognition start error:", err);
+        stopActive();
+        toast("ไม่สามารถเริ่มบันทึกเสียงได้ กรุณาลองใหม่อีกครั้ง");
+      }
+    });
+  });
 }
 
 function openTankIssueSheet(tankId) {
@@ -7551,18 +8402,22 @@ function openTankIssueSheet(tankId) {
   renderTankSubchips();
   renderTankActionStrip_();
   const tankBd = document.getElementById("tank-issue-backdrop");
-  openModalTrap_(tankBd, closeTankIssueSheet, document.getElementById("btn-close-tank-sheet"));
-  tankBd.classList.add("is-open");
+  runViewTransition_(() => {
+    tankBd.classList.add("is-open");
+    openModalTrap_(tankBd, closeTankIssueSheet, document.getElementById("btn-close-tank-sheet"));
+  });
 }
 
 function closeTankIssueSheet() {
   const tankBd = document.getElementById("tank-issue-backdrop");
-  if (tankBd) {
-    tankBd.classList.remove("is-open");
-    closeModalTrap_(tankBd);
-  }
-  activeTankId = null;
-  modalMortalityItems = [];
+  runViewTransition_(() => {
+    if (tankBd) {
+      tankBd.classList.remove("is-open");
+      closeModalTrap_(tankBd);
+    }
+    activeTankId = null;
+    modalMortalityItems = [];
+  });
 }
 
 function renderTankCatGrid() {
@@ -7577,7 +8432,7 @@ function renderTankCatGrid() {
         : "แตะระบุปลา";
       return `<button type="button" class="cat-pill is-mortality${active ? " is-selected" : ""}" data-cat-id="mortality" aria-pressed="${active}"><span>${active ? "✓ " : "🐟 "}พบปลาตาย</span><span class="cat-pill-badge">${esc(badgeTxt)}</span></button>`;
     }
-    return `<button type="button" class="cat-pill${active ? " is-selected" : ""}" data-cat-id="${c.id}" aria-pressed="${active}">${active ? "✓ " : ""}${esc(c.label)}</button>`;
+    return `<button type="button" class="cat-pill${active ? " is-selected" : ""}" data-cat-id="${esc(c.id)}" aria-pressed="${active}">${active ? "✓ " : ""}${esc(c.label)}</button>`;
   }).join("");
 }
 
@@ -7594,7 +8449,7 @@ function renderTankMortalitySummary() {
   listEl.innerHTML = modalMortalityItems.map((m, idx) => `
     <div class="mort-summary-row">
       <div class="mort-summary-row-info">
-        <div class="mort-summary-row-name">${esc(m.speciesName)} — ${m.qty || 1} ตัว</div>
+        <div class="mort-summary-row-name">${esc(m.speciesName)} — ${parseInt(m.qty, 10) || 1} ตัว</div>
         ${m.note ? `<div class="mort-summary-row-note">${esc(m.note)}</div>` : ""}
       </div>
       <button type="button" class="mort-row-del" data-del-tank-mort="${idx}" aria-label="ลบรายการนี้">✕</button>
@@ -7697,7 +8552,7 @@ function renderMortalitySpeciesChips_() {
 
   let html = filtered.map(sp => {
     const sel = mortSelectedSpeciesId === sp.species_id;
-    return `<button type="button" class="mort-sp-chip${sel ? " is-selected" : ""}" data-mort-sp-id="${esc(sp.species_id)}" data-mort-sp-name="${esc(sp.species_name_th)}" aria-pressed="${sel}"><span>${esc(sp.species_name_th)}</span><span class="mort-sp-qty">(${sp.qty_remaining})</span></button>`;
+    return `<button type="button" class="mort-sp-chip${sel ? " is-selected" : ""}" data-mort-sp-id="${esc(sp.species_id)}" data-mort-sp-name="${esc(sp.species_name_th)}" aria-pressed="${sel}"><span>${esc(sp.species_name_th)}</span><span class="mort-sp-qty">(${esc(sp.qty_remaining)})</span></button>`;
   }).join("");
 
   const isUnknownSel = mortSelectedSpeciesId === "";
@@ -7719,7 +8574,7 @@ function renderMortalityDraftList_() {
   listEl.innerHTML = mortModalDraft.map((m, idx) => `
     <div class="mort-summary-row">
       <div class="mort-summary-row-info">
-        <div class="mort-summary-row-name">${esc(m.speciesName)} — ${m.qty || 1} ตัว</div>
+        <div class="mort-summary-row-name">${esc(m.speciesName)} — ${parseInt(m.qty, 10) || 1} ตัว</div>
         ${m.note ? `<div class="mort-summary-row-note">${esc(m.note)}</div>` : ""}
       </div>
       <button type="button" class="mort-row-del" data-del-mort-draft="${idx}" aria-label="ลบรายการนี้">✕</button>
@@ -7928,19 +8783,32 @@ function initMapModeEvents() {
     });
   });
 
-  // Floor switch
+  // Floor switch (with View Transitions API)
   document.querySelectorAll("[data-floor]").forEach(btn => {
     btn.addEventListener("click", () => {
-      currentFloor = btn.dataset.floor;
-      document.querySelectorAll("[data-floor]").forEach(b => {
-        const act = b.dataset.floor === currentFloor;
-        b.classList.toggle("is-active", act);
-        b.setAttribute("aria-selected", String(act));
+      const nextFloor = btn.dataset.floor;
+      if (nextFloor === currentFloor) return;
+      runViewTransition_(() => {
+        currentFloor = nextFloor;
+        document.querySelectorAll("[data-floor]").forEach(b => {
+          const act = b.dataset.floor === currentFloor;
+          b.classList.toggle("is-active", act);
+          b.setAttribute("aria-selected", String(act));
+        });
+        document.getElementById("aq-map-card-upper").hidden = currentFloor !== "upper";
+        document.getElementById("aq-map-card-lower").hidden = currentFloor !== "lower";
       });
-      document.getElementById("aq-map-card-upper").hidden = currentFloor !== "upper";
-      document.getElementById("aq-map-card-lower").hidden = currentFloor !== "lower";
     });
   });
+
+  // 30-day defect heatmap toggle
+  const hmBtn = document.getElementById("btn-toggle-heatmap");
+  if (hmBtn) {
+    hmBtn.addEventListener("click", () => {
+      mapHeatmapVisible = !mapHeatmapVisible;
+      renderHeatmapOverlay();
+    });
+  }
 
   // Zoom controls
   document.querySelectorAll("[data-aq-zoom]").forEach(btn => {
@@ -8277,6 +9145,7 @@ function initMapModeEvents() {
 }
 
 initMapModeEvents();
+initVoiceDictation_();
 
 function applySsoUser_(user) {
   currentSsoUser = user || null;

@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'waghor-aquaseeker-';
-const CACHE_NAME = 'waghor-aquaseeker-v1.4.3';
+const CACHE_NAME = 'waghor-aquaseeker-v1.4.4';
 
 const ASSETS_TO_CACHE = [
   './manifest.json',
@@ -14,10 +14,14 @@ const ASSETS_TO_CACHE = [
   './assets/target-turtle.jpg?v=3',
   './assets/target-yellow-wrasse.jpg?v=2',
   './assets/sfx-cert.mp3?v=1',
+  './assets/sfx-boot-grant.mp3?v=1',
+  '../shared/auth/waghor_auth.css?v=20261219',
+  '../shared/auth/waghor_auth.js?v=20261219',
+  '../shared/ui/waghor_design_tokens.css?v=20261219',
   './model/model.json',
   './model/metadata.json',
   './model/weights.bin',
-  'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=VT323&display=swap'
+  'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap'
 ];
 
 const ALLOWED_CDN_ORIGINS = new Set([

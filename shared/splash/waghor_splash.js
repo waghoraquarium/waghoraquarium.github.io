@@ -1,15 +1,18 @@
 (function (global) {
   'use strict';
 
+  var EMBLEM_URL = '/WaghorHub/icons/splash-dolphin-emblem.webp';
+
   var DEFAULTS = {
     appName: 'Waghor Aquarium',
-    imageUrl: '/WaghorHub/icons/splash-waghor.webp',
+    imageUrl: EMBLEM_URL,
     bootText: 'กำลังเปิดระบบ...',
-    minDisplayMs: 450,
+    minDisplayMs: 750,
+    fillDurationMs: 3000,
     slowHintMs: 4500,
     timeoutMs: 8000,
     fadeMs: 460,
-    bootFallbackAfterDomMs: 2600,
+    bootFallbackAfterDomMs: 2800,
     bootHardCapMs: 5500,
     slowText: 'กำลังเชื่อมต่อฐานข้อมูล กรุณารอสักครู่...',
     offlineSplashText: 'เชื่อมต่อไม่ได้ กำลังเข้าสู่โหมดออฟไลน์...',
@@ -17,6 +20,7 @@
   };
 
   var BOOT_CLASS = 'wg-splash-booting';
+  var SVG_NS = 'http://www.w3.org/2000/svg';
 
   var state = {
     active: false,
@@ -24,8 +28,12 @@
     bootActive: false,
     bootStartedAt: 0,
     startedAt: 0,
+    pct: 0,
+    animRaf: null,
+    finishRaf: null,
     overlayEl: null,
     imgEl: null,
+    pctEl: null,
     dotEl: null,
     textEl: null,
     slowTimer: null,
@@ -39,9 +47,28 @@
     opts: null
   };
 
+  function resolveEmblemUrl(url) {
+    if (!url) return EMBLEM_URL;
+    if (/splash-waghor\.(webp|png)(\?.*)?$/i.test(String(url))) {
+      return EMBLEM_URL;
+    }
+    return url;
+  }
+
   function clearBootClass() {
     if (document.documentElement) {
       document.documentElement.classList.remove(BOOT_CLASS);
+    }
+  }
+
+  function stopProgressLoop() {
+    if (state.animRaf) {
+      cancelAnimationFrame(state.animRaf);
+      state.animRaf = null;
+    }
+    if (state.finishRaf) {
+      cancelAnimationFrame(state.finishRaf);
+      state.finishRaf = null;
     }
   }
 
@@ -63,6 +90,64 @@
       state.authObserver.disconnect();
       state.authObserver = null;
     }
+  }
+
+  function applyProgress(pct) {
+    var clamped = Math.max(0, Math.min(100, pct));
+    state.pct = clamped;
+    if (state.overlayEl) {
+      state.overlayEl.style.setProperty('--wg-pct', clamped.toFixed(2));
+    }
+    if (state.pctEl) {
+      state.pctEl.textContent = Math.round(clamped) + '%';
+    }
+  }
+
+  function startRisingLoop() {
+    if (state.animRaf) return;
+    var originTime = state.bootStartedAt || state.startedAt || Date.now();
+    var targetDuration = (state.opts && state.opts.fillDurationMs) || DEFAULTS.fillDurationMs;
+
+    var tick = function () {
+      if (!state.overlayEl || state.settled) {
+        state.animRaf = null;
+        return;
+      }
+      var elapsed = Math.max(0, Date.now() - originTime);
+      var t = Math.min(1, elapsed / targetDuration);
+      // Smoothly rise to 92% while waiting for sync so completion feels responsive
+      var eased = (1 - Math.pow(1 - t, 2.4)) * 92;
+      if (eased > state.pct) {
+        applyProgress(eased);
+      }
+      if (t < 1) {
+        state.animRaf = requestAnimationFrame(tick);
+      } else {
+        state.animRaf = null;
+      }
+    };
+    state.animRaf = requestAnimationFrame(tick);
+  }
+
+  function finishProgressAndDismiss(onComplete) {
+    stopProgressLoop();
+    var fromPct = state.pct;
+    var finishDuration = Math.max(220, Math.min(480, Math.round((100 - fromPct) * 6)));
+    var start = performance.now();
+
+    var step = function (now) {
+      var t = Math.min(1, (now - start) / finishDuration);
+      var eased = 1 - Math.pow(1 - t, 2);
+      applyProgress(fromPct + (100 - fromPct) * eased);
+      if (t < 1) {
+        state.finishRaf = requestAnimationFrame(step);
+      } else {
+        state.finishRaf = null;
+        applyProgress(100);
+        if (typeof onComplete === 'function') onComplete();
+      }
+    };
+    state.finishRaf = requestAnimationFrame(step);
   }
 
   function preloadSplashImage(url) {
@@ -113,6 +198,22 @@
     document.body.appendChild(banner);
   }
 
+  function createWaveSvg(className, paths) {
+    var svg = document.createElementNS(SVG_NS, 'svg');
+    svg.setAttribute('class', 'wg-bg-wave-svg ' + className);
+    svg.setAttribute('viewBox', '0 0 480 40');
+    svg.setAttribute('preserveAspectRatio', 'none');
+    paths.forEach(function (cfg) {
+      var p = document.createElementNS(SVG_NS, 'path');
+      p.setAttribute('d', cfg.d);
+      p.setAttribute('fill', cfg.fill);
+      if (cfg.stroke) p.setAttribute('stroke', cfg.stroke);
+      if (cfg.strokeWidth) p.setAttribute('stroke-width', cfg.strokeWidth);
+      svg.appendChild(p);
+    });
+    return svg;
+  }
+
   function buildOverlay(opts) {
     var existing = document.getElementById('wg-splash-overlay');
     if (existing && existing.parentNode) {
@@ -124,30 +225,86 @@
     overlay.setAttribute('role', 'status');
     overlay.setAttribute('aria-live', 'polite');
 
+    var rays = document.createElement('div');
+    rays.className = 'wg-splash-rays';
+    rays.setAttribute('aria-hidden', 'true');
+    overlay.appendChild(rays);
+
+    // Layer 1: Background Rising Tide ONLY
+    var liquidLayer = document.createElement('div');
+    liquidLayer.className = 'wg-bg-liquid-layer';
+    liquidLayer.setAttribute('aria-hidden', 'true');
+
+    var liquidRise = document.createElement('div');
+    liquidRise.className = 'wg-bg-liquid-rise';
+
+    var waveWrap = document.createElement('div');
+    waveWrap.className = 'wg-bg-wave-wrap';
+    waveWrap.appendChild(createWaveSvg('wg-bg-wave-back', [
+      { d: 'M0,20 C60,4 120,36 180,20 C240,4 300,36 360,20 C420,4 480,36 480,20 L480,40 L0,40 Z', fill: 'rgba(56, 189, 248, 0.34)' }
+    ]));
+    waveWrap.appendChild(createWaveSvg('wg-bg-wave-front', [
+      { d: 'M0,23 C60,38 120,8 180,23 C240,38 300,8 360,23 C420,38 480,8 480,23 L480,40 L0,40 Z', fill: '#0284C7' },
+      { d: 'M0,23 C60,38 120,8 180,23 C240,38 300,8 360,23 C420,38 480,8 480,23', fill: 'none', stroke: 'rgba(125, 211, 252, 0.92)', strokeWidth: '2' }
+    ]));
+
+    var liquidBody = document.createElement('div');
+    liquidBody.className = 'wg-bg-liquid-body';
+    var bubbleSpecs = [
+      'left:11%;width:9px;height:9px;--dur:2.4s;--del:0s;--drift:10px;',
+      'left:25%;width:6px;height:6px;--dur:2.0s;--del:0.5s;--drift:-8px;',
+      'left:43%;width:11px;height:11px;--dur:2.8s;--del:0.2s;--drift:12px;',
+      'left:62%;width:7px;height:7px;--dur:2.2s;--del:0.75s;--drift:-10px;',
+      'left:79%;width:10px;height:10px;--dur:2.6s;--del:0.35s;--drift:10px;',
+      'left:90%;width:6px;height:6px;--dur:2.1s;--del:0.9s;--drift:-8px;'
+    ];
+    bubbleSpecs.forEach(function (cssText) {
+      var b = document.createElement('span');
+      b.className = 'wg-bg-bubble';
+      b.style.cssText = cssText;
+      liquidBody.appendChild(b);
+    });
+
+    liquidRise.appendChild(waveWrap);
+    liquidRise.appendChild(liquidBody);
+    liquidLayer.appendChild(liquidRise);
+    overlay.appendChild(liquidLayer);
+
+    // Layer 2: Transparent 3D Emblem + Crisp Museum Name
+    var brand = document.createElement('div');
+    brand.className = 'wg-splash-brand';
+
     var img = document.createElement('img');
     img.className = 'wg-splash-img';
-    img.src = opts.imageUrl;
+    img.src = resolveEmblemUrl(opts.imageUrl);
     img.alt = 'พิพิธภัณฑ์สัตว์น้ำหว้ากอ Waghor Aquarium';
+    img.width = 512;
+    img.height = 512;
     img.decoding = 'sync';
     if ('fetchPriority' in img) {
       img.fetchPriority = 'high';
     }
 
+    var titleTh = document.createElement('div');
+    titleTh.className = 'wg-splash-title-th';
+    titleTh.textContent = 'พิพิธภัณฑ์สัตว์น้ำหว้ากอ';
+
+    var titleEn = document.createElement('div');
+    titleEn.className = 'wg-splash-title-en';
+    titleEn.textContent = 'WAGHOR AQUARIUM';
+
+    brand.appendChild(img);
+    brand.appendChild(titleTh);
+    brand.appendChild(titleEn);
+    overlay.appendChild(brand);
+
+    // Layer 3: Bottom Percentage + Status
     var hud = document.createElement('div');
     hud.className = 'wg-loader-hud';
 
-    var bar = document.createElement('div');
-    bar.className = 'wg-wave-bar';
-
-    var fill = document.createElement('div');
-    fill.className = 'wg-wave-fill';
-    bar.appendChild(fill);
-
-    ['wg-b1', 'wg-b2', 'wg-b3'].forEach(function (cls) {
-      var b = document.createElement('span');
-      b.className = 'wg-bubble ' + cls;
-      bar.appendChild(b);
-    });
+    var pctEl = document.createElement('div');
+    pctEl.className = 'wg-hud-pct';
+    pctEl.textContent = Math.round(state.pct) + '%';
 
     var pill = document.createElement('div');
     pill.className = 'wg-status-pill';
@@ -161,21 +318,23 @@
 
     pill.appendChild(dot);
     pill.appendChild(text);
-    hud.appendChild(bar);
+    hud.appendChild(pctEl);
     hud.appendChild(pill);
-    overlay.appendChild(img);
     overlay.appendChild(hud);
 
     state.overlayEl = overlay;
     state.imgEl = img;
+    state.pctEl = pctEl;
     state.dotEl = dot;
     state.textEl = text;
+    applyProgress(state.pct);
     return overlay;
   }
 
   function dismissNow() {
     clearBootClass();
     stopBootWatchers();
+    stopProgressLoop();
     var el = state.overlayEl || document.getElementById('wg-splash-overlay');
     state.active = false;
     state.bootActive = false;
@@ -187,6 +346,7 @@
       if (state.overlayEl === el) {
         state.overlayEl = null;
         state.imgEl = null;
+        state.pctEl = null;
         state.dotEl = null;
         state.textEl = null;
       }
@@ -211,12 +371,14 @@
     state.bootActive = false;
     clearBootClass();
     stopBootWatchers();
+    stopProgressLoop();
     var el = state.overlayEl || document.getElementById('wg-splash-overlay');
     if (el && el.parentNode) {
       el.parentNode.removeChild(el);
     }
     state.overlayEl = null;
     state.imgEl = null;
+    state.pctEl = null;
     state.dotEl = null;
     state.textEl = null;
   }
@@ -259,6 +421,7 @@
         initialText: DEFAULTS.bootText
       });
       document.body.insertBefore(overlay, document.body.firstChild);
+      startRisingLoop();
     }
     clearBootClass();
     watchForAuthModal();
@@ -268,6 +431,7 @@
     if (global.WAGHOR_SPLASH_AUTO_BOOT === false) return;
     state.bootActive = true;
     state.bootStartedAt = Date.now();
+    state.pct = 0;
 
     if (document.documentElement) {
       document.documentElement.classList.add(BOOT_CLASS);
@@ -296,7 +460,7 @@
       if (!state.bootActive || state.active) return;
       state.bootFallbackTimer = setTimeout(function () {
         if (state.bootActive && !state.active) {
-          dismissNow();
+          finishProgressAndDismiss(dismissNow);
         }
       }, DEFAULTS.bootFallbackAfterDomMs);
     };
@@ -316,6 +480,7 @@
 
   function start(options) {
     var opts = Object.assign({}, DEFAULTS, options || {});
+    opts.imageUrl = resolveEmblemUrl(opts.imageUrl);
     var wasBootActive = state.bootActive;
     clearAllTimers();
     stopBootWatchers();
@@ -342,13 +507,16 @@
         state.imgEl.src = opts.imageUrl;
       }
       clearBootClass();
+      startRisingLoop();
     } else {
       state.startedAt = Date.now();
+      state.pct = 0;
       var mount = function () {
         if (state.settled || !document.body) return;
         var overlay = buildOverlay(opts);
         document.body.insertBefore(overlay, document.body.firstChild);
         clearBootClass();
+        startRisingLoop();
       };
 
       if (document.body) {
@@ -377,10 +545,10 @@
   }
 
   function done() {
-    // Even if timeout already fired earlier, clear offline banner when live data arrives
     removeOfflineBanner();
     if (state.bootActive && !state.active) {
-      dismissNow();
+      state.settled = true;
+      finishProgressAndDismiss(dismissNow);
       return;
     }
     if (!state.active || state.settled) return;
@@ -391,10 +559,16 @@
     var elapsed = Date.now() - state.startedAt;
     var remaining = Math.max(0, minMs - elapsed);
 
+    var complete = function () {
+      finishProgressAndDismiss(function () {
+        state.hideTimer = setTimeout(dismissNow, 140);
+      });
+    };
+
     if (remaining > 0) {
-      state.hideTimer = setTimeout(dismissNow, remaining);
+      state.hideTimer = setTimeout(complete, remaining);
     } else {
-      dismissNow();
+      complete();
     }
   }
 
@@ -404,6 +578,7 @@
     state.bootActive = false;
     clearAllTimers();
     stopBootWatchers();
+    stopProgressLoop();
 
     var msg = bannerMessage || (state.opts && state.opts.offlineBannerText) || DEFAULTS.offlineBannerText;
     if (state.dotEl) state.dotEl.className = 'wg-status-dot is-offline';

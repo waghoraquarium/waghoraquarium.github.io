@@ -1,29 +1,32 @@
 /* ==========================================================================
-   Waghor Shared Sync-Aware Splash Screen (Style B: Flowing Wave & Bubbles)
-   Tuned Spec: Bottom 11.5% | Width 85% | Height 8px (+4px shell = 12px)
-   Speed 2.2s | Font 11.5px | Colors #0284C7 -> #38BDF8 -> #FB923C
+   Waghor Shared Sync-Aware Splash Screen (Deep Waghor Navy + Full-Screen Rising Tide)
+   Theme A: #06182C -> #0B2545 -> #103766 | Waves: #0284C7 -> #0369A1 -> #075985
+   Layered: Background Rising Tide (z-index: 1) behind Transparent 3D Emblem (z-index: 2)
    Boot-First Edition: Zero-FOUC initial paint guard
    ========================================================================== */
 
 :root {
-  --wg-splash-bg-top: #FFFFFF;
-  --wg-splash-bg-bottom: #51B3DA;
-  --wg-splash-wave-primary: #0284C7;
-  --wg-splash-wave-mid: #38BDF8;
-  --wg-splash-wave-accent: #FB923C;
-  --wg-splash-status-slow: #F97316;
-  --wg-splash-status-offline: #DC2626;
-  --wg-splash-ink: #0B1F3A;
+  --wg-splash-bg-top: #06182C;
+  --wg-splash-bg-mid: #0B2545;
+  --wg-splash-bg-bottom: #103766;
+  --wg-splash-wave-front: #0284C7;
+  --wg-splash-wave-mid: #0369A1;
+  --wg-splash-wave-deep: #075985;
+  --wg-splash-wave-back: rgba(56, 189, 248, 0.34);
+  --wg-splash-wave-crest: rgba(125, 211, 252, 0.92);
+  --wg-splash-subtitle: #7DD3FC;
+  --wg-splash-status-slow: #FB923C;
+  --wg-splash-status-offline: #F87171;
+  --wg-splash-ink: #FFFFFF;
   --wg-splash-offline-bg: #FEF3C7;
   --wg-splash-offline-ink: #92400E;
   --wg-splash-offline-border: #F59E0B;
 }
 
-
 /* Hide underlying app before body mounts #wg-splash-overlay (Zero Flash) */
 html.wg-splash-booting,
 html.wg-splash-booting body {
-  background: linear-gradient(180deg, var(--wg-splash-bg-top) 0%, var(--wg-splash-bg-top) 52%, var(--wg-splash-bg-bottom) 100%) !important;
+  background: linear-gradient(180deg, var(--wg-splash-bg-top) 0%, var(--wg-splash-bg-mid) 52%, var(--wg-splash-bg-bottom) 100%) !important;
   overflow: hidden !important;
 }
 
@@ -32,6 +35,7 @@ html.wg-splash-booting body > *:not(#wg-splash-overlay):not(.waghor-auth-overlay
 }
 
 #wg-splash-overlay {
+  --wg-pct: 0;
   position: fixed;
   inset: 0;
   z-index: 99999;
@@ -39,9 +43,11 @@ html.wg-splash-booting body > *:not(#wg-splash-overlay):not(.waghor-auth-overlay
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(180deg, var(--wg-splash-bg-top) 0%, var(--wg-splash-bg-top) 52%, var(--wg-splash-bg-bottom) 100%);
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--wg-splash-bg-top) 0%, var(--wg-splash-bg-mid) 52%, var(--wg-splash-bg-bottom) 100%);
   opacity: 1;
   visibility: visible;
+  user-select: none;
   transition: opacity 0.45s ease, visibility 0.45s ease;
   -webkit-tap-highlight-color: transparent;
 }
@@ -52,77 +58,144 @@ html.wg-splash-booting body > *:not(#wg-splash-overlay):not(.waghor-auth-overlay
   pointer-events: none;
 }
 
-#wg-splash-overlay .wg-splash-img {
+#wg-splash-overlay .wg-splash-rays {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 75% 42% at 50% 34%, rgba(56, 189, 248, 0.24) 0%, transparent 72%),
+    radial-gradient(circle at 80% 10%, rgba(251, 146, 60, 0.12) 0%, transparent 45%);
+}
+
+/* Layer 1: Background Rising Tide ONLY */
+#wg-splash-overlay .wg-bg-liquid-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+#wg-splash-overlay .wg-bg-liquid-rise {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 100%;
+  transform: translateY(calc(100% - var(--wg-pct) * 1.04%));
+  will-change: transform;
+}
+
+#wg-splash-overlay .wg-bg-liquid-body {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, var(--wg-splash-wave-front) 0%, var(--wg-splash-wave-mid) 48%, var(--wg-splash-wave-deep) 100%);
+}
+
+#wg-splash-overlay .wg-bg-wave-wrap {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% - 2px);
+  width: 200%;
+  height: 40px;
+  overflow: hidden;
+}
+
+#wg-splash-overlay .wg-bg-wave-svg {
+  position: absolute;
+  left: 0;
+  bottom: 0;
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  object-position: center;
-  user-select: none;
+}
+
+#wg-splash-overlay .wg-bg-wave-back {
+  animation: wgSplashWaveSlideRev 4.4s linear infinite;
+}
+
+#wg-splash-overlay .wg-bg-wave-front {
+  animation: wgSplashWaveSlide 2.7s linear infinite;
+}
+
+#wg-splash-overlay .wg-bg-bubble {
+  position: absolute;
+  bottom: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 32%, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.22) 60%, rgba(125, 211, 252, 0.12) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  animation: wgSplashBubbleFloat var(--dur, 2.6s) ease-in infinite;
+  animation-delay: var(--del, 0s);
+}
+
+/* Layer 2: Transparent 3D Emblem + Crisp Museum Name (NEVER overlapped) */
+#wg-splash-overlay .wg-splash-brand {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 24px;
+  transform: translateY(-28px);
   pointer-events: none;
 }
 
-@media (max-aspect-ratio: 3/4) {
-  #wg-splash-overlay .wg-splash-img {
-    object-fit: cover;
-    object-position: center;
-  }
+#wg-splash-overlay .wg-splash-img {
+  width: min(240px, 60vw);
+  height: min(240px, 60vw);
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+  filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.36));
+  animation: wgSplashEmblemFloat 3.4s ease-in-out infinite;
 }
 
+#wg-splash-overlay .wg-splash-title-th {
+  margin-top: 14px;
+  font-family: 'Anuphan', 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(1.5rem, 6vw, 2rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: #FFFFFF;
+  letter-spacing: -0.01em;
+  text-shadow: 0 3px 16px rgba(3, 12, 26, 0.55);
+}
+
+#wg-splash-overlay .wg-splash-title-en {
+  margin-top: 4px;
+  font-family: 'Anuphan', 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(0.78rem, 2.8vw, 0.96rem);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: var(--wg-splash-subtitle);
+  text-shadow: 0 2px 10px rgba(3, 12, 26, 0.45);
+}
+
+/* Layer 3: Bottom Percentage + Status Row */
 #wg-splash-overlay .wg-loader-hud {
   position: absolute;
   left: 16px;
   right: 16px;
-  bottom: calc(11.5% + env(safe-area-inset-bottom, 0px));
+  bottom: calc(5.5% + env(safe-area-inset-bottom, 0px));
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
-  z-index: 2;
+  gap: 4px;
+  z-index: 3;
   pointer-events: none;
 }
 
-/* Style B: Flowing Wave & Bubbles */
-#wg-splash-overlay .wg-wave-bar {
-  width: 85%;
-  max-width: 340px;
-  height: 12px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.78);
-  border: 1.5px solid rgba(255, 255, 255, 0.95);
-  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.16);
-  overflow: hidden;
-  position: relative;
+#wg-splash-overlay .wg-hud-pct {
+  font-family: 'Anuphan', 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 1.32rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #FFFFFF;
+  text-shadow: 0 2px 10px rgba(3, 12, 26, 0.45);
 }
 
-#wg-splash-overlay .wg-wave-fill {
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(
-    -55deg,
-    var(--wg-splash-wave-primary) 0px,
-    var(--wg-splash-wave-primary) 12px,
-    var(--wg-splash-wave-mid) 12px,
-    var(--wg-splash-wave-mid) 24px,
-    var(--wg-splash-wave-accent) 24px,
-    var(--wg-splash-wave-accent) 36px
-  );
-  background-size: 51px 100%;
-  animation: wgSplashWaveFlow 1.21s linear infinite;
-  opacity: 0.92;
-}
-
-#wg-splash-overlay .wg-bubble {
-  position: absolute;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.8);
-  animation: wgSplashBubbleDrift 1.6s ease-in-out infinite;
-}
-
-#wg-splash-overlay .wg-b1 { width: 5px; height: 5px; left: 18%; top: 2px; animation-delay: 0s; }
-#wg-splash-overlay .wg-b2 { width: 4px; height: 4px; left: 48%; top: 4px; animation-delay: 0.45s; }
-#wg-splash-overlay .wg-b3 { width: 6px; height: 6px; left: 76%; top: 1px; animation-delay: 0.85s; }
-
-/* Status Row (Status Pill: OFF | Show Status: ON) */
 #wg-splash-overlay .wg-status-pill {
   display: inline-flex;
   align-items: center;
@@ -137,7 +210,7 @@ html.wg-splash-booting body > *:not(#wg-splash-overlay):not(.waghor-auth-overlay
   width: 6.5px;
   height: 6.5px;
   border-radius: 50%;
-  background: var(--wg-splash-wave-primary);
+  background: #FFFFFF;
   flex-shrink: 0;
   animation: wgSplashDotPulse 1.2s ease-in-out infinite;
 }
@@ -153,10 +226,11 @@ html.wg-splash-booting body > *:not(#wg-splash-overlay):not(.waghor-auth-overlay
 
 #wg-splash-overlay .wg-status-text {
   font-family: 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 11.5px;
-  font-weight: 500;
+  font-size: 12px;
+  font-weight: 600;
   line-height: 1.3;
-  color: var(--wg-splash-ink);
+  color: rgba(255, 255, 255, 0.94);
+  text-shadow: 0 1px 6px rgba(3, 12, 26, 0.45);
   white-space: nowrap;
 }
 
@@ -184,26 +258,41 @@ html.wg-splash-booting body > *:not(#wg-splash-overlay):not(.waghor-auth-overlay
 }
 
 #wg-splash-offline-banner .wg-offline-close {
-  min-width: 32px;
-  min-height: 32px;
+  min-width: 44px;
+  min-height: 44px;
+  width: 44px;
+  height: 44px;
   border: none;
   background: rgba(146, 64, 14, 0.1);
   color: var(--wg-splash-offline-ink);
   border-radius: 8px;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1;
   cursor: pointer;
   flex-shrink: 0;
+  transition: background 300ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@keyframes wgSplashWaveFlow {
-  0% { background-position: 0 0; }
-  100% { background-position: 51px 0; }
+@keyframes wgSplashWaveSlide {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
 }
 
-@keyframes wgSplashBubbleDrift {
-  0%, 100% { transform: translate(0, 1px) scale(0.9); opacity: 0.5; }
-  50% { transform: translate(8px, -2px) scale(1.2); opacity: 1; }
+@keyframes wgSplashWaveSlideRev {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes wgSplashBubbleFloat {
+  0% { transform: translate3d(0, 14px, 0) scale(0.65); opacity: 0; }
+  25% { opacity: 0.85; }
+  85% { opacity: 0.55; }
+  100% { transform: translate3d(var(--drift, 10px), -220px, 0) scale(1.1); opacity: 0; }
+}
+
+@keyframes wgSplashEmblemFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
 }
 
 @keyframes wgSplashDotPulse {
@@ -217,8 +306,10 @@ html.wg-splash-booting body > *:not(#wg-splash-overlay):not(.waghor-auth-overlay
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #wg-splash-overlay .wg-wave-fill,
-  #wg-splash-overlay .wg-bubble,
+  #wg-splash-overlay .wg-bg-wave-back,
+  #wg-splash-overlay .wg-bg-wave-front,
+  #wg-splash-overlay .wg-bg-bubble,
+  #wg-splash-overlay .wg-splash-img,
   #wg-splash-overlay .wg-status-dot {
     animation: none;
   }
@@ -237,18 +328,4 @@ html.wg-splash-booting body > *:not(#wg-splash-overlay):not(.waghor-auth-overlay
   #wg-splash-offline-banner {
     display: none !important;
   }
-}
-
-/* === Waghor Design System Upgrade (2026-12-19: Items 2,8,10) === */
-.wg-offline-close {
-  min-width: 44px !important;
-  min-height: 44px !important;
-  width: 44px !important;
-  height: 44px !important;
-  transition: background 300ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms cubic-bezier(0.22, 1, 0.36, 1) !important;
-}
-[data-theme="dark"] .wg-splash-overlay,
-[data-theme="dark"] #waghor-splash-overlay {
-  background-color: #181818;
-  color: #F5F5F5;
 }

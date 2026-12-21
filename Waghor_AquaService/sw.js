@@ -1,15 +1,22 @@
+'use strict';
+
 const CACHE_PREFIX = 'waghor-aquaservice-';
-const CACHE_NAME = 'waghor-aquaservice-v1.1.3';
+const CACHE_NAME = 'waghor-aquaservice-v1.2.1';
+const FETCH_TIMEOUT_MS = 4000;
 
 const ASSETS_TO_CACHE = [
   './manifest.json',
   './',
   './index.html',
-  '../shared/auth/waghor_auth.css',
-  '../shared/auth/waghor_auth.js',
-  '../shared/splash/waghor_splash.css',
-  '../shared/splash/waghor_splash.js',
-  'https://fonts.googleapis.com/css2?family=Anuphan:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap'
+  './assets/waka-mascot.webp',
+  '../shared/auth/waghor_auth.css?v=20261219',
+  '../shared/auth/waghor_auth.js?v=20261219',
+  '../shared/splash/waghor_splash.css?v=20261221',
+  '../shared/splash/waghor_splash.js?v=20261221',
+  '/WaghorHub/icons/splash-dolphin-emblem.webp',
+  '../shared/ui/waghor_senior_ui.css?v=20261221',
+  '../shared/ui/waghor_senior_ui.js?v=20261221',
+  'https://fonts.googleapis.com/css2?family=Anuphan:wght@600;700&family=IBM+Plex+Mono:wght@500;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap'
 ];
 
 const ALLOWED_CDN_ORIGINS = new Set([
@@ -18,6 +25,12 @@ const ALLOWED_CDN_ORIGINS = new Set([
   'https://cdn.jsdelivr.net',
   'https://unpkg.com'
 ]);
+
+function fetchWithTimeout(request, timeoutMs = FETCH_TIMEOUT_MS) {
+  const controller = new AbortController();
+  const timerId = setTimeout(() => controller.abort(), timeoutMs);
+  return fetch(request, { signal: controller.signal }).finally(() => clearTimeout(timerId));
+}
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -98,7 +111,7 @@ self.addEventListener('fetch', (event) => {
 
   if (request.mode === 'navigate' || request.destination === 'document') {
     event.respondWith(
-      fetch(request)
+      fetchWithTimeout(request, FETCH_TIMEOUT_MS)
         .then((response) => {
           if (isCacheableResponse(response, url)) {
             const clone = response.clone();
@@ -121,7 +134,7 @@ self.addEventListener('fetch', (event) => {
     caches.match(request)
       .then((cached) => {
         if (cached) return cached;
-        return fetch(request).then((networkResponse) => {
+        return fetchWithTimeout(request, FETCH_TIMEOUT_MS).then((networkResponse) => {
           if (isCacheableResponse(networkResponse, url)) {
             const clone = networkResponse.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(request, clone)).catch(() => {});

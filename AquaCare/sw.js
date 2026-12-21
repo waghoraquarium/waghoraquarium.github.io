@@ -1,16 +1,21 @@
 const CACHE_PREFIX = 'waghor-aquacare-';
-const CACHE_NAME = 'waghor-aquacare-v1.1.2';
+const CACHE_NAME = 'waghor-aquacare-v1.1.4';
 
 const ASSETS_TO_CACHE = [
   './manifest.json',
   './',
   './index.html',
-  '../shared/auth/waghor_auth.css',
-  '../shared/auth/waghor_auth.js',
-  '../shared/splash/waghor_splash.css',
-  '../shared/splash/waghor_splash.js',
+  './waka-mascot.webp',
+  './apple-touch-icon.png',
+  '../shared/auth/waghor_auth.css?v=20261219',
+  '../shared/auth/waghor_auth.js?v=20261219',
+  '../shared/splash/waghor_splash.css?v=20261221',
+  '../shared/splash/waghor_splash.js?v=20261221',
+  '/WaghorHub/icons/splash-dolphin-emblem.webp',
+  '../shared/ui/waghor_senior_ui.css?v=20261219',
+  '../shared/ui/waghor_senior_ui.js?v=20261219',
   'https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js',
-  'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap'
+  'https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap'
 ];
 
 const ALLOWED_CDN_ORIGINS = new Set([
@@ -169,5 +174,108 @@ self.addEventListener('message', (event) => {
     if (typeof event.waitUntil === 'function') {
       event.waitUntil(p);
     }
+  }
+});
+
+// Overdrive: Background Sync API handler backed by IndexedDB
+const IDB_SYNC_DB = 'waghor_aquacare_bg_sync_db';
+const IDB_SYNC_VER = 1;
+
+function openSwSyncDb_() {
+  return new Promise((resolve) => {
+    if (typeof indexedDB === 'undefined') { resolve(null); return; }
+    try {
+      const req = indexedDB.open(IDB_SYNC_DB, IDB_SYNC_VER);
+      req.onupgradeneeded = (ev) => {
+        const db = ev.target.result;
+        if (!db.objectStoreNames.contains('outbox')) db.createObjectStore('outbox', { keyPath: 'key' });
+        if (!db.objectStoreNames.contains('meta')) db.createObjectStore('meta', { keyPath: 'id' });
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => resolve(null);
+    } catch (_) {
+      resolve(null);
+    }
+  });
+}
+
+async function flushOutboxInBackground_() {
+  const db = await openSwSyncDb_();
+  if (!db) return;
+
+  const readAll = (storeName) => new Promise((resolve) => {
+    try {
+      const tx = db.transaction(storeName, 'readonly');
+      const req = tx.objectStore(storeName).getAll();
+      req.onsuccess = () => resolve(Array.isArray(req.result) ? req.result : []);
+      req.onerror = () => resolve([]);
+    } catch (_) {
+      resolve([]);
+    }
+  });
+
+  const rows = await readAll('outbox');
+  if (!rows.length) return;
+  const metaRows = await readAll('meta');
+  const cfg = metaRows.find((m) => m && m.id === 'sync_config');
+  if (!cfg || !cfg.gasUrl || !cfg.sessionToken) return;
+
+  let flushedCount = 0;
+  const remaining = [];
+  for (let i = 0; i < rows.length; i++) {
+    const row = rows[i];
+    if (!row || !row.payload) continue;
+    try {
+      const res = await fetch(cfg.gasUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'saveLogsBatch',
+          sessionToken: cfg.sessionToken,
+          payloads: [row.payload]
+        })
+      });
+      if (!res.ok) {
+        if (res.status >= 500) remaining.push(row);
+        continue;
+      }
+      const json = await res.json();
+      if (json && json.ok) {
+        flushedCount++;
+      } else {
+        remaining.push(row);
+      }
+    } catch (_) {
+      remaining.push(...rows.slice(i));
+      break;
+    }
+  }
+
+  try {
+    await new Promise((resolve) => {
+      const tx = db.transaction('outbox', 'readwrite');
+      const store = tx.objectStore('outbox');
+      store.clear();
+      remaining.forEach((r) => store.put(r));
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => resolve();
+    });
+  } catch (_) {}
+
+  if (flushedCount > 0) {
+    const clients = await self.clients.matchAll({ includeUncontrolled: true, type: 'window' });
+    clients.forEach((client) => {
+      client.postMessage({
+        type: 'AQUACARE_BG_SYNC_DONE',
+        flushedCount,
+        remaining: remaining.map((r) => r.payload)
+      });
+    });
+  }
+}
+
+self.addEventListener('sync', (event) => {
+  if (event.tag === 'waghor-aquacare-sync') {
+    event.waitUntil(flushOutboxInBackground_());
   }
 });

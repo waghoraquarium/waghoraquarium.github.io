@@ -1,0 +1,19 @@
+{
+  "name": "WAGHOR AQUA QUEST (Admin)",
+  "short_name": "AquaQuest Admin",
+  "description": "WAGHOR AQUA QUEST ภารกิจพิชิตโลกใต้น้ำ (รุ่นแอดมิน) พิพิธภัณฑ์สัตว์น้ำหว้ากอ",
+  "start_url": "./WAGHOR_AQUA_QUEST_Admin.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#3f8db5",
+  "background_color": "#cfe2eb",
+  "icons": [
+    {
+      "src": "../shared/aquaquest/logo.webp?v=1",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "any maskable"
+    }
+  ]
+}

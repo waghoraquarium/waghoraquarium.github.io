@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://script.google.com">
   <link rel="preconnect" href="https://script.googleusercontent.com">
-  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@600;700&family=IBM+Plex+Mono:wght@500;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../shared/auth/waghor_auth.css?v=20261219">
   <script src="../shared/auth/waghor_auth.js?v=20261219"></script>
   <style>
@@ -46,7 +46,7 @@
       --focus-ring: rgba(234, 179, 8, 0.36);
 
       /* Telemetry Hazard Signals (Safety Yellow & Signal Green) */
-      --cyan: #FACC15;
+      --safety-yellow: #FACC15;
       --hazard-yellow: #F59E0B;
       --emerald-signal: #22C55E;
 
@@ -205,7 +205,7 @@
       border-radius: 10px;
       font-weight: 600;
       text-decoration: none;
-      border: 2px solid var(--cyan);
+      border: 2px solid var(--safety-yellow);
       transition: top 0.15s ease;
     }
     .skip-link:focus {
@@ -349,7 +349,7 @@
         color: #111214;
       }
       .side-nav-btn:focus-visible {
-        outline: 2.5px solid var(--cyan);
+        outline: 2.5px solid var(--safety-yellow);
         outline-offset: 2px;
       }
       .side-nav-badge {
@@ -384,7 +384,7 @@
         font-family: var(--font-mono);
         font-size: 12px;
         letter-spacing: 0.06em;
-        color: var(--cyan);
+        color: var(--safety-yellow);
         margin-bottom: 6px;
         font-weight: 700;
       }
@@ -402,13 +402,6 @@
         display: flex;
         flex-direction: column;
         gap: 3px;
-      }
-      .side-user-kicker {
-        font-family: var(--font-mono);
-        font-size: 12px;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        color: var(--cyan);
       }
       .side-user-name {
         font-size: 13.5px;
@@ -456,7 +449,7 @@
         color: #111214;
       }
       .side-view-btn:focus-visible {
-        outline: 2px solid var(--cyan);
+        outline: 2px solid var(--safety-yellow);
         outline-offset: 1px;
       }
     }
@@ -776,7 +769,7 @@
       color: #111214;
     }
     .side-install-btn:focus-visible {
-      outline: 2.5px solid var(--cyan);
+      outline: 2.5px solid var(--safety-yellow);
       outline-offset: 2px;
     }
     .install-platform-badge {
@@ -1271,7 +1264,7 @@
       transition: background-color 160ms ease, color 160ms ease;
     }
     html[data-theme="dark"] .cat-card-icon {
-      color: var(--cyan);
+      color: var(--safety-yellow);
     }
     .cat-selector-card.is-selected .cat-card-icon {
       background: var(--primary);
@@ -1735,23 +1728,6 @@
         #FACC15 16px
       );
     }
-    .live-spec-kicker {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: #111214;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .live-spec-kicker::before {
-      content: '';
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #141518;
-    }
     .live-spec-status {
       font-family: var(--font-mono);
       font-size: 12px;
@@ -1802,7 +1778,7 @@
     .spec-val.mono {
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
-      color: var(--cyan);
+      color: var(--safety-yellow);
     }
     .spec-val.is-empty {
       color: #94A3B8;
@@ -2644,9 +2620,7 @@
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: rgba(7, 21, 39, 0.64);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
+      background: rgba(11, 12, 14, 0.72);
       align-items: center;
       justify-content: center;
       padding: 16px;
@@ -2714,7 +2688,7 @@
       background: rgba(255, 255, 255, 0.14);
     }
     .modal-close:focus-visible {
-      outline: 2.5px solid var(--cyan);
+      outline: 2.5px solid var(--safety-yellow);
       outline-offset: 2px;
     }
     .modal-body {
@@ -2982,17 +2956,17 @@
     }
     .waka-pill-badge {
       position: absolute !important;
-      top: 3px !important;
-      right: 8px !important;
-      min-width: 16px !important;
-      height: 16px !important;
-      padding: 0 4px !important;
+      top: 2px !important;
+      right: 6px !important;
+      min-width: 18px !important;
+      height: 18px !important;
+      padding: 0 5px !important;
       border-radius: 999px !important;
       background: #DC2626 !important;
       color: #FFFFFF !important;
-      font-size: 9.5px !important;
+      font-size: 11px !important;
       font-weight: 700 !important;
-      line-height: 16px !important;
+      line-height: 18px !important;
       text-align: center !important;
       font-variant-numeric: tabular-nums !important;
     }
@@ -3266,22 +3240,28 @@
       flex-wrap: wrap;
       gap: 8px;
     }
+    :root {
+      --source-ref-ink: #78350F;
+      --source-ref-bg: rgba(245, 158, 11, 0.12);
+      --source-ref-border: rgba(217, 119, 6, 0.35);
+    }
+    html[data-theme="dark"] {
+      --source-ref-ink: #FDE047;
+      --source-ref-bg: rgba(250, 204, 21, 0.14);
+      --source-ref-border: rgba(250, 204, 21, 0.4);
+    }
     .source-ref-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       padding: 7px 12px;
       border-radius: 999px;
-      background: rgba(0, 47, 167, 0.08);
-      border: 1px solid rgba(0, 47, 167, 0.25);
-      color: #002FA7;
+      background: var(--source-ref-bg);
+      border: 1px solid var(--source-ref-border);
+      color: var(--source-ref-ink);
       font-size: 13px;
+      font-weight: 600;
       margin-bottom: 14px;
-    }
-    html[data-theme="dark"] .source-ref-pill {
-      background: rgba(59, 130, 246, 0.16);
-      border-color: rgba(96, 165, 250, 0.4);
-      color: #93C5FD;
     }
 
     /* Phase 2: SWR Status, Skeleton Shimmer, Inline Retry & Outbox Pill */
@@ -3399,9 +3379,407 @@
         display: none !important;
       }
     }
+
+    /* =====================================================================
+       Waghor AquaService — Consolidated Design Upgrade (Bolder + Delight + Overdrive)
+       ===================================================================== */
+    .hazard-text,
+    .status-pending-text {
+      color: #854D0E;
+    }
+    html[data-theme="dark"] .hazard-text,
+    html[data-theme="dark"] .status-pending-text {
+      color: #FACC15;
+    }
+    .del-btn {
+      min-width: 44px;
+      min-height: 44px;
+    }
+    .btn-doc-mini,
+    .side-view-btn,
+    .install-platform-tab,
+    .view-switch-btn,
+    .btn-reject-inline,
+    .btn-status-inline {
+      min-height: 44px;
+    }
+    button, .btn, .kpi-card {
+      transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Bolder: Industrial Spec-Plate Header (3px top accent + crisp 1px outer borders) */
+    .kpi-card,
+    .ticket-note-box {
+      border: 1px solid var(--border-hairline);
+    }
+    html[data-theme="dark"] .kpi-card,
+    html[data-theme="dark"] .ticket-note-box {
+      border-color: var(--navy-line);
+    }
+    .kpi-card.kpi-pending,
+    .kpi-card.kpi-waiting {
+      border-top: 3px solid #F59E0B;
+    }
+    .kpi-card.kpi-max,
+    .kpi-card.kpi-rework {
+      border-top: 3px solid #DC2626;
+    }
+    .kpi-card.kpi-done,
+    .kpi-card.kpi-mine {
+      border-top: 3px solid #059669;
+    }
+
+    /* Bolder: Monospace Ticket Plate & SLA Timer Plate */
+    .ticket-id-plate,
+    .sla-timer-plate {
+      display: inline-flex;
+      align-items: center;
+      background-color: #141518;
+      color: #FACC15;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.4;
+      white-space: nowrap;
+      border: 1px solid rgba(250, 204, 21, 0.38);
+    }
+
+    /* Delight: Success Ticket Card (Carbon Black + Safety Yellow Hazard Stripe) */
+    .alert.success.has-ticket-card {
+      padding: 0;
+      border: none;
+      background: transparent;
+      box-shadow: none;
+    }
+    .success-ticket-card {
+      position: relative;
+      overflow: hidden;
+      background-color: #141518;
+      color: #F8F7F4;
+      border: 1px solid rgba(250, 204, 21, 0.4);
+      border-radius: 14px;
+      padding: 22px 18px 18px;
+      box-shadow: 0 12px 28px rgba(20, 21, 24, 0.28);
+    }
+    .success-ticket-card::before {
+      content: "";
+      display: block;
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: repeating-linear-gradient(
+        -45deg,
+        #FACC15,
+        #FACC15 10px,
+        #141518 10px,
+        #141518 20px
+      );
+    }
+    .success-ticket-title {
+      margin: 2px 0 12px;
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      color: #FACC15;
+    }
+    .success-ticket-id-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .success-ticket-id-row .ticket-id-plate {
+      font-size: 15px;
+      padding: 6px 12px;
+    }
+    .success-ticket-copy-btn {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid #FACC15;
+      background-color: #FACC15;
+      color: #141518;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.1s ease, background-color 0.15s ease;
+    }
+    .success-ticket-copy-btn:active {
+      transform: scale(0.98);
+    }
+    .success-ticket-copy-btn.is-copied {
+      background-color: #059669;
+      border-color: #059669;
+      color: #FFFFFF;
+    }
+    .success-ticket-meta {
+      font-size: 13px;
+      line-height: 1.55;
+      color: rgba(248, 247, 244, 0.92);
+      margin: 0 0 8px;
+    }
+    .success-ticket-print-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #86EFAC;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin: 4px 0 12px;
+    }
+    .success-ticket-doc-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(250, 204, 21, 0.55);
+      color: #FACC15;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .success-ticket-doc-link:hover,
+    .success-ticket-doc-link:focus-visible {
+      background-color: rgba(250, 204, 21, 0.14);
+    }
+    .aq-error-recovery {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(220, 38, 38, 0.35);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    html[data-theme="dark"] .aq-error-recovery {
+      border-top-color: rgba(248, 113, 113, 0.4);
+    }
+
+    /* Overdrive #2: Canvas Image Annotation */
+    .annotate-btn {
+      position: absolute;
+      right: 6px;
+      bottom: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 10px;
+      border: 1.5px solid #FACC15;
+      border-radius: 10px;
+      background: rgba(20, 21, 24, 0.92);
+      color: #FACC15;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: pan-x pan-y;
+      z-index: 3;
+    }
+    .annotate-btn:hover,
+    .annotate-btn:focus-visible {
+      background: #FACC15;
+      color: #141518;
+      outline: 2px solid #FACC15;
+      outline-offset: 2px;
+    }
+    .aq-ann-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 10050;
+      display: flex;
+      flex-direction: column;
+      background: rgba(20, 21, 24, 0.97);
+      color: #F8FAFC;
+      box-sizing: border-box;
+      padding: env(safe-area-inset-top, 0) env(safe-area-inset-right, 0)
+        env(safe-area-inset-bottom, 0) env(safe-area-inset-left, 0);
+    }
+    .aq-ann-overlay[hidden] {
+      display: none;
+    }
+    .aq-ann-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      background: #141518;
+      border-bottom: 1px solid #2A2D34;
+    }
+    .aq-ann-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      color: #FACC15;
+    }
+    .aq-ann-stage {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      overflow: hidden;
+      background: #0D0E11;
+    }
+    .aq-ann-canvas {
+      display: block;
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      border: 1px solid #2A2D34;
+      border-radius: 6px;
+      background: #141518;
+      touch-action: none;
+      cursor: crosshair;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .aq-ann-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px 12px 12px;
+      background: #141518;
+      border-top: 1px solid #2A2D34;
+    }
+    .aq-ann-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .aq-ann-row--actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .aq-ann-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 12px;
+      border: 1.5px solid #3F444E;
+      border-radius: 8px;
+      background: #1E2026;
+      color: #F8FAFC;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      box-sizing: border-box;
+      touch-action: pan-x pan-y;
+    }
+    .aq-ann-btn:focus-visible {
+      outline: 2px solid #FACC15;
+      outline-offset: 2px;
+    }
+    .aq-ann-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .aq-ann-btn[aria-pressed="true"] {
+      border-color: #FACC15;
+      background: #FACC15;
+      color: #141518;
+    }
+    .aq-ann-swatch {
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      border: 2px solid rgba(0, 0, 0, 0.65);
+      flex: 0 0 auto;
+    }
+    .aq-ann-swatch--yellow { background: #FACC15; }
+    .aq-ann-swatch--red { background: #DC2626; }
+    .aq-ann-btn--color[aria-pressed="true"] {
+      border-color: #FFFFFF;
+      background: #2A2D34;
+      color: #FFFFFF;
+    }
+    .aq-ann-btn--save {
+      border-color: #FACC15;
+      background: #FACC15;
+      color: #141518;
+      font-weight: 700;
+    }
+    .aq-ann-btn--cancel {
+      border-color: #DC2626;
+      color: #FCA5A5;
+    }
+    @media (min-width: 640px) {
+      .aq-ann-toolbar {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .aq-ann-row--actions {
+        display: flex;
+      }
+    }
+
+    /* Overdrive #3: View Transitions API (180ms Industrial Switch) */
+    .aqua-stage {
+      view-transition-name: aqua-stage;
+    }
+    @keyframes aq-slide-in-right {
+      from { opacity: 0; transform: translateX(24px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes aq-slide-out-left {
+      from { opacity: 1; transform: translateX(0); }
+      to   { opacity: 0; transform: translateX(-24px); }
+    }
+    @keyframes aq-slide-in-left {
+      from { opacity: 0; transform: translateX(-24px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes aq-slide-out-right {
+      from { opacity: 1; transform: translateX(0); }
+      to   { opacity: 0; transform: translateX(24px); }
+    }
+    :root[data-vt-dir="forward"]::view-transition-old(aqua-stage) {
+      animation: aq-slide-out-left 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    :root[data-vt-dir="forward"]::view-transition-new(aqua-stage) {
+      animation: aq-slide-in-right 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    :root[data-vt-dir="back"]::view-transition-old(aqua-stage) {
+      animation: aq-slide-out-right 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    :root[data-vt-dir="back"]::view-transition-new(aqua-stage) {
+      animation: aq-slide-in-left 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      ::view-transition-group(*),
+      ::view-transition-old(*),
+      ::view-transition-new(*) {
+        animation-duration: 0.001ms !important;
+        animation-delay: 0ms !important;
+      }
+    }
   </style>
-  <link rel="stylesheet" href="../shared/splash/waghor_splash.css?v=20261219" />
-  <script src="../shared/splash/waghor_splash.js?v=20261219"></script>
+  <link rel="stylesheet" href="../shared/splash/waghor_splash.css?v=20261221" />
+  <script src="../shared/splash/waghor_splash.js?v=20261221"></script>
   <style id="waghor-micro-ux-css">
     @keyframes wmi-spin { to { transform: rotate(360deg); } }
     @keyframes wmi-pop { 0% { transform: scale(1); } 45% { transform: scale(1.06); } 100% { transform: scale(1); } }
@@ -4054,50 +4432,10 @@
     })(window, document);
   </script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
-  <link rel="stylesheet" href="../shared/ui/waghor_senior_ui.css" />
-  <script defer src="../shared/ui/waghor_senior_ui.js"></script>
+  <link rel="stylesheet" href="../shared/ui/waghor_senior_ui.css?v=20261221" />
+  <script defer src="../shared/ui/waghor_senior_ui.js?v=20261221"></script>
   <link rel="stylesheet" href="../shared/ui/waghor_design_tokens.css?v=20261219">
 
-<style id="waghor-figma-design-upgrade">
-/* AquaService — Items 2,4,5,6,7,8,10 */
-[data-theme="dark"] {
-  --bg: #181818 !important;
-  --surface: #1F1F1F !important;
-  --surface-subtle: #272727 !important;
-}
-.kpi-card,
-.ticket-note-box {
-  border: 1px solid var(--wg-border-primary, #CBD5E1) !important;
-  border-left-width: 1px !important;
-}
-.side-user-kicker,
-.live-spec-kicker {
-  display: none !important;
-}
-.hazard-text,
-.status-pending-text {
-  color: #854D0E !important; /* WCAG AA 6.62:1 on #FEFCE8 / 7.09:1 on #FFF */
-}
-[data-theme="dark"] .hazard-text,
-[data-theme="dark"] .status-pending-text {
-  color: #FACC15 !important;
-}
-.del-btn {
-  min-width: 44px !important;
-  min-height: 44px !important;
-}
-.btn-doc-mini,
-.side-view-btn,
-.install-platform-tab,
-.view-switch-btn,
-.btn-reject-inline,
-.btn-status-inline {
-  min-height: 44px !important;
-}
-button, .btn, .kpi-card {
-  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;
-}
-</style>
 <style id="waghor-no-zoom-css">*,*::before,*::after{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y;}html,body{touch-action:pan-x pan-y!important;-ms-touch-action:pan-x pan-y!important;}@supports (-webkit-touch-callout:none){input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:max(16px,1em)!important;}}</style><script id="waghor-no-zoom-js">(function(){var o={passive:false,capture:true};var p=function(e){if(e.cancelable!==false)e.preventDefault();};var t=function(e){if((e.touches&&e.touches.length>1)||(typeof e.scale==="number"&&e.scale!==1)){if(e.cancelable!==false)e.preventDefault();}};["gesturestart","gesturechange","gestureend"].forEach(function(ev){document.addEventListener(ev,p,o);window.addEventListener(ev,p,o);});document.addEventListener("touchstart",t,o);document.addEventListener("touchmove",t,o);})();</script>
 </head>
 <body>
@@ -4117,7 +4455,6 @@ button, .btn, .kpi-card {
       </div>
 
       <div class="side-user-box hidden" id="sideUserBox" aria-live="polite">
-        <div class="side-user-kicker" id="sideUserRole">WAGHOR SSO</div>
         <div class="side-user-name" id="sideUserName">—</div>
         <div class="side-user-meta" id="sideUserDept">—</div>
       </div>
@@ -4159,7 +4496,7 @@ button, .btn, .kpi-card {
       </div>
     </aside>
 
-    <main class="container" id="mainContainer">
+    <main class="container aqua-stage" id="mainContainer">
     <header class="header">
       <div class="header-meta-bar">
         <div class="header-meta-left">
@@ -4492,7 +4829,6 @@ button, .btn, .kpi-card {
         <aside class="live-preview-aside" aria-label="ตัวอย่างข้อมูลใบแจ้งซ่อมแบบเรียลไทม์">
           <div class="live-spec-card">
             <div class="live-spec-head">
-              <span class="live-spec-kicker">สรุปใบแจ้งซ่อม</span>
               <span class="live-spec-status" id="previewReadiness">ร่าง 0/3 ขั้นตอน</span>
             </div>
             <div class="live-spec-body">
@@ -4870,7 +5206,7 @@ button, .btn, .kpi-card {
         <span id="supportTabBadge" class="tab-count-badge waka-pill-badge hidden">0</span>
       </button>
       <button type="button" class="waka-pill-mascot" aria-label="น้องวากะ กลับขึ้นด้านบน" title="น้องวากะ กลับขึ้นด้านบน" onclick="window.scrollTo({top:0,behavior:'smooth'})">
-        <img src="data:image/webp;base64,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" alt="น้องวากะ 3D" width="98" height="98" decoding="async" />
+        <img src="./assets/waka-mascot.webp" alt="น้องวากะ" width="60" height="60" loading="lazy" decoding="async">
       </button>
       <button type="button" class="nav-tab waka-pill-btn" id="tabDashBtn" aria-controls="dashPanel">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg>
@@ -5004,6 +5340,381 @@ button, .btn, .kpi-card {
   </div>
 
   <script>
+    /* === Waghor Safe Storage (localStorage wrapper with in-memory fallback) === */
+    const safeStorage = (() => {
+      const mem = new Map();
+      function getItem(key) {
+        try {
+          const v = window.localStorage.getItem(key);
+          if (v !== null) return v;
+        } catch (_) {}
+        return mem.has(key) ? mem.get(key) : null;
+      }
+      function setItem(key, value) {
+        const str = String(value);
+        try {
+          window.localStorage.setItem(key, str);
+          mem.delete(key);
+          return true;
+        } catch (_) {
+          mem.set(key, str);
+          return false;
+        }
+      }
+      function removeItem(key) {
+        try { window.localStorage.removeItem(key); } catch (_) {}
+        mem.delete(key);
+      }
+      return { getItem, setItem, removeItem };
+    })();
+    window.WaghorSafeStorage = safeStorage;
+
+    /* === Overdrive #1: Offline Photo Queue (IndexedDB) === */
+    window.AquaPhotoQueueIDB = (() => {
+      const DB_NAME = 'waghor_aquaservice_offline_v1';
+      const DB_VERSION = 1;
+      const STORE_NAME = 'photo_batches';
+      let dbPromise = null;
+
+      function isSupported() {
+        return typeof window !== 'undefined' && typeof window.indexedDB !== 'undefined' && window.indexedDB !== null;
+      }
+      function openDb() {
+        if (!isSupported()) return Promise.reject(new Error('IndexedDB not supported'));
+        if (dbPromise) return dbPromise;
+        dbPromise = new Promise((resolve, reject) => {
+          const req = window.indexedDB.open(DB_NAME, DB_VERSION);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(STORE_NAME)) {
+              db.createObjectStore(STORE_NAME, { keyPath: 'id' });
+            }
+          };
+          req.onsuccess = () => {
+            const db = req.result;
+            db.onversionchange = () => { db.close(); dbPromise = null; };
+            db.onclose = () => { dbPromise = null; };
+            resolve(db);
+          };
+          req.onerror = () => {
+            dbPromise = null;
+            reject(req.error || new Error('Failed to open IndexedDB'));
+          };
+        });
+        return dbPromise;
+      }
+      async function putImages(entryId, imagesArray) {
+        if (!isSupported() || !entryId || !Array.isArray(imagesArray) || imagesArray.length === 0) return false;
+        try {
+          const db = await openDb();
+          return await new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE_NAME, 'readwrite');
+            tx.objectStore(STORE_NAME).put({ id: String(entryId), images: imagesArray, updatedAt: Date.now() });
+            tx.oncomplete = () => resolve(true);
+            tx.onerror = () => reject(tx.error);
+            tx.onabort = () => reject(tx.error);
+          });
+        } catch (_) {
+          return false;
+        }
+      }
+      async function getImages(entryId) {
+        if (!isSupported() || !entryId) return [];
+        try {
+          const db = await openDb();
+          return await new Promise((resolve) => {
+            const tx = db.transaction(STORE_NAME, 'readonly');
+            const req = tx.objectStore(STORE_NAME).get(String(entryId));
+            req.onsuccess = () => resolve(req.result && Array.isArray(req.result.images) ? req.result.images : []);
+            req.onerror = () => resolve([]);
+          });
+        } catch (_) {
+          return [];
+        }
+      }
+      async function deleteImages(entryId) {
+        if (!isSupported() || !entryId) return false;
+        try {
+          const db = await openDb();
+          return await new Promise((resolve) => {
+            const tx = db.transaction(STORE_NAME, 'readwrite');
+            tx.objectStore(STORE_NAME).delete(String(entryId));
+            tx.oncomplete = () => resolve(true);
+            tx.onerror = () => resolve(false);
+            tx.onabort = () => resolve(false);
+          });
+        } catch (_) {
+          return false;
+        }
+      }
+      return { isSupported, putImages, getImages, deleteImages };
+    })();
+
+    /* === Overdrive #2: Canvas Image Annotation (Pure DOM API) === */
+    window.AquaImageAnnotator = (() => {
+      const TOOLS = [
+        { id: 'circle', label: 'วงกลม' },
+        { id: 'arrow', label: 'ลูกศร' }
+      ];
+      const COLORS = [
+        { id: '#FACC15', label: 'เหลือง', cls: 'aq-ann-swatch--yellow' },
+        { id: '#DC2626', label: 'แดง', cls: 'aq-ann-swatch--red' }
+      ];
+      let ui = null;
+      const st = { img: null, shapes: [], draft: null, tool: 'circle', color: '#FACC15', drawing: false, pointerId: null, onSave: null, lastFocus: null };
+
+      function mk(tag, cls, txt) {
+        const n = document.createElement(tag);
+        if (cls) n.className = cls;
+        if (typeof txt === 'string') n.textContent = txt;
+        return n;
+      }
+      function getStrokeWidth(canvas) {
+        return Math.max(4, Math.round(Math.max(canvas.width || 1, canvas.height || 1) * 0.007));
+      }
+      function drawShape(ctx, s, lw) {
+        ctx.save();
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.strokeStyle = s.color;
+        ctx.fillStyle = s.color;
+        ctx.lineWidth = lw;
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.65)';
+        ctx.shadowBlur = Math.max(3, lw * 0.9);
+        ctx.shadowOffsetX = 0;
+        ctx.shadowOffsetY = 1;
+        if (s.type === 'circle') {
+          const cx = (s.x1 + s.x2) / 2;
+          const cy = (s.y1 + s.y2) / 2;
+          const rx = Math.abs(s.x2 - s.x1) / 2;
+          const ry = Math.abs(s.y2 - s.y1) / 2;
+          if (rx >= 2 || ry >= 2) {
+            ctx.beginPath();
+            ctx.ellipse(cx, cy, Math.max(rx, 2), Math.max(ry, 2), 0, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+        } else if (s.type === 'arrow') {
+          const dx = s.x2 - s.x1;
+          const dy = s.y2 - s.y1;
+          const len = Math.hypot(dx, dy);
+          if (len >= 4) {
+            const headLen = Math.min(len * 0.45, Math.max(18, lw * 4.5));
+            const ang = Math.atan2(dy, dx);
+            ctx.beginPath();
+            ctx.moveTo(s.x1, s.y1);
+            ctx.lineTo(s.x2, s.y2);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(s.x2, s.y2);
+            ctx.lineTo(s.x2 - headLen * Math.cos(ang - Math.PI / 6), s.y2 - headLen * Math.sin(ang - Math.PI / 6));
+            ctx.lineTo(s.x2 - headLen * Math.cos(ang + Math.PI / 6), s.y2 - headLen * Math.sin(ang + Math.PI / 6));
+            ctx.closePath();
+            ctx.fill();
+          }
+        }
+        ctx.restore();
+      }
+      function renderCanvas() {
+        if (!ui || !st.img) return;
+        const { canvas, ctx, undoBtn, resetBtn } = ui;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(st.img, 0, 0, canvas.width, canvas.height);
+        const lw = getStrokeWidth(canvas);
+        st.shapes.forEach((s) => drawShape(ctx, s, lw));
+        if (st.draft) drawShape(ctx, st.draft, lw);
+        undoBtn.disabled = st.shapes.length === 0;
+        resetBtn.disabled = st.shapes.length === 0;
+      }
+      function toPt(e) {
+        const r = ui.canvas.getBoundingClientRect();
+        const sx = r.width ? ui.canvas.width / r.width : 1;
+        const sy = r.height ? ui.canvas.height / r.height : 1;
+        return {
+          x: Math.max(0, Math.min(ui.canvas.width, (e.clientX - r.left) * sx)),
+          y: Math.max(0, Math.min(ui.canvas.height, (e.clientY - r.top) * sy))
+        };
+      }
+      function syncPressed() {
+        if (!ui) return;
+        ui.toolBtns.forEach((btn, id) => btn.setAttribute('aria-pressed', String(st.tool === id)));
+        ui.colorBtns.forEach((btn, id) => btn.setAttribute('aria-pressed', String(st.color === id)));
+      }
+      function onKeyDown(e) {
+        if (e.key === 'Escape') { e.preventDefault(); closeModal(); }
+      }
+      function closeModal() {
+        if (!ui) return;
+        ui.overlay.hidden = true;
+        st.drawing = false;
+        st.pointerId = null;
+        st.draft = null;
+        document.removeEventListener('keydown', onKeyDown, true);
+        if (st.lastFocus && typeof st.lastFocus.focus === 'function') st.lastFocus.focus();
+        st.lastFocus = null;
+      }
+      function buildUI() {
+        const overlay = mk('div', 'aq-ann-overlay');
+        overlay.hidden = true;
+        overlay.setAttribute('role', 'dialog');
+        overlay.setAttribute('aria-modal', 'true');
+        overlay.setAttribute('aria-label', 'ชี้จุดเสียบนรูปภาพ');
+
+        const header = mk('div', 'aq-ann-header');
+        header.appendChild(mk('h2', 'aq-ann-title', 'ชี้จุดเสียบนรูปภาพ (วงกลม / ลูกศร)'));
+        const closeBtn = mk('button', 'aq-ann-btn', 'ปิด');
+        closeBtn.type = 'button';
+        closeBtn.addEventListener('click', closeModal);
+        header.appendChild(closeBtn);
+
+        const stage = mk('div', 'aq-ann-stage');
+        const canvas = mk('canvas', 'aq-ann-canvas');
+        canvas.setAttribute('aria-label', 'พื้นที่วาดชี้จุดเสีย');
+        stage.appendChild(canvas);
+
+        const toolbar = mk('div', 'aq-ann-toolbar');
+        const rowTools = mk('div', 'aq-ann-row');
+        const rowActions = mk('div', 'aq-ann-row aq-ann-row--actions');
+
+        const toolBtns = new Map();
+        TOOLS.forEach((t) => {
+          const btn = mk('button', 'aq-ann-btn', t.label);
+          btn.type = 'button';
+          btn.setAttribute('aria-pressed', 'false');
+          btn.addEventListener('click', () => { st.tool = t.id; syncPressed(); });
+          toolBtns.set(t.id, btn);
+          rowTools.appendChild(btn);
+        });
+
+        const colorBtns = new Map();
+        COLORS.forEach((c) => {
+          const btn = mk('button', 'aq-ann-btn aq-ann-btn--color');
+          btn.type = 'button';
+          btn.setAttribute('aria-pressed', 'false');
+          btn.setAttribute('aria-label', 'สี' + c.label);
+          btn.appendChild(mk('span', 'aq-ann-swatch ' + c.cls));
+          btn.appendChild(mk('span', '', c.label));
+          btn.addEventListener('click', () => { st.color = c.id; syncPressed(); });
+          colorBtns.set(c.id, btn);
+          rowTools.appendChild(btn);
+        });
+
+        const undoBtn = mk('button', 'aq-ann-btn', 'ย้อนกลับ');
+        undoBtn.type = 'button';
+        undoBtn.addEventListener('click', () => { if (st.shapes.length) { st.shapes.pop(); renderCanvas(); } });
+
+        const resetBtn = mk('button', 'aq-ann-btn', 'ล้างทั้งหมด');
+        resetBtn.type = 'button';
+        resetBtn.addEventListener('click', () => { st.shapes = []; st.draft = null; renderCanvas(); });
+
+        const cancelBtn = mk('button', 'aq-ann-btn aq-ann-btn--cancel', 'ยกเลิก');
+        cancelBtn.type = 'button';
+        cancelBtn.addEventListener('click', closeModal);
+
+        const saveBtn = mk('button', 'aq-ann-btn aq-ann-btn--save', 'บันทึกรูป');
+        saveBtn.type = 'button';
+        saveBtn.addEventListener('click', () => {
+          if (!st.img) return;
+          renderCanvas();
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+          const commaIdx = dataUrl.indexOf(',');
+          const base64 = commaIdx >= 0 ? dataUrl.slice(commaIdx + 1) : '';
+          const cb = st.onSave;
+          closeModal();
+          if (typeof cb === 'function') cb({ dataUrl, base64 });
+        });
+
+        rowActions.appendChild(undoBtn);
+        rowActions.appendChild(resetBtn);
+        rowActions.appendChild(cancelBtn);
+        rowActions.appendChild(saveBtn);
+        toolbar.appendChild(rowTools);
+        toolbar.appendChild(rowActions);
+        overlay.appendChild(header);
+        overlay.appendChild(stage);
+        overlay.appendChild(toolbar);
+        document.body.appendChild(overlay);
+
+        canvas.addEventListener('pointerdown', (e) => {
+          if (e.button !== 0 && e.pointerType === 'mouse') return;
+          e.preventDefault();
+          st.drawing = true;
+          st.pointerId = e.pointerId;
+          if (canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId);
+          const pt = toPt(e);
+          st.draft = { type: st.tool, color: st.color, x1: pt.x, y1: pt.y, x2: pt.x, y2: pt.y };
+          renderCanvas();
+        });
+        canvas.addEventListener('pointermove', (e) => {
+          if (!st.drawing || e.pointerId !== st.pointerId || !st.draft) return;
+          e.preventDefault();
+          const pt = toPt(e);
+          st.draft.x2 = pt.x;
+          st.draft.y2 = pt.y;
+          renderCanvas();
+        });
+        function finishStroke(e) {
+          if (!st.drawing || e.pointerId !== st.pointerId) return;
+          if (st.draft && Math.hypot(st.draft.x2 - st.draft.x1, st.draft.y2 - st.draft.y1) >= 4) {
+            st.shapes.push(st.draft);
+          }
+          st.draft = null;
+          st.drawing = false;
+          st.pointerId = null;
+          renderCanvas();
+        }
+        canvas.addEventListener('pointerup', finishStroke);
+        canvas.addEventListener('pointercancel', finishStroke);
+
+        ui = { overlay, canvas, ctx: canvas.getContext('2d'), toolBtns, colorBtns, undoBtn, resetBtn, saveBtn, cancelBtn };
+      }
+
+      return {
+        open(src, opts) {
+          if (!src) return;
+          if (!ui) buildUI();
+          st.lastFocus = document.activeElement;
+          st.shapes = [];
+          st.draft = null;
+          st.tool = 'circle';
+          st.color = '#FACC15';
+          st.onSave = opts && opts.onSave ? opts.onSave : null;
+          const img = new Image();
+          img.onload = () => {
+            st.img = img;
+            ui.canvas.width = img.naturalWidth;
+            ui.canvas.height = img.naturalHeight;
+            syncPressed();
+            renderCanvas();
+            ui.overlay.hidden = false;
+            document.addEventListener('keydown', onKeyDown, true);
+            ui.saveBtn.focus();
+          };
+          img.onerror = () => closeModal();
+          img.src = src;
+        },
+        close: closeModal
+      };
+    })();
+
+    /* === Overdrive #3: View Transitions API Helper (180ms) === */
+    window.AquaViewTransition = {
+      run(updateDomFn, direction) {
+        if (typeof updateDomFn !== 'function') return;
+        const reduced = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (typeof document.startViewTransition !== 'function' || reduced) {
+          updateDomFn();
+          return;
+        }
+        const root = document.documentElement;
+        root.dataset.vtDir = direction === 'back' ? 'back' : 'forward';
+        const tr = document.startViewTransition(() => updateDomFn());
+        if (tr && tr.finished && typeof tr.finished.finally === 'function') {
+          tr.finished.finally(() => { delete root.dataset.vtDir; });
+        }
+        return tr;
+      }
+    };
+
     const WEB_APP_URL = window.WAGHOR_AQUASERVICE_API_URL
       || 'https://script.google.com/macros/s/AKfycbwcUeTiWoxetMbZHburOufSYC99Mp746wqmr5hkYD2dlrkLk14oqRaZ94WJD9kdSEnblw/exec';
     const DEFAULT_AUTH_URL = 'https://script.google.com/macros/s/AKfycbwd1QzNACiolz6p1VJc_4_TYtrsXojE5TjwmqTf5ju6eKAUrJ-LBO4uaYgx81K9Ow/exec';
@@ -5194,7 +5905,7 @@ button, .btn, .kpi-card {
         return String(window.WAGHOR_AUTH_URL).trim();
       }
       try {
-        const stored = localStorage.getItem('waghor_sso_auth_url');
+        const stored = safeStorage.getItem('waghor_sso_auth_url');
         if (stored && stored.trim()) return stored.trim();
       } catch (_) {}
       return DEFAULT_AUTH_URL;
@@ -5573,7 +6284,7 @@ button, .btn, .kpi-card {
       supportLoadedOnce = false;
       dashLoadedOnce = false;
       if (options && options.clearPersistent) {
-        try { localStorage.removeItem(STORAGE_KEY_SUMMARY_CACHE); } catch (_) {}
+        try { safeStorage.removeItem(STORAGE_KEY_SUMMARY_CACHE); } catch (_) {}
       }
     }
 
@@ -5584,7 +6295,7 @@ button, .btn, .kpi-card {
 
     function loadSyncMeta() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY_SYNC_META);
+        const raw = safeStorage.getItem(STORAGE_KEY_SYNC_META);
         if (!raw) return { summary: {}, staff: 0 };
         const parsed = JSON.parse(raw);
         return {
@@ -5598,7 +6309,7 @@ button, .btn, .kpi-card {
 
     function saveSyncMeta(meta) {
       try {
-        localStorage.setItem(STORAGE_KEY_SYNC_META, JSON.stringify(meta || { summary: {}, staff: 0 }));
+        safeStorage.setItem(STORAGE_KEY_SYNC_META, JSON.stringify(meta || { summary: {}, staff: 0 }));
       } catch (_) {}
     }
 
@@ -5615,7 +6326,7 @@ button, .btn, .kpi-card {
 
     function readCachedSummary(cacheKey) {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY_SUMMARY_CACHE);
+        const raw = safeStorage.getItem(STORAGE_KEY_SUMMARY_CACHE);
         if (!raw) return null;
         const parsed = JSON.parse(raw);
         if (!parsed || typeof parsed !== 'object') return null;
@@ -5629,7 +6340,7 @@ button, .btn, .kpi-card {
     function writeCachedSummary(cacheKey, data) {
       if (!data || !data.ok) return;
       try {
-        const raw = localStorage.getItem(STORAGE_KEY_SUMMARY_CACHE);
+        const raw = safeStorage.getItem(STORAGE_KEY_SUMMARY_CACHE);
         const store = (raw ? JSON.parse(raw) : {}) || {};
         store[cacheKey] = { ts: Date.now(), data };
         const keys = Object.keys(store);
@@ -5641,7 +6352,7 @@ button, .btn, .kpi-card {
             else break;
           }
         }
-        localStorage.setItem(STORAGE_KEY_SUMMARY_CACHE, JSON.stringify(store));
+        safeStorage.setItem(STORAGE_KEY_SUMMARY_CACHE, JSON.stringify(store));
       } catch (_) {}
     }
 
@@ -5708,7 +6419,7 @@ button, .btn, .kpi-card {
 
     function loadOutbox() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY_OUTBOX);
+        const raw = safeStorage.getItem(STORAGE_KEY_OUTBOX);
         if (!raw) return [];
         const arr = JSON.parse(raw);
         return Array.isArray(arr) ? arr : [];
@@ -5719,7 +6430,7 @@ button, .btn, .kpi-card {
 
     function saveOutbox(queue) {
       try {
-        localStorage.setItem(STORAGE_KEY_OUTBOX, JSON.stringify(Array.isArray(queue) ? queue : []));
+        safeStorage.setItem(STORAGE_KEY_OUTBOX, JSON.stringify(Array.isArray(queue) ? queue : []));
       } catch (_) {}
       updateOutboxUI();
     }
@@ -5744,19 +6455,44 @@ button, .btn, .kpi-card {
       }
     }
 
-    function enqueueOutbox(payload) {
-      if (getPayloadByteSize(payload) > OUTBOX_MAX_BYTES) {
+    async function enqueueOutbox(payload) {
+      const entryId = `OUT_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+      const rawImages = Array.isArray(payload && payload.images) ? payload.images : [];
+      const metaPayload = Object.assign({}, payload, { images: [] });
+      let hasOfflineImages = false;
+      let offlineImageCount = 0;
+      let imagesDroppedOffline = false;
+
+      if (rawImages.length > 0) {
+        const stored = window.AquaPhotoQueueIDB
+          ? await window.AquaPhotoQueueIDB.putImages(entryId, rawImages)
+          : false;
+        if (stored) {
+          hasOfflineImages = true;
+          offlineImageCount = rawImages.length;
+        } else {
+          imagesDroppedOffline = true;
+        }
+      }
+
+      if (getPayloadByteSize(metaPayload) > OUTBOX_MAX_BYTES) {
+        if (hasOfflineImages && window.AquaPhotoQueueIDB) {
+          await window.AquaPhotoQueueIDB.deleteImages(entryId);
+        }
         return { ok: false, payloadTooLarge: true, queued: loadOutbox().length };
       }
       const queue = loadOutbox();
       const entry = {
-        id: `OUT_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-        payload,
+        id: entryId,
+        payload: metaPayload,
+        hasOfflineImages,
+        offlineImageCount,
+        imagesDroppedOffline,
         createdAt: Date.now()
       };
       queue.push(entry);
       saveOutbox(queue);
-      return { ok: true, entry, queued: queue.length };
+      return { ok: true, entry, queued: queue.length, hasOfflineImages, offlineImageCount, imagesDroppedOffline };
     }
 
     function applyOptimisticTicketMutation(payload) {
@@ -5839,7 +6575,15 @@ button, .btn, .kpi-card {
         while (remaining.length > 0) {
           const item = remaining[0];
           try {
-            await postApiAction(item.payload);
+            const sendPayload = Object.assign({}, item.payload);
+            if (item.hasOfflineImages && window.AquaPhotoQueueIDB) {
+              const restoredImgs = await window.AquaPhotoQueueIDB.getImages(item.id);
+              if (restoredImgs.length > 0) sendPayload.images = restoredImgs;
+            }
+            await postApiAction(sendPayload);
+            if (item.hasOfflineImages && window.AquaPhotoQueueIDB) {
+              await window.AquaPhotoQueueIDB.deleteImages(item.id);
+            }
             remaining.shift();
             flushedCount++;
             saveOutbox(remaining);
@@ -5855,6 +6599,9 @@ button, .btn, .kpi-card {
             if (err && err.isAuthError) {
               saveOutbox(remaining);
               return false;
+            }
+            if (item.hasOfflineImages && window.AquaPhotoQueueIDB) {
+              await window.AquaPhotoQueueIDB.deleteImages(item.id);
             }
             // Explicit server rejection -> drop invalid queued entry and notify user
             remaining.shift();
@@ -6358,11 +7105,22 @@ button, .btn, .kpi-card {
         else btn.removeAttribute('aria-current');
       });
 
-      formPanel.classList.toggle('hidden', !isForm);
-      myPanel.classList.toggle('hidden', !isMy);
-      supportPanel.classList.toggle('hidden', !isSupport);
-      dashPanel.classList.toggle('hidden', !isDash);
-      mainContainer.classList.toggle('wide-mode', !isForm);
+      const tabOrder = { form: 0, my: 1, support: 2, dash: 3 };
+      const prevTab = typeof switchTab._lastTab === 'string' ? switchTab._lastTab : target;
+      const vtDir = (tabOrder[target] || 0) < (tabOrder[prevTab] || 0) ? 'back' : 'forward';
+      const togglePanels = () => {
+        formPanel.classList.toggle('hidden', !isForm);
+        myPanel.classList.toggle('hidden', !isMy);
+        supportPanel.classList.toggle('hidden', !isSupport);
+        dashPanel.classList.toggle('hidden', !isDash);
+        mainContainer.classList.toggle('wide-mode', !isForm);
+      };
+      if (prevTab !== target && window.AquaViewTransition) {
+        window.AquaViewTransition.run(togglePanels, vtDir);
+      } else {
+        togglePanels();
+      }
+      switchTab._lastTab = target;
 
       syncSideNavActiveTab();
 
@@ -6506,7 +7264,7 @@ button, .btn, .kpi-card {
 
     function readCachedStaffList() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY_STAFF_CACHE);
+        const raw = safeStorage.getItem(STORAGE_KEY_STAFF_CACHE);
         if (!raw) return null;
         const parsed = JSON.parse(raw);
         const list = Array.isArray(parsed)
@@ -6520,7 +7278,7 @@ button, .btn, .kpi-card {
     function writeCachedStaffList(staffList) {
       try {
         if (!Array.isArray(staffList) || staffList.length === 0) return;
-        localStorage.setItem(STORAGE_KEY_STAFF_CACHE, JSON.stringify({
+        safeStorage.setItem(STORAGE_KEY_STAFF_CACHE, JSON.stringify({
           ts: Date.now(),
           staff: staffList
         }));
@@ -6673,9 +7431,11 @@ button, .btn, .kpi-card {
 
       const filesToProcess = incoming.slice(0, remainingSlots);
       imgStatus.style.display = 'block';
-      imgStatus.textContent = `กำลังย่อขนาดรูปภาพ ${filesToProcess.length} รูป...`;
+      imgStatus.textContent = `กำลังบีบอัดรูป 1/${filesToProcess.length}...`;
 
-      for (const file of filesToProcess) {
+      for (let i = 0; i < filesToProcess.length; i++) {
+        const file = filesToProcess[i];
+        imgStatus.textContent = `กำลังบีบอัดรูป ${i + 1}/${filesToProcess.length}...`;
         if (!file.type || !file.type.startsWith('image/')) {
           warnings.push(`ข้ามไฟล์ "${file.name}" เนื่องจากไม่ใช่ไฟล์รูปภาพ`);
           continue;
@@ -6787,8 +7547,29 @@ button, .btn, .kpi-card {
         badge.className = 'img-badge';
         badge.textContent = `#${idx + 1}`;
 
+        const annotateBtn = document.createElement('button');
+        annotateBtn.type = 'button';
+        annotateBtn.className = 'annotate-btn';
+        annotateBtn.textContent = 'ชี้จุดเสีย';
+        annotateBtn.setAttribute('aria-label', `วาดชี้จุดเสียบนรูปที่ ${idx + 1}`);
+        annotateBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (!window.AquaImageAnnotator) return;
+          window.AquaImageAnnotator.open(imgObj.previewUrl, {
+            onSave({ dataUrl, base64 }) {
+              attachedImages[idx] = Object.assign({}, imgObj, {
+                mimeType: 'image/jpeg',
+                data: base64,
+                previewUrl: dataUrl
+              });
+              renderImageGrid();
+            }
+          });
+        });
+
         card.appendChild(imgEl);
         card.appendChild(delBtn);
+        card.appendChild(annotateBtn);
         card.appendChild(badge);
         imgGrid.appendChild(card);
       });
@@ -6855,38 +7636,103 @@ button, .btn, .kpi-card {
       }
     }
 
+    function copyTicketIdWithFallback(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text).catch(() => fallbackCopyTicketId(text));
+      }
+      return fallbackCopyTicketId(text);
+    }
+    function fallbackCopyTicketId(text) {
+      return new Promise((resolve, reject) => {
+        const ta = document.createElement('textarea');
+        ta.value = String(text);
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          if (ok) resolve(); else reject(new Error('copy failed'));
+        } catch (err) {
+          document.body.removeChild(ta);
+          reject(err);
+        }
+      });
+    }
+
     function showSuccess(res) {
-      statusBox.className = 'alert success';
+      statusBox.className = 'alert success has-ticket-card';
       statusBox.setAttribute('role', 'status');
       statusBox.textContent = '';
 
-      const title = document.createElement('div');
-      title.className = 'alert-title';
-      title.textContent = 'บันทึกใบแจ้งซ่อมเรียบร้อยแล้ว!';
-
-      const meta = document.createElement('div');
       const jobId = res.jobId != null ? String(res.jobId) : '-';
       const sheetName = res.sheetName != null ? String(res.sheetName) : '-';
       const rowNumber = res.rowNumber != null ? String(res.rowNumber) : '-';
-      meta.textContent = `รหัสคิวพิมพ์: ${jobId} | แท็บ: ${sheetName} (แถวที่ ${rowNumber})`;
 
-      const desc = document.createElement('div');
-      desc.textContent = 'ระบบได้ส่งใบแจ้งซ่อมเข้าคิวเครื่องปริ้นอัตโนมัติแล้ว';
+      const card = document.createElement('div');
+      card.className = 'success-ticket-card';
 
-      statusBox.appendChild(title);
-      statusBox.appendChild(meta);
-      statusBox.appendChild(desc);
+      const title = document.createElement('div');
+      title.className = 'success-ticket-title';
+      title.textContent = 'บันทึกใบแจ้งซ่อมเรียบร้อยแล้ว!';
+      card.appendChild(title);
+
+      const idRow = document.createElement('div');
+      idRow.className = 'success-ticket-id-row';
+
+      const idPlate = document.createElement('span');
+      idPlate.className = 'ticket-id-plate';
+      idPlate.textContent = jobId;
+      idRow.appendChild(idPlate);
+
+      const copyBtn = document.createElement('button');
+      copyBtn.type = 'button';
+      copyBtn.className = 'success-ticket-copy-btn';
+      copyBtn.textContent = 'คัดลอกรหัสใบงาน';
+      let copyTimer = null;
+      copyBtn.addEventListener('click', () => {
+        copyTicketIdWithFallback(jobId).then(() => {
+          copyBtn.textContent = 'คัดลอกแล้ว ✓';
+          copyBtn.classList.add('is-copied');
+          if (copyTimer) clearTimeout(copyTimer);
+          copyTimer = setTimeout(() => {
+            copyBtn.textContent = 'คัดลอกรหัสใบงาน';
+            copyBtn.classList.remove('is-copied');
+          }, 2000);
+        }).catch(() => {
+          copyBtn.textContent = 'คัดลอกไม่สำเร็จ';
+        });
+      });
+      idRow.appendChild(copyBtn);
+      card.appendChild(idRow);
+
+      const meta = document.createElement('div');
+      meta.className = 'success-ticket-meta';
+      meta.textContent = `แท็บ: ${sheetName} (แถวที่ ${rowNumber})`;
+      card.appendChild(meta);
+
+      const printBadge = document.createElement('div');
+      printBadge.className = 'success-ticket-print-badge';
+      printBadge.textContent = 'ส่งเข้าคิวเครื่องพิมพ์อัตโนมัติ (Brother DCP-T220) แล้ว';
+      card.appendChild(printBadge);
 
       if (isSafeGoogleDocUrl(res.docUrl)) {
         const link = document.createElement('a');
-        link.className = 'doc-link';
+        link.className = 'success-ticket-doc-link';
         link.href = res.docUrl;
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
         link.textContent = 'เปิดดูเอกสารใบแจ้งซ่อม (Google Doc)';
-        statusBox.appendChild(link);
+        card.appendChild(link);
       }
 
+      statusBox.appendChild(card);
+
+      if (typeof window.__aquaSaveLastContext === 'function') {
+        window.__aquaSaveLastContext();
+      }
       invalidateSummaryCache();
       scrollToStatus();
     }
@@ -6903,8 +7749,13 @@ button, .btn, .kpi-card {
       const body = document.createElement('div');
       body.textContent = msg;
 
+      const recovery = document.createElement('div');
+      recovery.className = 'aq-error-recovery';
+      recovery.textContent = 'หากระบบบันทึกใบงานลงคิวแล้ว ใบงานจะถูกเก็บใน PrintQueue และพิมพ์อัตโนมัติทันทีเมื่อเครื่องพิมพ์ออนไลน์';
+
       statusBox.appendChild(title);
       statusBox.appendChild(body);
+      statusBox.appendChild(recovery);
       scrollToStatus();
     }
 
@@ -7009,10 +7860,13 @@ button, .btn, .kpi-card {
           renderImageGrid();
         } catch (err) {
           if (isNetworkOrTimeoutError(err)) {
-            const qRes = enqueueOutbox(payload);
+            const qRes = await enqueueOutbox(payload);
             if (qRes.ok) {
               statusBox.className = 'alert success';
-              statusBox.textContent = `ไม่มีสัญญาณอินเทอร์เน็ต — บันทึกใบแจ้งซ่อมไว้ในคิวออฟไลน์แล้ว (${qRes.queued} รายการ) ระบบจะส่งให้อัตโนมัติเมื่อออนไลน์`;
+              const imgNote = qRes.hasOfflineImages
+                ? ` (เก็บรูปภาพ ${qRes.offlineImageCount} รูปในเครื่องแล้ว)`
+                : (qRes.imagesDroppedOffline ? ' (เบราว์เซอร์ไม่รองรับเก็บรูปออฟไลน์ — บันทึกเฉพาะข้อความ)' : '');
+              statusBox.textContent = `ไม่มีสัญญาณอินเทอร์เน็ต — บันทึกใบแจ้งซ่อมไว้ในคิวออฟไลน์แล้ว (${qRes.queued} รายการ)${imgNote} ระบบจะส่งให้อัตโนมัติเมื่อออนไลน์`;
               if (typeof window.__aquaClearDraft === 'function') window.__aquaClearDraft();
               scrollToStatus();
               setActiveSourceRef_('');
@@ -7047,8 +7901,8 @@ button, .btn, .kpi-card {
 
     // ---------------- Shared Ticket & Status Helpers ----------------
     function getScoreBadgeClass(score) {
-      if (score >= 30) return 'score-badge score-critical';
-      if (score >= 15) return 'score-badge score-high';
+      if (score >= 30) return 'score-badge score-critical sla-timer-plate';
+      if (score >= 15) return 'score-badge score-high sla-timer-plate';
       if (score >= 7) return 'score-badge score-mid';
       return 'score-badge score-low';
     }
@@ -7839,7 +8693,7 @@ button, .btn, .kpi-card {
           await loadMyPendingRepairs({ forceRefresh: true });
         } catch (err) {
           if (isNetworkOrTimeoutError(err)) {
-            const qRes = enqueueOutbox(actionPayload);
+            const qRes = await enqueueOutbox(actionPayload);
             if (qRes.ok) {
               showMyToast('success', `ไม่มีอินเทอร์เน็ต — บันทึกรายการไว้ในคิวออฟไลน์แล้ว (รอซิงค์ ${qRes.queued} รายการ)`);
               return;
@@ -8036,7 +8890,7 @@ button, .btn, .kpi-card {
         td.className = 'empty-state';
         td.textContent = query
           ? 'ไม่พบใบงานที่ตรงกับคำค้นหา'
-          : 'ไม่มีใบงานในตัวกรองที่เลือก';
+          : (catScoped.length === 0 ? 'เครื่องมือพร้อม — ไม่มีงานซ่อมค้าง' : 'ไม่มีใบงานในตัวกรองที่เลือก');
         tr.appendChild(td);
         supportTableBody.appendChild(tr);
         return;
@@ -8240,7 +9094,7 @@ button, .btn, .kpi-card {
           await loadSupportBoard({ forceRefresh: true });
         } catch (err) {
           if (isNetworkOrTimeoutError(err)) {
-            const qRes = enqueueOutbox(actionPayload);
+            const qRes = await enqueueOutbox(actionPayload);
             if (qRes.ok) {
               showSupportToast('success', `ไม่มีอินเทอร์เน็ต — บันทึกการมอบหมายงานไว้ในคิวออฟไลน์แล้ว (รอซิงค์ ${qRes.queued} รายการ)`);
               return;
@@ -8270,7 +9124,7 @@ button, .btn, .kpi-card {
           await loadSupportBoard({ forceRefresh: true });
         } catch (err) {
           if (isNetworkOrTimeoutError(err)) {
-            const qRes = enqueueOutbox(actionPayload);
+            const qRes = await enqueueOutbox(actionPayload);
             if (qRes.ok) {
               showSupportToast('success', `ไม่มีอินเทอร์เน็ต — บันทึกการรับงานไว้ในคิวออฟไลน์แล้ว (รอซิงค์ ${qRes.queued} รายการ)`);
               return;
@@ -8313,7 +9167,7 @@ button, .btn, .kpi-card {
           }
         } catch (err) {
           if (isNetworkOrTimeoutError(err)) {
-            const qRes = enqueueOutbox(actionPayload);
+            const qRes = await enqueueOutbox(actionPayload);
             if (qRes.ok) {
               const qMsg = `ไม่มีอินเทอร์เน็ต — บันทึกสถานะไว้ในคิวออฟไลน์แล้ว (รอซิงค์ ${qRes.queued} รายการ)`;
               if (sourceView === 'my') showMyToast('success', qMsg);
@@ -9100,18 +9954,28 @@ button, .btn, .kpi-card {
       }
 
       function goToWizardStep(stepIdx, shouldScroll) {
-        currentWizardStep = Math.max(0, Math.min(2, stepIdx));
-        clearWizardErrors();
-        stepCards.forEach((card, i) => {
-          if (!card) return;
-          const isCur = i === currentWizardStep;
-          card.classList.toggle('is-step-hidden', !isCur);
-          card.classList.toggle('is-step-active', isCur);
-        });
-        if (sideStepStatus) {
-          sideStepStatus.textContent = `STEP 0${currentWizardStep + 1} / 03`;
+        const nextStep = Math.max(0, Math.min(2, stepIdx));
+        const dir = nextStep < currentWizardStep ? 'back' : 'forward';
+        const changed = nextStep !== currentWizardStep;
+        const applyStep = () => {
+          currentWizardStep = nextStep;
+          clearWizardErrors();
+          stepCards.forEach((card, i) => {
+            if (!card) return;
+            const isCur = i === currentWizardStep;
+            card.classList.toggle('is-step-hidden', !isCur);
+            card.classList.toggle('is-step-active', isCur);
+          });
+          if (sideStepStatus) {
+            sideStepStatus.textContent = `STEP 0${currentWizardStep + 1} / 03`;
+          }
+          updateLiveSpecAndStepper();
+        };
+        if (changed && shouldScroll && window.AquaViewTransition) {
+          window.AquaViewTransition.run(applyStep, dir);
+        } else {
+          applyStep();
         }
-        updateLiveSpecAndStepper();
         if (shouldScroll) {
           const topEl = document.querySelector('.guided-stepper');
           if (topEl) topEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -9515,10 +10379,42 @@ button, .btn, .kpi-card {
       }
       window.__aquaClearDraft = function () { clearDraft(false); };
 
+      var LAST_CTX_KEY = 'aquaservice_last_ctx_v1';
+      window.__aquaSaveLastContext = function () {
+        try {
+          var payload = {
+            category: catEl ? String(catEl.value || '') : '',
+            buildingSelect: bldEl ? String(bldEl.value || '') : ''
+          };
+          if (!payload.category && !payload.buildingSelect) return;
+          (window.WaghorSafeStorage || localStorage).setItem(LAST_CTX_KEY, JSON.stringify(payload));
+        } catch (_) {}
+      };
+      function applyLastContextIfNoDraft() {
+        try {
+          var rawCtx = (window.WaghorSafeStorage || localStorage).getItem(LAST_CTX_KEY);
+          if (!rawCtx) return;
+          var ctx = JSON.parse(rawCtx);
+          if (!ctx || typeof ctx !== 'object') return;
+          if (catEl && ctx.category) {
+            catEl.value = ctx.category;
+            catEl.dispatchEvent(new Event('change', { bubbles: true }));
+          }
+          if (bldEl && ctx.buildingSelect) {
+            bldEl.value = ctx.buildingSelect;
+            bldEl.dispatchEvent(new Event('change', { bubbles: true }));
+          }
+          if (typeof window.__aquaUpdateLiveSpec === 'function') window.__aquaUpdateLiveSpec();
+        } catch (_) {}
+      }
+
       function restoreDraft() {
         try {
-          var raw = localStorage.getItem(DRAFT_KEY);
-          if (!raw) return;
+          var raw = (window.WaghorSafeStorage || localStorage).getItem(DRAFT_KEY);
+          if (!raw) {
+            applyLastContextIfNoDraft();
+            return;
+          }
           var d = JSON.parse(raw);
           if (!hasMeaningfulDraft(d)) return;
           if (catEl && d.category) {

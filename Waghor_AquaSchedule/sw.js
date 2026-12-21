@@ -1,15 +1,24 @@
 const CACHE_PREFIX = 'waghor-aquaschedule-';
-const CACHE_NAME = 'waghor-aquaschedule-v1.1.4';
+const CACHE_NAME = 'waghor-aquaschedule-v1.2.1';
+const FETCH_TIMEOUT_MS = 4000;
 
 const ASSETS_TO_CACHE = [
   './manifest.json',
   './',
   './index.html',
-  '../shared/splash/waghor_splash.css',
-  '../shared/splash/waghor_splash.js',
-  'https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js',
+  './assets/logo.webp',
+  './assets/calendar-icon.webp',
+  './assets/waka-mascot.webp',
+  '../shared/splash/waghor_splash.css?v=20261221',
+  '../shared/splash/waghor_splash.js?v=20261221',
+  '/WaghorHub/icons/splash-dolphin-emblem.webp',
+  '../shared/auth/waghor_auth.css?v=20261219',
+  '../shared/auth/waghor_auth.js?v=20261219',
+  '../shared/ui/waghor_design_tokens.css?v=20261219',
+  '../shared/ui/waghor_senior_ui.css',
+  '../shared/ui/waghor_senior_ui.js',
   'https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js',
-  'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap'
+  'https://fonts.googleapis.com/css2?family=Anuphan:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap'
 ];
 
 const ALLOWED_CDN_ORIGINS = new Set([
@@ -18,6 +27,17 @@ const ALLOWED_CDN_ORIGINS = new Set([
   'https://cdn.jsdelivr.net',
   'https://unpkg.com'
 ]);
+
+function fetchWithTimeout(request, timeoutMs = FETCH_TIMEOUT_MS) {
+  if (typeof AbortController === 'undefined') {
+    return fetch(request);
+  }
+  const controller = new AbortController();
+  const timerId = setTimeout(() => controller.abort(), timeoutMs);
+  return fetch(request, { signal: controller.signal }).finally(() => {
+    clearTimeout(timerId);
+  });
+}
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -72,6 +92,16 @@ function offlineFallbackResponse(isNavigate) {
   return new Response('', { status: 503, statusText: 'Service Unavailable' });
 }
 
+async function matchNavigateFallback(request) {
+  const cachedExact = await caches.match(request);
+  if (cachedExact) return cachedExact;
+  const cachedIndex = await caches.match('./index.html');
+  if (cachedIndex) return cachedIndex;
+  const cachedRoot = await caches.match('./');
+  if (cachedRoot) return cachedRoot;
+  return offlineFallbackResponse(true);
+}
+
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
@@ -92,9 +122,10 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // Network-first with timeout fallback for HTML navigations (lie-fi resilience)
   if (request.mode === 'navigate' || request.destination === 'document') {
     event.respondWith(
-      fetch(request)
+      fetchWithTimeout(request, FETCH_TIMEOUT_MS)
         .then((response) => {
           if (isCacheableResponse(response, url)) {
             const clone = response.clone();
@@ -102,22 +133,17 @@ self.addEventListener('fetch', (event) => {
           }
           return response;
         })
-        .catch(() =>
-          caches.match(request)
-            .then((cached) => cached || caches.match('./index.html'))
-            .then((cached) => cached || caches.match('./'))
-            .then((cached) => cached || offlineFallbackResponse(true))
-            .catch(() => offlineFallbackResponse(true))
-        )
+        .catch(() => matchNavigateFallback(request).catch(() => offlineFallbackResponse(true)))
     );
     return;
   }
 
+  // Cache-first with timeout-bounded network fill for static & allowed CDN assets
   event.respondWith(
     caches.match(request)
       .then((cached) => {
         if (cached) return cached;
-        return fetch(request).then((networkResponse) => {
+        return fetchWithTimeout(request, FETCH_TIMEOUT_MS).then((networkResponse) => {
           if (isCacheableResponse(networkResponse, url)) {
             const clone = networkResponse.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(request, clone)).catch(() => {});

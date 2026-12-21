@@ -1,25 +1,30 @@
 const CACHE_PREFIX = 'waghor-aqualog-';
-const CACHE_NAME = 'waghor-aqualog-v1.2.5';
+const CACHE_NAME = 'waghor-aqualog-v1.2.7';
 
 const ASSETS_TO_CACHE = [
   './manifest.json',
   './',
   './index.html',
+  './logo.webp',
+  './garuda.png',
   '../shared/auth/waghor_auth.css',
   '../shared/auth/waghor_auth.js',
-  '../shared/splash/waghor_splash.css',
-  '../shared/splash/waghor_splash.js',
+  '../shared/splash/waghor_splash.css?v=20261221',
+  '../shared/splash/waghor_splash.js?v=20261221',
+  '/WaghorHub/icons/splash-dolphin-emblem.webp',
+  '../shared/ui/waghor_design_tokens.css',
   '../shared/ui/waghor_senior_ui.css',
   '../shared/ui/waghor_senior_ui.js',
   '../shared/export/waghor_export.js',
   'https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js',
-  'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap'
+  'https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap'
 ];
 
 const ALLOWED_CDN_ORIGINS = new Set([
   'https://fonts.googleapis.com',
   'https://fonts.gstatic.com',
-  'https://unpkg.com'
+  'https://unpkg.com',
+  'https://cdn.jsdelivr.net'
 ]);
 
 self.addEventListener('install', (event) => {

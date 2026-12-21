@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="th" data-waghor-app="aquatag">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#0B1F3A" />
   <meta name="description" content="ระบบสร้างและจัดการป้ายชื่อสัตว์น้ำ พิพิธภัณฑ์สัตว์น้ำหว้ากอ" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://upload.wikimedia.org https://commons.wikimedia.org https://inaturalist-open-data.s3.amazonaws.com https://static.inaturalist.org; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://api.inaturalist.org https://commons.wikimedia.org https://upload.wikimedia.org https://inaturalist-open-data.s3.amazonaws.com https://static.inaturalist.org; object-src 'none'; base-uri 'self';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://upload.wikimedia.org https://commons.wikimedia.org https://inaturalist-open-data.s3.amazonaws.com https://static.inaturalist.org; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://api.inaturalist.org https://commons.wikimedia.org https://upload.wikimedia.org https://inaturalist-open-data.s3.amazonaws.com https://static.inaturalist.org; object-src 'none'; base-uri 'self';" />
   <title>Waghor AquaTag | ระบบสร้างป้ายชื่อสัตว์น้ำ พิพิธภัณฑ์สัตว์น้ำหว้ากอ</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="/WaghorHub/icons/icon-192.png" />
@@ -18,7 +18,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../shared/auth/waghor_auth.css?v=20261219" />
   <script src="../shared/auth/waghor_auth.js?v=20261219"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
   <style>
     :root {
       --bg-canvas: #F6F8FB;
@@ -750,6 +749,10 @@
 
     .sign-photo-frame.has-photo {
       cursor: grab;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
     }
 
     .sign-photo-frame.dragging {
@@ -1113,6 +1116,51 @@
     .toast.success { background: #065F46; }
     .toast.error { background: #9F1239; }
 
+    .toast-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .toast-action {
+      flex-shrink: 0;
+      padding: 4px 10px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .toast-action:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .recovery-inline {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid #FECDD3;
+      background: #FFF1F2;
+      color: #9F1239;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
     @keyframes fadeSlide {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
@@ -1381,11 +1429,140 @@
     body { padding-bottom: max(16px, env(safe-area-inset-bottom)); }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto !important; }
-      .toast, .modal, .modal-backdrop, .btn, .species-item, .tab-btn, .field input, .field select, .field textarea {
+      .toast, .modal, .modal-backdrop, .btn, .species-item, .tab-btn, .field input, .field select, .field textarea, .safe-zone-overlay {
         animation: none !important;
         transition: none !important;
       }
     }
+
+  /* Safe-area padding for notched mobile devices */
+  .topbar {
+    padding-top: max(12px, env(safe-area-inset-top));
+    padding-right: max(20px, env(safe-area-inset-right));
+    padding-left: max(20px, env(safe-area-inset-left));
+  }
+  .modal-backdrop {
+    padding-top: max(16px, env(safe-area-inset-top));
+    padding-right: max(16px, env(safe-area-inset-right));
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+    padding-left: max(16px, env(safe-area-inset-left));
+  }
+  .app-footer {
+    padding-right: max(20px, env(safe-area-inset-right));
+    padding-bottom: max(14px, env(safe-area-inset-bottom));
+    padding-left: max(20px, env(safe-area-inset-left));
+  }
+  .toast-stack {
+    right: max(18px, env(safe-area-inset-right));
+    bottom: max(18px, env(safe-area-inset-bottom));
+  }
+  @media (max-width: 720px) {
+    .topbar {
+      padding-right: max(12px, env(safe-area-inset-right));
+      padding-left: max(12px, env(safe-area-inset-left));
+    }
+    .workspace {
+      padding-right: max(12px, env(safe-area-inset-right));
+      padding-left: max(12px, env(safe-area-inset-left));
+    }
+  }
+
+  /* Tabular numerals for dimensions, sliders, timers & batch counters */
+  .dim-badge,
+  #dimReadout,
+  #tankSummaryText,
+  .slider-val,
+  .qc-val,
+  #zoomVal,
+  #rotateVal,
+  #panXVal,
+  #panYVal,
+  #qZoomVal,
+  #qRotateVal,
+  #qPanXVal,
+  #qPanYVal,
+  #aiStatusBox,
+  #tankCountBadge,
+  #speciesCountBadge,
+  #batchSelectedCount,
+  #batchProgressText,
+  .batch-row,
+  .safe-zone-badge {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Keyboard focus visibility for custom role="button" cards */
+  .species-item:focus-visible,
+  .eco-card:focus-visible {
+    outline: 2px solid var(--ocean-600) !important;
+    outline-offset: 2px !important;
+  }
+
+  /* Bolder: Darkroom Stage (Marine Navy backlight frame around sign preview) */
+  .sign-stage-wrap {
+    background: radial-gradient(circle at 50% 45%, #132F54 0%, var(--navy-900) 72%);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    position: relative;
+  }
+
+  /* Bolder: Unified Export Bar polish */
+  .export-bar {
+    padding-top: 12px;
+    border-top: 1px solid var(--slate-200);
+  }
+  .btn-safe-zone[aria-pressed="true"] {
+    background: var(--navy-900);
+    color: #FFFFFF;
+    border-color: var(--navy-900);
+  }
+
+  /* Overdrive 3: Live Aspect-Ratio & Safe-Zone Overlay (HTML only; never in canvas export) */
+  .safe-zone-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 30;
+    opacity: 0;
+    transition: opacity 0.16s ease;
+  }
+  .sign-card.show-safe-zone .safe-zone-overlay {
+    opacity: 1;
+  }
+  .safe-zone-bleed {
+    position: absolute;
+    inset: 5%;
+    border: 1.5px dashed rgba(56, 189, 248, 0.88);
+    box-shadow: inset 0 0 0 1px rgba(11, 31, 58, 0.35);
+    border-radius: 2px;
+  }
+  .safe-zone-thirds {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+  }
+  .safe-zone-thirds > span {
+    border-right: 1px solid rgba(255, 255, 255, 0.28);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+  }
+  .safe-zone-thirds > span:nth-child(3n) { border-right: none; }
+  .safe-zone-thirds > span:nth-child(n+7) { border-bottom: none; }
+  .safe-zone-badge {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(11, 31, 58, 0.86);
+    border: 1px solid rgba(56, 189, 248, 0.65);
+    color: #E0F2FE;
+    font-size: 0.68rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.01em;
+  }
     #offlineBanner {
       display: none;
       position: sticky;
@@ -1448,8 +1625,8 @@
       50% { opacity: 0.45; transform: scale(0.8); }
     }
   </style>
-  <link rel="stylesheet" href="../shared/splash/waghor_splash.css?v=20261219" />
-  <script src="../shared/splash/waghor_splash.js?v=20261219"></script>
+  <link rel="stylesheet" href="../shared/splash/waghor_splash.css?v=20261221" />
+  <script src="../shared/splash/waghor_splash.js?v=20261221"></script>
   <style id="waghor-micro-ux-css">
     .wmi-btn-loading {
       position: relative;
@@ -2482,10 +2659,13 @@
         <div class="card-body">
           <div class="preview-toolbar" style="margin-bottom: 12px;">
             <div class="segmented" role="group" aria-label="โหมดความยาวข้อความ">
-              <button type="button" class="active" id="modeStdBtn">โหมดมาตรฐาน</button>
-              <button type="button" id="modeCmpBtn">โหมดกระชับ</button>
+              <button type="button" class="active" id="modeStdBtn" aria-pressed="true">โหมดมาตรฐาน</button>
+              <button type="button" id="modeCmpBtn" aria-pressed="false">โหมดกระชับ</button>
             </div>
-            <div class="dim-badge" id="dimReadout">40 × 22.5 cm • ส่งออก 1920 × 1080 px</div>
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <button type="button" class="btn btn-outline btn-sm btn-safe-zone" id="btnToggleSafeZone" aria-pressed="false" aria-controls="safeZoneOverlay">กรอบระยะปลอดภัย</button>
+              <div class="dim-badge" id="dimReadout">40 × 22.5 cm • ส่งออก 1920 × 1080 px</div>
+            </div>
           </div>
 
           <div class="sign-stage-wrap" id="signStageWrap">
@@ -2582,6 +2762,16 @@
                 <div class="sign-bottom-divider"></div>
                 <p class="sign-bottom-desc" id="pvDesc">-</p>
               </div>
+
+              <div class="safe-zone-overlay" id="safeZoneOverlay" aria-hidden="true">
+                <div class="safe-zone-thirds">
+                  <span></span><span></span><span></span>
+                  <span></span><span></span><span></span>
+                  <span></span><span></span><span></span>
+                </div>
+                <div class="safe-zone-bleed"></div>
+                <div class="safe-zone-badge" id="safeZoneRatioBadge">16:9 · 40 × 22.5 cm</div>
+              </div>
             </div>
           </div>
 
@@ -2589,13 +2779,13 @@
           <div class="quick-crop-bar" id="quickCropBar">
             <div class="quick-crop-top">
               <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
-                <button class="btn btn-primary btn-sm" id="btnQuickInsertPhoto" type="button">+ แทรกรูปปลาเอง</button>
-                <button class="btn btn-outline btn-sm" id="btnQuickRotL" type="button">↺ -90°</button>
-                <button class="btn btn-outline btn-sm" id="btnQuickRotR" type="button">↻ +90°</button>
-                <button class="btn btn-outline btn-sm" id="btnQuickFlipH" type="button">⇄ กลับด้าน</button>
-                <button class="btn btn-outline btn-sm" id="btnQuickResetCrop" type="button">รีเซ็ตกรอบ</button>
+                <button class="btn btn-primary btn-sm" id="btnQuickInsertPhoto" type="button" aria-label="แทรกรูปปลาจากเครื่อง">+ แทรกรูปปลาเอง</button>
+                <button class="btn btn-outline btn-sm" id="btnQuickRotL" type="button" aria-label="หมุนภาพทวนเข็มนาฬิกา 90 องศา">↺ -90°</button>
+                <button class="btn btn-outline btn-sm" id="btnQuickRotR" type="button" aria-label="หมุนภาพตามเข็มนาฬิกา 90 องศา">↻ +90°</button>
+                <button class="btn btn-outline btn-sm" id="btnQuickFlipH" type="button" aria-label="กลับด้านภาพแนวนอน" aria-pressed="false">⇄ กลับด้าน</button>
+                <button class="btn btn-outline btn-sm" id="btnQuickResetCrop" type="button" aria-label="รีเซ็ตการครอปและการจัดวางรูปภาพ">รีเซ็ตกรอบ</button>
               </div>
-              <span class="hint">ลากบนกรอบรูปเพื่อเลื่อน • เลื่อนลูกกลิ้งเมาส์เพื่อย่อ/ขยาย • กด Ctrl+V วางรูปได้ทันที</span>
+              <span class="hint">ลากบนกรอบรูปเพื่อเลื่อน • จีบ 2 นิ้วหรือเลื่อนลูกกลิ้งเพื่อซูม • แตะ/คลิก 2 ครั้งเพื่อรีเซ็ต • Ctrl+V วางรูปได้ทันที</span>
             </div>
             <div class="quick-crop-sliders">
               <div class="qc-item">
@@ -2625,9 +2815,10 @@
             <div class="export-group">
               <button class="btn btn-primary" id="btnExportPng" type="button">บันทึก PNG</button>
               <button class="btn btn-emerald" id="btnExportJpg" type="button">บันทึก JPG</button>
-              <button class="btn btn-outline" id="btnFullscreen" type="button">เต็มจอ (TV)</button>
+              <button class="btn btn-amber" id="btnExportBatchZip" type="button">Batch .ZIP</button>
             </div>
             <div class="export-group">
+              <button class="btn btn-outline" id="btnFullscreen" type="button">เต็มจอ (TV)</button>
               <button class="btn btn-navy" id="btnOpenCanva" type="button">คัดลอกข้อมูลอย่างเดียว (Canva)</button>
             </div>
           </div>
@@ -3024,13 +3215,48 @@
         .replace(/\s+/g, '_');
     }
 
-    function showToast(msg, type = '') {
+    function formatBytes(bytes) {
+      const n = Number(bytes) || 0;
+      if (n < 1024) return n + ' B';
+      if (n < 1024 * 1024) return (n / 1024).toFixed(1) + ' KB';
+      return (n / (1024 * 1024)).toFixed(n >= 10 * 1024 * 1024 ? 1 : 2) + ' MB';
+    }
+
+    function triggerPop(el) {
+      if (!el) return;
+      el.classList.remove('wmi-pop');
+      void el.offsetWidth;
+      el.classList.add('wmi-pop');
+    }
+
+    function showToast(msg, type = '', opts = null) {
       const stack = document.getElementById('toastStack');
+      if (!stack) return;
       const el = document.createElement('div');
       el.className = 'toast' + (type ? ' ' + type : '');
-      el.textContent = msg;
+      const hasAction = opts && opts.actionLabel && typeof opts.onAction === 'function';
+      if (hasAction) {
+        const row = document.createElement('div');
+        row.className = 'toast-row';
+        const span = document.createElement('span');
+        span.textContent = msg;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'toast-action';
+        btn.textContent = opts.actionLabel;
+        btn.addEventListener('click', () => {
+          el.remove();
+          opts.onAction();
+        });
+        row.appendChild(span);
+        row.appendChild(btn);
+        el.appendChild(row);
+      } else {
+        el.textContent = msg;
+      }
       stack.appendChild(el);
-      setTimeout(() => { el.remove(); }, 3400);
+      const ttl = (opts && opts.duration) ? opts.duration : (hasAction ? 8000 : 3400);
+      setTimeout(() => { if (el.isConnected) el.remove(); }, ttl);
     }
 
     const _modalOpenerMap = new Map();
@@ -3764,7 +3990,10 @@
     function renderSpeciesSkeleton() {
       const container = document.getElementById('speciesList');
       if (!container) return;
-      container.innerHTML = Array.from({ length: 4 }, () => `
+      container.setAttribute('aria-busy', 'true');
+      container.innerHTML = `
+        <div class="hint" style="padding: 4px 8px; font-size: 0.76rem;">กำลังโหลดรายการสัตว์น้ำจาก Cloud...</div>
+      ` + Array.from({ length: 4 }, () => `
         <div class="species-item" aria-hidden="true">
           <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:5px;">
             <span class="waghor-skeleton" style="height:14px;width:68%;"></span>
@@ -4078,7 +4307,28 @@
         renderPreview();
         showToast('นำเข้ารูปภาพและเครดิตเรียบร้อย', 'success');
       } catch (err) {
-        showToast('ดึงรูปโดยตรงไม่ได้ (ติด CORS) กรุณาเชื่อมต่อ Apps Script หรืออัปโหลดไฟล์จากเครื่องแทน', 'error');
+        const openManualUpload = () => {
+          const btnQuick = document.getElementById('btnQuickInsertPhoto');
+          if (btnQuick) btnQuick.click();
+          else {
+            const fileEl = document.getElementById('fishPhotoFile');
+            if (fileEl) fileEl.click();
+          }
+        };
+        const grid = document.getElementById('webPhotoResults');
+        if (grid) {
+          const old = grid.querySelector('.recovery-inline');
+          if (old) old.remove();
+          const banner = document.createElement('div');
+          banner.className = 'recovery-inline';
+          banner.innerHTML = '<span>ดึงรูปโดยตรงไม่ได้ (ติด CORS หรือเครือข่ายขัดข้อง)</span><button type="button" class="btn btn-outline btn-sm">อัปโหลดรูปเอง</button>';
+          banner.querySelector('button').addEventListener('click', openManualUpload);
+          grid.prepend(banner);
+        }
+        showToast('ดึงรูปโดยตรงไม่ได้ (ติด CORS) กรุณาอัปโหลดไฟล์จากเครื่องแทน', 'error', {
+          actionLabel: 'อัปโหลดรูปเอง',
+          onAction: openManualUpload
+        });
       }
     }
 
@@ -4862,6 +5112,7 @@
 
     function renderSpeciesList() {
       const container = document.getElementById('speciesList');
+      container.removeAttribute('aria-busy');
       const allInTank = state.signs.filter(s => s.tank_id === state.activeTankId);
       const q = (document.getElementById('speciesSearchInput')?.value || '').trim().toLowerCase();
       const list = allInTank.filter(s =>
@@ -4879,21 +5130,34 @@
       }
 
       list.forEach(s => {
+        const isActive = s.sign_id === state.activeSignId;
+        const labelText = s.thai_name || '(ยังไม่ได้ตั้งชื่อ)';
         const item = document.createElement('div');
-        item.className = 'species-item' + (s.sign_id === state.activeSignId ? ' active' : '');
+        item.className = 'species-item' + (isActive ? ' active' : '');
+        item.setAttribute('role', 'button');
+        item.setAttribute('tabindex', '0');
+        item.setAttribute('aria-pressed', String(isActive));
+        item.setAttribute('aria-label', `เลือกป้ายสัตว์น้ำ ${labelText}`);
         item.innerHTML = `
           <div>
-            <div class="species-item-name">${escapeHtml(s.thai_name || '(ยังไม่ได้ตั้งชื่อ)')}${s._dirty ? '<span class="species-dirty-dot" title="ยังไม่บันทึกขึ้น Cloud"></span>' : ''}</div>
+            <div class="species-item-name">${escapeHtml(labelText)}${s._dirty ? '<span class="species-dirty-dot" title="ยังไม่บันทึกขึ้น Cloud"></span>' : ''}</div>
             <div class="species-item-sci">${escapeHtml(s.sci_name || s.eng_name || '')}</div>
           </div>
           <span class="hint">${s.photo_data || s.photo_file_id ? 'มีรูปแล้ว' : 'ยังไม่ใส่รูป'}</span>
         `;
-        item.addEventListener('click', async () => {
+        const selectSpecies = async () => {
           state.activeSignId = s.sign_id;
           await ensureSignImageLoaded(s);
           renderSpeciesList();
           renderEditor();
           renderPreview();
+        };
+        item.addEventListener('click', selectSpecies);
+        item.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            selectSpecies();
+          }
         });
         container.appendChild(item);
       });
@@ -4905,10 +5169,15 @@
       const { ecoKey } = getEffectiveConfig(sign);
       grid.innerHTML = '';
       Object.entries(ECOSYSTEMS).forEach(([key, eco]) => {
+        const isActive = key === ecoKey && !(sign && sign.custom_bg_data);
         const card = document.createElement('div');
-        card.className = 'eco-card' + (key === ecoKey && !(sign && sign.custom_bg_data) ? ' active' : '');
-        card.innerHTML = `<img src="${eco.src}" alt="${escapeHtml(eco.label)}" /><span>${escapeHtml(eco.label)}</span>`;
-        card.addEventListener('click', () => {
+        card.className = 'eco-card' + (isActive ? ' active' : '');
+        card.setAttribute('role', 'button');
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('aria-pressed', String(isActive));
+        card.setAttribute('aria-label', `เลือกธีมระบบนิเวศ ${eco.label}`);
+        card.innerHTML = `<img src="${eco.src}" alt="" /><span>${escapeHtml(eco.label)}</span>`;
+        const selectEco = () => {
           if (!sign) return;
           sign.ecosystem_override = key;
           sign.custom_bg_data = '';
@@ -4916,6 +5185,13 @@
           saveLocalState();
           renderEcoSwatches();
           renderPreview();
+        };
+        card.addEventListener('click', selectEco);
+        card.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            selectEco();
+          }
         });
         grid.appendChild(card);
       });
@@ -4964,6 +5240,8 @@
       document.getElementById('rotateVal').textContent = rot + '°';
       document.getElementById('qRotateRange').value = rot;
       document.getElementById('qRotateVal').textContent = rot + '°';
+      const qFlipBtn = document.getElementById('btnQuickFlipH');
+      if (qFlipBtn) qFlipBtn.setAttribute('aria-pressed', String(Boolean(sign.photo_flip_x)));
 
       if (state._lastQuerySignId !== sign.sign_id) {
         state._lastQuerySignId = sign.sign_id;
@@ -4990,6 +5268,17 @@
         ? Math.max(1200, Math.round(outW * (heightCm / widthCm)))
         : Math.max(800, Math.round(outW * (heightCm / widthCm)));
       document.getElementById('dimReadout').textContent = `${widthCm} × ${heightCm} cm${isPortrait ? ' (แนวตั้ง)' : ''} • ส่งออก ${outW} × ${outH} px`;
+      const ratioBadge = document.getElementById('safeZoneRatioBadge');
+      if (ratioBadge) {
+        const r = widthCm / heightCm;
+        let ratioLabel;
+        if (Math.abs(r - 16 / 9) < 0.03) ratioLabel = '16:9';
+        else if (Math.abs(r - 9 / 16) < 0.03) ratioLabel = '9:16';
+        else if (Math.abs(r - 4 / 3) < 0.03) ratioLabel = '4:3';
+        else if (Math.abs(r - 3 / 4) < 0.03) ratioLabel = '3:4';
+        else ratioLabel = r.toFixed(2) + ':1';
+        ratioBadge.textContent = `${ratioLabel} · ${widthCm} × ${heightCm} cm`;
+      }
 
       if (!sign) {
         document.getElementById('pvTitleThai').textContent = 'ยังไม่ได้เลือกป้ายสัตว์น้ำ';
@@ -5134,11 +5423,192 @@
       document.getElementById('batchSelectedCount').textContent = String(count);
     }
 
-    async function runBatchZipExport() {
-      if (typeof JSZip === 'undefined') {
-        showToast('ไม่พบไลบรารี JSZip กรุณาตรวจสอบอินเทอร์เน็ต', 'error');
-        return;
+    const JSZIP_CDN_URL = 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
+    let _jszipLoadPromise = null;
+
+    function ensureJSZip() {
+      if (typeof window.JSZip !== 'undefined') {
+        return Promise.resolve(window.JSZip);
       }
+      if (_jszipLoadPromise) return _jszipLoadPromise;
+
+      _jszipLoadPromise = new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = JSZIP_CDN_URL;
+        script.async = true;
+        script.crossOrigin = 'anonymous';
+        script.onload = () => {
+          if (typeof window.JSZip !== 'undefined') {
+            resolve(window.JSZip);
+          } else {
+            script.remove();
+            _jszipLoadPromise = null;
+            reject(new Error('JSZip โหลดเสร็จแต่ไม่พร้อมใช้งาน'));
+          }
+        };
+        script.onerror = () => {
+          script.remove();
+          _jszipLoadPromise = null;
+          reject(new Error('ไม่พบไลบรารี JSZip กรุณาตรวจสอบอินเทอร์เน็ต'));
+        };
+        document.head.appendChild(script);
+      });
+
+      return _jszipLoadPromise;
+    }
+
+    function canvasToBlob(canvas, mime, quality = 0.92) {
+      return new Promise((resolve, reject) => {
+        if (typeof canvas.toBlob !== 'function') {
+          return reject(new Error('เบราว์เซอร์ไม่รองรับ canvas.toBlob'));
+        }
+        canvas.toBlob(
+          (blob) => (blob ? resolve(blob) : reject(new Error('ไม่สามารถสร้างไฟล์ภาพจาก Canvas ได้'))),
+          mime,
+          quality
+        );
+      });
+    }
+
+    function releaseCanvas(canvas) {
+      if (!canvas) return;
+      canvas.width = 0;
+      canvas.height = 0;
+    }
+
+    function createBatchExportWorker(jszipUrl, initTimeoutMs = 5000) {
+      if (
+        typeof Worker !== 'function' ||
+        typeof OffscreenCanvas === 'undefined' ||
+        typeof createImageBitmap !== 'function'
+      ) {
+        return Promise.resolve(null);
+      }
+
+      const workerCode = `
+        'use strict';
+        let zip = null;
+        let hasError = false;
+
+        self.onmessage = async (e) => {
+          const msg = e.data || {};
+          try {
+            if (msg.type === 'init') {
+              importScripts(msg.jszipUrl);
+              if (typeof self.JSZip === 'undefined') throw new Error('JSZip unavailable in worker');
+              zip = new self.JSZip();
+              self.postMessage({ type: 'ready' });
+            } else if (msg.type === 'add') {
+              if (!zip || hasError) throw new Error('Worker not initialized');
+              const bitmap = msg.bitmap;
+              const off = new OffscreenCanvas(bitmap.width, bitmap.height);
+              const ctx = off.getContext('2d');
+              ctx.drawImage(bitmap, 0, 0);
+              bitmap.close();
+              const blob = await off.convertToBlob({ type: msg.mime, quality: msg.quality });
+              off.width = 0;
+              off.height = 0;
+              zip.file(msg.fname, blob);
+              self.postMessage({ type: 'added', index: msg.index });
+            } else if (msg.type === 'finalize') {
+              if (!zip || hasError) throw new Error('Worker not initialized');
+              const outBlob = await zip.generateAsync({ type: 'blob' });
+              zip = null;
+              self.postMessage({ type: 'done', blob: outBlob });
+            }
+          } catch (err) {
+            hasError = true;
+            self.postMessage({ type: 'error', message: err && err.message ? err.message : String(err) });
+          }
+        };
+      `;
+
+      let worker = null;
+      let blobUrl = null;
+      const pending = new Map();
+      let readyResolve, readyReject, doneResolve, doneReject;
+
+      try {
+        blobUrl = URL.createObjectURL(new Blob([workerCode], { type: 'application/javascript' }));
+        worker = new Worker(blobUrl);
+      } catch (_) {
+        if (blobUrl) URL.revokeObjectURL(blobUrl);
+        return Promise.resolve(null);
+      }
+
+      const cleanup = () => {
+        try { if (worker) worker.terminate(); } catch (_) {}
+        if (blobUrl) { URL.revokeObjectURL(blobUrl); blobUrl = null; }
+        worker = null;
+      };
+
+      const failAll = (err) => {
+        if (readyReject) { readyReject(err); readyResolve = readyReject = null; }
+        if (doneReject) { doneReject(err); doneResolve = doneReject = null; }
+        pending.forEach((p) => p.reject(err));
+        pending.clear();
+        cleanup();
+      };
+
+      const initPromise = new Promise((resolve, reject) => {
+        readyResolve = resolve;
+        readyReject = reject;
+      });
+
+      const timer = setTimeout(() => {
+        failAll(new Error('Batch worker init timeout'));
+      }, initTimeoutMs);
+
+      worker.onerror = (ev) => {
+        clearTimeout(timer);
+        failAll(new Error(ev && ev.message ? ev.message : 'Batch worker error'));
+      };
+
+      worker.onmessage = (e) => {
+        const msg = e.data || {};
+        if (msg.type === 'ready') {
+          clearTimeout(timer);
+          if (readyResolve) { readyResolve(); readyResolve = readyReject = null; }
+        } else if (msg.type === 'added') {
+          const p = pending.get(msg.index);
+          if (p) { pending.delete(msg.index); p.resolve(); }
+        } else if (msg.type === 'done') {
+          if (doneResolve) { doneResolve(msg.blob); doneResolve = doneReject = null; }
+          cleanup();
+        } else if (msg.type === 'error') {
+          clearTimeout(timer);
+          failAll(new Error(msg.message || 'Batch worker processing error'));
+        }
+      };
+
+      worker.postMessage({ type: 'init', jszipUrl });
+
+      return initPromise
+        .then(() => ({
+          addBitmap(index, fname, bitmap, mime, quality = 0.92) {
+            return new Promise((resolve, reject) => {
+              if (!worker) return reject(new Error('Worker terminated'));
+              pending.set(index, { resolve, reject });
+              worker.postMessage({ type: 'add', index, fname, bitmap, mime, quality }, [bitmap]);
+            });
+          },
+          finalize() {
+            return new Promise((resolve, reject) => {
+              if (!worker) return reject(new Error('Worker terminated'));
+              doneResolve = resolve;
+              doneReject = reject;
+              worker.postMessage({ type: 'finalize' });
+            });
+          },
+          dispose: cleanup
+        }))
+        .catch(() => {
+          cleanup();
+          return null;
+        });
+    }
+
+    async function runBatchZipExport() {
       const scope = document.getElementById('batchScope').value;
       const ext = document.getElementById('batchFormat').value;
       const mode = document.getElementById('batchTextMode').value;
@@ -5154,11 +5624,23 @@
       const bar = document.getElementById('batchProgressBar');
       const fill = document.getElementById('batchProgressFill');
       const txt = document.getElementById('batchProgressText');
+      if (btn) btn.disabled = true;
       bar.classList.add('show');
+      txt.textContent = 'กำลังเตรียมระบบบีบอัดไฟล์ .ZIP ...';
 
+      let batchWorker = null;
+      let keepErrorUi = false;
       try {
-        const zip = new JSZip();
         const mime = ext === 'png' ? 'image/png' : 'image/jpeg';
+        // Overdrive 2: OffscreenCanvas + Web Worker pipeline with automatic main-thread fallback
+        batchWorker = await createBatchExportWorker(JSZIP_CDN_URL);
+        let fallbackZip = null;
+        let useWorker = Boolean(batchWorker);
+
+        if (!useWorker) {
+          const JSZipLib = await ensureJSZip();
+          fallbackZip = new JSZipLib();
+        }
 
         for (let i = 0; i < targets.length; i++) {
           const sign = targets[i];
@@ -5166,16 +5648,52 @@
           fill.style.width = Math.round(((i + 0.3) / targets.length) * 100) + '%';
 
           const { canvas, widthCm, heightCm } = await renderSignToCanvas(sign, mode);
-          const dataUrl = canvas.toDataURL(mime, 0.92);
-          const base64 = dataUrl.split(',')[1];
           const fname = buildExportFilename(sign, widthCm, heightCm, ext);
-          zip.file(fname, base64, { base64: true });
+
+          if (useWorker) {
+            try {
+              const bitmap = await createImageBitmap(canvas);
+              releaseCanvas(canvas);
+              await batchWorker.addBitmap(i, fname, bitmap, mime, 0.92);
+            } catch (_) {
+              // Transparent mid-batch fallback: rebuild 0..i on main thread via canvas.toBlob()
+              useWorker = false;
+              if (batchWorker) { batchWorker.dispose(); batchWorker = null; }
+              const JSZipLib = await ensureJSZip();
+              fallbackZip = new JSZipLib();
+              for (let j = 0; j < i; j++) {
+                const prev = await renderSignToCanvas(targets[j], mode);
+                const prevBlob = await canvasToBlob(prev.canvas, mime, 0.92);
+                releaseCanvas(prev.canvas);
+                fallbackZip.file(buildExportFilename(targets[j], prev.widthCm, prev.heightCm, ext), prevBlob);
+              }
+              const cur = await renderSignToCanvas(sign, mode);
+              const curBlob = await canvasToBlob(cur.canvas, mime, 0.92);
+              releaseCanvas(cur.canvas);
+              fallbackZip.file(fname, curBlob);
+            }
+          } else {
+            const blob = await canvasToBlob(canvas, mime, 0.92);
+            releaseCanvas(canvas);
+            fallbackZip.file(fname, blob);
+          }
+
           fill.style.width = Math.round(((i + 1) / targets.length) * 100) + '%';
         }
 
         txt.textContent = 'กำลังบีบอัดไฟล์ .ZIP ...';
-        const blob = await zip.generateAsync({ type: 'blob' });
-        const url = URL.createObjectURL(blob);
+        let zipBlob;
+        if (useWorker && batchWorker) {
+          try {
+            zipBlob = await batchWorker.finalize();
+          } finally {
+            batchWorker = null;
+          }
+        } else {
+          zipBlob = await fallbackZip.generateAsync({ type: 'blob' });
+        }
+
+        const url = URL.createObjectURL(zipBlob);
         const a = document.createElement('a');
         const zipName = scope === 'tank'
           ? `Waghor_AquaTag_${sanitizeFilePart(state.activeTankId)}_${targets.length}signs.zip`
@@ -5186,14 +5704,27 @@
         a.click();
         a.remove();
         setTimeout(() => URL.revokeObjectURL(url), 4000);
-        showToast(`ส่งออก ${zipName} สำเร็จ`, 'success');
+        const sizeLabel = formatBytes(zipBlob.size);
+        showToast(`ส่งออก ${targets.length} ป้ายสำเร็จ (${sizeLabel})`, 'success');
+        triggerPop(document.getElementById('btnExportBatchZip'));
+        triggerPop(document.getElementById('btnOpenBatch'));
         closeModal('batchModal');
       } catch (err) {
-        showToast('Batch Export ไม่สำเร็จ: ' + err.message, 'error');
+        keepErrorUi = true;
+        const errMsg = err && err.message ? err.message : 'เกิดข้อผิดพลาดในการสร้างไฟล์ .ZIP';
+        txt.innerHTML = `<div class="recovery-inline"><span>${escapeHtml(errMsg)}</span><button type="button" class="btn btn-outline btn-sm" id="btnRetryBatchZip">ลองโหลดใหม่</button></div>`;
+        const rb = document.getElementById('btnRetryBatchZip');
+        if (rb) rb.addEventListener('click', () => runBatchZipExport());
+        showToast('Batch Export ไม่สำเร็จ: ' + errMsg, 'error', {
+          actionLabel: 'ลองโหลดใหม่',
+          onAction: () => runBatchZipExport()
+        });
       } finally {
+        if (batchWorker) { batchWorker.dispose(); batchWorker = null; }
+        if (btn) btn.disabled = false;
         bar.classList.remove('show');
         fill.style.width = '0%';
-        txt.textContent = '';
+        if (!keepErrorUi) txt.textContent = '';
       }
     }
 
@@ -5703,48 +6234,179 @@
         }
       });
 
-      // Mouse / Pointer Drag-to-Pan on Photo Frame
-      let panDragging = false;
-      let dragStartX = 0, dragStartY = 0, startPanX = 0, startPanY = 0;
-      photoFrameEl.addEventListener('pointerdown', e => {
+      // Overdrive 1: Unified Pointer Events Pan + 2-Finger Pinch-Zoom + Double-Tap/Click Reset/Toggle
+      const clampPan = v => Math.max(-60, Math.min(60, Math.round(v)));
+      const clampZoom = v => Math.max(0.5, Math.min(3, Math.round(v * 20) / 20));
+
+      const syncCropUiLive = (sign) => {
+        if (!sign) return;
+        const z = Number(sign.photo_zoom) || 1;
+        const px = Number(sign.photo_pan_x) || 0;
+        const py = Number(sign.photo_pan_y) || 0;
+        const rot = Number(sign.photo_rotate) || 0;
+        const sx = sign.photo_flip_x ? -z : z;
+
+        const imgEl = document.getElementById('pvPhotoImg');
+        if (imgEl && sign.photo_data) {
+          imgEl.style.transform = `translate(${px}%, ${py}%) rotate(${rot}deg) scale(${sx}, ${z})`;
+        }
+        const zStr = z.toFixed(2) + 'x';
+        const pxStr = px + '%';
+        const pyStr = py + '%';
+        ['zoomRange', 'qZoomRange'].forEach(id => { const el = document.getElementById(id); if (el) el.value = z; });
+        ['zoomVal', 'qZoomVal'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = zStr; });
+        ['panXRange', 'qPanXRange'].forEach(id => { const el = document.getElementById(id); if (el) el.value = px; });
+        ['panXVal', 'qPanXVal'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = pxStr; });
+        ['panYRange', 'qPanYRange'].forEach(id => { const el = document.getElementById(id); if (el) el.value = py; });
+        ['panYVal', 'qPanYVal'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = pyStr; });
+      };
+
+      const toggleZoomOrReset = () => {
         const sign = getActiveSign();
         if (!sign || !sign.photo_data) return;
-        e.preventDefault();
-        panDragging = true;
-        dragStartX = e.clientX;
-        dragStartY = e.clientY;
-        startPanX = Number(sign.photo_pan_x) || 0;
-        startPanY = Number(sign.photo_pan_y) || 0;
-        photoFrameEl.classList.add('dragging');
-        document.body.classList.add('is-dragging-photo');
-        if (photoFrameEl.setPointerCapture) photoFrameEl.setPointerCapture(e.pointerId);
-      });
-
-      photoFrameEl.addEventListener('pointermove', e => {
-        if (!panDragging) return;
-        const sign = getActiveSign();
-        if (!sign) return;
-        const rect = photoFrameEl.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
-        const dxPct = ((e.clientX - dragStartX) / rect.width) * 100;
-        const dyPct = ((e.clientY - dragStartY) / rect.height) * 100;
-        sign.photo_pan_x = Math.max(-60, Math.min(60, Math.round(startPanX + dxPct)));
-        sign.photo_pan_y = Math.max(-60, Math.min(60, Math.round(startPanY + dyPct)));
-        renderEditor();
-        renderPreview();
-      });
-
-      const endPanDrag = () => {
-        if (!panDragging) return;
-        panDragging = false;
-        photoFrameEl.classList.remove('dragging');
-        document.body.classList.remove('is-dragging-photo');
-        markSignDirty(getActiveSign());
+        const curZ = Number(sign.photo_zoom) || 1;
+        const curX = Number(sign.photo_pan_x) || 0;
+        const curY = Number(sign.photo_pan_y) || 0;
+        if (Math.abs(curZ - 1) > 0.01 || curX !== 0 || curY !== 0) {
+          sign.photo_zoom = 1;
+          sign.photo_pan_x = 0;
+          sign.photo_pan_y = 0;
+        } else {
+          sign.photo_zoom = 1.5;
+        }
+        syncCropUiLive(sign);
+        markSignDirty(sign);
         saveLocalState();
       };
-      window.addEventListener('blur', endPanDrag);
-      photoFrameEl.addEventListener('pointerup', endPanDrag);
-      photoFrameEl.addEventListener('pointercancel', endPanDrag);
+
+      if (window.PointerEvent) {
+        const activePointers = new Map();
+        let gestureDirty = false;
+        let dragStartX = 0, dragStartY = 0, startPanX = 0, startPanY = 0;
+        let pinchStartDist = 0, pinchStartZoom = 1;
+        let lastTapTime = 0, lastTapX = 0, lastTapY = 0;
+        let downX = 0, downY = 0, downMoved = false;
+
+        const getPinchDist = () => {
+          const pts = Array.from(activePointers.values());
+          if (pts.length < 2) return 0;
+          return Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+        };
+
+        const seedSinglePan = (pt, sign) => {
+          dragStartX = pt.x;
+          dragStartY = pt.y;
+          startPanX = Number(sign.photo_pan_x) || 0;
+          startPanY = Number(sign.photo_pan_y) || 0;
+        };
+
+        photoFrameEl.addEventListener('pointerdown', e => {
+          const sign = getActiveSign();
+          if (!sign || !sign.photo_data) return;
+          if (e.pointerType === 'mouse' && e.button !== 0) return;
+          e.preventDefault();
+          activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          if (photoFrameEl.setPointerCapture) {
+            try { photoFrameEl.setPointerCapture(e.pointerId); } catch (_) {}
+          }
+          photoFrameEl.classList.add('dragging');
+          document.body.classList.add('is-dragging-photo');
+
+          if (activePointers.size === 1) {
+            downX = e.clientX;
+            downY = e.clientY;
+            downMoved = false;
+            seedSinglePan({ x: e.clientX, y: e.clientY }, sign);
+          } else if (activePointers.size === 2) {
+            pinchStartDist = getPinchDist();
+            pinchStartZoom = Number(sign.photo_zoom) || 1;
+            downMoved = true;
+          }
+        });
+
+        photoFrameEl.addEventListener('pointermove', e => {
+          if (!activePointers.has(e.pointerId)) return;
+          const sign = getActiveSign();
+          if (!sign || !sign.photo_data) return;
+          activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+          if (activePointers.size === 1) {
+            if (!downMoved && Math.hypot(e.clientX - downX, e.clientY - downY) > 6) {
+              downMoved = true;
+            }
+            const rect = photoFrameEl.getBoundingClientRect();
+            if (!rect.width || !rect.height) return;
+            const dxPct = ((e.clientX - dragStartX) / rect.width) * 100;
+            const dyPct = ((e.clientY - dragStartY) / rect.height) * 100;
+            sign.photo_pan_x = clampPan(startPanX + dxPct);
+            sign.photo_pan_y = clampPan(startPanY + dyPct);
+            gestureDirty = true;
+            syncCropUiLive(sign);
+          } else if (activePointers.size >= 2 && pinchStartDist > 0) {
+            const curDist = getPinchDist();
+            if (curDist > 0) {
+              sign.photo_zoom = clampZoom(pinchStartZoom * (curDist / pinchStartDist));
+              gestureDirty = true;
+              syncCropUiLive(sign);
+            }
+          }
+        });
+
+        const endPointer = e => {
+          const hadPointer = e && typeof e.pointerId === 'number' && activePointers.has(e.pointerId);
+          if (hadPointer) {
+            activePointers.delete(e.pointerId);
+            if (photoFrameEl.hasPointerCapture && photoFrameEl.hasPointerCapture(e.pointerId)) {
+              try { photoFrameEl.releasePointerCapture(e.pointerId); } catch (_) {}
+            }
+          } else if (!e) {
+            activePointers.clear();
+          }
+
+          const sign = getActiveSign();
+          if (activePointers.size === 1 && sign) {
+            const remaining = activePointers.values().next().value;
+            seedSinglePan(remaining, sign);
+            pinchStartDist = 0;
+            return;
+          }
+
+          if (activePointers.size === 0) {
+            photoFrameEl.classList.remove('dragging');
+            document.body.classList.remove('is-dragging-photo');
+            pinchStartDist = 0;
+
+            if (hadPointer && e.pointerType !== 'mouse' && !downMoved && e.type === 'pointerup') {
+              const now = Date.now();
+              if (now - lastTapTime <= 300 && Math.hypot(e.clientX - lastTapX, e.clientY - lastTapY) <= 24) {
+                lastTapTime = 0;
+                gestureDirty = false;
+                toggleZoomOrReset();
+                return;
+              }
+              lastTapTime = now;
+              lastTapX = e.clientX;
+              lastTapY = e.clientY;
+            }
+
+            if (gestureDirty) {
+              gestureDirty = false;
+              markSignDirty(sign);
+              saveLocalState();
+            }
+          }
+        };
+
+        window.addEventListener('blur', () => endPointer(null));
+        photoFrameEl.addEventListener('pointerup', endPointer);
+        photoFrameEl.addEventListener('pointercancel', endPointer);
+        photoFrameEl.addEventListener('dblclick', e => {
+          const sign = getActiveSign();
+          if (!sign || !sign.photo_data) return;
+          e.preventDefault();
+          toggleZoomOrReset();
+        });
+      }
 
       // Scroll Wheel Zoom on Photo Frame
       photoFrameEl.addEventListener('wheel', e => {
@@ -5753,10 +6415,10 @@
         e.preventDefault();
         const delta = e.deltaY < 0 ? 0.08 : -0.08;
         const cur = Number(sign.photo_zoom) || 1;
-        sign.photo_zoom = Math.max(0.5, Math.min(3, Math.round((cur + delta) * 20) / 20));
+        sign.photo_zoom = clampZoom(cur + delta);
+        syncCropUiLive(sign);
+        markSignDirty(sign);
         saveLocalState();
-        renderEditor();
-        renderPreview();
       }, { passive: false });
 
       // Synced Zoom, Pan & Rotate Sliders (both Tab 2 and Quick Crop Bar)
@@ -5797,6 +6459,8 @@
         const sign = getActiveSign();
         if (!sign) return;
         sign.photo_flip_x = !sign.photo_flip_x;
+        const qFlipBtn = document.getElementById('btnQuickFlipH');
+        if (qFlipBtn) qFlipBtn.setAttribute('aria-pressed', String(Boolean(sign.photo_flip_x)));
         saveLocalState();
         renderPreview();
       };
@@ -5868,10 +6532,22 @@
         const btn = e.currentTarget || document.getElementById('btnRunAiDraft');
         await window.WaghorMicroUX.withLoading(btn, async () => {
           let aiElapsedSec = 0;
-          setAiStatus('กำลังส่งข้อมูลให้ Gemini AI ตรวจสอบทางวิชาการ (ปกติ 5-15 วินาที)...', '#EFF6FF', '#1E40AF');
+          const getAiPhaseLabel = (sec) => {
+            if (sec <= 3) return 'กำลังส่งข้อมูลให้ Gemini AI...';
+            if (sec <= 9) return 'กำลังตรวจสอบชื่อวิทยาศาสตร์ ถิ่นอาศัย และอาหาร...';
+            if (sec <= 16) return 'กำลังร่างคำบรรยายป้ายแบบมาตรฐานและแบบกระชับ...';
+            return 'กำลังสรุปและตรวจสอบความเรียบร้อย...';
+          };
+          const renderAiWaiting = () => {
+            statusBox.style.display = 'block';
+            statusBox.style.background = '#EFF6FF';
+            statusBox.style.color = '#1E40AF';
+            statusBox.innerHTML = `${getAiPhaseLabel(aiElapsedSec)} (<span class="tabular-nums">${aiElapsedSec}</span> วินาที)`;
+          };
+          renderAiWaiting();
           const aiElapsedTimer = setInterval(() => {
             aiElapsedSec += 1;
-            setAiStatus(`กำลังส่งข้อมูลให้ Gemini AI ตรวจสอบทางวิชาการ (${aiElapsedSec} วินาที)...`, '#EFF6FF', '#1E40AF');
+            renderAiWaiting();
           }, 1000);
           showToast('กำลังให้ Gemini AI ตรวจสอบข้อมูลวิชาการ...');
           try {
@@ -5994,13 +6670,17 @@
       document.getElementById('modeStdBtn').addEventListener('click', () => {
         state.previewMode = 'standard';
         document.getElementById('modeStdBtn').classList.add('active');
+        document.getElementById('modeStdBtn').setAttribute('aria-pressed', 'true');
         document.getElementById('modeCmpBtn').classList.remove('active');
+        document.getElementById('modeCmpBtn').setAttribute('aria-pressed', 'false');
         renderPreview();
       });
       document.getElementById('modeCmpBtn').addEventListener('click', () => {
         state.previewMode = 'compact';
         document.getElementById('modeCmpBtn').classList.add('active');
+        document.getElementById('modeCmpBtn').setAttribute('aria-pressed', 'true');
         document.getElementById('modeStdBtn').classList.remove('active');
+        document.getElementById('modeStdBtn').setAttribute('aria-pressed', 'false');
         renderPreview();
       });
 
@@ -6095,13 +6775,27 @@
         else showToast('ไม่สามารถคัดลอกข้อความได้', 'error');
       });
 
-      // Batch Modal
-      document.getElementById('btnOpenBatch').addEventListener('click', () => {
+      // Batch Modal (shared handler for topbar #btnOpenBatch & export-bar #btnExportBatchZip)
+      const openBatchModal = () => {
         state.batchSelection = new Set(state.signs.filter(s => s.tank_id === state.activeTankId).map(s => s.sign_id));
         document.getElementById('batchScope').value = 'tank';
         renderBatchList();
         openModal('batchModal');
-      });
+      };
+      document.getElementById('btnOpenBatch').addEventListener('click', openBatchModal);
+      const btnExportBatchZip = document.getElementById('btnExportBatchZip');
+      if (btnExportBatchZip) btnExportBatchZip.addEventListener('click', openBatchModal);
+
+      // Overdrive 3: Live Aspect-Ratio & Safe-Zone Overlay toggle
+      const btnToggleSafeZone = document.getElementById('btnToggleSafeZone');
+      if (btnToggleSafeZone) {
+        btnToggleSafeZone.addEventListener('click', () => {
+          const signCard = document.getElementById('signCard');
+          if (!signCard) return;
+          const active = signCard.classList.toggle('show-safe-zone');
+          btnToggleSafeZone.setAttribute('aria-pressed', String(active));
+        });
+      }
 
       document.getElementById('batchScope').addEventListener('change', () => {
         const scope = document.getElementById('batchScope').value;
@@ -6456,8 +7150,8 @@
   var ran = false;
   var activeTl = null;
   var obs = null;
-  var pollTimer = null;
   var fallbackTimer = null;
+  var gsapScript = null;
 
   function isVisible(el) {
     if (!el || el.hidden) return false;
@@ -6470,9 +7164,21 @@
     return typeof limit === 'number' ? nodes.slice(0, limit) : nodes;
   }
 
+  function onGsapLoad() {
+    checkAndRun();
+  }
+
+  function onGsapError() {
+    cleanup();
+  }
+
   function cleanup() {
     if (obs) { try { obs.disconnect(); } catch (_) {} obs = null; }
-    if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+    if (gsapScript) {
+      gsapScript.removeEventListener('load', onGsapLoad);
+      gsapScript.removeEventListener('error', onGsapError);
+      gsapScript = null;
+    }
     if (fallbackTimer) { clearTimeout(fallbackTimer); fallbackTimer = null; }
   }
 
@@ -6516,11 +7222,17 @@
   function boot() {
     checkAndRun();
     if (ran) return;
+    if (typeof window.gsap === 'undefined') {
+      gsapScript = document.querySelector('script[src*="gsap"]');
+      if (gsapScript) {
+        gsapScript.addEventListener('load', onGsapLoad, { once: true });
+        gsapScript.addEventListener('error', onGsapError, { once: true });
+      }
+    }
     if (window.MutationObserver && document.body) {
       obs = new MutationObserver(checkAndRun);
       obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style', 'hidden'] });
     }
-    pollTimer = setInterval(checkAndRun, 120);
     fallbackTimer = setTimeout(function () {
       if (!ran && typeof window.gsap !== 'undefined') runStagger();
       else cleanup();

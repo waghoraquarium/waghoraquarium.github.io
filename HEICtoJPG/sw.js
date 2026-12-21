@@ -1,32 +1,46 @@
 const CACHE_PREFIX = 'waghor-heictojpg-';
-const CACHE_NAME = 'waghor-heictojpg-v1.0.0';
+const CACHE_NAME = 'waghor-heictojpg-v1.1.0';
 
-const ASSETS_TO_CACHE = [
+const CORE_ASSETS = [
   './',
   './index.html',
-  'https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js'
+  './manifest.json'
+];
+
+const ENGINE_ASSETS = [
+  'https://cdn.jsdelivr.net/npm/heic-to@1.6.7/dist/iife/heic-to.js',
+  'https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js',
+  'https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js'
 ];
 
 const ALLOWED_CDN_ORIGINS = new Set([
-  'https://cdn.jsdelivr.net',
-  'https://unpkg.com',
-  'https://fonts.googleapis.com',
-  'https://fonts.gstatic.com'
+  'https://cdn.jsdelivr.net'
 ]);
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) =>
-        Promise.allSettled(
-          ASSETS_TO_CACHE.map((asset) =>
+      .then(async (cache) => {
+        await Promise.allSettled(
+          CORE_ASSETS.map((asset) =>
             cache.add(asset).catch((err) => {
-              console.warn('HEICtoJPG SW pre-cache notice:', asset, err);
-              throw err;
+              console.warn('HEICtoJPG SW core pre-cache notice:', asset, err);
             })
           )
-        )
-      )
+        );
+        // Pre-cache conversion & ZIP engines so offline mode works reliably after first visit
+        await Promise.allSettled(
+          ENGINE_ASSETS.map((asset) =>
+            fetch(new Request(asset, { mode: 'cors', credentials: 'omit' }))
+              .then((res) => {
+                if (res && res.ok) return cache.put(asset, res);
+              })
+              .catch((err) => {
+                console.warn('HEICtoJPG SW engine pre-cache notice:', asset, err);
+              })
+          )
+        );
+      })
       .then(() => self.skipWaiting())
   );
 });
@@ -48,7 +62,7 @@ self.addEventListener('activate', (event) => {
 function isCacheableResponse(response, url) {
   if (!response) return false;
   if (response.type === 'opaque') {
-    return url.origin === 'https://fonts.googleapis.com' || url.origin === 'https://fonts.gstatic.com';
+    return false;
   }
   return response.ok && response.status !== 206 && response.type !== 'error' && response.type !== 'opaqueredirect';
 }
@@ -56,7 +70,7 @@ function isCacheableResponse(response, url) {
 function offlineFallbackResponse(isNavigate) {
   if (isNavigate) {
     return new Response(
-      '<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><title>ออฟไลน์ - HEIC to JPG</title></head><body><h1>ไม่สามารถเชื่อมต่อเครือข่ายได้</h1><p>กรุณาตรวจสอบการเชื่อมต่ออินเทอร์เน็ตแล้วลองใหม่อีกครั้ง</p></body></html>',
+      '<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ออฟไลน์ - HEIC to JPG</title></head><body style="font-family:system-ui,sans-serif;padding:24px;text-align:center;color:#0f172a"><h1>ไม่สามารถเชื่อมต่อเครือข่ายได้</h1><p>กรุณาตรวจสอบการเชื่อมต่ออินเทอร์เน็ตแล้วลองใหม่อีกครั้ง</p></body></html>',
       {
         status: 503,
         statusText: 'Service Unavailable',
@@ -80,7 +94,13 @@ self.addEventListener('fetch', (event) => {
   }
   if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
 
-  if (url.hostname === 'script.google.com' || url.hostname === 'script.googleusercontent.com') {
+  if (
+    url.hostname === 'script.google.com' ||
+    url.hostname === 'script.googleusercontent.com' ||
+    url.hostname === 'www.googleapis.com' ||
+    url.hostname === 'accounts.google.com' ||
+    url.hostname === 'apis.google.com'
+  ) {
     return;
   }
   if (url.origin !== self.location.origin && !ALLOWED_CDN_ORIGINS.has(url.origin)) {

@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="theme-color" content="#0B1F3A" />
+  <link rel="preload" as="image" href="assets/hero_scene.webp" fetchpriority="high" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com https://script.google.com https://script.googleusercontent.com https://0.peerjs.com wss://0.peerjs.com https://*.peerjs.com wss://*.peerjs.com; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <link rel="stylesheet" href="../shared/auth/waghor_auth.css?v=20261219" />
   <script src="../shared/auth/waghor_auth.js?v=20261219"></script>
@@ -155,8 +157,8 @@
     .cursor-pointer { cursor: pointer; }
     .cursor-default { cursor: default; }
 
-    .text-\[10px\] { font-size: 10px; line-height: 1.35; }
-    .text-\[11px\] { font-size: 11px; line-height: 1.4; }
+    .text-\[10px\] { font-size: 0.75rem; line-height: 1.35; }
+    .text-\[11px\] { font-size: 0.75rem; line-height: 1.4; }
     .text-xs { font-size: 0.75rem; line-height: 1rem; }
     .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
     .text-base { font-size: 1rem; line-height: 1.5rem; }
@@ -206,7 +208,11 @@
     .hover\:bg-slate-100:hover { background-color: #f1f5f9; }
     .hover\:bg-slate-200\/70:hover { background-color: rgba(226, 232, 240, 0.7); }
     .hover\:border-sky-400:hover { border-color: #38bdf8; }
-    .focus\:border-sky-600:focus { border-color: #0284c7; outline: none; }
+    .focus\:border-sky-600:focus { border-color: #0284c7; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+      outline: 2.5px solid #0284C7;
+      outline-offset: 2px;
+    }
 
     /* Print / Export PDF 16:9 Landscape Slide-Per-Page */
     @page { size: 16in 9in landscape; margin: 0; }
@@ -220,10 +226,8 @@
     }
   </style>
 
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -306,12 +310,11 @@
         0 0 0 1px rgba(11, 31, 58, 0.10);
       transform-origin: center center;
       flex-shrink: 0;
-      will-change: transform;
     }
 
     /* Per-Slide Multi-Depth 2.5D Parallax Layers (Driven by Scroll + Pointer) */
     .px-far, .px-mid, .px-near {
-      will-change: transform;
+      transform-style: preserve-3d;
     }
 
     .slide-bg-decor {
@@ -343,7 +346,6 @@
       width: 112%;
       height: 112%;
       object-fit: cover;
-      will-change: transform;
       user-select: none;
       pointer-events: none;
     }
@@ -359,7 +361,6 @@
       padding-top: 86px;
       text-align: center;
       pointer-events: none;
-      will-change: transform;
     }
     #hero-z-title::before {
       content: "";
@@ -457,17 +458,40 @@
     .v-dot {
       width: 11px;
       height: 11px;
+      padding: 0;
       border-radius: 999px;
       border: 1.5px solid rgba(11, 31, 58, 0.30);
       background: transparent;
+      color: transparent;
+      font-family: var(--font-mono);
+      font-size: 0;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      white-space: nowrap;
       cursor: pointer;
-      transition: all 0.22s ease;
+      transition: transform 0.22s ease, opacity 0.22s ease, background-color 0.22s ease, border-color 0.22s ease, width 0.22s ease;
     }
     .v-dot:hover { border-color: var(--ocean); transform: scale(1.15); }
+    /* Museum Wall Placard active slide indicator */
     .v-dot.is-active {
-      height: 26px;
-      background: var(--ink);
-      border-color: var(--ink);
+      width: auto;
+      min-width: 68px;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 8px;
+      background: #0B1F3A;
+      border-color: #0B1F3A;
+      color: #F8FAFC;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      box-shadow: 0 6px 16px -4px rgba(11, 31, 58, 0.38);
+    }
+    .v-dot.is-active::after {
+      content: attr(data-placard);
     }
 
     /* Subtle sleek scrollbar */
@@ -560,8 +584,52 @@
     #remote-status-dot.is-ready { background: #0284C7; }
     #remote-status-dot.is-connected { background: #10B981; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25); }
     #remote-status-dot.is-error { background: #EF4444; }
+    #partial-data-banner {
+      position: fixed;
+      top: 56px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 42;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: min(92vw, 760px);
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: #FEF3C7;
+      color: #78350F;
+      border: 1px solid #F59E0B;
+      box-shadow: 0 10px 24px -10px rgba(120, 53, 15, 0.30);
+      font-size: 12px;
+      font-weight: 500;
+    }
+    #partial-data-banner.hidden { display: none !important; }
+    #partial-data-dismiss {
+      padding: 0 6px;
+      border-radius: 999px;
+      color: #78350F;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    #partial-data-dismiss:hover { background: rgba(245, 158, 11, 0.22); }
+    #remote-laser-dot {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0;
+      background: radial-gradient(circle, #FFFFFF 0%, #FF4D4F 34%, #E11D48 72%, rgba(225, 29, 72, 0) 100%);
+      box-shadow: 0 0 12px 4px rgba(244, 63, 94, 0.72), 0 0 28px 10px rgba(251, 113, 133, 0.36);
+      transform: translate3d(-100px, -100px, 0);
+      transition: opacity 0.14s ease;
+    }
+    #remote-laser-dot.is-active { opacity: 1; }
     @media print {
-      #remote-blackout-overlay, #remote-toast, #remote-dialog { display: none !important; }
+      #remote-blackout-overlay, #remote-toast, #remote-dialog, #remote-laser-dot, #partial-data-banner, #vertical-slide-rail { display: none !important; }
     }
   </style>
 <style id="waghor-no-zoom-css">*,*::before,*::after{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y;}html,body{touch-action:pan-x pan-y!important;-ms-touch-action:pan-x pan-y!important;}@supports (-webkit-touch-callout:none){input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:max(16px,1em)!important;}}</style><script id="waghor-no-zoom-js">(function(){var o={passive:false,capture:true};var p=function(e){if(e.cancelable!==false)e.preventDefault();};var t=function(e){if((e.touches&&e.touches.length>1)||(typeof e.scale==="number"&&e.scale!==1)){if(e.cancelable!==false)e.preventDefault();}};["gesturestart","gesturechange","gestureend"].forEach(function(ev){document.addEventListener(ev,p,o);window.addEventListener(ev,p,o);});document.addEventListener("touchstart",t,o);document.addEventListener("touchmove",t,o);})();</script>
@@ -572,7 +640,7 @@
        LOGIN GATE (WAGHOR CENTRAL SSO)
        ========================================================= -->
   <div id="login-gate" class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8 overflow-y-auto">
-    <img src="assets/hero_scene.webp" alt=""
+    <img src="assets/hero_scene.webp" alt="" width="1920" height="1080" decoding="async"
          class="fixed inset-0 w-full h-full object-cover scale-105 filter brightness-95" />
     <div class="fixed inset-0" style="background: linear-gradient(135deg, rgba(242, 246, 251, 0.88) 0%, rgba(242, 246, 251, 0.72) 55%, rgba(11, 31, 58, 0.35) 100%); backdrop-filter: blur(8px);"></div>
 
@@ -743,12 +811,12 @@
         <i data-lucide="chevron-up" class="w-4 h-4"></i>
       </button>
 
-      <button type="button" class="v-dot is-active" data-nav-slide="0" title="หน้าปก"></button>
-      <button type="button" class="v-dot" data-nav-slide="1" title="ภาพรวม 5 กลุ่มงาน"></button>
-      <button type="button" class="v-dot" data-nav-slide="2" title="งานจัดหาและจัดแสดง (AquaLog)"></button>
-      <button type="button" class="v-dot" data-nav-slide="3" title="งานเพาะเลี้ยง (AquaBreed)"></button>
-      <button type="button" class="v-dot" data-nav-slide="4" title="งานคุณภาพน้ำ (AquaLab)"></button>
-      <button type="button" class="v-dot" data-nav-slide="5" title="งานส่งเสริมวิชาการและพัฒนาสื่อ"></button>
+      <button type="button" class="v-dot is-active" data-nav-slide="0" data-placard="01 / 06" aria-current="step" title="หน้าปก"></button>
+      <button type="button" class="v-dot" data-nav-slide="1" data-placard="02 / 06" title="ภาพรวม 5 กลุ่มงาน"></button>
+      <button type="button" class="v-dot" data-nav-slide="2" data-placard="03 / 06" title="งานจัดหาและจัดแสดง (AquaLog)"></button>
+      <button type="button" class="v-dot" data-nav-slide="3" data-placard="04 / 06" title="งานเพาะเลี้ยง (AquaBreed)"></button>
+      <button type="button" class="v-dot" data-nav-slide="4" data-placard="05 / 06" title="งานคุณภาพน้ำ (AquaLab)"></button>
+      <button type="button" class="v-dot" data-nav-slide="5" data-placard="06 / 06" title="งานส่งเสริมวิชาการและพัฒนาสื่อ"></button>
 
       <button id="next-slide-btn" type="button" class="p-1.5 rounded-full hover:bg-slate-200/70 transition-colors" title="เลื่อนลง (↓)">
         <i data-lucide="chevron-down" class="w-4 h-4"></i>
@@ -771,7 +839,7 @@
       <section class="slide-slot" data-slide="0" aria-label="หน้าปกนำเสนอ">
         <div class="ppt-frame">
           <img id="hero-z-scene" class="hero-layer"
-               src="assets/hero_scene.webp"
+               src="assets/hero_scene.webp" width="1920" height="1080" decoding="async" fetchpriority="high"
                alt="โถงจัดแสดงใต้น้ำพิพิธภัณฑ์สัตว์น้ำหว้ากอ" />
 
           <div id="hero-z-title">
@@ -788,9 +856,9 @@
           </div>
 
           <img id="hero-z-mid" class="hero-layer"
-               src="assets/hero_mid.webp" alt="" />
+               src="assets/hero_mid.webp" width="1920" height="1080" decoding="async" alt="" />
           <img id="hero-z-near" class="hero-layer"
-               src="assets/hero_near.webp" alt="" />
+               src="assets/hero_near.webp" width="1920" height="1080" decoding="async" alt="" />
         </div>
       </section>
 
@@ -1015,7 +1083,7 @@
             <div class="grid grid-cols-12 gap-6 flex-1 min-h-0">
               <div class="col-span-5 flex flex-col justify-between gap-3.5 h-full px-near">
                 <div class="rounded-3xl overflow-hidden border h-[305px] shadow-sm" style="border-color: var(--slate-line);">
-                  <img id="edu-photo" src="assets/edu_activity.webp"
+                  <img id="edu-photo" src="assets/edu_activity.webp" width="1200" height="800" decoding="async" loading="lazy"
                        alt="กิจกรรมนำชมพิพิธภัณฑ์สัตว์น้ำหว้ากอ" class="w-full h-full object-cover" />
                 </div>
 
@@ -1159,9 +1227,29 @@
     <div style="font-size: 12px; opacity: 0.75;">กดปุ่มจอดำบนมือถือ คลิกหน้าจอ หรือกดปุ่ม B เพื่อกลับมาแสดงสไลด์</div>
   </div>
 
+  <div id="partial-data-banner" class="hidden" role="status" aria-live="polite">
+    <span id="partial-data-text">ข้อมูลบางกลุ่มงานยังไม่ครบ กำลังแสดงข้อมูลสำรอง/แคชล่าสุด</span>
+    <button id="partial-data-dismiss" type="button" aria-label="ปิดการแจ้งเตือน">×</button>
+  </div>
+  <div id="remote-laser-dot" aria-hidden="true"></div>
   <div id="remote-toast" role="status" aria-live="polite"></div>
 
   <script>
+    function escHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function safeCreateIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
     const SLIDE_TITLES = [
       'หน้าปก : พิพิธภัณฑ์สัตว์น้ำหว้ากอ',
       'ภาพรวม 5 กลุ่มงาน (AquaHub)',
@@ -1430,12 +1518,22 @@
       scroller.scrollTo({ top: target * vh, behavior: 'smooth' });
     }
 
+    function updatePlacardUI(idx) {
+      const total = String(state.totalSlides).padStart(2, '0');
+      document.querySelectorAll('.v-dot').forEach(dot => {
+        const dotIdx = Number(dot.dataset.navSlide);
+        const isActive = dotIdx === idx;
+        dot.dataset.placard = `${String(dotIdx + 1).padStart(2, '0')} / ${total}`;
+        dot.classList.toggle('is-active', isActive);
+        if (isActive) dot.setAttribute('aria-current', 'step');
+        else dot.removeAttribute('aria-current');
+      });
+    }
+
     function syncActiveSlideUI(idx) {
       if (state.slide === idx) return;
       state.slide = idx;
-      document.querySelectorAll('.v-dot').forEach(dot => {
-        dot.classList.toggle('is-active', Number(dot.dataset.navSlide) === idx);
-      });
+      updatePlacardUI(idx);
       document.getElementById('top-slide-title').textContent = SLIDE_TITLES[idx];
       if (typeof window.__aquaReportBroadcastState === 'function') window.__aquaReportBroadcastState();
     }
@@ -1537,12 +1635,12 @@
                 class="text-left rounded-2xl p-4 border flex flex-col justify-between gap-2 transition-all ${c.soon ? 'border-dashed opacity-75 cursor-default' : 'hover:-translate-y-1 hover:border-sky-400 cursor-pointer shadow-sm'}"
                 style="background: var(--canvas); border-color: var(--slate-line);">
           <div>
-            <div class="font-mono-sci text-[10px]" style="color: ${c.color};">${c.app}</div>
-            <h3 class="font-display font-bold text-sm mt-0.5">${c.name}</h3>
+            <div class="font-mono-sci text-[10px]" style="color: ${escHtml(c.color)};">${escHtml(c.app)}</div>
+            <h3 class="font-display font-bold text-sm mt-0.5">${escHtml(c.name)}</h3>
           </div>
           <div>
-            <div class="font-display ${c.soon ? 'text-lg' : 'text-2xl'} font-bold" style="color: ${c.color};">${c.val}</div>
-            <div class="text-[11px]" style="color: var(--ink-muted);">${c.sub}</div>
+            <div class="font-display ${c.soon ? 'text-lg' : 'text-2xl'} font-bold" style="color: ${escHtml(c.color)};">${escHtml(c.val)}</div>
+            <div class="text-[11px]" style="color: var(--ink-muted);">${escHtml(c.sub)}</div>
           </div>
         </button>
       `).join('');
@@ -1553,26 +1651,26 @@
 
       document.getElementById('acq-stock-flow').innerHTML = d.acquisition.stockFlow.map(f => `
         <div class="rounded-2xl p-3 border shadow-sm" style="background: var(--canvas); border-color: var(--slate-line);">
-          <div class="text-[10px]" style="color: var(--ink-muted);">${f.label}</div>
-          <div class="font-display text-2xl font-bold mt-0.5" style="color: ${f.color};">${f.val}</div>
-          <div class="text-[10px] font-mono-sci" style="color: var(--ink-soft);">${f.unit}</div>
+          <div class="text-[10px]" style="color: var(--ink-muted);">${escHtml(f.label)}</div>
+          <div class="font-display text-2xl font-bold mt-0.5" style="color: ${escHtml(f.color)};">${escHtml(f.val)}</div>
+          <div class="text-[10px] font-mono-sci" style="color: var(--ink-soft);">${escHtml(f.unit)}</div>
         </div>
       `).join('');
 
       document.getElementById('acq-intake-grid').innerHTML = d.acquisition.intakeCategories.map(c => `
         <div class="rounded-2xl p-3.5 border shadow-sm space-y-1" style="background: var(--canvas); border-color: var(--slate-line);">
           <div class="flex items-baseline justify-between gap-2">
-            <div class="font-display font-bold text-xs">${c.cat}</div>
-            <div class="font-display text-xl font-bold shrink-0" style="color: var(--ocean);">${c.count} <span class="text-xs font-normal">${c.unit}</span></div>
+            <div class="font-display font-bold text-xs">${escHtml(c.cat)}</div>
+            <div class="font-display text-xl font-bold shrink-0" style="color: var(--ocean);">${escHtml(c.count)} <span class="text-xs font-normal">${escHtml(c.unit)}</span></div>
           </div>
-          <p class="text-[11px] leading-snug" style="color: var(--ink-soft);">${c.note}</p>
+          <p class="text-[11px] leading-snug" style="color: var(--ink-soft);">${escHtml(c.note)}</p>
         </div>
       `).join('');
 
       document.getElementById('acq-highlights').innerHTML = d.acquisition.highlights.map(h => `
         <li class="flex items-start gap-2.5">
           <i data-lucide="check-circle-2" class="w-4 h-4 mt-1 shrink-0" style="color: var(--ocean);"></i>
-          <span>${h}</span>
+          <span>${escHtml(h)}</span>
         </li>
       `).join('');
 
@@ -1582,56 +1680,56 @@
         const pct = Math.round((w.val / maxPlankton) * 100);
         return `
           <div class="flex flex-col items-center gap-2 h-full justify-end">
-            <span class="font-mono-sci text-xs font-semibold" style="color: var(--teal);">${w.val}</span>
+            <span class="font-mono-sci text-xs font-semibold" style="color: var(--teal);">${escHtml(w.val)}</span>
             <div class="w-full rounded-t-2xl transition-all duration-500"
                  style="height: ${pct}%; background: linear-gradient(to top, #0D9488, #38BDF8);"></div>
-            <span class="text-xs" style="color: var(--ink-muted);">${w.label}</span>
+            <span class="text-xs" style="color: var(--ink-muted);">${escHtml(w.label)}</span>
           </div>
         `;
       }).join('');
 
       document.getElementById('breed-feed-kpis').innerHTML = d.aquaculture.feedKpis.map(k => `
         <div>
-          <div class="text-[10px]" style="color: var(--ink-muted);">${k.label}</div>
-          <div class="font-display font-bold text-base mt-0.5">${k.val}</div>
+          <div class="text-[10px]" style="color: var(--ink-muted);">${escHtml(k.label)}</div>
+          <div class="font-display font-bold text-base mt-0.5">${escHtml(k.val)}</div>
         </div>
       `).join('');
 
       document.getElementById('breed-stage-grid').innerHTML = d.aquaculture.stages.map(st => `
         <div class="rounded-2xl p-4 border shadow-sm" style="background: var(--canvas); border-color: var(--slate-line);">
-          <div class="text-[11px]" style="color: var(--ink-muted);">${st.label}</div>
-          <div class="font-display text-2xl font-bold mt-0.5" style="color: var(--teal);">${st.val}</div>
-          <div class="text-[11px] mt-0.5" style="color: var(--ink-soft);">${st.note}</div>
+          <div class="text-[11px]" style="color: var(--ink-muted);">${escHtml(st.label)}</div>
+          <div class="font-display text-2xl font-bold mt-0.5" style="color: var(--teal);">${escHtml(st.val)}</div>
+          <div class="text-[11px] mt-0.5" style="color: var(--ink-soft);">${escHtml(st.note)}</div>
         </div>
       `).join('');
 
       document.getElementById('breed-highlights').innerHTML = d.aquaculture.highlights.map(h => `
         <li class="flex items-start gap-2">
           <i data-lucide="check-circle-2" class="w-4 h-4 mt-0.5 shrink-0" style="color: var(--teal);"></i>
-          <span>${h}</span>
+          <span>${escHtml(h)}</span>
         </li>
       `).join('');
 
       document.getElementById('water-round-badge').innerHTML = `
         <div class="text-[10px] font-mono-sci" style="color: var(--ink-muted);">ผ่านเกณฑ์มาตรฐาน</div>
-        <div class="font-display text-2xl font-bold leading-tight" style="color: var(--ocean-deep);">${d.water.headline}</div>
-        <div class="text-[11px]" style="color: var(--teal);">${d.water.roundCount}</div>
+        <div class="font-display text-2xl font-bold leading-tight" style="color: var(--ocean-deep);">${escHtml(d.water.headline)}</div>
+        <div class="text-[11px]" style="color: var(--teal);">${escHtml(d.water.roundCount)}</div>
       `;
 
       document.getElementById('water-points-grid').innerHTML = d.water.points.map(pt => `
         <div class="rounded-2xl p-4 border shadow-sm space-y-2" style="background: var(--canvas); border-color: var(--slate-line);">
           <div class="flex items-center justify-between">
-            <span class="font-display font-bold text-base">${pt.name}</span>
-            <span class="text-[10px] font-mono-sci px-2 py-0.5 rounded-full bg-white" style="color: var(--teal);">${pt.status}</span>
+            <span class="font-display font-bold text-base">${escHtml(pt.name)}</span>
+            <span class="text-[10px] font-mono-sci px-2 py-0.5 rounded-full bg-white" style="color: var(--teal);">${escHtml(pt.status)}</span>
           </div>
           <div class="grid grid-cols-2 gap-2 pt-1 border-t" style="border-color: var(--slate-line);">
             <div>
               <div class="text-[10px] font-mono-sci" style="color: var(--ink-muted);">pH</div>
-              <div class="font-display text-xl font-bold" style="color: var(--ocean-deep);">${pt.ph.toFixed(2)}</div>
+              <div class="font-display text-xl font-bold" style="color: var(--ocean-deep);">${escHtml(pt.ph.toFixed(2))}</div>
             </div>
             <div>
               <div class="text-[10px] font-mono-sci" style="color: var(--ink-muted);">Salinity</div>
-              <div class="font-display text-xl font-bold" style="color: var(--ocean);">${pt.sal.toFixed(1)} <span class="text-xs font-normal">ppt</span></div>
+              <div class="font-display text-xl font-bold" style="color: var(--ocean);">${escHtml(pt.sal.toFixed(1))} <span class="text-xs font-normal">ppt</span></div>
             </div>
           </div>
         </div>
@@ -1640,21 +1738,21 @@
       document.getElementById('water-highlights').innerHTML = d.water.highlights.map(h => `
         <li class="flex items-start gap-2">
           <i data-lucide="droplets" class="w-4 h-4 mt-0.5 shrink-0" style="color: var(--ocean-deep);"></i>
-          <span>${h}</span>
+          <span>${escHtml(h)}</span>
         </li>
       `).join('');
 
       document.getElementById('edu-headline-box').innerHTML = `
         <div class="text-[10px] font-mono-sci" style="color: var(--ink-muted);">ผู้เข้าชมหมู่คณะ</div>
-        <div class="font-display text-2xl font-bold leading-tight" style="color: var(--amber);">${d.education.headline}</div>
-        <div class="text-[11px] font-medium" style="color: var(--teal);">${d.education.delta}</div>
+        <div class="font-display text-2xl font-bold leading-tight" style="color: var(--amber);">${escHtml(d.education.headline)}</div>
+        <div class="text-[11px] font-medium" style="color: var(--teal);">${escHtml(d.education.delta)}</div>
       `;
       document.getElementById('edu-voice-stats').textContent = d.education.voiceStats;
       document.getElementById('edu-voice-quote').textContent = d.education.quote;
       renderEduTabs(d.education);
 
       renderCharts(d);
-      lucide.createIcons();
+      safeCreateIcons();
     }
 
     function renderEduTabs(edu) {
@@ -1663,10 +1761,10 @@
       tabsEl.innerHTML = keys.map(k => {
         const active = state.eduApp === k;
         return `
-          <button type="button" data-edu-tab="${k}"
+          <button type="button" data-edu-tab="${escHtml(k)}"
                   class="px-3.5 py-1.5 rounded-full text-xs font-mono-sci border transition-colors"
                   style="${active ? 'background: var(--ink); color: var(--surface); border-color: var(--ink);' : 'background: var(--surface); color: var(--ink-soft); border-color: var(--slate-line);'}">
-            ${k === 'Future' ? '+ แอปอนาคต' : k}
+            ${k === 'Future' ? '+ แอปอนาคต' : escHtml(k)}
           </button>
         `;
       }).join('');
@@ -1680,13 +1778,14 @@
 
       const current = edu.apps[state.eduApp] || edu.apps.AquaSchedule;
       document.getElementById('edu-app-panel').innerHTML = `
-        <div class="text-[11px] font-mono-sci" style="color: var(--ink-muted);">${current.title}</div>
-        <div class="font-display text-2xl font-bold" style="color: var(--amber);">${current.metric}</div>
-        <p class="text-xs leading-relaxed" style="color: var(--ink-soft);">${current.desc}</p>
+        <div class="text-[11px] font-mono-sci" style="color: var(--ink-muted);">${escHtml(current.title)}</div>
+        <div class="font-display text-2xl font-bold" style="color: var(--amber);">${escHtml(current.metric)}</div>
+        <p class="text-xs leading-relaxed" style="color: var(--ink-soft);">${escHtml(current.desc)}</p>
       `;
     }
 
     function renderCharts(d) {
+      if (typeof window.Chart !== 'function') return;
       const font = { family: 'IBM Plex Sans Thai', size: 12 };
 
       state.charts.push(new Chart(document.getElementById('chart-acquisition'), {
@@ -1769,6 +1868,7 @@
         document.getElementById('login-gate').classList.add('hidden');
         document.getElementById('app-deck').classList.remove('hidden');
         renderAll();
+        updatePlacardUI(state.slide);
         scaleAllFrames();
         scroller.scrollTo({ top: 0, behavior: 'auto' });
         scroller.focus();
@@ -1841,10 +1941,10 @@
       const d = SNAPSHOTS[state.month];
       document.getElementById('brief-dialog-month').textContent = `ประจำเดือน ${d.monthName}`;
       document.getElementById('brief-dialog-list').innerHTML = d.briefPoints.map(p => `
-        <div class="p-4 rounded-2xl border" style="background: var(--canvas); border-color: var(--slate-line);">${p}</div>
+        <div class="p-4 rounded-2xl border" style="background: var(--canvas); border-color: var(--slate-line);">${escHtml(p)}</div>
       `).join('');
       briefDialog.showModal();
-      lucide.createIcons();
+      safeCreateIcons();
     });
     document.getElementById('close-brief-dialog').addEventListener('click', () => briefDialog.close());
     document.getElementById('ok-brief-dialog').addEventListener('click', () => briefDialog.close());
@@ -1865,7 +1965,7 @@
       };
       document.getElementById('json-dialog-pre').textContent = JSON.stringify(payload, null, 2);
       jsonDialog.showModal();
-      lucide.createIcons();
+      safeCreateIcons();
     });
     document.getElementById('close-json-dialog').addEventListener('click', () => jsonDialog.close());
 
@@ -1922,6 +2022,23 @@
       }
     };
 
+    function setPartialDataBanner(visible, message) {
+      const banner = document.getElementById('partial-data-banner');
+      const text = document.getElementById('partial-data-text');
+      if (!banner || !text) return;
+      if (visible && message) {
+        text.textContent = message;
+        banner.classList.remove('hidden');
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    const _partialDismissBtn = document.getElementById('partial-data-dismiss');
+    if (_partialDismissBtn) {
+      _partialDismissBtn.addEventListener('click', () => setPartialDataBanner(false));
+    }
+
     function setDataSourceBadge(isLive, labelText) {
       const dot = document.getElementById('data-source-dot');
       const lbl = document.getElementById('data-source-label');
@@ -1947,18 +2064,20 @@
       if (!token) return;
 
       const cacheKey = REPORT_CONFIG.cachePrefix + monthKey;
-      if (!forceRefresh) {
-        try {
-          const cachedRaw = localStorage.getItem(cacheKey);
-          if (cachedRaw) {
-            const cached = JSON.parse(cachedRaw);
-            if (cached && cached.data) {
+      let hasCachedFallback = false;
+      try {
+        const cachedRaw = localStorage.getItem(cacheKey);
+        if (cachedRaw) {
+          const cached = JSON.parse(cachedRaw);
+          if (cached && cached.data) {
+            hasCachedFallback = true;
+            if (!forceRefresh) {
               applyLivePayloadToSnapshot(monthKey, cached);
               setDataSourceBadge(true, 'Live');
             }
           }
-        } catch (_) {}
-      }
+        }
+      } catch (_) {}
 
       setDataSourceBadge(false, 'Sync...');
       try {
@@ -1970,22 +2089,39 @@
         const json = await resp.json();
         if (json && json.ok && json.data) {
           try { localStorage.setItem(cacheKey, JSON.stringify(json)); } catch (_) {}
-          applyLivePayloadToSnapshot(monthKey, json);
-          setDataSourceBadge(true, 'Live');
+          const missingUnits = applyLivePayloadToSnapshot(monthKey, json);
+          if (missingUnits.length > 0) {
+            setDataSourceBadge(true, 'Partial');
+            setPartialDataBanner(true, `ข้อมูลบางกลุ่มงานยังไม่มา (${missingUnits.join(', ')}) — แสดงข้อมูลแคช/สำรองเดิมเพื่อให้นำเสนอต่อได้`);
+          } else {
+            setDataSourceBadge(true, 'Live');
+            setPartialDataBanner(false);
+          }
           renderAll();
         } else {
-          setDataSourceBadge(false, 'Demo');
+          setDataSourceBadge(false, hasCachedFallback ? 'Cached' : 'Demo');
+          setPartialDataBanner(true, hasCachedFallback
+            ? 'ซิงก์ข้อมูลสดไม่สำเร็จ — กำลังใช้ข้อมูลแคชล่าสุดแทนเพื่อนำเสนอต่อได้ไม่สะดุด'
+            : 'ซิงก์ข้อมูลสดไม่สำเร็จ — กำลังแสดงข้อมูลสำรองประจำเดือนแทน');
         }
       } catch (err) {
         console.error('Monthly Aggregator fetch failed:', err);
-        setDataSourceBadge(false, 'Offline');
+        setDataSourceBadge(false, hasCachedFallback ? 'Cached' : 'Offline');
+        setPartialDataBanner(true, hasCachedFallback
+          ? 'การเชื่อมต่อขาดหาย — ใช้ข้อมูลแคชล่าสุดเพื่อให้สไลด์นำเสนอต่อได้ไม่สะดุด'
+          : 'การเชื่อมต่อขาดหาย — ใช้ข้อมูลสำรองในเครื่องเพื่อให้สไลด์นำเสนอต่อได้ไม่สะดุด');
       }
     }
 
     function applyLivePayloadToSnapshot(monthKey, payload) {
       const target = SNAPSHOTS[monthKey];
-      if (!target || !payload || !payload.data) return;
+      if (!target || !payload || !payload.data) return ['AquaLog', 'AquaBreed', 'AquaLab', 'ส่งเสริมวิชาการฯ'];
       const d = payload.data;
+      const missingUnits = [];
+      if (!d.aqualog) missingUnits.push('AquaLog');
+      if (!d.aquabreed) missingUnits.push('AquaBreed');
+      if (!d.aqualab) missingUnits.push('AquaLab');
+      if (!d.edu) missingUnits.push('ส่งเสริมวิชาการฯ');
       if (d.aqualog) {
         target.acquisition.headline = `${d.aqualog.closingStock.toLocaleString()} ตัว`;
         target.acquisition.tanks = `${d.aqualog.tanksCount} ตู้จัดแสดง`;
@@ -2004,6 +2140,7 @@
         EXTRA_NOTES[monthKey] = EXTRA_NOTES[monthKey] || { water: [], voice: [], mortality: [] };
         EXTRA_NOTES[monthKey].voice = d.edu.voice.feedbacks.map(f => `"${f.text}" (${f.date})`);
       }
+      return missingUnits;
     }
 
     // Notes & Feedback Modal
@@ -2047,7 +2184,7 @@
       });
 
       notesDialog.showModal();
-      lucide.createIcons();
+      safeCreateIcons();
     }
 
     document.getElementById('open-notes-dialog-btn').addEventListener('click', openNotesModal);
@@ -2121,8 +2258,17 @@
       }
     });
 
+    window.addEventListener('DOMContentLoaded', () => {
+      safeCreateIcons();
+      updatePlacardUI(state.slide);
+      if (typeof window.Chart === 'function' && state.charts.length === 0 && SNAPSHOTS[state.month]) {
+        renderCharts(SNAPSHOTS[state.month]);
+      }
+    });
+
     window.addEventListener('load', () => {
-      lucide.createIcons();
+      safeCreateIcons();
+      updatePlacardUI(state.slide);
       scaleAllFrames();
       requestAnimationFrame(parallaxLoop);
     });
@@ -2142,10 +2288,67 @@
       const blackoutOverlay = document.getElementById('remote-blackout-overlay');
       const toastEl = document.getElementById('remote-toast');
 
+      const PEERJS_CDN = 'https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js';
+      const QRCODE_CDN = 'https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js';
+      const laserDot = document.getElementById('remote-laser-dot');
       let peer = null;
       let roomCode = '';
       let activeConns = [];
       let toastTimer = null;
+      let laserHideTimer = null;
+      let remoteLibsPromise = null;
+
+      function loadScriptOnce(src) {
+        return new Promise((resolve, reject) => {
+          const existing = document.querySelector('script[src="' + src + '"]');
+          if (existing) {
+            if (existing.dataset.loaded === '1') { resolve(); return; }
+            existing.addEventListener('load', () => resolve(), { once: true });
+            existing.addEventListener('error', () => reject(new Error('Failed to load ' + src)), { once: true });
+            return;
+          }
+          const s = document.createElement('script');
+          s.src = src;
+          s.async = true;
+          s.addEventListener('load', () => { s.dataset.loaded = '1'; resolve(); }, { once: true });
+          s.addEventListener('error', () => reject(new Error('Failed to load ' + src)), { once: true });
+          document.head.appendChild(s);
+        });
+      }
+
+      function loadRemoteLibs() {
+        if (typeof window.Peer === 'function' && typeof window.QRCode === 'function') {
+          return Promise.resolve();
+        }
+        if (!remoteLibsPromise) {
+          remoteLibsPromise = Promise.all([
+            typeof window.Peer === 'function' ? Promise.resolve() : loadScriptOnce(PEERJS_CDN),
+            typeof window.QRCode === 'function' ? Promise.resolve() : loadScriptOnce(QRCODE_CDN)
+          ]).catch((err) => {
+            remoteLibsPromise = null;
+            throw err;
+          });
+        }
+        return remoteLibsPromise;
+      }
+
+      function hideLaserDot() {
+        clearTimeout(laserHideTimer);
+        laserHideTimer = null;
+        if (laserDot) laserDot.classList.remove('is-active');
+      }
+
+      function showLaserDot(nx, ny) {
+        if (!laserDot) return;
+        const clampedX = Math.max(0, Math.min(1, nx));
+        const clampedY = Math.max(0, Math.min(1, ny));
+        const xPx = Math.round(clampedX * window.innerWidth - 9);
+        const yPx = Math.round(clampedY * window.innerHeight - 9);
+        laserDot.style.transform = `translate3d(${xPx}px, ${yPx}px, 0)`;
+        laserDot.classList.add('is-active');
+        clearTimeout(laserHideTimer);
+        laserHideTimer = setTimeout(hideLaserDot, 3000);
+      }
 
       function showToast(message) {
         if (!toastEl) return;
@@ -2337,6 +2540,13 @@
           case 'toggleBlackout':
             toggleBlackout();
             break;
+          case 'laser':
+            if (msg.active === true && typeof msg.x === 'number' && typeof msg.y === 'number' && Number.isFinite(msg.x) && Number.isFinite(msg.y)) {
+              showLaserDot(msg.x, msg.y);
+            } else if (msg.active === false) {
+              hideLaserDot();
+            }
+            break;
           case 'sync':
           case 'ping':
             if (conn && conn.open) {
@@ -2396,12 +2606,14 @@
           conn.on('data', (data) => handleRemoteCommand(data, conn));
           conn.on('close', () => {
             activeConns = activeConns.filter(c => c !== conn);
+            hideLaserDot();
             updateConnectionBadge();
             showToast('รีโมทมือถือตัดการเชื่อมต่อ');
           });
           conn.on('error', (err) => {
             console.error('[RemoteHost] conn error:', err);
             activeConns = activeConns.filter(c => c !== conn);
+            hideLaserDot();
             updateConnectionBadge();
           });
         });
@@ -2420,15 +2632,39 @@
         });
       }
 
-      function openRemoteModal() {
-        if (!peer || peer.destroyed) startPeerHost(false);
+      async function openRemoteModal() {
         remoteDialog.showModal();
-        lucide.createIcons();
+        safeCreateIcons();
+        if (typeof window.Peer !== 'function' || typeof window.QRCode !== 'function') {
+          remoteConnStatusEl.style.background = 'rgba(2, 132, 199, 0.1)';
+          remoteConnStatusEl.style.color = 'var(--ocean-deep)';
+          remoteConnStatusEl.textContent = 'กำลังโหลดโมดูลรีโมท (PeerJS / QRCode)...';
+          try {
+            await loadRemoteLibs();
+          } catch (err) {
+            console.error('[RemoteHost] lazy-load failed:', err);
+            remoteStatusDot.classList.remove('is-ready', 'is-connected');
+            remoteStatusDot.classList.add('is-error');
+            remoteConnStatusEl.style.background = 'rgba(239, 68, 68, 0.12)';
+            remoteConnStatusEl.style.color = '#B91C1C';
+            remoteConnStatusEl.textContent = 'ไม่สามารถโหลด PeerJS/QRCode ได้ (ตรวจสอบอินเทอร์เน็ต)';
+            return;
+          }
+        }
+        if (!peer || peer.destroyed) startPeerHost(false);
       }
 
       remoteBtn.addEventListener('click', openRemoteModal);
       document.getElementById('close-remote-dialog').addEventListener('click', () => remoteDialog.close());
-      document.getElementById('regen-remote-room-btn').addEventListener('click', () => startPeerHost(true));
+      document.getElementById('regen-remote-room-btn').addEventListener('click', async () => {
+        try {
+          await loadRemoteLibs();
+          startPeerHost(true);
+        } catch (err) {
+          console.error('[RemoteHost] regen lazy-load failed:', err);
+          showToast('โหลดโมดูลรีโมทไม่สำเร็จ');
+        }
+      });
       document.getElementById('copy-remote-url-btn').addEventListener('click', async () => {
         if (!roomCode) return;
         const url = getRemoteUrl(roomCode);

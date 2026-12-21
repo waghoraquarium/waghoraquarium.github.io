@@ -1,17 +1,24 @@
 const CACHE_PREFIX = 'waghor-aquacheck-';
-const CACHE_NAME = 'waghor-aquacheck-v1.3.3';
+const CACHE_NAME = 'waghor-aquacheck-v1.4.1';
 const NAV_NETWORK_TIMEOUT_MS = 4000;
+
+const GOOGLE_FONTS_URL =
+  'https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap';
 
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './dailyCheck.webp',
   './app-daily-check.png',
-  '../shared/splash/waghor_splash.css',
-  '../shared/splash/waghor_splash.js',
-  '../shared/auth/waghor_auth.css',
-  '../shared/auth/waghor_auth.js',
-  'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap'
+  '../shared/splash/waghor_splash.css?v=20261221',
+  '../shared/splash/waghor_splash.js?v=20261221',
+  '/WaghorHub/icons/splash-dolphin-emblem.webp',
+  '../shared/auth/waghor_auth.css?v=20261219',
+  '../shared/auth/waghor_auth.js?v=20261219',
+  '../shared/ui/waghor_design_tokens.css?v=20261219',
+  '../shared/ui/waghor_senior_ui.css?v=20261219',
+  '../shared/ui/waghor_senior_ui.js?v=20261219',
+  GOOGLE_FONTS_URL
 ];
 
 const ALLOWED_CDN_ORIGINS = new Set([
@@ -68,6 +75,14 @@ function fetchWithTimeout(request, timeoutMs) {
   return fetch(request, { signal: controller.signal }).finally(() => clearTimeout(timer));
 }
 
+function matchWithFallback(request) {
+  return caches.match(request).then((hit) => hit || caches.match(request, { ignoreSearch: true }));
+}
+
+function isSharedAsset(url) {
+  return url.origin === self.location.origin && url.pathname.includes('/shared/');
+}
+
 function offlineFallbackResponse(isNavigate) {
   if (isNavigate) {
     return new Response(
@@ -106,7 +121,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Navigation: Network-First with timeout -> fallback to cached app
+  // 1. Navigation: Network-First with timeout -> cached app fallback
   if (request.mode === 'navigate' || request.destination === 'document') {
     event.respondWith(
       fetchWithTimeout(request, NAV_NETWORK_TIMEOUT_MS)
@@ -121,9 +136,9 @@ self.addEventListener('fetch', (event) => {
           return response;
         })
         .catch(() =>
-          caches.match(request)
-            .then((cached) => cached || caches.match('./index.html'))
-            .then((cached) => cached || caches.match('./'))
+          matchWithFallback(request)
+            .then((cached) => cached || caches.match('./index.html', { ignoreSearch: true }))
+            .then((cached) => cached || caches.match('./', { ignoreSearch: true }))
             .then((cached) => cached || offlineFallbackResponse(true))
             .catch(() => offlineFallbackResponse(true))
         )
@@ -131,9 +146,33 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Static & CDN assets: Cache-First with network fill
+  // 2. Shared assets (../shared/*): Stale-While-Revalidate + ignoreSearch fallback
+  if (isSharedAsset(url)) {
+    event.respondWith(
+      matchWithFallback(request).then((cached) => {
+        const networkPromise = fetchWithTimeout(request, NAV_NETWORK_TIMEOUT_MS)
+          .then((networkResponse) => {
+            if (isCacheableResponse(networkResponse, url)) {
+              const clone = networkResponse.clone();
+              caches.open(CACHE_NAME).then((cache) => cache.put(request, clone)).catch(() => {});
+            }
+            return networkResponse;
+          })
+          .catch(() => null);
+
+        if (cached) {
+          event.waitUntil(networkPromise);
+          return cached;
+        }
+        return networkPromise.then((res) => res || offlineFallbackResponse(false));
+      })
+    );
+    return;
+  }
+
+  // 3. Static & CDN assets: Cache-First (with ignoreSearch fallback) + network fill
   event.respondWith(
-    caches.match(request)
+    matchWithFallback(request)
       .then((cached) => {
         if (cached) return cached;
         return fetchWithTimeout(request, NAV_NETWORK_TIMEOUT_MS).then((networkResponse) => {
