@@ -455,6 +455,171 @@
     }
     body.chrome-hidden #unhide-chrome-btn:hover { opacity: 1; }
 
+    /* =========================================================
+       SSO PROFILE POPOVER (INLINE IN TOP BAR — NO OVERLAP)
+       ========================================================= */
+    #presenter-top-bar {
+      gap: 10px;
+    }
+    #top-slide-title {
+      max-width: clamp(140px, 20vw, 280px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sso-profile-wrap {
+      position: relative;
+      flex-shrink: 0;
+    }
+    .sso-profile-trigger {
+      padding: 4px 10px 4px 5px;
+      min-height: 32px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+    .sso-profile-trigger:hover,
+    .sso-profile-trigger[aria-expanded="true"] {
+      border-color: var(--ocean) !important;
+      box-shadow: 0 4px 14px -4px rgba(2, 132, 199, 0.28);
+    }
+    .sso-profile-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #0B1F3A 0%, #0284C7 100%);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .sso-profile-short {
+      max-width: 112px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sso-profile-popover {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      width: 276px;
+      max-width: calc(100vw - 24px);
+      padding: 12px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.98);
+      border: 1px solid var(--slate-line);
+      box-shadow: 0 20px 44px -14px rgba(11, 31, 58, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.7) inset;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      z-index: 60;
+      pointer-events: auto;
+    }
+    .sso-profile-popover[hidden] {
+      display: none !important;
+    }
+    .sso-badge-slot:empty {
+      display: none;
+    }
+    .sso-badge-slot .waghor-auth-badge {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: stretch !important;
+      gap: 10px !important;
+      width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      background: transparent !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+    }
+    .sso-badge-slot .waghor-auth-badge-info {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: flex-start !important;
+      gap: 3px !important;
+      padding-bottom: 10px !important;
+      border-bottom: 1px solid #e2e8f0 !important;
+      width: 100% !important;
+    }
+    .sso-badge-slot .waghor-auth-badge-name {
+      font-size: 14px !important;
+      font-weight: 700 !important;
+      color: var(--ink) !important;
+      line-height: 1.35 !important;
+    }
+    .sso-badge-slot .waghor-auth-badge-role {
+      font-size: 11px !important;
+      font-weight: 600 !important;
+      color: var(--ocean-deep) !important;
+      background: #e0f2fe !important;
+      padding: 2px 8px !important;
+      border-radius: 999px !important;
+      letter-spacing: 0.03em !important;
+    }
+    .sso-badge-slot .waghor-auth-badge-bio,
+    .sso-badge-slot .waghor-auth-badge-logout {
+      width: 100% !important;
+      min-height: 36px !important;
+      border-radius: 10px !important;
+      font-size: 12.5px !important;
+      font-weight: 600 !important;
+      justify-content: center !important;
+    }
+    .sso-demo-fallback {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .sso-demo-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .sso-demo-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .sso-demo-role {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: #f1f5f9;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .sso-demo-logout {
+      width: 100%;
+      min-height: 36px;
+      border-radius: 10px;
+      background: #fff1f2;
+      border: 1px solid #fecdd3;
+      color: #be123c;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .sso-demo-logout:hover {
+      background: #ffe4e6;
+    }
+    body.chrome-hidden .waghor-auth-floating {
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+    @media (max-width: 1180px) {
+      #top-slide-title { display: none; }
+    }
+    @media (max-width: 960px) {
+      .sso-profile-short { display: none; }
+      .sso-profile-trigger { padding: 4px 7px 4px 4px; }
+    }
+
     .v-dot {
       width: 11px;
       height: 11px;
@@ -629,7 +794,7 @@
     }
     #remote-laser-dot.is-active { opacity: 1; }
     @media print {
-      #remote-blackout-overlay, #remote-toast, #remote-dialog, #remote-laser-dot, #partial-data-banner, #vertical-slide-rail { display: none !important; }
+      #presenter-top-bar, #sso-profile-popover, .waghor-auth-floating, #remote-blackout-overlay, #remote-toast, #remote-dialog, #remote-laser-dot, #partial-data-banner, #vertical-slide-rail { display: none !important; }
     }
   </style>
 <style id="waghor-no-zoom-css">*,*::before,*::after{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y;}html,body{touch-action:pan-x pan-y!important;-ms-touch-action:pan-x pan-y!important;}@supports (-webkit-touch-callout:none){input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:max(16px,1em)!important;}}</style><script id="waghor-no-zoom-js">(function(){var o={passive:false,capture:true};var p=function(e){if(e.cancelable!==false)e.preventDefault();};var t=function(e){if((e.touches&&e.touches.length>1)||(typeof e.scale==="number"&&e.scale!==1)){if(e.cancelable!==false)e.preventDefault();}};["gesturestart","gesturechange","gestureend"].forEach(function(ev){document.addEventListener(ev,p,o);window.addEventListener(ev,p,o);});document.addEventListener("touchstart",t,o);document.addEventListener("touchmove",t,o);})();</script>
@@ -797,11 +962,29 @@
           <i data-lucide="eye-off" class="w-3.5 h-3.5"></i>
         </button>
 
-        <button id="signout-btn" type="button" title="กลับหน้า Central SSO"
-                class="p-2 rounded-full border backdrop-blur-md shadow-sm"
-                style="background: rgba(250, 252, 255, 0.92); border-color: var(--slate-line); color: var(--ink-soft);">
-          <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
-        </button>
+        <div id="sso-profile-wrap" class="sso-profile-wrap">
+          <button id="sso-profile-btn" type="button"
+                  title="บัญชีผู้ใช้งาน (Central SSO)"
+                  aria-haspopup="true" aria-expanded="false" aria-controls="sso-profile-popover"
+                  class="sso-profile-trigger rounded-full border backdrop-blur-md text-xs font-display font-semibold flex items-center gap-1.5 shadow-sm"
+                  style="background: rgba(250, 252, 255, 0.92); border-color: var(--slate-line); color: var(--ink);">
+            <span id="sso-profile-avatar" class="sso-profile-avatar" aria-hidden="true">
+              <i data-lucide="user" class="w-3.5 h-3.5"></i>
+            </span>
+            <span id="sso-profile-short" class="sso-profile-short">บัญชี</span>
+            <i data-lucide="chevron-down" class="w-3 h-3" style="color: var(--ink-muted);"></i>
+          </button>
+          <div id="sso-profile-popover" class="sso-profile-popover" role="dialog" aria-label="ข้อมูลผู้ใช้งานและออกจากระบบ" hidden>
+            <div id="sso-badge-slot" class="sso-badge-slot"></div>
+            <div id="sso-demo-fallback" class="sso-demo-fallback">
+              <div class="sso-demo-meta">
+                <span class="sso-demo-name">โหมดสาธิต (Demo)</span>
+                <span class="sso-demo-role">PREVIEW</span>
+              </div>
+              <button id="signout-btn" type="button" class="sso-demo-logout">กลับหน้าเข้าสู่ระบบ</button>
+            </div>
+          </div>
+        </div>
       </div>
     </header>
 
@@ -2230,6 +2413,62 @@
       fetchLiveMonthlySnapshot(state.month, true);
     });
 
+    // Profile Popover controller (prevents SSO badge from overlapping top-bar controls)
+    (function initSsoProfilePopover() {
+      const wrap = document.getElementById('sso-profile-wrap');
+      const btn = document.getElementById('sso-profile-btn');
+      const popover = document.getElementById('sso-profile-popover');
+      if (!wrap || !btn || !popover) return;
+
+      function setOpen(open) {
+        popover.hidden = !open;
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setOpen(popover.hidden);
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!popover.hidden && !wrap.contains(e.target)) setOpen(false);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !popover.hidden) {
+          setOpen(false);
+          btn.focus();
+        }
+      });
+
+      const hideBtn = document.getElementById('hide-chrome-btn');
+      if (hideBtn) hideBtn.addEventListener('click', () => setOpen(false));
+    })();
+
+    function updateSsoProfileChip(profile) {
+      const shortEl = document.getElementById('sso-profile-short');
+      const avatarEl = document.getElementById('sso-profile-avatar');
+      const demoFallback = document.getElementById('sso-demo-fallback');
+      const btn = document.getElementById('sso-profile-btn');
+      if (!profile) {
+        if (demoFallback) demoFallback.classList.remove('hidden');
+        return;
+      }
+      if (demoFallback) demoFallback.classList.add('hidden');
+      const rawName = String(profile.fullName || profile.staffId || 'บัญชี').trim();
+      const cleaned = rawName.replace(/^(นางสาว|ว่าที่\s*ร\.ต\.|นาย|นาง|ดร\.)\s*/u, '').trim();
+      const firstName = (cleaned.split(/\s+/)[0] || rawName).trim();
+      if (shortEl) shortEl.textContent = firstName;
+      if (avatarEl) {
+        const ch = Array.from(firstName)[0] || 'U';
+        avatarEl.textContent = ch;
+      }
+      if (btn) {
+        const rolePart = profile.role ? ` (${profile.role})` : '';
+        btn.title = `${rawName}${rolePart} — คลิกเพื่อดูบัญชี / ออกจากระบบ`;
+      }
+    }
+
     // Real Waghor Central SSO auto-bridge when running on GitHub Pages
     window.addEventListener('load', () => {
       if (typeof window.WaghorAuth !== 'undefined' && typeof window.WaghorAuth.init === 'function') {
@@ -2239,7 +2478,9 @@
           appKey: null,
           requireLogin: true,
           hubUrl: REPORT_CONFIG.hubUrl,
+          badgeContainer: '#sso-badge-slot',
           onAuthenticated: (profile) => {
+            updateSsoProfileChip(profile);
             if (typeof enterPresentation === 'function') enterPresentation();
             else {
               state.loggedIn = true;
@@ -2251,6 +2492,7 @@
             fetchLiveMonthlySnapshot(state.month, false);
           },
           onLogout: () => {
+            updateSsoProfileChip(null);
             state.loggedIn = false;
             document.getElementById('app-deck').classList.add('hidden');
           }
