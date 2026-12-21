@@ -2305,7 +2305,8 @@
       const d = SNAPSHOTS[state.month];
       if (!d) return;
 
-      // Cover
+      // Sync top month pills & Cover
+      if (typeof syncMonthPillUI === 'function') syncMonthPillUI();
       const coverBadge = document.getElementById('cover-month-badge');
       if (coverBadge) coverBadge.textContent = `AQUAHUB AUTO-SYNC · ${d.monthName}`;
 
@@ -2720,12 +2721,21 @@
       }
     }
 
+    function syncMonthPillUI() {
+      document.querySelectorAll('.month-pill').forEach(b => {
+        const active = b.dataset.month === state.month;
+        b.classList.toggle('is-active', active);
+        b.style.background = active ? 'var(--ink)' : 'transparent';
+        b.style.color = active ? 'var(--surface)' : 'var(--ink)';
+      });
+    }
+
     document.querySelectorAll('.month-pill').forEach(btn => {
       btn.addEventListener('click', () => {
         const m = btn.dataset.month;
         if (!SNAPSHOTS[m]) SNAPSHOTS[m] = createDemoSnapshot(btn.textContent.trim(), 'ล่าสุด', 1);
         state.month = m;
-        document.querySelectorAll('.month-pill').forEach(b => b.classList.toggle('is-active', b === btn));
+        syncMonthPillUI();
         renderAll();
         if (typeof fetchLiveMonthlySnapshot === 'function') fetchLiveMonthlySnapshot(m, false);
         if (typeof window.__aquaReportBroadcastState === 'function') window.__aquaReportBroadcastState();
