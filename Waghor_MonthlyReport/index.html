@@ -1000,6 +1000,41 @@
     .repair-card.is-tech.is-overdue {
       border-left-color: #E11D48;
     }
+
+    /* v2.3.0 Print / PDF 16:9 Enhancements + Export Card Hover */
+    .w-10 { width: 2.5rem; }
+    .h-10 { height: 2.5rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .text-white { color: #FFFFFF; }
+    @media (min-width: 640px) {
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .export-opt-btn {
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+      cursor: pointer;
+    }
+    .export-opt-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px -10px rgba(11, 31, 58, 0.22);
+      border-color: var(--ocean) !important;
+    }
+    .export-opt-btn:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+    @media print {
+      #partial-data-banner, .export-opt-btn { display: none !important; }
+      .slide-slot:last-child { page-break-after: auto !important; break-after: auto !important; }
+      .ppt-frame {
+        transform: scale(1.2) !important;
+        transform-origin: center center !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+      }
+      .parallax-bg-layer, .parallax-content-layer {
+        transform: none !important;
+      }
+    }
   </style>
 <style id="waghor-no-zoom-css">*,*::before,*::after{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y;}html,body{touch-action:pan-x pan-y!important;-ms-touch-action:pan-x pan-y!important;}@supports (-webkit-touch-callout:none){input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:max(16px,1em)!important;}}</style><script id="waghor-no-zoom-js">(function(){var o={passive:false,capture:true};var p=function(e){if(e.cancelable!==false)e.preventDefault();};var t=function(e){if((e.touches&&e.touches.length>1)||(typeof e.scale==="number"&&e.scale!==1)){if(e.cancelable!==false)e.preventDefault();}};["gesturestart","gesturechange","gestureend"].forEach(function(ev){document.addEventListener(ev,p,o);window.addEventListener(ev,p,o);});document.addEventListener("touchstart",t,o);document.addEventListener("touchmove",t,o);})();</script>
 </head>
@@ -1134,10 +1169,18 @@
           <span id="data-source-label">Demo</span>
         </button>
 
-        <button id="print-pdf-btn" type="button" title="พิมพ์ / บันทึกเป็น PDF (16:9)"
-                class="p-2 rounded-full border backdrop-blur-md shadow-sm"
+        <button id="lock-mode-btn" type="button" title="โหมดล็อกค่า / ออฟไลน์ (เฉพาะ ADMIN)"
+                class="hidden px-3 py-1.5 rounded-full border backdrop-blur-md text-xs font-display font-semibold flex items-center gap-1.5 shadow-sm"
                 style="background: rgba(250, 252, 255, 0.92); border-color: var(--slate-line); color: var(--ink-soft);">
-          <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+          <i id="lock-mode-icon" data-lucide="lock-open" class="w-3.5 h-3.5" style="color: var(--ocean);"></i>
+          <span id="lock-mode-label">ล็อกค่า</span>
+        </button>
+
+        <button id="print-pdf-btn" type="button" title="ส่งออกรายงาน (PDF / PowerPoint / Excel / Word)"
+                class="px-3 py-1.5 rounded-full border backdrop-blur-md text-xs font-display font-semibold flex items-center gap-1.5 shadow-sm"
+                style="background: rgba(250, 252, 255, 0.92); border-color: var(--slate-line); color: var(--ink-soft);">
+          <i data-lucide="download" class="w-3.5 h-3.5" style="color: var(--ocean);"></i>
+          <span>ส่งออก</span>
         </button>
 
         <button id="remote-btn" type="button" title="รีโมทคุมสไลด์ผ่านมือถือ (R)"
@@ -1941,6 +1984,142 @@
   <div id="remote-laser-dot" aria-hidden="true"></div>
   <div id="remote-toast" role="status" aria-live="polite"></div>
 
+  
+  <!-- Export Center Modal (v2.3.0) -->
+  <dialog id="export-dialog">
+    <div class="rounded-3xl max-w-2xl w-full p-6 sm:p-8 space-y-5 border shadow-2xl" style="background: var(--surface); border-color: var(--slate-line);">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-sci font-bold" style="background: #E0F2FE; color: #0369A1;">EXPORT CENTER</span>
+          </div>
+          <h3 class="font-display font-bold text-xl mt-1.5" style="color: var(--ink);">ส่งออกรายงานผลการดำเนินงาน</h3>
+          <p id="export-dialog-month" class="font-mono-sci text-xs mt-1" style="color: var(--ocean);">ธันวาคม 2569</p>
+        </div>
+        <button id="close-export-dialog" type="button" class="p-2 rounded-xl border hover:bg-slate-100" style="border-color: var(--slate-line);" aria-label="ปิดหน้าต่างส่งออก">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <button id="exp-btn-pdf" type="button" class="export-opt-btn text-left p-4 rounded-2xl border flex items-start gap-3.5" style="background: #F8FAFC; border-color: var(--slate-line);">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style="background: #FEE2E2; color: #B91C1C;">
+            <i data-lucide="file-text" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="font-display font-bold text-sm" style="color: var(--ink);">PDF สไลด์นำเสนอ (16:9)</div>
+            <p class="text-xs mt-1 leading-relaxed" style="color: var(--ink-muted);">พิมพ์หรือบันทึกเป็น PDF แนวนอน 1 หน้าต่อ 1 สไลด์ คมชัดครบทุกกราฟ</p>
+          </div>
+        </button>
+
+        <button id="exp-btn-pptx" type="button" class="export-opt-btn text-left p-4 rounded-2xl border flex items-start gap-3.5" style="background: #F8FAFC; border-color: var(--slate-line);">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style="background: #FFEDD5; color: #C2410C;">
+            <i data-lucide="presentation" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="font-display font-bold text-sm" style="color: var(--ink);">PowerPoint (.pptx)</div>
+            <p class="text-xs mt-1 leading-relaxed" style="color: var(--ink-muted);">ไฟล์สไลด์ 9 หน้า พร้อมกราฟและตาราง เปิดแก้ไขต่อใน PowerPoint / Canva ได้</p>
+          </div>
+        </button>
+
+        <button id="exp-btn-xlsx" type="button" class="export-opt-btn text-left p-4 rounded-2xl border flex items-start gap-3.5" style="background: #F8FAFC; border-color: var(--slate-line);">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style="background: #DCFCE7; color: #15803D;">
+            <i data-lucide="table" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="font-display font-bold text-sm" style="color: var(--ink);">Excel (.xlsx)</div>
+            <p class="text-xs mt-1 leading-relaxed" style="color: var(--ink-muted);">ตารางข้อมูลตัวเลขแยก 7 ชีตตามกลุ่มงาน พร้อมรายการสัตว์น้ำตายและแจ้งซ่อม</p>
+          </div>
+        </button>
+
+        <button id="exp-btn-doc" type="button" class="export-opt-btn text-left p-4 rounded-2xl border flex items-start gap-3.5" style="background: #F8FAFC; border-color: var(--slate-line);">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style="background: #DBEAFE; color: #1D4ED8;">
+            <i data-lucide="file-spreadsheet" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="font-display font-bold text-sm" style="color: var(--ink);">Word (.doc)</div>
+            <p class="text-xs mt-1 leading-relaxed" style="color: var(--ink-muted);">รายงานสรุปผู้บริหารขนาด A4 ฟอนต์ TH SarabunPSK เปิดแก้ไขได้ใน Word</p>
+          </div>
+        </button>
+      </div>
+
+      <button id="exp-btn-offline-html" type="button" class="hidden export-opt-btn w-full text-left p-4 rounded-2xl border flex items-center justify-between gap-3.5" style="background: #ECFDF5; border-color: #A7F3D0;">
+        <div class="flex items-start gap-3.5">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style="background: #D1FAE5; color: #047857;">
+            <i data-lucide="lock" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="font-display font-bold text-sm" style="color: #065F46;">ไฟล์ HTML ออฟไลน์ — โหมดล็อกค่าในตัว (.html)</div>
+            <p class="text-xs mt-1 leading-relaxed" style="color: #047857;">ฝังข้อมูลและภาพกราฟเดือนนี้ไว้ตายตัวในไฟล์เดียว ส่งให้คนอื่นเปิดดูได้ทันทีโดยไม่ต้องล็อกอินและไม่ต้องใช้เน็ต (เฉพาะ ADMIN)</p>
+          </div>
+        </div>
+        <span class="px-2.5 py-1 rounded-full text-[11px] font-mono-sci font-bold shrink-0" style="background: #065F46; color: #FFFFFF;">ADMIN</span>
+      </button>
+
+      <div id="export-status-bar" class="hidden px-4 py-2.5 rounded-xl text-xs font-display font-medium border" style="background: #EFF6FF; border-color: #BFDBFE; color: #1E40AF;"></div>
+
+      <div class="text-[11px] leading-relaxed px-3.5 py-2.5 rounded-xl border" style="background: #F8FAFC; border-color: var(--slate-line); color: var(--ink-muted);">
+        <strong>เคล็ดลับการบันทึก PDF:</strong> ในหน้าต่างพิมพ์ ให้เลือกเครื่องพิมพ์เป็น <em>Save as PDF (บันทึกเป็น PDF)</em>, แนวนอน (Landscape) และติ๊กเปิด <em>Background graphics</em> เพื่อให้สีและกราฟออกครบถ้วน
+      </div>
+    </div>
+  </dialog>
+
+  
+  <!-- Snapshot Lock & Offline Mode Modal (v2.4.0 — ADMIN Only) -->
+  <dialog id="lock-dialog">
+    <div class="rounded-3xl max-w-2xl w-full p-6 sm:p-8 space-y-5 border shadow-2xl" style="background: var(--surface); border-color: var(--slate-line);">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-sci font-bold" style="background: #FEF3C7; color: #B45309;">ADMIN LOCK MODE</span>
+          </div>
+          <h3 class="font-display font-bold text-xl mt-1.5" style="color: var(--ink);">ล็อกค่ารายงาน &amp; โหมดเปิดดูออฟไลน์</h3>
+          <p id="lock-dialog-month" class="font-mono-sci text-xs mt-1" style="color: var(--ocean);">ธันวาคม 2569</p>
+        </div>
+        <button id="close-lock-dialog" type="button" class="p-2 rounded-xl border hover:bg-slate-100" style="border-color: var(--slate-line);" aria-label="ปิดหน้าต่างล็อกค่า">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div id="lock-status-box" class="p-4 rounded-2xl border space-y-1" style="background: #F8FAFC; border-color: var(--slate-line);">
+        <div id="lock-status-title" class="font-display font-bold text-sm" style="color: var(--ink);">สถานะ: กำลังซิงก์ข้อมูลสด (ยังไม่ล็อก)</div>
+        <p id="lock-status-desc" class="text-xs leading-relaxed" style="color: var(--ink-muted);">เมื่อล็อกค่าแล้ว ตัวเลขในเดือนนี้จะถูกบันทึกตายตัวไว้บนฐานข้อมูลกลาง (Google Sheets) ไม่เปลี่ยนแปลงแม้ข้อมูลดิบถูกแก้ไขภายหลัง และสามารถสร้างลิงก์แชร์ให้ผู้บริหารหรือบุคคลอื่นเปิดดูได้โดยไม่ต้องล็อกอิน</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <div class="p-4 rounded-2xl border flex flex-col justify-between gap-3" style="background: #FFFFFF; border-color: var(--slate-line);">
+          <div>
+            <div class="font-display font-bold text-sm" style="color: var(--ink);">1. ล็อก Snapshot บนระบบ</div>
+            <p class="text-xs mt-1 leading-relaxed" style="color: var(--ink-muted);">แช่แข็งข้อมูลเดือนนี้บน Google Sheets พร้อมสร้างลิงก์แชร์แบบดูอย่างเดียว</p>
+          </div>
+          <button id="btn-toggle-server-lock" type="button" class="w-full px-4 py-2.5 rounded-xl font-display font-semibold text-xs text-white shadow-sm" style="background: #0B1F3A;">
+            ล็อกค่าเดือนนี้ไว้บนระบบ
+          </button>
+        </div>
+
+        <div class="p-4 rounded-2xl border flex flex-col justify-between gap-3" style="background: #FFFFFF; border-color: var(--slate-line);">
+          <div>
+            <div class="font-display font-bold text-sm" style="color: var(--ink);">2. ไฟล์ HTML ออฟไลน์ (ฝังข้อมูล)</div>
+            <p class="text-xs mt-1 leading-relaxed" style="color: var(--ink-muted);">ดาวน์โหลดไฟล์ .html 1 ไฟล์ที่มีข้อมูลและกราฟครบถ้วน ส่งต่อเปิดดูได้แม้ไม่มีอินเทอร์เน็ต</p>
+          </div>
+          <button id="btn-download-offline-html" type="button" class="w-full px-4 py-2.5 rounded-xl font-display font-semibold text-xs text-white shadow-sm" style="background: #047857;">
+            ดาวน์โหลดไฟล์ HTML ออฟไลน์
+          </button>
+        </div>
+      </div>
+
+      <div id="lock-share-box" class="hidden p-4 rounded-2xl border space-y-2" style="background: #EFF6FF; border-color: #BFDBFE;">
+        <div class="text-xs font-display font-bold" style="color: #1E40AF;">ลิงก์แชร์รายงานที่ล็อกไว้ (ดูอย่างเดียว · ไม่ต้องล็อกอิน)</div>
+        <div class="flex items-center gap-2">
+          <input id="lock-share-url" type="text" readonly class="w-full px-3 py-2 rounded-xl border text-xs font-mono-sci" style="background: #FFFFFF; border-color: #BFDBFE; color: #0F172A;" value="" />
+          <button id="btn-copy-share-url" type="button" class="px-3.5 py-2 rounded-xl text-xs font-display font-semibold text-white shrink-0" style="background: #0284C7;">คัดลอก</button>
+        </div>
+      </div>
+
+      <div id="lock-action-msg" class="hidden px-4 py-2.5 rounded-xl text-xs font-display font-medium border" style="background: #F0FDF4; border-color: #BBF7D0; color: #166534;"></div>
+    </div>
+  </dialog>
+
   <script>
     function escHtml(str) {
       return String(str == null ? '' : str)
@@ -2592,6 +2771,8 @@
         : '<div class="text-center py-4 text-xs" style="color:#047857;">ไม่มีรายการค้างในหมวดงานเทคนิค</div>';
 
       renderCharts(d);
+      if (typeof applyOfflineChartFallbacks === 'function') applyOfflineChartFallbacks();
+      if (typeof updateLockModeUI === 'function') updateLockModeUI();
       safeCreateIcons();
     }
 
@@ -2799,7 +2980,7 @@
       aggregatorUrl: 'https://script.google.com/macros/s/AKfycbx1vwrZH47c9XjL_t-jPA56Ds1uPYIwdfP2UXp5BflwycvjviPljrb-IhUAw6d10IEHuw/exec',
       aquaEdiaUrl: 'https://script.google.com/macros/s/AKfycbxiK2m6ggtvEoDrCzJWaZgL-eM-MtGz4X9wHf9gr8I0r1qBHBy6lvLAmdpY0uynPk1b/exec',
       hubUrl: '../WaghorHub/',
-      cachePrefix: 'waghor_monthly_rep_cache_v6_'
+      cachePrefix: 'waghor_monthly_rep_cache_v7_'
     };
 
     const EXTRA_NOTES = {
@@ -2853,8 +3034,9 @@
           if (cached && cached.data) {
             hasCachedFallback = true;
             if (!forceRefresh) {
+              if (typeof recordLockMetaFromPayload === 'function') recordLockMetaFromPayload(monthKey, cached);
               applyLivePayloadToSnapshot(monthKey, cached);
-              setDataSourceBadge(true, 'Live');
+              setDataSourceBadge(true, cached.locked ? 'Locked' : 'Live');
               if (state.month === monthKey) renderAll();
             }
           }
@@ -2941,6 +3123,7 @@
             }
           }
 
+          if (typeof recordLockMetaFromPayload === 'function') recordLockMetaFromPayload(monthKey, json);
           try { localStorage.setItem(cacheKey, JSON.stringify(json)); } catch (_) {}
           const missingUnits = applyLivePayloadToSnapshot(monthKey, json);
           const errKeys = json.unitErrors ? Object.keys(json.unitErrors) : [];
@@ -2951,7 +3134,7 @@
             setDataSourceBadge(true, 'Partial');
             setPartialDataBanner(true, `ดึงข้อมูลจริงได้บางส่วน (${errDetail})`);
           } else {
-            setDataSourceBadge(true, 'Live');
+            setDataSourceBadge(true, json.locked ? 'Locked' : 'Live');
             setPartialDataBanner(false);
           }
           if (state.month === monthKey) renderAll();
@@ -3182,6 +3365,1004 @@
       return missingUnits;
     }
 
+
+    /* =========================================================================
+       EXPORT CENTER v2.3.0 (PDF 16:9, PowerPoint .pptx, Excel .xlsx, Word .doc)
+       ========================================================================= */
+    const _loadedExportLibs = {};
+    function loadExternalScriptOnce(url, globalCheck) {
+      if (globalCheck && globalCheck()) return Promise.resolve();
+      if (_loadedExportLibs[url]) return _loadedExportLibs[url];
+      _loadedExportLibs[url] = new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = url;
+        s.async = true;
+        s.onload = () => resolve();
+        s.onerror = () => reject(new Error('ไม่สามารถโหลดไลบรารีส่งออกได้ กรุณาตรวจสอบอินเทอร์เน็ต'));
+        document.head.appendChild(s);
+      });
+      return _loadedExportLibs[url];
+    }
+
+    function setExportStatus(msg, isError) {
+      const bar = document.getElementById('export-status-bar');
+      if (!bar) return;
+      bar.textContent = msg;
+      bar.classList.remove('hidden');
+      bar.style.background = isError ? '#FEF2F2' : '#EFF6FF';
+      bar.style.borderColor = isError ? '#FECACA' : '#BFDBFE';
+      bar.style.color = isError ? '#B91C1C' : '#1E40AF';
+    }
+
+    function setExportButtonsBusy(busy) {
+      ['exp-btn-pdf', 'exp-btn-pptx', 'exp-btn-xlsx', 'exp-btn-doc'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.disabled = busy;
+      });
+    }
+
+    function triggerBlobDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => {
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }, 1500);
+    }
+
+    function getCanvasPng(canvasId) {
+      try {
+        const c = document.getElementById(canvasId);
+        if (!c || !c.width || !c.height) return null;
+        return c.toDataURL('image/png', 1.0);
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function getCurrentExportFilename(ext) {
+      return `Waghor_AquaReport_${state.month}.${ext}`;
+    }
+
+    // 1. Export PDF (16:9 Landscape via Print Engine)
+    function exportReportPdf() {
+      const dlg = document.getElementById('export-dialog');
+      if (dlg && dlg.open) dlg.close();
+      // Ensure charts are freshly sized before print dialog opens
+      if (Array.isArray(state.charts)) {
+        state.charts.forEach(ch => { try { ch.resize(); } catch (_) {} });
+      }
+      setTimeout(() => window.print(), 180);
+    }
+
+    // 2. Export Excel (.xlsx — 7 sheets)
+    async function exportReportXlsx() {
+      setExportButtonsBusy(true);
+      setExportStatus('กำลังเตรียมไลบรารีและสร้างไฟล์ Excel (.xlsx) 7 ชีต...', false);
+      try {
+        await loadExternalScriptOnce(
+          'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js',
+          () => typeof window.XLSX !== 'undefined'
+        );
+        const XLSX = window.XLSX;
+        const d = SNAPSHOTS[state.month];
+        const wb = XLSX.utils.book_new();
+
+        const addSheet = (name, rows, widths) => {
+          const ws = XLSX.utils.aoa_to_sheet(rows);
+          if (widths) ws['!cols'] = widths.map(w => ({ wch: w }));
+          XLSX.utils.book_append_sheet(wb, ws, name.slice(0, 31));
+        };
+
+        // Sheet 1: Overview
+        addSheet('1_ภาพรวมประจำเดือน', [
+          ['รายงานผลการดำเนินงานประจำเดือน — พิพิธภัณฑ์สัตว์น้ำหว้ากอ'],
+          ['ประจำเดือน', d.label, 'รหัสเดือน', state.month],
+          ['อัปเดตล่าสุด', d.updatedAt],
+          [],
+          ['กลุ่มงาน', 'ตัวชี้วัดหลัก', 'รายละเอียดเพิ่มเติม'],
+          ['1. งานจัดหาและจัดแสดง (AquaLog)', d.display.headline, d.display.summaryLine],
+          ['2. งานเพาะเลี้ยง (AquaBreed)', d.breeding.headline, d.breeding.summaryLine],
+          ['3. งานส่งเสริมฯ (ความพึงพอใจ)', d.education.satScoreText, `ผู้ประเมิน ${d.education.satisfaction.respondents} คน (${d.education.satisfaction.level}) · ผู้เข้าชมขอวิทยากร ${d.education.visitors} คน · AquaQuest ${d.education.quest.totalPlayers} คน`],
+          ['4. งานคุณภาพน้ำ (AquaLab)', d.water.roundCount, d.water.avgSummaryText],
+          ['5. งานสุขภาพสัตว์น้ำ', 'เว้นไว้ก่อน', 'รอเชื่อมต่อฐานข้อมูลงานสุขภาพสัตว์น้ำ'],
+          ['6. รายการแจ้งซ่อมค้างดำเนินการ', d.repairs.headline, `อาคารสถานที่ ${d.repairs.buildingPending} · เทคนิค ${d.repairs.techPending} · ค้าง >=30 วัน ${d.repairs.overdueCount}`]
+        ], [32, 22, 65]);
+
+        // Sheet 2: AquaLog
+        const logRows = [
+          ['1. งานจัดหาและจัดแสดง (AquaLog) — ตารางสรุปประจำเดือน', d.label],
+          [],
+          ['ประเภทน้ำ', 'ชนิด (คงเหลือ)', 'ยกมา', 'รับเข้า', 'จ่ายออก', 'ตาย (เก็บซาก)', 'ตาย (ไม่เก็บซาก)', 'ตายรวม', 'คงเหลือ', 'อัตราตาย (%)', 'มูลค่าซาก (บาท)']
+        ];
+        (d.display.summaryTable || []).forEach(r => {
+          logRows.push([r.waterType, r.speciesEnd, r.opening, r.intake, r.outOther, r.deadKept, r.deadUnkept, r.deadTotal, r.closing, r.mortalityPct, r.lossBaht]);
+        });
+        logRows.push([], ['ยอดรับเข้าแยก 4 หมวดมาตรฐาน']);
+        const ic = d.display.intakeByCat || {};
+        logRows.push(['จัดซื้อ', ic.purchase || 0], ['รับบริจาค/มอบ', ic.donation || 0], ['จับธรรมชาติ', ic.wildCatch || 0], ['เพาะเลี้ยงภายใน', ic.breeding || 0]);
+        if ((d.display.mortalityNotes || []).length) {
+          logRows.push([], ['รายละเอียดรายการสัตว์น้ำตายในเดือนนี้'], ['วันที่', 'ตู้', 'ชนิดสัตว์น้ำ', 'จำนวน (ตัว)', 'การจัดการซาก', 'มูลค่าซาก (บาท)', 'อาการ/สาเหตุ']);
+          d.display.mortalityNotes.forEach(m => {
+            logRows.push([m.date || '', m.tank || '', m.species || '', m.qty || 0, m.disposal || '', m.lossBaht || 0, m.symptom || '']);
+          });
+        }
+        addSheet('2_จัดหาและจัดแสดง', logRows, [18, 14, 10, 10, 10, 14, 15, 10, 12, 13, 16]);
+
+        // Sheet 3: AquaBreed
+        const brRows = [
+          ['2. งานเพาะเลี้ยง (AquaBreed) — ตารางสรุปประจำเดือน (ไม่นับ REJECTED)', d.label],
+          [],
+          ['ประเภท', 'จำนวนชนิด', 'ยกมา', 'รับเข้า/เกิดใหม่', 'จำหน่าย/ย้ายออก', 'ตายรวม', 'คงเหลือ', 'อัตราตาย (%)']
+        ];
+        (d.breeding.summaryTable || []).forEach(r => {
+          brRows.push([r.label, r.speciesCount, r.opening, r.intake, r.outgoing, r.dead, r.closing, r.mortalityPct]);
+        });
+        const pk = d.breeding.plankton || {};
+        const zp = d.breeding.zooplankton || {};
+        brRows.push([], ['ผลผลิตแพลงก์ตอนพืชและแพลงก์ตอนสัตว์/อาหารมีชีวิต']);
+        brRows.push(['แพลงก์ตอนพืชรวม (ลิตร)', pk.totalLiters || 0, `Lab ${pk.labLiters || 0} ล. / Field ${pk.fieldLiters || 0} ล.`]);
+        brRows.push(['รอบเพาะแพลงก์ตอนพืช (รอบ)', pk.batches || 0, `ปุ๋ยเคมีรวม ${pk.chemTotal || 0}`]);
+        brRows.push(['แพลงก์ตอนสัตว์/อาหารมีชีวิต', zp.totalQty || 0, `จำนวนรอบ ${zp.batches || 0}`]);
+        addSheet('3_เพาะเลี้ยง', brRows, [24, 14, 12, 16, 16, 12, 12, 14]);
+
+        // Sheet 4: Promotion 1 (Tour, Satisfaction, AquaQuest)
+        const ed = d.education;
+        const p1Rows = [
+          ['3. งานส่งเสริมฯ (1/2) — ผู้เข้าชมขอวิทยากร ความพึงพอใจ และ AquaQuest', d.label],
+          [],
+          ['ผู้เข้าชมที่ขอวิทยากรรวม (คน)', ed.visitors, 'จำนวนคณะ', ed.groups],
+          ['นักเรียน/ครู ในระบบ (คน)', ed.breakdown.formal],
+          ['นักเรียน/ครู นอกระบบ (คน)', ed.breakdown.nonFormal],
+          ['ประชาชน / บุคคลทั่วไป (คน)', ed.breakdown.public],
+          [],
+          ['ความพึงพอใจนักท่องเที่ยว (จากรายงานประจำเดือน AquaEdia)'],
+          ['คะแนนเฉลี่ย', ed.satisfaction.mean, 'ระดับ', ed.satisfaction.level, 'ผู้ประเมิน (คน)', ed.satisfaction.respondents],
+          ['ข้อเสนอแนะจากนักท่องเที่ยว']
+        ];
+        (ed.satisfaction.feedbacks || []).forEach((fb, idx) => p1Rows.push([idx + 1, fb]));
+        p1Rows.push(
+          [],
+          ['รายงานผลเกม AquaQuest (ไม่นับ admin)'],
+          ['ผู้เล่นในเดือนนี้ (คน)', ed.quest.totalPlayers, 'ผ่านครบ 7 ด่าน (คน)', ed.quest.completedPlayers],
+          ['คะแนนเฉลี่ยในเกม', ed.quest.avgGameScore, 'คะแนนสูงสุด', ed.quest.maxGameScore],
+          ['ความพึงพอใจเฉลี่ย (ดาว)', ed.quest.avgRating, 'จำนวนผู้ส่งแบบประเมิน', ed.quest.respondents],
+          ['ความคิดเห็นจากผู้เล่น', 'ผู้เล่น', 'คะแนน', 'ดาว', 'วันที่']
+        );
+        (ed.quest.comments || []).forEach(c => p1Rows.push([c.text || '', c.name || '', c.score || 0, c.rating || 0, c.date || '']));
+        addSheet('4_ส่งเสริม_ผู้เข้าชม_เกม', p1Rows, [36, 18, 18, 16, 16, 14]);
+
+        // Sheet 5: Promotion 2 (Admin, Facebook, Dev)
+        const fbEng = ed.fb.engagements !== undefined ? ed.fb.engagements : ed.fb.interactions;
+        const fbShr = ed.fb.shares !== undefined ? ed.fb.shares : ed.fb.reach;
+        const p2Rows = [
+          ['3. งานส่งเสริมฯ (2/2) — งานธุรการ Facebook และการพัฒนางาน', d.label],
+          [],
+          ['งานธุรการ (หนังสือราชการ)', 'จำนวน (ฉบับ)'],
+          ['หนังสือรับ (ภายใน)', ed.admin.inInternal],
+          ['หนังสือรับ (ภายนอก)', ed.admin.inExternal],
+          ['รวมหนังสือรับ', ed.admin.inTotal],
+          ['หนังสือส่งออก', ed.admin.outgoing],
+          ['รวมทั้งหมด', ed.admin.total],
+          [],
+          ['ยอดประชาสัมพันธ์ Facebook', 'จำนวน'],
+          ['จำนวนโพสต์', ed.fb.posts],
+          ['Views (ยอดรับชม)', ed.fb.views],
+          ['Engagements (การโต้ตอบ)', fbEng],
+          ['Shares (การแชร์)', fbShr]
+        ];
+        if (ed.dev && ed.dev.hasDev) {
+          p2Rows.push([], ['การพัฒนางาน / นวัตกรรม', ed.dev.headerText || '']);
+          (ed.dev.items || []).forEach((it, idx) => p2Rows.push([idx + 1, it.title || '', it.detail || '']));
+        }
+        addSheet('5_ส่งเสริม_ธุรการ_FB', p2Rows, [32, 24, 48]);
+
+        // Sheet 6: AquaLab
+        const wRows = [
+          ['4. งานคุณภาพน้ำ (AquaLab) — ค่าเฉลี่ยและข้อมูลตรวจวัดรายรอบ', d.label],
+          ['จำนวนรอบตรวจวัด', d.water.totalRounds, 'สรุปภาพรวม', d.water.avgSummaryText],
+          [],
+          ['จุดตรวจ', 'จำนวนรอบ', 'pH เฉลี่ย', 'ความเค็มเฉลี่ย (ppt)', 'สถานะ']
+        ];
+        (d.water.points || []).forEach(pt => {
+          wRows.push([pt.name, pt.rounds || 0, pt.avgPh ?? '-', pt.avgSalinity ?? '-', pt.status || '']);
+        });
+        if ((d.water.rounds || []).length) {
+          wRows.push([], ['ข้อมูลตรวจวัดรายรอบ'], ['วันที่', 'จุดตรวจ', 'pH', 'ความเค็ม (ppt)', 'อุณหภูมิ (°C)', 'DO (mg/L)', 'สถานะ']);
+          d.water.rounds.forEach(r => {
+            wRows.push([r.date || '', r.point || '', r.ph ?? '', r.salinity ?? '', r.temp ?? '', r.do ?? '', r.status || '']);
+          });
+        }
+        addSheet('6_คุณภาพน้ำ', wRows, [24, 16, 12, 18, 14, 12, 14]);
+
+        // Sheet 7: AquaService Pending Repairs
+        const repRows = [
+          ['รายการแจ้งซ่อมที่ยังไม่ได้ดำเนินการ (AquaService)', d.label],
+          ['รวมค้างดำเนินการ', d.repairs.totalPending, 'อาคารสถานที่', d.repairs.buildingPending, 'งานเทคนิค', d.repairs.techPending, 'ค้าง >=30 วัน', d.repairs.overdueCount],
+          [],
+          ['เลขที่แจ้งซ่อม', 'หน่วยงานรับผิดชอบ', 'วันที่แจ้ง', 'สถานที่/อุปกรณ์', 'อาการ/รายละเอียด', 'สถานะ', 'ค้าง (วัน)']
+        ];
+        (d.repairs.items || []).forEach(it => {
+          repRows.push([
+            it.jobId || '',
+            it.deptLabel || it.dept || '',
+            it.date || '',
+            it.location || '',
+            it.issue || '',
+            it.status || '',
+            it.daysPending !== null && it.daysPending !== undefined ? it.daysPending : ''
+          ]);
+        });
+        addSheet('7_แจ้งซ่อมค้างดำเนินการ', repRows, [18, 18, 14, 24, 42, 18, 12]);
+
+        XLSX.writeFile(wb, getCurrentExportFilename('xlsx'));
+        setExportStatus('ส่งออกไฟล์ Excel (.xlsx) ครบทั้ง 7 ชีตเรียบร้อยแล้ว!', false);
+      } catch (err) {
+        console.error(err);
+        setExportStatus('เกิดข้อผิดพลาดในการสร้าง Excel: ' + (err.message || err), true);
+      } finally {
+        setExportButtonsBusy(false);
+      }
+    }
+
+    // 3. Export Word (.doc — A4 Executive Report in TH SarabunPSK)
+    function exportReportWord() {
+      setExportButtonsBusy(true);
+      setExportStatus('กำลังสร้างรายงานเอกสาร Word (.doc)...', false);
+      try {
+        const d = SNAPSHOTS[state.month];
+        const ed = d.education;
+        const fbEng = ed.fb.engagements !== undefined ? ed.fb.engagements : ed.fb.interactions;
+        const fbShr = ed.fb.shares !== undefined ? ed.fb.shares : ed.fb.reach;
+
+        const tbl = (headers, rows) => {
+          const ths = headers.map(h => `<th style="background:#0B1F3A;color:#FFFFFF;padding:6px 8px;border:1px solid #CBD5E1;text-align:center;">${escHtml(h)}</th>`).join('');
+          const trs = rows.map((r, idx) => {
+            const bg = idx % 2 === 1 ? '#F8FAFC' : '#FFFFFF';
+            return `<tr style="background:${bg};">${r.map((c, ci) => `<td style="padding:5px 8px;border:1px solid #CBD5E1;text-align:${ci === 0 ? 'left' : 'right'};">${escHtml(String(c ?? '-'))}</td>`).join('')}</tr>`;
+          }).join('');
+          return `<table style="width:100%;border-collapse:collapse;margin:8px 0 14px 0;font-size:14pt;"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table>`;
+        };
+
+        const logTable = tbl(
+          ['ประเภทน้ำ', 'ชนิด', 'ยกมา', 'รับเข้า', 'จ่ายออก', 'ตายรวม', 'คงเหลือ', 'อัตราตาย (%)', 'มูลค่าซาก (฿)'],
+          (d.display.summaryTable || []).map(r => [r.waterType, fmtNum(r.speciesEnd), fmtNum(r.opening), fmtNum(r.intake), fmtNum(r.outOther), fmtNum(r.deadTotal), fmtNum(r.closing), r.mortalityPct + '%', fmtNum(r.lossBaht)])
+        );
+
+        const breedTable = tbl(
+          ['ประเภท', 'ชนิด', 'ยกมา', 'รับเข้า/เกิดใหม่', 'จำหน่าย/ย้าย', 'ตายรวม', 'คงเหลือ', 'อัตราตาย (%)'],
+          (d.breeding.summaryTable || []).map(r => [r.label, fmtNum(r.speciesCount), fmtNum(r.opening), fmtNum(r.intake), fmtNum(r.outgoing), fmtNum(r.dead), fmtNum(r.closing), r.mortalityPct + '%'])
+        );
+
+        const waterTable = tbl(
+          ['จุดตรวจวัด', 'จำนวนรอบ', 'pH เฉลี่ย', 'ความเค็มเฉลี่ย (ppt)', 'สถานะ'],
+          (d.water.points || []).map(p => [p.name, fmtNum(p.rounds || 0), p.avgPh ?? '-', p.avgSalinity ?? '-', p.status || '-'])
+        );
+
+        const repairRows = (d.repairs.items || []).slice(0, 30).map(it => [
+          `${it.deptLabel || it.dept || ''} · ${it.location || ''}`,
+          it.issue || '-',
+          it.status || '-',
+          it.daysPending !== null && it.daysPending !== undefined ? `${it.daysPending} วัน` : '-'
+        ]);
+        const repairTable = repairRows.length
+          ? tbl(['กลุ่มงาน / สถานที่', 'รายละเอียดอาการ', 'สถานะ', 'ค้างดำเนินการ'], repairRows)
+          : '<p>ไม่มีรายการแจ้งซ่อมค้างดำเนินการ</p>';
+
+        const fbListHtml = (ed.satisfaction.feedbacks || []).length
+          ? `<ul>${ed.satisfaction.feedbacks.map(x => `<li>${escHtml(x)}</li>`).join('')}</ul>`
+          : '<p>ยังไม่มีข้อเสนอแนะเพิ่มเติมในเดือนนี้</p>';
+
+        const qCommentsHtml = (ed.quest.comments || []).length
+          ? `<ul>${ed.quest.comments.map(c => `<li>"${escHtml(c.text)}" — ${escHtml(c.name || 'ผู้เล่น')} (★ ${c.rating || '-'})</li>`).join('')}</ul>`
+          : '<p>ยังไม่มีความคิดเห็นจากผู้เล่นในเดือนนี้</p>';
+
+        const devHtml = (ed.dev && ed.dev.hasDev)
+          ? `<h3>การพัฒนางาน / นวัตกรรม</h3><p><b>${escHtml(ed.dev.headerText || '')}</b></p><ul>${(ed.dev.items || []).map(it => `<li>${escHtml(it.title)}${it.detail ? ' — ' + escHtml(it.detail) : ''}</li>`).join('')}</ul>`
+          : '';
+
+        const docHtml = `<!DOCTYPE html>
+<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="th">
+<head>
+<meta charset="utf-8" />
+<title>รายงานผลการดำเนินงานประจำเดือน ${escHtml(d.label)}</title>
+<style>
+  @page { size: A4 portrait; margin: 2cm; }
+  body { font-family: 'TH SarabunPSK', 'Sarabun', sans-serif; font-size: 16pt; color: #0F172A; line-height: 1.45; }
+  h1 { font-size: 20pt; color: #0B1F3A; text-align: center; margin: 0 0 4px 0; }
+  .sub { text-align: center; color: #475569; font-size: 14pt; margin-bottom: 18px; }
+  h2 { font-size: 17pt; color: #0B1F3A; border-bottom: 2px solid #0284C7; padding-bottom: 3px; margin-top: 18px; }
+  h3 { font-size: 15.5pt; color: #0369A1; margin-top: 10px; margin-bottom: 4px; }
+  p, li { margin: 3px 0; }
+</style>
+</head>
+<body>
+  <h1>รายงานผลการดำเนินงานประจำเดือน${escHtml(d.label)}</h1>
+  <div class="sub">พิพิธภัณฑ์สัตว์น้ำหว้ากอ อุทยานวิทยาศาสตร์พระจอมเกล้า ณ หว้ากอ จังหวัดประจวบคีรีขันธ์<br/>ข้อมูล ณ ${escHtml(d.updatedAt)}</div>
+
+  <h2>1. งานจัดหาและจัดแสดง (AquaLog)</h2>
+  <p><b>สรุปภาพรวม:</b> ${escHtml(d.display.headline)} (${escHtml(d.display.summaryLine)})</p>
+  ${logTable}
+
+  <h2>2. งานเพาะเลี้ยง (AquaBreed)</h2>
+  <p><b>สรุปภาพรวม:</b> ${escHtml(d.breeding.headline)} (${escHtml(d.breeding.summaryLine)})</p>
+  ${breedTable}
+
+  <h2>3. งานส่งเสริมการเรียนรู้และพัฒนา (AquaSchedule / AquaEdia / AquaQuest)</h2>
+  <ul>
+    <li><b>ผู้เข้าชมที่ขอวิทยากร:</b> ${fmtNum(ed.visitors)} คน (${fmtNum(ed.groups)} คณะ) — ในระบบ ${fmtNum(ed.breakdown.formal)} คน, นอกระบบ ${fmtNum(ed.breakdown.nonFormal)} คน, ประชาชนทั่วไป ${fmtNum(ed.breakdown.public)} คน</li>
+    <li><b>ความพึงพอใจนักท่องเที่ยว (จากรายงานประจำเดือน):</b> ${escHtml(ed.satScoreText)} ระดับ ${escHtml(ed.satisfaction.level)} (ผู้ประเมิน ${fmtNum(ed.satisfaction.respondents)} คน)</li>
+    <li><b>รายงานผลเกม AquaQuest:</b> ผู้เล่น ${fmtNum(ed.quest.totalPlayers)} คน (ผ่านครบ 7 ด่าน ${fmtNum(ed.quest.completedPlayers)} คน) · คะแนนเฉลี่ย ${fmtNum(ed.quest.avgGameScore)} · ดาวเฉลี่ย ${ed.quest.avgRating || '-'}</li>
+    <li><b>งานธุรการ:</b> หนังสือรับ ${fmtNum(ed.admin.inTotal)} ฉบับ (ใน ${fmtNum(ed.admin.inInternal)} / นอก ${fmtNum(ed.admin.inExternal)}) · หนังสือส่ง ${fmtNum(ed.admin.outgoing)} ฉบับ · รวม ${fmtNum(ed.admin.total)} ฉบับ</li>
+    <li><b>ประชาสัมพันธ์ Facebook:</b> ${fmtNum(ed.fb.posts)} โพสต์ · Views ${fmtNum(ed.fb.views)} · Engagements ${fmtNum(fbEng)} · Shares ${fmtNum(fbShr)}</li>
+  </ul>
+  <h3>ข้อเสนอแนะจากนักท่องเที่ยว</h3>
+  ${fbListHtml}
+  <h3>ความคิดเห็นจากผู้เล่น AquaQuest</h3>
+  ${qCommentsHtml}
+  ${devHtml}
+
+  <h2>4. งานคุณภาพน้ำ (AquaLab)</h2>
+  <p><b>สรุปภาพรวม:</b> ${escHtml(d.water.roundCount)} — ${escHtml(d.water.avgSummaryText)}</p>
+  ${waterTable}
+
+  <h2>5. งานสุขภาพสัตว์น้ำ</h2>
+  <p>เว้นไว้ก่อน (รอเชื่อมต่อฐานข้อมูลงานสุขภาพสัตว์น้ำในระยะถัดไป)</p>
+
+  <h2>6. รายการแจ้งซ่อมค้างดำเนินการ (AquaService)</h2>
+  <p><b>ยอดค้างรวม:</b> ${escHtml(d.repairs.headline)} (งานอาคารสถานที่ ${fmtNum(d.repairs.buildingPending)} รายการ · งานเทคนิค ${fmtNum(d.repairs.techPending)} รายการ · ค้างเกิน 30 วัน ${fmtNum(d.repairs.overdueCount)} รายการ)</p>
+  ${repairTable}
+</body>
+</html>`;
+
+        const blob = new Blob(['\ufeff' + docHtml], { type: 'application/msword;charset=utf-8' });
+        triggerBlobDownload(blob, getCurrentExportFilename('doc'));
+        setExportStatus('ส่งออกไฟล์เอกสาร Word (.doc) เรียบร้อยแล้ว!', false);
+      } catch (err) {
+        console.error(err);
+        setExportStatus('เกิดข้อผิดพลาดในการสร้าง Word: ' + (err.message || err), true);
+      } finally {
+        setExportButtonsBusy(false);
+      }
+    }
+
+    // 4. Export PowerPoint (.pptx — 9 slides 16:9 with tables & live Chart.js PNGs)
+    async function exportReportPptx() {
+      setExportButtonsBusy(true);
+      setExportStatus('กำลังโหลดไลบรารีและสร้างสไลด์ PowerPoint (.pptx) 9 หน้า...', false);
+      try {
+        await loadExternalScriptOnce(
+          'https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js',
+          () => typeof window.PptxGenJS !== 'undefined'
+        );
+        const PptxGenJS = window.PptxGenJS;
+        const d = SNAPSHOTS[state.month];
+        const ed = d.education;
+        const fbEng = ed.fb.engagements !== undefined ? ed.fb.engagements : ed.fb.interactions;
+        const fbShr = ed.fb.shares !== undefined ? ed.fb.shares : ed.fb.reach;
+
+        const pptx = new PptxGenJS();
+        pptx.layout = 'LAYOUT_WIDE'; // 13.333 x 7.5 in (16:9)
+        pptx.author = 'Waghor Aquarium';
+        pptx.title = `รายงานผลการดำเนินงานประจำเดือน ${d.label}`;
+
+        const NAVY = '0B1F3A';
+        const OCEAN = '0284C7';
+        const BG = 'F4F8FC';
+        const CARD = 'FFFFFF';
+        const BORDER = 'D7E3F0';
+        const INK = '0F172A';
+        const MUTED = '64748B';
+        const FONT = 'IBM Plex Sans Thai';
+
+        const addHeader = (slide, code, title, pill) => {
+          slide.background = { color: BG };
+          slide.addShape(pptx.ShapeType.rect, { x: 0, y: 0, w: 13.333, h: 0.08, fill: { color: OCEAN } });
+          slide.addText(code, { x: 0.55, y: 0.22, w: 8, h: 0.25, fontFace: FONT, fontSize: 10, bold: true, color: OCEAN });
+          slide.addText(title, { x: 0.55, y: 0.45, w: 9.5, h: 0.45, fontFace: FONT, fontSize: 22, bold: true, color: NAVY });
+          if (pill) {
+            slide.addText(pill, { x: 9.6, y: 0.48, w: 3.2, h: 0.36, fontFace: FONT, fontSize: 10.5, bold: true, color: NAVY, align: 'right' });
+          }
+          slide.addText(`พิพิธภัณฑ์สัตว์น้ำหว้ากอ · ${d.label}`, { x: 0.55, y: 7.12, w: 6, h: 0.25, fontFace: FONT, fontSize: 9, color: MUTED });
+          slide.addText(`อัปเดตล่าสุด: ${d.updatedAt}`, { x: 7.3, y: 7.12, w: 5.5, h: 0.25, fontFace: FONT, fontSize: 9, color: MUTED, align: 'right' });
+        };
+
+        // Slide 1: Cover
+        const s0 = pptx.addSlide();
+        s0.background = { color: NAVY };
+        s0.addShape(pptx.ShapeType.rect, { x: 0, y: 0, w: 0.25, h: 7.5, fill: { color: OCEAN } });
+        s0.addText(`AQUAHUB AUTO-SYNC · ${d.label}`, { x: 0.9, y: 1.5, w: 11, h: 0.4, fontFace: FONT, fontSize: 14, bold: true, color: '38BDF8' });
+        s0.addText('รายงานผลการดำเนินงาน\nพิพิธภัณฑ์สัตว์น้ำหว้ากอ', { x: 0.9, y: 2.05, w: 11.5, h: 1.8, fontFace: FONT, fontSize: 40, bold: true, color: 'FFFFFF' });
+        s0.addText('อุทยานวิทยาศาสตร์พระจอมเกล้า ณ หว้ากอ จังหวัดประจวบคีรีขันธ์', { x: 0.9, y: 4.1, w: 11, h: 0.45, fontFace: FONT, fontSize: 18, color: 'CBD5E1' });
+        s0.addText(`ข้อมูลประจำเดือน ${d.label} · ซิงก์เมื่อ ${d.updatedAt}`, { x: 0.9, y: 6.4, w: 11, h: 0.35, fontFace: FONT, fontSize: 12, color: '94A3B8' });
+
+        // Slide 2: Overview (6 KPI Cards)
+        const s1 = pptx.addSlide();
+        addHeader(s1, '02 · EXECUTIVE OVERVIEW', 'ภาพรวมผลการดำเนินงานประจำเดือน', d.label);
+        const kpis = [
+          ['01 · งานจัดหาและจัดแสดง', d.display.headline, d.display.summaryLine, '0284C7'],
+          ['02 · งานเพาะเลี้ยง', d.breeding.headline, d.breeding.summaryLine, '059669'],
+          ['03 · งานส่งเสริมฯ (ความพึงพอใจ)', d.education.satScoreText, `ผู้ประเมิน ${fmtNum(ed.satisfaction.respondents)} คน (${ed.satisfaction.level})`, 'D97706'],
+          ['04 · งานคุณภาพน้ำ', d.water.roundCount, d.water.avgSummaryText, '0891B2'],
+          ['05 · งานสุขภาพสัตว์น้ำ', 'เว้นไว้ก่อน', 'รอเชื่อมต่อฐานข้อมูลงานสุขภาพสัตว์น้ำ', '64748B'],
+          ['06 · แจ้งซ่อมค้างดำเนินการ', d.repairs.headline, `อาคารสถานที่ ${fmtNum(d.repairs.buildingPending)} · เทคนิค ${fmtNum(d.repairs.techPending)}`, 'DC2626']
+        ];
+        kpis.forEach((k, idx) => {
+          const col = idx % 3;
+          const row = Math.floor(idx / 3);
+          const x = 0.55 + col * 4.15;
+          const y = 1.2 + row * 2.85;
+          s1.addShape(pptx.ShapeType.roundRect, { x, y, w: 3.9, h: 2.55, fill: { color: CARD }, line: { color: BORDER, pt: 1 }, rectRadius: 0.14 });
+          s1.addText(k[0], { x: x + 0.25, y: y + 0.25, w: 3.4, h: 0.35, fontFace: FONT, fontSize: 12, bold: true, color: k[3] });
+          s1.addText(k[1], { x: x + 0.25, y: y + 0.75, w: 3.4, h: 0.75, fontFace: FONT, fontSize: 28, bold: true, color: NAVY });
+          s1.addText(k[2], { x: x + 0.25, y: y + 1.65, w: 3.4, h: 0.65, fontFace: FONT, fontSize: 11.5, color: MUTED });
+        });
+
+        // Slide 3: AquaLog
+        const s2 = pptx.addSlide();
+        addHeader(s2, '03 · UNIT 01 · AQUALOG', '1. งานจัดหาและจัดแสดง — สรุปยอดสัตว์น้ำประจำเดือน', d.display.headline);
+        const logHdr = ['ประเภทน้ำ', 'ชนิด', 'ยกมา', 'รับเข้า', 'จ่ายออก', 'ตาย(เก็บ)', 'ตาย(ไม่เก็บ)', 'ตายรวม', 'คงเหลือ', 'อัตราตาย', 'มูลค่าซาก (฿)'];
+        const logData = [
+          logHdr.map(t => ({ text: t, options: { bold: true, fill: NAVY, color: 'FFFFFF', align: 'center', fontSize: 10.5 } })),
+          ...(d.display.summaryTable || []).map(r => [
+            r.waterType, fmtNum(r.speciesEnd), fmtNum(r.opening), fmtNum(r.intake), fmtNum(r.outOther),
+            fmtNum(r.deadKept), fmtNum(r.deadUnkept), fmtNum(r.deadTotal), fmtNum(r.closing),
+            `${r.mortalityPct}%`, fmtNum(r.lossBaht)
+          ].map((v, i) => ({ text: String(v), options: { align: i === 0 ? 'left' : 'right', fontSize: 10.5, bold: r.waterType.includes('รวม') } })))
+        ];
+        s2.addTable(logData, { x: 0.55, y: 1.15, w: 12.23, border: { pt: 0.75, color: BORDER }, fontFace: FONT, rowH: 0.42 });
+        const ic = d.display.intakeByCat || {};
+        s2.addText(
+          `รับเข้าแยก 4 หมวด: จัดซื้อ ${fmtNum(ic.purchase)} · รับบริจาค ${fmtNum(ic.donation)} · จับธรรมชาติ ${fmtNum(ic.wildCatch)} · เพาะเลี้ยงภายใน ${fmtNum(ic.breeding)}`,
+          { x: 0.55, y: 3.35, w: 12.23, h: 0.4, fontFace: FONT, fontSize: 12, bold: true, color: OCEAN }
+        );
+        const mortLines = (d.display.mortalityNotes || []).slice(0, 6).map(m => `• [${m.date || '-'}] ${m.species || '-'} (${m.tank || '-'}) จำนวน ${fmtNum(m.qty)} ตัว — ${m.disposal || ''} มูลค่าซาก ${fmtNum(m.lossBaht)} ฿`);
+        s2.addText(mortLines.length ? 'รายการสัตว์น้ำตายเด่นในเดือนนี้:\n' + mortLines.join('\n') : 'ไม่มีรายการสัตว์น้ำตายในเดือนนี้',
+          { x: 0.55, y: 3.9, w: 12.23, h: 2.9, fontFace: FONT, fontSize: 11.5, color: INK, valign: 'top' });
+
+        // Slide 4: AquaBreed
+        const s3 = pptx.addSlide();
+        addHeader(s3, '04 · UNIT 02 · AQUABREED', '2. งานเพาะเลี้ยง — สรุปยอดพ่อแม่พันธุ์ ผลผลิต และแพลงก์ตอน', d.breeding.headline);
+        const brHdr = ['ประเภท', 'จำนวนชนิด', 'ยกมา', 'รับเข้า/เกิดใหม่', 'จำหน่าย/ย้ายออก', 'ตายรวม', 'คงเหลือ', 'อัตราตาย (%)'];
+        const brData = [
+          brHdr.map(t => ({ text: t, options: { bold: true, fill: '065F46', color: 'FFFFFF', align: 'center', fontSize: 11 } })),
+          ...(d.breeding.summaryTable || []).map(r => [
+            r.label, fmtNum(r.speciesCount), fmtNum(r.opening), fmtNum(r.intake), fmtNum(r.outgoing),
+            fmtNum(r.dead), fmtNum(r.closing), `${r.mortalityPct}%`
+          ].map((v, i) => ({ text: String(v), options: { align: i === 0 ? 'left' : 'right', fontSize: 11, bold: r.label.includes('รวม') } })))
+        ];
+        s3.addTable(brData, { x: 0.55, y: 1.15, w: 12.23, border: { pt: 0.75, color: BORDER }, fontFace: FONT, rowH: 0.44 });
+        const pk = d.breeding.plankton || {};
+        const zp = d.breeding.zooplankton || {};
+        s3.addShape(pptx.ShapeType.roundRect, { x: 0.55, y: 4.15, w: 5.95, h: 2.55, fill: { color: CARD }, line: { color: BORDER, pt: 1 }, rectRadius: 0.14 });
+        s3.addText('ผลผลิตแพลงก์ตอนพืช', { x: 0.8, y: 4.35, w: 5.4, h: 0.35, fontFace: FONT, fontSize: 14, bold: true, color: '059669' });
+        s3.addText(`${fmtNum(pk.totalLiters)} ลิตร`, { x: 0.8, y: 4.8, w: 5.4, h: 0.65, fontFace: FONT, fontSize: 30, bold: true, color: NAVY });
+        s3.addText(`ห้องปฏิบัติการ (Lab): ${fmtNum(pk.labLiters)} ลิตร · กลางแจ้ง (Field): ${fmtNum(pk.fieldLiters)} ลิตร\nรอบเพาะเลี้ยง ${fmtNum(pk.batches)} รอบ · ปุ๋ยเคมีรวม ${fmtNum(pk.chemTotal)}`,
+          { x: 0.8, y: 5.55, w: 5.4, h: 0.9, fontFace: FONT, fontSize: 11.5, color: MUTED });
+
+        s3.addShape(pptx.ShapeType.roundRect, { x: 6.83, y: 4.15, w: 5.95, h: 2.55, fill: { color: CARD }, line: { color: BORDER, pt: 1 }, rectRadius: 0.14 });
+        s3.addText('แพลงก์ตอนสัตว์ / อาหารมีชีวิต', { x: 7.08, y: 4.35, w: 5.4, h: 0.35, fontFace: FONT, fontSize: 14, bold: true, color: OCEAN });
+        s3.addText(`${fmtNum(zp.totalQty)}`, { x: 7.08, y: 4.8, w: 5.4, h: 0.65, fontFace: FONT, fontSize: 30, bold: true, color: NAVY });
+        s3.addText(`จำนวนรอบการผลิต ${fmtNum(zp.batches)} รอบ\nสำหรับอนุบาลลูกพันธุ์และเลี้ยงสัตว์น้ำจัดแสดง`,
+          { x: 7.08, y: 5.55, w: 5.4, h: 0.9, fontFace: FONT, fontSize: 11.5, color: MUTED });
+
+        // Slide 5: Promotion 1/2
+        const s4 = pptx.addSlide();
+        addHeader(s4, '05 · UNIT 03 (1/2) · PROMOTION', '3. งานส่งเสริมฯ — ผู้เข้าชมขอวิทยากร ความพึงพอใจ และ AquaQuest', `${fmtNum(ed.visitors)} คน`);
+        // Col 1: Tour Visitors + Doughnut PNG
+        s4.addShape(pptx.ShapeType.roundRect, { x: 0.55, y: 1.15, w: 3.9, h: 5.7, fill: { color: CARD }, line: { color: BORDER, pt: 1 }, rectRadius: 0.14 });
+        s4.addText('ผู้เข้าชมที่ขอวิทยากร', { x: 0.78, y: 1.32, w: 3.4, h: 0.32, fontFace: FONT, fontSize: 13, bold: true, color: OCEAN });
+        s4.addText(`${fmtNum(ed.visitors)} คน (${fmtNum(ed.groups)} คณะ)`, { x: 0.78, y: 1.65, w: 3.4, h: 0.45, fontFace: FONT, fontSize: 20, bold: true, color: NAVY });
+        const tourPng = getCanvasPng('chart-edu-visitors');
+        if (tourPng) s4.addImage({ data: tourPng, x: 1.1, y: 2.25, w: 2.8, h: 2.8 });
+        s4.addText(`ในระบบ: ${fmtNum(ed.breakdown.formal)} คน\nนอกระบบ: ${fmtNum(ed.breakdown.nonFormal)} คน\nบุคคลทั่วไป: ${fmtNum(ed.breakdown.public)} คน`,
+          { x: 0.78, y: 5.25, w: 3.4, h: 1.3, fontFace: FONT, fontSize: 11.5, color: INK });
+
+        // Col 2: Satisfaction + Feedbacks
+        s4.addShape(pptx.ShapeType.roundRect, { x: 4.72, y: 1.15, w: 3.9, h: 5.7, fill: { color: CARD }, line: { color: BORDER, pt: 1 }, rectRadius: 0.14 });
+        s4.addText('ความพึงพอใจนักท่องเที่ยว', { x: 4.95, y: 1.32, w: 3.4, h: 0.32, fontFace: FONT, fontSize: 13, bold: true, color: '059669' });
+        s4.addText(ed.satScoreText, { x: 4.95, y: 1.68, w: 3.4, h: 0.55, fontFace: FONT, fontSize: 28, bold: true, color: NAVY });
+        s4.addText(`ระดับ: ${ed.satisfaction.level} · ผู้ประเมิน ${fmtNum(ed.satisfaction.respondents)} คน`, { x: 4.95, y: 2.28, w: 3.4, h: 0.35, fontFace: FONT, fontSize: 11, color: MUTED });
+        const fbTxt = (ed.satisfaction.feedbacks || []).slice(0, 7).map(f => `• ${f}`).join('\n') || 'ยังไม่มีข้อเสนอแนะในเดือนนี้';
+        s4.addText('ข้อเสนอแนะจากนักท่องเที่ยว:\n' + fbTxt, { x: 4.95, y: 2.75, w: 3.45, h: 3.85, fontFace: FONT, fontSize: 10.5, color: INK, valign: 'top' });
+
+        // Col 3: AquaQuest
+        s4.addShape(pptx.ShapeType.roundRect, { x: 8.88, y: 1.15, w: 3.9, h: 5.7, fill: { color: CARD }, line: { color: BORDER, pt: 1 }, rectRadius: 0.14 });
+        s4.addText('รายงานผลเกม AquaQuest', { x: 9.1, y: 1.32, w: 3.4, h: 0.32, fontFace: FONT, fontSize: 13, bold: true, color: '7C3AED' });
+        s4.addText(`${fmtNum(ed.quest.totalPlayers)} คน`, { x: 9.1, y: 1.68, w: 3.4, h: 0.55, fontFace: FONT, fontSize: 28, bold: true, color: NAVY });
+        s4.addText(`ผ่าน 7 ด่าน: ${fmtNum(ed.quest.completedPlayers)} คน · ดาวเฉลี่ย: ${ed.quest.avgRating || '-'}\nคะแนนเฉลี่ย: ${fmtNum(ed.quest.avgGameScore)} · สูงสุด: ${fmtNum(ed.quest.maxGameScore)}`,
+          { x: 9.1, y: 2.28, w: 3.45, h: 0.65, fontFace: FONT, fontSize: 11, color: MUTED });
+        const qTxt = (ed.quest.comments || []).slice(0, 6).map(c => `• "${c.text}" (${c.name || 'ผู้เล่น'})`).join('\n') || 'ยังไม่มีความคิดเห็นในเดือนนี้';
+        s4.addText('ความคิดเห็นจากผู้เล่น:\n' + qTxt, { x: 9.1, y: 3.05, w: 3.45, h: 3.55, fontFace: FONT, fontSize: 10.5, color: INK, valign: 'top' });
+
+        // Slide 6: Promotion 2/2
+        const s5 = pptx.addSlide();
+        addHeader(s5, '06 · UNIT 03 (2/2) · ADMIN & MEDIA', '3. งานส่งเสริมฯ — งานธุรการ ยอด Facebook และการพัฒนางาน', `${fmtNum(ed.admin.total)} ฉบับ`);
+        s5.addShape(pptx.ShapeType.roundRect, { x: 0.55, y: 1.15, w: 4.8, h: 3.5, fill: { color: CARD }, line: { color: BORDER, pt: 1 }, rectRadius: 0.14 });
+        s5.addText('งานธุรการ (หนังสือราชการ)', { x: 0.8, y: 1.35, w: 4.3, h: 0.35, fontFace: FONT, fontSize: 14, bold: true, color: NAVY });
+        s5.addText(`รวมทั้งหมด ${fmtNum(ed.admin.total)} ฉบับ`, { x: 0.8, y: 1.8, w: 4.3, h: 0.5, fontFace: FONT, fontSize: 24, bold: true, color: OCEAN });
+        s5.addText(`• หนังสือรับภายใน: ${fmtNum(ed.admin.inInternal)} ฉบับ\n• หนังสือรับภายนอก: ${fmtNum(ed.admin.inExternal)} ฉบับ\n• หนังสือส่งออก: ${fmtNum(ed.admin.outgoing)} ฉบับ`,
+          { x: 0.8, y: 2.5, w: 4.3, h: 1.8, fontFace: FONT, fontSize: 13, color: INK });
+
+        s5.addShape(pptx.ShapeType.roundRect, { x: 5.6, y: 1.15, w: 7.18, h: 3.5, fill: { color: CARD }, line: { color: BORDER, pt: 1 }, rectRadius: 0.14 });
+        s5.addText(`ยอดประชาสัมพันธ์ Facebook (${fmtNum(ed.fb.posts)} โพสต์)`, { x: 5.85, y: 1.35, w: 6.7, h: 0.35, fontFace: FONT, fontSize: 14, bold: true, color: '1D4ED8' });
+        s5.addText(`Views: ${fmtNum(ed.fb.views)}   |   Engagements: ${fmtNum(fbEng)}   |   Shares: ${fmtNum(fbShr)}`,
+          { x: 5.85, y: 1.78, w: 6.7, h: 0.35, fontFace: FONT, fontSize: 12, bold: true, color: NAVY });
+        const fbPng = getCanvasPng('chart-edu-fb');
+        if (fbPng) s5.addImage({ data: fbPng, x: 5.85, y: 2.2, w: 6.65, h: 2.25 });
+
+        if (ed.dev && ed.dev.hasDev) {
+          s5.addShape(pptx.ShapeType.roundRect, { x: 0.55, y: 4.9, w: 12.23, h: 1.95, fill: { color: 'F0FDF4' }, line: { color: 'BBF7D0', pt: 1 }, rectRadius: 0.14 });
+          s5.addText('การพัฒนางาน / นวัตกรรมประจำเดือน: ' + (ed.dev.headerText || ''), { x: 0.8, y: 5.05, w: 11.7, h: 0.35, fontFace: FONT, fontSize: 13, bold: true, color: '166534' });
+          const devTxt = (ed.dev.items || []).slice(0, 6).map((it, i) => `${i + 1}. ${it.title}`).join('   ·   ');
+          s5.addText(devTxt, { x: 0.8, y: 5.48, w: 11.7, h: 1.2, fontFace: FONT, fontSize: 11.5, color: INK, valign: 'top' });
+        }
+
+        // Slide 7: AquaLab (2 Line Charts)
+        const s6 = pptx.addSlide();
+        addHeader(s6, '07 · UNIT 04 · AQUALAB', '4. งานคุณภาพน้ำ — แนวโน้มค่า pH และความเค็มรายรอบ', d.water.roundCount);
+        const ptsText = (d.water.points || []).map(p => `${p.name}: pH ${p.avgPh ?? '-'} / เค็ม ${p.avgSalinity ?? '-'} ppt (${p.status || '-'})`).join('   |   ');
+        s6.addText(ptsText || d.water.avgSummaryText, { x: 0.55, y: 1.1, w: 12.23, h: 0.45, fontFace: FONT, fontSize: 11, bold: true, color: '0E7490' });
+        const phPng = getCanvasPng('chart-water-ph');
+        const salPng = getCanvasPng('chart-water-sal');
+        s6.addShape(pptx.ShapeType.roundRect, { x: 0.55, y: 1.65, w: 5.95, h: 5.1, fill: { color: CARD }, line: { color: BORDER, pt: 1 }, rectRadius: 0.14 });
+        s6.addText('กราฟแนวโน้มค่า pH รายรอบ (เกณฑ์ 7.5 – 8.9)', { x: 0.8, y: 1.82, w: 5.45, h: 0.32, fontFace: FONT, fontSize: 12.5, bold: true, color: NAVY });
+        if (phPng) s6.addImage({ data: phPng, x: 0.75, y: 2.25, w: 5.55, h: 4.3 });
+
+        s6.addShape(pptx.ShapeType.roundRect, { x: 6.83, y: 1.65, w: 5.95, h: 5.1, fill: { color: CARD }, line: { color: BORDER, pt: 1 }, rectRadius: 0.14 });
+        s6.addText('กราฟแนวโน้มค่าความเค็มรายรอบ (เกณฑ์ 29 – 35 ppt)', { x: 7.08, y: 1.82, w: 5.45, h: 0.32, fontFace: FONT, fontSize: 12.5, bold: true, color: NAVY });
+        if (salPng) s6.addImage({ data: salPng, x: 7.03, y: 2.25, w: 5.55, h: 4.3 });
+
+        // Slide 8: AquaHealth (Deferred)
+        const s7 = pptx.addSlide();
+        addHeader(s7, '08 · UNIT 05 · AQUAHEALTH', '5. งานสุขภาพสัตว์น้ำ', 'เว้นไว้ก่อน');
+        s7.addShape(pptx.ShapeType.roundRect, { x: 2.2, y: 2.4, w: 8.9, h: 2.6, fill: { color: CARD }, line: { color: BORDER, pt: 1.2 }, rectRadius: 0.18 });
+        s7.addText('อยู่ระหว่างรอเชื่อมต่อฐานข้อมูลงานสุขภาพสัตว์น้ำ', { x: 2.5, y: 3.1, w: 8.3, h: 0.6, fontFace: FONT, fontSize: 22, bold: true, color: NAVY, align: 'center' });
+        s7.addText('รายงานปลาเฝ้าระวัง / ปลาป่วย / บันทึกซาก จะเชื่อมต่ออัตโนมัติในระยะถัดไป', { x: 2.5, y: 3.85, w: 8.3, h: 0.5, fontFace: FONT, fontSize: 13, color: MUTED, align: 'center' });
+
+        // Slide 9: AquaService Pending Repairs
+        const s8 = pptx.addSlide();
+        addHeader(s8, '09 · UNIT 06 · AQUASERVICE', 'รายการแจ้งซ่อมที่ยังไม่ได้ดำเนินการ', d.repairs.headline);
+        s8.addText(`งานอาคารสถานที่: ${fmtNum(d.repairs.buildingPending)} รายการ   ·   งานเทคนิค: ${fmtNum(d.repairs.techPending)} รายการ   ·   ค้างเกิน 30 วัน: ${fmtNum(d.repairs.overdueCount)} รายการ`,
+          { x: 0.55, y: 1.12, w: 12.23, h: 0.38, fontFace: FONT, fontSize: 12.5, bold: true, color: 'B91C1C' });
+        const repTop = (d.repairs.items || []).slice(0, 10);
+        if (repTop.length) {
+          const rTbl = [
+            ['กลุ่มงาน', 'สถานที่ / อุปกรณ์', 'รายละเอียดอาการ', 'สถานะ', 'ค้าง (วัน)'].map(t => ({ text: t, options: { bold: true, fill: NAVY, color: 'FFFFFF', align: 'center', fontSize: 10.5 } })),
+            ...repTop.map(it => [
+              it.deptLabel || it.dept || '-',
+              it.location || '-',
+              (it.issue || '-').slice(0, 70),
+              it.status || '-',
+              it.daysPending !== null && it.daysPending !== undefined ? `${it.daysPending} วัน` : '-'
+            ].map((v, ci) => ({ text: String(v), options: { fontSize: 10, align: ci === 4 ? 'right' : 'left' } })))
+          ];
+          s8.addTable(rTbl, { x: 0.55, y: 1.6, w: 12.23, colW: [1.8, 2.5, 4.93, 1.8, 1.2], border: { pt: 0.75, color: BORDER }, fontFace: FONT, rowH: 0.45 });
+        }
+
+        await pptx.writeFile({ fileName: getCurrentExportFilename('pptx') });
+        setExportStatus('ส่งออกไฟล์ PowerPoint (.pptx) 9 สไลด์เรียบร้อยแล้ว!', false);
+      } catch (err) {
+        console.error(err);
+        setExportStatus('เกิดข้อผิดพลาดในการสร้าง PowerPoint: ' + (err.message || err), true);
+      } finally {
+        setExportButtonsBusy(false);
+      }
+    }
+
+    // Wire Export Dialog Events
+    const _expDlg = document.getElementById('export-dialog');
+    const _expClose = document.getElementById('close-export-dialog');
+    if (_expClose && _expDlg) _expClose.addEventListener('click', () => _expDlg.close());
+    if (_expDlg) {
+      _expDlg.addEventListener('click', (e) => {
+        if (e.target === _expDlg) _expDlg.close();
+      });
+    }
+    const _btnPdf = document.getElementById('exp-btn-pdf');
+    const _btnPptx = document.getElementById('exp-btn-pptx');
+    const _btnXlsx = document.getElementById('exp-btn-xlsx');
+    const _btnDoc = document.getElementById('exp-btn-doc');
+    if (_btnPdf) _btnPdf.addEventListener('click', exportReportPdf);
+    if (_btnPptx) _btnPptx.addEventListener('click', exportReportPptx);
+    if (_btnXlsx) _btnXlsx.addEventListener('click', exportReportXlsx);
+    if (_btnDoc) _btnDoc.addEventListener('click', exportReportWord);
+
+    /* =========================================================================
+       SNAPSHOT LOCK MODE + SHARE LINK + STANDALONE OFFLINE HTML (v2.4.0)
+       ========================================================================= */
+    const LOCK_META = {};
+    let _isReadOnlyExternalMode = false;
+
+    function isCurrentUserAdmin() {
+      if (_isReadOnlyExternalMode) return false;
+      const p = window.__waghorCurrentProfile;
+      if (p && String(p.role || '').toUpperCase() === 'ADMIN') return true;
+      try {
+        const raw = localStorage.getItem('waghor_sso_session');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          const role = (parsed.profile && parsed.profile.role) || parsed.role || '';
+          if (String(role).toUpperCase() === 'ADMIN') return true;
+        }
+      } catch (_) {}
+      return false;
+    }
+
+    function recordLockMetaFromPayload(monthKey, json) {
+      if (json && json.locked) {
+        LOCK_META[monthKey] = {
+          locked: true,
+          lockedBy: String(json.lockedBy || 'ADMIN'),
+          lockedAt: String(json.lockedAt || ''),
+          shareToken: String(json.shareToken || '')
+        };
+      } else {
+        LOCK_META[monthKey] = { locked: false, lockedBy: '', lockedAt: '', shareToken: '' };
+      }
+      updateLockModeUI();
+    }
+
+    function formatLockTimestamp(iso) {
+      if (!iso) return '-';
+      try {
+        const dt = new Date(iso);
+        if (isNaN(dt.getTime())) return iso;
+        return dt.toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' });
+      } catch (_) {
+        return iso;
+      }
+    }
+
+    function buildShareLink(monthKey, shareToken) {
+      if (!shareToken) return '';
+      const base = window.location.origin && window.location.origin !== 'null'
+        ? (window.location.origin + window.location.pathname)
+        : window.location.href.split('?')[0];
+      return `${base}?share=${encodeURIComponent(shareToken)}&month=${encodeURIComponent(monthKey)}`;
+    }
+
+    function updateLockModeUI() {
+      const btn = document.getElementById('lock-mode-btn');
+      const lbl = document.getElementById('lock-mode-label');
+      const expOffBtn = document.getElementById('exp-btn-offline-html');
+      const isAdmin = isCurrentUserAdmin();
+      const meta = LOCK_META[state.month] || { locked: false };
+
+      if (expOffBtn) {
+        expOffBtn.classList.toggle('hidden', !isAdmin);
+      }
+
+      if (!btn || !lbl) return;
+
+      if (_isReadOnlyExternalMode) {
+        btn.classList.remove('hidden');
+        btn.disabled = true;
+        btn.style.background = '#ECFDF5';
+        btn.style.borderColor = '#A7F3D0';
+        btn.style.color = '#065F46';
+        lbl.textContent = window.__WAGHOR_OFFLINE_LOCKED__ ? 'ออฟไลน์ · ล็อกค่า' : 'ดูอย่างเดียว · ล็อกค่า';
+        return;
+      }
+
+      if (isAdmin) {
+        btn.classList.remove('hidden');
+        btn.disabled = false;
+        if (meta.locked) {
+          btn.style.background = '#FEF3C7';
+          btn.style.borderColor = '#FCD34D';
+          btn.style.color = '#92400E';
+          lbl.textContent = 'ล็อกแล้ว';
+        } else {
+          btn.style.background = 'rgba(250, 252, 255, 0.92)';
+          btn.style.borderColor = 'var(--slate-line)';
+          btn.style.color = 'var(--ink-soft)';
+          lbl.textContent = 'ล็อกค่า';
+        }
+      } else if (meta.locked) {
+        btn.classList.remove('hidden');
+        btn.disabled = true;
+        btn.style.background = '#FEF3C7';
+        btn.style.borderColor = '#FCD34D';
+        btn.style.color = '#92400E';
+        lbl.textContent = 'ล็อกค่าแล้ว';
+      } else {
+        btn.classList.add('hidden');
+      }
+    }
+
+    function syncLockDialogState() {
+      const d = SNAPSHOTS[state.month];
+      const meta = LOCK_META[state.month] || { locked: false };
+      const mEl = document.getElementById('lock-dialog-month');
+      const tEl = document.getElementById('lock-status-title');
+      const descEl = document.getElementById('lock-status-desc');
+      const boxEl = document.getElementById('lock-status-box');
+      const toggleBtn = document.getElementById('btn-toggle-server-lock');
+      const shareBox = document.getElementById('lock-share-box');
+      const shareInput = document.getElementById('lock-share-url');
+
+      if (mEl && d) mEl.textContent = `${d.label} (${state.month})`;
+      if (meta.locked) {
+        if (tEl) tEl.textContent = `สถานะ: ล็อกค่าเรียบร้อยแล้ว (โดย ${meta.lockedBy || 'ADMIN'})`;
+        if (descEl) descEl.textContent = `ล็อกเมื่อ ${formatLockTimestamp(meta.lockedAt)} · ทุกคนที่เปิดเดือนนี้จะเห็นค่าที่ล็อกไว้คงที่จนกว่า ADMIN จะปลดล็อก`;
+        if (boxEl) { boxEl.style.background = '#FEF3C7'; boxEl.style.borderColor = '#FCD34D'; }
+        if (toggleBtn) { toggleBtn.textContent = 'ปลดล็อกเพื่อซิงก์ข้อมูลสด'; toggleBtn.style.background = '#B91C1C'; }
+        if (shareBox && shareInput && meta.shareToken) {
+          shareInput.value = buildShareLink(state.month, meta.shareToken);
+          shareBox.classList.remove('hidden');
+        }
+      } else {
+        if (tEl) tEl.textContent = 'สถานะ: กำลังซิงก์ข้อมูลสด (ยังไม่ล็อก)';
+        if (descEl) descEl.textContent = 'เมื่อล็อกค่าแล้ว ตัวเลขในเดือนนี้จะถูกบันทึกตายตัวไว้บน Google Sheets ไม่เปลี่ยนแปลงแม้ข้อมูลดิบถูกแก้ไขภายหลัง พร้อมสร้างลิงก์แชร์ดูอย่างเดียว';
+        if (boxEl) { boxEl.style.background = '#F8FAFC'; boxEl.style.borderColor = 'var(--slate-line)'; }
+        if (toggleBtn) { toggleBtn.textContent = 'ล็อกค่าเดือนนี้ไว้บนระบบ'; toggleBtn.style.background = '#0B1F3A'; }
+        if (shareBox) shareBox.classList.add('hidden');
+      }
+    }
+
+    function setLockActionMsg(text, isError) {
+      const el = document.getElementById('lock-action-msg');
+      if (!el) return;
+      el.textContent = text;
+      el.classList.remove('hidden');
+      el.style.background = isError ? '#FEF2F2' : '#F0FDF4';
+      el.style.borderColor = isError ? '#FECACA' : '#BBF7D0';
+      el.style.color = isError ? '#B91C1C' : '#166534';
+    }
+
+    async function toggleServerSnapshotLock() {
+      if (!isCurrentUserAdmin()) {
+        setLockActionMsg('เฉพาะผู้ดูแลระบบ (ADMIN) เท่านั้นที่สามารถดำเนินการได้', true);
+        return;
+      }
+      let token = '';
+      try {
+        const raw = localStorage.getItem('waghor_sso_session');
+        if (raw) token = (JSON.parse(raw).token || '').trim();
+      } catch (_) {}
+      if (!token) {
+        setLockActionMsg('ไม่พบเซสชันการเข้าสู่ระบบ กรุณารีเฟรชหน้าเว็บ', true);
+        return;
+      }
+
+      const meta = LOCK_META[state.month] || { locked: false };
+      const action = meta.locked ? 'unlockSnapshot' : 'lockSnapshot';
+      const btn = document.getElementById('btn-toggle-server-lock');
+      if (btn) btn.disabled = true;
+      setLockActionMsg(meta.locked ? 'กำลังปลดล็อกค่ารายงาน...' : 'กำลังบันทึกและล็อกค่าเดือนนี้ไว้บนระบบ...', false);
+
+      try {
+        const reqUrl = `${REPORT_CONFIG.aggregatorUrl}?action=${action}&month=${encodeURIComponent(state.month)}&sessionToken=${encodeURIComponent(token)}`;
+        const resp = await fetch(reqUrl);
+        const json = await resp.json();
+        if (!json || !json.ok) {
+          throw new Error((json && json.error) || 'ดำเนินการไม่สำเร็จ');
+        }
+        if (action === 'lockSnapshot') {
+          recordLockMetaFromPayload(state.month, json);
+          if (json.report && json.report.data) {
+            try { localStorage.setItem(REPORT_CONFIG.cachePrefix + state.month, JSON.stringify(json.report)); } catch (_) {}
+            applyLivePayloadToSnapshot(state.month, json.report);
+            renderAll();
+          }
+          setDataSourceBadge(true, 'Locked');
+          syncLockDialogState();
+          setLockActionMsg('ล็อกค่าเดือนนี้ไว้บนระบบเรียบร้อยแล้ว! สามารถคัดลอกลิงก์แชร์ด้านบนได้เลย', false);
+        } else {
+          recordLockMetaFromPayload(state.month, { locked: false });
+          try { localStorage.removeItem(REPORT_CONFIG.cachePrefix + state.month); } catch (_) {}
+          syncLockDialogState();
+          setLockActionMsg('ปลดล็อกเรียบร้อยแล้ว กำลังดึงข้อมูลสดล่าสุด...', false);
+          fetchLiveMonthlySnapshot(state.month, true);
+        }
+      } catch (err) {
+        setLockActionMsg('เกิดข้อผิดพลาด: ' + (err.message || err), true);
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    function downloadStandaloneOfflineHtml() {
+      if (!isCurrentUserAdmin()) {
+        setLockActionMsg('เฉพาะผู้ดูแลระบบ (ADMIN) เท่านั้นที่สามารถสร้างไฟล์ล็อกค่าออฟไลน์ได้', true);
+        return;
+      }
+      const d = SNAPSHOTS[state.month];
+      if (!d) return;
+
+      // Capture crisp PNG snapshots of all Chart.js canvases for 100% true offline viewing (even with Wi-Fi OFF)
+      const chartImages = {};
+      ['chart-edu-visitors', 'chart-edu-fb', 'chart-water-ph', 'chart-water-sal'].forEach(cid => {
+        const png = getCanvasPng(cid);
+        if (png) chartImages[cid] = png;
+      });
+
+      const lockedPayload = {
+        monthKey: state.month,
+        lockedAt: new Date().toISOString(),
+        lockedBy: (window.__waghorCurrentProfile && window.__waghorCurrentProfile.name) || 'ADMIN',
+        snapshot: JSON.parse(JSON.stringify(d)),
+        chartImages
+      };
+
+      // Clone document cleanly so dialogs are closed and no stale runtime DOM state leaks
+      const clone = document.documentElement.cloneNode(true);
+      clone.querySelectorAll('dialog[open]').forEach(dlg => dlg.removeAttribute('open'));
+      const oldPayloadTag = clone.querySelector('#waghor-offline-payload-script');
+      if (oldPayloadTag) oldPayloadTag.remove();
+
+      const payloadScript = document.createElement('script');
+      payloadScript.id = 'waghor-offline-payload-script';
+      // Escape closing script tag safely inside JSON
+      const safeJson = JSON.stringify(lockedPayload).replace(new RegExp('<\\/' + 'script', 'gi'), '<\\/' + 'script');
+      payloadScript.textContent = `window.__WAGHOR_OFFLINE_LOCKED__ = ${safeJson};`;
+      const headEl = clone.querySelector('head');
+      if (headEl) headEl.appendChild(payloadScript);
+
+      const htmlOut = '<!DOCTYPE html>\n' + clone.outerHTML;
+      const blob = new Blob([htmlOut], { type: 'text/html;charset=utf-8' });
+      triggerBlobDownload(blob, `Waghor_AquaReport_${state.month}_LOCKED.html`);
+      setLockActionMsg('ดาวน์โหลดไฟล์ HTML ออฟไลน์แบบล็อกค่าเรียบร้อยแล้ว! ส่งไฟล์นี้ให้ใครเปิดดูก็ได้โดยไม่ต้องใช้เน็ต', false);
+      setExportStatus('ดาวน์โหลดไฟล์ HTML ออฟไลน์แบบล็อกค่าเรียบร้อยแล้ว!', false);
+    }
+
+    function applyOfflineChartFallbacks() {
+      const off = window.__WAGHOR_OFFLINE_LOCKED__;
+      if (!off || !off.chartImages || typeof window.Chart === 'function') return;
+      Object.keys(off.chartImages).forEach(cid => {
+        const canvas = document.getElementById(cid);
+        if (!canvas || !canvas.parentElement) return;
+        let img = canvas.parentElement.querySelector(`img[data-offline-chart="${cid}"]`);
+        if (!img) {
+          img = document.createElement('img');
+          img.setAttribute('data-offline-chart', cid);
+          img.style.width = '100%';
+          img.style.height = '100%';
+          img.style.objectFit = 'contain';
+          canvas.style.display = 'none';
+          canvas.parentElement.appendChild(img);
+        }
+        img.src = off.chartImages[cid];
+      });
+    }
+
+    function applyReadOnlyExternalChrome(badgeLabel) {
+      _isReadOnlyExternalMode = true;
+      ['remote-btn', 'sso-badge-slot', 'data-source-btn'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+      document.querySelectorAll('.month-pill').forEach(b => {
+        if (b.dataset.month !== state.month) b.classList.add('hidden');
+      });
+      setDataSourceBadge(true, badgeLabel || 'Locked');
+      updateLockModeUI();
+    }
+
+    function bootOfflineOrSharedMode() {
+      // Case 1: Standalone Offline Locked HTML file
+      if (window.__WAGHOR_OFFLINE_LOCKED__ && window.__WAGHOR_OFFLINE_LOCKED__.snapshot) {
+        const off = window.__WAGHOR_OFFLINE_LOCKED__;
+        state.month = off.monthKey;
+        SNAPSHOTS[off.monthKey] = off.snapshot;
+        LOCK_META[off.monthKey] = { locked: true, lockedBy: off.lockedBy || 'ADMIN', lockedAt: off.lockedAt || '', shareToken: '' };
+        state.loggedIn = true;
+        document.getElementById('login-gate').classList.add('hidden');
+        document.getElementById('app-deck').classList.remove('hidden');
+        syncMonthPillUI();
+        applyReadOnlyExternalChrome('Offline');
+        scaleAllFrames();
+        renderAll();
+        applyOfflineChartFallbacks();
+        return true;
+      }
+
+      // Case 2: Public Read-Only Share Link (?share=<token>&month=<YYYY-MM>)
+      const qs = new URLSearchParams(window.location.search || '');
+      const shareToken = (qs.get('share') || '').trim();
+      const shareMonth = (qs.get('month') || '').trim();
+      if (shareToken && /^\d{4}-\d{2}$/.test(shareMonth)) {
+        state.month = shareMonth;
+        state.loggedIn = true;
+        document.getElementById('login-gate').classList.add('hidden');
+        document.getElementById('app-deck').classList.remove('hidden');
+        syncMonthPillUI();
+        applyReadOnlyExternalChrome('Shared');
+        scaleAllFrames();
+        loadSharedLockedSnapshot(shareMonth, shareToken);
+        return true;
+      }
+
+      return false;
+    }
+
+    async function loadSharedLockedSnapshot(monthKey, shareToken) {
+      const sharedCacheKey = `waghor_monthly_rep_shared_${monthKey}_${shareToken.slice(0, 8)}`;
+      let hasCached = false;
+      try {
+        const raw = localStorage.getItem(sharedCacheKey);
+        if (raw) {
+          const cached = JSON.parse(raw);
+          if (cached && cached.data) {
+            hasCached = true;
+            recordLockMetaFromPayload(monthKey, cached);
+            applyLivePayloadToSnapshot(monthKey, cached);
+            renderAll();
+          }
+        }
+      } catch (_) {}
+
+      try {
+        const reqUrl = `${REPORT_CONFIG.aggregatorUrl}?action=getSharedSnapshot&month=${encodeURIComponent(monthKey)}&shareToken=${encodeURIComponent(shareToken)}`;
+        const resp = await fetch(reqUrl);
+        const json = await resp.json();
+        if (json && json.ok && json.data) {
+          recordLockMetaFromPayload(monthKey, json);
+          try { localStorage.setItem(sharedCacheKey, JSON.stringify(json)); } catch (_) {}
+          applyLivePayloadToSnapshot(monthKey, json);
+          setPartialDataBanner(false);
+          renderAll();
+        } else if (!hasCached) {
+          setPartialDataBanner(true, (json && json.error) || 'ไม่พบรายงานที่ล็อกไว้ หรือลิงก์แชร์ถูกยกเลิกแล้ว');
+        }
+      } catch (_) {
+        if (!hasCached) {
+          setPartialDataBanner(true, 'ไม่สามารถเชื่อมต่อฐานข้อมูลได้ (หากเคยเปิดลิงก์นี้แล้วในเครื่องนี้จะดูออฟไลน์ได้อัตโนมัติ)');
+        }
+      }
+    }
+
+    // Wire Lock Dialog Events
+    const _lockBtn = document.getElementById('lock-mode-btn');
+    const _lockDlg = document.getElementById('lock-dialog');
+    const _lockClose = document.getElementById('close-lock-dialog');
+    const _toggleLockBtn = document.getElementById('btn-toggle-server-lock');
+    const _dlOffBtn = document.getElementById('btn-download-offline-html');
+    const _expOffBtn = document.getElementById('exp-btn-offline-html');
+    const _copyShareBtn = document.getElementById('btn-copy-share-url');
+
+    if (_lockBtn && _lockDlg) {
+      _lockBtn.addEventListener('click', () => {
+        if (!isCurrentUserAdmin()) return;
+        const msg = document.getElementById('lock-action-msg');
+        if (msg) msg.classList.add('hidden');
+        syncLockDialogState();
+        _lockDlg.showModal();
+      });
+    }
+    if (_lockClose && _lockDlg) _lockClose.addEventListener('click', () => _lockDlg.close());
+    if (_lockDlg) {
+      _lockDlg.addEventListener('click', (e) => {
+        if (e.target === _lockDlg) _lockDlg.close();
+      });
+    }
+    if (_toggleLockBtn) _toggleLockBtn.addEventListener('click', toggleServerSnapshotLock);
+    if (_dlOffBtn) _dlOffBtn.addEventListener('click', downloadStandaloneOfflineHtml);
+    if (_expOffBtn) _expOffBtn.addEventListener('click', downloadStandaloneOfflineHtml);
+    if (_copyShareBtn) {
+      _copyShareBtn.addEventListener('click', () => {
+        const inp = document.getElementById('lock-share-url');
+        if (!inp || !inp.value) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(inp.value).then(() => {
+            setLockActionMsg('คัดลอกลิงก์แชร์เรียบร้อยแล้ว! ส่งให้ผู้บริหารหรือบุคคลอื่นเปิดดูได้ทันที', false);
+          }).catch(() => {
+            inp.select();
+            document.execCommand('copy');
+            setLockActionMsg('คัดลอกลิงก์แชร์เรียบร้อยแล้ว!', false);
+          });
+        } else {
+          inp.select();
+          document.execCommand('copy');
+          setLockActionMsg('คัดลอกลิงก์แชร์เรียบร้อยแล้ว!', false);
+        }
+      });
+    }
     // Notes & Feedback Modal
     const notesDialog = document.getElementById('notes-dialog');
     function openNotesModal() {
@@ -3230,9 +4411,15 @@
     document.getElementById('close-notes-dialog').addEventListener('click', () => notesDialog.close());
     document.getElementById('ok-notes-dialog').addEventListener('click', () => notesDialog.close());
 
-    // Print / Export PDF
+    // Export Center Modal Trigger
     document.getElementById('print-pdf-btn').addEventListener('click', () => {
-      window.print();
+      const dlg = document.getElementById('export-dialog');
+      const mEl = document.getElementById('export-dialog-month');
+      const snap = SNAPSHOTS[state.month];
+      if (mEl && snap) mEl.textContent = snap.label + ' (' + state.month + ')';
+      const st = document.getElementById('export-status-bar');
+      if (st) { st.classList.add('hidden'); st.textContent = ''; }
+      if (dlg) dlg.showModal();
     });
 
     // Fullscreen Presentation Mode
@@ -3302,6 +4489,8 @@
     })();
 
     function updateSsoProfileChip(profile) {
+      window.__waghorCurrentProfile = profile || null;
+      if (typeof updateLockModeUI === 'function') updateLockModeUI();
       const shortEl = document.getElementById('sso-profile-short');
       const avatarEl = document.getElementById('sso-profile-avatar');
       const demoFallback = document.getElementById('sso-demo-fallback');
@@ -3325,8 +4514,11 @@
       }
     }
 
-    // Real Waghor Central SSO auto-bridge when running on GitHub Pages
+    // Real Waghor Central SSO auto-bridge (bypassed in Offline Locked HTML or Public Share Link)
     window.addEventListener('load', () => {
+      if (typeof bootOfflineOrSharedMode === 'function' && bootOfflineOrSharedMode()) {
+        return;
+      }
       if (typeof window.WaghorAuth !== 'undefined' && typeof window.WaghorAuth.init === 'function') {
         document.getElementById('login-gate').classList.add('hidden');
         window.WaghorAuth.init({
