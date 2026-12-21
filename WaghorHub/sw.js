@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'waghor-hub-';
-const CACHE_NAME = 'waghor-hub-v2.2.20-gh1-c6a7b0dd';
+const CACHE_NAME = 'waghor-hub-v2.2.21-gh1-b96efd2c';
 const PUSH_GATEWAY_URL = 'https://waghor-push-gateway.waghoraquarium.workers.dev';
 const ASSETS_TO_CACHE = [
   './',
@@ -33,6 +33,7 @@ const ASSETS_TO_CACHE = [
   './icons/app-aqua-voice.png?v=1',
   './icons/app-aqua-lab.png?v=1',
   './icons/app-monthly-report.png?v=2',
+  './icons/app-aquaedia.png?v=1',
   'https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap'
 ];
 
