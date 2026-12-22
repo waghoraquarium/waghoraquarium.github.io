@@ -4464,9 +4464,6 @@ button {
             });
           if (sanitized.length > 0) {
             state.targets = sanitized;
-            if (!state.cameraActive && state.targets[0]) {
-              el.vfDemoImg.src = state.targets[0].img;
-            }
           }
         }
         if (data.settings && isValidModelUrl(data.settings.MODEL_URL)) {
@@ -4667,14 +4664,6 @@ button {
           if (val) sessionStorage.setItem(STAFF_GATE_SESSION_KEY, '1');
           else sessionStorage.removeItem(STAFF_GATE_SESSION_KEY);
         } catch (_) {}
-        document.body.classList.toggle('tab-scanner', tab === 'scanner');
-        if (tab === 'scanner') {
-          if (!state.cameraActive && !staticPhotoActive) {
-            startCamera({ silent: true });
-          }
-        } else if (state.cameraActive) {
-          stopCamera();
-        }
         syncAdminTestBar();
       }
 
@@ -4706,6 +4695,14 @@ button {
               window.location.hash = targetHash;
             }
           }
+        }
+        document.body.classList.toggle('tab-scanner', tab === 'scanner');
+        if (tab === 'scanner') {
+          if (!state.cameraActive && !staticPhotoActive) {
+            startCamera({ silent: true });
+          }
+        } else if (state.cameraActive) {
+          stopCamera();
         }
         syncAdminTestBar();
       }
@@ -5163,9 +5160,6 @@ button {
 
       // Init
       loadLocalState();
-      if (state.targets[0]) {
-        el.vfDemoImg.src = state.targets[0].img;
-      }
       syncTabFromHash();
       renderMissions();
       renderDemoStrip();
