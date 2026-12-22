@@ -1888,7 +1888,7 @@
     }
 
     function finishLiveSuccess(onComplete) {
-      clearTimers();
+      clearAll();
       motion.shouldPass = true;
       var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (reducedMotion) {
@@ -1897,6 +1897,7 @@
         return;
       }
 
+      resizeTrans();
       scrim.classList.add('visible');
       introIcon.classList.remove('show');
       card.classList.remove('state-intro', 'shake');
@@ -1965,7 +1966,7 @@
         resetUI();
         return;
       }
-      clearTimers();
+      clearAll();
       motion.shouldPass = false;
       motion.phase = 'failed';
       motion.phaseStart = performance.now();
@@ -2576,11 +2577,14 @@
       clearError();
       var loginEpoch = state.authEpoch;
       var loginResetGen = state.resetGeneration;
+      var bioAbortCtrl = (typeof AbortController === 'function') ? new AbortController() : null;
+      var bioPromise = WaghorAuth.loginWithBiometric(bioAbortCtrl ? { signal: bioAbortCtrl.signal } : undefined);
       var bioMotion = ensureWaghorBioMotion(doc);
-      if (bioMotion) {
+      if (bioMotion && !isAuto) {
         bioMotion.beginLiveScan({
           onRetry: function () { triggerBiometricLogin(false); },
           onCancel: function () {
+            if (bioAbortCtrl) { try { bioAbortCtrl.abort(); } catch (_) {} }
             state.isSubmitting = false;
             bioLoginBtn.disabled = false;
             bioLoginBtn.textContent = bioLabel;
@@ -2589,7 +2593,7 @@
         });
       }
 
-      WaghorAuth.loginWithBiometric().then(function (session) {
+      bioPromise.then(function (session) {
         state.isSubmitting = false;
         if (loginEpoch !== state.authEpoch || loginResetGen !== state.resetGeneration) {
           if (bioMotion) bioMotion.abortSilent();
@@ -2614,11 +2618,10 @@
         }
 
         var errName = err && err.name ? String(err.name) : '';
-        var isSilentAutoCancel = isAuto && (
+        var isSilentAutoCancel = (errName === 'AbortError') || (isAuto && (
           errName === 'NotAllowedError' ||
-          errName === 'AbortError' ||
           errName === 'SecurityError'
-        );
+        ));
         if (isSilentAutoCancel) {
           if (bioMotion) bioMotion.abortSilent();
           if (bioSubEl) {
@@ -3573,7 +3576,7 @@
       });
     },
 
-    loginWithBiometric: function () {
+    loginWithBiometric: function (opts) {
       if (!isBiometricSupported()) {
         return Promise.reject(new Error('อุปกรณ์นี้ไม่รองรับการสแกนหน้า / สแกนนิ้ว'));
       }
@@ -3582,7 +3585,7 @@
         return Promise.reject(new Error('ยังไม่ได้ลงทะเบียนสแกนหน้า / สแกนนิ้วบนเครื่องนี้'));
       }
       var nav = getNav();
-      return nav.credentials.get({
+      var getReq = {
         publicKey: {
           challenge: bioRandomBytes(32),
           allowCredentials: [
@@ -3595,7 +3598,11 @@
           userVerification: 'required',
           timeout: 60000
         }
-      }).then(function (assertion) {
+      };
+      if (opts && opts.signal) {
+        getReq.signal = opts.signal;
+      }
+      return nav.credentials.get(getReq).then(function (assertion) {
         var credId = bioBufToBase64Url(assertion.rawId) || saved.credentialId;
         return authPost({
           action: 'passkeyLogin',
