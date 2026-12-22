@@ -1162,7 +1162,7 @@ body.waghor-auth-locked {
   .waghor-auth-card--liquid.waghor-auth-swapped .waghor-auth-brand-pane {
     grid-column: 1;
     grid-row: 1;
-    padding: 20px 22px 34px;
+    padding: 22px 20px 44px;
     align-items: center;
     text-align: center;
   }
@@ -1171,7 +1171,7 @@ body.waghor-auth-locked {
   .waghor-auth-card--liquid.waghor-auth-swapped .waghor-auth-form-pane {
     grid-column: 1;
     grid-row: 2;
-    padding: 22px 22px 24px;
+    padding: 32px 22px 24px;
   }
 
   .waghor-auth-liquid-brand {
@@ -1180,18 +1180,20 @@ body.waghor-auth-locked {
   }
 
   .waghor-auth-scene-wrap {
-    margin: 8px 0 0;
+    margin: 14px 0 2px;
+    width: 100%;
   }
 
   .waghor-auth-orbit {
-    width: auto;
+    width: 100%;
     height: auto;
     display: flex;
     flex-direction: row;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     justify-content: center;
-    gap: 8px;
-    margin-top: 6px;
+    align-items: center;
+    gap: 10px;
+    margin-top: 4px;
   }
 
   .waghor-auth-orbit-ring,
@@ -1201,8 +1203,8 @@ body.waghor-auth-locked {
 
   .waghor-auth-orbit-node {
     position: static;
-    width: 36px;
-    height: 36px;
+    width: 40px;
+    height: 40px;
     margin: 0;
     transform: none !important;
     border-radius: 0;
@@ -1210,6 +1212,13 @@ body.waghor-auth-locked {
     background: transparent;
     border: none;
     box-shadow: none;
+    flex: 0 0 auto;
+  }
+
+  .waghor-auth-orbit-node-img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
   }
 
   .waghor-auth-orbit-node-inner {
@@ -1377,4 +1386,363 @@ body.waghor-auth-locked {
 .waghor-auth-input:focus-visible {
   outline: 2px solid #60A5FA !important;
   outline-offset: 2px !important;
+}
+
+/* ==========================================================================
+ * 5-Stage Face ID Verification Motion Overlay & 2.5s Solid Navy Liquid Splash
+ * Upgraded: 2026-12-22 (Silent mode, Sculpted 3D Human Head, 2.5s Solid Splash)
+ * ========================================================================== */
+:root {
+  --wg-motion-speed: 1;
+}
+
+.wg-bio-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 25000;
+  background: rgba(4, 11, 24, 0.46);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity calc(0.32s / var(--wg-motion-speed)) ease;
+}
+
+.wg-bio-scrim.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.wg-bio-scrim.fading {
+  background: rgba(4, 11, 24, 0.04);
+  backdrop-filter: blur(0px);
+  -webkit-backdrop-filter: blur(0px);
+  transition: background calc(0.42s / var(--wg-motion-speed)) ease, backdrop-filter calc(0.42s / var(--wg-motion-speed)) ease;
+}
+
+.wg-bio-card {
+  position: relative;
+  background: linear-gradient(160deg, #071426 0%, #060e1c 100%);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  box-shadow:
+    0 30px 72px rgba(2, 8, 20, 0.78),
+    0 0 0 1px rgba(52, 245, 168, 0.08) inset;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  width: 146px;
+  height: 146px;
+  border-radius: 34px;
+  opacity: 0;
+  transform: scale(0.75);
+  transition:
+    width calc(0.42s / var(--wg-motion-speed)) cubic-bezier(0.22, 1, 0.36, 1),
+    height calc(0.42s / var(--wg-motion-speed)) cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius calc(0.42s / var(--wg-motion-speed)) cubic-bezier(0.22, 1, 0.36, 1),
+    transform calc(0.36s / var(--wg-motion-speed)) cubic-bezier(0.34, 1.45, 0.64, 1),
+    opacity calc(0.28s / var(--wg-motion-speed)) ease;
+}
+
+.wg-bio-card.state-intro {
+  opacity: 1;
+  transform: scale(1);
+  width: 146px;
+  height: 146px;
+  border-radius: 34px;
+}
+
+.wg-bio-card.state-expanded {
+  opacity: 1;
+  transform: scale(1);
+  width: 248px;
+  height: 298px;
+  border-radius: 36px;
+}
+
+.wg-bio-card.state-shrunk {
+  opacity: 1;
+  transform: scale(1);
+  width: 138px;
+  height: 138px;
+  border-radius: 34px;
+}
+
+.wg-bio-card.state-vanish {
+  opacity: 0;
+  transform: scale(0.8);
+  width: 138px;
+  height: 138px;
+  border-radius: 34px;
+}
+
+@keyframes wgFailShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-10px); }
+  40% { transform: translateX(10px); }
+  60% { transform: translateX(-7px); }
+  80% { transform: translateX(7px); }
+}
+
+.wg-bio-card.shake {
+  animation: wgFailShake 0.44s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.wg-bio-stage {
+  position: relative;
+  width: 176px;
+  height: 176px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform calc(0.38s / var(--wg-motion-speed)) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wg-bio-card.state-shrunk .wg-bio-stage {
+  transform: scale(0.75);
+}
+
+.wg-bio-intro-icon {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.85);
+  transition: opacity calc(0.26s / var(--wg-motion-speed)) ease, transform calc(0.3s / var(--wg-motion-speed)) ease;
+}
+
+.wg-bio-intro-icon.show {
+  opacity: 1;
+  transform: scale(1);
+}
+
+#wgBioCanvas {
+  position: absolute;
+  inset: 0;
+  width: 176px;
+  height: 176px;
+  opacity: 0;
+  transition: opacity calc(0.28s / var(--wg-motion-speed)) ease;
+}
+
+#wgBioCanvas.show {
+  opacity: 1;
+}
+
+.wg-bio-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 74px;
+  margin-top: 4px;
+  transition: opacity calc(0.22s / var(--wg-motion-speed)) ease, height calc(0.35s / var(--wg-motion-speed)) ease, margin calc(0.35s / var(--wg-motion-speed)) ease;
+}
+
+.wg-bio-text.collapsed {
+  opacity: 0;
+  height: 0;
+  margin-top: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.wg-bio-title {
+  margin: 0;
+  color: #ffffff;
+  font-family: "Anuphan", var(--waghor-font-sans);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.wg-bio-actions {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.wg-bio-cancel {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  font-family: var(--waghor-font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.wg-bio-cancel:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.wg-bio-retry {
+  display: none;
+  background: #34f5a8;
+  border: none;
+  color: #061224;
+  font-family: var(--waghor-font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 5px 14px;
+  border-radius: 9999px;
+}
+
+.wg-bio-retry.show {
+  display: inline-block;
+}
+
+/* Stage 5: Waghor Deep Navy Full-Screen Liquid Splash (Silky Dissolve) */
+.wg-bio-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 26000;
+  background: linear-gradient(180deg, #06182c 0%, #0b2545 52%, #103766 100%);
+  opacity: 0;
+  transform: scale(1.02);
+  pointer-events: none;
+  transition:
+    opacity calc(0.62s / var(--wg-motion-speed)) cubic-bezier(0.22, 1, 0.36, 1),
+    transform calc(0.68s / var(--wg-motion-speed)) cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+  will-change: opacity, transform;
+}
+
+.wg-bio-transition.visible {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+.wg-bio-transition.exiting {
+  opacity: 0;
+  transform: scale(1.045);
+  pointer-events: none;
+}
+
+#wgBioTransCanvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.wg-bio-splash-fg {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(14px) scale(0.94);
+  transition:
+    opacity calc(0.48s / var(--wg-motion-speed)) cubic-bezier(0.22, 1, 0.36, 1),
+    transform calc(0.55s / var(--wg-motion-speed)) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wg-bio-splash-fg.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.wg-bio-splash-dolphin {
+  width: 152px;
+  height: 152px;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 36px rgba(2, 132, 199, 0.55));
+  animation: wgDolphinFloat 3s ease-in-out infinite;
+}
+
+@keyframes wgDolphinFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+.wg-bio-splash-th {
+  margin: 14px 0 0;
+  font-family: "Anuphan", var(--waghor-font-sans);
+  font-size: 24px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+  text-shadow: 0 4px 18px rgba(6, 24, 44, 0.55);
+}
+
+.wg-bio-splash-en {
+  margin: 4px 0 0;
+  font-family: "Anuphan", var(--waghor-font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: #bae6fd;
+  text-transform: uppercase;
+}
+
+.wg-bio-splash-badge {
+  margin-top: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  background: rgba(52, 245, 168, 0.16);
+  border: 1px solid rgba(52, 245, 168, 0.45);
+  color: #a7f3d0;
+  font-size: 12px;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+}
+
+.wg-bio-float-check {
+  position: fixed;
+  inset: 0;
+  z-index: 26500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.95);
+  transition: opacity calc(0.32s / var(--wg-motion-speed)) ease, transform calc(0.42s / var(--wg-motion-speed)) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wg-bio-float-check.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.wg-bio-float-check.fade-out {
+  opacity: 0;
+  transform: scale(0.5);
+}
+
+.wg-bio-check-ring {
+  width: 98px;
+  height: 98px;
+  border-radius: 9999px;
+  background: rgba(6, 18, 36, 0.76);
+  border: 3px solid #34f5a8;
+  box-shadow: 0 0 32px rgba(52, 245, 168, 0.78), inset 0 0 18px rgba(52, 245, 168, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }

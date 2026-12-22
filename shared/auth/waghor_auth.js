@@ -1293,6 +1293,718 @@
     return base + subpath;
   }
 
+
+  /* ==========================================================================
+   * 5-Stage Face ID Verification Motion Engine (Production Live WebAuthn)
+   * Silent mode, Sculpted 3D Human Head, 2.5s Solid Opaque Deep Navy Splash
+   * ========================================================================== */
+  var _waghorBioMotion = null;
+
+  function ensureWaghorBioMotion(doc) {
+    if (_waghorBioMotion) return _waghorBioMotion;
+    if (!doc || !doc.body) return null;
+
+    var existingScrim = doc.getElementById('wgBioScrim');
+    if (!existingScrim) {
+      var host = doc.createElement('div');
+      var splashUrl = resolveHubAssetUrl('icons/splash-dolphin-emblem.webp');
+      host.innerHTML = "<div id=\"wgBioScrim\" class=\"wg-bio-scrim\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Waghor Face ID Verification\">\n    <div id=\"wgBioCard\" class=\"wg-bio-card\">\n      <div class=\"wg-bio-stage\">\n        <div id=\"wgBioIntroIcon\" class=\"wg-bio-intro-icon\">\n          <svg width=\"64\" height=\"64\" viewBox=\"0 0 64 64\" fill=\"none\">\n            <path d=\"M18 8 H12 C9.8 8 8 9.8 8 12 V18\" stroke=\"#34f5a8\" stroke-width=\"3.6\" stroke-linecap=\"round\"/>\n            <path d=\"M46 8 H52 C54.2 8 56 9.8 56 12 V18\" stroke=\"#34f5a8\" stroke-width=\"3.6\" stroke-linecap=\"round\"/>\n            <path d=\"M18 56 H12 C9.8 56 8 54.2 8 52 V46\" stroke=\"#34f5a8\" stroke-width=\"3.6\" stroke-linecap=\"round\"/>\n            <path d=\"M46 56 H52 C54.2 56 56 54.2 56 52 V46\" stroke=\"#34f5a8\" stroke-width=\"3.6\" stroke-linecap=\"round\"/>\n            <path d=\"M23 23 V29\" stroke=\"#ffffff\" stroke-width=\"3.2\" stroke-linecap=\"round\"/>\n            <path d=\"M41 23 V29\" stroke=\"#ffffff\" stroke-width=\"3.2\" stroke-linecap=\"round\"/>\n            <path d=\"M32 23 V35 H29.5\" stroke=\"#ffffff\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n            <path d=\"M23.5 41.5 C26 45 30 46 32 46 C34 46 38 45 40.5 41.5\" stroke=\"#34f5a8\" stroke-width=\"3.4\" stroke-linecap=\"round\"/>\n          </svg>\n        </div>\n        <canvas id=\"wgBioCanvas\" width=\"352\" height=\"352\"></canvas>\n      </div>\n      <div id=\"wgBioText\" class=\"wg-bio-text collapsed\">\n        <p id=\"wgBioTitle\" class=\"wg-bio-title\">\u0e01\u0e33\u0e25\u0e31\u0e07\u0e2a\u0e41\u0e01\u0e19</p>\n        <div class=\"wg-bio-actions\">\n          <button id=\"wgBioRetry\" type=\"button\" class=\"wg-bio-retry\">\u0e25\u0e2d\u0e07\u0e43\u0e2b\u0e21\u0e48</button>\n          <button id=\"wgBioCancel\" type=\"button\" class=\"wg-bio-cancel\">\u0e22\u0e01\u0e40\u0e25\u0e34\u0e01</button>\n        </div>\n      </div>\n    </div>\n  </div>\n\n  <div id=\"wgBioTransStage\" class=\"wg-bio-transition\">\n    <canvas id=\"wgBioTransCanvas\"></canvas>\n    <div id=\"wgBioSplashFg\" class=\"wg-bio-splash-fg\">\n      <img class=\"wg-bio-splash-dolphin\" src=\"__SPLASH_DOLPHIN_URL__\" alt=\"Waghor Aquarium Dolphin Emblem\" />\n      <h2 class=\"wg-bio-splash-th\">\u0e1e\u0e34\u0e1e\u0e34\u0e18\u0e20\u0e31\u0e13\u0e11\u0e4c\u0e2a\u0e31\u0e15\u0e27\u0e4c\u0e19\u0e49\u0e33\u0e2b\u0e27\u0e49\u0e32\u0e01\u0e2d</h2>\n      <p class=\"wg-bio-splash-en\">WAGHOR AQUARIUM</p>\n      <div class=\"wg-bio-splash-badge\">\n        <svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"20 6 9 17 4 12\"/></svg>\n        <span>\u0e1b\u0e25\u0e14\u0e25\u0e47\u0e2d\u0e01\u0e2a\u0e33\u0e40\u0e23\u0e47\u0e08 \u00b7 \u0e19\u0e23\u0e32\u0e18\u0e34\u0e1b \u0e25\u0e35\u0e18\u0e35\u0e23\u0e30</span>\n      </div>\n    </div>\n  </div>\n\n  <div id=\"wgBioFloatCheck\" class=\"wg-bio-float-check\">\n    <div class=\"wg-bio-check-ring\">\n      <svg width=\"46\" height=\"46\" viewBox=\"0 0 52 52\" fill=\"none\">\n        <path d=\"M13 27.5 L22 36.5 L39 17.5\" stroke=\"#34f5a8\" stroke-width=\"4.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n      </svg>\n    </div>\n  </div>\n\n  <!-- 5-STAGE FACE ID MOTION ENGINE -->".replace('__SPLASH_DOLPHIN_URL__', splashUrl);
+      while (host.firstChild) {
+        doc.body.appendChild(host.firstChild);
+      }
+      var dolphinImg = doc.querySelector('#wgBioTransStage .wg-bio-splash-dolphin');
+      if (dolphinImg) {
+        dolphinImg.addEventListener('error', function () {
+          if (dolphinImg.dataset.fallbackApplied) return;
+          dolphinImg.dataset.fallbackApplied = '1';
+          dolphinImg.src = resolveBrandLogoUrl();
+        });
+      }
+    }
+
+    var motion = {
+      speed: 1,
+      shouldPass: true,
+      phase: 'idle',
+      phaseStart: 0,
+      timers: [],
+      bioRaf: null,
+      transRaf: null,
+      callbacks: null
+    };
+
+    var scrim = doc.getElementById('wgBioScrim');
+    var card = doc.getElementById('wgBioCard');
+    var introIcon = doc.getElementById('wgBioIntroIcon');
+    var bioCanvas = doc.getElementById('wgBioCanvas');
+    var bioCtx = bioCanvas ? bioCanvas.getContext('2d') : null;
+    var textBox = doc.getElementById('wgBioText');
+    var titleEl = doc.getElementById('wgBioTitle');
+    var cancelBtn = doc.getElementById('wgBioCancel');
+    var retryBtn = doc.getElementById('wgBioRetry');
+    var transStage = doc.getElementById('wgBioTransStage');
+    var transCanvas = doc.getElementById('wgBioTransCanvas');
+    var transCtx = transCanvas ? transCanvas.getContext('2d') : null;
+    var floatCheck = doc.getElementById('wgBioFloatCheck');
+    var splashFg = doc.getElementById('wgBioSplashFg');
+
+    if (!scrim || !card || !bioCanvas || !bioCtx || !transStage || !transCanvas || !transCtx) return null;
+
+    // Sculpted Low-Poly 3D Human Head Topology (Natural Loomis Proportions)
+      function buildMesh() {
+        var center = {
+          top:       [0.00, -0.96, 0.08],
+          hairline:  [0.00, -0.74, 0.34],
+          fore_mid:  [0.00, -0.48, 0.46],
+          glabella:  [0.00, -0.22, 0.48],
+          nasion:    [0.00, -0.09, 0.44],
+          nose_mid:  [0.00,  0.08, 0.56],
+          nose_tip:  [0.00,  0.22, 0.67],
+          subnasale: [0.00,  0.30, 0.50],
+          philtrum:  [0.00,  0.39, 0.52],
+          lip_top:   [0.00,  0.44, 0.55],
+          mouth_mid: [0.00,  0.48, 0.50],
+          lip_bot:   [0.00,  0.54, 0.54],
+          mentolab:  [0.00,  0.64, 0.46],
+          chin_tip:  [0.00,  0.80, 0.50],
+          chin_bot:  [0.00,  0.90, 0.34]
+        };
+
+        var half = {
+          top_1:      [0.30, -0.92, 0.04],
+          top_2:      [0.55, -0.78, -0.06],
+          hair_1:     [0.28, -0.71, 0.30],
+          hair_2:     [0.53, -0.58, 0.14],
+          temple_up:  [0.68, -0.43, -0.06],
+          fore_1:     [0.24, -0.46, 0.44],
+          fore_2:     [0.49, -0.40, 0.28],
+          temple_mid: [0.69, -0.17, 0.01],
+
+          brow_in:    [0.14, -0.22, 0.48],
+          brow_mid:   [0.32, -0.25, 0.44],
+          brow_out:   [0.50, -0.20, 0.30],
+
+          eye_in:     [0.15, -0.07, 0.40],
+          eye_top:    [0.31, -0.12, 0.42],
+          eye_out:    [0.47, -0.08, 0.31],
+          eye_bot:    [0.31, -0.02, 0.41],
+
+          under_in:   [0.18,  0.07, 0.44],
+          cheek_hi:   [0.44,  0.07, 0.38],
+          cheek_out:  [0.65,  0.06, 0.07],
+          cheek_mid:  [0.38,  0.25, 0.40],
+          cheek_low:  [0.57,  0.28, 0.13],
+
+          nose_side1: [0.09,  0.06, 0.48],
+          nose_wing:  [0.14,  0.22, 0.48],
+          nose_base:  [0.12,  0.30, 0.46],
+
+          lip_cupid:  [0.08,  0.42, 0.55],
+          mouth_cor:  [0.24,  0.48, 0.42],
+          lip_bot_1:  [0.10,  0.53, 0.52],
+
+          jaw_up:     [0.61,  0.32, -0.04],
+          jaw_angle:  [0.53,  0.54,  0.03],
+          jaw_mid:    [0.36,  0.72,  0.22],
+          chin_side:  [0.17,  0.83,  0.42],
+          chin_low:   [0.18,  0.88,  0.28],
+          mouth_jaw:  [0.38,  0.52,  0.28]
+        };
+
+        var verts = [];
+        var map = {};
+        function addVert(name, x, y, z) {
+          map[name] = verts.length;
+          verts.push({ x: x, y: y, z: z, valid: true });
+        }
+        Object.keys(center).forEach(function (k) {
+          var v = center[k];
+          addVert(k, v[0], v[1], v[2]);
+        });
+        Object.keys(half).forEach(function (k) {
+          var v = half[k];
+          addVert('R_' + k, v[0], v[1], v[2]);
+          addVert('L_' + k, -v[0], v[1], v[2]);
+        });
+
+        var halfEdges = [
+          ['top','hairline'], ['hairline','fore_mid'], ['fore_mid','glabella'],
+          ['glabella','nasion'], ['nasion','nose_mid'], ['nose_mid','nose_tip'],
+          ['nose_tip','subnasale'], ['subnasale','philtrum'], ['philtrum','lip_top'],
+          ['lip_top','mouth_mid'], ['mouth_mid','lip_bot'], ['lip_bot','mentolab'],
+          ['mentolab','chin_tip'], ['chin_tip','chin_bot'],
+
+          ['top','top_1'], ['top_1','top_2'], ['top_2','temple_up'],
+          ['hairline','hair_1'], ['hair_1','hair_2'], ['hair_2','temple_up'],
+          ['fore_mid','fore_1'], ['fore_1','fore_2'], ['fore_2','temple_mid'],
+          ['top_1','hair_1'], ['top_2','hair_2'],
+          ['hair_1','fore_1'], ['hair_2','fore_2'], ['temple_up','temple_mid'],
+
+          ['glabella','brow_in'], ['brow_in','brow_mid'], ['brow_mid','brow_out'], ['brow_out','temple_mid'],
+          ['fore_1','brow_in'], ['fore_1','brow_mid'], ['fore_2','brow_mid'], ['fore_2','brow_out'],
+
+          ['eye_in','eye_top'], ['eye_top','eye_out'], ['eye_out','eye_bot'], ['eye_bot','eye_in'],
+          ['brow_in','eye_in'], ['brow_mid','eye_top'], ['brow_out','eye_out'],
+          ['nasion','eye_in'], ['glabella','eye_in'],
+          ['eye_out','cheek_hi'], ['eye_out','temple_mid'],
+
+          ['nasion','nose_side1'], ['nose_mid','nose_side1'], ['nose_tip','nose_side1'],
+          ['nose_side1','nose_wing'], ['nose_tip','nose_wing'], ['nose_wing','nose_base'],
+          ['subnasale','nose_base'], ['eye_in','nose_side1'],
+
+          ['eye_in','under_in'], ['eye_bot','under_in'], ['eye_bot','cheek_hi'],
+          ['under_in','cheek_hi'], ['cheek_hi','cheek_out'], ['temple_mid','cheek_out'],
+          ['nose_side1','under_in'], ['nose_wing','cheek_mid'], ['under_in','cheek_mid'],
+          ['cheek_hi','cheek_mid'], ['cheek_hi','cheek_low'], ['cheek_out','cheek_low'],
+          ['cheek_out','jaw_up'], ['cheek_low','jaw_up'], ['cheek_mid','cheek_low'],
+
+          ['nose_base','lip_cupid'], ['philtrum','lip_cupid'], ['lip_top','lip_cupid'],
+          ['lip_cupid','mouth_cor'], ['mouth_mid','mouth_cor'], ['lip_bot','lip_bot_1'],
+          ['lip_bot_1','mouth_cor'], ['nose_wing','mouth_cor'], ['cheek_mid','mouth_cor'],
+
+          ['jaw_up','jaw_angle'], ['cheek_low','jaw_angle'], ['cheek_mid','mouth_jaw'],
+          ['cheek_low','mouth_jaw'], ['jaw_angle','mouth_jaw'], ['mouth_cor','mouth_jaw'],
+          ['jaw_angle','jaw_mid'], ['mouth_jaw','jaw_mid'], ['mouth_cor','jaw_mid'],
+          ['lip_bot_1','mentolab'], ['lip_bot_1','chin_side'], ['mentolab','chin_side'],
+          ['chin_tip','chin_side'], ['chin_bot','chin_low'], ['chin_side','chin_low'],
+          ['jaw_mid','chin_side'], ['jaw_mid','chin_low'], ['mouth_cor','chin_side']
+        ];
+
+        var edges = [];
+        var seen = {};
+        function pushEdge(aName, bName) {
+          var ia = map[aName], ib = map[bName];
+          var key = ia < ib ? (ia + '_' + ib) : (ib + '_' + ia);
+          if (!seen[key]) {
+            seen[key] = true;
+            edges.push([ia, ib]);
+          }
+        }
+        halfEdges.forEach(function (pair) {
+          var a = pair[0], b = pair[1];
+          pushEdge(center[a] ? a : 'R_' + a, center[b] ? b : 'R_' + b);
+          pushEdge(center[a] ? a : 'L_' + a, center[b] ? b : 'L_' + b);
+        });
+
+        // Accent feature edges (eyes, brows, nose ridge, mouth) for subtle crisp highlight
+        var accentPairs = [
+          ['brow_in','brow_mid'], ['brow_mid','brow_out'],
+          ['eye_in','eye_top'], ['eye_top','eye_out'], ['eye_out','eye_bot'], ['eye_bot','eye_in'],
+          ['nasion','nose_mid'], ['nose_mid','nose_tip'], ['nose_tip','nose_wing'],
+          ['lip_top','lip_cupid'], ['lip_cupid','mouth_cor'], ['mouth_mid','mouth_cor'],
+          ['lip_bot','lip_bot_1'], ['lip_bot_1','mouth_cor']
+        ];
+        var accentSet = {};
+        accentPairs.forEach(function (pair) {
+          ['R_', 'L_'].forEach(function (side) {
+            var ia = map[center[pair[0]] ? pair[0] : side + pair[0]];
+            var ib = map[center[pair[1]] ? pair[1] : side + pair[1]];
+            accentSet[ia < ib ? (ia + '_' + ib) : (ib + '_' + ia)] = true;
+          });
+        });
+
+        return { verts: verts, edges: edges, accentSet: accentSet };
+      }
+      var mesh = buildMesh();
+
+      function drawBrackets(ctx, w, h, color) {
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 6.5;
+        ctx.lineCap = 'round';
+        ctx.shadowColor = color;
+        ctx.shadowBlur = 16;
+        var p = 34, l = 38, r = 20;
+        ctx.beginPath(); ctx.moveTo(p, p + l); ctx.lineTo(p, p + r); ctx.quadraticCurveTo(p, p, p + r, p); ctx.lineTo(p + l, p); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(w - p - l, p); ctx.lineTo(w - p - r, p); ctx.quadraticCurveTo(w - p, p, w - p, p + r); ctx.lineTo(w - p, p + l); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(p, h - p - l); ctx.lineTo(p, h - p - r); ctx.quadraticCurveTo(p, h - p, p + r, h - p); ctx.lineTo(p + l, h - p); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(w - p - l, h - p); ctx.lineTo(w - p - r, h - p); ctx.quadraticCurveTo(w - p, h - p, w - p, h - p - r); ctx.lineTo(w - p, h - p - l); ctx.stroke();
+        ctx.restore();
+      }
+
+      function renderBio(now) {
+        var w = bioCanvas.width, h = bioCanvas.height, cx = w / 2, cy = h / 2;
+        bioCtx.clearRect(0, 0, w, h);
+        var elapsed = ((now - motion.phaseStart) / 1000) * motion.speed;
+
+        if (motion.phase === 'scanning' || motion.phase === 'failed') {
+          var isFail = motion.phase === 'failed';
+          drawBrackets(bioCtx, w, h, isFail ? '#fb7185' : '#34f5a8');
+          var yaw = isFail ? 0 : Math.sin(elapsed * 2.1) * 0.34;
+          var pitch = isFail ? 0 : Math.cos(elapsed * 1.5) * 0.12;
+          var cosY = Math.cos(yaw), sinY = Math.sin(yaw);
+          var cosX = Math.cos(pitch), sinX = Math.sin(pitch);
+
+          var proj = mesh.verts.map(function (v) {
+            if (!v.valid) return null;
+            var x1 = v.x * cosY + v.z * sinY;
+            var z1 = -v.x * sinY + v.z * cosY;
+            var y2 = v.y * cosX - z1 * sinX;
+            var z2 = v.y * sinX + z1 * cosX;
+            var p = 3.1 / (3.1 - z2);
+            return { sx: cx + x1 * 102 * p, sy: cy + y2 * 106 * p, z: z2 };
+          });
+
+          var scanY = cy - 122 + Math.min(1, elapsed / 1.5) * 244;
+          bioCtx.save();
+
+          // Subtle volumetric emerald aura behind the scanned head
+          if (!isFail) {
+            var faceGlow = bioCtx.createRadialGradient(cx, cy - 4, 14, cx, cy, 122);
+            faceGlow.addColorStop(0, 'rgba(52, 245, 168, 0.16)');
+            faceGlow.addColorStop(0.58, 'rgba(56, 189, 248, 0.06)');
+            faceGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+            bioCtx.fillStyle = faceGlow;
+            bioCtx.beginPath();
+            bioCtx.arc(cx, cy, 122, 0, Math.PI * 2);
+            bioCtx.fill();
+          }
+
+          // Sculpted low-poly wireframe edges with depth & accent hierarchy
+          bioCtx.lineCap = 'round';
+          for (var i = 0; i < mesh.edges.length; i++) {
+            var ia = mesh.edges[i][0], ib = mesh.edges[i][1];
+            var pa = proj[ia], pb = proj[ib];
+            if (!pa || !pb) continue;
+            var key = ia < ib ? (ia + '_' + ib) : (ib + '_' + ia);
+            var isAccent = Boolean(mesh.accentSet[key]);
+            var midY = (pa.sy + pb.sy) * 0.5;
+            var depth = Math.max(0.20, Math.min(1, (pa.z + pb.z) * 0.55 + 0.52));
+
+            bioCtx.lineWidth = isAccent ? 1.85 : 1.15;
+            if (isFail) {
+              bioCtx.strokeStyle = 'rgba(251, 113, 133, ' + (depth * (isAccent ? 0.92 : 0.62)) + ')';
+              bioCtx.shadowBlur = 0;
+            } else if (midY <= scanY) {
+              var near = Math.max(0, 1 - Math.abs(midY - scanY) / 36);
+              var baseA = isAccent ? 0.94 : 0.66;
+              bioCtx.strokeStyle = 'rgba(52, 245, 168, ' + Math.min(1, depth * baseA + near * 0.35) + ')';
+              bioCtx.shadowColor = '#34f5a8';
+              bioCtx.shadowBlur = (near > 0.22 || isAccent) ? 9 : 2;
+            } else {
+              var preA = isAccent ? 0.58 : 0.32;
+              bioCtx.strokeStyle = 'rgba(224, 242, 254, ' + (depth * preA) + ')';
+              bioCtx.shadowBlur = 0;
+            }
+            bioCtx.beginPath(); bioCtx.moveTo(pa.sx, pa.sy); bioCtx.lineTo(pb.sx, pb.sy); bioCtx.stroke();
+          }
+
+          // Delicate biometric vertex nodes
+          bioCtx.shadowBlur = 0;
+          for (var k = 0; k < proj.length; k++) {
+            var pk = proj[k];
+            if (!pk) continue;
+            var kd = Math.max(0.25, Math.min(1, pk.z * 0.65 + 0.52));
+            if (isFail) {
+              bioCtx.fillStyle = 'rgba(251, 113, 133, ' + (kd * 0.8) + ')';
+              bioCtx.beginPath(); bioCtx.arc(pk.sx, pk.sy, 1.4, 0, Math.PI * 2); bioCtx.fill();
+            } else if (pk.sy <= scanY) {
+              var kn = Math.max(0, 1 - Math.abs(pk.sy - scanY) / 30);
+              bioCtx.fillStyle = kn > 0.35 ? '#ecfdf5' : 'rgba(167, 243, 208, ' + (kd * 0.85) + ')';
+              bioCtx.beginPath(); bioCtx.arc(pk.sx, pk.sy, kn > 0.35 ? 2.1 : 1.25, 0, Math.PI * 2); bioCtx.fill();
+            } else {
+              bioCtx.fillStyle = 'rgba(224, 242, 254, ' + (kd * 0.38) + ')';
+              bioCtx.beginPath(); bioCtx.arc(pk.sx, pk.sy, 1.05, 0, Math.PI * 2); bioCtx.fill();
+            }
+          }
+
+          // Horizontal laser scan bar + soft trailing light curtain
+          if (!isFail) {
+            var trail = bioCtx.createLinearGradient(0, scanY - 38, 0, scanY);
+            trail.addColorStop(0, 'rgba(52, 245, 168, 0)');
+            trail.addColorStop(1, 'rgba(52, 245, 168, 0.24)');
+            bioCtx.fillStyle = trail;
+            bioCtx.shadowBlur = 0;
+            bioCtx.fillRect(cx - 98, scanY - 38, 196, 38);
+
+            var beam = bioCtx.createLinearGradient(cx - 108, scanY, cx + 108, scanY);
+            beam.addColorStop(0, 'rgba(52,245,168,0)');
+            beam.addColorStop(0.18, 'rgba(52,245,168,0.9)');
+            beam.addColorStop(0.5, '#ecfdf5');
+            beam.addColorStop(0.82, 'rgba(52,245,168,0.9)');
+            beam.addColorStop(1, 'rgba(52,245,168,0)');
+            bioCtx.strokeStyle = beam;
+            bioCtx.lineWidth = 3.2;
+            bioCtx.shadowColor = '#34f5a8';
+            bioCtx.shadowBlur = 18;
+            bioCtx.beginPath(); bioCtx.moveTo(cx - 106, scanY); bioCtx.lineTo(cx + 106, scanY); bioCtx.stroke();
+          }
+          bioCtx.restore();
+        } else if (motion.phase === 'processing') {
+          var enterT = Math.min(1, elapsed / 0.28);
+          var enterEase = 1 - Math.pow(1 - enterT, 3);
+          var radius = 104 * (0.86 + 0.14 * enterEase);
+          bioCtx.save();
+          bioCtx.globalAlpha = enterEase;
+          bioCtx.beginPath(); bioCtx.arc(cx, cy, radius, 0, Math.PI * 2);
+          bioCtx.fillStyle = '#040a14'; bioCtx.fill(); bioCtx.clip();
+
+          var aura = bioCtx.createRadialGradient(cx, cy, 18, cx, cy, radius);
+          aura.addColorStop(0, 'rgba(16,185,129,0.06)');
+          aura.addColorStop(0.75, 'rgba(52,245,168,0.16)');
+          aura.addColorStop(1, 'rgba(56,189,248,0.38)');
+          bioCtx.fillStyle = aura;
+          bioCtx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
+
+          bioCtx.globalCompositeOperation = 'lighter';
+          var ribbons = [
+            { amp: 32, freq: 0.022, spd: 4.5, ph: 0, w: 34, c: 'rgba(52,245,168,0.36)', y: -4 },
+            { amp: 26, freq: 0.028, spd: -3.7, ph: 1.7, w: 22, c: 'rgba(56,189,248,0.42)', y: 6 },
+            { amp: 38, freq: 0.018, spd: 5.2, ph: 3.1, w: 14, c: 'rgba(209,250,229,0.66)', y: -2 }
+          ];
+          ribbons.forEach(function (rb) {
+            bioCtx.beginPath();
+            for (var x = cx - radius - 10; x <= cx + radius + 10; x += 4) {
+              var dx = (x - cx) / radius;
+              var env = Math.cos(dx * Math.PI * 0.48);
+              var y = cy + rb.y + Math.sin(x * rb.freq + elapsed * rb.spd + rb.ph) * rb.amp * env;
+              if (x === cx - radius - 10) bioCtx.moveTo(x, y); else bioCtx.lineTo(x, y);
+            }
+            bioCtx.strokeStyle = rb.c;
+            bioCtx.lineWidth = rb.w;
+            bioCtx.lineCap = 'round';
+            bioCtx.filter = 'blur(4px)';
+            bioCtx.stroke();
+          });
+          bioCtx.filter = 'none';
+          bioCtx.restore();
+
+          bioCtx.save();
+          bioCtx.beginPath(); bioCtx.arc(cx, cy, radius, 0, Math.PI * 2);
+          bioCtx.strokeStyle = '#34f5a8'; bioCtx.lineWidth = 6;
+          bioCtx.shadowColor = '#34f5a8'; bioCtx.shadowBlur = 28; bioCtx.stroke();
+          bioCtx.beginPath(); bioCtx.arc(cx, cy, radius, 0, Math.PI * 2);
+          bioCtx.strokeStyle = '#d1fae5'; bioCtx.lineWidth = 2.2; bioCtx.shadowBlur = 0; bioCtx.stroke();
+          bioCtx.restore();
+        } else if (motion.phase === 'unlocked' || motion.phase === 'shrunk') {
+          var rad = 104, p = Math.min(1, elapsed / 0.36);
+          bioCtx.save();
+          bioCtx.beginPath(); bioCtx.arc(cx, cy, rad, 0, Math.PI * 2);
+          bioCtx.fillStyle = '#050b16'; bioCtx.fill();
+          bioCtx.strokeStyle = '#34f5a8'; bioCtx.lineWidth = 6.5;
+          bioCtx.shadowColor = '#34f5a8'; bioCtx.shadowBlur = 30; bioCtx.stroke();
+
+          var p0 = { x: cx - 42, y: cy + 4 }, p1 = { x: cx - 12, y: cy + 34 }, p2 = { x: cx + 44, y: cy - 30 };
+          bioCtx.beginPath();
+          bioCtx.strokeStyle = '#34f5a8'; bioCtx.lineWidth = 11;
+          bioCtx.lineCap = 'round'; bioCtx.lineJoin = 'round';
+          bioCtx.shadowColor = '#34f5a8'; bioCtx.shadowBlur = 18;
+          if (p <= 0.42) {
+            var t1 = p / 0.42;
+            bioCtx.moveTo(p0.x, p0.y); bioCtx.lineTo(p0.x + (p1.x - p0.x) * t1, p0.y + (p1.y - p0.y) * t1);
+          } else {
+            var t2 = (p - 0.42) / 0.58;
+            bioCtx.moveTo(p0.x, p0.y); bioCtx.lineTo(p1.x, p1.y);
+            bioCtx.lineTo(p1.x + (p2.x - p1.x) * t2, p1.y + (p2.y - p1.y) * t2);
+          }
+          bioCtx.stroke();
+          bioCtx.restore();
+        }
+
+        if (motion.phase !== 'idle' && motion.phase !== 'liquid-fill' && motion.phase !== 'liquid-reveal') {
+          motion.bioRaf = requestAnimationFrame(renderBio);
+        }
+      }
+
+      function resizeTrans() {
+        var dpr = Math.min(2, window.devicePixelRatio || 1);
+        transCanvas.width = Math.max(1, Math.floor(window.innerWidth * dpr));
+        transCanvas.height = Math.max(1, Math.floor(window.innerHeight * dpr));
+      }
+
+      var bubbles = [];
+      function seedBubbles(w, h) {
+        bubbles = [];
+        for (var i = 0; i < 28; i++) {
+          bubbles.push({
+            x: Math.random() * w,
+            y: h * (0.35 + Math.random() * 0.75),
+            r: 2.5 + Math.random() * 6.5,
+            spd: 55 + Math.random() * 110,
+            drift: (Math.random() - 0.5) * 24,
+            alpha: 0.16 + Math.random() * 0.34,
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+      }
+
+      function renderTrans(now) {
+        var w = transCanvas.width, h = transCanvas.height;
+        var elapsed = ((now - motion.phaseStart) / 1000) * motion.speed;
+        transCtx.clearRect(0, 0, w, h);
+
+        if (motion.phase === 'liquid-fill') {
+          var dur = 2.5;
+          var t = Math.min(1, elapsed / dur);
+          // Smooth 2.5-second rise from 106% -> -14%
+          var ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+          var baseLevel = h * (1.06 - ease * 1.22);
+          var waveAmp = Math.sin(t * Math.PI) * 24 + 10;
+
+          // Back Solid Opaque Ocean Wave Layer (#0284C7 -> #0369A1)
+          var backGrad = transCtx.createLinearGradient(0, Math.max(0, baseLevel - 36), 0, h);
+          backGrad.addColorStop(0, '#0284c7');
+          backGrad.addColorStop(0.45, '#0369a1');
+          backGrad.addColorStop(1, '#075985');
+
+          transCtx.beginPath();
+          transCtx.moveTo(0, h);
+          for (var x1 = 0; x1 <= w; x1 += 14) {
+            var nx1 = x1 / w;
+            var y1 =
+              baseLevel - 18 +
+              Math.sin(nx1 * Math.PI * 2.4 - elapsed * 3.2 + 1.1) * waveAmp * 0.85 +
+              Math.sin(nx1 * Math.PI * 4.8 + elapsed * 2.4) * (waveAmp * 0.30);
+            transCtx.lineTo(x1, y1);
+          }
+          transCtx.lineTo(w, h);
+          transCtx.closePath();
+          transCtx.fillStyle = backGrad;
+          transCtx.fill();
+
+          // Front Solid Opaque Deep Waghor Wave Layer (#0369A1 -> #075985 -> #06182C)
+          var frontGrad = transCtx.createLinearGradient(0, Math.max(0, baseLevel - 16), 0, h);
+          frontGrad.addColorStop(0, '#0369a1');
+          frontGrad.addColorStop(0.38, '#075985');
+          frontGrad.addColorStop(1, '#06182c');
+
+          transCtx.beginPath();
+          transCtx.moveTo(0, h);
+          for (var x2 = 0; x2 <= w; x2 += 12) {
+            var nx2 = x2 / w;
+            var y2 =
+              baseLevel +
+              Math.sin(nx2 * Math.PI * 2.1 + elapsed * 4.8) * waveAmp +
+              Math.sin(nx2 * Math.PI * 4.3 - elapsed * 3.6) * (waveAmp * 0.35);
+            transCtx.lineTo(x2, y2);
+          }
+          transCtx.lineTo(w, h);
+          transCtx.closePath();
+          transCtx.fillStyle = frontGrad;
+          transCtx.fill();
+
+          // Bioluminescent crest highlight along front wave
+          transCtx.save();
+          transCtx.beginPath();
+          for (var x3 = 0; x3 <= w; x3 += 12) {
+            var nx3 = x3 / w;
+            var y3 =
+              baseLevel +
+              Math.sin(nx3 * Math.PI * 2.1 + elapsed * 4.8) * waveAmp +
+              Math.sin(nx3 * Math.PI * 4.3 - elapsed * 3.6) * (waveAmp * 0.35);
+            if (x3 === 0) transCtx.moveTo(x3, y3); else transCtx.lineTo(x3, y3);
+          }
+          transCtx.strokeStyle = 'rgba(125, 211, 252, 0.75)';
+          transCtx.lineWidth = 3;
+          transCtx.shadowColor = '#38bdf8';
+          transCtx.shadowBlur = 14;
+          transCtx.stroke();
+          transCtx.restore();
+
+          // Gentle rising bubbles strictly inside the filled water region
+          transCtx.save();
+          for (var b = 0; b < bubbles.length; b++) {
+            var bb = bubbles[b];
+            var by = bb.y - elapsed * bb.spd * 1.35;
+            if (by < baseLevel + 18) continue;
+            var bx = bb.x + Math.sin(elapsed * 3.2 + bb.phase) * bb.drift;
+            transCtx.beginPath();
+            transCtx.arc(bx, by, bb.r, 0, Math.PI * 2);
+            transCtx.fillStyle = 'rgba(186, 230, 253, ' + bb.alpha + ')';
+            transCtx.fill();
+          }
+          transCtx.restore();
+        } else if (motion.phase === 'liquid-reveal') {
+          var rt = Math.min(1, elapsed / 0.52);
+          var alpha = 1 - (rt * rt);
+          var fillGrad = transCtx.createLinearGradient(0, 0, 0, h);
+          fillGrad.addColorStop(0, 'rgba(6, 24, 44, ' + alpha + ')');
+          fillGrad.addColorStop(0.5, 'rgba(11, 37, 69, ' + alpha + ')');
+          fillGrad.addColorStop(1, 'rgba(6, 24, 44, ' + alpha + ')');
+          transCtx.fillStyle = fillGrad;
+          transCtx.fillRect(0, 0, w, h);
+        }
+
+        if (motion.phase === 'liquid-fill' || motion.phase === 'liquid-reveal') {
+          motion.transRaf = requestAnimationFrame(renderTrans);
+        }
+      }
+
+      function clearAll() {
+        motion.timers.forEach(function (id) { clearTimeout(id); });
+        motion.timers = [];
+        if (motion.bioRaf) cancelAnimationFrame(motion.bioRaf);
+        if (motion.transRaf) cancelAnimationFrame(motion.transRaf);
+        motion.bioRaf = null; motion.transRaf = null;
+      }
+
+      function sched(fn, ms) {
+        motion.timers.push(setTimeout(fn, ms / motion.speed));
+      }
+
+      function resetUI() {
+        clearAll();
+        motion.phase = 'idle';
+        scrim.classList.remove('visible', 'fading');
+        card.className = 'wg-bio-card';
+        introIcon.classList.remove('show');
+        bioCanvas.classList.remove('show');
+        textBox.classList.add('collapsed');
+        retryBtn.classList.remove('show');
+        cancelBtn.style.display = 'inline-block';
+        transStage.classList.remove('visible', 'exiting');
+        
+        floatCheck.classList.remove('visible', 'fade-out');
+        splashFg.classList.remove('visible');
+      }
+
+      
+
+    function beginLiveScan(callbacks) {
+      resetUI();
+      resizeTrans();
+      motion.callbacks = callbacks || {};
+      motion.shouldPass = true;
+      motion.phase = 'intro';
+      motion.phaseStart = performance.now();
+
+      scrim.classList.add('visible');
+      card.classList.add('state-intro');
+      introIcon.classList.add('show');
+
+      // Stage 2: Expand -> Sculpted 3D Wireframe Human Head ("กำลังสแกน")
+      sched(function () {
+        if (motion.phase !== 'intro') return;
+        motion.phase = 'scanning';
+        motion.phaseStart = performance.now();
+        introIcon.classList.remove('show');
+        card.classList.remove('state-intro');
+        card.classList.add('state-expanded');
+        bioCanvas.classList.add('show');
+        titleEl.textContent = 'กำลังสแกน';
+        textBox.classList.remove('collapsed');
+        motion.bioRaf = requestAnimationFrame(renderBio);
+      }, 380);
+    }
+
+    function finishLiveSuccess(onComplete) {
+      clearTimers();
+      motion.shouldPass = true;
+      var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reducedMotion) {
+        resetUI();
+        if (typeof onComplete === 'function') onComplete();
+        return;
+      }
+
+      scrim.classList.add('visible');
+      introIcon.classList.remove('show');
+      card.classList.remove('state-intro', 'shake');
+      card.classList.add('state-expanded');
+      bioCanvas.classList.add('show');
+      textBox.classList.remove('collapsed');
+
+      // Stage 3: Processing Glowing Wave Ring
+      motion.phase = 'processing';
+      motion.phaseStart = performance.now();
+      titleEl.textContent = 'กำลังตรวจสอบสิทธิ์';
+      cancelBtn.style.display = 'none';
+      if (!motion.bioRaf) motion.bioRaf = requestAnimationFrame(renderBio);
+
+      // Stage 4a: Unlocked + Mint Checkmark
+      sched(function () {
+        motion.phase = 'unlocked';
+        motion.phaseStart = performance.now();
+        titleEl.textContent = 'ปลดล็อกสำเร็จ';
+      }, 850);
+
+      // Stage 4b: Card Shrink + Scrim Fade
+      sched(function () {
+        motion.phase = 'shrunk';
+        textBox.classList.add('collapsed');
+        card.classList.remove('state-expanded');
+        card.classList.add('state-shrunk');
+        scrim.classList.add('fading');
+      }, 1580);
+
+      // Stage 5a: 2.5s Solid Opaque Waghor Deep Navy Full-Screen Liquid Splash
+      sched(function () {
+        motion.phase = 'liquid-fill';
+        motion.phaseStart = performance.now();
+        seedBubbles(transCanvas.width, transCanvas.height);
+        card.classList.remove('state-shrunk');
+        card.classList.add('state-vanish');
+        transStage.classList.remove('exiting');
+        transStage.classList.add('visible');
+        sched(function () { if (splashFg) splashFg.classList.add('visible'); }, 110);
+        motion.transRaf = requestAnimationFrame(renderTrans);
+      }, 2000);
+
+      // Stage 5b: Silently unmount Login Modal behind 100%-filled Splash (2500ms fill), then dissolve
+      sched(function () {
+        scrim.classList.remove('visible', 'fading');
+        if (typeof onComplete === 'function') onComplete();
+        requestAnimationFrame(function () {
+          if (splashFg) splashFg.classList.remove('visible');
+          transStage.classList.remove('visible');
+          transStage.classList.add('exiting');
+        });
+      }, 4500);
+
+      // Clean finish
+      sched(function () {
+        transStage.classList.remove('exiting');
+        motion.phase = 'idle';
+        if (motion.bioRaf) { cancelAnimationFrame(motion.bioRaf); motion.bioRaf = null; }
+        if (motion.transRaf) { cancelAnimationFrame(motion.transRaf); motion.transRaf = null; }
+      }, 5250);
+    }
+
+    function finishLiveFailure(errMsg, isSilent) {
+      if (isSilent) {
+        resetUI();
+        return;
+      }
+      clearTimers();
+      motion.shouldPass = false;
+      motion.phase = 'failed';
+      motion.phaseStart = performance.now();
+      scrim.classList.add('visible');
+      introIcon.classList.remove('show');
+      card.classList.remove('state-intro');
+      card.classList.add('state-expanded', 'shake');
+      bioCanvas.classList.add('show');
+      textBox.classList.remove('collapsed');
+      titleEl.textContent = 'สแกนไม่ผ่าน';
+      retryBtn.classList.add('show');
+      cancelBtn.style.display = '';
+      if (!motion.bioRaf) motion.bioRaf = requestAnimationFrame(renderBio);
+    }
+
+    cancelBtn.addEventListener('click', function () {
+      var cbs = motion.callbacks;
+      resetUI();
+      if (cbs && typeof cbs.onCancel === 'function') cbs.onCancel();
+    });
+
+    retryBtn.addEventListener('click', function () {
+      var cbs = motion.callbacks;
+      resetUI();
+      if (cbs && typeof cbs.onRetry === 'function') cbs.onRetry();
+    });
+
+    window.addEventListener('resize', resizeTrans);
+
+    _waghorBioMotion = {
+      beginLiveScan: beginLiveScan,
+      finishLiveSuccess: finishLiveSuccess,
+      finishLiveFailure: finishLiveFailure,
+      abortSilent: resetUI
+    };
+    return _waghorBioMotion;
+  }
+
+
   function createWaghorEcosystemOrbit(doc) {
     var wrap = doc.createElement('div');
     wrap.className = 'waghor-auth-orbit';
@@ -1557,13 +2269,13 @@
       if (mobile) {
         var cardH = (card && card.clientHeight) ? card.clientHeight : 600;
         var brandH = (brandPane && brandPane.offsetHeight) ? brandPane.offsetHeight : 210;
-        var baseSplitY = Math.max(150, Math.min(340, (brandH / cardH) * 600 - 12));
+        var baseSplitY = Math.max(115, Math.min(320, (brandH / cardH) * 600 - 22));
         var pulse = morphActive ? Math.sin(morphProgress * Math.PI) : 0;
         var currentSplitY = baseSplitY + pulse * 190;
-        var mAmp = reducedMotion ? 8 : (11 + pulse * 26);
+        var mAmp = reducedMotion ? 6 : (8.5 + pulse * 24);
 
         liquidParts.mainPath.setAttribute('d', buildMobilePath(currentSplitY, tSec, mAmp, 0));
-        liquidParts.echoPath.setAttribute('d', buildMobilePath(currentSplitY + 14 + pulse * 22, tSec + 0.45, mAmp * 1.12, 1.3));
+        liquidParts.echoPath.setAttribute('d', buildMobilePath(currentSplitY + 11 + pulse * 20, tSec + 0.45, mAmp * 1.08, 1.3));
       } else {
         var leftEdge, rightEdge, amp, echoLeft, echoRight;
         if (!morphActive) {
@@ -1864,17 +2576,42 @@
       clearError();
       var loginEpoch = state.authEpoch;
       var loginResetGen = state.resetGeneration;
+      var bioMotion = ensureWaghorBioMotion(doc);
+      if (bioMotion) {
+        bioMotion.beginLiveScan({
+          onRetry: function () { triggerBiometricLogin(false); },
+          onCancel: function () {
+            state.isSubmitting = false;
+            bioLoginBtn.disabled = false;
+            bioLoginBtn.textContent = bioLabel;
+            if (switchToPinBtn) switchToPinBtn.disabled = false;
+          }
+        });
+      }
 
       WaghorAuth.loginWithBiometric().then(function (session) {
         state.isSubmitting = false;
-        if (loginEpoch !== state.authEpoch || loginResetGen !== state.resetGeneration) return;
-        completeAuthenticatedSession(session);
+        if (loginEpoch !== state.authEpoch || loginResetGen !== state.resetGeneration) {
+          if (bioMotion) bioMotion.abortSilent();
+          return;
+        }
+        if (bioMotion) {
+          bioMotion.finishLiveSuccess(function () {
+            if (loginEpoch !== state.authEpoch || loginResetGen !== state.resetGeneration) return;
+            completeAuthenticatedSession(session);
+          });
+        } else {
+          completeAuthenticatedSession(session);
+        }
       }).catch(function (err) {
         state.isSubmitting = false;
         bioLoginBtn.disabled = false;
         bioLoginBtn.textContent = bioLabel;
         if (switchToPinBtn) switchToPinBtn.disabled = false;
-        if (loginEpoch !== state.authEpoch || loginResetGen !== state.resetGeneration) return;
+        if (loginEpoch !== state.authEpoch || loginResetGen !== state.resetGeneration) {
+          if (bioMotion) bioMotion.abortSilent();
+          return;
+        }
 
         var errName = err && err.name ? String(err.name) : '';
         var isSilentAutoCancel = isAuto && (
@@ -1883,13 +2620,16 @@
           errName === 'SecurityError'
         );
         if (isSilentAutoCancel) {
+          if (bioMotion) bioMotion.abortSilent();
           if (bioSubEl) {
             bioSubEl.textContent = 'แตะปุ่มด้านล่างเพื่อสแกน Face ID / สแกนนิ้ว';
           }
           return;
         }
 
-        showError((err && err.message) ? err.message : 'สแกนไม่ผ่าน กรุณาลองใหม่หรือใช้รหัส PIN');
+        var failMsg = (err && err.message) ? err.message : 'สแกนไม่ผ่าน กรุณาลองใหม่หรือใช้รหัส PIN';
+        if (bioMotion) bioMotion.finishLiveFailure(failMsg, false);
+        showError(failMsg);
 
         // If passkey was revoked/cleared by server, switch to PIN form automatically
         if (!readStoredPasskey() && bioWrap && form) {
