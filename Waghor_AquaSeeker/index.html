@@ -100,8 +100,10 @@
     :focus-visible,
     #btnQuickScan:focus-visible,
     #btnShutterScan:focus-visible,
-    #btnToggleCamera:focus-visible,
     #btnPhotoFallback:focus-visible,
+    #btnRetryCamera:focus-visible,
+    #btnPromptPhoto:focus-visible,
+    #viewfinderCard:focus-visible,
     #btnRetryModelScanner:focus-visible,
     .mission-card button:focus-visible,
     #missionList button:focus-visible,
@@ -902,6 +904,276 @@
     }
     .vf-status-pill.amber::before {
       color: var(--c-amber);
+    }
+
+    /* Camera-First Scanner Layout (Impeccable Operate Mode + Micro-Interactions) */
+    #panel-scanner {
+      gap: 10px;
+    }
+
+    .scanner-hud-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      background: var(--c-surface-metric);
+      border: var(--b-line);
+      border-radius: var(--r-card);
+      font-family: var(--f-mono);
+      font-size: 11px;
+      color: var(--c-green);
+      font-variant-numeric: tabular-nums;
+      min-width: 0;
+    }
+
+    .scanner-hud-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .scanner-hud-left > span:last-child {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--c-amber);
+      flex: 0 0 auto;
+      box-shadow: 0 0 8px rgba(255, 176, 0, 0.7);
+    }
+
+    .live-dot.active {
+      background: var(--c-acc);
+      box-shadow: 0 0 10px rgba(0, 255, 65, 0.85);
+      animation: livePulse 1.6s ease-in-out infinite;
+    }
+
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+
+    .scanner-hud-progress {
+      color: var(--c-acc);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+
+    #panel-scanner .ai-pipeline-strip {
+      display: none;
+      padding: 6px 10px;
+      font-size: 10.5px;
+      white-space: normal;
+      line-height: 1.35;
+    }
+
+    #panel-scanner .ai-pipeline-strip.visible {
+      display: flex;
+    }
+
+    #panel-scanner .viewfinder-card {
+      aspect-ratio: auto;
+      height: clamp(330px, 55dvh, 490px);
+      cursor: pointer;
+      touch-action: pan-x pan-y;
+    }
+
+    @media (min-width: 768px) {
+      #panel-scanner .viewfinder-card {
+        height: clamp(380px, 52vh, 520px);
+      }
+    }
+
+    #panel-scanner .vf-overlay {
+      padding: 10px 12px 10px;
+      background: linear-gradient(
+        to bottom,
+        rgba(4, 10, 8, 0.78) 0%,
+        transparent 22%,
+        transparent 62%,
+        rgba(4, 10, 8, 0.92) 100%
+      );
+    }
+
+    .vf-bottom-hud {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      width: 100%;
+    }
+
+    .vf-status-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 24px;
+      transition: opacity 0.2s ease;
+    }
+
+    .vf-status-row.quiet {
+      opacity: 0;
+    }
+
+    .vf-signal-hud {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 7px 9px;
+      background: rgba(4, 11, 8, 0.84);
+      border: 1px solid rgba(39, 104, 65, 0.72);
+    }
+
+    .vf-signal-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--f-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.05em;
+      font-variant-numeric: tabular-nums;
+      color: var(--c-green);
+    }
+
+    .vf-signal-pct {
+      color: var(--c-amber);
+      font-weight: 700;
+    }
+
+    .vf-signal-pct.strong {
+      color: var(--c-acc);
+    }
+
+    .vf-signal-hud .progress-track {
+      height: 5px;
+      background: rgba(9, 25, 17, 0.9);
+      border: 1px solid #1b4b31;
+    }
+
+    /* Camera auto-start / permission recovery overlay */
+    .vf-cam-prompt {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 20px;
+      text-align: center;
+      background: rgba(3, 9, 7, 0.88);
+      pointer-events: auto;
+    }
+
+    .vf-cam-prompt.show {
+      display: flex;
+    }
+
+    .vf-cam-prompt-title {
+      font-family: var(--f-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--c-green);
+      letter-spacing: 0.04em;
+    }
+
+    .vf-cam-prompt.error .vf-cam-prompt-title {
+      color: var(--c-amber);
+    }
+
+    .vf-cam-prompt-desc {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--c-muted);
+      max-width: 280px;
+    }
+
+    .vf-cam-prompt-actions {
+      display: none;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .vf-cam-prompt.error .vf-cam-prompt-actions {
+      display: flex;
+    }
+
+    .vf-cam-spinner,
+    .btn-spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid currentColor;
+      border-right-color: transparent;
+      border-radius: 50%;
+      animation: seekerSpin 0.7s linear infinite;
+      flex: 0 0 auto;
+    }
+
+    .vf-cam-prompt.error .vf-cam-spinner {
+      display: none;
+    }
+
+    .btn-spinner {
+      display: none;
+    }
+
+    #btnShutterScan.is-loading .btn-spinner {
+      display: inline-block;
+    }
+
+    #btnShutterScan.is-loading .btn-shutter-icon {
+      display: none;
+    }
+
+    @keyframes seekerSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Thumb-Zone Single-Row Action Dock */
+    .scanner-action-dock {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .scanner-action-dock .btn-primary {
+      min-height: 52px;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 0 14px;
+    }
+
+    .scanner-photo-btn {
+      min-height: 52px;
+      min-width: 108px;
+      padding: 0 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 12.5px;
+      white-space: nowrap;
+    }
+
+    /* Compact footer spacing while on scanner so full camera fits above fold */
+    body.tab-scanner .dev-footer {
+      margin-top: 2px;
+      padding: 8px 6px 4px;
+      font-size: 10.5px;
+      line-height: 1.35;
     }
 
     /* Demo Test Targets */
@@ -2185,22 +2457,23 @@ button {
           </button>
         </section>
 
-        <!-- ================= TAB 2: SCANNER (TAP-TO-SCAN) ================= -->
+        <!-- ================= TAB 2: SCANNER (CAMERA-FIRST) ================= -->
         <section class="view-panel" id="panel-scanner" aria-label="กล้องสแกนตรวจสอบสัตว์น้ำ">
-          <div class="telemetry-strip">
-            <span id="engineStatusText">ENGINE: DEMO</span>
-            <span class="tel-tag" id="signalReadout">SIGNAL: --%</span>
-            <span id="scanProgressHud">0 / 2</span>
+          <div class="scanner-hud-bar">
+            <div class="scanner-hud-left">
+              <span class="live-dot" id="scannerLiveDot" aria-hidden="true"></span>
+              <span id="engineStatusText">TF.JS LIVE</span>
+            </div>
+            <span class="scanner-hud-progress" id="scanProgressHud">0 / 2</span>
           </div>
 
           <div class="ai-pipeline-strip" id="aiPipelineStrip">
-            <span id="aiPipelineText">PIPELINE // STANDBY</span>
-            <span id="aiFpsBadge">~6.6 FPS CAP</span>
+            <span id="aiPipelineText">กำลังเตรียมโมเดล AI…</span>
           </div>
 
-          <div class="card" id="scannerRetryBar" style="display:none;border-color:var(--c-amber-line);">
+          <div class="card" id="scannerRetryBar" style="display:none;border-color:var(--c-amber-line);padding:10px 12px;">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-              <span id="scannerRetryText" style="font-size:12.5px;color:var(--c-amber);">โหลดโมเดล AI ไม่สำเร็จ (ยังใช้โหมดจำลองหรือถ่ายภาพนิ่งได้)</span>
+              <span id="scannerRetryText" style="font-size:12px;color:var(--c-amber);">โหลดโมเดล AI ไม่สำเร็จ — ลองใหม่หรือถ่ายภาพนิ่งแทนได้</span>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
                 <button type="button" class="btn-secondary" id="btnRetryModelScanner" style="min-height:44px;padding:0 12px;">ลองโหลด AI ใหม่</button>
                 <button type="button" class="btn-secondary amber" id="btnQuickPhotoRecovery" style="min-height:44px;padding:0 12px;">ถ่ายภาพนิ่งแทน</button>
@@ -2208,14 +2481,25 @@ button {
             </div>
           </div>
 
-          <div class="viewfinder-card" id="viewfinderCard">
+          <div class="viewfinder-card" id="viewfinderCard" tabindex="0" role="group" aria-label="ช่องมองภาพกล้องสแกนสัตว์น้ำ แตะเพื่อสแกน">
             <img id="vfDemoImg" class="vf-media" width="640" height="480" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 3'%3E%3C/svg%3E" alt="กรอบสแกนเป้าหมาย">
             <video id="vfVideo" class="vf-video" playsinline muted autoplay></video>
             <canvas id="vfReticleCanvas" class="vf-reticle-canvas" aria-hidden="true"></canvas>
+
+            <div class="vf-cam-prompt" id="vfCamPrompt" aria-live="polite">
+              <span class="vf-cam-spinner" aria-hidden="true"></span>
+              <div class="vf-cam-prompt-title" id="vfCamPromptTitle">กำลังเปิดกล้องหลัง…</div>
+              <div class="vf-cam-prompt-desc" id="vfCamPromptDesc">กรุณากดอนุญาตการใช้กล้องเพื่อส่องสแกนสัตว์น้ำหน้าตู้</div>
+              <div class="vf-cam-prompt-actions">
+                <button type="button" class="btn-primary" id="btnRetryCamera" style="min-height:44px;padding:0 14px;">เปิดกล้องหลัง</button>
+                <button type="button" class="btn-secondary amber" id="btnPromptPhoto" style="min-height:44px;padding:0 14px;">ถ่ายภาพนิ่งส่ง AI</button>
+              </div>
+            </div>
+
             <div class="vf-overlay">
               <div class="vf-top-meta">
-                <span id="vfFeedLabel">โหมดจำลอง</span>
-                <span id="vfModeLabel">TAP-TO-SCAN</span>
+                <span id="vfFeedLabel">กล้องหลัง</span>
+                <span id="vfModeLabel">แตะกรอบเพื่อสแกน</span>
               </div>
               <div class="reticle-box" id="reticleBox">
                 <span class="reticle-corner rc-tl"></span>
@@ -2224,43 +2508,41 @@ button {
                 <span class="reticle-corner rc-br"></span>
                 <div class="scan-laser"></div>
               </div>
-              <div>
-                <span class="vf-status-pill" id="vfStatusPill">เล็งสัตว์น้ำให้อยู่ในกรอบ แล้วกดสแกน</span>
-                <span class="sr-only-live" id="vfSrLive" role="status" aria-live="polite"></span>
+              <div class="vf-bottom-hud">
+                <div class="vf-status-row" id="vfStatusRow">
+                  <span class="vf-status-pill" id="vfStatusPill">เล็งสัตว์น้ำให้อยู่ในกรอบ แล้วกดสแกน</span>
+                  <span class="sr-only-live" id="vfSrLive" role="status" aria-live="polite"></span>
+                </div>
+                <div class="vf-signal-hud">
+                  <div class="vf-signal-meta">
+                    <span id="signalStatusLabel">STANDBY</span>
+                    <span class="vf-signal-pct" id="signalReadout">SIGNAL: --%</span>
+                  </div>
+                  <div class="progress-track">
+                    <div class="progress-fill" id="signalBar"></div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- Signal Strength Bar (Never spoils species name on miss) -->
-          <div class="card">
-            <div class="card-head">
-              <span>ระดับสัญญาณตรวจจับ</span>
-              <span id="signalStatusLabel">STANDBY</span>
-            </div>
-            <div class="progress-track">
-              <div class="progress-fill" id="signalBar"></div>
-            </div>
-          </div>
-
-          <button type="button" class="btn-primary full" id="btnShutterScan">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
-            <span id="btnShutterText">สแกนตรวจสอบ</span>
-          </button>
-
-          <div class="btn-row">
-            <button type="button" class="btn-secondary" id="btnToggleCamera">
-              <span id="btnCamLabel">เปิดกล้องหลัง</span>
+          <div class="scanner-action-dock">
+            <button type="button" class="btn-primary" id="btnShutterScan" aria-busy="false">
+              <span class="btn-spinner" aria-hidden="true"></span>
+              <svg class="btn-shutter-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+              <span id="btnShutterText">สแกนตรวจสอบ</span>
             </button>
-            <button type="button" class="btn-secondary" id="btnPhotoFallback">
-              ถ่ายภาพนิ่งส่ง AI
+            <button type="button" class="btn-secondary scanner-photo-btn" id="btnPhotoFallback" title="ถ่ายภาพนิ่งส่งให้ AI วิเคราะห์">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              <span>ถ่ายส่ง AI</span>
             </button>
             <input type="file" id="photoFileInput" class="hidden-input" accept="image/*" capture="environment" tabindex="-1" aria-hidden="true">
           </div>
 
-          <!-- Demo Test Switcher (Hidden automatically when Real TM Model is active) -->
-          <div class="card" id="demoControlsCard">
+          <!-- Hidden Demo Test Switcher (only shown if explicitly enabled from Staff Setup) -->
+          <div class="card" id="demoControlsCard" style="display:none;">
             <div class="card-head">
-              <span>โหมดจำลอง (สลับภาพหน้าตู้)</span>
+              <span>โหมดจำลอง (สำหรับเจ้าหน้าที่)</span>
               <span>7 SPECIES</span>
             </div>
             <div class="demo-strip" id="demoStrip"></div>
@@ -2824,6 +3106,13 @@ button {
         signalBar: document.getElementById('signalBar'),
         btnShutterScan: document.getElementById('btnShutterScan'),
         btnShutterText: document.getElementById('btnShutterText'),
+        scannerLiveDot: document.getElementById('scannerLiveDot'),
+        vfStatusRow: document.getElementById('vfStatusRow'),
+        vfCamPrompt: document.getElementById('vfCamPrompt'),
+        vfCamPromptTitle: document.getElementById('vfCamPromptTitle'),
+        vfCamPromptDesc: document.getElementById('vfCamPromptDesc'),
+        btnRetryCamera: document.getElementById('btnRetryCamera'),
+        btnPromptPhoto: document.getElementById('btnPromptPhoto'),
         btnToggleCamera: document.getElementById('btnToggleCamera'),
         btnCamLabel: document.getElementById('btnCamLabel'),
         btnPhotoFallback: document.getElementById('btnPhotoFallback'),
@@ -3355,8 +3644,10 @@ button {
       function setPipelineStatus(text, tone) {
         if (el.aiPipelineText) el.aiPipelineText.textContent = text;
         if (el.aiPipelineStrip) {
-          el.aiPipelineStrip.classList.remove('ready', 'warn');
+          el.aiPipelineStrip.classList.remove('ready', 'warn', 'visible');
           if (tone === 'ready' || tone === 'warn') el.aiPipelineStrip.classList.add(tone);
+          // Show pipeline banner only while loading or warning; hide once ready to keep viewfinder spacious
+          if (tone === 'warn') el.aiPipelineStrip.classList.add('visible');
         }
       }
 
@@ -3459,8 +3750,22 @@ button {
             if (preds && preds.length) {
               const sorted = [...preds].sort((a, b) => b.probability - a.probability);
               const pct = Math.round((Number(sorted[0].probability) || 0) * 100);
+              const isStrong = pct >= 76;
               ReticleOverlay.draw('live', pct);
-              if (el.signalReadout) el.signalReadout.textContent = `SIGNAL: ${pct}%`;
+              if (el.signalReadout) {
+                el.signalReadout.textContent = `SIGNAL: ${pct}%`;
+                el.signalReadout.classList.toggle('strong', isStrong);
+              }
+              if (el.signalBar) {
+                el.signalBar.style.width = `${Math.min(100, Math.max(4, pct))}%`;
+                el.signalBar.classList.toggle('amber', !isStrong);
+              }
+              if (el.signalStatusLabel) {
+                el.signalStatusLabel.textContent = isStrong ? 'READY TO LOCK' : 'TRACKING';
+              }
+              if (el.vfStatusRow && !el.reticleBox.classList.contains('miss') && !el.reticleBox.classList.contains('locked')) {
+                el.vfStatusRow.classList.toggle('quiet', pct >= 35);
+              }
             }
           } catch (err) {
             debugLog.error('Live preview error:', err);
@@ -3472,9 +3777,14 @@ button {
       function handleVerificationResult(matchedTarget, confidencePct) {
         state.isScanning = false;
         el.btnShutterScan.disabled = false;
+        el.btnShutterScan.classList.remove('is-loading');
+        el.btnShutterScan.setAttribute('aria-busy', 'false');
+        if (el.btnPhotoFallback) el.btnPhotoFallback.disabled = false;
         el.btnShutterText.textContent = 'สแกนตรวจสอบ';
         el.viewfinderCard.classList.remove('scanning');
+        if (el.vfStatusRow) el.vfStatusRow.classList.remove('quiet');
         el.signalReadout.textContent = `SIGNAL: ${confidencePct.toFixed(0)}%`;
+        el.signalReadout.classList.toggle('strong', Boolean(matchedTarget));
         el.signalBar.style.width = `${Math.min(100, Math.max(4, confidencePct))}%`;
 
         if (!matchedTarget) {
@@ -3528,8 +3838,12 @@ button {
         if (state.isScanning) return;
         state.isScanning = true;
         el.btnShutterScan.disabled = true;
+        el.btnShutterScan.classList.add('is-loading');
+        el.btnShutterScan.setAttribute('aria-busy', 'true');
+        if (el.btnPhotoFallback) el.btnPhotoFallback.disabled = true;
         el.btnShutterText.textContent = 'กำลังวิเคราะห์…';
         el.viewfinderCard.classList.add('scanning');
+        if (el.vfStatusRow) el.vfStatusRow.classList.remove('quiet');
         el.reticleBox.classList.remove('locked', 'miss');
         el.signalStatusLabel.textContent = 'ANALYZING…';
         setVfStatus('กำลังวิเคราะห์สัญญาณ…', true, false);
@@ -3646,38 +3960,84 @@ button {
         }, 780);
       }
 
-      async function startCamera() {
-        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-          SFX.play('miss');
-          showToast('เบราว์เซอร์นี้ไม่รองรับกล้องสด ใช้ปุ่ม "ถ่ายภาพนิ่งส่ง AI" แทนได้');
+      let cameraStartPromise = null;
+      let staticPhotoActive = false;
+
+      function setCamPrompt(mode, title, desc) {
+        if (!el.vfCamPrompt) return;
+        if (!mode) {
+          el.vfCamPrompt.classList.remove('show', 'error');
           return;
         }
-        try {
-          const stream = await navigator.mediaDevices.getUserMedia({
-            video: { facingMode: { ideal: 'environment' } },
-            audio: false
-          });
-          state.cameraStream = stream;
-          state.cameraActive = true;
-          el.vfVideo.srcObject = stream;
-          el.vfVideo.classList.add('visible');
-          el.vfDemoImg.classList.add('hidden');
-          el.vfFeedLabel.textContent = 'กล้องสด';
-          el.btnCamLabel.textContent = 'ปิดกล้องสด';
-          setPipelineStatus(state.tmModel ? 'SYNCING_TFJS → LOADING_WEIGHTS → CAMERA_READY' : 'CAMERA_READY // DEMO_FALLBACK', 'ready');
-          ReticleOverlay.draw('standby', 0);
-          startLivePreviewLoop();
-          showToast('เปิดกล้องหลังแล้ว เล็งสัตว์น้ำให้อยู่ในกรอบแล้วกดสแกน');
-        } catch (err) {
-          debugLog.error('Camera error:', err);
-          SFX.play('miss');
-          if (el.scannerRetryText) {
-            el.scannerRetryText.textContent = 'ไม่สามารถเปิดกล้องสดได้ — แตะ "ถ่ายภาพนิ่งแทน" เพื่อสแกนด้วยรูปถ่ายทันที';
-          }
-          if (el.scannerRetryBar) el.scannerRetryBar.style.display = '';
-          setPipelineStatus('CAMERA_UNAVAILABLE → USE PHOTO_FALLBACK', 'warn');
-          showToast('ไม่สามารถเปิดกล้องสดได้ ใช้ปุ่ม "ถ่ายภาพนิ่งส่ง AI" แทนได้');
+        el.vfCamPrompt.classList.add('show');
+        el.vfCamPrompt.classList.toggle('error', mode === 'error');
+        if (el.vfCamPromptTitle && title) el.vfCamPromptTitle.textContent = title;
+        if (el.vfCamPromptDesc && desc) el.vfCamPromptDesc.textContent = desc;
+      }
+
+      async function startCamera(opts) {
+        const options = opts || {};
+        if (state.cameraActive) {
+          setCamPrompt(null);
+          return true;
         }
+        if (cameraStartPromise) return cameraStartPromise;
+
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          if (!options.silent) SFX.play('miss');
+          setCamPrompt('error', 'เบราว์เซอร์ไม่รองรับกล้องสด', 'ใช้ปุ่ม "ถ่ายภาพนิ่งส่ง AI" เพื่อสแกนสัตว์น้ำแทนได้ทันที');
+          if (el.scannerLiveDot) el.scannerLiveDot.classList.remove('active');
+          if (!options.silent) showToast('เบราว์เซอร์นี้ไม่รองรับกล้องสด ใช้ปุ่ม "ถ่ายส่ง AI" แทนได้');
+          return false;
+        }
+
+        staticPhotoActive = false;
+        setCamPrompt('loading', 'กำลังเปิดกล้องหลัง…', 'กรุณากดอนุญาตการใช้กล้องเพื่อส่องสแกนสัตว์น้ำหน้าตู้');
+
+        cameraStartPromise = (async () => {
+          try {
+            const stream = await navigator.mediaDevices.getUserMedia({
+              video: { facingMode: { ideal: 'environment' } },
+              audio: false
+            });
+            // If user already left the scanner tab while waiting for permission, release tracks immediately
+            if (state.activeTab !== 'scanner') {
+              stream.getTracks().forEach((t) => t.stop());
+              setCamPrompt(null);
+              return false;
+            }
+            state.cameraStream = stream;
+            state.cameraActive = true;
+            el.vfVideo.srcObject = stream;
+            el.vfVideo.classList.add('visible');
+            el.vfDemoImg.classList.add('hidden');
+            try { await el.vfVideo.play(); } catch (_) {}
+            setCamPrompt(null);
+            if (el.scannerLiveDot) el.scannerLiveDot.classList.add('active');
+            if (el.vfFeedLabel) el.vfFeedLabel.textContent = 'กล้องหลัง • LIVE';
+            if (el.btnCamLabel) el.btnCamLabel.textContent = 'ปิดกล้องสด';
+            setPipelineStatus(state.tmModel ? 'CAMERA_READY' : 'CAMERA_READY', 'ready');
+            ReticleOverlay.draw('standby', 0);
+            startLivePreviewLoop();
+            if (!options.silent) showToast('เปิดกล้องหลังแล้ว เล็งสัตว์น้ำให้อยู่ในกรอบแล้วกดสแกน');
+            return true;
+          } catch (err) {
+            debugLog.error('Camera error:', err);
+            if (!options.silent) SFX.play('miss');
+            if (el.scannerLiveDot) el.scannerLiveDot.classList.remove('active');
+            setCamPrompt(
+              'error',
+              'ไม่สามารถเปิดกล้องหลังได้',
+              'กรุณาอนุญาตสิทธิ์กล้องในเบราว์เซอร์ หรือใช้ปุ่ม "ถ่ายภาพนิ่งส่ง AI" แทนได้ทันที'
+            );
+            setPipelineStatus('ไม่สามารถเปิดกล้องสดได้ — ใช้ถ่ายภาพนิ่งแทนได้', 'warn');
+            if (!options.silent) showToast('ไม่สามารถเปิดกล้องสดได้ แตะ "ถ่ายส่ง AI" แทนได้');
+            return false;
+          } finally {
+            cameraStartPromise = null;
+          }
+        })();
+        return cameraStartPromise;
       }
 
       function stopCamera() {
@@ -3687,11 +4047,14 @@ button {
           state.cameraStream = null;
         }
         state.cameraActive = false;
-        el.vfVideo.srcObject = null;
-        el.vfVideo.classList.remove('visible');
-        el.vfDemoImg.classList.remove('hidden');
-        el.vfFeedLabel.textContent = 'โหมดจำลอง';
-        el.btnCamLabel.textContent = 'เปิดกล้องหลัง';
+        if (el.scannerLiveDot) el.scannerLiveDot.classList.remove('active');
+        if (el.vfVideo) {
+          el.vfVideo.srcObject = null;
+          el.vfVideo.classList.remove('visible');
+        }
+        if (el.vfDemoImg) el.vfDemoImg.classList.remove('hidden');
+        if (el.vfFeedLabel) el.vfFeedLabel.textContent = staticPhotoActive ? 'ภาพถ่ายนิ่ง' : 'กล้องหลัง';
+        if (el.btnCamLabel) el.btnCamLabel.textContent = 'เปิดกล้องหลัง';
       }
 
       // =====================================================================
@@ -4168,7 +4531,7 @@ button {
               state.tmModel = await loadDirectTMCompatibleModel(cleanUrl);
             })(), 45000, 'โหลดโมเดล AI หมดเวลา (Timeout)');
             state.lastTmError = false;
-            el.engineStatusText.textContent = 'ENGINE: TF.JS LIVE';
+            el.engineStatusText.textContent = 'AI LIVE • กล้องหลัง';
             el.demoControlsCard.style.display = 'none';
             el.setupStatusBox.textContent = `ACTIVE: โหลดโมเดลจริงสำเร็จ (${state.tmModel.getTotalClasses()} คลาส)`;
             if (el.scannerRetryBar) el.scannerRetryBar.style.display = 'none';
@@ -4262,6 +4625,14 @@ button {
           if (val) sessionStorage.setItem(STAFF_GATE_SESSION_KEY, '1');
           else sessionStorage.removeItem(STAFF_GATE_SESSION_KEY);
         } catch (_) {}
+        document.body.classList.toggle('tab-scanner', tab === 'scanner');
+        if (tab === 'scanner') {
+          if (!state.cameraActive && !staticPhotoActive) {
+            startCamera({ silent: true });
+          }
+        } else if (state.cameraActive) {
+          stopCamera();
+        }
         syncAdminTestBar();
       }
 
@@ -4443,14 +4814,58 @@ button {
       })();
       el.btnShutterScan.addEventListener('click', runShutterScan);
 
-      el.btnToggleCamera.addEventListener('click', () => {
-        SFX.play('tap');
-        if (state.cameraActive) stopCamera(); else startCamera();
-      });
+      if (el.viewfinderCard) {
+        el.viewfinderCard.addEventListener('click', (ev) => {
+          if (ev.target && ev.target.closest && ev.target.closest('#vfCamPrompt')) return;
+          if (!state.isScanning && (state.cameraActive || staticPhotoActive)) {
+            runShutterScan();
+          }
+        });
+        el.viewfinderCard.addEventListener('keydown', (ev) => {
+          if (ev.key === 'Enter' || ev.key === ' ') {
+            if (ev.target === el.viewfinderCard && !state.isScanning && (state.cameraActive || staticPhotoActive)) {
+              ev.preventDefault();
+              runShutterScan();
+            }
+          }
+        });
+      }
+
+      if (el.btnRetryCamera) {
+        el.btnRetryCamera.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          SFX.play('tap');
+          staticPhotoActive = false;
+          startCamera();
+        });
+      }
+
+      if (el.btnPromptPhoto) {
+        el.btnPromptPhoto.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          SFX.play('tap');
+          el.photoFileInput.click();
+        });
+      }
+
+      if (el.btnToggleCamera) {
+        el.btnToggleCamera.addEventListener('click', () => {
+          SFX.play('tap');
+          if (state.cameraActive) stopCamera(); else startCamera();
+        });
+      }
 
       el.btnPhotoFallback.addEventListener('click', () => {
         SFX.play('tap');
         el.photoFileInput.click();
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          if (state.cameraActive) stopCamera();
+        } else if (state.activeTab === 'scanner' && !state.cameraActive && !staticPhotoActive) {
+          startCamera({ silent: true });
+        }
       });
 
       el.photoFileInput.addEventListener('change', (ev) => {
@@ -4460,6 +4875,8 @@ button {
           ev.target.value = '';
           return;
         }
+        staticPhotoActive = true;
+        setCamPrompt(null);
         if (state.cameraActive) stopCamera();
         const reader = new FileReader();
         reader.onload = () => {
@@ -4624,7 +5041,7 @@ button {
         state.lastTmError = false;
         if (el.scannerRetryBar) el.scannerRetryBar.style.display = 'none';
         updateSetupRetryVisibility();
-        el.engineStatusText.textContent = 'ENGINE: DEMO';
+        el.engineStatusText.textContent = 'โหมดจำลอง (STAFF)';
         el.demoControlsCard.style.display = 'flex';
         el.setupStatusBox.textContent = 'STATUS: DEMO MODE (2 เป้าหมาย: pacu_red, starfish + background)';
         showToast('สลับกลับเป็นโหมดจำลองแล้ว');
