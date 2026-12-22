@@ -2784,13 +2784,13 @@ button {
           depth: '1–15 m',
           size: '60–108 cm',
           hazard: 'STRONG BITE',
-          nameTh: 'ปลาเปคู',
-          nameEn: 'Black Pacu (Tambaqui)',
-          nameSci: 'Colossoma macropomum',
-          clue1: 'ปลาน้ำจืดลำตัวป้อมแบนขนาดใหญ่สีเทาเข้มถึงดำ หน้าตาละม้ายคล้ายปิรันยาแต่จริง ๆ แล้วชอบกินพืชและผลไม้เป็นหลัก แถมมีฟันสี่เหลี่ยมคล้ายฟันคน!',
+          nameTh: 'ปลาเปคูแดง',
+          nameEn: 'Red-bellied Pacu',
+          nameSci: 'Piaractus brachypomus',
+          clue1: 'ปลาน้ำจืดลำตัวป้อมแบนขนาดใหญ่สีเทาเข้มถึงดำ (ตอนเด็กตัวสีเงินท้องแดงสด แต่เมื่อโตเต็มวัยลำตัวจะเข้มขึ้นเหลือสีแดงส้มจาง ๆ บริเวณใต้ท้องและครีบด้านล่าง) หน้าตาละม้ายคล้ายปิรันยาแต่จริง ๆ แล้วชอบกินพืชและผลไม้เป็นหลัก แถมมีฟันสี่เหลี่ยมคล้ายฟันคน!',
           clue2: 'พิกัดโซน: ตู้จัดแสดงปลาน้ำจืดขนาดใหญ่ (โซนปลาน้ำจืด)',
-          minConfidence: 0.78,
-          fact: 'ปลาเปคูมีถิ่นกำเนิดในลุ่มแม่น้ำแอมะซอน แม้จะมีลักษณะภายนอกคล้ายปลาปิรันยาแต่มีนิสัยสงบกว่า และใช้ฟันกรามที่แข็งแรงในการบดเคี้ยวเมล็ดพืชและผลไม้ที่ตกลงน้ำ',
+          minConfidence: 0.76,
+          fact: 'ปลาเปคูแดงมีถิ่นกำเนิดในลุ่มแม่น้ำแอมะซอน ตอนวัยเด็กมีลำตัวสีเงินและท้องสีแดงส้มสด แต่เมื่อโตเต็มวัยสีตัวจะเข้มขึ้นเหลือสีแดงจาง ๆ เฉพาะบริเวณใต้ท้อง แม้หน้าตาคล้ายปลาปิรันยาแต่นิสัยสงบกว่า และใช้ฟันกรามที่แข็งแรงในการบดเคี้ยวเมล็ดพืชและผลไม้ที่ตกลงน้ำ',
           img: './assets/target-pacu.jpg?v=2'
         },
         {
@@ -3176,6 +3176,13 @@ button {
         if (!raw) return false;
         if (isValidHttpsUrl(raw)) return true;
         return /^\.?\/[a-zA-Z0-9_./-]+$/.test(raw) && !raw.includes('..');
+      }
+
+      function isValidTargetImageUrl(raw) {
+        if (!raw) return false;
+        const s = String(raw).trim();
+        if (isValidHttpsUrl(s)) return true;
+        return /^\.?\/assets\/[a-zA-Z0-9_./-]+(?:\?[a-zA-Z0-9_=&.-]+)?$/.test(s) && !s.includes('..');
       }
 
       function validateImageFile(file) {
@@ -3749,8 +3756,33 @@ button {
             const preds = await state.tmModel.predict(el.vfVideo, { reticleCrop: true });
             if (preds && preds.length) {
               const sorted = [...preds].sort((a, b) => b.probability - a.probability);
-              const pct = Math.round((Number(sorted[0].probability) || 0) * 100);
-              const isStrong = pct >= 76;
+              const top = sorted[0];
+              const second = sorted[1] || { probability: 0 };
+              const topKey = String((top && top.className) || '').trim().toLowerCase();
+              const matchedTarget = state.targets.find((t) => t.className.toLowerCase() === topKey);
+              let pct = 0;
+              let isStrong = false;
+              if (matchedTarget && top) {
+                const rawProb = Number(top.probability) || 0;
+                const marginOk = (rawProb - (Number(second.probability) || 0)) >= ((Number(top.minProbMargin) || 0.18) * 0.85);
+                const effThresh = (Number(top.oodThresh) || 0.58) * 0.95;
+                const effSep = Math.min(Number(top.minSimSep) || 0.035, 0.01);
+                const oodLikely = !top.hasOod || (
+                  (Number(top.sim) || 0) >= effThresh &&
+                  (Number(top.sim) || 0) >= ((Number(top.bestOtherSim) || 0) + effSep)
+                );
+                pct = Math.round(rawProb * 100);
+                isStrong = rawProb >= matchedTarget.minConfidence && marginOk && oodLikely;
+                if (!oodLikely) pct = Math.min(pct, 58);
+              } else {
+                // Non-target (background / decoy): keep signal low and never show READY TO LOCK
+                const bestTargetPred = sorted.find((p) => {
+                  const k = String(p.className || '').trim().toLowerCase();
+                  return state.targets.some((t) => t.className.toLowerCase() === k);
+                });
+                pct = Math.min(34, Math.round((Number(bestTargetPred && bestTargetPred.probability) || 0) * 100));
+                isStrong = false;
+              }
               ReticleOverlay.draw('live', pct);
               if (el.signalReadout) {
                 el.signalReadout.textContent = `SIGNAL: ${pct}%`;
@@ -3764,7 +3796,7 @@ button {
                 el.signalStatusLabel.textContent = isStrong ? 'READY TO LOCK' : 'TRACKING';
               }
               if (el.vfStatusRow && !el.reticleBox.classList.contains('miss') && !el.reticleBox.classList.contains('locked')) {
-                el.vfStatusRow.classList.toggle('quiet', pct >= 35);
+                el.vfStatusRow.classList.toggle('quiet', isStrong || pct >= 45);
               }
             }
           } catch (err) {
@@ -3925,12 +3957,16 @@ button {
               }
 
               const target = state.targets.find((t) => t.className.toLowerCase() === top.className);
-              const consensusOk = !isLiveVideo || top1Votes.every((v) => v === top.className);
+              const majorityNeeded = Math.ceil(top1Votes.length / 2);
+              const topVoteCount = top1Votes.filter((v) => v === top.className).length;
+              const consensusOk = !isLiveVideo || topVoteCount >= majorityNeeded;
               const probOk = Boolean(target) && top.probability >= target.minConfidence;
               const marginOk = (top.probability - second.probability) >= top.minProbMargin;
+              const effOodThresh = top.oodThresh * 0.95;
+              const effSimSep = Math.min(top.minSimSep, 0.01);
               const oodOk = !top.hasOod || (
-                top.sim >= top.oodThresh &&
-                top.sim >= (top.bestOtherSim + top.minSimSep)
+                top.sim >= effOodThresh &&
+                top.sim >= (top.bestOtherSim + effSimSep)
               );
 
               if (target && consensusOk && probOk && marginOk && oodOk) {
@@ -4314,7 +4350,7 @@ button {
                 visW = sw;
                 visH = sw / dstAspect;
               }
-              side = Math.max(64, Math.round(Math.min(visW * 0.64, visH * 0.64)));
+              side = Math.max(64, Math.round(Math.min(visW * 0.88, visH * 0.88)));
               sx = Math.max(0, Math.floor((sw - side) / 2));
               sy = Math.max(0, Math.floor((sh - side) / 2));
             } else {
@@ -4403,13 +4439,19 @@ button {
           const sanitized = data.targets
             .filter((t) => t && typeof t === 'object' && String(t.id || '').trim() && String(t.className || '').trim())
             .map((t, idx) => {
-              const fallback = DEFAULT_TARGETS[idx] || DEFAULT_TARGETS[0];
+              const clsKey = String(t.className || '').trim().toLowerCase();
+              const fallback = DEFAULT_TARGETS.find((d) => d.className.toLowerCase() === clsKey)
+                || DEFAULT_TARGETS[idx]
+                || DEFAULT_TARGETS[0];
               const rawConf = Number(t.minConfidence);
-              const clampedConf = Number.isFinite(rawConf) ? Math.min(0.99, Math.max(0.5, rawConf)) : 0.85;
-              const safeImg = isValidHttpsUrl(t.imageUrl) ? t.imageUrl : fallback.img;
+              const clampedConf = Number.isFinite(rawConf) ? Math.min(0.99, Math.max(0.5, rawConf)) : (fallback.minConfidence || 0.76);
+              const safeImg = isValidTargetImageUrl(t.imageUrl) ? String(t.imageUrl).trim() : fallback.img;
               return {
                 id: String(t.id).trim(),
                 className: String(t.className).trim(),
+                depth: String(t.depth || fallback.depth || '').trim(),
+                size: String(t.size || fallback.size || '').trim(),
+                hazard: String(t.hazard || fallback.hazard || '').trim(),
                 nameTh: String(t.nameTh || fallback.nameTh).trim(),
                 nameEn: String(t.nameEn || fallback.nameEn).trim(),
                 nameSci: String(t.nameSci || fallback.nameSci).trim(),

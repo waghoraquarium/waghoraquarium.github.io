@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'waghor-aquaseeker-';
-const CACHE_NAME = 'waghor-aquaseeker-v1.4.6';
+const CACHE_NAME = 'waghor-aquaseeker-v1.5.3';
 
 const ASSETS_TO_CACHE = [
   './manifest.json',
@@ -121,6 +121,21 @@ self.addEventListener('fetch', (event) => {
             .then((cached) => cached || offlineFallbackResponse(true))
             .catch(() => offlineFallbackResponse(true))
         )
+    );
+    return;
+  }
+
+  if (url.origin === self.location.origin && url.pathname.includes('/model/')) {
+    event.respondWith(
+      fetch(request, { cache: 'no-cache' })
+        .then((response) => {
+          if (isCacheableResponse(response, url)) {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, clone)).catch(() => {});
+          }
+          return response;
+        })
+        .catch(() => caches.match(request).then((cached) => cached || offlineFallbackResponse(false)))
     );
     return;
   }

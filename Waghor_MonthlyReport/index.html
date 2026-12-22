@@ -227,7 +227,7 @@
   </style>
 
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -244,6 +244,7 @@
       --ocean-deep: #075985;
       --teal: #0D9488;
       --amber: #D97706;
+      --rose: #E11D48;
       --slate-line: rgba(11, 31, 58, 0.11);
       --slate-strong: rgba(2, 132, 199, 0.40);
       --font-display: 'Anuphan', sans-serif;
@@ -1044,7 +1045,7 @@
        LOGIN GATE (WAGHOR CENTRAL SSO)
        ========================================================= -->
   <div id="login-gate" class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8 overflow-y-auto">
-    <img src="assets/hero_scene.webp" alt="" width="1920" height="1080" decoding="async"
+    <img onerror="this.style.display='none'" src="assets/hero_scene.webp" alt="" width="1920" height="1080" decoding="async"
          class="fixed inset-0 w-full h-full object-cover scale-105 filter brightness-95" />
     <div class="fixed inset-0" style="background: linear-gradient(135deg, rgba(242, 246, 251, 0.88) 0%, rgba(242, 246, 251, 0.72) 55%, rgba(11, 31, 58, 0.35) 100%); backdrop-filter: blur(8px);"></div>
 
@@ -1272,7 +1273,7 @@
       <section class="slide-slot" data-slide="0" aria-label="หน้าปกนำเสนอ">
         <div class="ppt-frame">
           <img id="hero-z-scene" class="hero-layer"
-               src="assets/hero_scene.webp" width="1920" height="1080" decoding="async" fetchpriority="high"
+               onerror="this.style.display='none'" src="assets/hero_scene.webp" width="1920" height="1080" decoding="async" fetchpriority="high"
                alt="โถงจัดแสดงใต้น้ำพิพิธภัณฑ์สัตว์น้ำหว้ากอ" />
 
           <div id="hero-z-title">
@@ -1289,9 +1290,9 @@
           </div>
 
           <img id="hero-z-mid" class="hero-layer"
-               src="assets/hero_mid.webp" width="1920" height="1080" decoding="async" alt="" />
+               onerror="this.style.display='none'" src="assets/hero_mid.webp" width="1920" height="1080" decoding="async" alt="" />
           <img id="hero-z-near" class="hero-layer"
-               src="assets/hero_near.webp" width="1920" height="1080" decoding="async" alt="" />
+               onerror="this.style.display='none'" src="assets/hero_near.webp" width="1920" height="1080" decoding="async" alt="" />
         </div>
       </section>
 
@@ -2787,7 +2788,7 @@
     function renderCharts(d) {
       destroyCharts();
       if (typeof Chart === 'undefined') return;
-      Chart.defaults.font.family = "'Sarabun', sans-serif";
+      Chart.defaults.font.family = "'IBM Plex Sans Thai', sans-serif";
       Chart.defaults.color = '#475569';
 
       // Chart 1: Education Visitor Ratio Doughnut (Slide 4)
@@ -2958,15 +2959,44 @@
     document.getElementById('open-json-dialog-btn').addEventListener('click', () => {
       const d = SNAPSHOTS[state.month];
       const payload = {
-        schema: 'waghor.aquahub.monthly_report_autosync.v2',
+        schema: 'waghor.aquahub.monthly_report_autosync.v2.4.2',
         month: state.month,
+        month_name: d.monthName,
         auto_synced_at: d.syncedAt,
         units: {
-          acquisition_AquaLog: { closing_stock: d.acquisition.headline, intake_categories: d.acquisition.intakeCategories.map(c => ({ [c.cat]: c.count })) },
-          aquaculture_AquaBreed: { plankton_liters: d.aquaculture.headline, stages: d.aquaculture.stages.map(s => ({ [s.label]: s.val })) },
-          water_quality_AquaLab: { pass_rate: d.water.headline, points: d.water.points },
-          education: { visitors: d.education.headline, aquavoice: d.education.voiceStats },
-          animal_health: 'coming_soon'
+          acquisition_AquaLog: {
+            closing_stock: d.acquisition.closingStock,
+            intake_total: d.acquisition.intakeTotal,
+            mortality_total: d.acquisition.mortalityTotal,
+            carcass_value_baht: d.acquisition.carcassValueBaht,
+            intake_categories: (d.acquisition.intakeCategories || []).map(c => ({ [c.label]: c.count }))
+          },
+          aquaculture_AquaBreed: {
+            broodstock: d.aquaculture.broodstock,
+            offspring: d.aquaculture.offspring,
+            produced_fish: d.aquaculture.producedFish,
+            plankton: d.aquaculture.plankton
+          },
+          education: {
+            visitors: d.education.visitors,
+            groups: d.education.groups,
+            satisfaction: d.education.satisfaction,
+            quest: { totalPlayers: d.education.quest.totalPlayers, avgScore: d.education.quest.avgGameScore, avgRating: d.education.quest.avgRating },
+            admin: d.education.admin,
+            fb: d.education.fb
+          },
+          water_quality_AquaLab: {
+            rounds: d.water.totalRounds,
+            summary: d.water.avgSummaryText,
+            points: d.water.points
+          },
+          animal_health: 'deferred',
+          repairs_AquaService: {
+            total_pending: d.repairs.totalPending,
+            building_pending: d.repairs.buildingPending,
+            tech_pending: d.repairs.techPending,
+            overdue_30d: d.repairs.overdueCount
+          }
         }
       };
       document.getElementById('json-dialog-pre').textContent = JSON.stringify(payload, null, 2);
@@ -3458,108 +3488,117 @@
         );
         const XLSX = window.XLSX;
         const d = SNAPSHOTS[state.month];
+        const acq = d.acquisition || {};
+        const br = d.aquaculture || {};
+        const pk = br.plankton || {};
+        const ed = d.education || {};
+        const sat = ed.satisfaction || {};
+        const q = ed.quest || {};
+        const adm = ed.admin || {};
+        const fb = ed.fb || {};
+        const w = d.water || {};
+        const rep = d.repairs || {};
         const wb = XLSX.utils.book_new();
 
         const addSheet = (name, rows, widths) => {
           const ws = XLSX.utils.aoa_to_sheet(rows);
-          if (widths) ws['!cols'] = widths.map(w => ({ wch: w }));
+          if (widths) ws['!cols'] = widths.map(width => ({ wch: width }));
           XLSX.utils.book_append_sheet(wb, ws, name.slice(0, 31));
         };
 
         // Sheet 1: Overview
         addSheet('1_ภาพรวมประจำเดือน', [
           ['รายงานผลการดำเนินงานประจำเดือน — พิพิธภัณฑ์สัตว์น้ำหว้ากอ'],
-          ['ประจำเดือน', d.label, 'รหัสเดือน', state.month],
-          ['อัปเดตล่าสุด', d.updatedAt],
+          ['ประจำเดือน', d.monthName, 'รหัสเดือน', state.month],
+          ['อัปเดตล่าสุด', d.syncedAt],
           [],
           ['กลุ่มงาน', 'ตัวชี้วัดหลัก', 'รายละเอียดเพิ่มเติม'],
-          ['1. งานจัดหาและจัดแสดง (AquaLog)', d.display.headline, d.display.summaryLine],
-          ['2. งานเพาะเลี้ยง (AquaBreed)', d.breeding.headline, d.breeding.summaryLine],
-          ['3. งานส่งเสริมฯ (ความพึงพอใจ)', d.education.satScoreText, `ผู้ประเมิน ${d.education.satisfaction.respondents} คน (${d.education.satisfaction.level}) · ผู้เข้าชมขอวิทยากร ${d.education.visitors} คน · AquaQuest ${d.education.quest.totalPlayers} คน`],
-          ['4. งานคุณภาพน้ำ (AquaLab)', d.water.roundCount, d.water.avgSummaryText],
+          ['1. งานจัดหาและจัดแสดง (AquaLog)', acq.headline, `รับเข้า ${fmtNum(acq.intakeTotal)} ตัว · ตาย ${fmtNum(acq.mortalityTotal)} ตัว · มูลค่าซาก ${fmtNum(acq.carcassValueBaht)} บาท`],
+          ['2. งานเพาะเลี้ยง (AquaBreed)', br.headline, `พ่อแม่พันธุ์ ${fmtNum(br.broodstock)} · ลูกพันธุ์ ${fmtNum(br.offspring)} · แพลงก์ตอนพืช ${fmtNum(pk.phytoTotalLiters)} ลิตร`],
+          ['3. งานส่งเสริมฯ (ความพึงพอใจ)', ed.satScoreText, `ผู้ประเมิน ${fmtNum(sat.respondents)} คน (${sat.level || '-'}) · ผู้เข้าชมขอวิทยากร ${fmtNum(ed.visitors)} คน · AquaQuest ${fmtNum(q.totalPlayers)} คน`],
+          ['4. งานคุณภาพน้ำ (AquaLab)', w.roundCount, computeWaterAvgSummary(w.points)],
           ['5. งานสุขภาพสัตว์น้ำ', 'เว้นไว้ก่อน', 'รอเชื่อมต่อฐานข้อมูลงานสุขภาพสัตว์น้ำ'],
-          ['6. รายการแจ้งซ่อมค้างดำเนินการ', d.repairs.headline, `อาคารสถานที่ ${d.repairs.buildingPending} · เทคนิค ${d.repairs.techPending} · ค้าง >=30 วัน ${d.repairs.overdueCount}`]
-        ], [32, 22, 65]);
+          ['6. รายการแจ้งซ่อมค้างดำเนินการ', rep.headline, `อาคารสถานที่ ${fmtNum(rep.buildingPending)} · เทคนิค ${fmtNum(rep.techPending)} · ค้าง >=30 วัน ${fmtNum(rep.overdueCount)}`]
+        ], [32, 22, 68]);
 
         // Sheet 2: AquaLog
         const logRows = [
-          ['1. งานจัดหาและจัดแสดง (AquaLog) — ตารางสรุปประจำเดือน', d.label],
+          ['1. งานจัดหาและจัดแสดง (AquaLog) — ตารางสรุปประจำเดือน', d.monthName],
           [],
-          ['ประเภทน้ำ', 'ชนิด (คงเหลือ)', 'ยกมา', 'รับเข้า', 'จ่ายออก', 'ตาย (เก็บซาก)', 'ตาย (ไม่เก็บซาก)', 'ตายรวม', 'คงเหลือ', 'อัตราตาย (%)', 'มูลค่าซาก (บาท)']
+          ['ประเภทน้ำ', 'ชนิด (คงเหลือ)', 'ยกมา', 'รับเข้า', 'ตาย (เก็บซาก)', 'ตาย (ไม่เก็บซาก)', 'ตายรวม', 'จำหน่าย/โอนออก', 'คงเหลือ', 'มูลค่าซาก (บาท)']
         ];
-        (d.display.summaryTable || []).forEach(r => {
-          logRows.push([r.waterType, r.speciesEnd, r.opening, r.intake, r.outOther, r.deadKept, r.deadUnkept, r.deadTotal, r.closing, r.mortalityPct, r.lossBaht]);
+        (acq.summaryTable || []).forEach(r => {
+          const deadTot = (Number(r.deadKept) || 0) + (Number(r.deadUnkept) || 0);
+          logRows.push([r.waterType, r.speciesEnd, r.opening, r.intake, r.deadKept, r.deadUnkept, deadTot, r.outOther, r.closing, r.lossBaht]);
         });
-        logRows.push([], ['ยอดรับเข้าแยก 4 หมวดมาตรฐาน']);
-        const ic = d.display.intakeByCat || {};
-        logRows.push(['จัดซื้อ', ic.purchase || 0], ['รับบริจาค/มอบ', ic.donation || 0], ['จับธรรมชาติ', ic.wildCatch || 0], ['เพาะเลี้ยงภายใน', ic.breeding || 0]);
-        if ((d.display.mortalityNotes || []).length) {
+        logRows.push([], ['ยอดรับเข้าแยก 4 หมวดมาตรฐาน', 'จำนวน (ตัว)']);
+        (acq.intakeCategories || []).forEach(c => logRows.push([c.label, c.count || 0]));
+        if ((acq.mortalityDetails || []).length) {
           logRows.push([], ['รายละเอียดรายการสัตว์น้ำตายในเดือนนี้'], ['วันที่', 'ตู้', 'ชนิดสัตว์น้ำ', 'จำนวน (ตัว)', 'การจัดการซาก', 'มูลค่าซาก (บาท)', 'อาการ/สาเหตุ']);
-          d.display.mortalityNotes.forEach(m => {
+          acq.mortalityDetails.forEach(m => {
             logRows.push([m.date || '', m.tank || '', m.species || '', m.qty || 0, m.disposal || '', m.lossBaht || 0, m.symptom || '']);
           });
         }
-        addSheet('2_จัดหาและจัดแสดง', logRows, [18, 14, 10, 10, 10, 14, 15, 10, 12, 13, 16]);
+        addSheet('2_จัดหาและจัดแสดง', logRows, [18, 14, 10, 10, 14, 15, 10, 14, 12, 16]);
 
         // Sheet 3: AquaBreed
         const brRows = [
-          ['2. งานเพาะเลี้ยง (AquaBreed) — ตารางสรุปประจำเดือน (ไม่นับ REJECTED)', d.label],
+          ['2. งานเพาะเลี้ยง (AquaBreed) — ตารางสรุปประจำเดือน (ไม่นับ REJECTED)', d.monthName],
           [],
-          ['ประเภท', 'จำนวนชนิด', 'ยกมา', 'รับเข้า/เกิดใหม่', 'จำหน่าย/ย้ายออก', 'ตายรวม', 'คงเหลือ', 'อัตราตาย (%)']
+          ['ประเภทน้ำ', 'พ่อแม่พันธุ์คงเหลือ', 'ลูกพันธุ์คงเหลือ', 'ผลผลิตลูกปลาเดือนนี้', 'ส่งมอบจัดแสดง', 'ยอดตายรวม', 'ยอดตาย (เก็บซาก)', 'คงเหลือรวมทั้งหมด']
         ];
-        (d.breeding.summaryTable || []).forEach(r => {
-          brRows.push([r.label, r.speciesCount, r.opening, r.intake, r.outgoing, r.dead, r.closing, r.mortalityPct]);
+        (br.summaryTable || []).forEach(r => {
+          brRows.push([r.waterType, r.broodstock, r.offspring, r.produced, r.sentDisplay, r.deadTotal, r.deadKept, r.remaining]);
         });
-        const pk = d.breeding.plankton || {};
-        const zp = d.breeding.zooplankton || {};
-        brRows.push([], ['ผลผลิตแพลงก์ตอนพืชและแพลงก์ตอนสัตว์/อาหารมีชีวิต']);
-        brRows.push(['แพลงก์ตอนพืชรวม (ลิตร)', pk.totalLiters || 0, `Lab ${pk.labLiters || 0} ล. / Field ${pk.fieldLiters || 0} ล.`]);
-        brRows.push(['รอบเพาะแพลงก์ตอนพืช (รอบ)', pk.batches || 0, `ปุ๋ยเคมีรวม ${pk.chemTotal || 0}`]);
-        brRows.push(['แพลงก์ตอนสัตว์/อาหารมีชีวิต', zp.totalQty || 0, `จำนวนรอบ ${zp.batches || 0}`]);
-        addSheet('3_เพาะเลี้ยง', brRows, [24, 14, 12, 16, 16, 12, 12, 14]);
+        brRows.push([], ['ผลผลิตแพลงก์ตอนพืชและแพลงก์ตอนสัตว์/อาหารมีชีวิต', 'ปริมาณ', 'รายละเอียด']);
+        brRows.push(['แพลงก์ตอนพืชรวม (ลิตร)', pk.phytoTotalLiters || 0, `Lab ${fmtNum(pk.phytoLabLiters)} ล. (${fmtNum(pk.labRounds)} รอบ) / ภาคสนาม ${fmtNum(pk.phytoFieldLiters)} ล. (${fmtNum(pk.massRounds)} รอบ)`]);
+        brRows.push(['ปุ๋ยเคมี (ขวด)', (Number(pk.fert500Count) || 0) + (Number(pk.fert1000Count) || 0), `500 มล.: ${fmtNum(pk.fert500Count)} · 1,000 มล.: ${fmtNum(pk.fert1000Count)}`]);
+        brRows.push(['โรติเฟอร์ (ลิตร)', pk.zooRotiferLiters || 0, `${fmtNum(pk.rotiferRounds)} รอบ`]);
+        brRows.push(['อาร์ทีเมียตัวเต็มวัย (กรัม)', pk.artemiaGrams || 0, 'อาหารมีชีวิต']);
+        brRows.push(['ไข่ปลาฉลามกบ (ฟอง)', pk.sharkEggs || 0, '']);
+        addSheet('3_เพาะเลี้ยง', brRows, [24, 16, 16, 18, 16, 12, 16, 16]);
 
-        // Sheet 4: Promotion 1 (Tour, Satisfaction, AquaQuest)
-        const ed = d.education;
+        // Sheet 4: Promotion 1
         const p1Rows = [
-          ['3. งานส่งเสริมฯ (1/2) — ผู้เข้าชมขอวิทยากร ความพึงพอใจ และ AquaQuest', d.label],
+          ['3. งานส่งเสริมฯ (1/2) — ผู้เข้าชมขอวิทยากร ความพึงพอใจ และ AquaQuest', d.monthName],
           [],
-          ['ผู้เข้าชมที่ขอวิทยากรรวม (คน)', ed.visitors, 'จำนวนคณะ', ed.groups],
-          ['นักเรียน/ครู ในระบบ (คน)', ed.breakdown.formal],
-          ['นักเรียน/ครู นอกระบบ (คน)', ed.breakdown.nonFormal],
-          ['ประชาชน / บุคคลทั่วไป (คน)', ed.breakdown.public],
+          ['ผู้เข้าชมที่ขอวิทยากรรวม (คน)', ed.visitors || 0, 'จำนวนคณะ', ed.groups || 0],
+          ['นักเรียน/ครู ในระบบ (คน)', ed.formal || 0, 'ร้อยละ', ed.formalPct || 0],
+          ['นักเรียน/ครู นอกระบบ (คน)', ed.nonFormal || 0, 'ร้อยละ', ed.nonFormalPct || 0],
+          ['ประชาชน / บุคคลทั่วไป (คน)', ed.general || 0, 'ร้อยละ', ed.generalPct || 0],
           [],
           ['ความพึงพอใจนักท่องเที่ยว (จากรายงานประจำเดือน AquaEdia)'],
-          ['คะแนนเฉลี่ย', ed.satisfaction.mean, 'ระดับ', ed.satisfaction.level, 'ผู้ประเมิน (คน)', ed.satisfaction.respondents],
+          ['คะแนนเฉลี่ย', sat.mean || 0, 'ระดับ', sat.level || '-', 'ผู้ประเมิน (คน)', sat.respondents || 0],
           ['ข้อเสนอแนะจากนักท่องเที่ยว']
         ];
-        (ed.satisfaction.feedbacks || []).forEach((fb, idx) => p1Rows.push([idx + 1, fb]));
+        (sat.feedbacks || []).forEach((item, idx) => p1Rows.push([idx + 1, item]));
         p1Rows.push(
           [],
           ['รายงานผลเกม AquaQuest (ไม่นับ admin)'],
-          ['ผู้เล่นในเดือนนี้ (คน)', ed.quest.totalPlayers, 'ผ่านครบ 7 ด่าน (คน)', ed.quest.completedPlayers],
-          ['คะแนนเฉลี่ยในเกม', ed.quest.avgGameScore, 'คะแนนสูงสุด', ed.quest.maxGameScore],
-          ['ความพึงพอใจเฉลี่ย (ดาว)', ed.quest.avgRating, 'จำนวนผู้ส่งแบบประเมิน', ed.quest.respondents],
+          ['ผู้เล่นในเดือนนี้ (คน)', q.totalPlayers || 0, 'ผ่านครบ 7 ด่าน (คน)', q.completedPlayers || 0],
+          ['คะแนนเฉลี่ยในเกม', q.avgGameScore || 0, 'คะแนนสูงสุด', q.maxGameScore || 0],
+          ['ความพึงพอใจเฉลี่ย (ดาว)', q.avgRating || 0, 'จำนวนผู้ส่งแบบประเมิน', q.respondents || 0],
           ['ความคิดเห็นจากผู้เล่น', 'ผู้เล่น', 'คะแนน', 'ดาว', 'วันที่']
         );
-        (ed.quest.comments || []).forEach(c => p1Rows.push([c.text || '', c.name || '', c.score || 0, c.rating || 0, c.date || '']));
+        (q.comments || []).forEach(c => p1Rows.push([c.text || '', c.name || '', c.score || 0, c.rating || 0, c.date || '']));
         addSheet('4_ส่งเสริม_ผู้เข้าชม_เกม', p1Rows, [36, 18, 18, 16, 16, 14]);
 
-        // Sheet 5: Promotion 2 (Admin, Facebook, Dev)
-        const fbEng = ed.fb.engagements !== undefined ? ed.fb.engagements : ed.fb.interactions;
-        const fbShr = ed.fb.shares !== undefined ? ed.fb.shares : ed.fb.reach;
+        // Sheet 5: Promotion 2
+        const fbEng = fb.engagements !== undefined ? fb.engagements : (fb.interactions || 0);
+        const fbShr = fb.shares !== undefined ? fb.shares : (fb.reach || 0);
         const p2Rows = [
-          ['3. งานส่งเสริมฯ (2/2) — งานธุรการ Facebook และการพัฒนางาน', d.label],
+          ['3. งานส่งเสริมฯ (2/2) — งานธุรการ Facebook และการพัฒนางาน', d.monthName],
           [],
           ['งานธุรการ (หนังสือราชการ)', 'จำนวน (ฉบับ)'],
-          ['หนังสือรับ (ภายใน)', ed.admin.inInternal],
-          ['หนังสือรับ (ภายนอก)', ed.admin.inExternal],
-          ['รวมหนังสือรับ', ed.admin.inTotal],
-          ['หนังสือส่งออก', ed.admin.outgoing],
-          ['รวมทั้งหมด', ed.admin.total],
+          ['หนังสือรับ (ภายใน)', adm.inInternal || 0],
+          ['หนังสือรับ (ภายนอก)', adm.inExternal || 0],
+          ['รวมหนังสือรับ', adm.inTotal || 0],
+          ['หนังสือส่งออก', adm.outgoing || 0],
+          ['รวมทั้งหมด', adm.total || 0],
           [],
           ['ยอดประชาสัมพันธ์ Facebook', 'จำนวน'],
-          ['จำนวนโพสต์', ed.fb.posts],
-          ['Views (ยอดรับชม)', ed.fb.views],
+          ['จำนวนโพสต์', fb.posts || 0],
+          ['Views (ยอดรับชม)', fb.views || 0],
           ['Engagements (การโต้ตอบ)', fbEng],
           ['Shares (การแชร์)', fbShr]
         ];
@@ -3571,41 +3610,47 @@
 
         // Sheet 6: AquaLab
         const wRows = [
-          ['4. งานคุณภาพน้ำ (AquaLab) — ค่าเฉลี่ยและข้อมูลตรวจวัดรายรอบ', d.label],
-          ['จำนวนรอบตรวจวัด', d.water.totalRounds, 'สรุปภาพรวม', d.water.avgSummaryText],
+          ['4. งานคุณภาพน้ำ (AquaLab) — ค่าเฉลี่ยและข้อมูลตรวจวัดรายรอบ', d.monthName],
+          ['จำนวนรอบตรวจวัด', w.totalRounds || 0, 'สรุปภาพรวม', computeWaterAvgSummary(w.points)],
           [],
-          ['จุดตรวจ', 'จำนวนรอบ', 'pH เฉลี่ย', 'ความเค็มเฉลี่ย (ppt)', 'สถานะ']
+          ['จุดตรวจวัด', 'จำนวนตัวอย่าง', 'pH เฉลี่ย', 'ความเค็มเฉลี่ย (ppt)', 'สถานะ']
         ];
-        (d.water.points || []).forEach(pt => {
-          wRows.push([pt.name, pt.rounds || 0, pt.avgPh ?? '-', pt.avgSalinity ?? '-', pt.status || '']);
+        (w.points || []).forEach(pt => {
+          const st = pt.samples > 0 ? ((Number(pt.abnormalCount) || 0) > 0 ? 'เฝ้าระวัง' : 'ปกติ') : 'ยังไม่ตรวจ';
+          wRows.push([pt.name, pt.samples || 0, pt.avgPh ?? '-', pt.avgSalinity ?? '-', st]);
         });
-        if ((d.water.rounds || []).length) {
-          wRows.push([], ['ข้อมูลตรวจวัดรายรอบ'], ['วันที่', 'จุดตรวจ', 'pH', 'ความเค็ม (ppt)', 'อุณหภูมิ (°C)', 'DO (mg/L)', 'สถานะ']);
-          d.water.rounds.forEach(r => {
-            wRows.push([r.date || '', r.point || '', r.ph ?? '', r.salinity ?? '', r.temp ?? '', r.do ?? '', r.status || '']);
+        if ((w.rounds || []).length) {
+          wRows.push([], ['ข้อมูลตรวจวัดรายรอบ'], ['วันที่', 'จุดตรวจวัด', 'pH', 'ความเค็ม (ppt)', 'หมายเหตุ']);
+          w.rounds.forEach(r => {
+            const pts = r.points || {};
+            Object.keys(pts).forEach(ptName => {
+              const pv = pts[ptName] || {};
+              wRows.push([r.date || '', ptName, pv.ph ?? '', pv.sal ?? '', r.note || '']);
+            });
           });
         }
-        addSheet('6_คุณภาพน้ำ', wRows, [24, 16, 12, 18, 14, 12, 14]);
+        addSheet('6_คุณภาพน้ำ', wRows, [20, 18, 12, 18, 36]);
 
         // Sheet 7: AquaService Pending Repairs
         const repRows = [
-          ['รายการแจ้งซ่อมที่ยังไม่ได้ดำเนินการ (AquaService)', d.label],
-          ['รวมค้างดำเนินการ', d.repairs.totalPending, 'อาคารสถานที่', d.repairs.buildingPending, 'งานเทคนิค', d.repairs.techPending, 'ค้าง >=30 วัน', d.repairs.overdueCount],
+          ['รายการแจ้งซ่อมที่ยังไม่ได้ดำเนินการ (AquaService)', d.monthName],
+          ['รวมค้างดำเนินการ', rep.totalPending || 0, 'อาคารสถานที่', rep.buildingPending || 0, 'งานเทคนิค', rep.techPending || 0, 'ค้าง >=30 วัน', rep.overdueCount || 0],
           [],
-          ['เลขที่แจ้งซ่อม', 'หน่วยงานรับผิดชอบ', 'วันที่แจ้ง', 'สถานที่/อุปกรณ์', 'อาการ/รายละเอียด', 'สถานะ', 'ค้าง (วัน)']
+          ['วันที่แจ้ง', 'หมวดงาน', 'อาคาร', 'สถานที่/อุปกรณ์', 'รายละเอียดอาการ', 'สถานะ', 'ค้าง (วัน)']
         ];
-        (d.repairs.items || []).forEach(it => {
+        (rep.items || []).forEach(it => {
+          const dp = sanitizeDaysPending(it.daysPending);
           repRows.push([
-            it.jobId || '',
-            it.deptLabel || it.dept || '',
-            it.date || '',
+            it.reportedDate || '',
+            it.category || '',
+            it.building || '',
             it.location || '',
-            it.issue || '',
+            it.detail || '',
             it.status || '',
-            it.daysPending !== null && it.daysPending !== undefined ? it.daysPending : ''
+            dp !== null ? dp : ''
           ]);
         });
-        addSheet('7_แจ้งซ่อมค้างดำเนินการ', repRows, [18, 18, 14, 24, 42, 18, 12]);
+        addSheet('7_แจ้งซ่อมค้างดำเนินการ', repRows, [14, 18, 20, 22, 42, 16, 12]);
 
         XLSX.writeFile(wb, getCurrentExportFilename('xlsx'));
         setExportStatus('ส่งออกไฟล์ Excel (.xlsx) ครบทั้ง 7 ชีตเรียบร้อยแล้ว!', false);
@@ -3623,9 +3668,18 @@
       setExportStatus('กำลังสร้างรายงานเอกสาร Word (.doc)...', false);
       try {
         const d = SNAPSHOTS[state.month];
-        const ed = d.education;
-        const fbEng = ed.fb.engagements !== undefined ? ed.fb.engagements : ed.fb.interactions;
-        const fbShr = ed.fb.shares !== undefined ? ed.fb.shares : ed.fb.reach;
+        const acq = d.acquisition || {};
+        const br = d.aquaculture || {};
+        const pk = br.plankton || {};
+        const ed = d.education || {};
+        const sat = ed.satisfaction || {};
+        const q = ed.quest || {};
+        const adm = ed.admin || {};
+        const fb = ed.fb || {};
+        const w = d.water || {};
+        const rep = d.repairs || {};
+        const fbEng = fb.engagements !== undefined ? fb.engagements : (fb.interactions || 0);
+        const fbShr = fb.shares !== undefined ? fb.shares : (fb.reach || 0);
 
         const tbl = (headers, rows) => {
           const ths = headers.map(h => `<th style="background:#0B1F3A;color:#FFFFFF;padding:6px 8px;border:1px solid #CBD5E1;text-align:center;">${escHtml(h)}</th>`).join('');
@@ -3637,36 +3691,39 @@
         };
 
         const logTable = tbl(
-          ['ประเภทน้ำ', 'ชนิด', 'ยกมา', 'รับเข้า', 'จ่ายออก', 'ตายรวม', 'คงเหลือ', 'อัตราตาย (%)', 'มูลค่าซาก (฿)'],
-          (d.display.summaryTable || []).map(r => [r.waterType, fmtNum(r.speciesEnd), fmtNum(r.opening), fmtNum(r.intake), fmtNum(r.outOther), fmtNum(r.deadTotal), fmtNum(r.closing), r.mortalityPct + '%', fmtNum(r.lossBaht)])
+          ['ประเภทน้ำ', 'ชนิด', 'ยกมา', 'รับเข้า', 'ตาย(เก็บ)', 'ตาย(ไม่เก็บ)', 'โอนออก', 'คงเหลือ', 'มูลค่าซาก (฿)'],
+          (acq.summaryTable || []).map(r => [r.waterType, fmtNum(r.speciesEnd), fmtNum(r.opening), fmtNum(r.intake), fmtNum(r.deadKept), fmtNum(r.deadUnkept), fmtNum(r.outOther), fmtNum(r.closing), fmtNum(r.lossBaht)])
         );
 
         const breedTable = tbl(
-          ['ประเภท', 'ชนิด', 'ยกมา', 'รับเข้า/เกิดใหม่', 'จำหน่าย/ย้าย', 'ตายรวม', 'คงเหลือ', 'อัตราตาย (%)'],
-          (d.breeding.summaryTable || []).map(r => [r.label, fmtNum(r.speciesCount), fmtNum(r.opening), fmtNum(r.intake), fmtNum(r.outgoing), fmtNum(r.dead), fmtNum(r.closing), r.mortalityPct + '%'])
+          ['ประเภทน้ำ', 'พ่อแม่พันธุ์', 'ลูกพันธุ์', 'ผลผลิตเดือนนี้', 'ส่งจัดแสดง', 'ยอดตาย (เก็บซาก)', 'คงเหลือรวม'],
+          (br.summaryTable || []).map(r => [r.waterType, fmtNum(r.broodstock), fmtNum(r.offspring), fmtNum(r.produced), fmtNum(r.sentDisplay), `${fmtNum(r.deadTotal)} (${fmtNum(r.deadKept)})`, fmtNum(r.remaining)])
         );
 
         const waterTable = tbl(
-          ['จุดตรวจวัด', 'จำนวนรอบ', 'pH เฉลี่ย', 'ความเค็มเฉลี่ย (ppt)', 'สถานะ'],
-          (d.water.points || []).map(p => [p.name, fmtNum(p.rounds || 0), p.avgPh ?? '-', p.avgSalinity ?? '-', p.status || '-'])
+          ['จุดตรวจวัด', 'จำนวนตัวอย่าง', 'pH เฉลี่ย', 'ความเค็มเฉลี่ย (ppt)', 'สถานะ'],
+          (w.points || []).map(p => [p.name, fmtNum(p.samples || 0), p.avgPh ?? '-', p.avgSalinity ?? '-', p.samples > 0 ? ((Number(p.abnormalCount) || 0) > 0 ? 'เฝ้าระวัง' : 'ปกติ') : 'ยังไม่ตรวจ'])
         );
 
-        const repairRows = (d.repairs.items || []).slice(0, 30).map(it => [
-          `${it.deptLabel || it.dept || ''} · ${it.location || ''}`,
-          it.issue || '-',
-          it.status || '-',
-          it.daysPending !== null && it.daysPending !== undefined ? `${it.daysPending} วัน` : '-'
-        ]);
+        const repairRows = (rep.items || []).slice(0, 30).map(it => {
+          const dp = sanitizeDaysPending(it.daysPending);
+          return [
+            `${it.category || ''} · ${it.building || ''} (${it.location || ''})`,
+            it.detail || '-',
+            it.status || '-',
+            dp !== null ? `${dp} วัน` : (it.reportedDate || '-')
+          ];
+        });
         const repairTable = repairRows.length
-          ? tbl(['กลุ่มงาน / สถานที่', 'รายละเอียดอาการ', 'สถานะ', 'ค้างดำเนินการ'], repairRows)
+          ? tbl(['หมวดงาน / สถานที่', 'รายละเอียดอาการ', 'สถานะ', 'ค้างดำเนินการ'], repairRows)
           : '<p>ไม่มีรายการแจ้งซ่อมค้างดำเนินการ</p>';
 
-        const fbListHtml = (ed.satisfaction.feedbacks || []).length
-          ? `<ul>${ed.satisfaction.feedbacks.map(x => `<li>${escHtml(x)}</li>`).join('')}</ul>`
+        const fbListHtml = (sat.feedbacks || []).length
+          ? `<ul>${sat.feedbacks.map(x => `<li>${escHtml(x)}</li>`).join('')}</ul>`
           : '<p>ยังไม่มีข้อเสนอแนะเพิ่มเติมในเดือนนี้</p>';
 
-        const qCommentsHtml = (ed.quest.comments || []).length
-          ? `<ul>${ed.quest.comments.map(c => `<li>"${escHtml(c.text)}" — ${escHtml(c.name || 'ผู้เล่น')} (★ ${c.rating || '-'})</li>`).join('')}</ul>`
+        const qCommentsHtml = (q.comments || []).length
+          ? `<ul>${q.comments.map(c => `<li>"${escHtml(c.text)}" — ${escHtml(c.name || 'ผู้เล่น')} (★ ${c.rating || '-'})</li>`).join('')}</ul>`
           : '<p>ยังไม่มีความคิดเห็นจากผู้เล่นในเดือนนี้</p>';
 
         const devHtml = (ed.dev && ed.dev.hasDev)
@@ -3677,7 +3734,7 @@
 <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="th">
 <head>
 <meta charset="utf-8" />
-<title>รายงานผลการดำเนินงานประจำเดือน ${escHtml(d.label)}</title>
+<title>รายงานผลการดำเนินงานประจำเดือน ${escHtml(d.monthName)}</title>
 <style>
   @page { size: A4 portrait; margin: 2cm; }
   body { font-family: 'TH SarabunPSK', 'Sarabun', sans-serif; font-size: 16pt; color: #0F172A; line-height: 1.45; }
@@ -3689,24 +3746,24 @@
 </style>
 </head>
 <body>
-  <h1>รายงานผลการดำเนินงานประจำเดือน${escHtml(d.label)}</h1>
-  <div class="sub">พิพิธภัณฑ์สัตว์น้ำหว้ากอ อุทยานวิทยาศาสตร์พระจอมเกล้า ณ หว้ากอ จังหวัดประจวบคีรีขันธ์<br/>ข้อมูล ณ ${escHtml(d.updatedAt)}</div>
+  <h1>รายงานผลการดำเนินงานประจำเดือน${escHtml(d.monthName)}</h1>
+  <div class="sub">พิพิธภัณฑ์สัตว์น้ำหว้ากอ อุทยานวิทยาศาสตร์พระจอมเกล้า ณ หว้ากอ จังหวัดประจวบคีรีขันธ์<br/>ข้อมูล ณ ${escHtml(d.syncedAt)}</div>
 
   <h2>1. งานจัดหาและจัดแสดง (AquaLog)</h2>
-  <p><b>สรุปภาพรวม:</b> ${escHtml(d.display.headline)} (${escHtml(d.display.summaryLine)})</p>
+  <p><b>สรุปภาพรวม:</b> คงเหลือปลายเดือน ${escHtml(acq.headline)} (รับเข้า ${fmtNum(acq.intakeTotal)} ตัว · ตาย ${fmtNum(acq.mortalityTotal)} ตัว · มูลค่าซาก ${fmtNum(acq.carcassValueBaht)} บาท)</p>
   ${logTable}
 
   <h2>2. งานเพาะเลี้ยง (AquaBreed)</h2>
-  <p><b>สรุปภาพรวม:</b> ${escHtml(d.breeding.headline)} (${escHtml(d.breeding.summaryLine)})</p>
+  <p><b>สรุปภาพรวม:</b> คงเหลือรวม ${escHtml(br.headline)} · แพลงก์ตอนพืช ${fmtNum(pk.phytoTotalLiters)} ลิตร (Lab ${fmtNum(pk.phytoLabLiters)} / ภาคสนาม ${fmtNum(pk.phytoFieldLiters)}) · โรติเฟอร์ ${fmtNum(pk.zooRotiferLiters)} ลิตร · อาร์ทีเมีย ${fmtNum(pk.artemiaGrams)} กรัม</p>
   ${breedTable}
 
   <h2>3. งานส่งเสริมการเรียนรู้และพัฒนา (AquaSchedule / AquaEdia / AquaQuest)</h2>
   <ul>
-    <li><b>ผู้เข้าชมที่ขอวิทยากร:</b> ${fmtNum(ed.visitors)} คน (${fmtNum(ed.groups)} คณะ) — ในระบบ ${fmtNum(ed.breakdown.formal)} คน, นอกระบบ ${fmtNum(ed.breakdown.nonFormal)} คน, ประชาชนทั่วไป ${fmtNum(ed.breakdown.public)} คน</li>
-    <li><b>ความพึงพอใจนักท่องเที่ยว (จากรายงานประจำเดือน):</b> ${escHtml(ed.satScoreText)} ระดับ ${escHtml(ed.satisfaction.level)} (ผู้ประเมิน ${fmtNum(ed.satisfaction.respondents)} คน)</li>
-    <li><b>รายงานผลเกม AquaQuest:</b> ผู้เล่น ${fmtNum(ed.quest.totalPlayers)} คน (ผ่านครบ 7 ด่าน ${fmtNum(ed.quest.completedPlayers)} คน) · คะแนนเฉลี่ย ${fmtNum(ed.quest.avgGameScore)} · ดาวเฉลี่ย ${ed.quest.avgRating || '-'}</li>
-    <li><b>งานธุรการ:</b> หนังสือรับ ${fmtNum(ed.admin.inTotal)} ฉบับ (ใน ${fmtNum(ed.admin.inInternal)} / นอก ${fmtNum(ed.admin.inExternal)}) · หนังสือส่ง ${fmtNum(ed.admin.outgoing)} ฉบับ · รวม ${fmtNum(ed.admin.total)} ฉบับ</li>
-    <li><b>ประชาสัมพันธ์ Facebook:</b> ${fmtNum(ed.fb.posts)} โพสต์ · Views ${fmtNum(ed.fb.views)} · Engagements ${fmtNum(fbEng)} · Shares ${fmtNum(fbShr)}</li>
+    <li><b>ผู้เข้าชมที่ขอวิทยากร:</b> ${fmtNum(ed.visitors)} คน (${fmtNum(ed.groups)} คณะ) — ในระบบ ${fmtNum(ed.formal)} คน, นอกระบบ ${fmtNum(ed.nonFormal)} คน, ประชาชนทั่วไป ${fmtNum(ed.general)} คน</li>
+    <li><b>ความพึงพอใจนักท่องเที่ยว (จากรายงานประจำเดือน):</b> ${escHtml(ed.satScoreText)} ระดับ ${escHtml(sat.level || '-')} (ผู้ประเมิน ${fmtNum(sat.respondents)} คน)</li>
+    <li><b>รายงานผลเกม AquaQuest:</b> ผู้เล่น ${fmtNum(q.totalPlayers)} คน (ผ่านครบ 7 ด่าน ${fmtNum(q.completedPlayers)} คน) · คะแนนเฉลี่ย ${fmtNum(q.avgGameScore)} · ดาวเฉลี่ย ${q.avgRating || '-'}</li>
+    <li><b>งานธุรการ:</b> หนังสือรับ ${fmtNum(adm.inTotal)} ฉบับ (ใน ${fmtNum(adm.inInternal)} / นอก ${fmtNum(adm.inExternal)}) · หนังสือส่ง ${fmtNum(adm.outgoing)} ฉบับ · รวม ${fmtNum(adm.total)} ฉบับ</li>
+    <li><b>ประชาสัมพันธ์ Facebook:</b> ${fmtNum(fb.posts)} โพสต์ · Views ${fmtNum(fb.views)} · Engagements ${fmtNum(fbEng)} · Shares ${fmtNum(fbShr)}</li>
   </ul>
   <h3>ข้อเสนอแนะจากนักท่องเที่ยว</h3>
   ${fbListHtml}
@@ -3715,14 +3772,14 @@
   ${devHtml}
 
   <h2>4. งานคุณภาพน้ำ (AquaLab)</h2>
-  <p><b>สรุปภาพรวม:</b> ${escHtml(d.water.roundCount)} — ${escHtml(d.water.avgSummaryText)}</p>
+  <p><b>สรุปภาพรวม:</b> ${escHtml(w.roundCount)} — ${escHtml(computeWaterAvgSummary(w.points))}</p>
   ${waterTable}
 
   <h2>5. งานสุขภาพสัตว์น้ำ</h2>
   <p>เว้นไว้ก่อน (รอเชื่อมต่อฐานข้อมูลงานสุขภาพสัตว์น้ำในระยะถัดไป)</p>
 
   <h2>6. รายการแจ้งซ่อมค้างดำเนินการ (AquaService)</h2>
-  <p><b>ยอดค้างรวม:</b> ${escHtml(d.repairs.headline)} (งานอาคารสถานที่ ${fmtNum(d.repairs.buildingPending)} รายการ · งานเทคนิค ${fmtNum(d.repairs.techPending)} รายการ · ค้างเกิน 30 วัน ${fmtNum(d.repairs.overdueCount)} รายการ)</p>
+  <p><b>ยอดค้างรวม:</b> ${escHtml(rep.headline)} (งานอาคารสถานที่ ${fmtNum(rep.buildingPending)} รายการ · งานเทคนิค ${fmtNum(rep.techPending)} รายการ · ค้างเกิน 30 วัน ${fmtNum(rep.overdueCount)} รายการ)</p>
   ${repairTable}
 </body>
 </html>`;
@@ -3749,14 +3806,23 @@
         );
         const PptxGenJS = window.PptxGenJS;
         const d = SNAPSHOTS[state.month];
-        const ed = d.education;
-        const fbEng = ed.fb.engagements !== undefined ? ed.fb.engagements : ed.fb.interactions;
-        const fbShr = ed.fb.shares !== undefined ? ed.fb.shares : ed.fb.reach;
+        const acq = d.acquisition || {};
+        const br = d.aquaculture || {};
+        const pk = br.plankton || {};
+        const ed = d.education || {};
+        const sat = ed.satisfaction || {};
+        const q = ed.quest || {};
+        const adm = ed.admin || {};
+        const fb = ed.fb || {};
+        const w = d.water || {};
+        const rep = d.repairs || {};
+        const fbEng = fb.engagements !== undefined ? fb.engagements : (fb.interactions || 0);
+        const fbShr = fb.shares !== undefined ? fb.shares : (fb.reach || 0);
 
         const pptx = new PptxGenJS();
-        pptx.layout = 'LAYOUT_WIDE'; // 13.333 x 7.5 in (16:9)
+        pptx.layout = 'LAYOUT_WIDE';
         pptx.author = 'Waghor Aquarium';
-        pptx.title = `รายงานผลการดำเนินงานประจำเดือน ${d.label}`;
+        pptx.title = `รายงานผลการดำเนินงานประจำเดือน ${d.monthName}`;
 
         const NAVY = '0B1F3A';
         const OCEAN = '0284C7';
@@ -3775,29 +3841,29 @@
           if (pill) {
             slide.addText(pill, { x: 9.6, y: 0.48, w: 3.2, h: 0.36, fontFace: FONT, fontSize: 10.5, bold: true, color: NAVY, align: 'right' });
           }
-          slide.addText(`พิพิธภัณฑ์สัตว์น้ำหว้ากอ · ${d.label}`, { x: 0.55, y: 7.12, w: 6, h: 0.25, fontFace: FONT, fontSize: 9, color: MUTED });
-          slide.addText(`อัปเดตล่าสุด: ${d.updatedAt}`, { x: 7.3, y: 7.12, w: 5.5, h: 0.25, fontFace: FONT, fontSize: 9, color: MUTED, align: 'right' });
+          slide.addText(`พิพิธภัณฑ์สัตว์น้ำหว้ากอ · ${d.monthName}`, { x: 0.55, y: 7.12, w: 6, h: 0.25, fontFace: FONT, fontSize: 9, color: MUTED });
+          slide.addText(`อัปเดตล่าสุด: ${d.syncedAt}`, { x: 7.3, y: 7.12, w: 5.5, h: 0.25, fontFace: FONT, fontSize: 9, color: MUTED, align: 'right' });
         };
 
         // Slide 1: Cover
         const s0 = pptx.addSlide();
         s0.background = { color: NAVY };
         s0.addShape(pptx.ShapeType.rect, { x: 0, y: 0, w: 0.25, h: 7.5, fill: { color: OCEAN } });
-        s0.addText(`AQUAHUB AUTO-SYNC · ${d.label}`, { x: 0.9, y: 1.5, w: 11, h: 0.4, fontFace: FONT, fontSize: 14, bold: true, color: '38BDF8' });
+        s0.addText(`AQUAHUB AUTO-SYNC · ${d.monthName}`, { x: 0.9, y: 1.5, w: 11, h: 0.4, fontFace: FONT, fontSize: 14, bold: true, color: '38BDF8' });
         s0.addText('รายงานผลการดำเนินงาน\nพิพิธภัณฑ์สัตว์น้ำหว้ากอ', { x: 0.9, y: 2.05, w: 11.5, h: 1.8, fontFace: FONT, fontSize: 40, bold: true, color: 'FFFFFF' });
         s0.addText('อุทยานวิทยาศาสตร์พระจอมเกล้า ณ หว้ากอ จังหวัดประจวบคีรีขันธ์', { x: 0.9, y: 4.1, w: 11, h: 0.45, fontFace: FONT, fontSize: 18, color: 'CBD5E1' });
-        s0.addText(`ข้อมูลประจำเดือน ${d.label} · ซิงก์เมื่อ ${d.updatedAt}`, { x: 0.9, y: 6.4, w: 11, h: 0.35, fontFace: FONT, fontSize: 12, color: '94A3B8' });
+        s0.addText(`ข้อมูลประจำเดือน ${d.monthName} · ซิงก์เมื่อ ${d.syncedAt}`, { x: 0.9, y: 6.4, w: 11, h: 0.35, fontFace: FONT, fontSize: 12, color: '94A3B8' });
 
         // Slide 2: Overview (6 KPI Cards)
         const s1 = pptx.addSlide();
-        addHeader(s1, '02 · EXECUTIVE OVERVIEW', 'ภาพรวมผลการดำเนินงานประจำเดือน', d.label);
+        addHeader(s1, '02 · EXECUTIVE OVERVIEW', 'ภาพรวมผลการดำเนินงานประจำเดือน', d.monthName);
         const kpis = [
-          ['01 · งานจัดหาและจัดแสดง', d.display.headline, d.display.summaryLine, '0284C7'],
-          ['02 · งานเพาะเลี้ยง', d.breeding.headline, d.breeding.summaryLine, '059669'],
-          ['03 · งานส่งเสริมฯ (ความพึงพอใจ)', d.education.satScoreText, `ผู้ประเมิน ${fmtNum(ed.satisfaction.respondents)} คน (${ed.satisfaction.level})`, 'D97706'],
-          ['04 · งานคุณภาพน้ำ', d.water.roundCount, d.water.avgSummaryText, '0891B2'],
+          ['01 · งานจัดหาและจัดแสดง', acq.headline, `ตาย ${fmtNum(acq.mortalityTotal)} ตัว · มูลค่าซาก ${fmtNum(acq.carcassValueBaht)} ฿`, '0284C7'],
+          ['02 · งานเพาะเลี้ยง', br.headline, `พ่อแม่พันธุ์ ${fmtNum(br.broodstock)} · แพลงก์ตอนพืช ${fmtNum(pk.phytoTotalLiters)} ล.`, '059669'],
+          ['03 · งานส่งเสริมฯ (ความพึงพอใจ)', ed.satScoreText, `ผู้ประเมิน ${fmtNum(sat.respondents)} คน (${sat.level || '-'})`, 'D97706'],
+          ['04 · งานคุณภาพน้ำ', w.roundCount, computeWaterAvgSummary(w.points), '0891B2'],
           ['05 · งานสุขภาพสัตว์น้ำ', 'เว้นไว้ก่อน', 'รอเชื่อมต่อฐานข้อมูลงานสุขภาพสัตว์น้ำ', '64748B'],
-          ['06 · แจ้งซ่อมค้างดำเนินการ', d.repairs.headline, `อาคารสถานที่ ${fmtNum(d.repairs.buildingPending)} · เทคนิค ${fmtNum(d.repairs.techPending)}`, 'DC2626']
+          ['06 · แจ้งซ่อมค้างดำเนินการ', rep.headline, `อาคารสถานที่ ${fmtNum(rep.buildingPending)} · เทคนิค ${fmtNum(rep.techPending)}`, 'DC2626']
         ];
         kpis.forEach((k, idx) => {
           const col = idx % 3;
@@ -3812,93 +3878,85 @@
 
         // Slide 3: AquaLog
         const s2 = pptx.addSlide();
-        addHeader(s2, '03 · UNIT 01 · AQUALOG', '1. งานจัดหาและจัดแสดง — สรุปยอดสัตว์น้ำประจำเดือน', d.display.headline);
-        const logHdr = ['ประเภทน้ำ', 'ชนิด', 'ยกมา', 'รับเข้า', 'จ่ายออก', 'ตาย(เก็บ)', 'ตาย(ไม่เก็บ)', 'ตายรวม', 'คงเหลือ', 'อัตราตาย', 'มูลค่าซาก (฿)'];
+        addHeader(s2, '03 · UNIT 01 · AQUALOG', '1. งานจัดหาและจัดแสดง — สรุปยอดสัตว์น้ำประจำเดือน', acq.headline);
+        const logHdr = ['ประเภทน้ำ', 'ชนิด', 'ยกมา', 'รับเข้า', 'ตาย(เก็บ)', 'ตาย(ไม่เก็บ)', 'โอนออก', 'คงเหลือ', 'มูลค่าซาก (฿)'];
         const logData = [
           logHdr.map(t => ({ text: t, options: { bold: true, fill: NAVY, color: 'FFFFFF', align: 'center', fontSize: 10.5 } })),
-          ...(d.display.summaryTable || []).map(r => [
-            r.waterType, fmtNum(r.speciesEnd), fmtNum(r.opening), fmtNum(r.intake), fmtNum(r.outOther),
-            fmtNum(r.deadKept), fmtNum(r.deadUnkept), fmtNum(r.deadTotal), fmtNum(r.closing),
-            `${r.mortalityPct}%`, fmtNum(r.lossBaht)
-          ].map((v, i) => ({ text: String(v), options: { align: i === 0 ? 'left' : 'right', fontSize: 10.5, bold: r.waterType.includes('รวม') } })))
+          ...(acq.summaryTable || []).map(r => [
+            r.waterType, fmtNum(r.speciesEnd), fmtNum(r.opening), fmtNum(r.intake),
+            fmtNum(r.deadKept), fmtNum(r.deadUnkept), fmtNum(r.outOther), fmtNum(r.closing), fmtNum(r.lossBaht)
+          ].map((v, i) => ({ text: String(v), options: { align: i === 0 ? 'left' : 'right', fontSize: 10.5, bold: String(r.waterType || '').includes('รวม') } })))
         ];
         s2.addTable(logData, { x: 0.55, y: 1.15, w: 12.23, border: { pt: 0.75, color: BORDER }, fontFace: FONT, rowH: 0.42 });
-        const ic = d.display.intakeByCat || {};
-        s2.addText(
-          `รับเข้าแยก 4 หมวด: จัดซื้อ ${fmtNum(ic.purchase)} · รับบริจาค ${fmtNum(ic.donation)} · จับธรรมชาติ ${fmtNum(ic.wildCatch)} · เพาะเลี้ยงภายใน ${fmtNum(ic.breeding)}`,
-          { x: 0.55, y: 3.35, w: 12.23, h: 0.4, fontFace: FONT, fontSize: 12, bold: true, color: OCEAN }
-        );
-        const mortLines = (d.display.mortalityNotes || []).slice(0, 6).map(m => `• [${m.date || '-'}] ${m.species || '-'} (${m.tank || '-'}) จำนวน ${fmtNum(m.qty)} ตัว — ${m.disposal || ''} มูลค่าซาก ${fmtNum(m.lossBaht)} ฿`);
+        const icTxt = (acq.intakeCategories || []).map(c => `${c.label.replace(/^\d+\.\s*/, '')} ${fmtNum(c.count)}`).join(' · ');
+        s2.addText(`รับเข้าแยก 4 หมวด: ${icTxt || '-'}`,
+          { x: 0.55, y: 3.35, w: 12.23, h: 0.4, fontFace: FONT, fontSize: 12, bold: true, color: OCEAN });
+        const mortLines = (acq.mortalityDetails || []).slice(0, 6).map(m => `• [${m.date || '-'}] ${m.species || '-'} (${m.tank || '-'}) จำนวน ${fmtNum(m.qty)} ตัว — ${m.disposal || ''} มูลค่าซาก ${fmtNum(m.lossBaht)} ฿`);
         s2.addText(mortLines.length ? 'รายการสัตว์น้ำตายเด่นในเดือนนี้:\n' + mortLines.join('\n') : 'ไม่มีรายการสัตว์น้ำตายในเดือนนี้',
           { x: 0.55, y: 3.9, w: 12.23, h: 2.9, fontFace: FONT, fontSize: 11.5, color: INK, valign: 'top' });
 
         // Slide 4: AquaBreed
         const s3 = pptx.addSlide();
-        addHeader(s3, '04 · UNIT 02 · AQUABREED', '2. งานเพาะเลี้ยง — สรุปยอดพ่อแม่พันธุ์ ผลผลิต และแพลงก์ตอน', d.breeding.headline);
-        const brHdr = ['ประเภท', 'จำนวนชนิด', 'ยกมา', 'รับเข้า/เกิดใหม่', 'จำหน่าย/ย้ายออก', 'ตายรวม', 'คงเหลือ', 'อัตราตาย (%)'];
+        addHeader(s3, '04 · UNIT 02 · AQUABREED', '2. งานเพาะเลี้ยง — สรุปยอดพ่อแม่พันธุ์ ผลผลิต และแพลงก์ตอน', br.headline);
+        const brHdr = ['ประเภทน้ำ', 'พ่อแม่พันธุ์', 'ลูกพันธุ์', 'ผลผลิตเดือนนี้', 'ส่งจัดแสดง', 'ยอดตาย (เก็บซาก)', 'คงเหลือรวม'];
         const brData = [
           brHdr.map(t => ({ text: t, options: { bold: true, fill: '065F46', color: 'FFFFFF', align: 'center', fontSize: 11 } })),
-          ...(d.breeding.summaryTable || []).map(r => [
-            r.label, fmtNum(r.speciesCount), fmtNum(r.opening), fmtNum(r.intake), fmtNum(r.outgoing),
-            fmtNum(r.dead), fmtNum(r.closing), `${r.mortalityPct}%`
-          ].map((v, i) => ({ text: String(v), options: { align: i === 0 ? 'left' : 'right', fontSize: 11, bold: r.label.includes('รวม') } })))
+          ...(br.summaryTable || []).map(r => [
+            r.waterType, fmtNum(r.broodstock), fmtNum(r.offspring), `+${fmtNum(r.produced)}`,
+            fmtNum(r.sentDisplay), `${fmtNum(r.deadTotal)} (${fmtNum(r.deadKept)})`, fmtNum(r.remaining)
+          ].map((v, i) => ({ text: String(v), options: { align: i === 0 ? 'left' : 'right', fontSize: 11, bold: String(r.waterType || '').includes('รวม') } })))
         ];
         s3.addTable(brData, { x: 0.55, y: 1.15, w: 12.23, border: { pt: 0.75, color: BORDER }, fontFace: FONT, rowH: 0.44 });
-        const pk = d.breeding.plankton || {};
-        const zp = d.breeding.zooplankton || {};
         s3.addShape(pptx.ShapeType.roundRect, { x: 0.55, y: 4.15, w: 5.95, h: 2.55, fill: { color: CARD }, line: { color: BORDER, pt: 1 }, rectRadius: 0.14 });
         s3.addText('ผลผลิตแพลงก์ตอนพืช', { x: 0.8, y: 4.35, w: 5.4, h: 0.35, fontFace: FONT, fontSize: 14, bold: true, color: '059669' });
-        s3.addText(`${fmtNum(pk.totalLiters)} ลิตร`, { x: 0.8, y: 4.8, w: 5.4, h: 0.65, fontFace: FONT, fontSize: 30, bold: true, color: NAVY });
-        s3.addText(`ห้องปฏิบัติการ (Lab): ${fmtNum(pk.labLiters)} ลิตร · กลางแจ้ง (Field): ${fmtNum(pk.fieldLiters)} ลิตร\nรอบเพาะเลี้ยง ${fmtNum(pk.batches)} รอบ · ปุ๋ยเคมีรวม ${fmtNum(pk.chemTotal)}`,
+        s3.addText(`${fmtNum(pk.phytoTotalLiters)} ลิตร`, { x: 0.8, y: 4.8, w: 5.4, h: 0.65, fontFace: FONT, fontSize: 30, bold: true, color: NAVY });
+        s3.addText(`ห้องปฏิบัติการ (Lab): ${fmtNum(pk.phytoLabLiters)} ลิตร (${fmtNum(pk.labRounds)} รอบ)\nภาคสนาม / บ่อขยาย: ${fmtNum(pk.phytoFieldLiters)} ลิตร (${fmtNum(pk.massRounds)} รอบ)`,
           { x: 0.8, y: 5.55, w: 5.4, h: 0.9, fontFace: FONT, fontSize: 11.5, color: MUTED });
 
         s3.addShape(pptx.ShapeType.roundRect, { x: 6.83, y: 4.15, w: 5.95, h: 2.55, fill: { color: CARD }, line: { color: BORDER, pt: 1 }, rectRadius: 0.14 });
-        s3.addText('แพลงก์ตอนสัตว์ / อาหารมีชีวิต', { x: 7.08, y: 4.35, w: 5.4, h: 0.35, fontFace: FONT, fontSize: 14, bold: true, color: OCEAN });
-        s3.addText(`${fmtNum(zp.totalQty)}`, { x: 7.08, y: 4.8, w: 5.4, h: 0.65, fontFace: FONT, fontSize: 30, bold: true, color: NAVY });
-        s3.addText(`จำนวนรอบการผลิต ${fmtNum(zp.batches)} รอบ\nสำหรับอนุบาลลูกพันธุ์และเลี้ยงสัตว์น้ำจัดแสดง`,
+        s3.addText('แพลงก์ตอนสัตว์ & อาหารมีชีวิต', { x: 7.08, y: 4.35, w: 5.4, h: 0.35, fontFace: FONT, fontSize: 14, bold: true, color: OCEAN });
+        s3.addText(`โรติเฟอร์ ${fmtNum(pk.zooRotiferLiters)} ล.`, { x: 7.08, y: 4.8, w: 5.4, h: 0.65, fontFace: FONT, fontSize: 28, bold: true, color: NAVY });
+        s3.addText(`อาร์ทีเมียตัวเต็มวัย: ${fmtNum(pk.artemiaGrams)} กรัม\nไข่ปลาฉลามกบ: ${fmtNum(pk.sharkEggs)} ฟอง`,
           { x: 7.08, y: 5.55, w: 5.4, h: 0.9, fontFace: FONT, fontSize: 11.5, color: MUTED });
 
         // Slide 5: Promotion 1/2
         const s4 = pptx.addSlide();
         addHeader(s4, '05 · UNIT 03 (1/2) · PROMOTION', '3. งานส่งเสริมฯ — ผู้เข้าชมขอวิทยากร ความพึงพอใจ และ AquaQuest', `${fmtNum(ed.visitors)} คน`);
-        // Col 1: Tour Visitors + Doughnut PNG
         s4.addShape(pptx.ShapeType.roundRect, { x: 0.55, y: 1.15, w: 3.9, h: 5.7, fill: { color: CARD }, line: { color: BORDER, pt: 1 }, rectRadius: 0.14 });
         s4.addText('ผู้เข้าชมที่ขอวิทยากร', { x: 0.78, y: 1.32, w: 3.4, h: 0.32, fontFace: FONT, fontSize: 13, bold: true, color: OCEAN });
         s4.addText(`${fmtNum(ed.visitors)} คน (${fmtNum(ed.groups)} คณะ)`, { x: 0.78, y: 1.65, w: 3.4, h: 0.45, fontFace: FONT, fontSize: 20, bold: true, color: NAVY });
-        const tourPng = getCanvasPng('chart-edu-visitors');
-        if (tourPng) s4.addImage({ data: tourPng, x: 1.1, y: 2.25, w: 2.8, h: 2.8 });
-        s4.addText(`ในระบบ: ${fmtNum(ed.breakdown.formal)} คน\nนอกระบบ: ${fmtNum(ed.breakdown.nonFormal)} คน\nบุคคลทั่วไป: ${fmtNum(ed.breakdown.public)} คน`,
-          { x: 0.78, y: 5.25, w: 3.4, h: 1.3, fontFace: FONT, fontSize: 11.5, color: INK });
+        const tourPng = getCanvasPng('chart-edu-ratio');
+        if (tourPng) s4.addImage({ data: tourPng, x: 1.15, y: 2.25, w: 2.7, h: 2.7 });
+        s4.addText(`ในระบบ: ${fmtNum(ed.formal)} คน (${Number(ed.formalPct || 0).toFixed(1)}%)\nนอกระบบ: ${fmtNum(ed.nonFormal)} คน (${Number(ed.nonFormalPct || 0).toFixed(1)}%)\nบุคคลทั่วไป: ${fmtNum(ed.general)} คน (${Number(ed.generalPct || 0).toFixed(1)}%)`,
+          { x: 0.78, y: 5.2, w: 3.4, h: 1.3, fontFace: FONT, fontSize: 11.5, color: INK });
 
-        // Col 2: Satisfaction + Feedbacks
         s4.addShape(pptx.ShapeType.roundRect, { x: 4.72, y: 1.15, w: 3.9, h: 5.7, fill: { color: CARD }, line: { color: BORDER, pt: 1 }, rectRadius: 0.14 });
         s4.addText('ความพึงพอใจนักท่องเที่ยว', { x: 4.95, y: 1.32, w: 3.4, h: 0.32, fontFace: FONT, fontSize: 13, bold: true, color: '059669' });
         s4.addText(ed.satScoreText, { x: 4.95, y: 1.68, w: 3.4, h: 0.55, fontFace: FONT, fontSize: 28, bold: true, color: NAVY });
-        s4.addText(`ระดับ: ${ed.satisfaction.level} · ผู้ประเมิน ${fmtNum(ed.satisfaction.respondents)} คน`, { x: 4.95, y: 2.28, w: 3.4, h: 0.35, fontFace: FONT, fontSize: 11, color: MUTED });
-        const fbTxt = (ed.satisfaction.feedbacks || []).slice(0, 7).map(f => `• ${f}`).join('\n') || 'ยังไม่มีข้อเสนอแนะในเดือนนี้';
+        s4.addText(`ระดับ: ${sat.level || '-'} · ผู้ประเมิน ${fmtNum(sat.respondents)} คน`, { x: 4.95, y: 2.28, w: 3.4, h: 0.35, fontFace: FONT, fontSize: 11, color: MUTED });
+        const fbTxt = (sat.feedbacks || []).slice(0, 7).map(f => `• ${f}`).join('\n') || 'ยังไม่มีข้อเสนอแนะในเดือนนี้';
         s4.addText('ข้อเสนอแนะจากนักท่องเที่ยว:\n' + fbTxt, { x: 4.95, y: 2.75, w: 3.45, h: 3.85, fontFace: FONT, fontSize: 10.5, color: INK, valign: 'top' });
 
-        // Col 3: AquaQuest
         s4.addShape(pptx.ShapeType.roundRect, { x: 8.88, y: 1.15, w: 3.9, h: 5.7, fill: { color: CARD }, line: { color: BORDER, pt: 1 }, rectRadius: 0.14 });
         s4.addText('รายงานผลเกม AquaQuest', { x: 9.1, y: 1.32, w: 3.4, h: 0.32, fontFace: FONT, fontSize: 13, bold: true, color: '7C3AED' });
-        s4.addText(`${fmtNum(ed.quest.totalPlayers)} คน`, { x: 9.1, y: 1.68, w: 3.4, h: 0.55, fontFace: FONT, fontSize: 28, bold: true, color: NAVY });
-        s4.addText(`ผ่าน 7 ด่าน: ${fmtNum(ed.quest.completedPlayers)} คน · ดาวเฉลี่ย: ${ed.quest.avgRating || '-'}\nคะแนนเฉลี่ย: ${fmtNum(ed.quest.avgGameScore)} · สูงสุด: ${fmtNum(ed.quest.maxGameScore)}`,
+        s4.addText(`${fmtNum(q.totalPlayers)} คน`, { x: 9.1, y: 1.68, w: 3.4, h: 0.55, fontFace: FONT, fontSize: 28, bold: true, color: NAVY });
+        s4.addText(`ผ่าน 7 ด่าน: ${fmtNum(q.completedPlayers)} คน · ดาวเฉลี่ย: ${q.avgRating || '-'}\nคะแนนเฉลี่ย: ${fmtNum(q.avgGameScore)} · สูงสุด: ${fmtNum(q.maxGameScore)}`,
           { x: 9.1, y: 2.28, w: 3.45, h: 0.65, fontFace: FONT, fontSize: 11, color: MUTED });
-        const qTxt = (ed.quest.comments || []).slice(0, 6).map(c => `• "${c.text}" (${c.name || 'ผู้เล่น'})`).join('\n') || 'ยังไม่มีความคิดเห็นในเดือนนี้';
+        const qTxt = (q.comments || []).slice(0, 6).map(c => `• "${c.text}" (${c.name || 'ผู้เล่น'})`).join('\n') || 'ยังไม่มีความคิดเห็นในเดือนนี้';
         s4.addText('ความคิดเห็นจากผู้เล่น:\n' + qTxt, { x: 9.1, y: 3.05, w: 3.45, h: 3.55, fontFace: FONT, fontSize: 10.5, color: INK, valign: 'top' });
 
         // Slide 6: Promotion 2/2
         const s5 = pptx.addSlide();
-        addHeader(s5, '06 · UNIT 03 (2/2) · ADMIN & MEDIA', '3. งานส่งเสริมฯ — งานธุรการ ยอด Facebook และการพัฒนางาน', `${fmtNum(ed.admin.total)} ฉบับ`);
+        addHeader(s5, '06 · UNIT 03 (2/2) · ADMIN & MEDIA', '3. งานส่งเสริมฯ — งานธุรการ ยอด Facebook และการพัฒนางาน', `${fmtNum(adm.total)} ฉบับ`);
         s5.addShape(pptx.ShapeType.roundRect, { x: 0.55, y: 1.15, w: 4.8, h: 3.5, fill: { color: CARD }, line: { color: BORDER, pt: 1 }, rectRadius: 0.14 });
         s5.addText('งานธุรการ (หนังสือราชการ)', { x: 0.8, y: 1.35, w: 4.3, h: 0.35, fontFace: FONT, fontSize: 14, bold: true, color: NAVY });
-        s5.addText(`รวมทั้งหมด ${fmtNum(ed.admin.total)} ฉบับ`, { x: 0.8, y: 1.8, w: 4.3, h: 0.5, fontFace: FONT, fontSize: 24, bold: true, color: OCEAN });
-        s5.addText(`• หนังสือรับภายใน: ${fmtNum(ed.admin.inInternal)} ฉบับ\n• หนังสือรับภายนอก: ${fmtNum(ed.admin.inExternal)} ฉบับ\n• หนังสือส่งออก: ${fmtNum(ed.admin.outgoing)} ฉบับ`,
+        s5.addText(`รวมทั้งหมด ${fmtNum(adm.total)} ฉบับ`, { x: 0.8, y: 1.8, w: 4.3, h: 0.5, fontFace: FONT, fontSize: 24, bold: true, color: OCEAN });
+        s5.addText(`• หนังสือรับภายใน: ${fmtNum(adm.inInternal)} ฉบับ\n• หนังสือรับภายนอก: ${fmtNum(adm.inExternal)} ฉบับ\n• หนังสือส่งออก: ${fmtNum(adm.outgoing)} ฉบับ`,
           { x: 0.8, y: 2.5, w: 4.3, h: 1.8, fontFace: FONT, fontSize: 13, color: INK });
 
         s5.addShape(pptx.ShapeType.roundRect, { x: 5.6, y: 1.15, w: 7.18, h: 3.5, fill: { color: CARD }, line: { color: BORDER, pt: 1 }, rectRadius: 0.14 });
-        s5.addText(`ยอดประชาสัมพันธ์ Facebook (${fmtNum(ed.fb.posts)} โพสต์)`, { x: 5.85, y: 1.35, w: 6.7, h: 0.35, fontFace: FONT, fontSize: 14, bold: true, color: '1D4ED8' });
-        s5.addText(`Views: ${fmtNum(ed.fb.views)}   |   Engagements: ${fmtNum(fbEng)}   |   Shares: ${fmtNum(fbShr)}`,
+        s5.addText(`ยอดประชาสัมพันธ์ Facebook (${fmtNum(fb.posts)} โพสต์)`, { x: 5.85, y: 1.35, w: 6.7, h: 0.35, fontFace: FONT, fontSize: 14, bold: true, color: '1D4ED8' });
+        s5.addText(`Views: ${fmtNum(fb.views)}   |   Engagements: ${fmtNum(fbEng)}   |   Shares: ${fmtNum(fbShr)}`,
           { x: 5.85, y: 1.78, w: 6.7, h: 0.35, fontFace: FONT, fontSize: 12, bold: true, color: NAVY });
         const fbPng = getCanvasPng('chart-edu-fb');
         if (fbPng) s5.addImage({ data: fbPng, x: 5.85, y: 2.2, w: 6.65, h: 2.25 });
@@ -3910,11 +3968,11 @@
           s5.addText(devTxt, { x: 0.8, y: 5.48, w: 11.7, h: 1.2, fontFace: FONT, fontSize: 11.5, color: INK, valign: 'top' });
         }
 
-        // Slide 7: AquaLab (2 Line Charts)
+        // Slide 7: AquaLab
         const s6 = pptx.addSlide();
-        addHeader(s6, '07 · UNIT 04 · AQUALAB', '4. งานคุณภาพน้ำ — แนวโน้มค่า pH และความเค็มรายรอบ', d.water.roundCount);
-        const ptsText = (d.water.points || []).map(p => `${p.name}: pH ${p.avgPh ?? '-'} / เค็ม ${p.avgSalinity ?? '-'} ppt (${p.status || '-'})`).join('   |   ');
-        s6.addText(ptsText || d.water.avgSummaryText, { x: 0.55, y: 1.1, w: 12.23, h: 0.45, fontFace: FONT, fontSize: 11, bold: true, color: '0E7490' });
+        addHeader(s6, '07 · UNIT 04 · AQUALAB', '4. งานคุณภาพน้ำ — แนวโน้มค่า pH และความเค็มรายรอบ', w.roundCount);
+        const ptsText = (w.points || []).map(p => `${p.name}: pH ${p.avgPh ?? '-'} / เค็ม ${p.avgSalinity ?? '-'} ppt`).join('   |   ');
+        s6.addText(ptsText || computeWaterAvgSummary(w.points), { x: 0.55, y: 1.1, w: 12.23, h: 0.45, fontFace: FONT, fontSize: 11, bold: true, color: '0E7490' });
         const phPng = getCanvasPng('chart-water-ph');
         const salPng = getCanvasPng('chart-water-sal');
         s6.addShape(pptx.ShapeType.roundRect, { x: 0.55, y: 1.65, w: 5.95, h: 5.1, fill: { color: CARD }, line: { color: BORDER, pt: 1 }, rectRadius: 0.14 });
@@ -3925,7 +3983,7 @@
         s6.addText('กราฟแนวโน้มค่าความเค็มรายรอบ (เกณฑ์ 29 – 35 ppt)', { x: 7.08, y: 1.82, w: 5.45, h: 0.32, fontFace: FONT, fontSize: 12.5, bold: true, color: NAVY });
         if (salPng) s6.addImage({ data: salPng, x: 7.03, y: 2.25, w: 5.55, h: 4.3 });
 
-        // Slide 8: AquaHealth (Deferred)
+        // Slide 8: AquaHealth
         const s7 = pptx.addSlide();
         addHeader(s7, '08 · UNIT 05 · AQUAHEALTH', '5. งานสุขภาพสัตว์น้ำ', 'เว้นไว้ก่อน');
         s7.addShape(pptx.ShapeType.roundRect, { x: 2.2, y: 2.4, w: 8.9, h: 2.6, fill: { color: CARD }, line: { color: BORDER, pt: 1.2 }, rectRadius: 0.18 });
@@ -3934,20 +3992,23 @@
 
         // Slide 9: AquaService Pending Repairs
         const s8 = pptx.addSlide();
-        addHeader(s8, '09 · UNIT 06 · AQUASERVICE', 'รายการแจ้งซ่อมที่ยังไม่ได้ดำเนินการ', d.repairs.headline);
-        s8.addText(`งานอาคารสถานที่: ${fmtNum(d.repairs.buildingPending)} รายการ   ·   งานเทคนิค: ${fmtNum(d.repairs.techPending)} รายการ   ·   ค้างเกิน 30 วัน: ${fmtNum(d.repairs.overdueCount)} รายการ`,
+        addHeader(s8, '09 · UNIT 06 · AQUASERVICE', 'รายการแจ้งซ่อมที่ยังไม่ได้ดำเนินการ', rep.headline);
+        s8.addText(`งานอาคารสถานที่: ${fmtNum(rep.buildingPending)} รายการ   ·   งานเทคนิค: ${fmtNum(rep.techPending)} รายการ   ·   ค้างเกิน 30 วัน: ${fmtNum(rep.overdueCount)} รายการ`,
           { x: 0.55, y: 1.12, w: 12.23, h: 0.38, fontFace: FONT, fontSize: 12.5, bold: true, color: 'B91C1C' });
-        const repTop = (d.repairs.items || []).slice(0, 10);
+        const repTop = (rep.items || []).slice(0, 10);
         if (repTop.length) {
           const rTbl = [
-            ['กลุ่มงาน', 'สถานที่ / อุปกรณ์', 'รายละเอียดอาการ', 'สถานะ', 'ค้าง (วัน)'].map(t => ({ text: t, options: { bold: true, fill: NAVY, color: 'FFFFFF', align: 'center', fontSize: 10.5 } })),
-            ...repTop.map(it => [
-              it.deptLabel || it.dept || '-',
-              it.location || '-',
-              (it.issue || '-').slice(0, 70),
-              it.status || '-',
-              it.daysPending !== null && it.daysPending !== undefined ? `${it.daysPending} วัน` : '-'
-            ].map((v, ci) => ({ text: String(v), options: { fontSize: 10, align: ci === 4 ? 'right' : 'left' } })))
+            ['หมวดงาน', 'อาคาร / สถานที่', 'รายละเอียดอาการ', 'สถานะ', 'ค้าง (วัน)'].map(t => ({ text: t, options: { bold: true, fill: NAVY, color: 'FFFFFF', align: 'center', fontSize: 10.5 } })),
+            ...repTop.map(it => {
+              const dp = sanitizeDaysPending(it.daysPending);
+              return [
+                it.category || '-',
+                `${it.building || ''} · ${it.location || ''}`.replace(/^ · | · $/g, '') || '-',
+                String(it.detail || '-').slice(0, 70),
+                it.status || '-',
+                dp !== null ? `${dp} วัน` : (it.reportedDate || '-')
+              ].map((v, ci) => ({ text: String(v), options: { fontSize: 10, align: ci === 4 ? 'right' : 'left' } }));
+            })
           ];
           s8.addTable(rTbl, { x: 0.55, y: 1.6, w: 12.23, colW: [1.8, 2.5, 4.93, 1.8, 1.2], border: { pt: 0.75, color: BORDER }, fontFace: FONT, rowH: 0.45 });
         }
@@ -4094,7 +4155,7 @@
       const shareBox = document.getElementById('lock-share-box');
       const shareInput = document.getElementById('lock-share-url');
 
-      if (mEl && d) mEl.textContent = `${d.label} (${state.month})`;
+      if (mEl && d) mEl.textContent = `${d.monthName} (${state.month})`;
       if (meta.locked) {
         if (tEl) tEl.textContent = `สถานะ: ล็อกค่าเรียบร้อยแล้ว (โดย ${meta.lockedBy || 'ADMIN'})`;
         if (descEl) descEl.textContent = `ล็อกเมื่อ ${formatLockTimestamp(meta.lockedAt)} · ทุกคนที่เปิดเดือนนี้จะเห็นค่าที่ล็อกไว้คงที่จนกว่า ADMIN จะปลดล็อก`;
@@ -4185,7 +4246,7 @@
 
       // Capture crisp PNG snapshots of all Chart.js canvases for 100% true offline viewing (even with Wi-Fi OFF)
       const chartImages = {};
-      ['chart-edu-visitors', 'chart-edu-fb', 'chart-water-ph', 'chart-water-sal'].forEach(cid => {
+      ['chart-edu-ratio', 'chart-edu-fb', 'chart-water-ph', 'chart-water-sal'].forEach(cid => {
         const png = getCanvasPng(cid);
         if (png) chartImages[cid] = png;
       });
@@ -4241,7 +4302,7 @@
 
     function applyReadOnlyExternalChrome(badgeLabel) {
       _isReadOnlyExternalMode = true;
-      ['remote-btn', 'sso-badge-slot', 'data-source-btn'].forEach(id => {
+      ['remote-btn', 'sso-badge-slot', 'sync-live-btn'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.classList.add('hidden');
       });
@@ -4424,7 +4485,7 @@
       const dlg = document.getElementById('export-dialog');
       const mEl = document.getElementById('export-dialog-month');
       const snap = SNAPSHOTS[state.month];
-      if (mEl && snap) mEl.textContent = snap.label + ' (' + state.month + ')';
+      if (mEl && snap) mEl.textContent = snap.monthName + ' (' + state.month + ')';
       const st = document.getElementById('export-status-bar');
       if (st) { st.classList.add('hidden'); st.textContent = ''; }
       if (dlg) dlg.showModal();
@@ -4522,6 +4583,72 @@
       }
     }
 
+    // Wire missing top-bar & demo controls (Chrome Hide/Unhide, Wordmark Home, Demo Login/Signout)
+    function enterPresentation() {
+      state.loggedIn = true;
+      const gate = document.getElementById('login-gate');
+      const deck = document.getElementById('app-deck');
+      if (gate) gate.classList.add('hidden');
+      if (deck) deck.classList.remove('hidden');
+      scaleAllFrames();
+      renderAll();
+      if (typeof window.__aquaReportBroadcastState === 'function') window.__aquaReportBroadcastState();
+    }
+
+    (function wireCoreDeckControls() {
+      const hideBtn = document.getElementById('hide-chrome-btn');
+      const unhideBtn = document.getElementById('unhide-chrome-btn');
+      const wordmarkBtn = document.getElementById('wordmark-top-btn');
+      const demoForm = document.getElementById('sso-login-form');
+      const faceBtn = document.getElementById('faceid-login-btn');
+      const signoutBtn = document.getElementById('signout-btn');
+
+      if (hideBtn) {
+        hideBtn.addEventListener('click', () => {
+          document.body.classList.add('chrome-hidden');
+          scaleAllFrames();
+          if (typeof window.__aquaReportBroadcastState === 'function') window.__aquaReportBroadcastState();
+        });
+      }
+      if (unhideBtn) {
+        unhideBtn.addEventListener('click', () => {
+          document.body.classList.remove('chrome-hidden');
+          scaleAllFrames();
+          if (typeof window.__aquaReportBroadcastState === 'function') window.__aquaReportBroadcastState();
+        });
+      }
+      if (wordmarkBtn) {
+        wordmarkBtn.addEventListener('click', () => scrollToSlide(0));
+      }
+      if (demoForm) {
+        demoForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          enterPresentation();
+        });
+      }
+      if (faceBtn) {
+        faceBtn.addEventListener('click', () => {
+          const msg = document.getElementById('sso-status-msg');
+          if (msg) msg.textContent = 'ยืนยันตัวตนสำเร็จ (Demo)';
+          setTimeout(enterPresentation, 220);
+        });
+      }
+      if (signoutBtn) {
+        signoutBtn.addEventListener('click', () => {
+          state.loggedIn = false;
+          document.getElementById('app-deck').classList.add('hidden');
+          document.getElementById('login-gate').classList.remove('hidden');
+        });
+      }
+    })();
+
+    // Auto-enter Demo view ONLY when rendered inside an embedded preview iframe without WaghorAuth
+    window.addEventListener('load', () => {
+      if (typeof window.WaghorAuth === 'undefined' && !state.loggedIn && window.self !== window.top) {
+        enterPresentation();
+      }
+    });
+
     // Real Waghor Central SSO auto-bridge (bypassed in Offline Locked HTML or Public Share Link)
     window.addEventListener('load', () => {
       if (typeof bootOfflineOrSharedMode === 'function' && bootOfflineOrSharedMode()) {
@@ -4586,7 +4713,7 @@
       const blackoutOverlay = document.getElementById('remote-blackout-overlay');
       const toastEl = document.getElementById('remote-toast');
 
-      const PEERJS_CDN = 'https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js';
+      const PEERJS_CDN = 'https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';
       const QRCODE_CDN = 'https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js';
       const laserDot = document.getElementById('remote-laser-dot');
       let peer = null;
