@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'waghor-aquaschedule-';
-const CACHE_NAME = 'waghor-aquaschedule-v1.2.5';
+const CACHE_NAME = 'waghor-aquaschedule-v1.2.7';
 const FETCH_TIMEOUT_MS = 4000;
 
 const ASSETS_TO_CACHE = [
@@ -9,7 +9,7 @@ const ASSETS_TO_CACHE = [
   './assets/logo.webp',
   './assets/calendar-icon.webp',
   './assets/waka-mascot.webp',
-  '../shared/splash/waghor_splash.css?v=20261221',
+  '../shared/splash/waghor_splash.css?v=20261223',
   '../shared/splash/waghor_splash.js?v=20261221',
   '/WaghorHub/icons/splash-dolphin-emblem.webp',
   '../shared/auth/waghor_auth.css?v=20261219',
@@ -28,13 +28,13 @@ const ALLOWED_CDN_ORIGINS = new Set([
   'https://unpkg.com'
 ]);
 
-function fetchWithTimeout(request, timeoutMs = FETCH_TIMEOUT_MS) {
+function fetchWithTimeout(request, timeoutMs = FETCH_TIMEOUT_MS, fetchInit = {}) {
   if (typeof AbortController === 'undefined') {
-    return fetch(request);
+    return fetch(request, fetchInit);
   }
   const controller = new AbortController();
   const timerId = setTimeout(() => controller.abort(), timeoutMs);
-  return fetch(request, { signal: controller.signal }).finally(() => {
+  return fetch(request, Object.assign({}, fetchInit, { signal: controller.signal })).finally(() => {
     clearTimeout(timerId);
   });
 }
@@ -44,12 +44,15 @@ self.addEventListener('install', (event) => {
     caches.open(CACHE_NAME)
       .then((cache) =>
         Promise.allSettled(
-          ASSETS_TO_CACHE.map((asset) =>
-            cache.add(asset).catch((err) => {
+          ASSETS_TO_CACHE.map((asset) => {
+            const req = (asset === './' || asset === './index.html' || asset === './manifest.json')
+              ? new Request(asset, { cache: 'reload' })
+              : asset;
+            return cache.add(req).catch((err) => {
               console.warn('AquaSchedule SW pre-cache notice:', asset, err);
               throw err;
-            })
-          )
+            });
+          })
         )
       )
       .then(() => self.skipWaiting())
@@ -122,10 +125,10 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Network-first with timeout fallback for HTML navigations (lie-fi resilience)
+  // Network-first with HTTP revalidation & timeout fallback for HTML navigations
   if (request.mode === 'navigate' || request.destination === 'document') {
     event.respondWith(
-      fetchWithTimeout(request, FETCH_TIMEOUT_MS)
+      fetchWithTimeout(request, FETCH_TIMEOUT_MS, { cache: 'no-cache' })
         .then((response) => {
           if (isCacheableResponse(response, url)) {
             const clone = response.clone();
