@@ -461,6 +461,114 @@
       border-color: rgba(249, 115, 22, 0.4);
       background: var(--orange-soft);
     }
+    .waghor-sync-pill-btn.hidden {
+      display: none !important;
+    }
+
+    /* Mobile 2-row responsive top header (<768px) — prevents SSO badge & action overflow */
+    @media (max-width: 767px) {
+      .waghor-header-inner {
+        height: auto !important;
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) auto !important;
+        align-items: center !important;
+        column-gap: 8px !important;
+        row-gap: 8px !important;
+        padding: max(8px, env(safe-area-inset-top, 0px)) 12px 10px 12px !important;
+      }
+      .waghor-header-brand {
+        grid-column: 1;
+        grid-row: 1;
+        min-width: 0;
+        gap: 8px !important;
+      }
+      .waghor-header-logo {
+        width: 36px !important;
+        height: 36px !important;
+      }
+      .waghor-header-brand h1 {
+        font-size: 0.9375rem !important;
+        line-height: 1.25 !important;
+      }
+      .waghor-header-status {
+        flex-wrap: nowrap !important;
+        gap: 5px !important;
+        font-size: 11px !important;
+      }
+      .waghor-header-controls {
+        display: contents !important;
+      }
+      #wsu-font-controls {
+        display: none !important;
+      }
+      .waghor-header-actions {
+        grid-column: 2;
+        grid-row: 1;
+        display: flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+        flex-shrink: 0;
+      }
+      .waghor-header-actions #lockModeBtn {
+        min-height: 40px !important;
+        height: 40px !important;
+        padding: 0 10px !important;
+        border-radius: 10px !important;
+        font-size: 12px !important;
+        gap: 4px !important;
+      }
+      .waghor-header-actions #openSyncSettingsBtn,
+      .waghor-header-actions #themeToggleBtn {
+        min-width: 40px !important;
+        min-height: 40px !important;
+        width: 40px !important;
+        height: 40px !important;
+        border-radius: 10px !important;
+      }
+      #waghor-user-badge {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        width: 100%;
+        min-width: 0;
+      }
+      #waghor-user-badge:empty {
+        display: none;
+      }
+      #waghor-user-badge .waghor-auth-badge {
+        display: flex !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        gap: 6px !important;
+        padding: 5px 6px 5px 12px !important;
+        border-radius: 14px !important;
+      }
+      #waghor-user-badge .waghor-auth-badge-info {
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+      }
+      #waghor-user-badge .waghor-auth-badge-name {
+        font-size: 13px !important;
+        max-width: none !important;
+      }
+      #waghor-user-badge .waghor-auth-badge-role {
+        font-size: 11px !important;
+        max-width: none !important;
+      }
+      #waghor-user-badge .waghor-auth-badge-bio {
+        flex-shrink: 0 !important;
+        min-height: 32px !important;
+        padding: 4px 9px !important;
+        font-size: 11px !important;
+      }
+      #waghor-user-badge .waghor-auth-badge-logout {
+        flex-shrink: 0 !important;
+        min-height: 36px !important;
+        padding: 5px 11px !important;
+        font-size: 12px !important;
+      }
+    }
   
 /* === WAGHOR FLOATING PILL BOTTOM NAV === */
 :is(a, button, input, select, textarea, [tabindex]) {
@@ -1740,15 +1848,15 @@ html[data-theme="dark"] .waka-pill-btn:hover,
   <div class="relative z-10 min-h-screen flex flex-col">
     <!-- Top Header -->
     <header class="glass-nav sticky top-0 z-30">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="waghor-header-inner max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
         <!-- Brand Identity -->
-        <div class="flex items-center gap-3 min-w-0">
-          <div class="w-12 h-12 flex items-center justify-center shrink-0">
+        <div class="waghor-header-brand flex items-center gap-3 min-w-0">
+          <div class="waghor-header-logo w-12 h-12 flex items-center justify-center shrink-0">
             <img src="./assets/logo.webp" alt="โลโก้พิพิธภัณฑ์สัตว์น้ำหว้ากอ" width="48" height="48" decoding="async" class="w-full h-full object-contain" />
           </div>
           <div class="min-w-0">
             <h1 class="text-base sm:text-lg font-bold tracking-tight truncate leading-tight">ตารางนำชม พิพิธภัณฑ์สัตว์น้ำหว้ากอ</h1>
-            <div class="flex items-center gap-2 text-xs flex-wrap" style="color: var(--ink-muted);">
+            <div class="waghor-header-status flex items-center gap-2 text-xs flex-wrap" style="color: var(--ink-muted);">
               <span id="syncStatusDot" class="inline-block w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
               <span id="syncStatusText" class="truncate">ข้อมูลชีต ตารางนำชม_หว้ากอ (พร้อมใช้งาน)</span>
               <button id="syncRetryBtn" type="button" class="waghor-sync-pill-btn hidden" aria-label="ลองซิงค์ข้อมูลจาก Google Sheet อีกครั้ง">ลองซิงค์ใหม่</button>
@@ -1758,23 +1866,25 @@ html[data-theme="dark"] .waka-pill-btn:hover,
         </div>
 
         <!-- Right Controls -->
-        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <div class="waghor-header-controls flex items-center gap-1.5 sm:gap-2 shrink-0">
           <div id="wsu-font-controls" class="hidden sm:flex items-center no-print"></div>
           <div id="waghor-user-badge" class="shrink-0"></div>
 
-          <button id="lockModeBtn" type="button" aria-pressed="false" class="btn-press min-h-[44px] px-2.5 sm:px-3 rounded-xl border text-xs sm:text-sm font-medium flex items-center gap-1.5" style="background: var(--surface-solid); border-color: var(--orange-500); color: var(--orange-600);" aria-label="สลับโหมดล็อกการแก้ไข">
-            <i data-lucide="lock" class="w-4 h-4"></i>
-            <span class="md:hidden" id="lockModeLabelMobile">ล็อก</span>
-            <span class="hidden md:inline" id="lockModeLabel">ล็อกดูอย่างเดียว</span>
-          </button>
+          <div class="waghor-header-actions flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <button id="lockModeBtn" type="button" aria-pressed="false" class="btn-press min-h-[44px] px-2.5 sm:px-3 rounded-xl border text-xs sm:text-sm font-medium flex items-center gap-1.5" style="background: var(--surface-solid); border-color: var(--orange-500); color: var(--orange-600);" aria-label="สลับโหมดล็อกการแก้ไข">
+              <i data-lucide="lock" class="w-4 h-4"></i>
+              <span class="md:hidden" id="lockModeLabelMobile">ล็อก</span>
+              <span class="hidden md:inline" id="lockModeLabel">ล็อกดูอย่างเดียว</span>
+            </button>
 
-          <button id="openSyncSettingsBtn" type="button" class="btn-press min-w-[44px] min-h-[44px] w-11 h-11 rounded-xl border flex items-center justify-center" style="background: var(--surface-solid); border-color: var(--border-strong); color: var(--ink-secondary);" aria-label="ตั้งค่าการเชื่อมต่อและสำรองข้อมูล" title="ตั้งค่าการเชื่อมต่อและสำรองข้อมูล" aria-haspopup="dialog" aria-controls="syncSettingsModal">
-            <i data-lucide="settings" class="w-4 h-4"></i>
-          </button>
+            <button id="openSyncSettingsBtn" type="button" class="btn-press min-w-[44px] min-h-[44px] w-11 h-11 rounded-xl border flex items-center justify-center" style="background: var(--surface-solid); border-color: var(--border-strong); color: var(--ink-secondary);" aria-label="ตั้งค่าการเชื่อมต่อและสำรองข้อมูล" title="ตั้งค่าการเชื่อมต่อและสำรองข้อมูล" aria-haspopup="dialog" aria-controls="syncSettingsModal">
+              <i data-lucide="settings" class="w-4 h-4"></i>
+            </button>
 
-          <button id="themeToggleBtn" type="button" class="btn-press min-w-[44px] min-h-[44px] w-11 h-11 rounded-xl border flex items-center justify-center" style="background: var(--surface-solid); border-color: var(--border-strong); color: var(--ink-secondary);" aria-label="สลับโหมดสว่างหรือโหมดมืดอุโมงค์ปลา" aria-pressed="false">
-            <i data-lucide="moon" id="themeIcon" class="w-4 h-4"></i>
-          </button>
+            <button id="themeToggleBtn" type="button" class="btn-press min-w-[44px] min-h-[44px] w-11 h-11 rounded-xl border flex items-center justify-center" style="background: var(--surface-solid); border-color: var(--border-strong); color: var(--ink-secondary);" aria-label="สลับโหมดสว่างหรือโหมดมืดอุโมงค์ปลา" aria-pressed="false">
+              <i data-lucide="moon" id="themeIcon" class="w-4 h-4"></i>
+            </button>
+          </div>
         </div>
       </div>
     </header>
@@ -6960,7 +7070,11 @@ function sendWaghorPush(payload) {
         // Sheet & Month selectors (kept in sync)
         const sheetSel = document.getElementById('sheetSelector');
         const schedMonthSel = document.getElementById('scheduleMonthSelect');
-        const optionsHtml = SHEET_TABS.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(SHEET_LABELS[t] || t)} (${escapeHtml(t)})</option>`).join('');
+        const optionsHtml = SHEET_TABS.map(t => {
+          const lbl = SHEET_LABELS[t];
+          const display = lbl ? (lbl.includes(`(${t})`) ? lbl : `${lbl} (${t})`) : t;
+          return `<option value="${escapeHtml(t)}">${escapeHtml(display)}</option>`;
+        }).join('');
         if (sheetSel) {
           sheetSel.innerHTML = optionsHtml;
           sheetSel.value = state.currentSheet;

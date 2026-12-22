@@ -42,7 +42,7 @@
   <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../shared/auth/waghor_auth.css?v=20261222" />
-  <script src="../shared/auth/waghor_auth.js?v=20261222b"></script>
+  <script src="../shared/auth/waghor_auth.js?v=20261222"></script>
 
   <style>
     /* =========================================================================
@@ -4618,6 +4618,74 @@ html[data-theme="dark"] .ai-voice-fab-dot {
   border-color: #E11D48 !important;
   background: #FFF1F2;
 }
+/* Phase 2A: Urgent Repair Button, Urgent Card, Tank Thumb, Undo Toast */
+#aiUrgentMicBtn {
+  background: linear-gradient(135deg, #DC2626 0%, #B91C1C 100%);
+  color: #FFFFFF;
+  border: 1.5px solid #991B1B;
+  box-shadow: 0 3px 10px rgba(220, 38, 38, 0.24);
+}
+#aiUrgentMicBtn:hover {
+  background: linear-gradient(135deg, #B91C1C 0%, #991B1B 100%);
+}
+#aiUrgentMicBtn.is-listening {
+  box-shadow: 0 0 0 5px rgba(220, 38, 38, 0.28);
+  animation: wgAiMicPulse 1.2s ease-in-out infinite;
+}
+.ai-wl-card--urgent {
+  background: linear-gradient(180deg, #FEF2F2 0%, #FFFFFF 100%) !important;
+  border: 2px solid #DC2626 !important;
+  box-shadow: 0 4px 16px rgba(220, 38, 38, 0.12);
+}
+[data-theme="dark"] .ai-wl-card--urgent {
+  background: linear-gradient(180deg, rgba(220, 38, 38, 0.20) 0%, #1D2229 100%) !important;
+  border-color: #F87171 !important;
+}
+.ai-wl-tank-thumb-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: rgba(14, 116, 144, 0.06);
+  border: 1px solid rgba(14, 116, 144, 0.16);
+}
+[data-theme="dark"] .ai-wl-tank-thumb-row {
+  background: rgba(56, 189, 248, 0.08);
+  border-color: rgba(56, 189, 248, 0.22);
+}
+.ai-wl-tank-thumb {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid rgba(11, 31, 58, 0.12);
+  background: #E2E8F0;
+}
+.ai-mode-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 4px; border-radius: 14px; background: rgba(15,23,42,.06); margin-bottom: 10px; }
+    html.dark .ai-mode-tabs { background: rgba(255,255,255,.08); }
+    .ai-mode-tab { min-height: 44px; border-radius: 10px; font-size: 13px; font-weight: 700; color: #475569; transition: all .15s ease; }
+    html.dark .ai-mode-tab { color: #cbd5e1; }
+    .ai-mode-tab.is-active { background: #ffffff; color: #0f172a; box-shadow: 0 1px 4px rgba(15,23,42,.12); }
+    html.dark .ai-mode-tab.is-active { background: #0284c7; color: #ffffff; }
+    .ai-walkthrough-btn.is-on { background: #0d9488 !important; color: #ffffff !important; border-color: #0d9488 !important; }
+    .ai-macro-chip { min-height: 36px; padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; white-space: nowrap; transition: background .15s; }
+    .ai-macro-chip:hover { background: #e0f2fe; border-color: #38bdf8; }
+    html.dark .ai-macro-chip { background: #1e293b; border-color: #334155; color: #e2e8f0; }
+    .ai-undo-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #0B1F3A;
+  color: #FFFFFF;
+  box-shadow: 0 8px 24px rgba(11, 31, 58, 0.28);
+}
+.ai-undo-bar[hidden] { display: none !important; }
 [data-theme="dark"] .ai-wl-input.is-missing {
   border-color: #FB7185 !important;
   background: rgba(225, 29, 72, 0.14);
@@ -5471,6 +5539,39 @@ html[data-theme="dark"] .ai-voice-fab-dot {
         <p id="aiRouterUrlFeedback" class="text-xs mt-1.5 text-slate-600 ai-wl-muted" role="status" aria-live="polite">วางลิงก์ /exec ที่ได้จากการ Deploy สคริปต์ Waghor_AI_Router/Code.gs (บันทึกไว้ในเครื่องนี้)</p>
       </div>
 
+      <!-- Phase 2C: Mode Switcher (Record vs Query/Briefing) & Offline Queue Bar -->
+      <div class="ai-mode-tabs" role="tablist" aria-label="โหมดผู้ช่วยเสียง Waghor AI">
+        <button type="button" id="aiTabRecordBtn" class="ai-mode-tab is-active" role="tab" aria-selected="true">🎙️ บันทึกงาน / แจ้งซ่อม</button>
+        <button type="button" id="aiTabQueryBtn" class="ai-mode-tab" role="tab" aria-selected="false">💬 ถามข้อมูล / สรุปวันนี้</button>
+      </div>
+
+      <div id="aiOfflineQueueBar" class="mb-2.5 p-2.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-950 text-xs flex flex-wrap items-center justify-between gap-2" role="status" hidden>
+        <span id="aiOfflineQueueText" class="font-bold">📦 มีคิวออฟไลน์รอซิงก์ 0 รายการ</span>
+        <button type="button" id="aiSyncOfflineBtn" class="min-h-[36px] px-3 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold">ซิงก์คิวตอนนี้</button>
+      </div>
+
+      <!-- Phase 2C: Voice Query & Daily Briefing Panel -->
+      <div id="aiQueryPanel" class="p-3.5 rounded-2xl border border-cyan-200 bg-cyan-50/50 ai-wl-subbox space-y-3" hidden>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold text-cyan-900">ถามข้อมูลหน้างานหรือฟังสรุปประจำวัน (อ่านอย่างเดียว)</span>
+          <button type="button" id="aiQuerySpeakBtn" class="min-h-[36px] px-3 py-1 rounded-lg bg-cyan-700 hover:bg-cyan-800 text-white text-xs font-bold" hidden>🔊 อ่านสรุป</button>
+        </div>
+        <div class="flex flex-wrap gap-1.5" id="aiQueryQuickChips">
+          <button type="button" class="ai-macro-chip" data-qtype="schedule">🚌 คณะเข้าชมวันนี้</button>
+          <button type="button" class="ai-macro-chip" data-qtype="repairs">🔧 งานซ่อมค้าง</button>
+          <button type="button" class="ai-macro-chip" data-qtype="water">🧪 ค่าน้ำล่าสุด</button>
+          <button type="button" class="ai-macro-chip" data-qtype="shift_summary">📋 สรุปงานก่อนเลิกกะ</button>
+          <button type="button" class="ai-macro-chip" data-qtype="all">✨ สรุปภาพรวมทั้งหมด</button>
+        </div>
+        <div class="flex gap-2">
+          <input type="text" id="aiQueryInput" class="ai-wl-input flex-1 min-h-[44px] px-3 py-2 rounded-xl text-base" placeholder="พิมพ์หรือพูดคำถาม เช่น วันนี้มีกี่คณะ หรือ ค่าน้ำล่าสุด..." />
+          <button type="button" id="aiQueryMicBtn" class="min-w-[44px] min-h-[44px] px-3 rounded-xl border border-cyan-300 bg-white text-cyan-800 font-bold" aria-label="พูดคำถาม">🎙️</button>
+          <button type="button" id="aiQueryRunBtn" class="min-h-[44px] px-4 rounded-xl bg-cyan-700 hover:bg-cyan-800 text-white text-sm font-bold shrink-0">ถาม</button>
+        </div>
+        <div id="aiQueryResultWrap" class="space-y-2" hidden></div>
+      </div>
+
+      <div id="aiRecordModeContainer">
       <!-- Input & Microphone Box -->
       <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/80 ai-wl-subbox">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
@@ -5481,6 +5582,25 @@ html[data-theme="dark"] .ai-voice-fab-dot {
           </div>
         </div>
 
+        <!-- Phase 2C: Hands-Free Walk-Through Mode Banner -->
+        <div id="aiWalkthroughBanner" class="mb-2 p-2.5 rounded-xl bg-teal-50 border border-teal-300 text-teal-950 text-xs flex flex-wrap items-center justify-between gap-2" hidden>
+          <span class="font-bold">🎧 โหมดเดินตรวจมือเปียกเปิดอยู่ — พูดทีละตู้ ระบบจะอ่านทวน และพูด "ตกลง"/"ยืนยัน" หรือแตะปุ่มเพื่อบันทึกได้ทันที</span>
+          <button type="button" id="aiStopWalkthroughBtn" class="px-2.5 py-1 rounded-lg bg-white border border-teal-300 text-teal-900 font-semibold">ปิดโหมดมือเปียก</button>
+        </div>
+
+        <!-- Phase 2B: Routine Macro Quick Chips -->
+        <div id="aiMacroBar" class="mb-2 flex items-center gap-1.5 overflow-x-auto pb-1">
+          <button type="button" class="ai-macro-chip" data-macro="morning_saltwater_all">🌊 โซนทะเลปกติทั้งหมด</button>
+          <button type="button" class="ai-macro-chip" data-macro="morning_freshwater_all">💧 โซนน้ำจืดปกติทั้งหมด</button>
+          <button type="button" class="ai-macro-chip" data-macro="morning_all_owned">✅ ทุกตู้ของฉันปกติทั้งหมด</button>
+        </div>
+
+        <!-- Urgent Mode Active Banner (Phase 2A) -->
+        <div id="aiUrgentModeBanner" class="mb-2 p-2.5 rounded-xl bg-rose-50 border border-rose-300 text-rose-900 text-xs flex flex-wrap items-center justify-between gap-2" hidden>
+          <span class="font-bold">🚨 โหมดแจ้งซ่อมด่วน — พูดตำแหน่งและอาการได้เลย เน้นไว (ไม่แนบรูป)</span>
+          <button type="button" id="aiExitUrgentModeBtn" class="px-2.5 py-1 rounded-lg bg-white border border-rose-300 text-rose-800 font-semibold hover:bg-rose-100">สลับโหมดปกติ</button>
+        </div>
+
         <textarea id="aiWorklogTextarea" rows="3" maxlength="3000" class="ai-wl-input w-full p-3 rounded-xl text-base resize-y focus:outline-none focus:ring-2 focus:ring-sky-500" placeholder="เช่น รอบเช้าตรวจตู้ B1 ปลาว่ายปกติ ให้อาหารปกติ ดูดตะกอนซักใยกรอง ส่วนตู้ B2 ปั๊มน้ำเสียงดัง แจ้งซ่อมปั๊มหมุนเวียนตู้ B2..."></textarea>
 
         <!-- Live Interim Voice Transcript -->
@@ -5488,13 +5608,37 @@ html[data-theme="dark"] .ai-voice-fab-dot {
 
         <!-- Fallback Guidance when Web Speech API is unsupported or blocked -->
         <div id="aiSpeechFallbackBox" class="mt-2 p-2.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs leading-relaxed" role="note" hidden></div>
+        <!-- Phase 2B: Attached Photo Preview (Normal Mode Only) -->
+        <div id="aiPhotoPreviewWrap" class="mt-2 p-2 rounded-xl border border-sky-200 bg-white ai-wl-subbox flex items-center justify-between gap-2" hidden>
+          <div class="flex items-center gap-2 min-w-0">
+            <img id="aiPhotoPreviewImg" src="" alt="รูปแนบสำหรับ AI วิเคราะห์" class="w-12 h-12 rounded-lg object-cover border border-slate-200 shrink-0" />
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-slate-800 truncate" id="aiPhotoFileName">รูปภาพแนบแล้ว</div>
+              <div class="text-[11px] text-slate-500">AI จะวิเคราะห์ภาพร่วมกับข้อความเสียง (เฉพาะโหมดปกติ)</div>
+            </div>
+          </div>
+          <button type="button" id="aiPhotoRemoveBtn" class="min-h-[36px] px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold shrink-0">ลบรูป</button>
+        </div>
 
         <div class="mt-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
-          <div class="flex items-center gap-2.5">
+          <div class="flex flex-wrap items-center gap-2">
             <button type="button" id="aiMicBtn" class="min-w-[48px] min-h-[48px] px-3.5 rounded-xl border border-slate-300 bg-white text-slate-800 ai-wl-chip inline-flex items-center justify-center gap-2 text-sm font-semibold transition" aria-pressed="false" aria-label="พูดบันทึกงานภาษาไทย">
               <svg class="w-5 h-5 shrink-0" aria-hidden="true"><use href="#i-mic"/></svg>
               <span id="aiMicBtnLabel">พูดด้วยเสียง</span>
             </button>
+            <button type="button" id="aiUrgentMicBtn" class="min-w-[48px] min-h-[48px] px-3.5 rounded-xl inline-flex items-center justify-center gap-1.5 text-sm font-bold transition" aria-pressed="false" aria-label="พูดแจ้งซ่อมด่วน" hidden>
+              <span aria-hidden="true">🚨</span>
+              <span id="aiUrgentMicBtnLabel">แจ้งซ่อมด่วน</span>
+            </button>
+            <button type="button" id="aiWalkthroughBtn" class="ai-walkthrough-btn min-w-[44px] min-h-[48px] px-3 rounded-xl border border-teal-300 bg-teal-50 text-teal-900 inline-flex items-center justify-center gap-1.5 text-xs font-bold transition" aria-pressed="false" title="โหมดเดินตรวจมือเปียก (Beep + TTS + ยืนยันด้วยเสียงหรือปุ่ม)">
+              <span aria-hidden="true">🎧</span>
+              <span>มือเปียก</span>
+            </button>
+            <button type="button" id="aiPhotoBtn" class="min-w-[44px] min-h-[48px] px-3 rounded-xl border border-slate-300 bg-white text-slate-700 ai-wl-chip inline-flex items-center justify-center gap-1.5 text-xs font-semibold transition" title="แนบรูปประกอบให้ AI วิเคราะห์ (เฉพาะโหมดปกติ)">
+              <span aria-hidden="true">📷</span>
+              <span id="aiPhotoBtnLabel">แนบรูป</span>
+            </button>
+            <input type="file" id="aiPhotoInput" accept="image/*" capture="environment" hidden />
             <span id="aiCharCounter" class="text-xs text-slate-500 ai-wl-muted tabular-nums">0 / 3,000</span>
           </div>
 
@@ -5538,6 +5682,15 @@ html[data-theme="dark"] .ai-voice-fab-dot {
           <ul id="aiUnmatchedList" class="space-y-1.5 text-xs text-slate-700 ai-wl-muted"></ul>
         </div>
 
+        <!-- 5-Second Delay-Send Undo Bar (Normal AquaCare Worklogs Only) -->
+        <div id="aiUndoToastBar" class="ai-undo-bar" role="status" aria-live="polite" hidden>
+          <span id="aiUndoToastMsg" class="text-xs font-semibold">กำลังบันทึกงานใน 5 วินาที...</span>
+          <div class="flex items-center gap-2">
+            <button type="button" id="aiUndoCancelBtn" class="min-h-[36px] px-3 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">ยกเลิก (Undo)</button>
+            <button type="button" id="aiUndoSendNowBtn" class="min-h-[36px] px-3 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-slate-950 text-xs font-bold">ส่งทันที</button>
+          </div>
+        </div>
+
         <!-- Validation Warning Before Commit -->
         <div id="aiCommitWarnBox" class="p-3 rounded-xl border border-rose-300 bg-rose-50 text-rose-900 text-xs font-semibold leading-relaxed" role="alert" hidden></div>
 
@@ -5559,6 +5712,7 @@ html[data-theme="dark"] .ai-voice-fab-dot {
         </div>
         <div id="aiCommitResultList" class="space-y-2"></div>
       </div>
+      </div><!-- /aiRecordModeContainer -->
     </div>
   </div>
 
@@ -5573,7 +5727,7 @@ html[data-theme="dark"] .ai-voice-fab-dot {
   const HUB_CONFIG = {
     name: "Waghor Hub",
     subtitle: "อุทยานวิทยาศาสตร์พระจอมเกล้า ณ หว้ากอ จ.ประจวบคีรีขันธ์",
-    version: "2.3.2",
+    version: "2.5.0",
     aiRouterUrl: "https://script.google.com/macros/s/AKfycby-69vDnmpGYhgeIyFdj1MSR_BCHWtApsCKe5D186lS4Zrk7X5rH3Gnp05moVQGfugRyw/exec",
     aiRouterUrlStorageKey: "waghor_ai_router_url",
     aqualabApiUrl: "https://script.google.com/macros/s/AKfycbzmysyXnWDb47Kgwfvw7wsNDYMDr03FQHa6OTa_Gjb5SBJh0Mqr9ANd81ryuEQulVq4/exec",
@@ -9161,13 +9315,93 @@ html[data-theme="dark"] .ai-voice-fab-dot {
       isAnalyzing: false,
       isCommitting: false,
       isListening: false,
+      voiceMode: "normal",
       recognition: null,
+      undoTimer: null,
+      undoCountdown: 0,
       allowedTanks: [],
+      exhibitCatalog: [],
+      urgentRecipientsPreview: {
+        count: 0,
+        labels: ["หัวหน้ากลุ่มพิพิธภัณฑ์สัตว์น้ำ", "หัวหน้ากลุ่มสนับสนุนฯ", "หัวหน้างานช่างเทคนิค", "ช่างเทคนิค"]
+      },
       careCards: [],
       serviceCards: [],
+      labCards: [],
+      checkCards: [],
+      logCards: [],
+      breedCards: [],
       unmatchedNotes: [],
+      photoBase64: "",
+      photoMimeType: "",
+      photoName: "",
+      walkthroughActive: false,
+      awaitingVoiceConfirm: false,
+      lastQuerySpeech: "",
       cardSeq: 1
     };
+
+    function findExhibitTankMeta(queryText) {
+      const q = String(queryText || "").trim();
+      if (!q) return null;
+      const qUpper = q.toUpperCase().replace(/^ตู้\s*/i, "").trim();
+      const qCompact = qUpper.replace(/[\s\-_]/g, "");
+
+      for (const t of aiWorklogState.allowedTanks) {
+        const tid = String(t.tank_id || "").trim().toUpperCase();
+        if (tid && (tid === qUpper || tid.replace(/[\s\-_]/g, "") === qCompact)) {
+          return {
+            tank_id: t.tank_id,
+            shortName: t.exhibit_short || t.tank_name || t.tank_id,
+            zone: t.water_type || "",
+            img: t.img || ""
+          };
+        }
+      }
+      for (const c of aiWorklogState.exhibitCatalog) {
+        const keys = [c.masterId, c.id, c.code].map(x => String(x || "").trim().toUpperCase()).filter(Boolean);
+        for (const k of keys) {
+          if (k === qUpper || k.replace(/[\s\-_]/g, "") === qCompact || (k.length >= 2 && qUpper.includes(k))) {
+            return {
+              tank_id: c.masterId || c.id,
+              shortName: c.shortName || c.code,
+              zone: c.zone || "",
+              img: c.img || ""
+            };
+          }
+        }
+      }
+      return null;
+    }
+
+    function syncAiVoiceModeUI() {
+      const isUrg = aiWorklogState.voiceMode === "urgent";
+      const banner = $("#aiUrgentModeBanner");
+      const analyzeBtn = $("#aiAnalyzeBtn");
+      const analyzeLbl = $("#aiAnalyzeBtnLabel");
+      if (banner) banner.hidden = !isUrg;
+      if (analyzeBtn) {
+        analyzeBtn.classList.toggle("from-rose-600", isUrg);
+        analyzeBtn.classList.toggle("to-red-700", isUrg);
+        analyzeBtn.classList.toggle("from-sky-600", !isUrg);
+        analyzeBtn.classList.toggle("to-blue-700", !isUrg);
+      }
+      if (analyzeLbl && !aiWorklogState.isAnalyzing) {
+        analyzeLbl.textContent = isUrg ? "วิเคราะห์แจ้งซ่อมด่วน" : "วิเคราะห์งาน";
+      }
+    }
+
+    function cancelAiUndoCountdown() {
+      if (aiWorklogState.undoTimer) {
+        clearInterval(aiWorklogState.undoTimer);
+        aiWorklogState.undoTimer = null;
+      }
+      aiWorklogState.undoCountdown = 0;
+      const bar = $("#aiUndoToastBar");
+      if (bar) bar.hidden = true;
+      const commitBtn = $("#aiCommitBtn");
+      if (commitBtn && !aiWorklogState.isCommitting) syncAiCommitFooterState();
+    }
 
     function getBangkokTodayIso() {
       try {
@@ -9186,6 +9420,11 @@ html[data-theme="dark"] .ai-voice-fab-dot {
 
     function getAiWorklogPerms(user) {
       if (!user || typeof user !== "object" || isSupportOnlyAccount(user)) {
+        return { allowed: false, canCare: false, canRepair: false };
+      }
+      const sid = String(user.staffId || user.staff_id || "").trim().toUpperCase();
+      const role = String(user.role || "").trim().toUpperCase();
+      if (sid.startsWith("DIR") || role === "VIEWER" || role === "DIRECTOR") {
         return { allowed: false, canCare: false, canRepair: false };
       }
       const perms = (user.permissions && typeof user.permissions === "object") ? user.permissions : {};
@@ -9282,6 +9521,8 @@ html[data-theme="dark"] .ai-voice-fab-dot {
       }
       if (addCareBtn) addCareBtn.hidden = !p.canCare;
       if (addServiceBtn) addServiceBtn.hidden = !p.canRepair;
+      const urgentMicBtn = $("#aiUrgentMicBtn");
+      if (urgentMicBtn) urgentMicBtn.hidden = !p.canRepair;
       syncAiVoiceOnboardingUI();
     }
 
@@ -9318,12 +9559,19 @@ html[data-theme="dark"] .ai-voice-fab-dot {
       aiWorklogState.isListening = false;
       const micBtn = $("#aiMicBtn");
       const micLabel = $("#aiMicBtnLabel");
+      const urgentBtn = $("#aiUrgentMicBtn");
+      const urgentLbl = $("#aiUrgentMicBtnLabel");
       const interimEl = $("#aiInterimTranscript");
       if (micBtn) {
         micBtn.classList.remove("is-listening");
         micBtn.setAttribute("aria-pressed", "false");
       }
       if (micLabel) micLabel.textContent = "พูดด้วยเสียง";
+      if (urgentBtn) {
+        urgentBtn.classList.remove("is-listening");
+        urgentBtn.setAttribute("aria-pressed", "false");
+      }
+      if (urgentLbl) urgentLbl.textContent = "แจ้งซ่อมด่วน";
       if (interimEl) {
         interimEl.textContent = "";
         interimEl.hidden = true;
@@ -9364,15 +9612,26 @@ html[data-theme="dark"] .ai-voice-fab-dot {
 
         rec.onstart = () => {
           aiWorklogState.isListening = true;
-          if (micBtn) {
-            micBtn.classList.add("is-listening");
-            micBtn.setAttribute("aria-pressed", "true");
+          const isUrg = aiWorklogState.voiceMode === "urgent";
+          const urgentBtn = $("#aiUrgentMicBtn");
+          const urgentLbl = $("#aiUrgentMicBtnLabel");
+          if (isUrg && urgentBtn) {
+            urgentBtn.classList.add("is-listening");
+            urgentBtn.setAttribute("aria-pressed", "true");
+            if (urgentLbl) urgentLbl.textContent = "หยุดฟัง (ด่วน)";
+          } else {
+            if (micBtn) {
+              micBtn.classList.add("is-listening");
+              micBtn.setAttribute("aria-pressed", "true");
+            }
+            if (micLbl) micLbl.textContent = "หยุดฟังเสียง";
           }
-          if (micLbl) micLbl.textContent = "หยุดฟังเสียง";
           const fb = $("#aiSpeechFallbackBox");
           if (fb) fb.hidden = true;
           if (interimEl) {
-            interimEl.textContent = "กำลังฟังเสียง (ภาษาไทย)... พูดสรุปงานได้เลย";
+            interimEl.textContent = isUrg
+              ? "🚨 กำลังฟังแจ้งซ่อมด่วน (ภาษาไทย)... พูดตำแหน่งและอาการได้เลย"
+              : "กำลังฟังเสียง (ภาษาไทย)... พูดสรุปงานได้เลย";
             interimEl.hidden = false;
           }
           clearAiSilenceTimer();
@@ -9463,6 +9722,7 @@ html[data-theme="dark"] .ai-voice-fab-dot {
 
     function closeAiWorklogModal() {
       if (aiWorklogState.isCommitting) return;
+      cancelAiUndoCountdown();
       stopAiSpeechRecognition();
       const modal = $("#aiWorklogModal");
       if (modal && modal.classList.contains("open")) {
@@ -9530,7 +9790,10 @@ html[data-theme="dark"] .ai-voice-fab-dot {
         building: String(src.building || "อาคารพิพิธภัณฑ์สัตว์น้ำ").trim() || "อาคารพิพิธภัณฑ์สัตว์น้ำ",
         location: String(src.location || "").trim(),
         subject: String(src.subject || "").trim(),
-        detail: String(src.detail || "").trim()
+        detail: String(src.detail || "").trim(),
+        isUrgent: Boolean(src.isUrgent === true),
+        urgentSuggested: Boolean(src.urgentSuggested || src.is_urgent_suggested),
+        urgentReason: String(src.urgentReason || src.urgent_reason || "").trim()
       };
     }
 
@@ -9557,7 +9820,11 @@ html[data-theme="dark"] .ai-voice-fab-dot {
     function syncAiCommitFooterState() {
       const enabledCare = aiWorklogState.careCards.filter(c => c.enabled && !c.saved);
       const enabledSrv = aiWorklogState.serviceCards.filter(c => c.enabled && !c.saved);
-      const totalSelected = enabledCare.length + enabledSrv.length;
+      const enabledLab = aiWorklogState.labCards.filter(c => c.enabled && !c.saved);
+      const enabledCheck = aiWorklogState.checkCards.filter(c => c.enabled && !c.saved);
+      const enabledLog = aiWorklogState.logCards.filter(c => c.enabled && !c.saved);
+      const enabledBreed = aiWorklogState.breedCards.filter(c => c.enabled && !c.saved);
+      const totalSelected = enabledCare.length + enabledSrv.length + enabledLab.length + enabledCheck.length + enabledLog.length + enabledBreed.length;
 
       const summaryEl = $("#aiSelectedSummary");
       const commitBtn = $("#aiCommitBtn");
@@ -9567,10 +9834,14 @@ html[data-theme="dark"] .ai-voice-fab-dot {
         const parts = [];
         if (aiWorklogState.careCards.length > 0) parts.push(`AquaCare ${aiWorklogState.careCards.length}`);
         if (aiWorklogState.serviceCards.length > 0) parts.push(`AquaService ${aiWorklogState.serviceCards.length}`);
+        if (aiWorklogState.labCards.length > 0) parts.push(`AquaLab ${aiWorklogState.labCards.length}`);
+        if (aiWorklogState.checkCards.length > 0) parts.push(`AquaCheck ${aiWorklogState.checkCards.length}`);
+        if (aiWorklogState.logCards.length > 0) parts.push(`AquaLog ${aiWorklogState.logCards.length}`);
+        if (aiWorklogState.breedCards.length > 0) parts.push(`AquaBreed ${aiWorklogState.breedCards.length}`);
         countTitle.textContent = parts.length ? `การ์ดตรวจทาน (${parts.join(" · ")})` : "การ์ดรอตรวจทาน";
       }
       if (summaryEl) {
-        summaryEl.textContent = `เลือกบันทึก ${totalSelected} รายการ (AquaCare ${enabledCare.length} · AquaService ${enabledSrv.length})`;
+        summaryEl.textContent = `เลือกบันทึกทั้งหมด ${totalSelected} รายการ`;
       }
       if (commitBtn && !aiWorklogState.isCommitting) {
         commitBtn.disabled = totalSelected === 0;
@@ -9771,6 +10042,43 @@ html[data-theme="dark"] .ai-voice-fab-dot {
       topFields.appendChild(tankWrap);
       topFields.appendChild(dateWrap);
       article.appendChild(topFields);
+
+      // Phase 2A: AquaChoice Tank Thumbnail + Zone Preview (instant visual check)
+      const thumbRow = makeEl("div", "ai-wl-tank-thumb-row");
+      const thumbImg = makeEl("img", "ai-wl-tank-thumb");
+      thumbImg.loading = "lazy";
+      thumbImg.width = 44;
+      thumbImg.height = 44;
+      thumbImg.addEventListener("error", () => { thumbImg.hidden = true; });
+      const thumbInfo = makeEl("div", "min-w-0 flex-1");
+      const thumbTitle = makeEl("div", "text-xs font-bold truncate", "");
+      const thumbSub = makeEl("div", "text-[11px] text-slate-600 ai-wl-muted truncate", "");
+      thumbInfo.appendChild(thumbTitle);
+      thumbInfo.appendChild(thumbSub);
+      thumbRow.appendChild(thumbImg);
+      thumbRow.appendChild(thumbInfo);
+      article.appendChild(thumbRow);
+
+      function syncCareTankThumb() {
+        const meta = findExhibitTankMeta(card.tank_id || card.tank_name);
+        if (!meta) {
+          thumbRow.hidden = true;
+          return;
+        }
+        thumbRow.hidden = false;
+        thumbTitle.textContent = meta.shortName || meta.tank_id;
+        thumbSub.textContent = meta.zone ? `โซน${meta.zone} • รหัส ${meta.tank_id}` : `รหัส ${meta.tank_id}`;
+        if (meta.img) {
+          thumbImg.src = meta.img;
+          thumbImg.alt = meta.shortName || meta.tank_id;
+          thumbImg.hidden = false;
+        } else {
+          thumbImg.hidden = true;
+        }
+      }
+      syncCareTankThumb();
+      tankControl.addEventListener("change", syncCareTankThumb);
+      tankControl.addEventListener("input", syncCareTankThumb);
 
       // Morning & Afternoon Shift Editors
       const shiftsWrap = makeEl("div", "space-y-2.5");
@@ -10022,7 +10330,86 @@ html[data-theme="dark"] .ai-voice-fab-dot {
       detWrap.appendChild(detArea);
       article.appendChild(detWrap);
 
-      const autoHint = makeEl("p", "text-[11px] text-amber-900 ai-wl-muted", "เมื่อยืนยัน ระบบจะสร้างเอกสาร Google Doc, ลงชีต, ส่งคิวปริ้นต์ใบแจ้งซ่อม และแจ้งเตือน WaghorPush ถึงทีมช่างอัตโนมัติ");
+      // Phase 2A: Optional Tank Thumbnail Preview if location matches an AquaChoice tank
+      const srvThumbRow = makeEl("div", "ai-wl-tank-thumb-row");
+      const srvThumbImg = makeEl("img", "ai-wl-tank-thumb");
+      srvThumbImg.loading = "lazy";
+      srvThumbImg.width = 44;
+      srvThumbImg.height = 44;
+      srvThumbImg.addEventListener("error", () => { srvThumbImg.hidden = true; });
+      const srvThumbInfo = makeEl("div", "min-w-0 flex-1");
+      const srvThumbTitle = makeEl("div", "text-xs font-bold truncate", "");
+      const srvThumbSub = makeEl("div", "text-[11px] text-slate-600 ai-wl-muted truncate", "");
+      srvThumbInfo.appendChild(srvThumbTitle);
+      srvThumbInfo.appendChild(srvThumbSub);
+      srvThumbRow.appendChild(srvThumbImg);
+      srvThumbRow.appendChild(srvThumbInfo);
+      article.appendChild(srvThumbRow);
+
+      function syncSrvTankThumb() {
+        const meta = findExhibitTankMeta(card.location);
+        if (!meta) { srvThumbRow.hidden = true; return; }
+        srvThumbRow.hidden = false;
+        srvThumbTitle.textContent = meta.shortName || meta.tank_id;
+        srvThumbSub.textContent = meta.zone ? `โซน${meta.zone} • รหัส ${meta.tank_id}` : `รหัส ${meta.tank_id}`;
+        if (meta.img) {
+          srvThumbImg.src = meta.img;
+          srvThumbImg.alt = meta.shortName || meta.tank_id;
+          srvThumbImg.hidden = false;
+        } else {
+          srvThumbImg.hidden = true;
+        }
+      }
+      syncSrvTankThumb();
+      locInput.addEventListener("input", syncSrvTankThumb);
+
+      // Phase 2A: Urgent Repair Opt-in Escalation + Recipient Disclosure (Anti-False-Alarm)
+      const urgentBox = makeEl("div", "p-2.5 rounded-xl border border-rose-200 bg-rose-50/70 space-y-2");
+      if (card.urgentSuggested && !card.isUrgent) {
+        const sugNote = makeEl(
+          "div",
+          "text-xs font-semibold text-rose-800",
+          `⚠️ AI พบคำที่อาจเป็นเหตุฉุกเฉิน${card.urgentReason ? " (" + card.urgentReason + ")" : ""} — ติ๊กด้านล่างหากต้องการแจ้งซ่อมด่วน`
+        );
+        urgentBox.appendChild(sugNote);
+      }
+      const urgentToggleLbl = makeEl("label", "inline-flex items-center gap-2 cursor-pointer select-none min-h-[36px]");
+      const urgentChk = makeEl("input", "w-5 h-5 rounded accent-rose-600");
+      urgentChk.type = "checkbox";
+      urgentChk.checked = Boolean(card.isUrgent);
+      urgentChk.disabled = Boolean(card.saved);
+      const urgentLblTxt = makeEl("span", "text-xs font-bold text-rose-900", "🚨 ยกระดับเป็นแจ้งซ่อมด่วน (ยิง Push ทีมหัวหน้า+ช่างทันที)");
+      urgentToggleLbl.appendChild(urgentChk);
+      urgentToggleLbl.appendChild(urgentLblTxt);
+      urgentBox.appendChild(urgentToggleLbl);
+
+      const recipLabels = (aiWorklogState.urgentRecipientsPreview && Array.isArray(aiWorklogState.urgentRecipientsPreview.labels) && aiWorklogState.urgentRecipientsPreview.labels.length > 0)
+        ? aiWorklogState.urgentRecipientsPreview.labels.join(" · ")
+        : "หัวหน้ากลุ่มพิพิธภัณฑ์สัตว์น้ำ · หัวหน้ากลุ่มสนับสนุนฯ · หัวหน้างานช่างเทคนิค · ช่างเทคนิค";
+      const urgentRecipNote = makeEl(
+        "div",
+        "text-[11px] font-semibold text-rose-900 bg-white/80 border border-rose-200 rounded-lg p-2 leading-relaxed",
+        `📣 จะส่งแจ้งเตือนด่วนทันทีไปยัง: ${recipLabels} (ไม่รวมงานอาคารสถานที่) • ใบแจ้งซ่อมพิมพ์ตามปกติและส่งทันทีโดยไม่หน่วงเวลา`
+      );
+      urgentBox.appendChild(urgentRecipNote);
+      article.appendChild(urgentBox);
+
+      function syncUrgentCardVisual() {
+        const isU = Boolean(card.isUrgent);
+        article.classList.toggle("ai-wl-card--urgent", isU);
+        badgePill.textContent = isU ? `🚨 แจ้งซ่อมด่วน #${idx + 1}` : `AquaService #${idx + 1}`;
+        badgePill.className = isU
+          ? "px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-600 text-white"
+          : "px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500 text-slate-950";
+        urgentRecipNote.hidden = !isU;
+      }
+      urgentChk.addEventListener("change", () => {
+        card.isUrgent = urgentChk.checked;
+        syncUrgentCardVisual();
+      });
+      syncUrgentCardVisual();
+
+      const autoHint = makeEl("p", "text-[11px] text-amber-900 ai-wl-muted", "เมื่อยืนยัน ระบบจะสร้างเอกสาร Google Doc, ลงชีต และส่งคิวปริ้นต์ใบแจ้งซ่อมตามปกติ (ส่งทันทีไม่มีหน่วง 5 วิ)");
       article.appendChild(autoHint);
 
       function syncCardValidity() {
@@ -10072,13 +10459,14 @@ html[data-theme="dark"] .ai-voice-fab-dot {
       if (warnBox) { warnBox.hidden = true; warnBox.textContent = ""; }
       container.textContent = "";
 
-      const hasAny = aiWorklogState.careCards.length > 0 ||
-        aiWorklogState.serviceCards.length > 0 ||
-        aiWorklogState.unmatchedNotes.length > 0;
+      const totalCards = aiWorklogState.careCards.length + aiWorklogState.serviceCards.length +
+        aiWorklogState.labCards.length + aiWorklogState.checkCards.length +
+        aiWorklogState.logCards.length + aiWorklogState.breedCards.length;
+      const hasAny = totalCards > 0 || aiWorklogState.unmatchedNotes.length > 0;
       wrap.hidden = !hasAny;
       if (!hasAny) return;
 
-      if (aiWorklogState.careCards.length === 0 && aiWorklogState.serviceCards.length === 0) {
+      if (totalCards === 0) {
         const emptyNotice = makeEl(
           "div",
           "p-3.5 rounded-xl border border-slate-200 bg-white ai-wl-subbox text-xs text-slate-600 ai-wl-muted text-center",
@@ -10091,6 +10479,18 @@ html[data-theme="dark"] .ai-voice-fab-dot {
         });
         aiWorklogState.serviceCards.forEach((c, idx) => {
           container.appendChild(createAquaServiceCardDom(c, idx));
+        });
+        aiWorklogState.labCards.forEach((c, idx) => {
+          container.appendChild(createAquaLabCardDom(c, idx));
+        });
+        aiWorklogState.checkCards.forEach((c, idx) => {
+          container.appendChild(createAquaCheckCardDom(c, idx));
+        });
+        aiWorklogState.logCards.forEach((c, idx) => {
+          container.appendChild(createAquaLogCardDom(c, idx));
+        });
+        aiWorklogState.breedCards.forEach((c, idx) => {
+          container.appendChild(createAquaBreedCardDom(c, idx));
         });
       }
 
@@ -10183,6 +10583,16 @@ html[data-theme="dark"] .ai-voice-fab-dot {
           const errLine = makeEl("p", "text-rose-800 font-medium", "สาเหตุ: " + String(item.error));
           row.appendChild(errLine);
         }
+        if (isOk && item.urgentPush && item.urgentPush.message) {
+          const pushLine = makeEl(
+            "p",
+            item.urgentPush.ok && !item.urgentPush.skipped
+              ? "text-rose-800 font-bold"
+              : "text-amber-800 font-medium",
+            (item.urgentPush.ok && !item.urgentPush.skipped ? "🚨 " : "ℹ️ ") + String(item.urgentPush.message)
+          );
+          row.appendChild(pushLine);
+        }
         const safeDoc = resolveSafeHttpUrl(String(item.docUrl || ""));
         if (isOk && safeDoc && safeDoc.startsWith("https://docs.google.com/")) {
           const docLink = makeEl("a", "inline-flex items-center gap-1 font-bold underline text-emerald-800 mt-0.5", "เปิดดูใบแจ้งซ่อม (Google Doc) ↗");
@@ -10195,7 +10605,7 @@ html[data-theme="dark"] .ai-voice-fab-dot {
       });
     }
 
-    async function handleAnalyzeAiWorklog() {
+    async function handleAnalyzeAiWorklog(opts) {
       if (aiWorklogState.isAnalyzing || aiWorklogState.isCommitting) return;
       stopAiSpeechRecognition();
 
@@ -10254,6 +10664,10 @@ html[data-theme="dark"] .ai-voice-fab-dot {
           body: JSON.stringify({
             action: "parseWorklog",
             sessionToken,
+            mode: aiWorklogState.voiceMode || "normal",
+            macroId: (opts && opts.macroId) ? opts.macroId : "",
+            photoBase64: (aiWorklogState.voiceMode !== "urgent" && aiWorklogState.photoBase64) ? aiWorklogState.photoBase64 : "",
+            photoMimeType: (aiWorklogState.voiceMode !== "urgent" && aiWorklogState.photoMimeType) ? aiWorklogState.photoMimeType : "",
             text
           })
         }, 45000);
@@ -10267,11 +10681,29 @@ html[data-theme="dark"] .ai-voice-fab-dot {
         if (Array.isArray(meta.allowed_tanks)) {
           aiWorklogState.allowedTanks = meta.allowed_tanks;
         }
+        if (Array.isArray(meta.exhibit_catalog)) {
+          aiWorklogState.exhibitCatalog = meta.exhibit_catalog;
+        }
+        if (meta.urgent_recipients_preview && typeof meta.urgent_recipients_preview === "object") {
+          aiWorklogState.urgentRecipientsPreview = meta.urgent_recipients_preview;
+        }
         aiWorklogState.careCards = Array.isArray(data.aquacare_items)
           ? data.aquacare_items.map(buildCareCardModel)
           : [];
         aiWorklogState.serviceCards = Array.isArray(data.aquaservice_items)
           ? data.aquaservice_items.map(buildServiceCardModel)
+          : [];
+        aiWorklogState.labCards = Array.isArray(data.aqualab_items)
+          ? data.aqualab_items.map(buildLabCardModel)
+          : [];
+        aiWorklogState.checkCards = Array.isArray(data.aquacheck_items)
+          ? data.aquacheck_items.map(buildCheckCardModel)
+          : [];
+        aiWorklogState.logCards = Array.isArray(data.aqualog_items)
+          ? data.aqualog_items.map(buildLogCardModel)
+          : [];
+        aiWorklogState.breedCards = Array.isArray(data.aquabreed_items)
+          ? data.aquabreed_items.map(buildBreedCardModel)
           : [];
         aiWorklogState.unmatchedNotes = Array.isArray(data.unmatched_notes)
           ? data.unmatched_notes.map(s => String(s || "").trim()).filter(Boolean)
@@ -10287,11 +10719,10 @@ html[data-theme="dark"] .ai-voice-fab-dot {
           }
         }
 
-        if (
-          aiWorklogState.careCards.length === 0 &&
-          aiWorklogState.serviceCards.length === 0 &&
-          aiWorklogState.unmatchedNotes.length === 0
-        ) {
+        const parsedCardCount = aiWorklogState.careCards.length + aiWorklogState.serviceCards.length +
+          aiWorklogState.labCards.length + aiWorklogState.checkCards.length +
+          aiWorklogState.logCards.length + aiWorklogState.breedCards.length;
+        if (parsedCardCount === 0 && aiWorklogState.unmatchedNotes.length === 0) {
           if (alertBox) {
             alertBox.textContent = "AI ไม่พบรายการงานในข้อความนี้ กรุณาพิมพ์รายละเอียดเพิ่มเติม เช่น รหัสตู้หรืออาการอุปกรณ์ที่ต้องการแจ้งซ่อม";
             alertBox.hidden = false;
@@ -10299,8 +10730,17 @@ html[data-theme="dark"] .ai-voice-fab-dot {
         }
 
         renderAiWorklogPreview();
+        if (aiWorklogState.walkthroughActive && parsedCardCount > 0) {
+          runWalkthroughReadbackAndConfirm();
+        }
       } catch (err) {
-        if (alertBox) {
+        if (!navigator.onLine) {
+          await enqueueOfflineVoiceItem({ type: "parse", text, mode: aiWorklogState.voiceMode || "normal", createdAt: new Date().toISOString() });
+          if (alertBox) {
+            alertBox.textContent = "ไม่มีสัญญาณอินเทอร์เน็ต — บันทึกข้อความลงคิวออฟไลน์แล้ว จะซิงก์อัตโนมัติเมื่อกลับมามีสัญญาณ";
+            alertBox.hidden = false;
+          }
+        } else if (alertBox) {
           alertBox.textContent = "วิเคราะห์งานไม่สำเร็จ: " + (err && err.message ? err.message : String(err));
           alertBox.hidden = false;
         }
@@ -10330,7 +10770,12 @@ html[data-theme="dark"] .ai-voice-fab-dot {
 
       const activeCare = aiWorklogState.careCards.filter(c => c.enabled && !c.saved);
       const activeSrv = aiWorklogState.serviceCards.filter(c => c.enabled && !c.saved);
-      if (activeCare.length === 0 && activeSrv.length === 0) {
+      const activeLab = aiWorklogState.labCards.filter(c => c.enabled && !c.saved);
+      const activeCheck = aiWorklogState.checkCards.filter(c => c.enabled && !c.saved);
+      const activeLog = aiWorklogState.logCards.filter(c => c.enabled && !c.saved);
+      const activeBreed = aiWorklogState.breedCards.filter(c => c.enabled && !c.saved);
+      const nonSrvCount = activeCare.length + activeLab.length + activeCheck.length + activeLog.length + activeBreed.length;
+      if (nonSrvCount === 0 && activeSrv.length === 0) {
         if (warnBox) {
           warnBox.textContent = "กรุณาติ๊กเลือกการ์ดอย่างน้อย 1 รายการก่อนกดยืนยันบันทึก";
           warnBox.hidden = false;
@@ -10381,6 +10826,33 @@ html[data-theme="dark"] .ai-voice-fab-dot {
         return;
       }
 
+      // กติกา Undo Toast 5 วินาที:
+      // - ถ้ามีใบแจ้งซ่อม (AquaService ทั้งปกติและด่วน) -> ส่งทันทีไม่หน่วงเวลา
+      // - ถ้ามีเฉพาะ AquaCare ปกติ -> หน่วง 5 วินาทีพร้อมปุ่มยกเลิก (Undo)
+      if (activeSrv.length === 0 && nonSrvCount > 0 && !aiWorklogState._bypassUndoOnce) {
+        cancelAiUndoCountdown();
+        aiWorklogState.undoCountdown = 5;
+        const bar = $("#aiUndoToastBar");
+        const msg = $("#aiUndoToastMsg");
+        const cBtn = $("#aiCommitBtn");
+        if (cBtn) cBtn.disabled = true;
+        if (msg) msg.textContent = `กำลังบันทึกงาน ${nonSrvCount} รายการใน ${aiWorklogState.undoCountdown} วินาที...`;
+        if (bar) bar.hidden = false;
+        aiWorklogState.undoTimer = setInterval(() => {
+          aiWorklogState.undoCountdown -= 1;
+          if (aiWorklogState.undoCountdown <= 0) {
+            cancelAiUndoCountdown();
+            aiWorklogState._bypassUndoOnce = true;
+            handleCommitAiWorklog();
+          } else if (msg) {
+            msg.textContent = `กำลังบันทึกงาน ${nonSrvCount} รายการใน ${aiWorklogState.undoCountdown} วินาที...`;
+          }
+        }, 1000);
+        return;
+      }
+      aiWorklogState._bypassUndoOnce = false;
+      cancelAiUndoCountdown();
+
       const commitBtn = $("#aiCommitBtn");
       const commitLbl = $("#aiCommitBtnLabel");
       const analyzeBtn = $("#aiAnalyzeBtn");
@@ -10411,8 +10883,13 @@ html[data-theme="dark"] .ai-voice-fab-dot {
               building: c.building,
               location: c.location,
               subject: c.subject,
-              detail: c.detail
-            }))
+              detail: c.detail,
+              isUrgent: Boolean(c.isUrgent)
+            })),
+            aqualab_items: activeLab,
+            aquacheck_items: activeCheck,
+            aqualog_items: activeLog,
+            aquabreed_items: activeBreed
           })
         }, 60000);
 
@@ -10432,10 +10909,23 @@ html[data-theme="dark"] .ai-voice-fab-dot {
         });
         activeSrv.forEach(c => {
           const r = results[rCursor++];
-          if (r && r.ok) {
-            c.saved = true;
-            c.enabled = false;
-          }
+          if (r && r.ok) { c.saved = true; c.enabled = false; }
+        });
+        activeLab.forEach(c => {
+          const r = results[rCursor++];
+          if (r && r.ok) { c.saved = true; c.enabled = false; }
+        });
+        activeCheck.forEach(c => {
+          const r = results[rCursor++];
+          if (r && r.ok) { c.saved = true; c.enabled = false; }
+        });
+        activeLog.forEach(c => {
+          const r = results[rCursor++];
+          if (r && r.ok) { c.saved = true; c.enabled = false; }
+        });
+        activeBreed.forEach(c => {
+          const r = results[rCursor++];
+          if (r && r.ok) { c.saved = true; c.enabled = false; }
         });
 
         const savedCount = Number(data.savedCount || results.filter(r => r && r.ok).length);
@@ -10453,7 +10943,24 @@ html[data-theme="dark"] .ai-voice-fab-dot {
           if (todayRefBtn) todayRefBtn.click();
         }
       } catch (err) {
-        if (warnBox) {
+        if (!navigator.onLine) {
+          await enqueueOfflineVoiceItem({
+            type: "commit",
+            payload: {
+              aquacare_items: activeCare,
+              aquaservice_items: activeSrv,
+              aqualab_items: activeLab,
+              aquacheck_items: activeCheck,
+              aqualog_items: activeLog,
+              aquabreed_items: activeBreed
+            },
+            createdAt: new Date().toISOString()
+          });
+          if (warnBox) {
+            warnBox.textContent = "ไม่มีสัญญาณอินเทอร์เน็ต — เก็บรายการลงคิวออฟไลน์แล้ว จะซิงก์เมื่อออนไลน์";
+            warnBox.hidden = false;
+          }
+        } else if (warnBox) {
           warnBox.textContent = "บันทึกข้อมูลไม่สำเร็จ: " + (err && err.message ? err.message : String(err));
           warnBox.hidden = false;
         }
@@ -10464,6 +10971,665 @@ html[data-theme="dark"] .ai-voice-fab-dot {
         syncAiCommitFooterState();
       }
     }
+
+    // =========================================================================
+    // PHASE 2B + 2C: MULTI-APP CARDS, PHOTO VISION, WALK-THROUGH, QUERY, OFFLINE
+    // =========================================================================
+
+    function buildLabCardModel(raw) {
+      const s = raw && typeof raw === "object" ? raw : {};
+      return {
+        uid: "lab_" + (aiWorklogState.cardSeq++),
+        enabled: true,
+        saved: false,
+        check_type: s.check_type === "SPECIAL" ? "SPECIAL" : "REGULAR",
+        sample_date: s.sample_date || new Date().toISOString().slice(0, 10),
+        point_id: s.point_id || "P1",
+        point_name: s.point_name || "น้ำดาดฟ้า",
+        ph_value: s.ph_value !== undefined ? s.ph_value : "",
+        salinity_ppt: s.salinity_ppt !== undefined ? s.salinity_ppt : "",
+        event_note: s.event_note || ""
+      };
+    }
+
+    function buildCheckCardModel(raw) {
+      const s = raw && typeof raw === "object" ? raw : {};
+      return {
+        uid: "chk_" + (aiWorklogState.cardSeq++),
+        enabled: true,
+        saved: false,
+        status: s.status === "พบจุดที่ต้องแก้ไข" ? "พบจุดที่ต้องแก้ไข" : "ปกติ",
+        zone_summary: s.zone_summary || "",
+        tank_ids: Array.isArray(s.tank_ids) ? s.tank_ids : [],
+        badCount: Number(s.badCount || 0),
+        exProblems: s.exProblems || "",
+        tkProblems: s.tkProblems || "",
+        notes: s.notes || ""
+      };
+    }
+
+    function buildLogCardModel(raw) {
+      const s = raw && typeof raw === "object" ? raw : {};
+      return {
+        uid: "log_" + (aiWorklogState.cardSeq++),
+        enabled: true,
+        saved: false,
+        found_date: s.found_date || new Date().toISOString().slice(0, 10),
+        tank_id: s.tank_id || "",
+        tank_name: s.tank_name || "",
+        species_name: s.species_name || "",
+        qty: Math.max(1, parseInt(s.qty, 10) || 1),
+        note: s.note || ""
+      };
+    }
+
+    function buildBreedCardModel(raw) {
+      const s = raw && typeof raw === "object" ? raw : {};
+      return {
+        uid: "brd_" + (aiWorklogState.cardSeq++),
+        enabled: true,
+        saved: false,
+        sub_type: s.sub_type || "live_feed",
+        log_date: s.log_date || new Date().toISOString().slice(0, 10),
+        feed_type: s.feed_type || "อาร์ทีเมียตัวเต็มวัย",
+        amount_g: s.amount_g || "",
+        destination: s.destination || "ตู้จัดแสดง",
+        lab_liters: s.lab_liters || 0,
+        field_liters: s.field_liters || 0,
+        other_liters: s.other_liters || 0,
+        tank_name: s.tank_name || "",
+        species_name: s.species_name || "Tetraselmis",
+        volume_liters: s.volume_liters || 0,
+        harvest_liters: s.harvest_liters || 0,
+        water_status: s.water_status || "ปกติ",
+        note: s.note || ""
+      };
+    }
+
+    function createSimpleAppCardFrame(card, badgeText, badgeCls, titleText, borderCls) {
+      const wrap = makeEl("div", `p-3.5 rounded-2xl border-2 ${borderCls} bg-white ai-wl-subbox space-y-2.5`);
+      wrap.dataset.uid = card.uid;
+      if (card.saved) wrap.style.opacity = "0.65";
+
+      const head = makeEl("div", "flex items-center justify-between gap-2");
+      const left = makeEl("label", "flex items-center gap-2 cursor-pointer min-h-[36px]");
+      const chk = document.createElement("input");
+      chk.type = "checkbox";
+      chk.className = "w-5 h-5 accent-sky-600 rounded";
+      chk.checked = Boolean(card.enabled);
+      chk.disabled = Boolean(card.saved);
+      chk.addEventListener("change", () => { card.enabled = chk.checked; syncAiCommitFooterState(); });
+      left.appendChild(chk);
+      left.appendChild(makeEl("span", `px-2 py-0.5 rounded-full text-[11px] font-bold ${badgeCls}`, badgeText));
+      left.appendChild(makeEl("span", "text-xs font-bold text-slate-800", titleText));
+      head.appendChild(left);
+      if (card.saved) {
+        head.appendChild(makeEl("span", "px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800", "✓ บันทึกแล้ว"));
+      }
+      wrap.appendChild(head);
+      return wrap;
+    }
+
+    function createAquaLabCardDom(card) {
+      const wrap = createSimpleAppCardFrame(card, "AquaLab", "bg-cyan-100 text-cyan-900", `${card.point_name} (${card.check_type === "SPECIAL" ? "สุ่มตรวจพิเศษ" : "ประจำรอบ"})`, "border-cyan-200");
+      const grid = makeEl("div", "grid grid-cols-1 sm:grid-cols-3 gap-2");
+
+      const ptSel = document.createElement("select");
+      ptSel.className = "ai-wl-input min-h-[44px] px-2.5 rounded-xl text-base";
+      [
+        ["P1", "P1: น้ำดาดฟ้า"], ["P2", "P2: น้ำดิบ 1"], ["P3", "P3: น้ำดิบ 2"], ["P4", "P4: น้ำชายฝั่ง"]
+      ].forEach(([val, lbl]) => {
+        const opt = document.createElement("option");
+        opt.value = val; opt.textContent = lbl;
+        if (card.point_id === val) opt.selected = true;
+        ptSel.appendChild(opt);
+      });
+      ptSel.addEventListener("change", () => {
+        card.point_id = ptSel.value;
+        card.point_name = ptSel.options[ptSel.selectedIndex].textContent.replace(/^P\d:\s*/, "");
+      });
+
+      const phInp = document.createElement("input");
+      phInp.type = "number"; phInp.step = "0.01"; phInp.placeholder = "ค่า pH (เช่น 8.1)";
+      phInp.className = "ai-wl-input min-h-[44px] px-3 rounded-xl text-base";
+      phInp.value = card.ph_value;
+      phInp.addEventListener("input", () => { card.ph_value = phInp.value; });
+
+      const salInp = document.createElement("input");
+      salInp.type = "number"; salInp.step = "0.1"; salInp.placeholder = "ความเค็ม ppt (เช่น 32)";
+      salInp.className = "ai-wl-input min-h-[44px] px-3 rounded-xl text-base";
+      salInp.value = card.salinity_ppt;
+      salInp.addEventListener("input", () => { card.salinity_ppt = salInp.value; });
+
+      grid.appendChild(ptSel); grid.appendChild(phInp); grid.appendChild(salInp);
+      wrap.appendChild(grid);
+
+      const noteInp = document.createElement("input");
+      noteInp.type = "text"; noteInp.placeholder = "หมายเหตุเหตุการณ์ (ถ้ามี)";
+      noteInp.className = "ai-wl-input w-full min-h-[44px] px-3 rounded-xl text-base";
+      noteInp.value = card.event_note;
+      noteInp.addEventListener("input", () => { card.event_note = noteInp.value; });
+      wrap.appendChild(noteInp);
+      return wrap;
+    }
+
+    function createAquaCheckCardDom(card) {
+      const wrap = createSimpleAppCardFrame(card, "AquaCheck", "bg-indigo-100 text-indigo-900", `ตรวจประจำวัน • ${card.status}`, "border-indigo-200");
+      const statusSel = document.createElement("select");
+      statusSel.className = "ai-wl-input w-full min-h-[44px] px-3 rounded-xl text-base";
+      ["ปกติ", "พบจุดที่ต้องแก้ไข"].forEach(st => {
+        const o = document.createElement("option");
+        o.value = st; o.textContent = "สถานะตรวจอาคาร: " + st;
+        if (card.status === st) o.selected = true;
+        statusSel.appendChild(o);
+      });
+      statusSel.addEventListener("change", () => { card.status = statusSel.value; });
+
+      const noteInp = document.createElement("input");
+      noteInp.type = "text"; noteInp.placeholder = "สรุปโซน / ปัญหาที่พบ / หมายเหตุ";
+      noteInp.className = "ai-wl-input w-full min-h-[44px] px-3 rounded-xl text-base";
+      noteInp.value = card.notes || card.tkProblems || card.exProblems || card.zone_summary;
+      noteInp.addEventListener("input", () => { card.notes = noteInp.value; });
+
+      wrap.appendChild(statusSel); wrap.appendChild(noteInp);
+      return wrap;
+    }
+
+    function createAquaLogCardDom(card) {
+      const wrap = createSimpleAppCardFrame(card, "AquaLog", "bg-blue-100 text-blue-900", `แจ้งเตือนสัตว์น้ำตาย (รอตัดล็อต)`, "border-blue-200");
+      const grid = makeEl("div", "grid grid-cols-1 sm:grid-cols-3 gap-2");
+      const tInp = document.createElement("input");
+      tInp.type = "text"; tInp.placeholder = "รหัสตู้ (เช่น B4)";
+      tInp.className = "ai-wl-input min-h-[44px] px-3 rounded-xl text-base";
+      tInp.value = card.tank_id;
+      tInp.addEventListener("input", () => { card.tank_id = tInp.value.trim(); });
+
+      const spInp = document.createElement("input");
+      spInp.type = "text"; spInp.placeholder = "ชื่อชนิดสัตว์น้ำ";
+      spInp.className = "ai-wl-input min-h-[44px] px-3 rounded-xl text-base";
+      spInp.value = card.species_name;
+      spInp.addEventListener("input", () => { card.species_name = spInp.value; });
+
+      const qInp = document.createElement("input");
+      qInp.type = "number"; qInp.min = "1"; qInp.placeholder = "จำนวน (ตัว)";
+      qInp.className = "ai-wl-input min-h-[44px] px-3 rounded-xl text-base";
+      qInp.value = card.qty;
+      qInp.addEventListener("input", () => { card.qty = Math.max(1, parseInt(qInp.value, 10) || 1); });
+
+      grid.appendChild(tInp); grid.appendChild(spInp); grid.appendChild(qInp);
+      wrap.appendChild(grid);
+      return wrap;
+    }
+
+    function createAquaBreedCardDom(card) {
+      const subLabel = card.sub_type === "plankton_lab" ? "แพลงก์ตอนห้องแล็บ" : (card.sub_type === "mass_algae" ? "สาหร่ายมวลรวม" : "อาหารมีชีวิต");
+      const wrap = createSimpleAppCardFrame(card, "AquaBreed", "bg-emerald-100 text-emerald-900", subLabel, "border-emerald-200");
+      const grid = makeEl("div", "grid grid-cols-1 sm:grid-cols-2 gap-2");
+      if (card.sub_type === "live_feed") {
+        const fInp = document.createElement("input");
+        fInp.type = "text"; fInp.className = "ai-wl-input min-h-[44px] px-3 rounded-xl text-base";
+        fInp.value = card.feed_type; fInp.placeholder = "ชนิดอาหารมีชีวิต";
+        fInp.addEventListener("input", () => { card.feed_type = fInp.value; });
+        const aInp = document.createElement("input");
+        aInp.type = "number"; aInp.className = "ai-wl-input min-h-[44px] px-3 rounded-xl text-base";
+        aInp.value = card.amount_g; aInp.placeholder = "ปริมาณ (กรัม)";
+        aInp.addEventListener("input", () => { card.amount_g = aInp.value; });
+        grid.appendChild(fInp); grid.appendChild(aInp);
+      } else if (card.sub_type === "plankton_lab") {
+        const lInp = document.createElement("input");
+        lInp.type = "number"; lInp.className = "ai-wl-input min-h-[44px] px-3 rounded-xl text-base";
+        lInp.value = card.lab_liters; lInp.placeholder = "ห้องแล็บ (ลิตร)";
+        lInp.addEventListener("input", () => { card.lab_liters = Number(lInp.value || 0); });
+        const fInp = document.createElement("input");
+        fInp.type = "number"; fInp.className = "ai-wl-input min-h-[44px] px-3 rounded-xl text-base";
+        fInp.value = card.field_liters; fInp.placeholder = "ภาคสนาม (ลิตร)";
+        fInp.addEventListener("input", () => { card.field_liters = Number(fInp.value || 0); });
+        grid.appendChild(lInp); grid.appendChild(fInp);
+      } else {
+        const tInp = document.createElement("input");
+        tInp.type = "text"; tInp.className = "ai-wl-input min-h-[44px] px-3 rounded-xl text-base";
+        tInp.value = card.tank_name; tInp.placeholder = "ชื่อบ่อ/ถังสาหร่าย";
+        tInp.addEventListener("input", () => { card.tank_name = tInp.value; });
+        const vInp = document.createElement("input");
+        vInp.type = "number"; vInp.className = "ai-wl-input min-h-[44px] px-3 rounded-xl text-base";
+        vInp.value = card.volume_liters; vInp.placeholder = "ปริมาตร (ลิตร)";
+        vInp.addEventListener("input", () => { card.volume_liters = Number(vInp.value || 0); });
+        grid.appendChild(tInp); grid.appendChild(vInp);
+      }
+      wrap.appendChild(grid);
+      return wrap;
+    }
+
+    // --- Phase 2B: Photo Compression Helper (Normal Mode ONLY) ---
+    function clearAiAttachedPhoto() {
+      aiWorklogState.photoBase64 = "";
+      aiWorklogState.photoMimeType = "";
+      aiWorklogState.photoName = "";
+      const inp = $("#aiPhotoInput");
+      if (inp) inp.value = "";
+      const wrap = $("#aiPhotoPreviewWrap");
+      if (wrap) wrap.hidden = true;
+      const lbl = $("#aiPhotoBtnLabel");
+      if (lbl) lbl.textContent = "แนบรูป";
+    }
+
+    function compressImageFileToJpeg(file, maxEdge) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("อ่านไฟล์รูปไม่สำเร็จ"));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error("ไฟล์ภาพไม่ถูกต้อง"));
+          img.onload = () => {
+            const scale = Math.min(1, (maxEdge || 800) / Math.max(img.width, img.height));
+            const w = Math.max(1, Math.round(img.width * scale));
+            const h = Math.max(1, Math.round(img.height * scale));
+            const canvas = document.createElement("canvas");
+            canvas.width = w; canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            const dataUrl = canvas.toDataURL("image/jpeg", 0.72);
+            resolve({ dataUrl, base64: dataUrl.split(",")[1] || "", mimeType: "image/jpeg" });
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // --- Phase 2C: Web Audio Beep & Thai TTS Readback ---
+    function playAiBeep(freq, durSec) {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        const ctx = new AC();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = freq || 880;
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + (durSec || 0.14));
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(); osc.stop(ctx.currentTime + (durSec || 0.14));
+      } catch (_) {}
+    }
+
+    function speakThaiText(text, onEnd) {
+      if (!("speechSynthesis" in window) || !text) {
+        if (typeof onEnd === "function") onEnd();
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(String(text));
+        utter.lang = "th-TH";
+        utter.rate = 1.05;
+        utter.onend = () => { if (typeof onEnd === "function") onEnd(); };
+        utter.onerror = () => { if (typeof onEnd === "function") onEnd(); };
+        window.speechSynthesis.speak(utter);
+      } catch (_) {
+        if (typeof onEnd === "function") onEnd();
+      }
+    }
+
+    function setAiWalkthroughMode(enabled) {
+      aiWorklogState.walkthroughActive = Boolean(enabled);
+      aiWorklogState.awaitingVoiceConfirm = false;
+      const btn = $("#aiWalkthroughBtn");
+      const banner = $("#aiWalkthroughBanner");
+      if (btn) {
+        btn.classList.toggle("is-on", aiWorklogState.walkthroughActive);
+        btn.setAttribute("aria-pressed", aiWorklogState.walkthroughActive ? "true" : "false");
+      }
+      if (banner) banner.hidden = !aiWorklogState.walkthroughActive;
+      if (aiWorklogState.walkthroughActive) {
+        playAiBeep(880, 0.12);
+        toast("เปิดโหมดเดินตรวจมือเปียกแล้ว — พูดทีละตู้ได้เลย");
+      } else if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function runWalkthroughReadbackAndConfirm() {
+      playAiBeep(1046, 0.12);
+      const hasUrgent = aiWorklogState.serviceCards.some(c => c.isUrgent);
+      const parts = [];
+      if (aiWorklogState.careCards.length) parts.push(`ดูแลตู้ ${aiWorklogState.careCards.length} ตู้`);
+      if (aiWorklogState.serviceCards.length) parts.push(`แจ้งซ่อม ${aiWorklogState.serviceCards.length} รายการ`);
+      if (aiWorklogState.labCards.length) parts.push(`ค่าน้ำ ${aiWorklogState.labCards.length} จุด`);
+      if (aiWorklogState.checkCards.length) parts.push(`ตรวจอาคาร ${aiWorklogState.checkCards.length} รายการ`);
+      if (aiWorklogState.logCards.length) parts.push(`แจ้งสัตว์น้ำตาย ${aiWorklogState.logCards.length} รายการ`);
+      if (aiWorklogState.breedCards.length) parts.push(`เพาะเลี้ยง ${aiWorklogState.breedCards.length} รายการ`);
+
+      const promptTail = hasUrgent
+        ? "มีรายการแจ้งซ่อมด่วน กรุณาแตะปุ่มยืนยันบนหน้าจอเพื่อป้องกันการแจ้งเตือนผิดพลาด"
+        : "พูดคำว่า ตกลง หรือ ยืนยัน เพื่อบันทึก หรือแตะปุ่มบนหน้าจอ";
+      speakThaiText(`วิเคราะห์ได้ ${parts.join(" และ ")} ${promptTail}`, () => {
+        if (!aiWorklogState.walkthroughActive || hasUrgent) return;
+        const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SpeechRec) return;
+        try {
+          const confirmRec = new SpeechRec();
+          confirmRec.lang = "th-TH";
+          confirmRec.interimResults = false;
+          confirmRec.maxAlternatives = 1;
+          aiWorklogState.awaitingVoiceConfirm = true;
+          playAiBeep(660, 0.1);
+          confirmRec.onresult = (ev) => {
+            aiWorklogState.awaitingVoiceConfirm = false;
+            const heard = String((ev.results[0] && ev.results[0][0] && ev.results[0][0].transcript) || "").trim();
+            if (/(ตกลง|ยืนยัน|บันทึก|โอเค|ใช่|ส่งเลย)/.test(heard)) {
+              playAiBeep(1174, 0.14);
+              handleCommitAiWorklog();
+            } else if (/(ยกเลิก|หยุด|ไม่)/.test(heard)) {
+              speakThaiText("ยกเลิกการบันทึกแล้ว");
+            }
+          };
+          confirmRec.onerror = () => { aiWorklogState.awaitingVoiceConfirm = false; };
+          confirmRec.start();
+        } catch (_) {
+          aiWorklogState.awaitingVoiceConfirm = false;
+        }
+      });
+    }
+
+    // --- Phase 2C: Voice Query & Daily Briefing ---
+    async function runAiVoiceQuery(queryType, customText) {
+      const routerUrl = getAiRouterUrl();
+      const sessionToken = getActiveSsoToken();
+      const resWrap = $("#aiQueryResultWrap");
+      const speakBtn = $("#aiQuerySpeakBtn");
+      const runBtn = $("#aiQueryRunBtn");
+      if (!routerUrl || !sessionToken) {
+        toast("กรุณาเข้าสู่ระบบและตั้งค่าลิงก์ AI Router ก่อน");
+        return;
+      }
+      if (runBtn) runBtn.disabled = true;
+      if (resWrap) {
+        resWrap.hidden = false;
+        resWrap.textContent = "กำลังดึงข้อมูลล่าสุดจากระบบหว้ากอ...";
+      }
+      try {
+        const resp = await fetchWithTimeout(routerUrl, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "queryWorklog",
+            sessionToken,
+            queryType: queryType || "",
+            text: customText || ""
+          })
+        }, 30000);
+        const data = await resp.json();
+        if (!data || !data.ok) throw new Error((data && data.error) || "ดึงข้อมูลไม่สำเร็จ");
+
+        aiWorklogState.lastQuerySpeech = data.speechText || "";
+        if (speakBtn) speakBtn.hidden = !aiWorklogState.lastQuerySpeech;
+        if (resWrap) {
+          resWrap.textContent = "";
+          const head = makeEl("div", "text-xs font-bold text-cyan-900 flex items-center justify-between", `${data.title || "สรุปข้อมูล"} • อัปเดต ${data.fetchedAt || ""}`);
+          resWrap.appendChild(head);
+          (Array.isArray(data.cards) ? data.cards : []).forEach(c => {
+            const card = makeEl("div", "p-3 rounded-xl bg-white border border-cyan-200 space-y-1");
+            const top = makeEl("div", "flex items-center justify-between gap-2");
+            top.appendChild(makeEl("span", "text-xs font-bold text-slate-900", c.title || c.app));
+            top.appendChild(makeEl("span", "px-2 py-0.5 rounded-full text-[11px] font-bold bg-cyan-100 text-cyan-900", c.metric || ""));
+            card.appendChild(top);
+            card.appendChild(makeEl("div", "text-xs text-slate-700 font-medium", c.headline || ""));
+            if (Array.isArray(c.details) && c.details.length > 0) {
+              const ul = makeEl("ul", "text-[11px] text-slate-600 list-disc pl-4 space-y-0.5");
+              c.details.forEach(d => ul.appendChild(makeEl("li", "", d)));
+              card.appendChild(ul);
+            }
+            resWrap.appendChild(card);
+          });
+        }
+        if (aiWorklogState.walkthroughActive && aiWorklogState.lastQuerySpeech) {
+          speakThaiText(aiWorklogState.lastQuerySpeech);
+        }
+      } catch (err) {
+        if (resWrap) resWrap.textContent = "ไม่สามารถดึงข้อมูลได้: " + (err && err.message ? err.message : String(err));
+      } finally {
+        if (runBtn) runBtn.disabled = false;
+      }
+    }
+
+    // --- Phase 2C: Offline Voice Queue (IndexedDB) ---
+    const OFFLINE_VOICE_DB = "waghor_voice_outbox_v1";
+    const OFFLINE_VOICE_STORE = "queue";
+
+    function openOfflineVoiceDb() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) return reject(new Error("IndexedDB unavailable"));
+        const req = indexedDB.open(OFFLINE_VOICE_DB, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(OFFLINE_VOICE_STORE)) {
+            db.createObjectStore(OFFLINE_VOICE_STORE, { keyPath: "id", autoIncrement: true });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function enqueueOfflineVoiceItem(item) {
+      try {
+        const db = await openOfflineVoiceDb();
+        await new Promise((res, rej) => {
+          const tx = db.transaction(OFFLINE_VOICE_STORE, "readwrite");
+          tx.objectStore(OFFLINE_VOICE_STORE).add(item);
+          tx.oncomplete = () => res();
+          tx.onerror = () => rej(tx.error);
+        });
+        await refreshOfflineVoiceQueueUi();
+      } catch (e) {
+        console.error("[OfflineVoiceQueue] enqueue failed:", e);
+      }
+    }
+
+    async function listOfflineVoiceItems() {
+      try {
+        const db = await openOfflineVoiceDb();
+        return await new Promise((res, rej) => {
+          const tx = db.transaction(OFFLINE_VOICE_STORE, "readonly");
+          const req = tx.objectStore(OFFLINE_VOICE_STORE).getAll();
+          req.onsuccess = () => res(req.result || []);
+          req.onerror = () => rej(req.error);
+        });
+      } catch (_) {
+        return [];
+      }
+    }
+
+    async function deleteOfflineVoiceItem(id) {
+      const db = await openOfflineVoiceDb();
+      return new Promise((res, rej) => {
+        const tx = db.transaction(OFFLINE_VOICE_STORE, "readwrite");
+        tx.objectStore(OFFLINE_VOICE_STORE).delete(id);
+        tx.oncomplete = () => res();
+        tx.onerror = () => rej(tx.error);
+      });
+    }
+
+    async function refreshOfflineVoiceQueueUi() {
+      const items = await listOfflineVoiceItems();
+      const bar = $("#aiOfflineQueueBar");
+      const txt = $("#aiOfflineQueueText");
+      if (!bar || !txt) return;
+      if (items.length === 0) {
+        bar.hidden = true;
+      } else {
+        bar.hidden = false;
+        txt.textContent = `📦 มีคิวออฟไลน์รอซิงก์ ${items.length} รายการ`;
+      }
+    }
+
+    async function syncOfflineVoiceQueue() {
+      if (!navigator.onLine) {
+        toast("ยังไม่มีสัญญาณอินเทอร์เน็ต");
+        return;
+      }
+      const items = await listOfflineVoiceItems();
+      if (!items.length) return;
+      const routerUrl = getAiRouterUrl();
+      const sessionToken = getActiveSsoToken();
+      if (!routerUrl || !sessionToken) return;
+
+      let synced = 0;
+      for (const item of items) {
+        try {
+          if (item.type === "commit" && item.payload) {
+            const resp = await fetchWithTimeout(routerUrl, {
+              method: "POST",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify(Object.assign({ action: "commitWorklog", sessionToken }, item.payload))
+            }, 45000);
+            const data = await resp.json();
+            if (data && (data.ok || Number(data.savedCount || 0) > 0)) {
+              await deleteOfflineVoiceItem(item.id);
+              synced++;
+            }
+          } else if (item.type === "parse" && item.text) {
+            const ta = $("#aiWorklogTextarea");
+            if (ta) ta.value = item.text;
+            await deleteOfflineVoiceItem(item.id);
+            synced++;
+            toast("โหลดข้อความจากคิวออฟไลน์กลับมาที่ช่องข้อความแล้ว กดวิเคราะห์ได้เลย");
+          }
+        } catch (e) {
+          console.error("[OfflineVoiceQueue] sync item failed:", e);
+        }
+      }
+      await refreshOfflineVoiceQueueUi();
+      if (synced > 0) toast(`ซิงก์คิวออฟไลน์สำเร็จ ${synced} รายการ`);
+    }
+
+    window.addEventListener("online", () => {
+      refreshOfflineVoiceQueueUi().then(() => {
+        listOfflineVoiceItems().then(items => {
+          if (items.length > 0) toast(`กลับมาออนไลน์แล้ว มีคิวออฟไลน์ ${items.length} รายการรอซิงก์`);
+        });
+      });
+    });
+
+    (function bindAiPhase2BCControls() {
+      const tabRec = $("#aiTabRecordBtn");
+      const tabQry = $("#aiTabQueryBtn");
+      const recWrap = $("#aiRecordModeContainer");
+      const qryPanel = $("#aiQueryPanel");
+      const setTab = (tab) => {
+        const isQ = tab === "query";
+        if (tabRec) { tabRec.classList.toggle("is-active", !isQ); tabRec.setAttribute("aria-selected", String(!isQ)); }
+        if (tabQry) { tabQry.classList.toggle("is-active", isQ); tabQry.setAttribute("aria-selected", String(isQ)); }
+        if (recWrap) recWrap.hidden = isQ;
+        if (qryPanel) qryPanel.hidden = !isQ;
+      };
+      if (tabRec) tabRec.addEventListener("click", () => setTab("record"));
+      if (tabQry) tabQry.addEventListener("click", () => setTab("query"));
+
+      // Routine Macros
+      document.querySelectorAll("#aiMacroBar [data-macro]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const macroId = btn.getAttribute("data-macro") || "";
+          const ta = $("#aiWorklogTextarea");
+          if (ta) ta.value = btn.textContent.replace(/^[^\s]+\s*/, "").trim();
+          handleAnalyzeAiWorklog({ macroId });
+        });
+      });
+
+      // Photo Vision Picker (Normal Mode Only)
+      const photoBtn = $("#aiPhotoBtn");
+      const photoInput = $("#aiPhotoInput");
+      const photoRemove = $("#aiPhotoRemoveBtn");
+      if (photoBtn && photoInput) {
+        photoBtn.addEventListener("click", () => {
+          if (aiWorklogState.voiceMode === "urgent") {
+            toast("โหมดแจ้งซ่อมด่วนเน้นความเร็ว จึงไม่แนบรูปครับ");
+            return;
+          }
+          photoInput.click();
+        });
+        photoInput.addEventListener("change", async () => {
+          const f = photoInput.files && photoInput.files[0];
+          if (!f) return;
+          try {
+            const compressed = await compressImageFileToJpeg(f, 800);
+            aiWorklogState.photoBase64 = compressed.base64;
+            aiWorklogState.photoMimeType = compressed.mimeType;
+            aiWorklogState.photoName = f.name || "photo.jpg";
+            const img = $("#aiPhotoPreviewImg");
+            const fn = $("#aiPhotoFileName");
+            const wrap = $("#aiPhotoPreviewWrap");
+            const lbl = $("#aiPhotoBtnLabel");
+            if (img) img.src = compressed.dataUrl;
+            if (fn) fn.textContent = aiWorklogState.photoName;
+            if (wrap) wrap.hidden = false;
+            if (lbl) lbl.textContent = "เปลี่ยนรูป";
+            toast("แนบรูปแล้ว — AI จะวิเคราะห์ภาพร่วมกับเสียง");
+          } catch (e) {
+            toast("ไม่สามารถอ่านรูปภาพได้: " + e.message);
+          }
+        });
+      }
+      if (photoRemove) photoRemove.addEventListener("click", clearAiAttachedPhoto);
+
+      // Hide photo button whenever Urgent Mode is toggled
+      const urgentMicBtn = $("#aiUrgentMicBtn");
+      const exitUrgentBtn = $("#aiExitUrgentModeBtn");
+      if (urgentMicBtn) {
+        urgentMicBtn.addEventListener("click", () => {
+          clearAiAttachedPhoto();
+          if (photoBtn) photoBtn.hidden = true;
+        });
+      }
+      if (exitUrgentBtn) {
+        exitUrgentBtn.addEventListener("click", () => {
+          if (photoBtn) photoBtn.hidden = false;
+        });
+      }
+
+      // Hands-Free Walk-Through Mode
+      const wtBtn = $("#aiWalkthroughBtn");
+      const stopWtBtn = $("#aiStopWalkthroughBtn");
+      if (wtBtn) wtBtn.addEventListener("click", () => setAiWalkthroughMode(!aiWorklogState.walkthroughActive));
+      if (stopWtBtn) stopWtBtn.addEventListener("click", () => setAiWalkthroughMode(false));
+
+      // Voice Query & Daily Briefing
+      document.querySelectorAll("#aiQueryQuickChips [data-qtype]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const qt = btn.getAttribute("data-qtype") || "all";
+          runAiVoiceQuery(qt, btn.textContent.trim());
+        });
+      });
+      const qRunBtn = $("#aiQueryRunBtn");
+      const qInp = $("#aiQueryInput");
+      const qSpeakBtn = $("#aiQuerySpeakBtn");
+      const qMicBtn = $("#aiQueryMicBtn");
+      if (qRunBtn) qRunBtn.addEventListener("click", () => runAiVoiceQuery("", (qInp && qInp.value) || ""));
+      if (qSpeakBtn) qSpeakBtn.addEventListener("click", () => speakThaiText(aiWorklogState.lastQuerySpeech));
+      if (qMicBtn) {
+        qMicBtn.addEventListener("click", () => {
+          const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+          if (!SpeechRec) { toast("เบราว์เซอร์ไม่รองรับการพูด"); return; }
+          const rec = new SpeechRec();
+          rec.lang = "th-TH";
+          rec.interimResults = false;
+          playAiBeep(880, 0.1);
+          rec.onresult = (ev) => {
+            const said = String((ev.results[0] && ev.results[0][0] && ev.results[0][0].transcript) || "").trim();
+            if (qInp) qInp.value = said;
+            if (said) runAiVoiceQuery("", said);
+          };
+          rec.start();
+        });
+      }
+
+      // Offline Queue Sync Button
+      const syncOffBtn = $("#aiSyncOfflineBtn");
+      if (syncOffBtn) syncOffBtn.addEventListener("click", syncOfflineVoiceQueue);
+      refreshOfflineVoiceQueueUi();
+    })();
 
     (function bindAiWorklogControls() {
       const openBtn = $("#openAiWorklogBtn");
@@ -10596,8 +11762,52 @@ html[data-theme="dark"] .ai-voice-fab-dot {
         });
       }
 
+      const urgentMicBtn = $("#aiUrgentMicBtn");
+      const exitUrgentBtn = $("#aiExitUrgentModeBtn");
+      const undoCancelBtn = $("#aiUndoCancelBtn");
+      const undoSendNowBtn = $("#aiUndoSendNowBtn");
+
       if (micBtn) {
-        micBtn.addEventListener("click", () => startAiSpeechRecognition({ autoStarted: false }));
+        micBtn.addEventListener("click", () => {
+          if (aiWorklogState.voiceMode === "urgent" && aiWorklogState.isListening) {
+            stopAiSpeechRecognition();
+          }
+          aiWorklogState.voiceMode = "normal";
+          syncAiVoiceModeUI();
+          startAiSpeechRecognition({ autoStarted: false });
+        });
+      }
+      if (urgentMicBtn) {
+        urgentMicBtn.addEventListener("click", () => {
+          if (aiWorklogState.isListening && aiWorklogState.voiceMode === "urgent") {
+            stopAiSpeechRecognition();
+            return;
+          }
+          if (aiWorklogState.isListening) stopAiSpeechRecognition();
+          aiWorklogState.voiceMode = "urgent";
+          syncAiVoiceModeUI();
+          startAiSpeechRecognition({ autoStarted: false });
+        });
+      }
+      if (exitUrgentBtn) {
+        exitUrgentBtn.addEventListener("click", () => {
+          if (aiWorklogState.isListening) stopAiSpeechRecognition();
+          aiWorklogState.voiceMode = "normal";
+          syncAiVoiceModeUI();
+        });
+      }
+      if (undoCancelBtn) {
+        undoCancelBtn.addEventListener("click", () => {
+          cancelAiUndoCountdown();
+          toast("ยกเลิกการบันทึกแล้ว — สามารถแก้ไขการ์ดต่อได้");
+        });
+      }
+      if (undoSendNowBtn) {
+        undoSendNowBtn.addEventListener("click", () => {
+          cancelAiUndoCountdown();
+          aiWorklogState._bypassUndoOnce = true;
+          handleCommitAiWorklog();
+        });
       }
 
       if (analyzeBtn) analyzeBtn.addEventListener("click", handleAnalyzeAiWorklog);
@@ -10622,6 +11832,9 @@ html[data-theme="dark"] .ai-voice-fab-dot {
 
       if (resetFormBtn) {
         resetFormBtn.addEventListener("click", () => {
+          cancelAiUndoCountdown();
+          aiWorklogState.voiceMode = "normal";
+          syncAiVoiceModeUI();
           aiWorklogState.careCards = [];
           aiWorklogState.serviceCards = [];
           aiWorklogState.unmatchedNotes = [];
