@@ -293,7 +293,7 @@
       position: relative;
       z-index: 1;
       flex: 1;
-      padding: 16px 14px 96px;
+      padding: 16px 14px calc(108px + env(safe-area-inset-bottom, 0px));
       display: flex;
       flex-direction: column;
       gap: 16px;
@@ -1320,6 +1320,50 @@
       border-radius: var(--r-ctrl);
     }
 
+    /* Mission Card Inline Action Row (Scan + Hint) */
+    .mission-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .mission-actions.single {
+      grid-template-columns: 1fr;
+    }
+    .mission-scan-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 10px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .mission-hint-btn {
+      min-height: 44px;
+      padding: 0 10px;
+      font-size: 12.5px;
+      white-space: nowrap;
+    }
+    .scanner-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 36px;
+      padding: 0 10px;
+      background: rgba(0, 255, 65, 0.08);
+      border: 1px solid #266041;
+      color: var(--c-green);
+      font-family: var(--f-body);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .scanner-back-btn:active {
+      background: rgba(0, 255, 65, 0.18);
+    }
+
     /* Navigation: Mobile Fixed Bottom Bar -> Desktop Sticky Left Sidebar */
     .bottom-nav {
       position: fixed;
@@ -1332,7 +1376,7 @@
       border-top: var(--b-line);
       box-shadow: 0 -4px 20px rgba(5, 11, 11, 0.55);
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       z-index: 30;
       padding-bottom: env(safe-area-inset-bottom, 0px);
     }
@@ -2451,16 +2495,13 @@ button {
           <div class="glare-tip" id="firstUseGlareTip" role="note">
             TIP // เอียงมือถือ ~15° เลี่ยงแสงสะท้อนกระจกตู้ก่อนกดสแกน
           </div>
-
-          <button type="button" class="btn-secondary full" id="btnQuickScan">
-            เปิดกล้องสแกนเป้าหมายทันที
-          </button>
         </section>
 
         <!-- ================= TAB 2: SCANNER (CAMERA-FIRST) ================= -->
         <section class="view-panel" id="panel-scanner" aria-label="กล้องสแกนตรวจสอบสัตว์น้ำ">
           <div class="scanner-hud-bar">
             <div class="scanner-hud-left">
+              <button type="button" class="scanner-back-btn" id="btnBackToMissions" aria-label="กลับหน้าภารกิจ">← ภารกิจ</button>
               <span class="live-dot" id="scannerLiveDot" aria-hidden="true"></span>
               <span id="engineStatusText">TF.JS LIVE</span>
             </div>
@@ -2675,10 +2716,6 @@ button {
         <button type="button" class="nav-btn active" data-tab="missions" data-hash="hunt" aria-current="page">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
           <span>MISSIONS</span>
-        </button>
-        <button type="button" class="nav-btn" data-tab="scanner" data-hash="dex">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg>
-          <span>SCANNER</span>
         </button>
         <button type="button" class="nav-btn" data-tab="cert" data-hash="cert">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
@@ -3511,11 +3548,26 @@ button {
               hBox.className = 'hint-box';
               hBox.textContent = t.clue2;
               card.appendChild(hBox);
-            } else {
+            }
+
+            const actionRow = document.createElement('div');
+            actionRow.className = 'mission-actions' + (hinted ? ' single' : '');
+
+            const scanBtn = document.createElement('button');
+            scanBtn.type = 'button';
+            scanBtn.className = 'btn-primary mission-scan-btn';
+            scanBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg><span>เปิดกล้องสแกน</span>';
+            scanBtn.addEventListener('click', () => {
+              SFX.play('tap');
+              switchTab('scanner');
+            });
+            actionRow.appendChild(scanBtn);
+
+            if (!hinted) {
               const hintBtn = document.createElement('button');
               hintBtn.type = 'button';
-              hintBtn.className = 'btn-secondary amber full';
-              hintBtn.textContent = `ขอคำใบ้โซน (ยศ ${curRank} → ${nextRank})`;
+              hintBtn.className = 'btn-secondary amber mission-hint-btn';
+              hintBtn.textContent = `คำใบ้โซน (${curRank} → ${nextRank})`;
               hintBtn.addEventListener('click', () => {
                 SFX.play('hint');
                 state.hintedIds.add(t.id);
@@ -3524,8 +3576,9 @@ button {
                 updateHeaderCounters();
                 showToast('เปิดคำใบ้โซนแล้ว');
               });
-              card.appendChild(hintBtn);
+              actionRow.appendChild(hintBtn);
             }
+            card.appendChild(actionRow);
           }
 
           // Bolder: Field Dossier Spec Grid (tabular-nums)
@@ -4733,7 +4786,9 @@ button {
         if (state.soundOn) SFX.play('tap');
       });
 
-      el.btnQuickScan.addEventListener('click', () => { SFX.play('tap'); switchTab('scanner'); });
+      if (el.btnQuickScan) el.btnQuickScan.addEventListener('click', () => { SFX.play('tap'); switchTab('scanner'); });
+      const btnBackToMissions = document.getElementById('btnBackToMissions');
+      if (btnBackToMissions) btnBackToMissions.addEventListener('click', () => { SFX.play('tap'); switchTab('missions'); });
       el.btnGoClaimCert.addEventListener('click', () => { SFX.play('tap'); switchTab('cert'); });
       el.btnBackToMissions.addEventListener('click', () => { SFX.play('tap'); switchTab('missions'); });
 
