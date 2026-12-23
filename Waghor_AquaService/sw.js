@@ -1,7 +1,7 @@
 'use strict';
 
 const CACHE_PREFIX = 'waghor-aquaservice-';
-const CACHE_NAME = 'waghor-aquaservice-v1.2.4';
+const CACHE_NAME = 'waghor-aquaservice-v1.2.5';
 const FETCH_TIMEOUT_MS = 4000;
 
 const ASSETS_TO_CACHE = [
@@ -25,10 +25,10 @@ const ALLOWED_CDN_ORIGINS = new Set([
   'https://unpkg.com'
 ]);
 
-function fetchWithTimeout(request, timeoutMs = FETCH_TIMEOUT_MS) {
+function fetchWithTimeout(request, timeoutMs = FETCH_TIMEOUT_MS, fetchOptions = {}) {
   const controller = new AbortController();
   const timerId = setTimeout(() => controller.abort(), timeoutMs);
-  return fetch(request, { signal: controller.signal }).finally(() => clearTimeout(timerId));
+  return fetch(request, { ...fetchOptions, signal: controller.signal }).finally(() => clearTimeout(timerId));
 }
 
 self.addEventListener('install', (event) => {
@@ -110,7 +110,7 @@ self.addEventListener('fetch', (event) => {
 
   if (request.mode === 'navigate' || request.destination === 'document') {
     event.respondWith(
-      fetchWithTimeout(request, FETCH_TIMEOUT_MS)
+      fetchWithTimeout(request, FETCH_TIMEOUT_MS, { cache: 'no-cache' })
         .then((response) => {
           if (isCacheableResponse(response, url)) {
             const clone = response.clone();
