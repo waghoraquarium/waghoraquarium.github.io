@@ -729,20 +729,18 @@
 
     .sign-photo-frame {
       width: 100%;
-      height: 100%;
-      min-height: 22cqi;
-      max-height: 27cqi;
+      aspect-ratio: 4 / 3;
+      height: auto;
+      max-height: 100%;
+      align-self: center;
       border-radius: 0;
-      border: none;
+      border: 0.22cqi solid rgba(255, 255, 255, 0.28);
       box-shadow: 0 0.5cqi 1.4cqi rgba(0, 0, 0, 0.4);
       overflow: hidden;
       position: relative;
       background: rgba(7, 22, 42, 0.72);
       display: grid;
       place-items: center;
-    }
-
-    .sign-photo-frame {
       cursor: pointer;
       transition: outline 0.15s ease;
     }
@@ -753,6 +751,11 @@
       user-select: none;
       -webkit-user-select: none;
       -webkit-touch-callout: none;
+    }
+
+    .sign-photo-frame.has-photo.is-locked {
+      cursor: default;
+      touch-action: auto;
     }
 
     .sign-photo-frame.dragging {
@@ -768,6 +771,8 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center center;
+      image-orientation: from-image;
       display: block;
       transform-origin: center center;
       pointer-events: none;
@@ -2674,7 +2679,7 @@
               </div>
               <div class="slider-row">
                 <span>ย่อ / ขยาย</span>
-                <input id="zoomRange" aria-label="ย่อหรือขยายภาพสัตว์น้ำ" type="range" min="0.5" max="3" step="0.05" value="1" />
+                <input id="zoomRange" aria-label="ย่อหรือขยายภาพสัตว์น้ำ" type="range" min="1" max="3" step="0.05" value="1" />
                 <span class="slider-val" id="zoomVal">1.00x</span>
               </div>
               <div class="slider-row">
@@ -2900,6 +2905,7 @@
             <div class="quick-crop-top">
               <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
                 <button class="btn btn-primary btn-sm" id="btnQuickInsertPhoto" type="button" aria-label="แทรกรูปปลาจากเครื่อง">+ แทรกรูปปลาเอง</button>
+                <button class="btn btn-outline btn-sm" id="btnQuickLockPhoto" type="button" aria-pressed="true" aria-label="ล็อกหรือปลดล็อกกรอบภาพ">🔒 ล็อกกรอบภาพ</button>
                 <button class="btn btn-outline btn-sm" id="btnQuickRotL" type="button" aria-label="หมุนภาพทวนเข็มนาฬิกา 90 องศา">↺ -90°</button>
                 <button class="btn btn-outline btn-sm" id="btnQuickRotR" type="button" aria-label="หมุนภาพตามเข็มนาฬิกา 90 องศา">↻ +90°</button>
                 <button class="btn btn-outline btn-sm" id="btnQuickFlipH" type="button" aria-label="กลับด้านภาพแนวนอน" aria-pressed="false">⇄ กลับด้าน</button>
@@ -2910,7 +2916,7 @@
             <div class="quick-crop-sliders">
               <div class="qc-item">
                 <span>ย่อ / ขยาย</span>
-                <input id="qZoomRange" aria-label="ย่อหรือขยายภาพสัตว์น้ำแบบด่วน" type="range" min="0.5" max="3" step="0.05" value="1" />
+                <input id="qZoomRange" aria-label="ย่อหรือขยายภาพสัตว์น้ำแบบด่วน" type="range" min="1" max="3" step="0.05" value="1" />
                 <span class="qc-val" id="qZoomVal">1.00x</span>
               </div>
               <div class="qc-item">
@@ -4598,7 +4604,24 @@
       ctx.closePath();
     }
 
+    function computeSafePanBounds(imgW, imgH, boxW, boxH, zoom = 1, rotateDeg = 0) {
+      const z = Math.max(1, Number(zoom) || 1);
+      if (!imgW || !imgH || !boxW || !boxH) return { maxX: 0, maxY: 0 };
+      const normRot = ((Math.round(rotateDeg || 0) % 360) + 360) % 360;
+      const isQuarterTurn = normRot === 90 || normRot === 270;
+      const effImgW = isQuarterTurn ? imgH : imgW;
+      const effImgH = isQuarterTurn ? imgW : imgH;
+      const imgRatio = effImgW / effImgH;
+      const boxRatio = boxW / boxH;
+      const coverScaleX = imgRatio > boxRatio ? imgRatio / boxRatio : 1;
+      const coverScaleY = imgRatio < boxRatio ? boxRatio / imgRatio : 1;
+      const maxX = Math.max(0, Math.floor(((coverScaleX * z - 1) / 2) * 100));
+      const maxY = Math.max(0, Math.floor(((coverScaleY * z - 1) / 2) * 100));
+      return { maxX, maxY };
+    }
+
     function drawCoverImage(ctx, img, x, y, w, h, zoom = 1, panX = 0, panY = 0, rotateDeg = 0, flipX = false) {
+      const safeZoom = Math.max(1, Number(zoom) || 1);
       const imgRatio = img.naturalWidth / img.naturalHeight;
       const boxRatio = w / h;
       let baseW, baseH;
@@ -4609,12 +4632,15 @@
         baseW = w;
         baseH = baseW / imgRatio;
       }
-      const cx = x + w / 2 + (panX / 100) * w;
-      const cy = y + h / 2 + (panY / 100) * h;
+      const bounds = computeSafePanBounds(img.naturalWidth, img.naturalHeight, w, h, safeZoom, rotateDeg);
+      const safePanX = Math.max(-bounds.maxX, Math.min(bounds.maxX, Number(panX) || 0));
+      const safePanY = Math.max(-bounds.maxY, Math.min(bounds.maxY, Number(panY) || 0));
+      const cx = x + w / 2 + (safePanX / 100) * w;
+      const cy = y + h / 2 + (safePanY / 100) * h;
       ctx.save();
       ctx.translate(cx, cy);
       if (rotateDeg) ctx.rotate((rotateDeg * Math.PI) / 180);
-      ctx.scale((flipX ? -1 : 1) * zoom, zoom);
+      ctx.scale((flipX ? -1 : 1) * safeZoom, safeZoom);
       ctx.drawImage(img, -baseW / 2, -baseH / 2, baseW, baseH);
       ctx.restore();
     }
@@ -4820,10 +4846,15 @@
       const midBottom = bannerY - 1.3 * u;
       const midH = Math.max(120, midBottom - midTop);
 
-      const photoColW = (W - padX * 2) * 0.49;
-      const photoH = midH;
-      const photoX = padX;
-      const photoY = midTop;
+      const maxPhotoColW = (W - padX * 2) * 0.49;
+      let photoColW = maxPhotoColW;
+      let photoH = Math.round(photoColW * 0.75); // Strict 4:3 locked frame
+      if (photoH > midH) {
+        photoH = midH;
+        photoColW = Math.round(photoH * (4 / 3));
+      }
+      const photoX = padX + Math.round((maxPhotoColW - photoColW) / 2);
+      const photoY = midTop + Math.round((midH - photoH) / 2);
 
       // Sharp rectangle photo (no border, no rounded corners)
       ctx.save();
@@ -5014,18 +5045,25 @@
       ctx.restore();
       y += sciPx * 1.45;
 
-      // 3. Photo Rectangle (4:3)
-      const photoH = Math.min(H * 0.34, contentW * 0.72);
+      // 3. Photo Rectangle (Strict 4:3)
+      const maxPortH = Math.round(H * 0.36);
+      let photoW = contentW;
+      let photoH = Math.round(photoW * 0.75);
+      if (photoH > maxPortH) {
+        photoH = maxPortH;
+        photoW = Math.round(photoH * (4 / 3));
+      }
+      const photoPortX = padX + Math.round((contentW - photoW) / 2);
       ctx.save();
       ctx.beginPath();
-      ctx.rect(padX, y, contentW, photoH);
+      ctx.rect(photoPortX, y, photoW, photoH);
       ctx.fillStyle = 'rgba(7, 22, 42, 0.72)';
       ctx.fill();
       ctx.clip();
       const fishImg = await loadImageElement(sign.photo_data);
       if (fishImg) {
         drawCoverImage(
-          ctx, fishImg, padX, y, contentW, photoH,
+          ctx, fishImg, photoPortX, y, photoW, photoH,
           Number(sign.photo_zoom) || 1,
           Number(sign.photo_pan_x) || 0,
           Number(sign.photo_pan_y) || 0,
@@ -5036,15 +5074,15 @@
       if (sign.photo_credit) {
         ctx.font = `500 ${1.7 * u}px "IBM Plex Sans Thai", sans-serif`;
         const credTxt = String(sign.photo_credit).slice(0, 56);
-        const cw = Math.min(contentW - 2 * u, ctx.measureText(credTxt).width + 2 * u);
+        const cw = Math.min(photoW - 2 * u, ctx.measureText(credTxt).width + 2 * u);
         const ch = 2.8 * u;
-        roundRectPath(ctx, padX + contentW - cw - 1 * u, y + photoH - ch - 0.8 * u, cw, ch, 0.7 * u);
+        roundRectPath(ctx, photoPortX + photoW - cw - 1 * u, y + photoH - ch - 0.8 * u, cw, ch, 0.7 * u);
         ctx.fillStyle = 'rgba(5, 18, 38, 0.68)';
         ctx.fill();
         ctx.fillStyle = '#FFFFFF';
         ctx.textAlign = 'right';
         ctx.textBaseline = 'middle';
-        ctx.fillText(credTxt, padX + contentW - 1.8 * u, y + photoH - ch / 2 - 0.8 * u, contentW - 3 * u);
+        ctx.fillText(credTxt, photoPortX + photoW - 1.8 * u, y + photoH - ch / 2 - 0.8 * u, photoW - 3 * u);
       }
       ctx.restore();
       y += photoH + 3.0 * u;
@@ -5644,16 +5682,20 @@
 
       const frameEl = document.getElementById('pvPhotoFrame');
       if (sign.photo_data) {
-        const z = Number(sign.photo_zoom) || 1;
-        const px = Number(sign.photo_pan_x) || 0;
-        const py = Number(sign.photo_pan_y) || 0;
+        const z = Math.max(1, Number(sign.photo_zoom) || 1);
         const rot = Number(sign.photo_rotate) || 0;
+        const bounds = imgEl.naturalWidth && imgEl.naturalHeight
+          ? computeSafePanBounds(imgEl.naturalWidth, imgEl.naturalHeight, frameEl.clientWidth || 4, frameEl.clientHeight || 3, z, rot)
+          : { maxX: 50, maxY: 50 };
+        const px = Math.max(-bounds.maxX, Math.min(bounds.maxX, Number(sign.photo_pan_x) || 0));
+        const py = Math.max(-bounds.maxY, Math.min(bounds.maxY, Number(sign.photo_pan_y) || 0));
         const sx = sign.photo_flip_x ? -z : z;
         imgEl.src = sign.photo_data;
         imgEl.style.display = 'block';
         imgEl.style.transform = `translate(${px}%, ${py}%) rotate(${rot}deg) scale(${sx}, ${z})`;
         phEl.style.display = 'none';
         frameEl.classList.add('has-photo');
+        frameEl.classList.toggle('is-locked', Boolean(state.photoFrameLocked));
       } else {
         imgEl.style.display = 'none';
         phEl.style.display = 'block';
@@ -6489,15 +6531,61 @@
         }
       });
 
-      // Overdrive 1: Unified Pointer Events Pan + 2-Finger Pinch-Zoom + Double-Tap/Click Reset/Toggle
-      const clampPan = v => Math.max(-60, Math.min(60, Math.round(v)));
-      const clampZoom = v => Math.max(0.5, Math.min(3, Math.round(v * 20) / 20));
+      // Overdrive 1: Unified Pointer Events Pan + 2-Finger Pinch-Zoom + Lock Guard + Safe Pan Clamp
+      if (typeof state.photoFrameLocked === 'undefined') state.photoFrameLocked = true;
+      const clampZoom = v => Math.max(1, Math.min(3, Math.round(v * 20) / 20));
+      const getActivePanBounds = (sign) => {
+        const imgEl = document.getElementById('pvPhotoImg');
+        const rect = photoFrameEl ? photoFrameEl.getBoundingClientRect() : { width: 4, height: 3 };
+        if (!imgEl || !imgEl.naturalWidth || !imgEl.naturalHeight) return { maxX: 0, maxY: 0 };
+        return computeSafePanBounds(
+          imgEl.naturalWidth,
+          imgEl.naturalHeight,
+          rect.width || 4,
+          rect.height || 3,
+          Math.max(1, Number(sign && sign.photo_zoom) || 1),
+          Number(sign && sign.photo_rotate) || 0
+        );
+      };
+      const clampPanAxis = (v, axis, sign) => {
+        const b = getActivePanBounds(sign);
+        const lim = axis === 'x' ? b.maxX : b.maxY;
+        return Math.max(-lim, Math.min(lim, Math.round(v)));
+      };
+      const clampPan = v => Math.max(-50, Math.min(50, Math.round(v)));
+
+      const applyPhotoLockUi = () => {
+        const locked = Boolean(state.photoFrameLocked);
+        if (photoFrameEl) photoFrameEl.classList.toggle('is-locked', locked);
+        const lockBtn = document.getElementById('btnQuickLockPhoto');
+        if (lockBtn) {
+          lockBtn.setAttribute('aria-pressed', String(locked));
+          lockBtn.textContent = locked ? '🔒 ล็อกกรอบภาพ' : '🔓 ปลดล็อกแก้ไขภาพ';
+          lockBtn.classList.toggle('btn-primary', !locked);
+          lockBtn.classList.toggle('btn-outline', locked);
+        }
+        ['btnQuickRotL', 'btnQuickRotR', 'btnQuickFlipH', 'btnQuickResetCrop', 'btnRotateLeft', 'btnRotateRight', 'btnFlipH', 'zoomRange', 'qZoomRange', 'panXRange', 'qPanXRange', 'panYRange', 'qPanYRange', 'rotateRange', 'qRotateRange'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.disabled = locked;
+        });
+      };
+      const _btnLock = document.getElementById('btnQuickLockPhoto');
+      if (_btnLock) {
+        _btnLock.addEventListener('click', () => {
+          state.photoFrameLocked = !state.photoFrameLocked;
+          applyPhotoLockUi();
+        });
+      }
+      applyPhotoLockUi();
 
       const syncCropUiLive = (sign) => {
         if (!sign) return;
-        const z = Number(sign.photo_zoom) || 1;
-        const px = Number(sign.photo_pan_x) || 0;
-        const py = Number(sign.photo_pan_y) || 0;
+        const z = clampZoom(Number(sign.photo_zoom) || 1);
+        sign.photo_zoom = z;
+        const px = clampPanAxis(Number(sign.photo_pan_x) || 0, 'x', sign);
+        const py = clampPanAxis(Number(sign.photo_pan_y) || 0, 'y', sign);
+        sign.photo_pan_x = px;
+        sign.photo_pan_y = py;
         const rot = Number(sign.photo_rotate) || 0;
         const sx = sign.photo_flip_x ? -z : z;
 
@@ -6517,6 +6605,7 @@
       };
 
       const toggleZoomOrReset = () => {
+        if (state.photoFrameLocked) return;
         const sign = getActiveSign();
         if (!sign || !sign.photo_data) return;
         const curZ = Number(sign.photo_zoom) || 1;
@@ -6556,6 +6645,7 @@
         };
 
         photoFrameEl.addEventListener('pointerdown', e => {
+          if (state.photoFrameLocked) return;
           const sign = getActiveSign();
           if (!sign || !sign.photo_data) return;
           if (e.pointerType === 'mouse' && e.button !== 0) return;
@@ -6593,8 +6683,8 @@
             if (!rect.width || !rect.height) return;
             const dxPct = ((e.clientX - dragStartX) / rect.width) * 100;
             const dyPct = ((e.clientY - dragStartY) / rect.height) * 100;
-            sign.photo_pan_x = clampPan(startPanX + dxPct);
-            sign.photo_pan_y = clampPan(startPanY + dyPct);
+            sign.photo_pan_x = clampPanAxis(startPanX + dxPct, 'x', sign);
+            sign.photo_pan_y = clampPanAxis(startPanY + dyPct, 'y', sign);
             gestureDirty = true;
             syncCropUiLive(sign);
           } else if (activePointers.size >= 2 && pinchStartDist > 0) {
@@ -6665,6 +6755,7 @@
 
       // Scroll Wheel Zoom on Photo Frame
       photoFrameEl.addEventListener('wheel', e => {
+        if (state.photoFrameLocked) return;
         const sign = getActiveSign();
         if (!sign || !sign.photo_data) return;
         e.preventDefault();
