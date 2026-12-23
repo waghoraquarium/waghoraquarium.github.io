@@ -284,6 +284,21 @@
       border: 1px solid #CBD5E1; font-family: inherit; font-size: 16px; color: var(--text);
     }
     .form-field textarea { min-height: 88px; resize: vertical; }
+    .photo-upload-row {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .btn-upload {
+      min-height: 44px; padding: 8px 14px; border-radius: 10px;
+      border: 1px dashed #0284C7; background: #F0F9FF; color: #0369A1;
+      font-family: inherit; font-size: 14px; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-upload:hover { background: #E0F2FE; }
+    .btn-upload:disabled { opacity: 0.6; cursor: not-allowed; }
+    .upload-status { font-size: 13px; color: var(--muted); }
+    .upload-status.ok { color: #047857; font-weight: 600; }
+    .upload-status.error { color: var(--danger-600); font-weight: 600; }
     .photo-preview-box {
       width: 100%; height: 150px; border-radius: 8px; border: 1px dashed #CBD5E1;
       background: #F8FAFC; display: flex; align-items: center; justify-content: center;
@@ -553,8 +568,16 @@
             <textarea id="edDescription" rows="3"></textarea>
           </div>
           <div class="form-field full">
-            <label for="edPhotoUrl">ลิงก์รูปภาพ (URL หรือ images/ชื่อไฟล์.jpg)</label>
-            <input type="text" id="edPhotoUrl" placeholder="https://... หรือ images/01_barbonymus.jpg">
+            <label>อัปโหลดภาพถ่ายเอง (บันทึกอัตโนมัติลง Google Drive)</label>
+            <div class="photo-upload-row">
+              <input type="file" id="edPhotoFile" accept="image/*" hidden>
+              <button type="button" class="btn-upload" id="btnUploadPhoto">📷 ถ่ายภาพ / เลือกรูปจากเครื่อง</button>
+              <span class="upload-status" id="edUploadStatus" aria-live="polite"></span>
+            </div>
+          </div>
+          <div class="form-field full">
+            <label for="edPhotoUrl">หรือวางลิงก์รูปภาพ (URL)</label>
+            <input type="text" id="edPhotoUrl" placeholder="https://... หรือลิงก์ที่ได้จากการอัปโหลด">
           </div>
           <div class="form-field full">
             <div class="photo-preview-box" id="edPhotoPreview">ตัวอย่างรูปภาพ</div>
@@ -630,6 +653,7 @@
     onlyMissing: false,
     editingSpecies: null,
     isSaving: false,
+    isUploading: false,
     isSyncing: false
   };
 
@@ -647,7 +671,7 @@
       'editModal', 'editForm', 'editModalTitle', 'btnCloseEdit', 'btnCancelEdit', 'btnSaveEdit',
       'edSpeciesId', 'edThaiName', 'edEngName', 'edSciName', 'edIucn',
       'edHabitat', 'edDiet', 'edSize', 'edDescription',
-      'edPhotoUrl', 'edPhotoCredit', 'edPhotoSourceUrl', 'edLicense', 'edPhotoPreview',
+      'edPhotoFile', 'btnUploadPhoto', 'edUploadStatus', 'edPhotoUrl', 'edPhotoCredit', 'edPhotoSourceUrl', 'edLicense', 'edPhotoPreview',
       'apiModal', 'apiForm', 'apiUrlInput', 'btnCloseApi', 'btnCancelApi', 'btnSaveApi',
       'printDateMeta', 'printStatTanks', 'printStatSpecies', 'printStatZones', 'printTocBody'
     ].forEach((id) => { els[id] = qs(id); });
@@ -1234,6 +1258,11 @@
     els.edPhotoCredit.value = sp.photo_credit || '';
     els.edPhotoSourceUrl.value = sp.photo_source_url || '';
     els.edLicense.value = sp.license || '';
+    if (els.edUploadStatus) {
+      els.edUploadStatus.textContent = '';
+      els.edUploadStatus.className = 'upload-status';
+    }
+    if (els.edPhotoFile) els.edPhotoFile.value = '';
     updateEditPhotoPreview();
     els.editModal.hidden = false;
     els.edThaiName.focus();
@@ -1261,9 +1290,146 @@
     els.edPhotoPreview.appendChild(img);
   }
 
+  function setUploadStatus(msg, tone) {
+    if (!els.edUploadStatus) return;
+    els.edUploadStatus.textContent = msg || '';
+    els.edUploadStatus.className = 'upload-status' + (tone ? ' ' + tone : '');
+  }
+
+  function compressImageToJpeg(file, maxSide, quality) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('ไม่สามารถอ่านไฟล์ภาพได้'));
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = () => reject(new Error('ไฟล์นี้ไม่ใช่รูปภาพที่เบราว์เซอร์รองรับ'));
+        img.onload = () => {
+          let w = img.naturalWidth || img.width;
+          let h = img.naturalHeight || img.height;
+          if (!w || !h) {
+            reject(new Error('ไม่พบขนาดของรูปภาพ'));
+            return;
+          }
+          if (w > maxSide || h > maxSide) {
+            if (w >= h) {
+              h = Math.round((h * maxSide) / w);
+              w = maxSide;
+            } else {
+              w = Math.round((w * maxSide) / h);
+              h = maxSide;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          const dataUrl = canvas.toDataURL('image/jpeg', quality);
+          resolve({ dataUrl, width: w, height: h });
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function handlePhotoFileSelected(evt) {
+    const file = evt.target && evt.target.files && evt.target.files[0];
+    if (!file || !state.isAdmin || state.isUploading) return;
+
+    if (!file.type || !file.type.startsWith('image/')) {
+      setUploadStatus('กรุณาเลือกไฟล์รูปภาพเท่านั้น (JPG, PNG, WebP)', 'error');
+      els.edPhotoFile.value = '';
+      return;
+    }
+    if (file.size > 20 * 1024 * 1024) {
+      setUploadStatus('ไฟล์ภาพมีขนาดใหญ่เกิน 20 MB', 'error');
+      els.edPhotoFile.value = '';
+      return;
+    }
+
+    const apiUrl = getApiUrl();
+    if (!apiUrl) {
+      setUploadStatus('ยังไม่ได้ตั้งค่า Web App URL', 'error');
+      els.edPhotoFile.value = '';
+      return;
+    }
+
+    state.isUploading = true;
+    if (els.btnUploadPhoto) {
+      els.btnUploadPhoto.disabled = true;
+      els.btnUploadPhoto.textContent = 'กำลังอัปโหลด...';
+    }
+    if (els.btnSaveEdit) els.btnSaveEdit.disabled = true;
+    setUploadStatus('กำลังย่อขนาดและอัปโหลดขึ้น Google Drive...', '');
+
+    try {
+      const compressed = await compressImageToJpeg(file, 1200, 0.82);
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 30000);
+      let json;
+      try {
+        const res = await fetch(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'uploadSpeciesPhoto',
+            sessionToken: state.sessionToken,
+            data: {
+              species_id: (els.edSpeciesId && els.edSpeciesId.value) || 'SP',
+              fileName: file.name || 'photo.jpg',
+              mimeType: 'image/jpeg',
+              base64Data: compressed.dataUrl
+            }
+          }),
+          signal: controller.signal
+        });
+        json = await res.json();
+      } finally {
+        clearTimeout(timer);
+      }
+
+      if (!json || !json.ok || !json.photo_url) {
+        const rawErr = (json && json.error) ? String(json.error) : 'อัปโหลดไม่สำเร็จ';
+        if (rawErr.includes('Unknown POST action')) {
+          throw new Error('กรุณาอัปเดต Code.gs และกด Deploy เวอร์ชันใหม่ใน Apps Script ก่อนใช้งานอัปโหลดภาพ');
+        }
+        throw new Error(rawErr);
+      }
+
+      els.edPhotoUrl.value = json.photo_url;
+      if (els.edPhotoCredit && !els.edPhotoCredit.value.trim()) {
+        els.edPhotoCredit.value = 'พิพิธภัณฑ์สัตว์น้ำหว้ากอ';
+      }
+      if (els.edLicense && !els.edLicense.value.trim()) {
+        els.edLicense.value = 'ภาพถ่ายโดยพิพิธภัณฑ์สัตว์น้ำหว้ากอ';
+      }
+      updateEditPhotoPreview();
+      setUploadStatus('อัปโหลดภาพเรียบร้อย! กด "บันทึกข้อมูลลงฐานข้อมูล" เพื่อยืนยัน', 'ok');
+      showToast('อัปโหลดภาพขึ้น Google Drive เรียบร้อยแล้ว');
+    } catch (err) {
+      console.error('Upload photo failed:', err);
+      const msg = (err && err.name === 'AbortError')
+        ? 'อัปโหลดใช้เวลานานเกินกำหนด กรุณาลองใหม่อีกครั้ง'
+        : (err && err.message ? err.message : 'อัปโหลดภาพไม่สำเร็จ');
+      setUploadStatus(msg, 'error');
+      showToast(msg);
+    } finally {
+      state.isUploading = false;
+      if (els.btnUploadPhoto) {
+        els.btnUploadPhoto.disabled = false;
+        els.btnUploadPhoto.textContent = '📷 ถ่ายภาพ / เลือกรูปจากเครื่อง';
+      }
+      if (els.btnSaveEdit) els.btnSaveEdit.disabled = false;
+      if (els.edPhotoFile) els.edPhotoFile.value = '';
+    }
+  }
+
   async function handleSaveSpecies(evt) {
     evt.preventDefault();
-    if (!state.isAdmin || state.isSaving) return;
+    if (!state.isAdmin || state.isSaving || state.isUploading) return;
 
     const apiUrl = getApiUrl();
     if (!apiUrl) {
@@ -1398,6 +1564,10 @@
     if (els.btnCancelEdit) els.btnCancelEdit.addEventListener('click', closeEditModal);
     if (els.editForm) els.editForm.addEventListener('submit', handleSaveSpecies);
     if (els.edPhotoUrl) els.edPhotoUrl.addEventListener('input', updateEditPhotoPreview);
+    if (els.btnUploadPhoto && els.edPhotoFile) {
+      els.btnUploadPhoto.addEventListener('click', () => els.edPhotoFile.click());
+      els.edPhotoFile.addEventListener('change', handlePhotoFileSelected);
+    }
 
     if (els.btnCloseApi) els.btnCloseApi.addEventListener('click', closeApiModal);
     if (els.btnCancelApi) els.btnCancelApi.addEventListener('click', closeApiModal);
