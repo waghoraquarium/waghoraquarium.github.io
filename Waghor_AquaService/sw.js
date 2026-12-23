@@ -1,14 +1,13 @@
 'use strict';
 
 const CACHE_PREFIX = 'waghor-aquaservice-';
-const CACHE_NAME = 'waghor-aquaservice-v1.2.3';
+const CACHE_NAME = 'waghor-aquaservice-v1.2.4';
 const FETCH_TIMEOUT_MS = 4000;
 
 const ASSETS_TO_CACHE = [
   './manifest.json',
   './',
   './index.html',
-  './assets/waka-mascot.webp',
   '../shared/auth/waghor_auth.css?v=20261219',
   '../shared/auth/waghor_auth.js?v=20261219',
   '../shared/splash/waghor_splash.css?v=20261223',
