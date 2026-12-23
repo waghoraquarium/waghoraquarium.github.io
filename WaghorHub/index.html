@@ -4259,190 +4259,175 @@ header.app-header .header-actions {
 </style>
 <style id="waghor-ai-worklog-css">
 /* =========================================================================
-   WAGHOR AI VOICE-TO-ACTION WORKLOG ROUTER (PHASE 1: AQUACARE + AQUASERVICE)
-   Mobile-First iOS 16px Guardrails + Dark Mode + Color-Coded Review Cards
+   WAGHOR AI VOICE-TO-ACTION WORKLOG ROUTER — IMPECCABLE UI + MICRO-INTERACTIONS (v2.6.1)
+   Pill Mascot Voice Trigger + Unified Clean Sheet + Neutral Dark + Complete Utilities
    ========================================================================= */
-/* Unified Search + Voice Omnibar (H1 + H3) */
-.search-wrap.has-ai-voice {
-  display: flex;
-  align-items: center;
-  min-height: 50px;
-  padding: 4px 5px 4px 14px;
-  gap: 6px;
+
+/* --- 1) Pill Mascot Voice Trigger & Visual Affordance --- */
+.waka-pill-mascot {
+  position: relative !important;
+}
+.waka-pill-mascot.is-voice-ready img {
+  transform: translateY(-29px) !important;
+  filter: drop-shadow(0 8px 14px rgba(2, 132, 199, 0.32)) !important;
+}
+.waka-pill-mascot.is-voice-ready:hover img,
+.waka-pill-mascot.is-voice-ready:active img {
+  transform: translateY(-33px) scale(1.06) !important;
+}
+.waka-pill-voice-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 58px;
+  height: 58px;
+  margin-left: -29px;
+  margin-top: -42px;
   border-radius: 999px;
-  background: var(--surface);
-  border: 1.5px solid var(--border-strong);
-  box-shadow: var(--shadow);
-  transition: border-color var(--dur), box-shadow var(--dur);
+  border: 2px solid rgba(2, 132, 199, 0.45);
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.16) 0%, rgba(56, 189, 248, 0) 70%);
+  pointer-events: none;
+  z-index: 0;
+  animation: wgPillVoicePulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
-.search-wrap.has-ai-voice:focus-within {
-  border-color: var(--teal-900);
-  box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.12);
-}
-html[data-theme="dark"] .search-wrap.has-ai-voice {
-  background: var(--surface);
-  border-color: var(--border-strong);
-}
-html[data-theme="dark"] .search-wrap.has-ai-voice:focus-within {
-  border-color: #38BDF8;
-  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.2);
-}
-.search-wrap.has-ai-voice svg.search-ic {
-  position: static;
-  transform: none;
-  flex-shrink: 0;
-}
-.search-wrap.has-ai-voice .search-input {
-  flex: 1;
-  min-width: 0;
-  height: 40px;
-  padding: 0 4px;
-  border: none !important;
-  border-radius: 0;
-  background: transparent !important;
-  box-shadow: none !important;
-  font-size: 16px;
-}
-.search-wrap.has-ai-voice .search-clear {
-  position: static;
-  transform: none;
-  width: 34px;
-  height: 34px;
-  flex-shrink: 0;
-  border-radius: 999px;
-}
-.ai-omni-slot {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  flex-shrink: 0;
-}
-.ai-omni-slot[hidden] {
+.waka-pill-voice-ring[hidden],
+.waka-pill-voice-badge[hidden],
+.waka-pill-voice-label[hidden],
+.waka-pill-voice-dot[hidden] {
   display: none !important;
 }
-.ai-omni-divider {
-  width: 1px;
-  height: 22px;
-  background: var(--border-strong);
-  flex-shrink: 0;
+.waka-pill-mascot img {
+  position: relative;
+  z-index: 1;
 }
-.ai-omni-btn {
-  min-height: 40px;
-  padding: 0 12px;
+.waka-pill-voice-badge {
+  position: absolute;
+  right: 8px;
+  top: -12px;
+  z-index: 3;
+  width: 26px;
+  height: 26px;
   border-radius: 999px;
-  border: 1px solid rgba(2, 132, 199, 0.22);
-  background: #E0F2FE;
-  color: #0369A1;
-  font-family: var(--font-head);
-  font-size: 0.8125rem;
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background 180ms var(--ease), color 180ms var(--ease), transform 120ms var(--ease), border-color 180ms var(--ease);
-}
-.ai-omni-btn:hover {
-  background: #0284C7;
-  border-color: #0284C7;
+  background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
   color: #FFFFFF;
-}
-.ai-omni-btn:active {
-  transform: scale(0.96);
-}
-.ai-omni-btn:focus-visible {
-  outline: 2px solid #0284C7;
-  outline-offset: 2px;
-}
-html[data-theme="dark"] .ai-omni-btn {
-  background: rgba(56, 189, 248, 0.16);
-  border-color: rgba(56, 189, 248, 0.34);
-  color: #7DD3FC;
-}
-html[data-theme="dark"] .ai-omni-btn:hover {
-  background: #38BDF8;
-  border-color: #38BDF8;
-  color: #071527;
-}
-.ai-omni-mic-ic {
-  width: 16px;
-  height: 16px;
-  flex-shrink: 0;
-}
-.ai-omni-new-badge {
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 4px 10px rgba(2, 132, 199, 0.42);
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 2px 7px;
+  justify-content: center;
+  pointer-events: none;
+  transition: transform 180ms var(--ease);
+}
+.waka-pill-voice-badge svg {
+  width: 13px;
+  height: 13px;
+  stroke-width: 2.3;
+}
+.waka-pill-mascot:active .waka-pill-voice-badge {
+  transform: scale(0.92);
+}
+.waka-pill-voice-label {
+  position: absolute;
+  left: 50%;
+  bottom: 5px;
+  transform: translateX(-50%);
+  z-index: 3;
+  padding: 2px 8px;
   border-radius: 999px;
-  background: #FEF3C7;
-  color: #92400E;
-  border: 1px solid #FCD34D;
-  font-size: 0.6875rem;
+  background: #0B1F3A;
+  color: #FFFFFF;
+  font-family: var(--font-head);
+  font-size: 9.5px;
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(11, 31, 58, 0.25);
+  pointer-events: none;
 }
-html[data-theme="dark"] .ai-omni-new-badge {
-  background: rgba(245, 158, 11, 0.2);
-  color: #FCD34D;
-  border-color: rgba(252, 211, 77, 0.42);
-}
-.ai-omni-new-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
+.waka-pill-voice-dot {
+  position: absolute;
+  right: 5px;
+  top: -14px;
+  z-index: 4;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
   background: #F59E0B;
+  border: 1.5px solid #FFFFFF;
+  pointer-events: none;
   animation: wgAiNewPulse 2.2s ease-in-out infinite;
+}
+html[data-theme="dark"] .waka-pill-voice-badge {
+  background: linear-gradient(135deg, #38BDF8 0%, #0284C7 100%);
+  color: #071527;
+  border-color: #0B1F3A;
+}
+html[data-theme="dark"] .waka-pill-voice-label {
+  background: #38BDF8;
+  color: #071527;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+html[data-theme="dark"] .waka-pill-voice-ring {
+  border-color: rgba(56, 189, 248, 0.55);
+}
+@keyframes wgPillVoicePulse {
+  0%, 100% { transform: scale(0.96); opacity: 0.72; }
+  50% { transform: scale(1.16); opacity: 0.18; }
 }
 @keyframes wgAiNewPulse {
   0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.45; transform: scale(0.8); }
+  50% { opacity: 0.45; transform: scale(0.82); }
 }
-/* First-Time Coachmark (H3) */
+
+/* First-Time Coachmark anchored above Pill Mascot */
 .ai-coachmark {
-  position: absolute;
-  top: calc(100% + 10px);
-  right: 4px;
-  width: min(272px, calc(100vw - 32px));
+  position: fixed;
+  left: 50%;
+  bottom: calc(96px + var(--sab, 0px));
+  transform: translateX(-50%);
+  width: min(296px, calc(100vw - 32px));
   background: #0B1F3A;
   color: #F8FAFC;
-  border-radius: 14px;
-  padding: 12px 13px;
-  box-shadow: 0 14px 36px rgba(7, 21, 39, 0.28);
-  z-index: 35;
+  border-radius: 16px;
+  padding: 13px 14px;
+  box-shadow: 0 16px 38px rgba(7, 21, 39, 0.34);
+  z-index: 48;
   animation: wgAiCmIn 220ms var(--ease);
 }
 .ai-coachmark[hidden] {
   display: none !important;
 }
 html[data-theme="dark"] .ai-coachmark {
-  background: #163052;
-  border: 1px solid rgba(125, 211, 252, 0.28);
+  background: #1F1F1F;
+  border: 1px solid #38BDF8;
 }
-.ai-coachmark::before {
+.ai-coachmark::after {
   content: "";
   position: absolute;
-  top: -6px;
-  right: 42px;
+  bottom: -6px;
+  left: 50%;
+  margin-left: -6px;
   width: 12px;
   height: 12px;
   background: inherit;
+  border-right: inherit;
+  border-bottom: inherit;
   transform: rotate(45deg);
 }
 @keyframes wgAiCmIn {
-  from { opacity: 0; transform: translateY(-6px) scale(0.97); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+  from { opacity: 0; transform: translate(-50%, 8px) scale(0.96); }
+  to { opacity: 1; transform: translate(-50%, 0) scale(1); }
 }
 .ai-coachmark-title {
   font-family: var(--font-head);
-  font-size: 0.8125rem;
+  font-size: 0.84rem;
   font-weight: 700;
-  color: #FCD34D;
+  color: #7DD3FC;
   margin-bottom: 4px;
 }
 .ai-coachmark-body {
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   color: #E2E8F0;
   line-height: 1.48;
   margin-bottom: 10px;
@@ -4452,114 +4437,685 @@ html[data-theme="dark"] .ai-coachmark {
   justify-content: flex-end;
   gap: 8px;
 }
-.ai-cm-ghost {
-  border: none;
-  background: rgba(255, 255, 255, 0.14);
-  color: #E2E8F0;
-  font-size: 0.75rem;
-  font-weight: 600;
-  padding: 6px 11px;
-  border-radius: 9px;
-  min-height: 32px;
-  cursor: pointer;
-}
+.ai-cm-ghost,
 .ai-cm-primary {
   border: none;
+  font-family: var(--font-head);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 8px 13px;
+  border-radius: 10px;
+  min-height: 36px;
+  cursor: pointer;
+  transition: opacity 150ms var(--ease), transform 120ms var(--ease);
+}
+.ai-cm-ghost {
+  background: rgba(255, 255, 255, 0.14);
+  color: #E2E8F0;
+}
+.ai-cm-primary {
   background: #38BDF8;
   color: #071527;
-  font-family: var(--font-head);
-  font-size: 0.75rem;
-  font-weight: 700;
-  padding: 6px 12px;
-  border-radius: 9px;
-  min-height: 32px;
-  cursor: pointer;
 }
-/* Smart Scroll-to-Thumb FAB (H1) */
-.ai-voice-fab {
-  position: fixed;
-  right: calc(16px + var(--sar, 0px));
-  bottom: calc(18px + var(--sab, 0px));
-  z-index: 42;
-  width: 50px;
-  height: 50px;
-  border-radius: 999px;
-  border: 1.5px solid rgba(255, 255, 255, 0.22);
-  background: #0B1F3A;
-  color: #FFFFFF;
-  box-shadow: 0 10px 26px rgba(7, 21, 39, 0.30);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: opacity 220ms var(--ease), transform 240ms var(--ease), background 180ms var(--ease);
+.ai-cm-ghost:active,
+.ai-cm-primary:active {
+  transform: scale(0.96);
 }
-.ai-voice-fab[hidden] {
+
+/* Hide legacy Omnibar Voice Slot & Duplicate Corner FAB (replaced by Pill Mascot) */
+#aiVoiceOmniSlot,
+#aiWorklogFab {
   display: none !important;
 }
-.ai-voice-fab.is-hidden {
-  opacity: 0;
-  transform: translateY(16px) scale(0.75);
-  pointer-events: none;
-}
-.ai-voice-fab:hover {
-  background: #0284C7;
-  transform: translateY(-2px);
-}
-.ai-voice-fab:active {
-  transform: scale(0.94);
-}
-.ai-voice-fab:focus-visible {
-  outline: 2px solid #38BDF8;
-  outline-offset: 3px;
-}
-html[data-theme="dark"] .ai-voice-fab {
-  background: #38BDF8;
-  color: #071527;
-  border-color: rgba(7, 21, 39, 0.16);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
-}
-.ai-voice-fab svg {
-  width: 21px;
-  height: 21px;
-}
-.ai-voice-fab-dot {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #F59E0B;
-  border: 1.5px solid #0B1F3A;
-}
-html[data-theme="dark"] .ai-voice-fab-dot {
-  border-color: #38BDF8;
-}
-@media (max-width: 400px) {
-  .ai-omni-btn {
-    padding: 0 10px;
-    font-size: 0.78rem;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .ai-omni-new-dot, .ai-coachmark { animation: none; }
-}
+
+/* --- 2) Unified Waka Voice Modal Sheet --- */
 #aiWorklogModal .sheet {
   width: 100%;
-  max-width: 680px;
-  max-height: min(90dvh, 860px);
+  max-width: 640px;
+  max-height: min(92dvh, 860px);
   overflow-y: auto;
   overscroll-behavior: contain;
+  padding: 12px 16px calc(18px + var(--sab, 0px));
+  background: var(--surface, #FFFFFF);
+  color: var(--ink, #0B1F3A);
 }
+html[data-theme="dark"] #aiWorklogModal .sheet {
+  background: #181818;
+  color: #F1F5F9;
+  border-top: 1px solid #313131;
+}
+@media (min-width: 640px) {
+  #aiWorklogModal .sheet {
+    padding: 16px 22px 22px;
+  }
+}
+
 /* iOS Auto-Zoom Prevention: every form control inside #aiWorklogModal MUST stay >= 16px */
 #aiWorklogModal textarea,
 #aiWorklogModal input[type="text"],
 #aiWorklogModal input[type="url"],
 #aiWorklogModal input[type="date"],
+#aiWorklogModal input[type="number"],
 #aiWorklogModal select {
   font-size: 16px !important;
   line-height: 1.45;
+}
+
+/* Focus Ring Micro-Interaction (Pattern 10) */
+#aiWorklogModal button:focus-visible,
+#aiWorklogModal input:focus-visible,
+#aiWorklogModal textarea:focus-visible,
+#aiWorklogModal select:focus-visible {
+  outline: 2px solid #0284C7 !important;
+  outline-offset: 2px !important;
+}
+html[data-theme="dark"] #aiWorklogModal button:focus-visible,
+html[data-theme="dark"] #aiWorklogModal input:focus-visible,
+html[data-theme="dark"] #aiWorklogModal textarea:focus-visible,
+html[data-theme="dark"] #aiWorklogModal select:focus-visible {
+  outline-color: #38BDF8 !important;
+}
+
+/* Modal Header (Clean, zero emoji icons, generous breathing room) */
+.wg-v-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border, #E2E8F0);
+}
+html[data-theme="dark"] .wg-v-head {
+  border-bottom-color: #313131;
+}
+.wg-v-identity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+.wg-v-title-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+#aiWorklogModalTitle {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: inherit;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wg-v-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: #E0F2FE;
+  color: #0369A1;
+  border: 1px solid rgba(2, 132, 199, 0.2);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+html[data-theme="dark"] .wg-v-status-pill {
+  background: rgba(56, 189, 248, 0.16);
+  color: #7DD3FC;
+  border-color: rgba(56, 189, 248, 0.3);
+}
+.wg-v-sub {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--ink-2, #475569);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+html[data-theme="dark"] .wg-v-sub {
+  color: #94A3B8;
+}
+.wg-v-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.wg-v-icon-btn {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong, #CBD5E1);
+  background: var(--surface, #FFFFFF);
+  color: var(--ink-2, #334155);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 160ms var(--ease), color 160ms var(--ease), border-color 160ms var(--ease), transform 110ms var(--ease);
+}
+.wg-v-icon-btn svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2;
+}
+.wg-v-icon-btn:hover {
+  background: var(--surface-2, #EEF2F7);
+  color: var(--ink, #0B1F3A);
+}
+.wg-v-icon-btn:active {
+  transform: scale(0.94);
+}
+.wg-v-icon-btn[aria-checked="true"],
+.wg-v-icon-btn[aria-expanded="true"] {
+  background: #E0F2FE;
+  border-color: #38BDF8;
+  color: #0369A1;
+}
+.wg-v-icon-btn.is-muted {
+  background: #F1F5F9;
+  color: #64748B;
+}
+html[data-theme="dark"] .wg-v-icon-btn {
+  background: #1F1F1F;
+  border-color: #313131;
+  color: #CBD5E1;
+}
+html[data-theme="dark"] .wg-v-icon-btn:hover {
+  background: #272727;
+  color: #FFFFFF;
+}
+html[data-theme="dark"] .wg-v-icon-btn[aria-checked="true"],
+html[data-theme="dark"] .wg-v-icon-btn[aria-expanded="true"] {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: #38BDF8;
+  color: #7DD3FC;
+}
+
+/* Settings Collapsible Panel */
+.wg-v-settings {
+  margin-bottom: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border, #E2E8F0);
+  background: var(--surface-hover, #F8FAFC);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.wg-v-settings[hidden] { display: none !important; }
+html[data-theme="dark"] .wg-v-settings {
+  background: #1F1F1F;
+  border-color: #313131;
+}
+.wg-v-settings-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border, #E2E8F0);
+}
+html[data-theme="dark"] .wg-v-settings-top {
+  border-bottom-color: #313131;
+}
+
+/* Single Unified Quick Chips Row (Horizontal Scroll, Zero Duplicates) */
+.wg-v-chips-wrap {
+  position: relative;
+  margin-bottom: 12px;
+}
+.wg-v-chips {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 2px 2px 4px;
+}
+.wg-v-chips::-webkit-scrollbar {
+  display: none;
+}
+.ai-macro-chip {
+  min-height: 38px;
+  padding: 0 13px;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 600;
+  border: 1px solid var(--border-strong, #CBD5E1);
+  background: var(--surface, #FFFFFF);
+  color: var(--ink, #0B1F3A);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease), transform 110ms var(--ease);
+}
+.ai-macro-chip:hover {
+  background: #E0F2FE;
+  border-color: #38BDF8;
+  color: #0369A1;
+}
+.ai-macro-chip:active {
+  transform: scale(0.96);
+}
+.ai-macro-chip[hidden] {
+  display: none !important;
+}
+html[data-theme="dark"] .ai-macro-chip {
+  background: #1F1F1F;
+  border-color: #313131;
+  color: #E2E8F0;
+}
+html[data-theme="dark"] .ai-macro-chip:hover {
+  background: rgba(56, 189, 248, 0.16);
+  border-color: #38BDF8;
+  color: #7DD3FC;
+}
+
+/* Chat Stream */
+.waka-chat-stream {
+  max-height: 220px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  border-radius: 16px;
+  border: 1px solid var(--border, #E2E8F0);
+  background: var(--surface-hover, #F8FAFC);
+}
+.waka-chat-stream[hidden] { display: none !important; }
+html[data-theme="dark"] .waka-chat-stream {
+  background: #1F1F1F;
+  border-color: #313131;
+}
+.waka-bubble-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  align-self: flex-start;
+  max-width: 94%;
+}
+.waka-bubble-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  object-fit: cover;
+  object-position: 50% 18%;
+  background: radial-gradient(circle, #E0F2FE 0%, #BAE6FD 100%);
+  border: 1.5px solid #0284C7;
+  flex-shrink: 0;
+}
+.waka-bubble-user {
+  align-self: flex-end;
+  max-width: 86%;
+  padding: 9px 13px;
+  border-radius: 16px 16px 4px 16px;
+  background: #0284C7;
+  color: #FFFFFF;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+.waka-bubble-agent {
+  align-self: flex-start;
+  max-width: 92%;
+  padding: 10px 13px;
+  border-radius: 16px 16px 16px 4px;
+  background: #FFFFFF;
+  color: #0F172A;
+  border: 1px solid #E2E8F0;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+html[data-theme="dark"] .waka-bubble-agent {
+  background: #272727;
+  color: #F1F5F9;
+  border-color: #3A3A3A;
+}
+.waka-quick-reply-btn {
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  border: 1px solid #0284C7;
+  background: #EFF6FF;
+  color: #0369A1;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 140ms var(--ease), transform 110ms var(--ease);
+}
+.waka-quick-reply-btn:active { transform: scale(0.96); }
+html[data-theme="dark"] .waka-quick-reply-btn {
+  background: rgba(56, 189, 248, 0.16);
+  color: #7DD3FC;
+  border-color: #38BDF8;
+}
+
+/* Composer Card (Single Unified Input + Clear 2-Tier Action Hierarchy) */
+.wg-v-composer {
+  padding: 14px;
+  border-radius: 18px;
+  border: 1.5px solid var(--border, #E2E8F0);
+  background: var(--surface-hover, #F8FAFC);
+  transition: border-color 180ms var(--ease), background 180ms var(--ease);
+}
+.wg-v-composer.is-urgent {
+  border-color: #DC2626;
+  background: #FEF2F2;
+}
+html[data-theme="dark"] .wg-v-composer {
+  background: #1F1F1F;
+  border-color: #313131;
+}
+html[data-theme="dark"] .wg-v-composer.is-urgent {
+  border-color: #F87171;
+  background: rgba(220, 38, 38, 0.14);
+}
+.wg-v-composer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.wg-v-composer-label {
+  font-family: var(--font-head);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink, #0B1F3A);
+}
+html[data-theme="dark"] .wg-v-composer-label {
+  color: #E2E8F0;
+}
+.wg-v-mini-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.wg-v-mini-btn {
+  min-height: 30px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-2, #475569);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 140ms var(--ease), color 140ms var(--ease);
+}
+.wg-v-mini-btn:hover {
+  background: var(--surface-2, #E2E8F0);
+  color: var(--ink, #0B1F3A);
+}
+.wg-v-mini-btn--accent {
+  color: #0369A1;
+  background: #E0F2FE;
+}
+.wg-v-mini-btn--accent:hover {
+  background: #BAE6FD;
+}
+html[data-theme="dark"] .wg-v-mini-btn {
+  color: #94A3B8;
+}
+html[data-theme="dark"] .wg-v-mini-btn:hover {
+  background: #272727;
+  color: #F8FAFC;
+}
+html[data-theme="dark"] .wg-v-mini-btn--accent {
+  color: #7DD3FC;
+  background: rgba(56, 189, 248, 0.16);
+}
+
+.wg-v-textarea {
+  width: 100%;
+  min-height: 82px;
+  padding: 11px 13px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border-strong, #CBD5E1);
+  background: #FFFFFF;
+  color: #0B1F3A;
+  font-family: var(--font-body);
+  font-size: 16px !important;
+  line-height: 1.5;
+  resize: vertical;
+  transition: border-color 160ms var(--ease), box-shadow 160ms var(--ease);
+}
+.wg-v-textarea:focus {
+  border-color: #0284C7;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+  outline: none;
+}
+html[data-theme="dark"] .wg-v-textarea {
+  background: #141414;
+  color: #F8FAFC;
+  border-color: #3A3A3A;
+}
+html[data-theme="dark"] .wg-v-textarea:focus {
+  border-color: #38BDF8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+}
+
+/* Status Banners inside Composer */
+.wg-v-banner {
+  margin-bottom: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.wg-v-banner[hidden] { display: none !important; }
+.wg-v-banner--teal {
+  background: #F0FDFA;
+  border: 1px solid #5EEAD4;
+  color: #134E4A;
+}
+html[data-theme="dark"] .wg-v-banner--teal {
+  background: rgba(13, 148, 136, 0.16);
+  border-color: rgba(45, 212, 191, 0.45);
+  color: #99F6E4;
+}
+.wg-v-banner--urgent {
+  background: #FFF1F2;
+  border: 1px solid #FDA4AF;
+  color: #881337;
+}
+html[data-theme="dark"] .wg-v-banner--urgent {
+  background: rgba(225, 29, 72, 0.2);
+  border-color: rgba(251, 113, 133, 0.5);
+  color: #FECDD3;
+}
+.wg-v-banner--amber {
+  background: #FFFBEB;
+  border: 1px solid #FCD34D;
+  color: #78350F;
+}
+html[data-theme="dark"] .wg-v-banner--amber {
+  background: rgba(217, 119, 6, 0.18);
+  border-color: rgba(251, 191, 36, 0.45);
+  color: #FDE68A;
+}
+.wg-v-banner-btn {
+  min-height: 36px;
+  padding: 5px 12px;
+  border-radius: 9px;
+  border: 1px solid currentColor;
+  background: rgba(255, 255, 255, 0.72);
+  color: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+html[data-theme="dark"] .wg-v-banner-btn {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+/* Secondary Modes Toolbar (Calm neutral pills; highlight only when toggled ON) */
+.wg-v-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+.wg-v-tool-btn {
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong, #CBD5E1);
+  background: var(--surface, #FFFFFF);
+  color: var(--ink-2, #334155);
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 160ms var(--ease), color 160ms var(--ease), border-color 160ms var(--ease), transform 110ms var(--ease);
+}
+.wg-v-tool-btn svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  stroke-width: 2;
+}
+.wg-v-tool-btn:hover {
+  background: var(--surface-2, #EEF2F7);
+  color: var(--ink, #0B1F3A);
+}
+.wg-v-tool-btn:active {
+  transform: scale(0.96);
+}
+.wg-v-tool-btn[hidden] { display: none !important; }
+html[data-theme="dark"] .wg-v-tool-btn {
+  background: #272727;
+  border-color: #3A3A3A;
+  color: #CBD5E1;
+}
+html[data-theme="dark"] .wg-v-tool-btn:hover {
+  background: #333333;
+  color: #FFFFFF;
+}
+
+/* Switch dot inside Toggle tool buttons */
+.wg-v-switch-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #CBD5E1;
+  transition: background 160ms var(--ease), transform 160ms var(--ease);
+}
+html[data-theme="dark"] .wg-v-switch-dot {
+  background: #52525B;
+}
+
+/* Urgent Toggle State (Pattern 1: Immediate Switch Feedback) */
+#aiUrgentMicBtn {
+  border-color: rgba(220, 38, 38, 0.32);
+  color: #B91C1C;
+}
+html[data-theme="dark"] #aiUrgentMicBtn {
+  border-color: rgba(248, 113, 113, 0.35);
+  color: #FCA5A5;
+}
+#aiUrgentMicBtn.is-active-mode,
+#aiUrgentMicBtn.is-listening {
+  background: #DC2626 !important;
+  color: #FFFFFF !important;
+  border-color: #B91C1C !important;
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.28);
+}
+#aiUrgentMicBtn.is-active-mode .wg-v-switch-dot,
+#aiUrgentMicBtn.is-listening .wg-v-switch-dot {
+  background: #FFFFFF;
+  transform: scale(1.15);
+}
+
+/* Walkthrough Toggle State (Pattern 1) */
+#aiWalkthroughBtn.is-on {
+  background: #0D9488 !important;
+  color: #FFFFFF !important;
+  border-color: #0F766E !important;
+}
+#aiWalkthroughBtn.is-on .wg-v-switch-dot {
+  background: #FFFFFF;
+  transform: scale(1.15);
+}
+
+.wg-v-char {
+  margin-left: auto;
+  font-size: 11.5px;
+  color: var(--muted, #64748B);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Primary Action Row (2 Large Thumb-Friendly Controls) */
+.wg-v-primary-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+.wg-v-mic-primary {
+  min-height: 52px;
+  padding: 0 14px;
+  border-radius: 14px;
+  border: 1.5px solid #0284C7;
+  background: #E0F2FE;
+  color: #0369A1;
+  font-family: var(--font-head);
+  font-size: 0.92rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: background 180ms var(--ease), color 180ms var(--ease), border-color 180ms var(--ease), transform 120ms var(--ease), box-shadow 180ms var(--ease);
+}
+.wg-v-mic-primary svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+.wg-v-mic-primary:hover {
+  background: #BAE6FD;
+}
+.wg-v-mic-primary:active {
+  transform: scale(0.97);
+}
+html[data-theme="dark"] .wg-v-mic-primary {
+  background: rgba(56, 189, 248, 0.16);
+  border-color: #38BDF8;
+  color: #7DD3FC;
+}
+html[data-theme="dark"] .wg-v-mic-primary:hover {
+  background: rgba(56, 189, 248, 0.24);
 }
 #aiMicBtn.is-listening {
   background: #BE123C !important;
@@ -4569,77 +5125,142 @@ html[data-theme="dark"] .ai-voice-fab-dot {
   animation: wgAiMicPulse 1.5s ease-in-out infinite;
 }
 @keyframes wgAiMicPulse {
-  0%, 100% { box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.20); }
+  0%, 100% { box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.22); }
   50% { box-shadow: 0 0 0 8px rgba(225, 29, 72, 0.08); }
 }
-@media (prefers-reduced-motion: reduce) {
-  #aiMicBtn.is-listening { animation: none; }
+
+.wg-v-send-primary {
+  min-height: 52px;
+  padding: 0 16px;
+  border-radius: 14px;
+  border: none;
+  background: linear-gradient(135deg, #0284C7 0%, #1D4ED8 100%);
+  color: #FFFFFF;
+  font-family: var(--font-head);
+  font-size: 0.92rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.28);
+  transition: filter 160ms var(--ease), transform 120ms var(--ease), opacity 160ms var(--ease);
+}
+.wg-v-send-primary:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+.wg-v-send-primary:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.wg-v-send-primary:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+.wg-v-send-primary svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
 }
 
-/* AquaCare Card — Ocean / Sky Blue Tone */
+/* Loading Button Inline Spinner (Pattern 2: Async Submit Guard) */
+.wg-btn-spinner {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  border: 2.2px solid currentColor;
+  border-top-color: transparent;
+  display: none;
+  flex-shrink: 0;
+  animation: wgBtnSpin 0.7s linear infinite;
+}
+button.is-loading .wg-btn-spinner {
+  display: inline-block;
+}
+button.is-loading .wg-btn-idle-ic {
+  display: none;
+}
+@keyframes wgBtnSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* Photo Preview Row */
+.wg-v-photo-preview {
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px solid #BAE6FD;
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.wg-v-photo-preview[hidden] { display: none !important; }
+html[data-theme="dark"] .wg-v-photo-preview {
+  background: #141414;
+  border-color: #313131;
+}
+.wg-v-photo-thumb {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid var(--border, #E2E8F0);
+  flex-shrink: 0;
+}
+
+/* --- 3) Review Cards & Validation --- */
 .ai-wl-card--care {
   background: linear-gradient(180deg, #F0F9FF 0%, #FFFFFF 100%);
   border: 1.5px solid #7DD3FC;
 }
-[data-theme="dark"] .ai-wl-card--care {
-  background: linear-gradient(180deg, rgba(2, 132, 199, 0.16) 0%, #1D2229 100%);
+html[data-theme="dark"] .ai-wl-card--care {
+  background: linear-gradient(180deg, rgba(2, 132, 199, 0.16) 0%, #1F1F1F 100%);
   border-color: rgba(56, 189, 248, 0.45);
 }
-
-/* AquaService Card — Safety Yellow Tone */
 .ai-wl-card--service {
   background: linear-gradient(180deg, #FEFCE8 0%, #FFFFFF 100%);
   border: 1.5px solid #FACC15;
 }
-[data-theme="dark"] .ai-wl-card--service {
-  background: linear-gradient(180deg, rgba(234, 179, 8, 0.16) 0%, #1D2229 100%);
-  border-color: rgba(250, 204, 21, 0.48);
-}
-
-.ai-wl-card.is-disabled {
-  opacity: 0.52;
-  filter: grayscale(0.25);
-}
-.ai-wl-card.has-missing {
-  border-color: #E11D48 !important;
-  box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.12);
-}
-.ai-wl-input {
-  background: #FFFFFF;
-  color: #0B1F3A;
-  border: 1px solid #CBD5E1;
-}
-[data-theme="dark"] .ai-wl-input {
-  background: #15191E;
-  color: #F1F5F9;
-  border-color: #3B4656;
-}
-.ai-wl-input.is-missing {
-  border-color: #E11D48 !important;
-  background: #FFF1F2;
-}
-/* Phase 2A: Urgent Repair Button, Urgent Card, Tank Thumb, Undo Toast */
-#aiUrgentMicBtn {
-  background: linear-gradient(135deg, #DC2626 0%, #B91C1C 100%);
-  color: #FFFFFF;
-  border: 1.5px solid #991B1B;
-  box-shadow: 0 3px 10px rgba(220, 38, 38, 0.24);
-}
-#aiUrgentMicBtn:hover {
-  background: linear-gradient(135deg, #B91C1C 0%, #991B1B 100%);
-}
-#aiUrgentMicBtn.is-listening {
-  box-shadow: 0 0 0 5px rgba(220, 38, 38, 0.28);
-  animation: wgAiMicPulse 1.2s ease-in-out infinite;
+html[data-theme="dark"] .ai-wl-card--service {
+  background: linear-gradient(180deg, rgba(234, 179, 8, 0.15) 0%, #1F1F1F 100%);
+  border-color: rgba(250, 204, 21, 0.45);
 }
 .ai-wl-card--urgent {
   background: linear-gradient(180deg, #FEF2F2 0%, #FFFFFF 100%) !important;
   border: 2px solid #DC2626 !important;
   box-shadow: 0 4px 16px rgba(220, 38, 38, 0.12);
 }
-[data-theme="dark"] .ai-wl-card--urgent {
-  background: linear-gradient(180deg, rgba(220, 38, 38, 0.20) 0%, #1D2229 100%) !important;
+html[data-theme="dark"] .ai-wl-card--urgent {
+  background: linear-gradient(180deg, rgba(220, 38, 38, 0.22) 0%, #1F1F1F 100%) !important;
   border-color: #F87171 !important;
+}
+.ai-wl-card.is-disabled {
+  opacity: 0.52;
+  filter: grayscale(0.25);
+}
+.ai-wl-card.has-missing {
+  border-color: #E11D48 !important;
+  box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.14);
+}
+.ai-wl-input {
+  background: #FFFFFF;
+  color: #0B1F3A;
+  border: 1px solid #CBD5E1;
+}
+html[data-theme="dark"] .ai-wl-input {
+  background: #141414;
+  color: #F1F5F9;
+  border-color: #3A3A3A;
+}
+.ai-wl-input.is-missing {
+  border-color: #E11D48 !important;
+  background: #FFF1F2 !important;
+}
+html[data-theme="dark"] .ai-wl-input.is-missing {
+  border-color: #FB7185 !important;
+  background: rgba(225, 29, 72, 0.16) !important;
 }
 .ai-wl-tank-thumb-row {
   display: flex;
@@ -4650,7 +5271,7 @@ html[data-theme="dark"] .ai-voice-fab-dot {
   background: rgba(14, 116, 144, 0.06);
   border: 1px solid rgba(14, 116, 144, 0.16);
 }
-[data-theme="dark"] .ai-wl-tank-thumb-row {
+html[data-theme="dark"] .ai-wl-tank-thumb-row {
   background: rgba(56, 189, 248, 0.08);
   border-color: rgba(56, 189, 248, 0.22);
 }
@@ -4663,42 +5284,15 @@ html[data-theme="dark"] .ai-voice-fab-dot {
   border: 1px solid rgba(11, 31, 58, 0.12);
   background: #E2E8F0;
 }
-.ai-mode-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 4px; border-radius: 14px; background: rgba(15,23,42,.06); margin-bottom: 10px; }
-    html.dark .ai-mode-tabs { background: rgba(255,255,255,.08); }
-    .ai-mode-tab { min-height: 44px; border-radius: 10px; font-size: 13px; font-weight: 700; color: #475569; transition: all .15s ease; }
-    html.dark .ai-mode-tab { color: #cbd5e1; }
-    .ai-mode-tab.is-active { background: #ffffff; color: #0f172a; box-shadow: 0 1px 4px rgba(15,23,42,.12); }
-    html.dark .ai-mode-tab.is-active { background: #0284c7; color: #ffffff; }
-    .ai-walkthrough-btn.is-on { background: #0d9488 !important; color: #ffffff !important; border-color: #0d9488 !important; }
-    .ai-macro-chip { min-height: 36px; padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; white-space: nowrap; transition: background .15s; }
-    .ai-macro-chip:hover { background: #e0f2fe; border-color: #38bdf8; }
-    html.dark .ai-macro-chip { background: #1e293b; border-color: #334155; color: #e2e8f0; }
-    .ai-undo-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 12px 14px;
-  border-radius: 14px;
-  background: #0B1F3A;
-  color: #FFFFFF;
-  box-shadow: 0 8px 24px rgba(11, 31, 58, 0.28);
-}
-.ai-undo-bar[hidden] { display: none !important; }
-[data-theme="dark"] .ai-wl-input.is-missing {
-  border-color: #FB7185 !important;
-  background: rgba(225, 29, 72, 0.14);
-}
 .ai-wl-chip {
   background: #FFFFFF;
   color: #334155;
   border: 1px solid #CBD5E1;
 }
-[data-theme="dark"] .ai-wl-chip {
-  background: #15191E;
+html[data-theme="dark"] .ai-wl-chip {
+  background: #1F1F1F;
   color: #CBD5E1;
-  border-color: #3B4656;
+  border-color: #3A3A3A;
 }
 .ai-wl-chip[aria-pressed="true"] {
   background: #0284C7;
@@ -4710,7 +5304,7 @@ html[data-theme="dark"] .ai-voice-fab-dot {
   color: #047857;
   border-color: #6EE7B7;
 }
-[data-theme="dark"] .ai-wl-shift-btn[data-state="normal"] {
+html[data-theme="dark"] .ai-wl-shift-btn[data-state="normal"] {
   background: rgba(16, 185, 129, 0.18);
   color: #6EE7B7;
   border-color: rgba(16, 185, 129, 0.45);
@@ -4720,23 +5314,62 @@ html[data-theme="dark"] .ai-voice-fab-dot {
   color: #BE123C;
   border-color: #FDA4AF;
 }
-[data-theme="dark"] .ai-wl-shift-btn[data-state="abnormal"] {
+html[data-theme="dark"] .ai-wl-shift-btn[data-state="abnormal"] {
   background: rgba(225, 29, 72, 0.20);
   color: #FDA4AF;
   border-color: rgba(251, 113, 133, 0.48);
 }
-[data-theme="dark"] .ai-wl-subbox {
-  background: rgba(15, 23, 42, 0.45) !important;
-  border-color: #2C3440 !important;
+html[data-theme="dark"] .ai-wl-subbox {
+  background: #1F1F1F !important;
+  border-color: #313131 !important;
 }
-[data-theme="dark"] .ai-wl-muted {
+html[data-theme="dark"] .ai-wl-muted {
   color: #94A3B8 !important;
 }
-/* === WAKA AGENT PHASE 3A: STATUS RING, CHAT STREAM & VOICE SETTINGS === */
+
+/* 5-Second Undo Toast Bar with Animated Progress (Pattern 4) */
+.ai-undo-bar {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 14px 16px;
+  border-radius: 14px;
+  background: #0B1F3A;
+  color: #FFFFFF;
+  box-shadow: 0 10px 26px rgba(11, 31, 58, 0.30);
+}
+.ai-undo-bar[hidden] { display: none !important; }
+.ai-undo-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.16);
+}
+.ai-undo-progress-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #38BDF8 0%, #34D399 100%);
+  transform-origin: left center;
+}
+.ai-undo-progress-fill.is-running {
+  animation: wgUndoDrain 5s linear forwards;
+}
+@keyframes wgUndoDrain {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+/* --- 4) Waka Avatar Status Ring --- */
 .waka-avatar-ring {
   position: relative;
-  width: 52px;
-  height: 52px;
+  width: 48px;
+  height: 48px;
   border-radius: 9999px;
   display: inline-flex;
   align-items: center;
@@ -4745,19 +5378,22 @@ html[data-theme="dark"] .ai-voice-fab-dot {
   color: #0B1F3A;
   border: 2.5px solid #0B1F3A;
   overflow: hidden;
+  flex-shrink: 0;
   transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
-[data-theme="dark"] .waka-avatar-ring {
+html[data-theme="dark"] .waka-avatar-ring {
   background: radial-gradient(circle, rgba(224, 242, 254, 0.92) 0%, rgba(56, 189, 248, 0.38) 100%);
+  border-color: #38BDF8;
 }
 #wakaHeaderMascotImg {
-  width: 46px;
-  height: 46px;
+  width: 42px;
+  height: 42px;
   object-fit: contain;
   pointer-events: none;
   user-select: none;
 }
 .waka-avatar-ring[data-status="idle"] { border-color: #0B1F3A; }
+html[data-theme="dark"] .waka-avatar-ring[data-status="idle"] { border-color: #38BDF8; }
 .waka-avatar-ring[data-status="listening"] {
   border-color: #06B6D4;
   box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.28);
@@ -4798,120 +5434,77 @@ html[data-theme="dark"] .ai-voice-fab-dot {
   40% { transform: translateY(-5px) scale(1.06); }
   100% { transform: translateY(0) scale(1); }
 }
-.waka-fab-mascot {
-  width: 44px;
-  height: 44px;
-  object-fit: contain;
-  border-radius: 9999px;
-  background: radial-gradient(circle, #E0F2FE 0%, #BAE6FD 100%);
-  padding: 2px;
-  pointer-events: none;
-}
-.waka-fab-mic-badge {
-  position: absolute;
-  right: -2px;
-  bottom: -2px;
-  width: 20px;
-  height: 20px;
-  border-radius: 9999px;
-  background: #0284C7;
-  color: #FFFFFF;
-  border: 2px solid #FFFFFF;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 2px 5px rgba(15, 23, 42, 0.3);
-}
-.waka-fab-mic-badge svg {
-  width: 11px;
-  height: 11px;
-}
-.waka-bubble-row {
-  display: flex;
-  align-items: flex-end;
-  gap: 8px;
-  align-self: flex-start;
-  max-width: 94%;
-}
-.waka-bubble-avatar {
-  width: 28px;
-  height: 28px;
-  border-radius: 9999px;
-  object-fit: cover;
-  object-position: 50% 18%;
-  background: radial-gradient(circle, #E0F2FE 0%, #BAE6FD 100%);
-  border: 1.5px solid #0284C7;
-  flex-shrink: 0;
-}
-@media (prefers-reduced-motion: reduce) {
-  .waka-avatar-ring,
-  .waka-avatar-ring[data-status="listening"],
-  .waka-avatar-ring[data-status="thinking"] #wakaHeaderMascotImg,
-  .waka-avatar-ring[data-status="success"] #wakaHeaderMascotImg {
-    animation: none !important;
-    transition: none !important;
-  }
-}
 @keyframes wakaPulse {
   0%, 100% { box-shadow: 0 0 0 2px rgba(6, 182, 212, 0.25); }
   50% { box-shadow: 0 0 0 7px rgba(6, 182, 212, 0.45); }
 }
-.waka-chat-stream {
-  max-height: 240px;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 10px;
-  border-radius: 16px;
-  border: 1px solid #E2E8F0;
-  background: #F8FAFC;
+
+/* --- 5) Complete Missing Static Utilities for Dynamic Voice Cards --- */
+#aiWorklogModal .overflow-x-auto { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+#aiWorklogModal .object-cover { object-fit: cover; }
+#aiWorklogModal .w-12 { width: 3rem; }
+#aiWorklogModal .h-12 { height: 3rem; }
+#aiWorklogModal .min-h-\[34px\] { min-height: 34px; }
+#aiWorklogModal .min-h-\[36px\] { min-height: 36px; }
+#aiWorklogModal .min-h-\[38px\] { min-height: 38px; }
+#aiWorklogModal .min-h-\[40px\] { min-height: 40px; }
+#aiWorklogModal .min-h-\[44px\] { min-height: 44px; }
+#aiWorklogModal .min-h-\[48px\] { min-height: 48px; }
+#aiWorklogModal .min-w-\[36px\] { min-width: 36px; }
+#aiWorklogModal .min-w-\[44px\] { min-width: 44px; }
+#aiWorklogModal .min-w-\[48px\] { min-width: 48px; }
+#aiWorklogModal .text-\[10px\] { font-size: 10px; line-height: 1.3; }
+#aiWorklogModal .text-\[11px\] { font-size: 11px; line-height: 1.35; }
+#aiWorklogModal .mb-2\.5 { margin-bottom: 0.625rem; }
+#aiWorklogModal .pt-2\.5 { padding-top: 0.625rem; }
+#aiWorklogModal .pb-1 { padding-bottom: 0.25rem; }
+#aiWorklogModal .pl-4 { padding-left: 1rem; }
+#aiWorklogModal .border-t { border-top-width: 1px; border-top-style: solid; }
+#aiWorklogModal .list-disc { list-style-type: disc; }
+#aiWorklogModal .space-y-0\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.125rem; }
+#aiWorklogModal .bg-cyan-50\/50 { background-color: rgba(236, 254, 255, 0.65); }
+#aiWorklogModal .bg-cyan-100 { background-color: #CFFAFE; }
+#aiWorklogModal .bg-cyan-700 { background-color: #0E7490; }
+#aiWorklogModal .hover\:bg-cyan-800:hover { background-color: #155E75; }
+#aiWorklogModal .border-cyan-200 { border-color: #A5F3FC; }
+#aiWorklogModal .border-cyan-300 { border-color: #67E8F9; }
+#aiWorklogModal .text-cyan-800 { color: #155E75; }
+#aiWorklogModal .text-cyan-900 { color: #164E63; }
+#aiWorklogModal .bg-amber-600 { background-color: #D97706; }
+#aiWorklogModal .hover\:bg-amber-700:hover { background-color: #B45309; }
+#aiWorklogModal .bg-emerald-500 { background-color: #10B981; }
+#aiWorklogModal .hover\:bg-emerald-600:hover { background-color: #059669; }
+#aiWorklogModal .bg-teal-50 { background-color: #F0FDFA; }
+#aiWorklogModal .border-teal-300 { border-color: #5EEAD4; }
+#aiWorklogModal .text-teal-900 { color: #134E4A; }
+#aiWorklogModal .text-teal-950 { color: #042F2E; }
+#aiWorklogModal .bg-rose-50\/70 { background-color: rgba(255, 241, 242, 0.75); }
+#aiWorklogModal .border-rose-200 { border-color: #FECDD3; }
+#aiWorklogModal .text-rose-700 { color: #BE123C; }
+#aiWorklogModal .hover\:bg-rose-100:hover { background-color: #FFE4E6; }
+#aiWorklogModal .hover\:bg-rose-700:hover { background-color: #BE123C; }
+#aiWorklogModal .text-slate-900 { color: #0F172A; }
+#aiWorklogModal .accent-rose-600 { accent-color: #E11D48; }
+html[data-theme="dark"] #aiWorklogModal .text-slate-900 { color: #F8FAFC; }
+html[data-theme="dark"] #aiWorklogModal .text-cyan-900 { color: #A5F3FC; }
+html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6, 182, 212, 0.22); }
+
+@media (prefers-reduced-motion: reduce) {
+  .waka-pill-voice-ring,
+  .waka-pill-voice-dot,
+  .ai-coachmark,
+  #aiMicBtn.is-listening,
+  .waka-avatar-ring,
+  .waka-avatar-ring[data-status="listening"],
+  .waka-avatar-ring[data-status="thinking"] #wakaHeaderMascotImg,
+  .waka-avatar-ring[data-status="success"] #wakaHeaderMascotImg,
+  .wg-btn-spinner,
+  .ai-undo-progress-fill.is-running {
+    animation: none !important;
+    transition: none !important;
+  }
 }
-[data-theme="dark"] .waka-chat-stream {
-  background: rgba(15, 23, 42, 0.55);
-  border-color: #2C3440;
-}
-.waka-bubble-user {
-  align-self: flex-end;
-  max-width: 86%;
-  padding: 8px 12px;
-  border-radius: 14px 14px 4px 14px;
-  background: #0284C7;
-  color: #FFFFFF;
-  font-size: 13px;
-  line-height: 1.45;
-}
-.waka-bubble-agent {
-  align-self: flex-start;
-  max-width: 92%;
-  padding: 9px 12px;
-  border-radius: 14px 14px 14px 4px;
-  background: #FFFFFF;
-  color: #0F172A;
-  border: 1px solid #CBD5E1;
-  font-size: 13px;
-  line-height: 1.5;
-}
-[data-theme="dark"] .waka-bubble-agent {
-  background: #1E293B;
-  color: #F1F5F9;
-  border-color: #334155;
-}
-.waka-quick-reply-btn {
-  min-height: 36px;
-  padding: 6px 12px;
-  border-radius: 9999px;
-  border: 1px solid #0284C7;
-  background: #EFF6FF;
-  color: #0369A1;
-  font-size: 12px;
-  font-weight: 700;
-}
-[data-theme="dark"] .waka-quick-reply-btn {
-  background: rgba(2, 132, 199, 0.2);
-  color: #7DD3FC;
-  border-color: #38BDF8;
-}
+
 </style>
 
 <style id="waghor-no-zoom-css">*,*::before,*::after{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y;}html,body{touch-action:pan-x pan-y!important;-ms-touch-action:pan-x pan-y!important;}@supports (-webkit-touch-callout:none){input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:max(16px,1em)!important;}}</style><script id="waghor-no-zoom-js">(function(){var o={passive:false,capture:true};var p=function(e){if(e.cancelable!==false)e.preventDefault();};var t=function(e){if((e.touches&&e.touches.length>1)||(typeof e.scale==="number"&&e.scale!==1)){if(e.cancelable!==false)e.preventDefault();}};["gesturestart","gesturechange","gestureend"].forEach(function(ev){document.addEventListener(ev,p,o);window.addEventListener(ev,p,o);});document.addEventListener("touchstart",t,o);document.addEventListener("touchmove",t,o);})();</script>
@@ -5415,14 +6008,7 @@ html[data-theme="dark"] .ai-voice-fab-dot {
             <span class="ai-omni-new-badge" id="aiVoiceNewBadge"><span class="ai-omni-new-dot" aria-hidden="true"></span>ใหม่</span>
           </button>
         </div>
-        <div class="ai-coachmark" id="aiWorklogCoachmark" role="region" aria-label="แนะนำฟีเจอร์บันทึกงานด้วยเสียง" hidden>
-          <div class="ai-coachmark-title">ฟีเจอร์ใหม่! พูดบันทึกงาน AI</div>
-          <div class="ai-coachmark-body" id="aiCoachmarkBody">แตะไมค์นี้เพื่อพูดสรุปงาน AquaCare หรือแจ้งซ่อม AquaService ได้เลย (ช่องซ้ายใช้ค้นหาแอป)</div>
-          <div class="ai-coachmark-actions">
-            <button type="button" class="ai-cm-ghost" id="aiCoachmarkDismissBtn">ไว้ทีหลัง</button>
-            <button type="button" class="ai-cm-primary" id="aiCoachmarkTryBtn">ลองพูดเลย</button>
-          </div>
-        </div>
+        
       </div>
     </div>
 
@@ -5691,45 +6277,46 @@ html[data-theme="dark"] .ai-voice-fab-dot {
   <div class="modal-backdrop" id="aiWorklogModal" aria-hidden="true" inert>
     <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="aiWorklogModalTitle">
       <div class="sheet-handle"></div>
-      <div class="sheet-head">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <span id="wakaAvatarRing" class="waka-avatar-ring shrink-0" data-status="idle" aria-hidden="true">
-            <img id="wakaHeaderMascotImg" src="./icons/waka-wave.webp" alt="น้องวากะ" width="46" height="46" decoding="async" />
+
+      <!-- Clean Header: Avatar + Title/Status + 3 SVG Icon Controls -->
+      <div class="wg-v-head">
+        <div class="wg-v-identity">
+          <span id="wakaAvatarRing" class="waka-avatar-ring" data-status="idle" aria-hidden="true">
+            <img id="wakaHeaderMascotImg" src="./icons/waka-wave.webp" alt="น้องวากะ" width="42" height="42" decoding="async" />
           </span>
           <div class="min-w-0">
-            <div class="flex items-center gap-1.5">
-              <h2 id="aiWorklogModalTitle" class="truncate">น้องวากะ (Waka Agent)</h2>
-              <span id="wakaStatusBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700 ai-wl-chip shrink-0">พร้อมฟัง</span>
+            <div class="wg-v-title-row">
+              <h2 id="aiWorklogModalTitle">น้องวากะ</h2>
+              <span id="wakaStatusBadge" class="wg-v-status-pill">พร้อมฟัง</span>
             </div>
-            <p class="text-xs text-slate-500 ai-wl-muted truncate" id="aiWorklogModalSub">คุยต่อเนื่อง สั่งหลายแอปพร้อมกัน — ตรวจทานการ์ดก่อนบันทึก</p>
+            <p class="wg-v-sub" id="aiWorklogModalSub">พูดหรือพิมพ์สั่งงาน ถามข้อมูล หรือแจ้งซ่อมได้ทันที</p>
           </div>
         </div>
-        <div class="flex items-center gap-1 shrink-0">
-          <button type="button" id="wakaMuteToggleBtn" class="min-h-[36px] min-w-[36px] px-2 py-1 rounded-lg border border-slate-300 text-xs font-semibold hover:bg-slate-100 ai-wl-chip" aria-pressed="false" title="เปิด/ปิดเสียงพูดน้องวากะ">🔊</button>
-          <button type="button" id="wakaNewChatBtn" class="min-h-[36px] px-2 py-1 rounded-lg border border-slate-300 text-xs font-semibold hover:bg-slate-100 ai-wl-chip" title="ล้างบทสนทนาเริ่มรอบใหม่">เริ่มใหม่</button>
-          <button type="button" id="aiToggleRouterUrlBtn" class="min-h-[36px] px-2.5 py-1 rounded-lg border border-slate-300 text-xs font-semibold hover:bg-slate-100 ai-wl-chip" aria-expanded="false" aria-controls="aiRouterUrlPanel">⚙️</button>
-          <button type="button" class="icon-btn" id="closeAiWorklogModal" aria-label="ปิดหน้าต่างน้องวากะ"><svg><use href="#i-x"/></svg></button>
+        <div class="wg-v-head-actions">
+          <button type="button" id="wakaMuteToggleBtn" class="wg-v-icon-btn" role="switch" aria-checked="true" aria-pressed="false" aria-label="เปิดหรือปิดเสียงพูดน้องวากะ" title="เปิด/ปิดเสียงพูดน้องวากะ">
+            <svg id="wakaMuteIconOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            <svg id="wakaMuteIconOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+          </button>
+          <button type="button" id="aiToggleRouterUrlBtn" class="wg-v-icon-btn" aria-expanded="false" aria-controls="aiRouterUrlPanel" aria-label="ตั้งค่าน้องวากะและเริ่มบทสนทนาใหม่" title="ตั้งค่าเสียง / เริ่มใหม่">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>
+          </button>
+          <button type="button" class="wg-v-icon-btn" id="closeAiWorklogModal" aria-label="ปิดหน้าต่างน้องวากะ" title="ปิด">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
         </div>
       </div>
 
-      <!-- Collapsible Settings Panel: Router URL + Waka Hybrid Voice Preferences -->
-      <div id="aiRouterUrlPanel" class="mb-3.5 p-3 rounded-xl border border-slate-200 bg-slate-50 ai-wl-subbox space-y-3" hidden>
-        <div>
-          <div class="flex items-center justify-between gap-2 mb-1.5">
-            <label for="aiRouterUrlInput" class="text-xs font-bold">ลิงก์ Web App ของ Waghor_AI_Router</label>
-            <span class="text-[11px] font-medium text-slate-500 ai-wl-muted" id="aiRouterUrlStatus">ยังไม่ได้ตั้งค่า</span>
-          </div>
-          <div class="flex flex-col sm:flex-row gap-2">
-            <input type="url" id="aiRouterUrlInput" class="ai-wl-input flex-1 min-h-[44px] px-3 py-2 rounded-xl text-base" inputmode="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" />
-            <button type="button" id="aiSaveRouterUrlBtn" class="min-h-[44px] px-4 py-2 rounded-xl bg-slate-900 text-white text-sm font-semibold shrink-0 hover:bg-slate-800">บันทึกลิงก์</button>
-          </div>
-          <p id="aiRouterUrlFeedback" class="text-xs mt-1.5 text-slate-600 ai-wl-muted" role="status" aria-live="polite">วางลิงก์ /exec ของ Waghor_AI_Router/Code.gs (บันทึกไว้ในเครื่องนี้)</p>
+      <!-- Collapsible Settings Panel: Reset Chat + Voice Preferences + Router URL -->
+      <div id="aiRouterUrlPanel" class="wg-v-settings" hidden>
+        <div class="wg-v-settings-top">
+          <span class="text-xs font-bold">จัดการบทสนทนา</span>
+          <button type="button" id="wakaNewChatBtn" class="min-h-[36px] px-3 py-1 rounded-lg border border-slate-300 text-xs font-semibold ai-wl-chip">ล้างแชทเริ่มรอบใหม่</button>
         </div>
 
-        <div id="wakaVoiceSettingsPanel" class="pt-2.5 border-t border-slate-200 space-y-2.5">
+        <div id="wakaVoiceSettingsPanel" class="space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-bold">ตั้งค่าเสียงน้องวากะ (Hybrid Free TTS)</span>
-            <button type="button" id="wakaTestVoiceBtn" class="min-h-[34px] px-3 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold">🔊 ทดสอบเสียงต่อประโยค</button>
+            <span class="text-xs font-bold">เสียงพูดน้องวากะ (Hybrid TTS)</span>
+            <button type="button" id="wakaTestVoiceBtn" class="min-h-[36px] px-3 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold">ทดสอบเสียง</button>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <div>
@@ -5741,7 +6328,7 @@ html[data-theme="dark"] .ai-voice-fab-dot {
               </select>
             </div>
             <div>
-              <label for="wakaVoiceSelect" class="block text-[11px] font-semibold mb-1">เสียงอ่านข้อมูลในเครื่อง (th-TH)</label>
+              <label for="wakaVoiceSelect" class="block text-[11px] font-semibold mb-1">เสียงอ่านข้อมูล (th-TH)</label>
               <select id="wakaVoiceSelect" class="ai-wl-input w-full min-h-[40px] px-2.5 rounded-xl text-base">
                 <option value="">เลือกเสียงชายไทยอัตโนมัติ</option>
               </select>
@@ -5750,206 +6337,195 @@ html[data-theme="dark"] .ai-voice-fab-dot {
           <div class="grid grid-cols-2 gap-3">
             <div>
               <div class="flex justify-between text-[11px] font-semibold mb-1">
-                <label for="wakaPitchRange">ความสูงเสียง (Pitch)</label>
+                <label for="wakaPitchRange">ความสูงเสียง</label>
                 <span id="wakaPitchVal">1.04</span>
               </div>
               <input type="range" id="wakaPitchRange" min="0.80" max="1.30" step="0.02" value="1.04" class="w-full accent-sky-600" />
             </div>
             <div>
               <div class="flex justify-between text-[11px] font-semibold mb-1">
-                <label for="wakaRateRange">ความเร็ว (Rate)</label>
+                <label for="wakaRateRange">ความเร็วพูด</label>
                 <span id="wakaRateVal">1.05</span>
               </div>
               <input type="range" id="wakaRateRange" min="0.85" max="1.30" step="0.05" value="1.05" class="w-full accent-sky-600" />
             </div>
           </div>
         </div>
-      </div>
 
-      <!-- Phase 3A: Dynamic Quick Chips + Multi-Turn Conversation Stream -->
-      <div id="wakaQuickChipsBar" class="mb-2.5 flex items-center gap-1.5 overflow-x-auto pb-1">
-        <button type="button" class="ai-macro-chip" data-waka-prompt="สรุปงานวันนี้ให้หน่อย">✨ สรุปงานวันนี้</button>
-        <button type="button" class="ai-macro-chip" data-waka-prompt="วันนี้เหลือตู้ไหนของฉันที่ยังไม่ได้เช็คบ้าง" data-perm="canCare">🐠 ตู้ไหนยังไม่เช็ค</button>
-        <button type="button" id="wakaRoutineQuickChip" class="ai-macro-chip" data-waka-prompt="ลงรอบเช้าปกติทุกตู้ที่รับผิดชอบ" data-perm="canCare">✅ รอบเช้าปกติทุกตู้</button>
-        <button type="button" class="ai-macro-chip" data-waka-prompt="ค่าน้ำล่าสุด 4 จุดเป็นยังไงบ้าง" data-perm="canLabRead">🧪 ค่าน้ำล่าสุด</button>
-        <button type="button" class="ai-macro-chip" data-waka-prompt="มีงานซ่อมค้างอะไรบ้าง" data-perm="canRepair">🔧 งานซ่อมค้าง</button>
-        <button type="button" class="ai-macro-chip" data-waka-prompt="วันนี้มีคณะนำชมกี่คณะ">🚌 คิวนำชมวันนี้</button>
-      </div>
-      <div id="wakaChatStream" class="waka-chat-stream mb-3" role="log" aria-live="polite" hidden></div>
-
-      <!-- Phase 2C: Mode Switcher (Record vs Query/Briefing) & Offline Queue Bar -->
-      <div class="ai-mode-tabs" role="tablist" aria-label="โหมดผู้ช่วยเสียง Waghor AI">
-        <button type="button" id="aiTabRecordBtn" class="ai-mode-tab is-active" role="tab" aria-selected="true">🎙️ บันทึกงาน / แจ้งซ่อม</button>
-        <button type="button" id="aiTabQueryBtn" class="ai-mode-tab" role="tab" aria-selected="false">💬 ถามข้อมูล / สรุปวันนี้</button>
-      </div>
-
-      <div id="aiOfflineQueueBar" class="mb-2.5 p-2.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-950 text-xs flex flex-wrap items-center justify-between gap-2" role="status" hidden>
-        <span id="aiOfflineQueueText" class="font-bold">📦 มีคิวออฟไลน์รอซิงก์ 0 รายการ</span>
-        <button type="button" id="aiSyncOfflineBtn" class="min-h-[36px] px-3 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold">ซิงก์คิวตอนนี้</button>
-      </div>
-
-      <!-- Phase 2C: Voice Query & Daily Briefing Panel -->
-      <div id="aiQueryPanel" class="p-3.5 rounded-2xl border border-cyan-200 bg-cyan-50/50 ai-wl-subbox space-y-3" hidden>
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="text-xs font-bold text-cyan-900">ถามข้อมูลหน้างานหรือฟังสรุปประจำวัน (อ่านอย่างเดียว)</span>
-          <button type="button" id="aiQuerySpeakBtn" class="min-h-[36px] px-3 py-1 rounded-lg bg-cyan-700 hover:bg-cyan-800 text-white text-xs font-bold" hidden>🔊 อ่านสรุป</button>
-        </div>
-        <div class="flex flex-wrap gap-1.5" id="aiQueryQuickChips">
-          <button type="button" class="ai-macro-chip" data-qtype="schedule">🚌 คณะเข้าชมวันนี้</button>
-          <button type="button" class="ai-macro-chip" data-qtype="repairs">🔧 งานซ่อมค้าง</button>
-          <button type="button" class="ai-macro-chip" data-qtype="water">🧪 ค่าน้ำล่าสุด</button>
-          <button type="button" class="ai-macro-chip" data-qtype="shift_summary">📋 สรุปงานก่อนเลิกกะ</button>
-          <button type="button" class="ai-macro-chip" data-qtype="all">✨ สรุปภาพรวมทั้งหมด</button>
-        </div>
-        <div class="flex gap-2">
-          <input type="text" id="aiQueryInput" class="ai-wl-input flex-1 min-h-[44px] px-3 py-2 rounded-xl text-base" placeholder="พิมพ์หรือพูดคำถาม เช่น วันนี้มีกี่คณะ หรือ ค่าน้ำล่าสุด..." />
-          <button type="button" id="aiQueryMicBtn" class="min-w-[44px] min-h-[44px] px-3 rounded-xl border border-cyan-300 bg-white text-cyan-800 font-bold" aria-label="พูดคำถาม">🎙️</button>
-          <button type="button" id="aiQueryRunBtn" class="min-h-[44px] px-4 rounded-xl bg-cyan-700 hover:bg-cyan-800 text-white text-sm font-bold shrink-0">ถาม</button>
-        </div>
-        <div id="aiQueryResultWrap" class="space-y-2" hidden></div>
-      </div>
-
-      <div id="aiRecordModeContainer">
-      <!-- Input & Microphone Box -->
-      <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/80 ai-wl-subbox">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-          <label for="aiWorklogTextarea" class="text-xs font-bold tracking-wide">สรุปงานที่ทำวันนี้ (พิมพ์หรือกดปุ่มไมค์เพื่อพูด)</label>
-          <div class="flex items-center gap-2">
-            <button type="button" id="aiFillSampleBtn" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-sky-700 bg-sky-100 hover:bg-sky-200">ลองตัวอย่าง</button>
-            <button type="button" id="aiClearInputBtn" class="px-2 py-1 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-200 ai-wl-muted">ล้างข้อความ</button>
+        <div class="pt-2.5 border-t border-slate-200">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <label for="aiRouterUrlInput" class="text-xs font-bold">ลิงก์ Web App ของ Waghor_AI_Router</label>
+            <span class="text-[11px] font-medium text-slate-500 ai-wl-muted" id="aiRouterUrlStatus">ยังไม่ได้ตั้งค่า</span>
           </div>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input type="url" id="aiRouterUrlInput" class="ai-wl-input flex-1 min-h-[44px] px-3 py-2 rounded-xl text-base" inputmode="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" />
+            <button type="button" id="aiSaveRouterUrlBtn" class="min-h-[44px] px-4 py-2 rounded-xl bg-slate-900 text-white text-sm font-semibold shrink-0 hover:bg-slate-800">บันทึกลิงก์</button>
+          </div>
+          <p id="aiRouterUrlFeedback" class="text-xs mt-1.5 text-slate-600 ai-wl-muted" role="status" aria-live="polite">วางลิงก์ /exec ของ Waghor_AI_Router/Code.gs (บันทึกไว้ในเครื่องนี้)</p>
         </div>
+      </div>
 
-        <!-- Phase 2C: Hands-Free Walk-Through Mode Banner -->
-        <div id="aiWalkthroughBanner" class="mb-2 p-2.5 rounded-xl bg-teal-50 border border-teal-300 text-teal-950 text-xs flex flex-wrap items-center justify-between gap-2" hidden>
-          <span class="font-bold">🎧 โหมดเดินตรวจมือเปียกเปิดอยู่ — พูดทีละตู้ ระบบจะอ่านทวน และพูด "ตกลง"/"ยืนยัน" หรือแตะปุ่มเพื่อบันทึกได้ทันที</span>
-          <button type="button" id="aiStopWalkthroughBtn" class="px-2.5 py-1 rounded-lg bg-white border border-teal-300 text-teal-900 font-semibold">ปิดโหมดมือเปียก</button>
+      <!-- Offline Queue Banner (Shown only when offline items exist) -->
+      <div id="aiOfflineQueueBar" class="wg-v-banner wg-v-banner--amber" role="status" hidden>
+        <span id="aiOfflineQueueText" class="font-bold">มีคิวออฟไลน์รอซิงก์ 0 รายการ</span>
+        <button type="button" id="aiSyncOfflineBtn" class="wg-v-banner-btn">ซิงก์คิวตอนนี้</button>
+      </div>
+
+      <!-- Single Non-Duplicate Quick Action Chips Row -->
+      <div class="wg-v-chips-wrap">
+        <div id="wakaQuickChipsBar" class="wg-v-chips" role="group" aria-label="คำสั่งด่วน">
+          <button type="button" class="ai-macro-chip" data-waka-prompt="สรุปงานวันนี้ให้หน่อย">สรุปงานวันนี้</button>
+          <button type="button" id="wakaRoutineQuickChip" class="ai-macro-chip" data-waka-prompt="ลงรอบเช้าปกติทุกตู้ที่รับผิดชอบ" data-perm="canCare">รอบเช้าปกติทุกตู้</button>
+          <button type="button" class="ai-macro-chip" data-waka-prompt="วันนี้เหลือตู้ไหนของฉันที่ยังไม่ได้เช็คบ้าง" data-perm="canCare">ตู้ไหนยังไม่เช็ค</button>
+          <button type="button" class="ai-macro-chip" data-waka-prompt="ค่าน้ำล่าสุด 4 จุดเป็นยังไงบ้าง" data-perm="canLabRead">ค่าน้ำล่าสุด</button>
+          <button type="button" class="ai-macro-chip" data-waka-prompt="มีงานซ่อมค้างอะไรบ้าง" data-perm="canRepair">งานซ่อมค้าง</button>
+          <button type="button" class="ai-macro-chip" data-waka-prompt="วันนี้มีคณะนำชมกี่คณะ">คิวนำชมวันนี้</button>
         </div>
+      </div>
 
-        <!-- Phase 2B: Routine Macro Quick Chips -->
-        <div id="aiMacroBar" class="mb-2 flex items-center gap-1.5 overflow-x-auto pb-1">
-          <button type="button" class="ai-macro-chip" data-macro="morning_saltwater_all">🌊 โซนทะเลปกติทั้งหมด</button>
-          <button type="button" class="ai-macro-chip" data-macro="morning_freshwater_all">💧 โซนน้ำจืดปกติทั้งหมด</button>
-          <button type="button" class="ai-macro-chip" data-macro="morning_all_owned">✅ ทุกตู้ของฉันปกติทั้งหมด</button>
-        </div>
+      <!-- Multi-Turn Conversation Stream (Hidden until first message) -->
+      <div id="wakaChatStream" class="waka-chat-stream" role="log" aria-live="polite" hidden></div>
 
-        <!-- Urgent Mode Active Banner (Phase 2A) -->
-        <div id="aiUrgentModeBanner" class="mb-2 p-2.5 rounded-xl bg-rose-50 border border-rose-300 text-rose-900 text-xs flex flex-wrap items-center justify-between gap-2" hidden>
-          <span class="font-bold">🚨 โหมดแจ้งซ่อมด่วน — พูดตำแหน่งและอาการได้เลย เน้นไว (ไม่แนบรูป)</span>
-          <button type="button" id="aiExitUrgentModeBtn" class="px-2.5 py-1 rounded-lg bg-white border border-rose-300 text-rose-800 font-semibold hover:bg-rose-100">สลับโหมดปกติ</button>
-        </div>
+      <!-- Unified Voice & Text Composer -->
+      <div id="aiRecordModeContainer">
+        <div id="aiComposerCard" class="wg-v-composer">
+          <!-- Contextual Active Mode Banners -->
+          <div id="aiWalkthroughBanner" class="wg-v-banner wg-v-banner--teal" hidden>
+            <span class="font-bold">โหมดมือเปียกเปิดอยู่ — พูดทีละตู้ แล้วพูด “ตกลง” หรือแตะปุ่มเพื่อบันทึก</span>
+            <button type="button" id="aiStopWalkthroughBtn" class="wg-v-banner-btn">ปิดโหมด</button>
+          </div>
+          <div id="aiUrgentModeBanner" class="wg-v-banner wg-v-banner--urgent" hidden>
+            <span class="font-bold">โหมดแจ้งซ่อมด่วน — พูดตำแหน่งและอาการได้เลย ส่งไวไม่แนบรูป</span>
+            <button type="button" id="aiExitUrgentModeBtn" class="wg-v-banner-btn">กลับโหมดปกติ</button>
+          </div>
 
-        <textarea id="aiWorklogTextarea" rows="3" maxlength="3000" class="ai-wl-input w-full p-3 rounded-xl text-base resize-y focus:outline-none focus:ring-2 focus:ring-sky-500" placeholder="เช่น รอบเช้าตรวจตู้ B1 ปลาว่ายปกติ ให้อาหารปกติ ดูดตะกอนซักใยกรอง ส่วนตู้ B2 ปั๊มน้ำเสียงดัง แจ้งซ่อมปั๊มหมุนเวียนตู้ B2..."></textarea>
-
-        <!-- Live Interim Voice Transcript -->
-        <div id="aiInterimTranscript" class="mt-1.5 text-xs italic text-sky-700 ai-wl-muted" aria-live="polite" hidden></div>
-
-        <!-- Fallback Guidance when Web Speech API is unsupported or blocked -->
-        <div id="aiSpeechFallbackBox" class="mt-2 p-2.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs leading-relaxed" role="note" hidden></div>
-        <!-- Phase 2B: Attached Photo Preview (Normal Mode Only) -->
-        <div id="aiPhotoPreviewWrap" class="mt-2 p-2 rounded-xl border border-sky-200 bg-white ai-wl-subbox flex items-center justify-between gap-2" hidden>
-          <div class="flex items-center gap-2 min-w-0">
-            <img id="aiPhotoPreviewImg" src="" alt="รูปแนบสำหรับ AI วิเคราะห์" class="w-12 h-12 rounded-lg object-cover border border-slate-200 shrink-0" />
-            <div class="min-w-0">
-              <div class="text-xs font-bold text-slate-800 truncate" id="aiPhotoFileName">รูปภาพแนบแล้ว</div>
-              <div class="text-[11px] text-slate-500">AI จะวิเคราะห์ภาพร่วมกับข้อความเสียง (เฉพาะโหมดปกติ)</div>
+          <div class="wg-v-composer-top">
+            <label for="aiWorklogTextarea" class="wg-v-composer-label">สั่งงานหรือถามน้องวากะ</label>
+            <div class="wg-v-mini-actions">
+              <button type="button" id="aiFillSampleBtn" class="wg-v-mini-btn wg-v-mini-btn--accent">ตัวอย่าง</button>
+              <button type="button" id="aiClearInputBtn" class="wg-v-mini-btn">ล้าง</button>
             </div>
           </div>
-          <button type="button" id="aiPhotoRemoveBtn" class="min-h-[36px] px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold shrink-0">ลบรูป</button>
-        </div>
 
-        <div class="mt-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
-          <div class="flex flex-wrap items-center gap-2">
-            <button type="button" id="aiMicBtn" class="min-w-[48px] min-h-[48px] px-3.5 rounded-xl border border-slate-300 bg-white text-slate-800 ai-wl-chip inline-flex items-center justify-center gap-2 text-sm font-semibold transition" aria-pressed="false" aria-label="พูดบันทึกงานภาษาไทย">
-              <svg class="w-5 h-5 shrink-0" aria-hidden="true"><use href="#i-mic"/></svg>
-              <span id="aiMicBtnLabel">พูดด้วยเสียง</span>
-            </button>
-            <button type="button" id="aiUrgentMicBtn" class="min-w-[48px] min-h-[48px] px-3.5 rounded-xl inline-flex items-center justify-center gap-1.5 text-sm font-bold transition" aria-pressed="false" aria-label="พูดแจ้งซ่อมด่วน" hidden>
-              <span aria-hidden="true">🚨</span>
+          <textarea id="aiWorklogTextarea" rows="3" maxlength="3000" class="wg-v-textarea" placeholder="แตะปุ่มพูดด้านล่าง หรือพิมพ์ เช่น ตู้ B1 ปลาปกติ ให้อาหารแล้ว หรือ ค่าน้ำล่าสุดเป็นยังไง..."></textarea>
+
+          <!-- Live Interim Voice Transcript -->
+          <div id="aiInterimTranscript" class="mt-1.5 text-xs italic text-sky-700 ai-wl-muted" aria-live="polite" hidden></div>
+
+          <!-- Fallback Guidance when Web Speech API is unsupported or blocked -->
+          <div id="aiSpeechFallbackBox" class="mt-2 p-2.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs leading-relaxed" role="note" hidden></div>
+
+          <!-- Attached Photo Preview (Normal Mode Only) -->
+          <div id="aiPhotoPreviewWrap" class="wg-v-photo-preview" hidden>
+            <div class="flex items-center gap-2.5 min-w-0">
+              <img id="aiPhotoPreviewImg" src="" alt="รูปแนบสำหรับ AI วิเคราะห์" class="wg-v-photo-thumb" />
+              <div class="min-w-0">
+                <div class="text-xs font-bold truncate" id="aiPhotoFileName">รูปภาพแนบแล้ว</div>
+                <div class="text-[11px] ai-wl-muted">AI จะวิเคราะห์ภาพร่วมกับข้อความ</div>
+              </div>
+            </div>
+            <button type="button" id="aiPhotoRemoveBtn" class="min-h-[36px] px-3 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold shrink-0">ลบรูป</button>
+          </div>
+
+          <!-- Secondary Mode Toggles Toolbar (Calm, 44px touch targets) -->
+          <div class="wg-v-toolbar">
+            <button type="button" id="aiUrgentMicBtn" class="wg-v-tool-btn" role="switch" aria-checked="false" aria-pressed="false" aria-label="เปิดโหมดพูดแจ้งซ่อมด่วน" hidden>
+              <span class="wg-v-switch-dot" aria-hidden="true"></span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
               <span id="aiUrgentMicBtnLabel">แจ้งซ่อมด่วน</span>
             </button>
-            <button type="button" id="aiWalkthroughBtn" class="ai-walkthrough-btn min-w-[44px] min-h-[48px] px-3 rounded-xl border border-teal-300 bg-teal-50 text-teal-900 inline-flex items-center justify-center gap-1.5 text-xs font-bold transition" aria-pressed="false" title="โหมดเดินตรวจมือเปียก (Beep + TTS + ยืนยันด้วยเสียงหรือปุ่ม)">
-              <span aria-hidden="true">🎧</span>
+            <button type="button" id="aiWalkthroughBtn" class="wg-v-tool-btn ai-walkthrough-btn" role="switch" aria-checked="false" aria-pressed="false" title="โหมดเดินตรวจมือเปียก (Beep + TTS + ยืนยันด้วยเสียง)">
+              <span class="wg-v-switch-dot" aria-hidden="true"></span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
               <span>มือเปียก</span>
             </button>
-            <button type="button" id="aiPhotoBtn" class="min-w-[44px] min-h-[48px] px-3 rounded-xl border border-slate-300 bg-white text-slate-700 ai-wl-chip inline-flex items-center justify-center gap-1.5 text-xs font-semibold transition" title="แนบรูปประกอบให้ AI วิเคราะห์ (เฉพาะโหมดปกติ)">
-              <span aria-hidden="true">📷</span>
+            <button type="button" id="aiPhotoBtn" class="wg-v-tool-btn" title="แนบรูปประกอบให้ AI วิเคราะห์ (เฉพาะโหมดปกติ)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
               <span id="aiPhotoBtnLabel">แนบรูป</span>
             </button>
             <input type="file" id="aiPhotoInput" accept="image/*" capture="environment" hidden />
-            <span id="aiCharCounter" class="text-xs text-slate-500 ai-wl-muted tabular-nums">0 / 3,000</span>
+            <span id="aiCharCounter" class="wg-v-char">0 / 3,000</span>
           </div>
 
-          <button type="button" id="aiAnalyzeBtn" class="min-h-[48px] px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-600 to-blue-700 hover:from-sky-700 hover:to-blue-800 disabled:opacity-50 text-white text-sm font-bold inline-flex items-center justify-center gap-2 shadow-sm transition">
-            <svg class="w-4 h-4 shrink-0" aria-hidden="true"><use href="#i-sparkles"/></svg>
-            <span id="aiAnalyzeBtnLabel">วิเคราะห์งาน</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Parse Error / Alert Banner -->
-      <div id="aiParseAlertBox" class="mt-3 p-3 rounded-xl border border-rose-300 bg-rose-50 text-rose-900 text-xs font-medium leading-relaxed" role="alert" hidden></div>
-
-      <!-- Loading Skeleton during AI Analysis -->
-      <div id="aiLoadingState" class="mt-4 p-4 rounded-2xl border border-sky-200 bg-sky-50/60 ai-wl-subbox text-center" role="status" aria-live="polite" hidden>
-        <div class="inline-flex items-center gap-2 text-sm font-bold text-sky-800 ai-wl-muted">
-          <svg class="w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-opacity="0.25"/><path d="M21 12a9 9 0 0 0-9-9"/></svg>
-          <span>กำลังให้ AI แยกการ์ดงานดูแลตู้และใบแจ้งซ่อม...</span>
-        </div>
-        <p class="text-xs text-slate-500 ai-wl-muted mt-1">ไม่ส่งชื่อหรือข้อมูลส่วนบุคคลของเจ้าหน้าที่ออกไปยัง AI</p>
-      </div>
-
-      <!-- Preview & Confirm Cards Container -->
-      <div id="aiPreviewWrap" class="mt-4 space-y-3.5" hidden>
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200">
-          <div class="flex flex-wrap items-center gap-2">
-            <h3 class="text-sm font-bold" id="aiPreviewCountText">การ์ดรอตรวจทาน</h3>
-            <span id="aiProviderPill" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 ai-wl-chip" hidden></span>
-          </div>
-          <div class="flex flex-wrap items-center gap-1.5">
-            <button type="button" id="aiAddCareBtn" class="min-h-[36px] px-2.5 py-1 rounded-lg text-xs font-semibold bg-sky-100 text-sky-800 hover:bg-sky-200" hidden>+ เพิ่มการ์ด AquaCare</button>
-            <button type="button" id="aiAddServiceBtn" class="min-h-[36px] px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-100 text-amber-900 hover:bg-amber-200" hidden>+ เพิ่มการ์ดแจ้งซ่อม</button>
+          <!-- Primary Action Row: Hero Mic + Send/Analyze with Loading Guard -->
+          <div class="wg-v-primary-row">
+            <button type="button" id="aiMicBtn" class="wg-v-mic-primary" aria-pressed="false" aria-label="พูดสั่งงานภาษาไทย">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+              <span id="aiMicBtnLabel">พูดด้วยเสียง</span>
+            </button>
+            <button type="button" id="aiAnalyzeBtn" class="wg-v-send-primary" aria-busy="false">
+              <span class="wg-btn-spinner" aria-hidden="true"></span>
+              <svg class="wg-btn-idle-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              <span id="aiAnalyzeBtnLabel">ส่งให้น้องวากะ</span>
+            </button>
           </div>
         </div>
 
-        <div id="aiCardsContainer" class="space-y-3.5"></div>
+        <!-- Parse Error / Alert Banner -->
+        <div id="aiParseAlertBox" class="mt-3 p-3 rounded-xl border border-rose-300 bg-rose-50 text-rose-900 text-xs font-medium leading-relaxed" role="alert" hidden></div>
 
-        <!-- Unmatched Notes Box -->
-        <div id="aiUnmatchedWrap" class="p-3 rounded-xl border border-slate-300 bg-slate-50 ai-wl-subbox" hidden>
-          <div class="text-xs font-bold text-slate-700 ai-wl-muted mb-1.5">ข้อความที่ AI ไม่แน่ใจว่าเข้าแอปใด (ยังไม่ถูกบันทึก)</div>
-          <ul id="aiUnmatchedList" class="space-y-1.5 text-xs text-slate-700 ai-wl-muted"></ul>
+        <!-- Loading Skeleton during AI Analysis -->
+        <div id="aiLoadingState" class="mt-3 p-4 rounded-2xl border border-sky-200 bg-sky-50/60 ai-wl-subbox text-center" role="status" aria-live="polite" hidden>
+          <div class="inline-flex items-center gap-2 text-sm font-bold text-sky-800 ai-wl-muted">
+            <svg class="w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-opacity="0.25"/><path d="M21 12a9 9 0 0 0-9-9"/></svg>
+            <span>น้องวากะกำลังวิเคราะห์คำสั่ง...</span>
+          </div>
+          <p class="text-xs text-slate-500 ai-wl-muted mt-1">ไม่ส่งชื่อหรือข้อมูลส่วนบุคคลของเจ้าหน้าที่ออกไปยัง AI</p>
         </div>
 
-        <!-- 5-Second Delay-Send Undo Bar (Normal AquaCare Worklogs Only) -->
-        <div id="aiUndoToastBar" class="ai-undo-bar" role="status" aria-live="polite" hidden>
-          <span id="aiUndoToastMsg" class="text-xs font-semibold">กำลังบันทึกงานใน 5 วินาที...</span>
-          <div class="flex items-center gap-2">
-            <button type="button" id="aiUndoCancelBtn" class="min-h-[36px] px-3 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">ยกเลิก (Undo)</button>
-            <button type="button" id="aiUndoSendNowBtn" class="min-h-[36px] px-3 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-slate-950 text-xs font-bold">ส่งทันที</button>
+        <!-- Preview & Confirm Cards Container -->
+        <div id="aiPreviewWrap" class="mt-4 space-y-3.5" hidden>
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200">
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 class="text-sm font-bold" id="aiPreviewCountText">การ์ดรอตรวจทาน</h3>
+              <span id="aiProviderPill" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 ai-wl-chip" hidden></span>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" id="aiAddCareBtn" class="min-h-[36px] px-2.5 py-1 rounded-lg text-xs font-semibold bg-sky-100 text-sky-800 hover:bg-sky-200" hidden>+ AquaCare</button>
+              <button type="button" id="aiAddServiceBtn" class="min-h-[36px] px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-100 text-amber-900 hover:bg-amber-200" hidden>+ แจ้งซ่อม</button>
+            </div>
+          </div>
+
+          <div id="aiCardsContainer" class="space-y-3.5"></div>
+
+          <!-- Unmatched Notes Box -->
+          <div id="aiUnmatchedWrap" class="p-3 rounded-xl border border-slate-300 bg-slate-50 ai-wl-subbox" hidden>
+            <div class="text-xs font-bold text-slate-700 ai-wl-muted mb-1.5">ข้อความที่ยังไม่แน่ใจว่าเข้าแอปใด (ยังไม่ถูกบันทึก)</div>
+            <ul id="aiUnmatchedList" class="space-y-1.5 text-xs text-slate-700 ai-wl-muted"></ul>
+          </div>
+
+          <!-- 5-Second Delay-Send Undo Bar with Progress Drain -->
+          <div id="aiUndoToastBar" class="ai-undo-bar" role="status" aria-live="polite" hidden>
+            <span id="aiUndoToastMsg" class="text-xs font-semibold">กำลังบันทึกงานใน 5 วินาที...</span>
+            <div class="flex items-center gap-2">
+              <button type="button" id="aiUndoCancelBtn" class="min-h-[36px] px-3 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">ยกเลิก (Undo)</button>
+              <button type="button" id="aiUndoSendNowBtn" class="min-h-[36px] px-3 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-slate-950 text-xs font-bold">ส่งทันที</button>
+            </div>
+            <div class="ai-undo-progress" aria-hidden="true"><div id="aiUndoProgressFill" class="ai-undo-progress-fill"></div></div>
+          </div>
+
+          <!-- Validation Warning Before Commit -->
+          <div id="aiCommitWarnBox" class="p-3 rounded-xl border border-rose-300 bg-rose-50 text-rose-900 text-xs font-semibold leading-relaxed" role="alert" hidden></div>
+
+          <!-- Commit Action Bar -->
+          <div class="pt-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+            <span class="text-xs text-slate-500 ai-wl-muted" id="aiSelectedSummary">เลือกบันทึก 0 รายการ</span>
+            <button type="button" id="aiCommitBtn" class="min-h-[48px] px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white text-sm font-bold inline-flex items-center justify-center gap-2 shadow-sm transition" aria-busy="false">
+              <span class="wg-btn-spinner" aria-hidden="true"></span>
+              <svg class="wg-btn-idle-ic w-4 h-4 shrink-0" aria-hidden="true"><use href="#i-check"/></svg>
+              <span id="aiCommitBtnLabel">ยืนยันบันทึกทั้งหมด</span>
+            </button>
           </div>
         </div>
 
-        <!-- Validation Warning Before Commit -->
-        <div id="aiCommitWarnBox" class="p-3 rounded-xl border border-rose-300 bg-rose-50 text-rose-900 text-xs font-semibold leading-relaxed" role="alert" hidden></div>
-
-        <!-- Commit Action Bar -->
-        <div class="pt-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
-          <span class="text-xs text-slate-500 ai-wl-muted" id="aiSelectedSummary">เลือกบันทึก 0 รายการ</span>
-          <button type="button" id="aiCommitBtn" class="min-h-[48px] px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white text-sm font-bold inline-flex items-center justify-center gap-2 shadow-sm transition">
-            <svg class="w-4 h-4 shrink-0" aria-hidden="true"><use href="#i-check"/></svg>
-            <span id="aiCommitBtnLabel">ยืนยันบันทึกทั้งหมด</span>
-          </button>
+        <!-- Per-Item Commit Results Summary -->
+        <div id="aiCommitResultWrap" class="mt-4 p-3.5 rounded-2xl border border-slate-200 bg-slate-50 ai-wl-subbox space-y-2.5" role="region" aria-label="สรุปผลการบันทึกงาน" hidden>
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-bold" id="aiCommitResultTitle">สรุปผลการบันทึก</h3>
+            <button type="button" id="aiResetFormBtn" class="min-h-[36px] px-3 py-1 rounded-lg text-xs font-semibold bg-sky-600 text-white hover:bg-sky-700">เริ่มบันทึกรอบใหม่</button>
+          </div>
+          <div id="aiCommitResultList" class="space-y-2"></div>
         </div>
-      </div>
-
-      <!-- Per-Item Commit Results Summary -->
-      <div id="aiCommitResultWrap" class="mt-4 p-3.5 rounded-2xl border border-slate-200 bg-slate-50 ai-wl-subbox space-y-2.5" role="region" aria-label="สรุปผลการบันทึกงาน" hidden>
-        <div class="flex items-center justify-between gap-2">
-          <h3 class="text-sm font-bold" id="aiCommitResultTitle">สรุปผลการบันทึก</h3>
-          <button type="button" id="aiResetFormBtn" class="min-h-[36px] px-3 py-1 rounded-lg text-xs font-semibold bg-sky-600 text-white hover:bg-sky-700">เริ่มบันทึกรอบใหม่</button>
-        </div>
-        <div id="aiCommitResultList" class="space-y-2"></div>
-      </div>
       </div><!-- /aiRecordModeContainer -->
     </div>
   </div>
@@ -5965,7 +6541,7 @@ html[data-theme="dark"] .ai-voice-fab-dot {
   const HUB_CONFIG = {
     name: "Waghor Hub",
     subtitle: "อุทยานวิทยาศาสตร์พระจอมเกล้า ณ หว้ากอ จ.ประจวบคีรีขันธ์",
-    version: "2.6.0",
+    version: "2.6.1",
     aiRouterUrl: "https://script.google.com/macros/s/AKfycby-69vDnmpGYhgeIyFdj1MSR_BCHWtApsCKe5D186lS4Zrk7X5rH3Gnp05moVQGfugRyw/exec",
     aiRouterUrlStorageKey: "waghor_ai_router_url",
     aqualabApiUrl: "https://script.google.com/macros/s/AKfycbzmysyXnWDb47Kgwfvw7wsNDYMDr03FQHa6OTa_Gjb5SBJh0Mqr9ANd81ryuEQulVq4/exec",
@@ -9669,6 +10245,13 @@ html[data-theme="dark"] .ai-voice-fab-dot {
       const analyzeLbl = $("#aiAnalyzeBtnLabel");
       const photoBtn = $("#aiPhotoBtn");
       if (banner) banner.hidden = !isUrg;
+      const compCard = $("#aiComposerCard");
+      if (compCard) compCard.classList.toggle("is-urgent", isUrg);
+      const uBtn = $("#aiUrgentMicBtn");
+      if (uBtn) {
+        uBtn.classList.toggle("is-active-mode", isUrg);
+        uBtn.setAttribute("aria-checked", isUrg ? "true" : "false");
+      }
       if (photoBtn) {
         photoBtn.hidden = isUrg;
         photoBtn.disabled = isUrg;
@@ -9794,9 +10377,11 @@ html[data-theme="dark"] .ai-voice-fab-dot {
       const cmDismissed = isAiCoachmarkDismissed();
       const newBadge = $("#aiVoiceNewBadge");
       const fabDot = $("#aiWorklogFabDot");
+      const pillDot = $("#wakaPillVoiceDot");
       const coachmark = $("#aiWorklogCoachmark");
       if (newBadge) newBadge.hidden = seen;
       if (fabDot) fabDot.hidden = seen;
+      if (pillDot) pillDot.hidden = !(p.allowed && !seen);
       if (coachmark) coachmark.hidden = !(p.allowed && !seen && !cmDismissed);
     }
 
@@ -9815,9 +10400,21 @@ html[data-theme="dark"] .ai-voice-fab-dot {
       const addServiceBtn = $("#aiAddServiceBtn");
       const p = getAiWorklogPerms(currentUser);
 
-      if (searchWrap) searchWrap.classList.toggle("has-ai-voice", p.allowed);
-      if (omniSlot) omniSlot.hidden = !p.allowed;
-      if (fab) fab.hidden = !p.allowed;
+      if (searchWrap) searchWrap.classList.remove("has-ai-voice");
+      if (omniSlot) omniSlot.hidden = true;
+      if (fab) fab.hidden = true;
+      const pillBtn = $("#wakaPillMascotBtn");
+      const pillRing = $("#wakaPillVoiceRing");
+      const pillBadge = $("#wakaPillVoiceBadge");
+      const pillLabel = $("#wakaPillVoiceLabel");
+      if (pillBtn) {
+        pillBtn.classList.toggle("is-voice-ready", p.allowed);
+        pillBtn.setAttribute("aria-label", p.allowed ? "พูดสั่งงานน้องวากะ AI" : "น้องวากะ กลับขึ้นด้านบน");
+        pillBtn.setAttribute("title", p.allowed ? "แตะเพื่อพูดสั่งงานน้องวากะ AI" : "น้องวากะ กลับขึ้นด้านบน");
+      }
+      if (pillRing) pillRing.hidden = !p.allowed;
+      if (pillBadge) pillBadge.hidden = !p.allowed;
+      if (pillLabel) pillLabel.hidden = !p.allowed;
       if (!p.allowed) {
         if (fab) fab.classList.add("is-hidden");
         const cm = $("#aiWorklogCoachmark");
@@ -9832,7 +10429,7 @@ html[data-theme="dark"] .ai-voice-fab-dot {
       if (p.canCare) appNames.push("AquaCare");
       if (p.canRepair) appNames.push("AquaService");
       if (cmBody) {
-        cmBody.textContent = `แตะไมค์นี้เพื่อพูดสรุปงาน ${appNames.join(" หรือ ")} ได้เลย (ช่องซ้ายใช้ค้นหาแอป)`;
+        cmBody.textContent = `แตะน้องวากะตรงกลางแถบด้านล่างเพื่อพูดสั่งงาน ${appNames.join(" / ") || "ทุกแอป"} หรือถามข้อมูลได้ทันที`;
       }
       if (addCareBtn) addCareBtn.hidden = !p.canCare;
       if (addServiceBtn) addServiceBtn.hidden = !p.canRepair;
@@ -9852,7 +10449,7 @@ html[data-theme="dark"] .ai-voice-fab-dot {
           bkkHour = Number(new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Bangkok", hour: "2-digit", hour12: false }).format(new Date())) || bkkHour;
         } catch (_) {}
         const isAfternoon = bkkHour >= 12;
-        routineChip.textContent = isAfternoon ? "✅ รอบบ่ายปกติทุกตู้" : "✅ รอบเช้าปกติทุกตู้";
+        routineChip.textContent = isAfternoon ? "รอบบ่ายปกติทุกตู้" : "รอบเช้าปกติทุกตู้";
         routineChip.setAttribute("data-waka-prompt", isAfternoon ? "ลงรอบบ่ายปกติทุกตู้ที่รับผิดชอบ" : "ลงรอบเช้าปกติทุกตู้ที่รับผิดชอบ");
       }
       syncAiVoiceOnboardingUI();
@@ -11112,8 +11709,8 @@ html[data-theme="dark"] .ai-voice-fab-dot {
       const loadingBox = $("#aiLoadingState");
       aiWorklogState.isAnalyzing = true;
       setWakaStatus("thinking");
-      if (analyzeBtn) analyzeBtn.disabled = true;
-      if (analyzeLbl) analyzeLbl.textContent = "กำลังคิด...";
+      if (analyzeBtn) { analyzeBtn.disabled = true; analyzeBtn.classList.add("is-loading"); analyzeBtn.setAttribute("aria-busy", "true"); }
+      if (analyzeLbl) analyzeLbl.textContent = "กำลังวิเคราะห์...";
       if (loadingBox) loadingBox.hidden = false;
 
       if (text) appendWakaChatBubble("user", text);
@@ -11288,7 +11885,7 @@ html[data-theme="dark"] .ai-voice-fab-dot {
         }
       } finally {
         aiWorklogState.isAnalyzing = false;
-        if (analyzeBtn) analyzeBtn.disabled = false;
+        if (analyzeBtn) { analyzeBtn.disabled = false; analyzeBtn.classList.remove("is-loading"); analyzeBtn.setAttribute("aria-busy", "false"); }
         if (analyzeLbl) analyzeLbl.textContent = aiWorklogState.voiceMode === "urgent" ? "วิเคราะห์แจ้งซ่อมด่วน" : "ส่งให้น้องวากะ";
         if (loadingBox) loadingBox.hidden = true;
         syncAiCommitFooterState();
@@ -11411,7 +12008,15 @@ html[data-theme="dark"] .ai-voice-fab-dot {
         const cBtn = $("#aiCommitBtn");
         if (cBtn) cBtn.disabled = true;
         if (msg) msg.textContent = `กำลังบันทึกงาน ${nonSrvCount} รายการใน ${aiWorklogState.undoCountdown} วินาที...`;
-        if (bar) bar.hidden = false;
+        if (bar) {
+          bar.hidden = false;
+          const pFill = $("#aiUndoProgressFill");
+          if (pFill) {
+            pFill.classList.remove("is-running");
+            void pFill.offsetWidth;
+            pFill.classList.add("is-running");
+          }
+        }
         if (window.WakaVoiceEngine) window.WakaVoiceEngine.speakHybrid("undo_start", "");
         aiWorklogState.undoTimer = setInterval(() => {
           aiWorklogState.undoCountdown -= 1;
@@ -11432,9 +12037,9 @@ html[data-theme="dark"] .ai-voice-fab-dot {
       const commitLbl = $("#aiCommitBtnLabel");
       const analyzeBtn = $("#aiAnalyzeBtn");
       aiWorklogState.isCommitting = true;
-      if (commitBtn) commitBtn.disabled = true;
+      if (commitBtn) { commitBtn.disabled = true; commitBtn.classList.add("is-loading"); commitBtn.setAttribute("aria-busy", "true"); }
       if (analyzeBtn) analyzeBtn.disabled = true;
-      if (commitLbl) commitLbl.textContent = "กำลังบันทึกข้อมูล...";
+      if (commitLbl) commitLbl.textContent = "กำลังบันทึก...";
 
       try {
         const resp = await fetchWithTimeout(routerUrl, {
@@ -11550,6 +12155,7 @@ html[data-theme="dark"] .ai-voice-fab-dot {
       } finally {
         aiWorklogState.isCommitting = false;
         if (analyzeBtn) analyzeBtn.disabled = false;
+        if (commitBtn) { commitBtn.classList.remove("is-loading"); commitBtn.setAttribute("aria-busy", "false"); }
         if (commitLbl) commitLbl.textContent = "ยืนยันบันทึกทั้งหมด";
         syncAiCommitFooterState();
       }
@@ -11990,6 +12596,7 @@ html[data-theme="dark"] .ai-voice-fab-dot {
       if (btn) {
         btn.classList.toggle("is-on", aiWorklogState.walkthroughActive);
         btn.setAttribute("aria-pressed", aiWorklogState.walkthroughActive ? "true" : "false");
+        btn.setAttribute("aria-checked", aiWorklogState.walkthroughActive ? "true" : "false");
       }
       if (banner) banner.hidden = !aiWorklogState.walkthroughActive;
       if (aiWorklogState.walkthroughActive) {
@@ -12379,7 +12986,12 @@ html[data-theme="dark"] .ai-voice-fab-dot {
           const vp = window.WakaVoiceEngine.loadPrefs();
           if (muteToggleBtn) {
             const isMuted = vp.mode === "mute";
-            muteToggleBtn.textContent = isMuted ? "🔇" : "🔊";
+            const icOn = $("#wakaMuteIconOn");
+            const icOff = $("#wakaMuteIconOff");
+            if (icOn) icOn.hidden = isMuted;
+            if (icOff) icOff.hidden = !isMuted;
+            muteToggleBtn.classList.toggle("is-muted", isMuted);
+            muteToggleBtn.setAttribute("aria-checked", String(!isMuted));
             muteToggleBtn.setAttribute("aria-pressed", String(isMuted));
           }
           if (voiceModeSel) voiceModeSel.value = vp.mode;
@@ -12480,6 +13092,33 @@ html[data-theme="dark"] .ai-voice-fab-dot {
       const searchRow = $("#hubSearchRow");
 
       const triggerOneTapVoice = () => openAiWorklogModal({ autoListen: true });
+      const pillMascotBtn = $("#wakaPillMascotBtn");
+      if (pillMascotBtn) {
+        pillMascotBtn.addEventListener("click", () => {
+          const p = getAiWorklogPerms(currentUser);
+          if (p.allowed) {
+            triggerOneTapVoice();
+          } else {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+        });
+      }
+      const cardsWrap = $("#aiCardsContainer");
+      if (cardsWrap) {
+        const clearMissingOnEdit = (ev) => {
+          const el = ev.target;
+          if (!el || !el.classList || !el.classList.contains("is-missing")) return;
+          if (String(el.value || "").trim().length > 0) {
+            el.classList.remove("is-missing");
+            const card = el.closest(".ai-wl-card");
+            if (card && !card.querySelector(".is-missing")) {
+              card.classList.remove("has-missing");
+            }
+          }
+        };
+        cardsWrap.addEventListener("input", clearMissingOnEdit);
+        cardsWrap.addEventListener("change", clearMissingOnEdit);
+      }
       if (openBtn) openBtn.addEventListener("click", triggerOneTapVoice);
       if (fabBtn) fabBtn.addEventListener("click", triggerOneTapVoice);
       if (cmTryBtn) cmTryBtn.addEventListener("click", triggerOneTapVoice);
@@ -12736,6 +13375,14 @@ html[data-theme="dark"] .ai-voice-fab-dot {
   })();
   </script>
 
+  <div class="ai-coachmark" id="aiWorklogCoachmark" role="region" aria-label="แนะนำฟีเจอร์พูดสั่งงานน้องวากะ" hidden>
+    <div class="ai-coachmark-title">แตะน้องวากะเพื่อพูดสั่งงาน AI</div>
+    <div class="ai-coachmark-body" id="aiCoachmarkBody">แตะมาสคอตน้องวากะตรงกลางแถบด้านล่างเพื่อพูดบันทึกงาน แจ้งซ่อม หรือถามค่าน้ำได้ทันที</div>
+    <div class="ai-coachmark-actions">
+      <button type="button" class="ai-cm-ghost" id="aiCoachmarkDismissBtn">ไว้ทีหลัง</button>
+      <button type="button" class="ai-cm-primary" id="aiCoachmarkTryBtn">ลองพูดเลย</button>
+    </div>
+  </div>
   <nav class="waka-pill-nav" aria-label="เมนูลัดด้านล่าง">
     <button type="button" class="waka-pill-btn active" id="wakaHubAll">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
@@ -12745,7 +13392,7 @@ html[data-theme="dark"] .ai-voice-fab-dot {
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
       <span>ที่ใช้บ่อย</span>
     </button>
-    <button type="button" class="waka-pill-mascot" aria-label="น้องวากะ กลับขึ้นด้านบน" title="น้องวากะ กลับขึ้นด้านบน" onclick="window.scrollTo({top:0,behavior:'smooth'})"><img src="data:image/webp;base64,UklGRjgkAABXRUJQVlA4WAoAAAAQAAAAwwAAwwAAQUxQSPkIAAAB8Mds+zlJ/v/dz+qu5hjbaxvDtW3bmHVs28bLtrk2Zl62bb9ms+lMOp3KI3fu3Dn/qOqqZ3fdj+eLf0TEBMj/4T3v50ur33XAoRWvuJ3kyl1Flat9kAQkvlyvbr1PkmhOfHOokvWtudNVP0VprYzuvUF/tepbfPrTCmBMbIB9/falsyrS0N7vHAfQpE67npTm18+aU3l6lr4bICVzSnTTZMDr+/VXmf4T/wIkdSbTkkHjoplVZfCiBiRlCloCrp5eRYpTEqgzRV0dLqtXjtWfA3Wmsjp/W1QtipMgMeUVHuqvEEMvY0YXujK6SWXYcpRElyrsVhFOBaNrXbmwElxAcro5cVuRv4to0OUN3pG9i2jQ9Q0uz9ypNAgwcXbWtqRBiA22ydjwuHoMrqsG8vUcSpDGF7N1CokwEwdnaqarx+EpDefp8yiBGk9maQmJUJVNMlR8zy0W85faml4Pq9berijBKhu08+o7oyq+vnZb33OL5+NtDGqqB7UGN7SzCUq4xqyJdob1gjrR/1Fr490eUOLyiV5y9grqi7BkokF14nV+V7Q6nDFOC+qr2B/qE+xHCghl9RZ7oIlTglpO4os9rT6HRZQ4XUTmfwwjcWJQr+PGr7epiUh93D0iY7nMfAIUki8N6j0oBj8+rCZbkohZHzDMAGNeUHug4ArfnH9oWIACuP+6CKpfafYEKwlbnWZlN4n6NleajfCN39TCmoG1wD26xAkS981oi/gT2we2VjaUdQIbyYYxL7Ah3LPg/KMIrPghlgWscWEtLnk3mgecJ4uwrsPI5TinRnUGSjbdRmsxDaNkVFk3puPzktgnps9geVkW07O5OSimF3KzYUxvy4tbf0wHuWZE/YMS82w8I4n1g5KPmGZD+aJEPUIjF+4rB8KSC2jkwdXWlMAfQrOgbCOhvxPLgHK/xF77uVl8Nt4fnKyDhpc4Q8K/HQ3O7G+98dWTWlyeUsPYWDK4EEuaNKZmWyRZ3JGo1d+55Tm7D0omp592w3lLxyJiPcntw67ROD8vsrM24SQOlvx+1S0W97F6hnYkxZK4RNqfft4162eg+KlbJK4+3N6cMWDL+GQrNJLEGdJ2z69pjNvLGZCnsTjM/lRr7zYSxpMiUotuLimOxCJpe3USJJbJDsv/9JGZsckyUhTK26TlvB1Xb3rSFcym7Quwsje24gduMbiO9rU4HrhJZCEJjI8fTcN8nEWxyTxSDA22kOY6lhpsIL90A0gYkFgcnOxKiiBxnrRcG8XsUzdhtDTAbbwvOrke7b7E26T1piSanXaV7SX++926LfHlYoKZOGBKu+qn9R58/UbB1c7pusTP6zLhYIsOfeWJfwP2DW3dX+N0d+JbAzJx7S94R80p6Z8iWx+U7k58vlfaXY6VoA5GZC+50t2J9xfS9iWkEoDEnZH9PKm7e9eYcp60P/xBt1ISK+qRnUBXJ9hR2t8o4ZSZ+HqvhH7Iqz//8cvPeVeYs3y+tD8DV8pMvK8u8a9+nfvUM4UTC+nwchqUqVwt8a/+brrR4f2zpeP3u5ahPCDxXwBuU895bmPp/Dw3SjReLeJ7gGRMfeMIKfECjBLN3hqQ8K9jnG50+/VGExWnPffyDiKyjAYlemJ9CX8TGnSn4xcsW7bs+IVbb3kXwAH7349SohkLJf5vuXUJTpvJzACjRIdtJP7VMLrW04QGoEkp0fnWfMngoZ66ZyqaL69JDi8iuFcli+9AI2twTx4+h8WliTfrefhMYAYrZkkePxmXcsX6hWTyWQ/KE0dJNt/pRsiuHCHZnIYTssIiyefqphF54g+rS0ZXIyBP8I4+yenqFo1rgrd2lrwO411nzd5kKRmw8pw+ye373LqttYEB/Olt2/VKfodSt9lzK1asWDGGGy+dsHRWTbJ8P9pV7mPzRESGVsCzvZLrEZTuNlYWIiLF4IDk+3PebY7Wm7I+gtLlxk8l+4951yUOyd6gGd1uzMjeqaQAZuWu+J179dsIpfo9FsPszNUb7hEM5m3kdXe63zlibj1jfeM4QY7d35+toxknRjXn6Wx90C0IcNXeXH0RDQNnOFfrvWVhOOP1XMkP8DhW1XK1NkqUxucl148GkjgvV71jTiDn52oh6V+Ah9FILshU8Sc8kt0yNQcjEN8yU7uRAjFmZeqKSFR/WWTqc1gIriklYy/J9HeCaNk4QjLd28ADMD61xt77b9Yn2dIgnpas94xOPS/n1bzJs9hUK9X5XS1vF3qaal6O9+ZtLg2fQu6jc/qG/4R35DaYN7ma1I6rT47xkoh8Cu0EZfXMFVdgDrijAJqStkxWgvKAiFxGKmGjzImsTTIMjIdm3vQPJjVxuojsW0Jin+zJweCselMfq4v0jOxy9q233nbrbbfufRdWwg4islEph+ZPDviDf2iwp086PYrUkbKuiMzEOlLurABS65cyryrBmC4ifclLuKcKlPwhrBNntEdE5Jd4J8ZLleWFzozvSfMnsc5+UFl+3pnyyRb3oJ04f6hVk+G9jY4TF7XYj9QJ8NWz+yrIaZSpXNU0/UNmJcAPisoxB0sl4DzZJ3MMp0QbY9PKsbM1KDVxkVzMOKUm37tybIaWo/YOucFSOcpalaP2O7wcHpL9Kcf4aVE55JNYSetI7cd4Oc9J9fxUOcoTIrI/qQznT7XKUfwSLyOxg4hsVA7K2pVjyJ0yjRERWR0txfxD/VXjYFJJc0VkCC8FZ+zjy9avV4glY+4lzRGRwbIwgNG7plWEkdcp23zapOCWFGyvSrAJpJKcVb2T0+xqHFQBZqNKaaM9IjI8OeAN5mSvWI4ySdMmi2T3Zm8NlPLNhqeE82Ytdxd4mgxmTgmMkdx9BJ206ZOXWJS772CT4dNFZHgqHJ254gd4ec6q3qlyQuZkklbWRKSvYZPmi3P3dbPyGvYhaf4gY2ruXpK7NpiRu8NJambelruZqgLrtRj8MW2atm+0PF1yXzxG6b58kbTu2fG6T37nh2NNJb71rUe3lAo4cuT1X372q2+2oT984emHzj5k8xnSYdE/NDR91rpbbLHFlgsXL1m8eMstt9hi45lDdfm/twBWUDggGBsAABBhAJ0BKsQAxAA+PRyMRCIhoRSrHQAgA8SxN34+TH7zmEz+d1MrsnmWVd++fjX+4e6Don6q8pDm//k/4j8pPmZ/jP9p/Y/cn+dP+P/YfgA/VL/ldR79ufUP/Tv8f+1Hu//6r1R/2n1A/6P/mv//2EPoF/uh6bX7ifCf/b/+B+4HwM/td/6vYA/+ewG/zb8Iv12+K/fx+T/Gvzb/H/n/81+Y/sGYv+zzU7+Yffj915q/r54+/LL/L9QL8j/o3+s9Gv5LuqbQfr77DvuX9a/3XhR6xniP2A/1i4zP0z2Bv5//e//F/m/yZ+mH+5/9X+g/L33H/n3+g/8/+t+Af+X/1T/nf4j2xvZv+4fsifroyO4dwTxa/p80KVg+TLtK97Ub2feAgRq1meP6H9DXQ3C2j3wt/x1/gabmDru4rLoLd09FWBqnTI/ju36lHJNnJC3pfcjuCzsrSfHbpPqGmRKd/9kq/HgSgFNU4bOlr6TbB5tJdZLR/RKc/c+iLgRLKA2asKcrWVkr4NPXaqvFOJR2Wd85dcgCdyUj5/PHwg1lqXq3b1UXybNtrmj6evnvOws44ezWmlhsO6MB33d2j4inselVwzOFBQO69ATwXpc1wW6lRtOIfWEQdZ3Q8in4WIOc39FmaVIvh8fwnQfhVUx/0+8VIPw96Y+8hQQKx9oP+p4NvhrwEXqP9A9FP6FnO6+Os+WNO/r0x6eQi5/nWgjnoLggmEDNWdbHcinubG8ua5MblpyIl4z7EM8KyoOWRaXleKAyHLDLeb45TvSor56CcUFLzW2OpKBjvh2DXDm0l3uZC84nuURXuw3HFTPznEOXnpPvFuWF2Lv9It6ev/V9PFA0Qy+K8qKePORkwY3+DIO27mqdWDMgK69Se8fZHPL0b7X0Fh3I6tnbhuC2aXr2nJ7qI9Ko/mfgFuXtOLPj/t33adBgw4gFkQfEYg/tLfmmQeJDmp6LCrUvNe0GruH7kphpRv/Dm00c/ofzp4jMcAs1XQZaP0bIqKqf6RBtXZYcAigM79gap8UP8I4r1TI08H4AAP7/0kBwgMWpkOZV9qrrPb+Hqcc5lvg8TnXwgNDCZv6dtgZFKNFtoCPe26r0k8YSD98BPpISVqXqpz9tootKpJlXHgIBU+blVjlMw5ZZIhlz3GWqlbgEP/lM29ltolfz7SEtf+KO0NwnJTAgx5p0Gm564acomaCRhTbsR0K1duqr4dHu/5kgMXKTfoGD949GfT1poyW8HSjOgypentAHZ/Z3Atpgr1YBf4cDSSLxk0OjHf+nrJag4Gu68OC1b+g0XSlfPOSdz4ZvlLh1adaTk93SuImdgcWqfyUu6Fujf/CJfg4LUrhVGcBlkhw097ZBqHLp4Farh3rJoLS6Ni78i45thbI8BMhJ8B/biV6BLswKR+kmS/DxQsi6gcOFji6uOJhgu3Xogbq1BS0ndBu8EH4bKPUa8dJ78s45P0X8wbujW4F4mxmGzyFETBLiCGMS6hLOFVmu3h2oCZ/2Z+HJn2P+Q11ADi9cLFlvy5u6rIpV0+3Wtx1V4x2SNSh+QLm1IqOLg4CFgGAWVYbyjzE6LrNlcJvfSk3pde8Zngao7cgYv0qEzPsweQZM4VIRxGkHd+riMqLTGoDi1YqCobQ1hWKJV5mcuQrQd2X3MgYnalG9RQzkMO3DbGiRK81iL6iAbYsXEjA/tks23tGFB4UFa03wDpCOy9mG+v/Ap5J+U6x+NvTL9UeHQEWkxJOkH2rgiWL3NLK9PQ1o26Jrfi2n6KTuSRpO7Tmw5VyD7RbX44hHkS/pbFOgdv4fi2CUDaCRvTmN2lNKve24sbuvjTxD2h4rhrcGFJMW99QxVuvK9SrElqTDZDMJXXx5bjzldgHiFhBomNG64xL+MCNdpdjKjIeMGEKIZ1auRpAgwSSz5tWciclIfBHTL72qk5MLC6G72VohPonqY6fNAvrD5bxrWFRAcYKzN0grdjz1L3xgEdX62aOstxYt/rXdBb+yT7bQwxh2UTLezTbKIFnBvXm4m+dvqQ+6zIEreyx2LPJ1evGN3w/Tzly+2beQm+HwCH+R8gojvTIGfciFnizT4iHYQ8yePvrxvX4wlSBzCtuD8K2Z/p8QzCozuY/BRPW8blslP7H1UXvXCxvC2L1rI/HE+Mwj0ed//07612SmePPaKSZLlXGNrnmtHghf/g9z0MVX6ZJsLp8uKHvges+UKDYlI7UNVTrk7MlfxULHc6NP2OFQAPcPdp6Z5dUbf+j6bKbMxob0+3opcX2b3SXbUB1dMpShueEJmCTUas62yTbb3Dec98QkhToXz2ukE1Ye5r98FYg/8rf0tIBHrM8CYBOmlYP6fxEb+691eP8kbCSL234xMeHZWIOJtgGHHdKXPRmvNf9MyvoY+fmWARChSvEKPyXzGZuKBimGdZk2ul3d20Jh2/dB0vEutpiz2SzL5iX9vHmf4niAtwis6oFL0jYjIn76L5gIbrN7onIU6jLTt8bWAWZ+QWgdiBQ745pBugyFx2kWZGlDmHPLb2eLJlpvv7KxBXghuREeBDIJPHgubj4KLW4DU8xVMwUdT5SbK3c3wT6druGDyPtVjKneWMeZSPKRugm08b15/SCTdF4kDzVRVIlmn6uRZFw8w8jMCu5JizExzwwbwEP4NO8K4oExYoeKwidKdcgl/bwvj7qBfdPbY4i/IcSTOzrqCkCNgk2FNo1Q+B6FmJIjScOwZae/C4LDPJYJXSqpazu8CkeI4HeiRguc6famD6h6JyBw4XFBiDmmb/VEJoL2qivvMkDDx6THhs2zQQIPxkaUkh2eptfgBzT+FsQ8B4hlXAZLDv03zGt+/sWpQzBdsrTfyDxSzfGhKDIdzVAEVjMAJg/PXguiatttkx6gN0SPlCv0+SRnhilgKI/lOH3DQbKdcUXZQ5upDzsCRlShZWPFv9caPjL+hWVWdmgkIb98zFRzotgsNVtBb15wC3JD0ssCK2oVH/8F7urviJEqNT5eUun6Z7IiR+rq99PST2lk8D9VwJ3GS3Kb/2XmqxZ4vII9hxPSDwx+WVWKe4fC8O5F1sT6N/nidKKLDWM7ZJZSeoidor92tF/ooSx0ZrWWLYKcQvS+lIafVzo1n51gMALgtkagAd2UHd72u4Hn9Whk6eHEKtWRL8KVTz0DWdHvEIKCC/fXdaduj/LzAVJ6R3FSUj1oDRG+5Yx3dzqW1ILR1jsc9rpRl/epYU0pMCq7FKKXY/YGCSpt+eCCBB+ZR0GuCBObt7FD04PTYMZsjP13TKMw5s0OCCF8fhMla37u10cP5ao40IynvHRDQ0TLSSZXdu11neyHASbx8NoQ28fC7g2dLwG48YGcjGBn3E34NCTeooRt9gHsmXltRpRaR/8XmoAlDgWHm0k5PMWB+DS0RoFBzBz11PabWsBfRyOq9GitUbP4z/P5uA0qEh6+o6brcvcUcEIOjW2A2qyyvAv6jHKrhCZQBozxzu8b/WYv/2MkyCJ1l8pn2CWUxVuFnCXt8qfa5neXGpGwd3vKPkTwrOGBjhEFh85HzCoWoUeCFGdQlA/5VXPqXZXOwst+6OVanntvGzN1waubaZu1yEeZtnRRZaes4XzxlHY7+wwhwimxJnrGnIZOwQV/fRYL/lDzANC+6J/2LNuq7U6pXUfB+3XvRPtuK/afpB2RbUfUMBWwCQkSuvn53yzuF48Mq4p+Lk/dmGQeYsiLVBM62Kp+vSoUD5rYBxHjm1D0z4QHT5R+ncYWuoANvcpTpZmWJA6VY4e5nJqrFiAYpoZAv37eceP0Dez7jF14fsz4ZvPpfc8fXcSbxDGn2H8D9KI90IL+l/pmjWPxBnPhvWe5NBhSZx45RhXeogefEdMEPJg/AXEP8YSax4nU2JI/FxYUxqwtd4tzSpwAitanKbzY4gPFNFZMdIbNNdG2UTsNn1zp/jBPrtH36lUfgIPzjmdKa7S6klU1sPP+hpD8DiIn75rJ6i1vWQ2HOzb4hey3GpwxSnSAV5peS61embhlhCxOQN/KlPcw3Ji+TxgllErEo5AEr6yXjp8YkJn4Rb4y5/u/7+A+BrvwynaPeRxcJt0C+bryVcuPM+Q9Koe417nSE3b1ZdQw7nct1ZjmKqs4BYhsyP5zBy7VuP5TFzDEVar6WycbbFu/WFsSELF6hxl7O+YJJL0TyD/7ew10XUJbvfvvDCBe+7eUyjrFiNTTIY3ulNize2UTr8Fq7zgLuQ9cYJmnnUSmEr1BhZoVCJEg0dhGdZqIbosORCmY0NfrUX2AdiymlG9ktdz8/w4lzSXfHOkpBCyhk/t4uj8l0XLFWdxNsb0H5Y3f9RpdLUtY6YsImikUiYig50uspzxUOlaseZxJz2mRHwDFYDzpdZHAhIobaRvc4xoVLXd+EhiTXbSy8O5Ds7PbAMgm89I3D4jltHf+YpIxhIJu1jnDuxVKVNOD9EVu3NdjMUG4GWeCAxQ7uKctBnYniVz+dreIbNVHTyX6htPq7SY8nAl8KM9D5OAHOhPu73iz1s5HzLtwpPuWZhj8Agqd0IHtfrrluB8LrdjwsNhjZ05kx72xo/TlVUjjbQkiNyF0AK/87iN3K62bYOTxzHCu9pZcu8N56r633jdrp3e18WM6QT88BuVC4SxfOHvoqjpMzwDfMcOblSZcfHYQSVdIdCQuaNzb1z5wv+swVSk38k/pulwYQqB1TxzOrq9ZbIYwa4QNty3QHS5nzT0huW/eT9h2uhW0FjccGTRlVSCV4v57pLRqs5yL6xFrLEOB6sGv1TDjt9q9N7agcf7/C+2e4ALyHNj9ZQLzKYaBf870rHpwc+/9pVL+sa4oRmfxJKVvAcUefVcRTCOqp/3vBbhKGwABHcrCPorwmPQPeU9pZoaWY8nv/Jf+gxMteRXnsgB0739WU3IDgej1DyQIysnDDWSAPcqJrAl2afnGC+oJCy1GlRVd9PrOirVIntXRWrffVBfrzIyBPZlCWuAuqDjGRx8/ML9jpTpWU7/z9gLuSFHBI/s9dC/07m1AGHBZL1bYWUcvQIE9D4rlMVAffhMVrCc79O+OKvcs6d/w5nkxhV1LAhkh87Z0ZR2Y5L6QoEmOxlwIUrU0tiBSeuixaYqGYI3Og657LWx1lGiVzHNPmisZlEErNdYulhDtHOz9UVZs81RenildOnc8dNsWCX7jCQ5YNe7sHFiEEOzeKFti5we1VjE2xbS13GyurzJD22+Ezf8k2PyV5N3/gPXihF5A05iyIOib++3clXi0yGpFb753lGtJeL5z87rqE94HgwW9vuw+7nNUCSXWuIIkzoXA+FDsxWOEptAWbi+uJ/qjEFQ00dPVUS6oJvbdlpZncThRifxMxmazi+GQ7eIdZRQzoyVK19hu1je6zn/6muK57ivj8UR/PRSHBfAY/X+cborYuPH2awNkvo+CCizDCrpGj+f3KL5hj/zZuLWeaKgaoSRBxvpvM7kZkFHmaSW2s36ynTWdSXOE05xSEVu1Be1YTa7/aNWMiyq2uorlglxPvHwoKJFvXWMkmzWSGaSj1jfrehvb5YS9sfCdoFgFBTjQ1noKPcaE8Kv+2+BepFxTk2dtH84exhSd6+5lNMZE5PzIEymUy5r+PkpXWV5qQTy3XURTDXnC3G+VHKIoLBiH/LWBz1jC1DBZRu/qDK2RPkX6XelP3Lv+MArWcN9bQm+M9cANNT5NtZ4I9a1I+1+ZL3kocne4CH4SH1MymhpW8YFHJOFo3BdKspD/JY9UddR0rjzQ6boJ2n6rNW8v8uKqx/QaWSsYABY7SOhcRgqGHT36L7smXzNJtgT4PEBciAEsOvxRkaoZfTIc2oeo0j0Nsbt+1oeKJ4ifMiQNJ9X/M77aWIr+dQ8SXHH3ISuMRzF9NqeB9+/MSQG8qdtrBDZXQspMiFKy8akzHqBg0sNOjU2e+rHfdKhNrrsJxrZ3dQgjNr3mFzKNts9V3+7j9PBuYHBWc+VMLNElEnJ5/nLkVoKFVcQ2GevFdgR4pT7Q9qcxGyYpqoPAN7aA65VRpCVpWGtXwTbUqvwUrwR4Uc7atd3XKpVS4H90WK9EDQpqUoyAE/+0zV3kaX6y1tbQ+sO+wT3ctqdSBbF+Ulr6Lv4Zrsc166rX/4GnsCbhEy2Dccr/rS0SDUEapnHwp0GfEuQA5TSgKjjc4DWyOxs4iF1+gnNCJ0weF0lBgKS1UDR0kDI5vlSH0FkwhvBXW41JZffnvjNkI1TuSnsapJ6pZgDVjn9ggpgAHJLtj/BStTB8I1tzra2w0hS+y6GtjmFFKBBEPa6K1HUCC5hGUYESR7+r9kvLNhVw77BQsEbeXJKZY80JDGDUL8xwDohAp66SECRf2A3VGIzIgw+ZSFuZx5RMHHTTMQDtATvo+VyQclKpm2mBuNhX/sr9uiM0beU2XhPEPKlLONiw9DvG9t5SlI+nxGNLflGqnVy/0BbWs7yjh4SXTTE0RRXd0k1OE1U6kExtsi2j1ONYEzhKqASLncD7TrHhn+S/VXrsFkRQwK1UhXrPZZf5EMjlx6BZBBNsT0eJ1VV7t65llTVouEiEdfZTyHRc7y0hLszsaBXhP9j0/NwyDUe2Yo1YPydPDxkrqVnn2jgav1rk8CQY1NqqxrZKelzooF61PDEhvP8i8PbfWCzNQMyhDqrsZ4A/5HPrHQm46phJhNoaYX+VOk0cSZgLyE7qhkbI8x4oCAwwk3QYezFqFWqSKMO0XkRO9VACn4NAmFSn/8Xh+iFlkkSdBKbFO0Ev+37zh2hdfshKqSWzrAdgYl+N09TKLWAldrcqiwI8Elhydmwk4fpQrTqwAGlbLTSh9iy1VUpESaElwoktyvx224vx77O3X0yBMmPPS1BN+fyuKIGbmqXeAm9SHKWsIQHbGCWq3nj2YK0ldawooutA2ET+A1xb1ccMxUsR4VZ1uep3Yur+77H4c1jjXD4tcsWimV7H5IY+DyeeIJ/YoHYvK5j2/ZVhrA/VUMwLqzyJiJ7IMfFPm6h0OfNVeO0WjiVA4GrJmRFcKTmtpvobod3UYo1G1vpyZb7Z0cCOjYYnWT4YK+Y3nG/XxTb6ElcLvFWEKEaHJ0tXK3FE3+VBhPh5usKNtQhbGOf5wd0jmwzt2YbSDAAfxiLTDUjtV3hIF9S6N2+3YqtKwRHzcCpcwUiG2V4G+4M5hRg7mPrcRKzWAWZnp9BNOh00gRnkv9IJ9WYiQuiB9U1c3+4VomnosuzHe/DV+cvvHblaeLyMaw98j2DE/QVd32uvTcE/JUzaxY9oIFU0If6x1TzqDliGvEsoWHWe9y0Y6SHvznvdQfzqD2k1phM+C9ITF3jbUz2LjNWkA+K+j4CkeGdYADW1v8Bai0gAhPV/8VmLAABhKyBUOPA0LlbAXZUaC6vREB2M3qgrCLnjVlbGTWFRPyZ7UqJQHbJVfpGCtC7Qhf9OjvmZmKU0wUzHiO6rzpgdRoZBPE2RWYmef2y0HSGYJvu+TgCjfXcHy61dbUhsaILLTgJw86f+UmLqus4zP+JiwUFM9fYYIdvl1gjeSnEw9sptu7H8fOacHGkiy8DecLV+9V3TgVPaOpb/IyJ7Jw41DI0+ZlwFG3yZ1LRARLXUxiRHKkXi6crwuAgDDGynRQCSnegCPqvHOqin7pbpxuQjA0jWEyoOhxjyHRPE/YMXvAQllfCDoFjzrswYRxWch6oTy8t1+F0fTKlkQGs+geGC/GTB2+rOULf3jal7Bpf7WhkVysn8chJELy5F5hclhrjuYUa1Mx9a5mmmkMmQm+7lymMtAkoZIL9aRmaNfh1SKdjUYhFM8I2TRr4A58reHrm/Fq29FcIu0vGl69QB0+5gynRBM+3tPwefe+6RMuB590nmDBmevaNDEeu8WkKtlKyNtPwxhy7DZcatR76Z25KECUHf6S1PK+AiN72ec+bPNwfKVZ4FgAvIv/Uz/cmY3EHXkT8Q8XKKS1bSoWj0Dk2gSuGlxW+/Czc6FwUsOpFwTkYtUq/vT+fAeIGCqRNDS10MpC6qGG1pR1AJAGAL9c555HMN7cKI8K7iAvvo25KdNsqs+N2nE0xGcA1dJyfbjmSvYba+dROBCmmqRVCTPT6wHC+cBhj/yl3c8uD+pq4qJs063XnxPx33k+T3sKHUVmLboOJ6yFMb9a8Bq/9B5UPxiDLLM84ql/P7h6xeZreFJpsMsS/aHFdd7lr8w5aa0qX+EWa8wfvgYdNPPBkwwYBUc0Luofsj+bZrVC1Wj0PuM25v4vILECfKs3z5Ji8ki/fgPrmVQnufcX6MYenyhg0FZACsZoaDfB0MJ32tos9urqTiSOfv4sxfxHHkccd0lkY0tG+fmJG/Yb+mPuTf/4bLe+h11rlArtVQ3SM346p5NGPqZ1WD25epZ3RtkRZyEQ+weCCA9aJ+IXBhsXGShqsdzq26qsWXY5ii/KZs6rvmNjXOq+LPEP56XPrDXVWi9qiZ0sNONcKZCD1ueD5OQUTfM+0SpI9jZF1Wg+rhaNuuGiwrq/jFupZpeKXFHl00++phucFySTfwwMbRdyXzQ3FjAxeUc/JyPnnIcrh4KTAXtYYOYZgpaIjuPSvnv75AB25rK3Uuq7gwYgYrpH7ljzn87pcVvVPTYETFc1HMe5A4c8wW6khtn2WewmKKRTK/N6TFemQ451pUamJfJbzRV6dGW9EwxBKf9KkCX9+B2E6Om2Vd5np7YR/8FGlbHsF1SJk2T/++TD5Ni7l2pH2Ounp+Nf7Q08bfT7esRd6AZOF+//fAcZEpnMiC4BeZ2VDK+Z2B2m7NbHRdImfHlILvTrY8hcAhN+RRJrIJ8CO3u85FhU+csW0pu3y2w8LBIsHdC5dcCuQJwfG9wioNCo6B25uWA3SYYW5YcCpvUZJn8YnbAr0vqMBPdREtI9HXAK4YY9uBD4mT77vmggE/lfp7dh/NZDQKLPQjo+Uan42wsVZcCyPloIZS/JEIoNadvyfUv0dSnjP7BCqeb2KOq6fzuys92tc+8P69WOp4OE2iBbQr+O5qgUYOMNU2FmV4j9Tsprjb8k8uGMXU/4Q+HD0ODA1ax/7xJl2+uSJrKzKIO18w/3y0PNu3rSEMLLG3v5+PXm/xjKPyJtjLdiEqJ2Pn0typOADkE+OeUZrSBtLb924XYIvoyTycaarUFpAVLVsw2TsLzxVtGzWeKj7OlZPhyeheBQpm/nPvN4GUwBE8d7rApfoZAVVFjcTTjbTb23cHpGHcSQemK7wKzQAAAAAAAA==" alt="น้องวากะ 3D" width="98" height="98" decoding="async" /></button>
+    <button type="button" id="wakaPillMascotBtn" class="waka-pill-mascot" aria-label="น้องวากะ กลับขึ้นด้านบน" title="น้องวากะ กลับขึ้นด้านบน"><span class="waka-pill-voice-ring" id="wakaPillVoiceRing" aria-hidden="true" hidden></span><img src="data:image/webp;base64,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" alt="น้องวากะ 3D" width="98" height="98" decoding="async" /><span class="waka-pill-voice-badge" id="wakaPillVoiceBadge" aria-hidden="true" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg></span><span class="waka-pill-voice-dot" id="wakaPillVoiceDot" aria-hidden="true" hidden></span><span class="waka-pill-voice-label" id="wakaPillVoiceLabel" hidden>พูดสั่งงาน</span></button>
     <button type="button" class="waka-pill-btn" id="wakaHubSearch">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
       <span>ค้นหา</span>
