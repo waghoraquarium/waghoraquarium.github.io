@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0B1F3A" />
   <meta name="description" content="ระบบสร้างและจัดการป้ายชื่อสัตว์น้ำ พิพิธภัณฑ์สัตว์น้ำหว้ากอ" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://upload.wikimedia.org https://commons.wikimedia.org https://inaturalist-open-data.s3.amazonaws.com https://static.inaturalist.org; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://api.inaturalist.org https://commons.wikimedia.org https://upload.wikimedia.org https://inaturalist-open-data.s3.amazonaws.com https://static.inaturalist.org; object-src 'none'; base-uri 'self';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://upload.wikimedia.org https://commons.wikimedia.org https://thumb.wikimedia.org https://inaturalist-open-data.s3.amazonaws.com https://static.inaturalist.org; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://api.inaturalist.org https://commons.wikimedia.org https://upload.wikimedia.org https://thumb.wikimedia.org https://inaturalist-open-data.s3.amazonaws.com https://static.inaturalist.org; object-src 'none'; base-uri 'self';" />
   <title>Waghor AquaTag | ระบบสร้างป้ายชื่อสัตว์น้ำ พิพิธภัณฑ์สัตว์น้ำหว้ากอ</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="/WaghorHub/icons/icon-192.png" />
@@ -1417,7 +1417,154 @@
       align-items: center;
       gap: 6px;
     }
-  </style>
+  
+    /* === AquaCodex Linked Read-Only & Resolution Controls (v2.0) === */
+    .codex-link-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--ocean-50);
+      color: var(--ocean-600);
+      border: 1px solid var(--ocean-100);
+      white-space: nowrap;
+    }
+    .codex-readonly-banner {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--ocean-50);
+      border: 1px solid var(--ocean-100);
+      margin-bottom: 12px;
+    }
+    .codex-readonly-banner-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .codex-readonly-banner strong {
+      font-size: 0.84rem;
+      color: var(--navy-900);
+    }
+    .codex-missing-alert {
+      display: none;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      color: #92400E;
+      font-size: 0.8rem;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+    .codex-missing-alert.show { display: block; }
+    .ro-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ro-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    @media (max-width: 600px) {
+      .ro-row-2 { grid-template-columns: 1fr; }
+    }
+    .ro-field {
+      background: #F8FAFC;
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    .ro-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--slate-500);
+      margin-bottom: 2px;
+    }
+    .ro-value {
+      font-size: 0.86rem;
+      color: var(--navy-900);
+      line-height: 1.5;
+      word-break: break-word;
+    }
+    .ro-value.is-empty {
+      color: var(--slate-400);
+      font-style: italic;
+    }
+    .photo-source-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #F8FAFC;
+      border: 1px solid var(--slate-200);
+      margin-bottom: 10px;
+      font-size: 0.78rem;
+      color: var(--slate-700);
+    }
+    .photo-source-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .photo-source-pill.custom { background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0; }
+    .photo-source-pill.codex  { background: var(--ocean-50); color: var(--ocean-600); border: 1px solid var(--ocean-100); }
+    .photo-source-pill.empty  { background: #FEF2F2; color: #991B1B; border: 1px solid #FECACA; }
+    .species-badges {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+    .sp-mini-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .sp-mini-badge.ok { background: #ECFDF5; color: #065F46; }
+    .sp-mini-badge.codex { background: var(--ocean-50); color: var(--ocean-600); }
+    .sp-mini-badge.warn { background: #FFFBEB; color: #B45309; border: 1px solid #FDE68A; }
+    .sp-mini-badge.none { background: var(--slate-100); color: var(--slate-500); }
+    .res-box {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--slate-200);
+    }
+    .custom-px-row {
+      display: none;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .custom-px-row.show { display: grid; }
+    @media (max-width: 768px) {
+      input[type="text"], input[type="number"], input[type="search"], select, textarea {
+        font-size: 16px !important;
+      }
+      .btn, .tab-btn, .pill {
+        min-height: 44px;
+      }
+    }
+</style>
   <style id="waghor-phase2-polish">
     button, a, input, select, textarea { touch-action: pan-x pan-y; }
     button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
@@ -2359,7 +2506,7 @@
       </div>
       <button class="waghor-sync-pill-btn hidden" id="btnCloudRetry" type="button">ลองซิงค์ใหม่</button>
       <button class="waghor-sync-pill-btn outbox hidden" id="outboxSyncBtn" type="button" aria-label="ซิงก์คิวค้าง"></button>
-      <button class="btn btn-ghost-light" id="btnSyncAquaLog" type="button">ซิงค์ AquaLog</button>
+      <button class="btn btn-ghost-light" id="btnSyncAquaLog" type="button">ซิงค์ AquaCodex</button>
       <button class="btn btn-ghost-light" id="btnAutoMatchDriveTop" type="button">ดึงรูปจาก Drive</button>
       <button class="btn btn-amber" id="btnOpenBatch" type="button">Batch Export (.ZIP)</button>
       <button class="btn btn-ghost-light" id="btnOpenSettings" type="button">ตั้งค่า Cloud</button>
@@ -2370,13 +2517,13 @@
   <main class="workspace">
     <!-- LEFT COLUMN: Tank Profile + Species List + 3-Tab Editor -->
     <section class="editor-column">
-      <!-- Tank & Screen Profile Card (Compact Above-the-Fold + Searchable) -->
+      <!-- Tank & Screen Profile Card (Always-Visible Screen Size & Output Resolution) -->
       <div class="card">
         <div class="card-header" style="padding: 10px 14px;">
           <h2 class="card-title">1. ตู้จัดแสดง (<span id="tankCountBadge">0</span> ตู้)</h2>
-          <div style="display: flex; gap: 6px;">
-            <button class="btn btn-outline btn-sm" id="btnToggleTankSettings" type="button">ตั้งค่าจอ/ธีม ▾</button>
-            <button class="btn btn-outline btn-sm" id="btnAddTank" type="button">+ เพิ่มตู้</button>
+          <div style="display: flex; gap: 6px; align-items: center;">
+            <span class="codex-link-badge">เชื่อม AquaCodex</span>
+            <button class="btn btn-outline btn-sm" id="btnToggleTankSettings" type="button">ซ่อนตั้งค่า ▴</button>
           </div>
         </div>
         <div class="card-body" style="padding: 12px 14px;">
@@ -2386,11 +2533,11 @@
           </div>
 
           <div class="tank-summary-bar" id="tankSummaryBar">
-            <span id="tankSummaryText">40 × 22.5 cm • น้ำจืด / ลำธารป่า</span>
-            <button class="btn btn-navy btn-sm" id="btnSaveTankProfileQuick" type="button" style="padding: 3px 9px; font-size: 0.72rem;">บันทึกค่าตู้</button>
+            <span id="tankSummaryText">40 × 22.5 cm • 1920 × 1080 px</span>
+            <button class="btn btn-navy btn-sm" id="btnSaveTankProfileQuick" type="button" style="padding: 3px 9px; font-size: 0.72rem;">บันทึกค่าจอ</button>
           </div>
 
-          <div class="tank-settings-panel collapsed" id="tankSettingsPanel">
+          <div class="tank-settings-panel" id="tankSettingsPanel">
             <div class="field">
               <label for="tankEcoSelect">ธีมระบบนิเวศประจำตู้</label>
               <select id="tankEcoSelect">
@@ -2414,26 +2561,53 @@
             </div>
 
             <div class="preset-pills" id="cmPresets">
+              <button type="button" class="pill" data-w="22" data-h="13.5">22×13.5 cm (กรอบรูป 10")</button>
+              <button type="button" class="pill" data-w="26" data-h="15">26×15 cm (กรอบรูป 12")</button>
+              <button type="button" class="pill" data-w="34" data-h="19">34×19 cm (กรอบรูป 15")</button>
               <button type="button" class="pill" data-w="40" data-h="22.5">40×22.5 cm (16:9)</button>
-              <button type="button" class="pill" data-w="35" data-h="20">35×20 cm</button>
               <button type="button" class="pill" data-w="30" data-h="20">30×20 cm (3:2)</button>
               <button type="button" class="pill" data-w="28" data-h="21">28×21 cm (4:3)</button>
               <button type="button" class="pill" data-w="53" data-h="30">53×30 cm (TV 24")</button>
+              <button type="button" class="pill" data-w="71" data-h="40">71×40 cm (TV 32")</button>
+              <button type="button" class="pill" data-w="95" data-h="53.5">95×53.5 cm (TV 43")</button>
               <button type="button" class="pill" data-w="20" data-h="35">20×35 cm (แนวตั้ง)</button>
             </div>
 
+            <div class="res-box">
+              <div class="field" style="margin-bottom: 0;">
+                <label for="outputResSelect">ความละเอียดภาพส่งออก (ตามขนาดจอที่จะนำไปใส่)</label>
+                <select id="outputResSelect">
+                  <option value="hd">HD — ด้านยาว 1280 px (กรอบรูปดิจิทัล 10"–12")</option>
+                  <option value="fhd" selected>Full HD — ด้านยาว 1920 px (มาตรฐาน / กรอบรูป 15"–TV 24")</option>
+                  <option value="2k">2K QHD — ด้านยาว 2560 px (TV 32" / จอคมชัดสูง)</option>
+                  <option value="4k">4K UHD — ด้านยาว 3840 px (TV 43" / งานพิมพ์)</option>
+                  <option value="custom">กำหนดขนาดพิกเซลเอง (Width × Height px)</option>
+                </select>
+              </div>
+              <div class="custom-px-row" id="customPxRow">
+                <div class="field" style="margin-bottom: 0;">
+                  <label for="outputWidthPxInput">ความกว้างภาพ (px)</label>
+                  <input id="outputWidthPxInput" type="number" step="10" min="400" max="4096" value="1920" />
+                </div>
+                <div class="field" style="margin-bottom: 0;">
+                  <label for="outputHeightPxInput">ความสูงภาพ (px)</label>
+                  <input id="outputHeightPxInput" type="number" step="10" min="400" max="4096" value="1080" />
+                </div>
+              </div>
+            </div>
+
             <div style="margin-top: 10px; display: flex; justify-content: flex-end;">
-              <button class="btn btn-navy btn-sm" id="btnSaveTankProfile" type="button">บันทึกค่าจอประจำตู้นี้</button>
+              <button class="btn btn-navy btn-sm" id="btnSaveTankProfile" type="button">บันทึกค่าจอและขนาดภาพประจำตู้นี้</button>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Species List in Tank (Searchable & Compact) -->
+      <!-- Species List in Tank (Linked Read-Only from AquaCodex) -->
       <div class="card">
         <div class="card-header" style="padding: 10px 14px;">
           <h2 class="card-title">2. สัตว์น้ำในตู้นี้ (<span id="speciesCountBadge">0</span> ชนิด)</h2>
-          <button class="btn btn-primary btn-sm" id="btnAddSpecies" type="button">+ เพิ่มชนิดสัตว์น้ำ</button>
+          <span class="codex-link-badge">ดึงอัตโนมัติจาก AquaCodex</span>
         </div>
         <div class="card-body" style="padding: 10px 14px;">
           <input id="speciesSearchInput" aria-label="ค้นหาชื่อสัตว์น้ำในตู้นี้" class="search-input" type="search" placeholder="ค้นหาชื่อปลาในตู้นี้..." style="margin-bottom: 8px;" />
@@ -2441,124 +2615,32 @@
         </div>
       </div>
 
-      <!-- 3-Tab Sign Editor -->
+      <!-- 2-Tab Sign Panel: Photo/Media (Editable) + AquaCodex Info (Read-Only) -->
       <div class="card">
         <div class="card-body">
           <div class="tabs" role="tablist">
-            <button class="tab-btn active" data-tab="info" type="button">ข้อมูลป้าย</button>
-            <button class="tab-btn" data-tab="media" type="button">รูป & พื้นหลัง</button>
-            <button class="tab-btn" data-tab="ai" type="button">ผู้ช่วย AI</button>
+            <button class="tab-btn active" data-tab="media" type="button">3. รูปถ่าย & พื้นหลัง</button>
+            <button class="tab-btn" data-tab="info" type="button">ข้อมูลจาก AquaCodex (อ่านอย่างเดียว)</button>
           </div>
 
-          <!-- TAB 1: Info -->
-          <div class="tab-panel active" id="tab-info">
-            <div class="field-row">
-              <div class="field">
-                <label for="fThaiName">ชื่อสามัญภาษาไทย</label>
-                <input id="fThaiName" type="text" placeholder="เช่น ปลาเสือตอลายใหญ่" />
-              </div>
-              <div class="field">
-                <label for="fEngName">ชื่อสามัญภาษาอังกฤษ</label>
-                <input id="fEngName" type="text" placeholder="เช่น Siamese Tigerfish" />
-              </div>
+          <!-- TAB 1 (DEFAULT): Media, Custom Upload & Framing -->
+          <div class="tab-panel active" id="tab-media">
+            <div class="photo-source-bar">
+              <span>แหล่งรูปปัจจุบัน:</span>
+              <span class="photo-source-pill empty" id="photoSourcePill">ยังไม่มีรูปถ่าย</span>
             </div>
 
             <div class="field">
-              <label for="fSciName">
-                <span>ชื่อวิทยาศาสตร์</span>
-                <span class="hint">ทำตัวเอียงอัตโนมัติ (sp./spp. ตั้งตรง)</span>
-              </label>
-              <input id="fSciName" type="text" placeholder="เช่น Datnioides pulcher" />
-            </div>
-
-            <div class="field">
-              <label for="fHabitat">ถิ่นอาศัย</label>
-              <input id="fHabitat" type="text" placeholder="เช่น น้ำจืด (แม่น้ำ ลำธาร และแหล่งน้ำนิ่ง)" />
-            </div>
-
-            <div class="field">
-              <label for="fDiet">อาหาร</label>
-              <input id="fDiet" type="text" placeholder="เช่น กินสัตว์ (Carnivore) เช่น ปลาขนาดเล็ก กุ้ง และแมลงน้ำ" />
-            </div>
-
-            <div class="field">
-              <label for="fSize">ขนาดโตเต็มที่</label>
-              <input id="fSize" type="text" placeholder="เช่น โตเต็มที่: 30-40 เซนติเมตร" />
-            </div>
-
-            <div class="field">
-              <label for="fIucn">สถานะการอนุรักษ์ (IUCN)</label>
-              <input id="fIucn" type="text" list="iucnOptions" placeholder="เลือกหรือพิมพ์สถานะ IUCN" />
-              <datalist id="iucnOptions">
-                <option value="กังวลน้อยที่สุด (Least Concern)"></option>
-                <option value="ใกล้ถูกคุกคาม (Near Threatened)"></option>
-                <option value="มีแนวโน้มใกล้สูญพันธุ์ (Vulnerable)"></option>
-                <option value="ใกล้สูญพันธุ์ (Endangered)"></option>
-                <option value="ใกล้สูญพันธุ์อย่างยิ่ง (Critically Endangered)"></option>
-                <option value="ข้อมูลไม่เพียงพอ (Data Deficient)"></option>
-                <option value="ยังไม่ได้ประเมิน (Not Evaluated)"></option>
-              </datalist>
-            </div>
-
-            <div class="field">
-              <label for="fDescStd">ข้อมูลทั่วไป: โหมดมาตรฐาน (4-5 บรรทัด)</label>
-              <textarea id="fDescStd" rows="4" placeholder="คำอธิบายสำหรับผู้เข้าชม เน้นลักษณะเด่นที่สังเกตได้ง่ายในตู้จัดแสดง..."></textarea>
-            </div>
-
-            <div class="field">
-              <label for="fDescCmp">ข้อมูลทั่วไป: โหมดกระชับ (2-3 ประโยคสำหรับจอเล็ก)</label>
-              <textarea id="fDescCmp" rows="2" placeholder="ฉบับย่อ 2–3 ประโยคที่คงจุดเด่นสำคัญไว้ครบถ้วน..."></textarea>
-            </div>
-
-            <div class="field">
-              <label for="fNotes">หมายเหตุทางวิชาการ (ไม่แสดงบนป้าย / แยกออกจาก Canva)</label>
-              <input id="fNotes" type="text" placeholder="เช่น ข้อควรระวังเรื่องชื่อซ้ำ หรือแหล่งอ้างอิงเพิ่มเติม" />
-            </div>
-
-            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 12px; flex-wrap: wrap;">
-              <button class="btn btn-danger-outline btn-sm" id="btnDeleteSpecies" type="button">ลบป้ายนี้</button>
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <span class="dirty-badge" id="unsavedBadge">● ยังไม่บันทึกขึ้น Cloud</span>
-                <button class="btn btn-primary" id="btnSaveSign" type="button">บันทึกป้ายนี้</button>
-              </div>
-            </div>
-
-            <div style="margin-top: 16px; padding: 12px; background: var(--ocean-50); border: 1px dashed var(--ocean-500); border-radius: 12px;">
-              <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap;">
-                <label for="quickSmartPasteInput" style="font-size: 0.84rem; font-weight: 700; color: var(--navy-900); margin: 0;">
-                  วางข้อมูลที่ก๊อปมาทั้งหมด (แยกใส่ทุกช่องอัตโนมัติ)
-                </label>
-                <div style="display: flex; gap: 6px;">
-                  <button class="btn btn-outline btn-sm" id="btnQuickPasteSample" type="button">วางตัวอย่าง</button>
-                  <button class="btn btn-outline btn-sm" id="btnQuickPasteClear" type="button">ล้าง</button>
-                </div>
-              </div>
-              <textarea id="quickSmartPasteInput" rows="7" style="width: 100%; font-family: inherit; font-size: 0.84rem; padding: 10px 12px; border: 1px solid var(--slate-300); border-radius: 8px; background: #FFFFFF; line-height: 1.5; resize: vertical;" placeholder="วางข้อความที่ก๊อปจาก Gemini หรือเว็บต่างๆ ที่นี่ได้เลย เช่น:
-ปลากระมง | Giant Trevally
-ชื่อวิทยาศาสตร์ : Caranx spp.
-
-ถิ่นอาศัย
-น้ำเค็ม (แนวปะการังและชายฝั่งทะเล)
-..."></textarea>
-              <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; flex-wrap: wrap;">
-                <span class="hint">วางแล้วกดปุ่มสีเขียว หรือกดวาง (Ctrl+V) ระบบจะแยกใส่ช่องด้านบนให้ทันที</span>
-                <button class="btn btn-emerald btn-sm" id="btnRunQuickSmartPaste" type="button">แยกข้อมูลใส่ช่องด้านบน</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- TAB 2: Media & Crop -->
-          <div class="tab-panel" id="tab-media">
-            <div class="field">
-              <label>รูปถ่ายสัตว์น้ำ</label>
+              <label>อัปโหลดรูปสัตว์น้ำเอง (แทนรูปจาก AquaCodex ได้ทันที)</label>
               <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                <label class="btn btn-outline btn-sm" style="margin: 0; cursor: pointer;">
-                  อัปโหลดจากเครื่อง
+                <label class="btn btn-primary btn-sm" style="margin: 0; cursor: pointer;">
+                  อัปโหลดรูปจากเครื่อง
                   <input id="fishPhotoFile" type="file" accept="image/*" hidden />
                 </label>
+                <button class="btn btn-outline btn-sm" id="btnResetToCodexPhoto" type="button">ใช้รูปจาก AquaCodex</button>
                 <button class="btn btn-outline btn-sm" id="btnClearFishPhoto" type="button">ล้างรูป</button>
               </div>
-              <span class="hint">ระบบจะปรับขนาดรูปภาพให้อัตโนมัติ (สูงสุด 1200px) เพื่อประหยัดพื้นที่และโหลดได้รวดเร็ว</span>
+              <span class="hint">ระบบจะย่อขนาดรูปอัตโนมัติ (สูงสุด 1600px) และเก็บไว้แยกใน AquaTag ไม่ถูกเขียนทับเมื่อซิงค์ข้อมูลจาก AquaCodex</span>
             </div>
 
             <div class="field" style="background: var(--ocean-50); border: 1px solid var(--ocean-100); border-radius: 10px; padding: 10px 12px;">
@@ -2572,7 +2654,7 @@
             </div>
 
             <div class="field">
-              <label for="webPhotoQuery">ค้นหารูปจริงจากอินเทอร์เน็ต (iNaturalist & Wikimedia Commons)</label>
+              <label for="webPhotoQuery">ค้นหารูปเพิ่มเติมจากอินเทอร์เน็ต (iNaturalist & Wikimedia Commons)</label>
               <div style="display: flex; gap: 6px;">
                 <input id="webPhotoQuery" type="text" placeholder="ชื่อวิทยาศาสตร์ หรือชื่ออังกฤษ เช่น Amphiprion ocellaris" />
                 <button class="btn btn-navy btn-sm" id="btnSearchWebPhotos" type="button">ค้นหารูป</button>
@@ -2588,7 +2670,7 @@
             <div class="slider-group">
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; flex-wrap: wrap; gap: 6px;">
                 <strong style="font-size: 0.78rem; color: var(--navy-900);">ครอปและจัดองค์ประกอบรูป (Zoom / Pan / Rotate)</strong>
-<span class="hint">ปุ่มหมุน / กลับด้าน / รีเซ็ต อยู่ใต้ภาพตัวอย่างด้านขวา</span>
+                <span class="hint">ปุ่มหมุน / กลับด้าน / รีเซ็ต อยู่ใต้ภาพตัวอย่างด้านขวา</span>
               </div>
               <div class="slider-row">
                 <span>ย่อ / ขยาย</span>
@@ -2623,30 +2705,68 @@
                 <button class="btn btn-outline btn-sm" id="btnUseTankBg" type="button">ใช้ธีมตามตู้</button>
               </div>
             </div>
+
+            <div style="display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--slate-200); flex-wrap: wrap;">
+              <span class="dirty-badge" id="unsavedBadge">● ยังไม่บันทึกขึ้น Cloud</span>
+              <button class="btn btn-primary" id="btnSaveSign" type="button">บันทึกรูปและค่าป้ายนี้</button>
+            </div>
           </div>
 
-          <!-- TAB 3: AI & Smart Paste -->
-          <div class="tab-panel" id="tab-ai">
-            <div class="field">
-              <label for="aiQueryInput">ร่างข้อมูลด้วย Gemini AI (ผ่าน Apps Script หลังบ้าน)</label>
-              <input id="aiQueryInput" type="text" placeholder="พิมพ์ชื่อไทย อังกฤษ หรือวิทยาศาสตร์ เช่น ปลาหมอทะเล" />
-              <div style="display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap;">
-                <label class="btn btn-outline btn-sm" style="margin: 0; cursor: pointer;">
-                  แนบรูปปลาให้ AI จำแนก (ตัวเลือก)
-                  <input id="aiPhotoInput" type="file" accept="image/*" hidden />
-                </label>
-                <button class="btn btn-primary btn-sm" id="btnRunAiDraft" type="button">ให้ AI ร่างข้อมูลป้าย</button>
+          <!-- TAB 2: AquaCodex Read-Only Info -->
+          <div class="tab-panel" id="tab-info">
+            <div class="codex-readonly-banner">
+              <div class="codex-readonly-banner-top">
+                <strong>ข้อมูลป้ายเชื่อมตรงจาก Waghor AquaCodex (อ่านอย่างเดียว)</strong>
+                <a class="btn btn-outline btn-sm" href="https://waghoraquarium.github.io/Waghor_AquaCodex/" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">แก้ไขข้อมูลต้นทางใน AquaCodex ↗</a>
               </div>
-              <span class="hint" id="aiPhotoNameHint">API Key ถูกเก็บอย่างปลอดภัยใน Script Properties ฝั่ง Server (ต้องเชื่อมต่อ Cloud URL ก่อนใช้งาน)</span>
-              <div id="aiStatusBox" class="hint" style="margin-top: 6px; padding: 6px 10px; border-radius: 8px; display: none;"></div>
+              <span class="hint">ชื่อและรายละเอียดสัตว์น้ำถูกล็อกให้อ่านจาก AquaCodex โดยตรงเพื่อความถูกต้องเป็นมาตรฐานเดียวกัน หากต้องการแก้ข้อความให้แก้ที่ AquaCodex แล้วกด "ซิงค์ AquaCodex"</span>
             </div>
 
-            <div style="border-top: 1px solid var(--slate-200); margin: 14px 0;"></div>
+            <div class="codex-missing-alert" id="codexMissingAlert">
+              <strong>ยังไม่มีข้อมูลความรู้ของชนิดนี้ใน AquaCodex:</strong> ป้ายนี้ดึงชื่อมาจาก AquaLog แล้ว แต่ยังไม่มีชื่อวิทยาศาสตร์ คำอธิบาย หรือข้อมูลถิ่นอาศัยใน AquaCodex กรุณาเพิ่มข้อมูลที่ระบบ AquaCodex แล้วกด "ซิงค์ AquaCodex" ด้านบน
+            </div>
 
-            <div class="field" style="background: var(--ocean-50); border: 1px solid var(--ocean-100); border-radius: 10px; padding: 12px;">
-              <label style="color: var(--navy-900);">Smart Paste (วางชุดข้อมูลสัตว์น้ำเพื่อแยกใส่ช่องอัตโนมัติ)</label>
-              <span class="hint" style="margin-bottom: 8px;">รวมกล่องวางข้อความแยกอัตโนมัติไว้จุดเดียวที่ด้านล่างแท็บ "ข้อมูลป้าย" เพื่อให้แก้และตรวจทุกช่องได้ทันที</span>
-              <button class="btn btn-emerald btn-sm" id="btnJumpToSmartPaste" type="button">ไปที่กล่อง Smart Paste ในแท็บข้อมูลป้าย</button>
+            <div class="ro-grid">
+              <div class="ro-row-2">
+                <div class="ro-field">
+                  <div class="ro-label">ชื่อสามัญภาษาไทย</div>
+                  <div class="ro-value" id="roThaiName">-</div>
+                </div>
+                <div class="ro-field">
+                  <div class="ro-label">ชื่อสามัญภาษาอังกฤษ</div>
+                  <div class="ro-value" id="roEngName">-</div>
+                </div>
+              </div>
+              <div class="ro-field">
+                <div class="ro-label">ชื่อวิทยาศาสตร์</div>
+                <div class="ro-value" id="roSciName">-</div>
+              </div>
+              <div class="ro-field">
+                <div class="ro-label">ถิ่นอาศัย</div>
+                <div class="ro-value" id="roHabitat">-</div>
+              </div>
+              <div class="ro-field">
+                <div class="ro-label">อาหาร</div>
+                <div class="ro-value" id="roDiet">-</div>
+              </div>
+              <div class="ro-row-2">
+                <div class="ro-field">
+                  <div class="ro-label">ขนาดโตเต็มที่</div>
+                  <div class="ro-value" id="roSize">-</div>
+                </div>
+                <div class="ro-field">
+                  <div class="ro-label">สถานะการอนุรักษ์ (IUCN)</div>
+                  <div class="ro-value" id="roIucn">-</div>
+                </div>
+              </div>
+              <div class="ro-field">
+                <div class="ro-label">ข้อมูลทั่วไป (โหมดมาตรฐาน — จาก AquaCodex)</div>
+                <div class="ro-value" id="roDescStd">-</div>
+              </div>
+              <div class="ro-field">
+                <div class="ro-label">ข้อมูลทั่วไป (โหมดกระชับ — สรุปอัตโนมัติสำหรับจอเล็ก)</div>
+                <div class="ro-value" id="roDescCmp">-</div>
+              </div>
             </div>
           </div>
         </div>
@@ -2938,30 +3058,6 @@
     </div>
   </div>
 
-  <!-- MODAL: Add Tank -->
-  <div class="modal-backdrop" id="addTankModal" role="dialog" aria-modal="true" aria-labelledby="addTankModalTitle">
-    <div class="modal" style="max-width: 440px;">
-      <div class="modal-header">
-        <h2 id="addTankModalTitle">เพิ่มตู้จัดแสดงใหม่</h2>
-        <button class="btn btn-outline btn-sm" data-close="addTankModal" type="button">ปิด</button>
-      </div>
-      <div class="modal-body">
-        <div class="field">
-          <label for="newTankId">รหัสตู้ (เช่น A2, B5, C3)</label>
-          <input id="newTankId" type="text" placeholder="เช่น A2" />
-        </div>
-        <div class="field">
-          <label for="newTankName">ชื่อตู้ / โซนจัดแสดง</label>
-          <input id="newTankName" type="text" placeholder="เช่น ตู้ A2 — ปลาแม่น้ำเจ้าพระยา" />
-        </div>
-      </div>
-      <div class="modal-footer">
-        <button class="btn btn-outline" data-close="addTankModal" type="button">ยกเลิก</button>
-        <button class="btn btn-primary" id="btnConfirmAddTank" type="button">สร้างตู้</button>
-      </div>
-    </div>
-  </div>
-
   <!-- MODAL: Google Drive Photo Library -->
   <div class="modal-backdrop" id="driveLibModal" role="dialog" aria-modal="true" aria-labelledby="driveLibModalTitle">
     <div class="modal">
@@ -2979,26 +3075,6 @@
     </div>
   </div>
 
-
-  <!-- MODAL: Confirm Delete Species -->
-  <div class="modal-backdrop" id="deleteConfirmModal" role="dialog" aria-modal="true" aria-labelledby="deleteConfirmTitle">
-    <div class="modal" style="max-width: 440px;">
-      <div class="modal-header">
-        <h2 id="deleteConfirmTitle" style="color: var(--rose-600);">ยืนยันการลบป้ายสัตว์น้ำ</h2>
-        <button class="btn btn-outline btn-sm" data-close="deleteConfirmModal" type="button">ปิด</button>
-      </div>
-      <div class="modal-body" style="display: flex; flex-direction: column; gap: 12px;">
-        <p style="margin: 0; font-size: 0.92rem; line-height: 1.55; color: var(--slate-900);">
-          คุณต้องการลบป้ายของ <strong id="deleteConfirmSpeciesName" style="color: var(--rose-600);">-</strong> ออกจากตู้นี้ใช่หรือไม่?
-        </p>
-        <p class="hint" style="margin: 0;">การลบจะลบข้อมูลป้ายนี้ออกจากเครื่องและซิงค์ลบใน Google Sheets ไม่สามารถกู้คืนอัตโนมัติได้</p>
-        <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px;">
-          <button class="btn btn-outline" data-close="deleteConfirmModal" type="button">ยกเลิก</button>
-          <button class="btn" id="btnConfirmDeleteSpecies" type="button" style="background: var(--rose-600); color: #FFFFFF; border-color: var(--rose-600);">ยืนยันลบป้ายนี้</button>
-        </div>
-      </div>
-    </div>
-  </div>
 
   <div class="toast-stack" id="toastStack" role="status" aria-live="polite"></div>
 
@@ -3569,6 +3645,36 @@
       return state.signs.find(s => s.sign_id === state.activeSignId) || null;
     }
 
+    const OUTPUT_RES_LONG_EDGE = {
+      hd: 1280,
+      fhd: 1920,
+      '2k': 2560,
+      '4k': 3840
+    };
+
+    function computeOutputPixels(widthCm, heightCm, tank) {
+      const wCm = Math.max(1, Number(widthCm) || 40);
+      const hCm = Math.max(1, Number(heightCm) || 22.5);
+      const isPortrait = hCm > wCm;
+      const preset = (tank && tank.output_res_preset) || 'fhd';
+
+      if (preset === 'custom') {
+        const cw = Math.max(400, Math.min(4096, Math.round(Number(tank && tank.output_width_px) || (isPortrait ? 1080 : 1920))));
+        const ch = Math.max(400, Math.min(4096, Math.round(Number(tank && tank.output_height_px) || (isPortrait ? 1920 : 1080))));
+        return { outW: cw, outH: ch, isPortrait: ch > cw, preset };
+      }
+
+      const longEdge = OUTPUT_RES_LONG_EDGE[preset] || 1920;
+      if (isPortrait) {
+        const outH = longEdge;
+        const outW = Math.max(480, Math.round(outH * (wCm / hCm)));
+        return { outW, outH, isPortrait: true, preset };
+      }
+      const outW = longEdge;
+      const outH = Math.max(480, Math.round(outW * (hCm / wCm)));
+      return { outW, outH, isPortrait: false, preset };
+    }
+
     function getEffectiveConfig(sign) {
       const tank = state.tanks.find(t => t.tank_id === (sign ? sign.tank_id : state.activeTankId)) || getActiveTank();
       const widthCm = Number(sign && sign.width_cm_override) || Number(tank && tank.width_cm) || 40;
@@ -3576,7 +3682,8 @@
       const ecoKey = (sign && sign.ecosystem_override) || (tank && tank.ecosystem) || 'coral';
       const customBg = (sign && sign.custom_bg_data) || '';
       const bgSrc = customBg || (ECOSYSTEMS[ecoKey] ? ECOSYSTEMS[ecoKey].src : ECOSYSTEMS.coral.src);
-      return { tank, widthCm, heightCm, ecoKey, bgSrc };
+      const { outW, outH, isPortrait, preset } = computeOutputPixels(widthCm, heightCm, tank);
+      return { tank, widthCm, heightCm, ecoKey, bgSrc, outW, outH, isPortrait, resPreset: preset };
     }
 
     // Client-side image compression (max 1200px JPEG) for fast Cloud upload & crisp 1920px sign
@@ -3611,7 +3718,7 @@
     // CLOUD API CLIENT (Google Apps Script)
     // =========================================================================
     const SSO_PROTECTED_ACTIONS = new Set([
-      'verifyAuth', 'bootstrap', 'syncAquaLog', 'getImageBase64', 'listDrivePhotoLibrary',
+      'verifyAuth', 'bootstrap', 'syncAquaCodex', 'syncAquaLog', 'getImageBase64', 'listDrivePhotoLibrary',
       'saveTankProfile', 'saveSign', 'deleteSign',
       'aiDraftSpecies', 'fetchExternalImageBase64', 'autoMatchDrivePhotos'
     ]);
@@ -3736,10 +3843,150 @@
       }
     }
 
+    function mergeCodexIntoState(codexTanks, savedTankProfiles, savedSigns) {
+      if (!Array.isArray(codexTanks) || !codexTanks.length) return { changed: false, tankCount: state.tanks.length, signCount: state.signs.length };
+
+      // Build lookup maps from existing local state + saved Cloud Tank_Profiles & Species_Signs
+      const localTankMap = {};
+      (state.tanks || []).forEach(t => { if (t && t.tank_id) localTankMap[String(t.tank_id)] = t; });
+      const cloudTankMap = {};
+      (savedTankProfiles || []).forEach(ct => { if (ct && ct.tank_id) cloudTankMap[String(ct.tank_id)] = ct; });
+
+      const savedSignById = {};
+      const savedSignByTankThai = {};
+      const indexSign = (s) => {
+        if (!s) return;
+        const sid = String(s.sign_id || '').trim();
+        if (sid && !sid.startsWith('DEMO-')) savedSignById[sid] = s;
+        const tk = String(s.tank_id || '').trim();
+        const th = String(s.thai_name || '').trim();
+        if (tk && th) savedSignByTankThai[tk + '||' + th] = s;
+      };
+      // Local first, then Cloud overwrites with authoritative Cloud photo/override metadata
+      (state.signs || []).forEach(indexSign);
+      (savedSigns || []).forEach(indexSign);
+
+      const nextTanks = [];
+      const nextSigns = [];
+
+      codexTanks.forEach(ct => {
+        const tid = String(ct.tank_id || '').trim();
+        if (!tid) return;
+        const savedT = cloudTankMap[tid] || localTankMap[tid] || {};
+        nextTanks.push({
+          tank_id: tid,
+          tank_name: String(ct.tank_name || savedT.tank_name || ('ตู้ ' + tid)),
+          water_type: String(ct.water_type || ''),
+          zone_name: String(ct.zone_name || ''),
+          zone_order: Number(ct.zone_order || 99),
+          tank_order: Number(ct.tank_order || 999),
+          ecosystem: String(savedT.ecosystem || ct.ecosystem || 'coral'),
+          width_cm: Number(savedT.width_cm) || 40,
+          height_cm: Number(savedT.height_cm) || 22.5,
+          default_mode: String(savedT.default_mode || 'standard'),
+          output_res_preset: String(savedT.output_res_preset || 'fhd'),
+          output_width_px: savedT.output_width_px ? Number(savedT.output_width_px) : '',
+          output_height_px: savedT.output_height_px ? Number(savedT.output_height_px) : ''
+        });
+
+        (ct.species || []).forEach((sp, idx) => {
+          const spId = String(sp.species_id || ('SP' + idx)).trim();
+          const deterministicId = 'CDX-' + sanitizeFilePart(tid) + '-' + sanitizeFilePart(spId);
+          const thaiName = String(sp.thai_name || sp.aqualog_name || '').trim();
+          const prev =
+            savedSignById[deterministicId] ||
+            savedSignById['AQL-' + sanitizeFilePart(tid) + '-' + sanitizeFilePart(spId)] ||
+            savedSignByTankThai[tid + '||' + thaiName] ||
+            savedSignByTankThai[tid + '||' + String(sp.aqualog_name || '').trim()] ||
+            null;
+
+          const localPrev = (state.signs || []).find(s =>
+            s.sign_id === deterministicId ||
+            (s.tank_id === tid && (s.thai_name === thaiName || s.species_id === spId))
+          ) || null;
+
+          const descStd = String(sp.description || '').trim();
+          const descCmp = descStd ? buildThaiCompactSummary(descStd, 145) : '';
+
+          const photoFileId = String((prev && prev.photo_file_id) || (localPrev && localPrev.photo_file_id) || '').trim();
+          const customBgFileId = String((prev && prev.custom_bg_file_id) || (localPrev && localPrev.custom_bg_file_id) || '').trim();
+          const codexPhotoUrl = String(sp.photo_url || '').trim();
+          const codexPhotoCredit = String(sp.photo_credit || '').trim();
+
+          // Preserve staff-uploaded/local dirty photo_data if present
+          let photoData = '';
+          let photoSource = 'empty';
+          if (localPrev && localPrev._photoDirty && localPrev.photo_data) {
+            photoData = localPrev.photo_data;
+            photoSource = 'custom';
+          } else if (photoFileId) {
+            photoData = state.imageCache[photoFileId] || (localPrev && localPrev.photo_file_id === photoFileId ? localPrev.photo_data : '') || '';
+            photoSource = 'custom';
+          } else if (codexPhotoUrl) {
+            photoData = state.imageCache[codexPhotoUrl] || '';
+            photoSource = 'codex';
+          }
+
+          const customCredit = String((prev && prev.photo_credit) || (localPrev && localPrev.photo_credit) || '').trim();
+          const effectiveCredit = (photoSource === 'custom' && customCredit)
+            ? customCredit
+            : (customCredit || codexPhotoCredit);
+
+          nextSigns.push({
+            sign_id: deterministicId,
+            species_id: spId,
+            tank_id: tid,
+            thai_name: thaiName,
+            eng_name: String(sp.eng_name || '').trim(),
+            sci_name: String(sp.sci_name || '').trim(),
+            habitat: String(sp.habitat || '').trim(),
+            diet: String(sp.diet || '').trim(),
+            size: String(sp.size || '').trim(),
+            iucn: String(sp.iucn || '').trim(),
+            desc_standard: descStd,
+            desc_compact: descCmp,
+            notes: '',
+            has_knowledge: Boolean(sp.has_knowledge),
+            codex_photo_url: codexPhotoUrl,
+            codex_photo_credit: codexPhotoCredit,
+            codex_license: String(sp.license || '').trim(),
+            ecosystem_override: String((prev && prev.ecosystem_override) || (localPrev && localPrev.ecosystem_override) || '').trim(),
+            width_cm_override: (prev && prev.width_cm_override) || (localPrev && localPrev.width_cm_override) || '',
+            height_cm_override: (prev && prev.height_cm_override) || (localPrev && localPrev.height_cm_override) || '',
+            photo_file_id: photoFileId,
+            photo_data: photoData,
+            photo_source: photoSource,
+            photo_credit: effectiveCredit,
+            photo_zoom: Number((prev && prev.photo_zoom) || (localPrev && localPrev.photo_zoom)) || 1,
+            photo_pan_x: Number((prev && prev.photo_pan_x) || (localPrev && localPrev.photo_pan_x)) || 0,
+            photo_pan_y: Number((prev && prev.photo_pan_y) || (localPrev && localPrev.photo_pan_y)) || 0,
+            photo_rotate: Number((prev && prev.photo_rotate) || (localPrev && localPrev.photo_rotate)) || 0,
+            photo_flip_x: Boolean(
+              (prev && (prev.photo_flip_x === true || String(prev.photo_flip_x).toUpperCase() === 'TRUE')) ||
+              (localPrev && localPrev.photo_flip_x)
+            ),
+            custom_bg_file_id: customBgFileId,
+            custom_bg_data: state.imageCache[customBgFileId] || (localPrev && localPrev.custom_bg_file_id === customBgFileId ? localPrev.custom_bg_data : '') || '',
+            _dirty: Boolean(localPrev && localPrev._dirty),
+            _photoDirty: Boolean(localPrev && localPrev._photoDirty),
+            _bgDirty: Boolean(localPrev && localPrev._bgDirty)
+          });
+        });
+      });
+
+      state.tanks = nextTanks;
+      state.signs = nextSigns;
+      if (!state.tanks.some(t => t.tank_id === state.activeTankId) && state.tanks.length) {
+        state.activeTankId = state.tanks[0].tank_id;
+      }
+      ensureActiveSignInTank();
+      return { changed: true, tankCount: nextTanks.length, signCount: nextSigns.length };
+    }
+
     async function _syncFromAquaLogImpl(silent = false, options = {}) {
       if (!state.gasUrl || !state.isCloudConnected) {
         if (!silent) {
-          showToast('กรุณาเชื่อมต่อ Apps Script URL ใน "ตั้งค่า Cloud" ก่อนซิงค์ AquaLog', 'error');
+          showToast('กรุณาเชื่อมต่อ Apps Script URL ใน "ตั้งค่า Cloud" ก่อนซิงค์ AquaCodex', 'error');
           openModal('settingsModal');
         }
         return { skipped: true, changed: false };
@@ -3754,81 +4001,14 @@
           }
         } catch (e) {}
       }
-      if (!silent) showToast('กำลังดึงรายชื่อตู้และสัตว์น้ำจาก Waghor AquaLog (Read-Only)...');
+      if (!silent) showToast('กำลังซิงค์ข้อมูลตู้และสัตว์น้ำจาก Waghor AquaCodex (Read-Only)...');
       try {
-        const res = await callGas('syncAquaLog', useNoCache ? { nocache: 1 } : {});
-        const realTanks = res.tanks || [];
-        let changed = false;
-        // Remove demo-only records once real AquaLog data arrives
-        if (realTanks.length) {
-          const prevSignCount = state.signs.length;
-          const prevTankCount = state.tanks.length;
-          state.signs = state.signs.filter(s => !String(s.sign_id || '').startsWith('DEMO-'));
-          const realTankIds = new Set(realTanks.map(t => t.tank_id));
-          state.tanks = state.tanks.filter(t => realTankIds.has(t.tank_id) || state.signs.some(s => s.tank_id === t.tank_id));
-          if (state.signs.length !== prevSignCount || state.tanks.length !== prevTankCount) {
-            changed = true;
-          }
-        }
-
-        let addedTanks = 0;
-        let addedSigns = 0;
-        realTanks.forEach(t => {
-          const existingTank = state.tanks.find(x => x.tank_id === t.tank_id);
-          if (!existingTank) {
-            state.tanks.push({
-              tank_id: t.tank_id,
-              tank_name: t.tank_name || ('ตู้ ' + t.tank_id),
-              ecosystem: t.ecosystem || 'coral',
-              width_cm: 40,
-              height_cm: 22.5,
-              default_mode: 'standard'
-            });
-            addedTanks++;
-            changed = true;
-          } else if (t.tank_name && (existingTank.tank_name.indexOf('ตู้จัดแสดง') === 0 || existingTank.tank_name.indexOf('—') !== -1)) {
-            if (existingTank.tank_name !== t.tank_name || (t.ecosystem && existingTank.ecosystem !== t.ecosystem)) {
-              existingTank.tank_name = t.tank_name;
-              if (t.ecosystem) existingTank.ecosystem = t.ecosystem;
-              changed = true;
-            }
-          }
-
-          (t.species || []).forEach(sp => {
-            const exists = state.signs.some(s => s.tank_id === t.tank_id && s.thai_name === sp.thai_name);
-            if (!exists) {
-              state.signs.push({
-                sign_id: 'AQL-' + sanitizeFilePart(t.tank_id) + '-' + sanitizeFilePart(sp.species_id || String(addedSigns)),
-                tank_id: t.tank_id,
-                thai_name: sp.thai_name,
-                eng_name: '',
-                sci_name: sp.sci_name || '',
-                habitat: '', diet: '', size: '', iucn: '',
-                desc_standard: '', desc_compact: '', notes: '',
-                ecosystem_override: '', width_cm_override: '', height_cm_override: '',
-                photo_file_id: '', photo_data: '', photo_credit: '',
-                photo_zoom: 1, photo_pan_x: 0, photo_pan_y: 0,
-                custom_bg_file_id: '', custom_bg_data: ''
-              });
-              addedSigns++;
-              changed = true;
-            }
-          });
-        });
-
+        const res = await callGas('syncAquaCodex', useNoCache ? { nocache: 1 } : {});
+        const codexTanks = res.tanks || [];
+        const merged = mergeCodexIntoState(codexTanks, null, null);
         try { localStorage.setItem(AQUALOG_SYNC_TS_KEY, String(Date.now())); } catch (e) {}
 
-        const prevActiveTankId = state.activeTankId;
-        const prevActiveSignId = state.activeSignId;
-        if (!state.tanks.some(t => t.tank_id === state.activeTankId) && state.tanks.length) {
-          state.activeTankId = state.tanks[0].tank_id;
-        }
-        ensureActiveSignInTank();
-        if (state.activeTankId !== prevActiveTankId || state.activeSignId !== prevActiveSignId) {
-          changed = true;
-        }
-
-        if (!silent || changed) {
+        if (!silent || merged.changed) {
           saveLocalState();
           renderAll();
           const active = getActiveSign();
@@ -3842,12 +4022,13 @@
             });
           }
         }
-        if (!silent || addedSigns > 0) {
-          showToast(`ซิงค์ AquaLog สำเร็จ (${state.tanks.length} ตู้, +${addedSigns} ชนิด)`, 'success');
+        if (!silent) {
+          const miss = res.stats && res.stats.missing_knowledge ? ` • ข้อมูลไม่ครบ ${res.stats.missing_knowledge} รายการ` : '';
+          showToast(`ซิงค์ AquaCodex สำเร็จ (${merged.tankCount} ตู้, ${merged.signCount} ป้าย${miss})`, 'success');
         }
-        return { skipped: false, changed };
+        return { skipped: false, changed: merged.changed };
       } catch (err) {
-        if (!silent) showToast('ซิงค์ AquaLog ไม่สำเร็จ: ' + err.message, 'error');
+        if (!silent) showToast('ซิงค์ AquaCodex ไม่สำเร็จ: ' + err.message, 'error');
         return { skipped: false, changed: false, error: err };
       }
     }
@@ -3868,8 +4049,6 @@
         updateCloudBadge(false, 'โหมดออฟไลน์ / ตัวอย่าง');
         return;
       }
-      // On warm boot (valid localStorage state hydrated), let UI render immediately and sync in background.
-      // On cold boot (empty localStorage), block WaghorSplash ONLY on bootstrap.
       const shouldBlockSplash = Boolean(isInitialSync && !state.hydratedFromLocal && window.WaghorSplash);
       const syncMeta = loadSyncMeta();
       const retryBtn = document.getElementById('btnCloudRetry');
@@ -3879,8 +4058,8 @@
       }
       try {
         const statusMsg = (state.hydratedFromLocal && syncMeta.lastCloudSyncedAt)
-          ? `ข้อมูลแคชล่าสุด ${formatSyncClock(syncMeta.lastCloudSyncedAt)} · กำลังอัปเดต...`
-          : (isInitialSync && state.hydratedFromLocal ? 'กำลังซิงค์ Cloud...' : 'กำลังเชื่อมต่อ Cloud...');
+          ? `ข้อมูลแคชล่าสุด ${formatSyncClock(syncMeta.lastCloudSyncedAt)} · กำลังซิงค์ AquaCodex...`
+          : (isInitialSync && state.hydratedFromLocal ? 'กำลังซิงค์ AquaCodex...' : 'กำลังเชื่อมต่อ AquaCodex...');
         updateCloudBadge('syncing', statusMsg);
         if (!state.hydratedFromLocal) {
           renderSpeciesSkeleton();
@@ -3888,50 +4067,56 @@
         const bootstrapPayload = (options && options.nocache) ? { nocache: 1 } : {};
         const res = await callGas('bootstrap', bootstrapPayload);
 
-        // Merge saved Cloud tankProfiles on top of current state (never wipe to empty)
-        if (Array.isArray(res.tankProfiles) && res.tankProfiles.length) {
-          res.tankProfiles.forEach(ct => {
-            const tid = String(ct.tank_id);
-            const normalized = {
-              tank_id: tid,
-              tank_name: String(ct.tank_name || ('ตู้ ' + tid)),
-              ecosystem: String(ct.ecosystem || 'coral'),
-              width_cm: Number(ct.width_cm) || 40,
-              height_cm: Number(ct.height_cm) || 22.5,
-              default_mode: String(ct.default_mode || 'standard')
-            };
-            const idx = state.tanks.findIndex(t => t.tank_id === tid);
-            if (idx >= 0) state.tanks[idx] = normalized;
-            else state.tanks.push(normalized);
-          });
-        }
-
-        // Merge saved Cloud signs on top of current state (never wipe synced signs when Cloud sheet is empty)
-        const cloudSigns = Array.isArray(res.signs) ? res.signs : [];
-        if (cloudSigns.length) {
-          state.signs = state.signs.filter(s => !String(s.sign_id || '').startsWith('DEMO-'));
-          cloudSigns.forEach(cs => {
-            const normalized = {
-              ...cs,
-              photo_zoom: Number(cs.photo_zoom) || 1,
-              photo_pan_x: Number(cs.photo_pan_x) || 0,
-              photo_pan_y: Number(cs.photo_pan_y) || 0,
-              photo_data: state.imageCache[cs.photo_file_id] || '',
-              custom_bg_data: state.imageCache[cs.custom_bg_file_id] || ''
-            };
-            const idx = state.signs.findIndex(s =>
-              s.sign_id === normalized.sign_id ||
-              (s.tank_id === normalized.tank_id && s.thai_name === normalized.thai_name)
-            );
-            if (idx >= 0) state.signs[idx] = normalized;
-            else state.signs.push(normalized);
-          });
+        const codexTanks = Array.isArray(res.codexTanks) ? res.codexTanks : [];
+        if (codexTanks.length) {
+          mergeCodexIntoState(codexTanks, res.tankProfiles || [], res.signs || []);
+          try { localStorage.setItem(AQUALOG_SYNC_TS_KEY, String(Date.now())); } catch (e) {}
+        } else {
+          // Fallback if external AquaCodex read returned empty: preserve saved Tank_Profiles & Species_Signs
+          if (Array.isArray(res.tankProfiles) && res.tankProfiles.length) {
+            res.tankProfiles.forEach(ct => {
+              const tid = String(ct.tank_id);
+              const normalized = {
+                tank_id: tid,
+                tank_name: String(ct.tank_name || ('ตู้ ' + tid)),
+                ecosystem: String(ct.ecosystem || 'coral'),
+                width_cm: Number(ct.width_cm) || 40,
+                height_cm: Number(ct.height_cm) || 22.5,
+                default_mode: String(ct.default_mode || 'standard'),
+                output_res_preset: String(ct.output_res_preset || 'fhd'),
+                output_width_px: ct.output_width_px ? Number(ct.output_width_px) : '',
+                output_height_px: ct.output_height_px ? Number(ct.output_height_px) : ''
+              };
+              const idx = state.tanks.findIndex(t => t.tank_id === tid);
+              if (idx >= 0) state.tanks[idx] = normalized;
+              else state.tanks.push(normalized);
+            });
+          }
+          const cloudSigns = Array.isArray(res.signs) ? res.signs : [];
+          if (cloudSigns.length) {
+            state.signs = state.signs.filter(s => !String(s.sign_id || '').startsWith('DEMO-'));
+            cloudSigns.forEach(cs => {
+              const normalized = {
+                ...cs,
+                photo_zoom: Number(cs.photo_zoom) || 1,
+                photo_pan_x: Number(cs.photo_pan_x) || 0,
+                photo_pan_y: Number(cs.photo_pan_y) || 0,
+                photo_rotate: Number(cs.photo_rotate) || 0,
+                photo_flip_x: cs.photo_flip_x === true || String(cs.photo_flip_x || '').toUpperCase() === 'TRUE',
+                photo_data: state.imageCache[cs.photo_file_id] || '',
+                custom_bg_data: state.imageCache[cs.custom_bg_file_id] || ''
+              };
+              const idx = state.signs.findIndex(s => s.sign_id === normalized.sign_id);
+              if (idx >= 0) state.signs[idx] = normalized;
+              else state.signs.push(normalized);
+            });
+          }
         }
 
         state.isCloudConnected = true;
         const syncedTs = Date.now();
-        saveSyncMeta({ lastCloudSyncedAt: syncedTs, hasGeminiKey: Boolean(res.hasGeminiKey) });
-        updateCloudBadge(true, `ซิงค์ล่าสุด ${formatSyncClock(syncedTs)}${res.hasGeminiKey ? ' · AI' : ''}`);
+        saveSyncMeta({ lastCloudSyncedAt: syncedTs, codexSynced: Boolean(res.codexSynced) });
+        updateCloudBadge(true, `เชื่อม AquaCodex · ${formatSyncClock(syncedTs)}`);
         if (retryBtn) retryBtn.classList.add('hidden');
 
         if (!state.tanks.some(t => t.tank_id === state.activeTankId) && state.tanks.length) {
@@ -3942,12 +4127,10 @@
         renderAll();
         if (shouldBlockSplash) window.WaghorSplash.done();
 
-        // Flush pending offline outbox FIFO once connected
         if (loadOutbox().length > 0 && navigator.onLine !== false) {
           flushOutbox({ silent: true });
         }
 
-        // Load active sign photo & custom background asynchronously in parallel after UI renders
         const active = getActiveSign();
         if (active) {
           ensureSignImageLoaded(active).then(loaded => {
@@ -3958,12 +4141,6 @@
             }
           });
         }
-
-        // Auto-sync AquaLog asynchronously in background (10-min freshness cooldown unless forced)
-        syncFromAquaLog(true, {
-          force: Boolean(options && options.nocache),
-          nocache: Boolean(options && options.nocache)
-        });
       } catch (err) {
         state.isCloudConnected = false;
         const fallbackLabel = syncMeta.lastCloudSyncedAt
@@ -3992,7 +4169,7 @@
       if (!container) return;
       container.setAttribute('aria-busy', 'true');
       container.innerHTML = `
-        <div class="hint" style="padding: 4px 8px; font-size: 0.76rem;">กำลังโหลดรายการสัตว์น้ำจาก Cloud...</div>
+        <div class="hint" style="padding: 4px 8px; font-size: 0.76rem;">กำลังโหลดรายการสัตว์น้ำจาก Waghor AquaCodex...</div>
       ` + Array.from({ length: 4 }, () => `
         <div class="species-item" aria-hidden="true">
           <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:5px;">
@@ -4012,6 +4189,7 @@
       if (sign.photo_file_id && !sign.photo_data) {
         if (state.imageCache[sign.photo_file_id]) {
           sign.photo_data = state.imageCache[sign.photo_file_id];
+          sign.photo_source = 'custom';
           loadedAny = true;
         } else {
           const photoId = sign.photo_file_id;
@@ -4023,11 +4201,38 @@
                   state.imageCache[photoId] = uri;
                   if (sign.photo_file_id === photoId) {
                     sign.photo_data = uri;
+                    sign.photo_source = 'custom';
                     loadedAny = true;
                   }
                 }
               })
-              .catch(() => { /* non-blocking */ })
+              .catch((err) => { console.warn('getImageBase64 failed:', err); })
+          );
+        }
+      } else if (!sign.photo_file_id && !sign.photo_data && !sign._photoCleared && sign.codex_photo_url) {
+        // Auto-load AquaCodex photo via CORS-free backend proxy so Canvas export never taints
+        const url = sign.codex_photo_url;
+        if (state.imageCache[url]) {
+          sign.photo_data = state.imageCache[url];
+          sign.photo_source = 'codex';
+          if (!sign.photo_credit && sign.codex_photo_credit) sign.photo_credit = sign.codex_photo_credit;
+          loadedAny = true;
+        } else {
+          tasks.push(
+            callGas('fetchExternalImageBase64', { url })
+              .then(res => {
+                const uri = res && res.dataUri;
+                if (uri) {
+                  state.imageCache[url] = uri;
+                  if (!sign.photo_file_id && !sign._photoCleared && sign.codex_photo_url === url) {
+                    sign.photo_data = uri;
+                    sign.photo_source = 'codex';
+                    if (!sign.photo_credit && sign.codex_photo_credit) sign.photo_credit = sign.codex_photo_credit;
+                    loadedAny = true;
+                  }
+                }
+              })
+              .catch((err) => { console.warn('AquaCodex photo proxy failed:', err); })
           );
         }
       }
@@ -4050,7 +4255,7 @@
                   }
                 }
               })
-              .catch(() => { /* non-blocking */ })
+              .catch((err) => { console.warn('getImageBase64 bg failed:', err); })
           );
         }
       }
@@ -4417,14 +4622,13 @@
     async function renderSignToCanvas(sign, mode = 'standard') {
       await document.fonts.ready;
       await ensureSignImageLoaded(sign);
-      const { widthCm, heightCm, bgSrc } = getEffectiveConfig(sign);
+      const { widthCm, heightCm, bgSrc, outW, outH, isPortrait } = getEffectiveConfig(sign);
 
-      const isPortrait = heightCm > widthCm;
       if (isPortrait) {
-        return renderPortraitSignToCanvas(sign, mode, widthCm, heightCm, bgSrc);
+        return renderPortraitSignToCanvas(sign, mode, widthCm, heightCm, bgSrc, outW, outH);
       }
-      const W = 1920;
-      const H = Math.max(800, Math.round(W * (heightCm / widthCm)));
+      const W = outW || 1920;
+      const H = outH || Math.max(480, Math.round(W * (heightCm / widthCm)));
       const canvas = document.createElement('canvas');
       canvas.width = W;
       canvas.height = H;
@@ -4720,9 +4924,9 @@
       return { canvas, widthCm, heightCm };
     }
 
-    async function renderPortraitSignToCanvas(sign, mode, widthCm, heightCm, bgSrc) {
-      const W = 1080;
-      const H = Math.max(1200, Math.round(W * (heightCm / widthCm)));
+    async function renderPortraitSignToCanvas(sign, mode, widthCm, heightCm, bgSrc, outW, outH) {
+      const W = outW || 1080;
+      const H = outH || Math.max(800, Math.round(W * (heightCm / widthCm)));
       const canvas = document.createElement('canvas');
       canvas.width = W;
       canvas.height = H;
@@ -5037,7 +5241,8 @@
     function buildExportFilename(sign, widthCm, heightCm, ext) {
       const tank = sanitizeFilePart(sign.tank_id || 'Tank');
       const name = sanitizeFilePart(sign.thai_name || sign.eng_name || 'Species');
-      return `${tank}_${name}_${widthCm}x${heightCm}cm.${ext}`;
+      const { outW, outH } = getEffectiveConfig(sign);
+      return `${tank}_${name}_${widthCm}x${heightCm}cm_${outW}x${outH}px.${ext}`;
     }
 
     async function exportSingleImage(ext) {
@@ -5081,28 +5286,67 @@
       const filtered = state.tanks.filter(t =>
         !q ||
         String(t.tank_id || '').toLowerCase().includes(q) ||
-        String(t.tank_name || '').toLowerCase().includes(q)
+        String(t.tank_name || '').toLowerCase().includes(q) ||
+        String(t.zone_name || '').toLowerCase().includes(q)
       );
+      const list = filtered.length ? filtered : state.tanks;
       sel.innerHTML = '';
-      (filtered.length ? filtered : state.tanks).forEach(t => {
-        const opt = document.createElement('option');
-        opt.value = t.tank_id;
-        opt.textContent = t.tank_name || ('ตู้ ' + t.tank_id);
-        if (t.tank_id === state.activeTankId) opt.selected = true;
-        sel.appendChild(opt);
-      });
+
+      // Group options by AquaCodex zone_name when available
+      const hasZones = list.some(t => t.zone_name);
+      if (hasZones) {
+        const groups = {};
+        const zoneOrder = [];
+        list.forEach(t => {
+          const z = t.zone_name || 'ตู้จัดแสดงอื่นๆ';
+          if (!groups[z]) { groups[z] = []; zoneOrder.push(z); }
+          groups[z].push(t);
+        });
+        zoneOrder.forEach(z => {
+          const og = document.createElement('optgroup');
+          og.label = z;
+          groups[z].forEach(t => {
+            const opt = document.createElement('option');
+            opt.value = t.tank_id;
+            opt.textContent = `${t.tank_id} — ${t.tank_name || ('ตู้ ' + t.tank_id)}`;
+            if (t.tank_id === state.activeTankId) opt.selected = true;
+            og.appendChild(opt);
+          });
+          sel.appendChild(og);
+        });
+      } else {
+        list.forEach(t => {
+          const opt = document.createElement('option');
+          opt.value = t.tank_id;
+          opt.textContent = t.tank_name || ('ตู้ ' + t.tank_id);
+          if (t.tank_id === state.activeTankId) opt.selected = true;
+          sel.appendChild(opt);
+        });
+      }
 
       const tank = getActiveTank();
       if (!tank) return;
       const ecoKey = tank.ecosystem || 'coral';
       const wCm = tank.width_cm || 40;
       const hCm = tank.height_cm || 22.5;
+      const resPreset = tank.output_res_preset || 'fhd';
+      const { outW, outH, isPortrait } = computeOutputPixels(wCm, hCm, tank);
+
       document.getElementById('tankEcoSelect').value = ecoKey;
       document.getElementById('widthCmInput').value = wCm;
       document.getElementById('heightCmInput').value = hCm;
-      const orient = hCm > wCm ? 'แนวตั้ง' : 'แนวนอน';
+      const resSel = document.getElementById('outputResSelect');
+      if (resSel) resSel.value = resPreset;
+      const customPxRow = document.getElementById('customPxRow');
+      if (customPxRow) customPxRow.classList.toggle('show', resPreset === 'custom');
+      const wPxEl = document.getElementById('outputWidthPxInput');
+      const hPxEl = document.getElementById('outputHeightPxInput');
+      if (wPxEl && document.activeElement !== wPxEl) wPxEl.value = tank.output_width_px || outW;
+      if (hPxEl && document.activeElement !== hPxEl) hPxEl.value = tank.output_height_px || outH;
+
+      const orient = isPortrait ? 'แนวตั้ง' : 'แนวนอน';
       const ecoLabel = (ECOSYSTEMS[ecoKey] && ECOSYSTEMS[ecoKey].label) || ecoKey;
-      document.getElementById('tankSummaryText').textContent = `${wCm} × ${hCm} cm (${orient}) • ${ecoLabel}`;
+      document.getElementById('tankSummaryText').textContent = `${wCm}×${hCm} cm (${orient}) • ${outW}×${outH} px • ${ecoLabel}`;
 
       document.querySelectorAll('#cmPresets .pill').forEach(p => {
         const match = Number(p.dataset.w) === Number(wCm) && Number(p.dataset.h) === Number(hCm);
@@ -5125,32 +5369,48 @@
       container.innerHTML = '';
 
       if (!list.length) {
-        container.innerHTML = `<div class="hint" style="padding: 8px; text-align: center;">${q ? 'ไม่พบสัตว์น้ำที่ตรงกับคำค้น' : 'ยังไม่มีป้ายสัตว์น้ำในตู้นี้ กด "+ เพิ่มชนิดสัตว์น้ำ" เพื่อเริ่มสร้าง'}</div>`;
+        container.innerHTML = `<div class="hint" style="padding: 8px; text-align: center;">${q ? 'ไม่พบสัตว์น้ำที่ตรงกับคำค้น' : 'ไม่พบรายการสัตว์น้ำในตู้นี้จาก AquaCodex (กด "ซิงค์ AquaCodex" ด้านบนเพื่ออัปเดต)'}</div>`;
         return;
       }
 
       list.forEach(s => {
         const isActive = s.sign_id === state.activeSignId;
-        const labelText = s.thai_name || '(ยังไม่ได้ตั้งชื่อ)';
+        const labelText = s.thai_name || '(ไม่มีชื่อไทย)';
         const item = document.createElement('div');
         item.className = 'species-item' + (isActive ? ' active' : '');
         item.setAttribute('role', 'button');
         item.setAttribute('tabindex', '0');
         item.setAttribute('aria-pressed', String(isActive));
         item.setAttribute('aria-label', `เลือกป้ายสัตว์น้ำ ${labelText}`);
+
+        let photoBadgeHtml = '<span class="sp-mini-badge none">ยังไม่ใส่รูป</span>';
+        if (s.photo_file_id || s._photoDirty || (s.photo_data && s.photo_source === 'custom')) {
+          photoBadgeHtml = '<span class="sp-mini-badge ok">รูปอัปเอง</span>';
+        } else if (s.codex_photo_url || (s.photo_data && s.photo_source === 'codex')) {
+          photoBadgeHtml = '<span class="sp-mini-badge codex">รูป AquaCodex</span>';
+        }
+        const warnBadgeHtml = s.has_knowledge === false
+          ? '<span class="sp-mini-badge warn">ข้อมูลยังไม่ครบ</span>'
+          : '';
+
         item.innerHTML = `
-          <div>
+          <div style="min-width:0;flex:1;">
             <div class="species-item-name">${escapeHtml(labelText)}${s._dirty ? '<span class="species-dirty-dot" title="ยังไม่บันทึกขึ้น Cloud"></span>' : ''}</div>
-            <div class="species-item-sci">${escapeHtml(s.sci_name || s.eng_name || '')}</div>
+            <div class="species-item-sci">${escapeHtml(s.sci_name || s.eng_name || 'รอเพิ่มข้อมูลใน AquaCodex')}</div>
           </div>
-          <span class="hint">${s.photo_data || s.photo_file_id ? 'มีรูปแล้ว' : 'ยังไม่ใส่รูป'}</span>
+          <div class="species-badges">${photoBadgeHtml}${warnBadgeHtml}</div>
         `;
         const selectSpecies = async () => {
           state.activeSignId = s.sign_id;
-          await ensureSignImageLoaded(s);
           renderSpeciesList();
           renderEditor();
           renderPreview();
+          const loaded = await ensureSignImageLoaded(s);
+          if (loaded && getActiveSign() && getActiveSign().sign_id === s.sign_id) {
+            renderSpeciesList();
+            renderEditor();
+            renderPreview();
+          }
         };
         item.addEventListener('click', selectSpecies);
         item.addEventListener('keydown', e => {
@@ -5200,25 +5460,74 @@
     function renderEditor() {
       const sign = getActiveSign();
       const disabled = !sign;
-      const fields = ['fThaiName', 'fEngName', 'fSciName', 'fHabitat', 'fDiet', 'fSize', 'fIucn', 'fDescStd', 'fDescCmp', 'fNotes', 'fPhotoCredit', 'zoomRange', 'panXRange', 'panYRange'];
-      fields.forEach(id => { document.getElementById(id).disabled = disabled; });
-      if (!sign) return;
+      const editFields = ['fPhotoCredit', 'zoomRange', 'rotateRange', 'panXRange', 'panYRange'];
+      editFields.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.disabled = disabled;
+      });
 
-      document.getElementById('fThaiName').value = sign.thai_name || '';
-      document.getElementById('fEngName').value = sign.eng_name || '';
-      document.getElementById('fSciName').value = sign.sci_name || '';
-      document.getElementById('fHabitat').value = sign.habitat || '';
-      document.getElementById('fDiet').value = sign.diet || '';
-      document.getElementById('fSize').value = sign.size || '';
-      document.getElementById('fIucn').value = sign.iucn || '';
-      document.getElementById('fDescStd').value = sign.desc_standard || '';
-      document.getElementById('fDescCmp').value = sign.desc_compact || '';
-      document.getElementById('fNotes').value = sign.notes || '';
-      document.getElementById('fPhotoCredit').value = sign.photo_credit || '';
-      if (window._aquaTagValidators) {
-        if (window._aquaTagValidators.fThaiName) window._aquaTagValidators.fThaiName.reset();
-        if (window._aquaTagValidators.fSciName) window._aquaTagValidators.fSciName.reset();
+      const setRo = (id, val, isHtml = false) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const clean = String(val || '').trim();
+        if (!clean) {
+          el.textContent = 'ยังไม่มีข้อมูลใน AquaCodex';
+          el.classList.add('is-empty');
+        } else {
+          el.classList.remove('is-empty');
+          if (isHtml) el.innerHTML = clean;
+          else el.textContent = clean;
+        }
+      };
+
+      const missingAlert = document.getElementById('codexMissingAlert');
+      const srcPill = document.getElementById('photoSourcePill');
+      const resetCodexBtn = document.getElementById('btnResetToCodexPhoto');
+
+      if (!sign) {
+        ['roThaiName', 'roEngName', 'roSciName', 'roHabitat', 'roDiet', 'roSize', 'roIucn', 'roDescStd', 'roDescCmp'].forEach(id => setRo(id, ''));
+        if (missingAlert) missingAlert.classList.remove('show');
+        if (srcPill) {
+          srcPill.className = 'photo-source-pill empty';
+          srcPill.textContent = 'ยังไม่ได้เลือกสัตว์น้ำ';
+        }
+        if (resetCodexBtn) resetCodexBtn.disabled = true;
+        return;
       }
+
+      // Populate strictly Read-Only AquaCodex fields
+      setRo('roThaiName', sign.thai_name);
+      setRo('roEngName', sign.eng_name);
+      setRo('roSciName', sign.sci_name ? formatScientificNameHtml(sign.sci_name) : '', true);
+      setRo('roHabitat', sign.habitat);
+      setRo('roDiet', sign.diet);
+      setRo('roSize', sign.size);
+      setRo('roIucn', sign.iucn);
+      setRo('roDescStd', sign.desc_standard);
+      setRo('roDescCmp', sign.desc_compact || (sign.desc_standard ? buildThaiCompactSummary(sign.desc_standard, 145) : ''));
+
+      if (missingAlert) {
+        missingAlert.classList.toggle('show', sign.has_knowledge === false);
+      }
+
+      // Update Photo Source indicator
+      if (srcPill) {
+        if (sign.photo_file_id || sign._photoDirty || (sign.photo_data && sign.photo_source === 'custom')) {
+          srcPill.className = 'photo-source-pill custom';
+          srcPill.textContent = 'รูปอัปโหลดเอง / คลัง Drive';
+        } else if (sign.codex_photo_url && !sign._photoCleared) {
+          srcPill.className = 'photo-source-pill codex';
+          srcPill.textContent = 'รูปจาก AquaCodex';
+        } else {
+          srcPill.className = 'photo-source-pill empty';
+          srcPill.textContent = 'ยังไม่มีรูปถ่าย';
+        }
+      }
+      if (resetCodexBtn) {
+        resetCodexBtn.disabled = !sign.codex_photo_url;
+      }
+
+      document.getElementById('fPhotoCredit').value = sign.photo_credit || '';
 
       const z = Number(sign.photo_zoom) || 1;
       const px = Number(sign.photo_pan_x) || 0;
@@ -5255,18 +5564,13 @@
     function renderPreview() {
       const sign = getActiveSign();
       const card = document.getElementById('signCard');
-      const { widthCm, heightCm, bgSrc } = getEffectiveConfig(sign);
+      const { widthCm, heightCm, bgSrc, outW, outH, isPortrait } = getEffectiveConfig(sign);
 
-      const isPortrait = heightCm > widthCm;
-      card.style.setProperty('--sign-ratio', `${widthCm} / ${heightCm}`);
+      card.style.setProperty('--sign-ratio', `${outW} / ${outH}`);
       card.style.backgroundImage = `url("${bgSrc}")`;
       card.classList.toggle('is-portrait', isPortrait);
       card.classList.toggle('compact-mode', state.previewMode === 'compact');
 
-      const outW = isPortrait ? 1080 : 1920;
-      const outH = isPortrait
-        ? Math.max(1200, Math.round(outW * (heightCm / widthCm)))
-        : Math.max(800, Math.round(outW * (heightCm / widthCm)));
       document.getElementById('dimReadout').textContent = `${widthCm} × ${heightCm} cm${isPortrait ? ' (แนวตั้ง)' : ''} • ส่งออก ${outW} × ${outH} px`;
       const ratioBadge = document.getElementById('safeZoneRatioBadge');
       if (ratioBadge) {
@@ -5289,7 +5593,7 @@
         document.getElementById('pvDiet').textContent = '-';
         document.getElementById('pvSize').textContent = '-';
         document.getElementById('pvIucn').textContent = '-';
-        document.getElementById('pvDesc').textContent = 'กด "+ เพิ่มชนิดสัตว์น้ำ" ทางซ้ายเพื่อเริ่มสร้างป้ายใหม่';
+        document.getElementById('pvDesc').textContent = 'เลือกตู้และชนิดสัตว์น้ำจากรายการด้านซ้าย (เชื่อมตรงจาก AquaCodex)';
         document.getElementById('pvPhotoImg').style.display = 'none';
         document.getElementById('pvPhotoPlaceholder').style.display = 'block';
         document.getElementById('pvPhotoCredit').style.display = 'none';
@@ -5822,6 +6126,38 @@
         });
       });
 
+      // Output resolution selector & custom pixel inputs
+      document.getElementById('outputResSelect').addEventListener('change', e => {
+        const tank = getActiveTank();
+        if (!tank) return;
+        tank.output_res_preset = e.target.value;
+        if (tank.output_res_preset === 'custom') {
+          const calc = computeOutputPixels(tank.width_cm, tank.height_cm, { ...tank, output_res_preset: 'fhd' });
+          if (!tank.output_width_px) tank.output_width_px = calc.outW;
+          if (!tank.output_height_px) tank.output_height_px = calc.outH;
+        }
+        saveLocalState();
+        renderTankControls();
+        renderPreview();
+      });
+
+      ['outputWidthPxInput', 'outputHeightPxInput'].forEach(id => {
+        document.getElementById(id).addEventListener('input', () => {
+          const tank = getActiveTank();
+          if (!tank) return;
+          const pw = Number(document.getElementById('outputWidthPxInput').value);
+          const ph = Number(document.getElementById('outputHeightPxInput').value);
+          if (pw >= 400 && pw <= 4096 && ph >= 400 && ph <= 4096) {
+            tank.output_res_preset = 'custom';
+            tank.output_width_px = Math.round(pw);
+            tank.output_height_px = Math.round(ph);
+            saveLocalState();
+            renderTankControls();
+            renderPreview();
+          }
+        });
+      });
+
       if (window.WaghorMicroUX && typeof window.WaghorMicroUX.bindInlineValidation === 'function') {
         window._aquaTagValidators = {
           widthCmInput: window.WaghorMicroUX.bindInlineValidation(
@@ -5831,29 +6167,31 @@
           heightCmInput: window.WaghorMicroUX.bindInlineValidation(
             document.getElementById('heightCmInput'),
             val => (val !== '' && Number(val) > 0) || 'กรุณาระบุความสูงจอมากกว่า 0 cm'
-          ),
-          fThaiName: window.WaghorMicroUX.bindInlineValidation(
-            document.getElementById('fThaiName'),
-            val => (val.trim().length > 0) || 'กรุณาระบุชื่อสามัญภาษาไทย'
-          ),
-          fSciName: window.WaghorMicroUX.bindInlineValidation(
-            document.getElementById('fSciName'),
-            val => (val.trim().length > 0) || 'กรุณาระบุชื่อวิทยาศาสตร์'
           )
         };
       }
 
-      document.getElementById('btnSaveTankProfile').addEventListener('click', async () => {
+      document.getElementById('btnSaveTankProfile').addEventListener('click', async (e) => {
         const tank = getActiveTank();
         if (!tank) return;
+        const btn = e.currentTarget;
         const prevSynced = tank._lastSyncedProfile ? { ...tank._lastSyncedProfile } : null;
         saveLocalState();
         if (state.gasUrl) {
+          if (btn) btn.disabled = true;
           try {
             await callGas('saveTankProfile', { profile: tank });
-            tank._lastSyncedProfile = { ecosystem: tank.ecosystem, width_cm: tank.width_cm, height_cm: tank.height_cm, tank_name: tank.tank_name };
+            tank._lastSyncedProfile = {
+              ecosystem: tank.ecosystem,
+              width_cm: tank.width_cm,
+              height_cm: tank.height_cm,
+              tank_name: tank.tank_name,
+              output_res_preset: tank.output_res_preset || 'fhd',
+              output_width_px: tank.output_width_px || '',
+              output_height_px: tank.output_height_px || ''
+            };
             saveLocalState();
-            showToast(`บันทึกค่าจอประจำตู้ ${tank.tank_id} ขึ้น Cloud แล้ว`, 'success');
+            showToast(`บันทึกค่าจอและขนาดภาพประจำตู้ ${tank.tank_id} ขึ้น Cloud แล้ว`, 'success');
           } catch (err) {
             if (err && err.isNetworkError) {
               const qRes = enqueueOutbox({
@@ -5876,91 +6214,22 @@
               }
               showToast('บันทึกขึ้น Cloud ไม่สำเร็จ: ' + err.message, 'error');
             }
+          } finally {
+            if (btn) btn.disabled = false;
           }
         } else {
           showToast(`บันทึกค่าจอประจำตู้ ${tank.tank_id} ในเครื่องแล้ว`, 'success');
         }
       });
 
-      // Add Tank
-      document.getElementById('btnAddTank').addEventListener('click', () => {
-        document.getElementById('newTankId').value = '';
-        document.getElementById('newTankName').value = '';
-        openModal('addTankModal');
-      });
-
-      document.getElementById('btnConfirmAddTank').addEventListener('click', () => {
-        const id = document.getElementById('newTankId').value.trim().toUpperCase();
-        const name = document.getElementById('newTankName').value.trim() || ('ตู้ ' + id);
-        if (!id) { showToast('กรุณากรอกรหัสตู้', 'error'); return; }
-        if (state.tanks.some(t => t.tank_id === id)) { showToast('มีรหัสตู้นี้อยู่แล้ว', 'error'); return; }
-        state.tanks.push({ tank_id: id, tank_name: name, ecosystem: 'coral', width_cm: 40, height_cm: 22.5, default_mode: 'standard' });
-        state.activeTankId = id;
-        ensureActiveSignInTank();
+      // Editable Photo Credit only (Species text fields are locked Read-Only from AquaCodex)
+      document.getElementById('fPhotoCredit').addEventListener('input', e => {
+        const sign = getActiveSign();
+        if (!sign) return;
+        sign.photo_credit = e.target.value;
+        markSignDirty(sign);
         saveLocalState();
-        renderAll();
-        closeModal('addTankModal');
-        showToast('เพิ่มตู้ ' + id + ' แล้ว', 'success');
-      });
-
-      // Add Species
-      document.getElementById('btnAddSpecies').addEventListener('click', () => {
-        const newSign = {
-          sign_id: 'SIGN-' + Date.now().toString(36).toUpperCase(),
-          tank_id: state.activeTankId,
-          thai_name: 'สัตว์น้ำชนิดใหม่',
-          eng_name: '',
-          sci_name: '',
-          habitat: '',
-          diet: '',
-          size: '',
-          iucn: '',
-          desc_standard: '',
-          desc_compact: '',
-          notes: '',
-          ecosystem_override: '',
-          width_cm_override: '',
-          height_cm_override: '',
-          photo_file_id: '',
-          photo_data: '',
-          photo_credit: '',
-          photo_zoom: 1,
-          photo_pan_x: 0,
-          photo_pan_y: 0,
-          custom_bg_file_id: '',
-          custom_bg_data: ''
-        };
-        state.signs.push(newSign);
-        state.activeSignId = newSign.sign_id;
-        saveLocalState();
-        renderAll();
-        showToast('สร้างป้ายใหม่ในตู้ ' + state.activeTankId + ' แล้ว', 'success');
-      });
-
-      // Live Editor Inputs
-      const fieldMap = {
-        fThaiName: 'thai_name',
-        fEngName: 'eng_name',
-        fSciName: 'sci_name',
-        fHabitat: 'habitat',
-        fDiet: 'diet',
-        fSize: 'size',
-        fIucn: 'iucn',
-        fDescStd: 'desc_standard',
-        fDescCmp: 'desc_compact',
-        fNotes: 'notes',
-        fPhotoCredit: 'photo_credit'
-      };
-      Object.entries(fieldMap).forEach(([elId, key]) => {
-        document.getElementById(elId).addEventListener('input', e => {
-          const sign = getActiveSign();
-          if (!sign) return;
-          sign[key] = e.target.value;
-          markSignDirty(sign);
-          saveLocalState();
-          renderPreview();
-          if (key === 'thai_name' || key === 'sci_name') renderSpeciesList();
-        });
+        renderPreview();
       });
 
       // Save & Delete Sign (Optimistic UI + Size-Guarded Offline Outbox + Rollback)
@@ -6036,86 +6305,65 @@
         }
       });
 
-      document.getElementById('btnDeleteSpecies').addEventListener('click', () => {
-        const sign = getActiveSign();
-        if (!sign) return;
-        const nameEl = document.getElementById('deleteConfirmSpeciesName');
-        const label = sign.thai_name || sign.eng_name || sign.sci_name || sign.sign_id;
-        if (nameEl) nameEl.textContent = label;
-        openModal('deleteConfirmModal');
-      });
-
-      document.getElementById('btnConfirmDeleteSpecies').addEventListener('click', async () => {
-        closeModal('deleteConfirmModal');
-        const sign = getActiveSign();
-        if (!sign) return;
-        const idToDelete = sign.sign_id;
-        const prevIndex = state.signs.findIndex(s => s.sign_id === idToDelete);
-        const snapshot = { ...sign };
-        const prevActiveSignId = state.activeSignId;
-
-        // Optimistic delete
-        state.signs = state.signs.filter(s => s.sign_id !== idToDelete);
-        ensureActiveSignInTank();
-        saveLocalState();
-        renderAll();
-
-        if (!state.gasUrl) {
-          showToast('ลบป้ายสัตว์น้ำแล้ว');
-          return;
-        }
-        try {
-          await callGas('deleteSign', { signId: idToDelete });
-          showToast('ลบป้ายสัตว์น้ำแล้ว');
-        } catch (err) {
-          if (err && err.isNetworkError) {
-            const qRes = enqueueOutbox({
-              action: 'deleteSign',
-              key: `deleteSign:${idToDelete}`,
-              payload: { signId: idToDelete },
-              label: snapshot.thai_name || idToDelete
-            });
-            if (qRes.ok) {
-              showToast('ลบป้ายในเครื่องแล้ว (รอซิงค์ขึ้น Cloud เมื่อออนไลน์)');
-            } else {
-              // Rollback if outbox couldn't persist
-              state.signs.splice(Math.max(0, prevIndex), 0, snapshot);
-              state.activeSignId = prevActiveSignId;
-              saveLocalState();
-              renderAll();
-              showToast('ไม่สามารถลบป้ายได้ กรุณาลองใหม่อีกครั้ง', 'error');
-            }
-          } else {
-            // Rollback on server/SSO error
-            state.signs.splice(Math.max(0, prevIndex), 0, snapshot);
-            state.activeSignId = prevActiveSignId;
-            saveLocalState();
-            renderAll();
-            showToast('ลบป้ายไม่สำเร็จ: ' + err.message, 'error');
-          }
-        }
-      });
-
-      // Fish Photo Upload & Clear
+      // Fish Photo Upload, Reset to AquaCodex, & Clear
       document.getElementById('fishPhotoFile').addEventListener('change', async e => {
         const file = e.target.files && e.target.files[0];
         const sign = getActiveSign();
         if (!file || !sign) return;
         try {
-          sign.photo_data = await compressImageFile(file, 1200, 0.85);
+          sign.photo_data = await compressImageFile(file, 1600, 0.88);
+          sign.photo_source = 'custom';
+          sign._photoCleared = false;
           sign._photoDirty = true;
           sign.photo_zoom = 1;
           sign.photo_pan_x = 0;
           sign.photo_pan_y = 0;
+          sign.photo_rotate = 0;
+          sign.photo_flip_x = false;
+          markSignDirty(sign);
           saveLocalState();
           renderSpeciesList();
           renderEditor();
           renderPreview();
-          showToast('อัปโหลดและย่อขนาดรูปปลาเรียบร้อย', 'success');
+          showToast('อัปโหลดรูปปลาเรียบร้อย กด "บันทึกรูปและค่าป้ายนี้" เพื่อเก็บขึ้น Cloud', 'success');
         } catch (err) {
           showToast(err.message, 'error');
         } finally {
           e.target.value = '';
+        }
+      });
+
+      document.getElementById('btnResetToCodexPhoto').addEventListener('click', async () => {
+        const sign = getActiveSign();
+        if (!sign || !sign.codex_photo_url) {
+          showToast('ชนิดนี้ยังไม่มีรูปใน AquaCodex', 'error');
+          return;
+        }
+        sign.photo_file_id = '';
+        sign.photo_data = '';
+        sign._photoDirty = false;
+        sign._photoCleared = false;
+        sign.photo_source = 'codex';
+        sign.photo_credit = sign.codex_photo_credit || '';
+        sign.photo_zoom = 1;
+        sign.photo_pan_x = 0;
+        sign.photo_pan_y = 0;
+        sign.photo_rotate = 0;
+        sign.photo_flip_x = false;
+        markSignDirty(sign);
+        saveLocalState();
+        renderSpeciesList();
+        renderEditor();
+        renderPreview();
+        showToast('กำลังโหลดรูปต้นฉบับจาก AquaCodex...');
+        const loaded = await ensureSignImageLoaded(sign);
+        if (loaded) {
+          renderSpeciesList();
+          renderEditor();
+          renderPreview();
+          showToast('เปลี่ยนกลับไปใช้รูปจาก AquaCodex แล้ว', 'success');
+        } else {
+          showToast('ไม่สามารถโหลดรูปจาก AquaCodex ได้ชั่วคราว', 'error');
         }
       });
 
@@ -6124,7 +6372,11 @@
         if (!sign) return;
         sign.photo_data = '';
         sign.photo_file_id = '';
+        sign._photoDirty = false;
+        sign._photoCleared = true;
+        sign.photo_source = 'empty';
         sign.photo_credit = '';
+        markSignDirty(sign);
         saveLocalState();
         renderSpeciesList();
         renderEditor();
@@ -6173,13 +6425,16 @@
           return;
         }
         try {
-          sign.photo_data = await compressImageFile(file, 1200, 0.85);
+          sign.photo_data = await compressImageFile(file, 1600, 0.88);
+          sign.photo_source = 'custom';
+          sign._photoCleared = false;
           sign._photoDirty = true;
           sign.photo_zoom = 1;
           sign.photo_pan_x = 0;
           sign.photo_pan_y = 0;
           sign.photo_rotate = 0;
           sign.photo_flip_x = false;
+          markSignDirty(sign);
           saveLocalState();
           renderSpeciesList();
           renderEditor();
@@ -6489,182 +6744,6 @@
       document.getElementById('btnBrowseDriveLib').addEventListener('click', openDriveLibraryBrowser);
       const debouncedDriveLibSearch = debounce(val => renderDriveLibList(val), 250);
       document.getElementById('driveLibSearch').addEventListener('input', e => debouncedDriveLibSearch(e.target.value));
-
-      // AI Draft
-      document.getElementById('aiPhotoInput').addEventListener('change', async e => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        try {
-          state.aiPhotoBase64 = await compressImageFile(file, 900, 0.8);
-          document.getElementById('aiPhotoNameHint').textContent = 'แนบรูปแล้ว: ' + file.name;
-        } catch (err) {
-          showToast(err.message, 'error');
-        }
-      });
-
-      document.getElementById('btnRunAiDraft').addEventListener('click', async (e) => {
-        const sign = getActiveSign();
-        const statusBox = document.getElementById('aiStatusBox');
-        const setAiStatus = (msg, bg, fg) => {
-          statusBox.style.display = 'block';
-          statusBox.style.background = bg;
-          statusBox.style.color = fg;
-          statusBox.textContent = msg;
-        };
-
-        if (!sign) {
-          setAiStatus('กรุณาเลือกหรือกด "+ เพิ่มชนิดสัตว์น้ำ" ก่อน', '#FFF1F2', '#9F1239');
-          return;
-        }
-        if (!state.gasUrl || !state.isCloudConnected) {
-          setAiStatus('ยังไม่ได้เชื่อมต่อ Cloud URL กรุณาตั้งค่าในปุ่ม "ตั้งค่า Cloud"', '#FFF1F2', '#9F1239');
-          showToast('กรุณาเชื่อมต่อ Apps Script URL ใน "ตั้งค่า Cloud" ก่อนใช้ Gemini AI', 'error');
-          return;
-        }
-        const inputEl = document.getElementById('aiQueryInput');
-        const query = inputEl.value.trim() || sign.thai_name || sign.sci_name || sign.eng_name || '';
-        if (!query && !state.aiPhotoBase64) {
-          setAiStatus('กรุณาพิมพ์ชื่อสัตว์น้ำหรือแนบรูปถ่าย', '#FFF1F2', '#9F1239');
-          showToast('กรุณาพิมพ์ชื่อสัตว์น้ำหรือแนบรูปถ่าย', 'error');
-          return;
-        }
-        inputEl.value = query;
-        const btn = e.currentTarget || document.getElementById('btnRunAiDraft');
-        await window.WaghorMicroUX.withLoading(btn, async () => {
-          let aiElapsedSec = 0;
-          const getAiPhaseLabel = (sec) => {
-            if (sec <= 3) return 'กำลังส่งข้อมูลให้ Gemini AI...';
-            if (sec <= 9) return 'กำลังตรวจสอบชื่อวิทยาศาสตร์ ถิ่นอาศัย และอาหาร...';
-            if (sec <= 16) return 'กำลังร่างคำบรรยายป้ายแบบมาตรฐานและแบบกระชับ...';
-            return 'กำลังสรุปและตรวจสอบความเรียบร้อย...';
-          };
-          const renderAiWaiting = () => {
-            statusBox.style.display = 'block';
-            statusBox.style.background = '#EFF6FF';
-            statusBox.style.color = '#1E40AF';
-            statusBox.innerHTML = `${getAiPhaseLabel(aiElapsedSec)} (<span class="tabular-nums">${aiElapsedSec}</span> วินาที)`;
-          };
-          renderAiWaiting();
-          const aiElapsedTimer = setInterval(() => {
-            aiElapsedSec += 1;
-            renderAiWaiting();
-          }, 1000);
-          showToast('กำลังให้ Gemini AI ตรวจสอบข้อมูลวิชาการ...');
-          try {
-            const res = await callGas('aiDraftSpecies', { query, imageBase64: state.aiPhotoBase64 }, 75000);
-            const d = res.draft || {};
-            Object.assign(sign, {
-              thai_name: d.thai_name || sign.thai_name,
-              eng_name: d.eng_name || sign.eng_name,
-              sci_name: d.sci_name || sign.sci_name,
-              habitat: d.habitat || sign.habitat,
-              diet: d.diet || sign.diet,
-              size: d.size || sign.size,
-              iucn: d.iucn || sign.iucn,
-              desc_standard: d.desc_standard || sign.desc_standard,
-              desc_compact: d.desc_compact || sign.desc_compact,
-              notes: d.notes || ''
-            });
-            if (d.suggested_ecosystem && ECOSYSTEMS[d.suggested_ecosystem]) {
-              sign.ecosystem_override = d.suggested_ecosystem;
-            }
-            state.aiPhotoBase64 = '';
-            saveLocalState();
-            renderAll();
-            setAiStatus('ร่างข้อมูล "' + (sign.thai_name || query) + '" ลงในป้ายเรียบร้อยแล้ว', '#ECFDF5', '#065F46');
-            showToast('AI ร่างข้อมูลป้ายเสร็จเรียบร้อย', 'success');
-          } catch (err) {
-            const msg = err && err.message ? err.message : 'เกิดข้อผิดพลาด';
-            if (/timeout|นานเกินกำหนด/i.test(msg)) {
-              statusBox.style.display = 'block';
-              statusBox.style.background = '#FFF1F2';
-              statusBox.style.color = '#9F1239';
-              statusBox.innerHTML = '❌ ' + escapeHtml(msg) + ' <button type="button" class="btn btn-outline btn-sm" id="btnRetryAiDraft" style="margin-left:8px;">ลองใหม่อีกครั้ง</button>';
-              const retryBtn = document.getElementById('btnRetryAiDraft');
-              if (retryBtn) retryBtn.addEventListener('click', () => btn.click());
-            } else {
-              setAiStatus('❌ ' + msg, '#FFF1F2', '#9F1239');
-            }
-            showToast('AI ไม่สามารถร่างข้อมูลได้: ' + msg, 'error');
-          } finally {
-            clearInterval(aiElapsedTimer);
-          }
-        }, { loadingText: 'กำลังให้ AI ร่างข้อมูล...' });
-      });
-
-      // Unified Smart Paste (Single Box in Tab 1 + Deduped Toast)
-      const SAMPLE_TAG_TEXT = `ปลาหมอทะเล | Giant Grouper
-ชื่อวิทยาศาสตร์ : Epinephelus lanceolatus
-
-ถิ่นอาศัย
-น้ำเค็ม (แนวปะการัง ซากเรือจม และชายฝั่งทะเลลึกถึง 100 เมตร)
-
-อาหาร
-กินสัตว์ (Carnivore) เช่น ปลา กุ้งมังกร ปู และหมึก
-
-ขนาด
-โตเต็มที่: ประมาณ 200–270 เซนติเมตร
-
-สถานะการอนุรักษ์
-ข้อมูลไม่เพียงพอ (Data Deficient)
-
-ข้อมูลทั่วไป
-ปลากระดูกแข็งขนาดใหญ่ที่สุดที่พบอาศัยในแนวปะการัง ลำตัวอ้วนป้อมและมีปากกว้างมากสำหรับฮุบเหยื่อทั้งตัว วัยเด็กมีลวดลายสีเหลืองสลับดำสดใส แต่เมื่อโตเต็มวัยสีลำตัวจะค่อยๆ เปลี่ยนเป็นสีน้ำตาลเทาเข้มพร้อมจุดประทั่วตัว`;
-
-      let lastAppliedSmartPaste = { text: '', ts: 0 };
-
-      function applySmartPasteText(rawText, fromAutoPaste = false) {
-        const sign = getActiveSign();
-        if (!sign) {
-          showToast('กรุณาเลือกหรือสร้างป้ายสัตว์น้ำก่อน', 'error');
-          return;
-        }
-        const trimmed = String(rawText || '').trim();
-        const now = Date.now();
-        if (trimmed && trimmed === lastAppliedSmartPaste.text && (now - lastAppliedSmartPaste.ts) < 2500) {
-          if (!fromAutoPaste) showToast('แยกข้อมูลชุดนี้ลงฟอร์มเรียบร้อยแล้ว');
-          return;
-        }
-        const parsed = parseWaghorFishTagText(trimmed);
-        if (!parsed || (!parsed.thai_name && !parsed.desc_standard && !parsed.habitat)) {
-          if (!fromAutoPaste) showToast('ไม่พบข้อความสำหรับแยกข้อมูล กรุณาวางข้อความก่อน', 'error');
-          return;
-        }
-        lastAppliedSmartPaste = { text: trimmed, ts: now };
-        Object.assign(sign, parsed);
-        markSignDirty(sign);
-        saveLocalState();
-        renderAll();
-        showToast('แยกข้อมูลลงช่องด้านบนครบทุกช่องแล้ว (สร้างโหมดกระชับให้อัตโนมัติ)', 'success');
-      }
-
-      document.getElementById('btnRunQuickSmartPaste').addEventListener('click', () => {
-        applySmartPasteText(document.getElementById('quickSmartPasteInput').value, false);
-      });
-
-      document.getElementById('quickSmartPasteInput').addEventListener('paste', () => {
-        setTimeout(() => {
-          const raw = document.getElementById('quickSmartPasteInput').value;
-          if (raw.trim().length > 15) applySmartPasteText(raw, true);
-        }, 40);
-      });
-
-      document.getElementById('btnQuickPasteSample').addEventListener('click', () => {
-        document.getElementById('quickSmartPasteInput').value = SAMPLE_TAG_TEXT;
-        applySmartPasteText(SAMPLE_TAG_TEXT, false);
-      });
-
-      document.getElementById('btnQuickPasteClear').addEventListener('click', () => {
-        document.getElementById('quickSmartPasteInput').value = '';
-        lastAppliedSmartPaste = { text: '', ts: 0 };
-      });
-
-      document.getElementById('btnJumpToSmartPaste').addEventListener('click', () => {
-        document.querySelector('[data-tab="info"]').click();
-        const box = document.getElementById('quickSmartPasteInput');
-        box.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        box.focus();
-      });
 
       // Preview Mode Toggle
       document.getElementById('modeStdBtn').addEventListener('click', () => {

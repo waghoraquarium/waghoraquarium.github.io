@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'waghor-aquatag-';
-const CACHE_NAME = 'waghor-aquatag-v1.2.2';
+const CACHE_NAME = 'waghor-aquatag-v2.0.0-aquacodex';
 
 const ASSETS_TO_CACHE = [
   './manifest.json',
@@ -8,7 +8,7 @@ const ASSETS_TO_CACHE = [
   '../shared/splash/waghor_splash.css?v=20261223',
   '../shared/splash/waghor_splash.js?v=20261221',
   '/WaghorHub/icons/splash-dolphin-emblem.webp',
-  'https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap'
+  'https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap'
 ];
 
 const ECOSYSTEM_BG_FILES = [
