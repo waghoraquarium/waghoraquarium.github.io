@@ -4637,6 +4637,41 @@ html[data-theme="dark"] .waka-beta-notice {
   color: #FDE68A;
   border-color: rgba(245, 158, 11, 0.28);
 }
+.waka-mic-meter-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+.waka-mic-meter-row[hidden] {
+  display: none !important;
+}
+.waka-mic-meter-track {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(14, 165, 233, 0.16);
+  overflow: hidden;
+}
+.waka-mic-meter-fill {
+  height: 100%;
+  width: 6%;
+  border-radius: 999px;
+  background: #0284C7;
+  transition: width 80ms linear, background-color 140ms ease;
+}
+.waka-mic-meter-fill.is-active {
+  background: #10B981;
+}
+html[data-theme="dark"] .waka-mic-meter-track {
+  background: rgba(56, 189, 248, 0.18);
+}
+html[data-theme="dark"] .waka-mic-meter-fill {
+  background: #38BDF8;
+}
+html[data-theme="dark"] .waka-mic-meter-fill.is-active {
+  background: #34D399;
+}
 .wg-v-sub {
   margin: 2px 0 0;
   font-size: 12px;
@@ -6392,8 +6427,8 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
           <div>
             <label for="wakaSttModeSelect" class="block text-[11px] font-semibold mb-1">ระบบรับเสียงไมโครโฟน</label>
             <select id="wakaSttModeSelect" class="ai-wl-input w-full min-h-[40px] px-2.5 rounded-xl text-base">
-              <option value="auto">อัตโนมัติ (แนะนำ — สลับ AI เมื่อไมค์ขัดข้อง)</option>
-              <option value="ai_recorder">อัดเสียงส่ง AI ถอดความ (แม่นยำสูงบน iPhone)</option>
+              <option value="auto">อัตโนมัติ (iPhone ใช้อัดเสียง AI อัตโนมัติ)</option>
+              <option value="ai_recorder">อัดเสียงส่ง AI ถอดความ (WAV + ตัดเสียงอัตโนมัติ)</option>
               <option value="webspeech">ไมค์เบราว์เซอร์ (Web Speech API)</option>
             </select>
           </div>
@@ -6490,6 +6525,11 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
 
           <!-- Live Interim Voice Transcript -->
           <div id="aiInterimTranscript" class="mt-1.5 text-xs italic text-sky-700 ai-wl-muted" aria-live="polite" hidden></div>
+          <div id="wakaMicMeterRow" class="waka-mic-meter-row" hidden>
+            <div class="waka-mic-meter-track" aria-hidden="true">
+              <div id="wakaMicMeterFill" class="waka-mic-meter-fill"></div>
+            </div>
+          </div>
 
           <!-- Fallback Guidance when Web Speech API is unsupported or blocked -->
           <div id="aiSpeechFallbackBox" class="mt-2 p-2.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs leading-relaxed" role="note" hidden></div>
@@ -10258,6 +10298,7 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
       silenceTimer: null,
       restartTimer: null,
       mediaRecorder: null,
+      pcmSession: null,
       mediaStream: null,
       mediaChunks: [],
       mediaTimer: null,
@@ -10660,6 +10701,8 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
       const urgentBtn = $("#aiUrgentMicBtn");
       const urgentLbl = $("#aiUrgentMicBtnLabel");
       const interimEl = $("#aiInterimTranscript");
+      const meterRow = $("#wakaMicMeterRow");
+      const meterFill = $("#wakaMicMeterFill");
       if (micBtn) {
         micBtn.classList.remove("is-listening");
         micBtn.setAttribute("aria-pressed", "false");
@@ -10670,6 +10713,11 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
         urgentBtn.setAttribute("aria-pressed", "false");
       }
       if (urgentLbl) urgentLbl.textContent = "แจ้งซ่อมด่วน";
+      if (meterRow) meterRow.hidden = true;
+      if (meterFill) {
+        meterFill.style.width = "6%";
+        meterFill.classList.remove("is-active");
+      }
       if (interimEl && !aiWorklogState.isTranscribingAudio) {
         interimEl.textContent = "";
         interimEl.hidden = true;
@@ -10700,6 +10748,12 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
           oldRec.onend = null;
           oldRec.stop();
         } catch (_) {}
+      }
+
+      if (aiWorklogState.pcmSession) {
+        const pcmSess = aiWorklogState.pcmSession;
+        pcmSess.finish(cancelMediaTranscribe, cancelMediaTranscribe ? "canceled" : "manual");
+        return;
       }
 
       if (aiWorklogState.mediaRecorder && aiWorklogState.mediaRecorder.state !== "inactive") {
@@ -10735,15 +10789,76 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
       box.hidden = false;
     }
 
-    function canUseAiMediaRecorder() {
+    function isIOSDevice() {
+      const ua = (typeof navigator !== "undefined" && navigator.userAgent) ? navigator.userAgent : "";
+      const plat = (typeof navigator !== "undefined" && navigator.platform) ? navigator.platform : "";
+      return /iPhone|iPad|iPod/i.test(ua) || (plat === "MacIntel" && Number(navigator.maxTouchPoints || 0) > 1);
+    }
+
+    function canUseAiVoiceRecorder() {
       return Boolean(
         typeof navigator !== "undefined" &&
         navigator.mediaDevices &&
         typeof navigator.mediaDevices.getUserMedia === "function" &&
-        typeof window.MediaRecorder === "function" &&
+        (typeof (window.AudioContext || window.webkitAudioContext) === "function" || typeof window.MediaRecorder === "function") &&
         getAiRouterUrl() &&
         getActiveSsoToken()
       );
+    }
+
+    function canUseAiMediaRecorder() {
+      return canUseAiVoiceRecorder();
+    }
+
+    function encodePcmToWavBlob(chunks, totalSamples, inputSampleRate) {
+      const srcRate = Number(inputSampleRate) || 16000;
+      const merged = new Float32Array(totalSamples);
+      let offset = 0;
+      for (let i = 0; i < chunks.length; i++) {
+        merged.set(chunks[i], offset);
+        offset += chunks[i].length;
+      }
+      const targetRate = srcRate > 16000 ? 16000 : srcRate;
+      let samples = merged;
+      if (srcRate > targetRate) {
+        const ratio = srcRate / targetRate;
+        const outLen = Math.max(1, Math.floor(merged.length / ratio));
+        samples = new Float32Array(outLen);
+        for (let i = 0; i < outLen; i++) {
+          const pos = i * ratio;
+          const idx = Math.floor(pos);
+          const frac = pos - idx;
+          const s0 = merged[idx] || 0;
+          const s1 = merged[Math.min(idx + 1, merged.length - 1)] || s0;
+          samples[i] = s0 + (s1 - s0) * frac;
+        }
+      }
+      const dataBytes = samples.length * 2;
+      const buffer = new ArrayBuffer(44 + dataBytes);
+      const view = new DataView(buffer);
+      const writeAscii = (off, str) => {
+        for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i));
+      };
+      writeAscii(0, "RIFF");
+      view.setUint32(4, 36 + dataBytes, true);
+      writeAscii(8, "WAVE");
+      writeAscii(12, "fmt ");
+      view.setUint32(16, 16, true);           // PCM chunk size
+      view.setUint16(20, 1, true);            // PCM format
+      view.setUint16(22, 1, true);            // Mono
+      view.setUint32(24, targetRate, true);   // Sample rate
+      view.setUint32(28, targetRate * 2, true); // Byte rate
+      view.setUint16(32, 2, true);            // Block align
+      view.setUint16(34, 16, true);           // Bits per sample
+      writeAscii(36, "data");
+      view.setUint32(40, dataBytes, true);
+      let byteOff = 44;
+      for (let i = 0; i < samples.length; i++) {
+        const clamped = Math.max(-1, Math.min(1, samples[i]));
+        view.setInt16(byteOff, clamped < 0 ? Math.round(clamped * 0x8000) : Math.round(clamped * 0x7FFF), true);
+        byteOff += 2;
+      }
+      return new Blob([buffer], { type: "audio/wav" });
     }
 
     function pickBestRecorderMime() {
@@ -10785,6 +10900,326 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
       return `${mm}:${ss}`;
     }
 
+    async function transcribeAudioBlobAndFill(blob, mimeType) {
+      const micBtn = $("#aiMicBtn");
+      const micLbl = $("#aiMicBtnLabel");
+      const urgentBtn = $("#aiUrgentMicBtn");
+      const interimEl = $("#aiInterimTranscript");
+
+      if (!blob || blob.size < 400) {
+        resetAiMicButtonsUI();
+        setWakaStatus(aiWorklogState.voiceMode === "urgent" ? "urgent" : "idle");
+        showAiSpeechFallback("เสียงสั้นเกินไป — กรุณาแตะปุ่มแล้วพูดใหม่อีกครั้ง");
+        return;
+      }
+      if (blob.size > 2600000) {
+        resetAiMicButtonsUI();
+        setWakaStatus(aiWorklogState.voiceMode === "urgent" ? "urgent" : "idle");
+        showAiSpeechFallback("ไฟล์เสียงยาวเกินกำหนด — กรุณาอัดไม่เกิน 35 วินาทีต่อครั้งครับ");
+        return;
+      }
+
+      const routerUrl = getAiRouterUrl();
+      const sessionToken = getActiveSsoToken();
+      if (!routerUrl || !sessionToken) {
+        resetAiMicButtonsUI();
+        setWakaStatus(aiWorklogState.voiceMode === "urgent" ? "urgent" : "idle");
+        showAiSpeechFallback("ไม่พบลิงก์ AI Router หรือ Session — กรุณาเข้าสู่ระบบใหม่ครับ");
+        return;
+      }
+
+      aiWorklogState.isTranscribingAudio = true;
+      setWakaStatus("thinking");
+      const meterRow = $("#wakaMicMeterRow");
+      if (meterRow) meterRow.hidden = true;
+      if (interimEl) {
+        interimEl.textContent = "⏳ กำลังส่งเสียงให้ AI ถอดความภาษาไทย...";
+        interimEl.hidden = false;
+      }
+      if (micBtn) { micBtn.classList.remove("is-listening"); micBtn.setAttribute("aria-pressed", "false"); micBtn.disabled = true; }
+      if (micLbl) micLbl.textContent = "กำลังถอดเสียง...";
+      if (urgentBtn) { urgentBtn.classList.remove("is-listening"); urgentBtn.setAttribute("aria-pressed", "false"); urgentBtn.disabled = true; }
+
+      try {
+        const b64 = await blobToBase64(blob);
+        const resp = await fetchWithTimeout(routerUrl, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "transcribeAudio",
+            sessionToken,
+            audioBase64: b64,
+            audioMimeType: mimeType || "audio/wav"
+          })
+        }, 30000);
+        const data = await resp.json();
+        if (!data || !data.ok) {
+          throw new Error((data && data.error) || "ถอดเสียงไม่สำเร็จ");
+        }
+        const heard = String(data.text || "").trim();
+        if (heard) {
+          appendTranscriptToTextarea(heard);
+          const fb = $("#aiSpeechFallbackBox");
+          if (fb) fb.hidden = true;
+          if (interimEl) {
+            interimEl.textContent = "✓ ถอดเสียงเรียบร้อย — ตรวจสอบแล้วกดส่งให้น้องวากะได้เลย";
+            interimEl.hidden = false;
+          }
+        } else {
+          showAiSpeechFallback("AI ไม่ได้ยินเสียงพูดในคลิป — ลองพูดใกล้ไมค์ขึ้นอีกนิดแล้วลองใหม่ครับ");
+          if (interimEl) { interimEl.textContent = ""; interimEl.hidden = true; }
+        }
+      } catch (err) {
+        showAiSpeechFallback("ถอดเสียงด้วย AI ไม่สำเร็จ: " + (err && err.message ? err.message : String(err)) + " — ลองพูดใหม่หรือพิมพ์แทนได้เลย");
+        if (interimEl) { interimEl.textContent = ""; interimEl.hidden = true; }
+      } finally {
+        aiWorklogState.isTranscribingAudio = false;
+        if (micBtn) micBtn.disabled = false;
+        if (urgentBtn) urgentBtn.disabled = false;
+        const keepMsg = Boolean(interimEl && interimEl.textContent && interimEl.textContent.startsWith("✓"));
+        resetAiMicButtonsUI();
+        if (keepMsg && interimEl) interimEl.hidden = false;
+        setWakaStatus(aiWorklogState.voiceMode === "urgent" ? "urgent" : "idle");
+      }
+    }
+
+    async function startAiPcmWavRecorder(opts) {
+      const micBtn = $("#aiMicBtn");
+      const micLbl = $("#aiMicBtnLabel");
+      const urgentBtn = $("#aiUrgentMicBtn");
+      const urgentLbl = $("#aiUrgentMicBtnLabel");
+      const interimEl = $("#aiInterimTranscript");
+      const meterRow = $("#wakaMicMeterRow");
+      const meterFill = $("#wakaMicMeterFill");
+      const fallbackMsg = opts && opts.switchedReason ? String(opts.switchedReason) : "";
+
+      if (window.WakaVoiceEngine) window.WakaVoiceEngine.stopAll();
+      if (!canUseAiVoiceRecorder()) {
+        showAiSpeechFallback("เบราว์เซอร์นี้ไม่รองรับการอัดเสียงส่ง AI (หรือยังไม่ได้ตั้งค่าลิงก์ AI Router) — กรุณาใช้ปุ่มไมโครโฟนบนแป้นพิมพ์มือถือแทน");
+        return;
+      }
+
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) {
+        startAiMediaRecorder(opts);
+        return;
+      }
+
+      // CRITICAL iOS Safari/PWA gesture rule: create & resume AudioContext SYNCHRONOUSLY before any await
+      try { if (navigator.audioSession) navigator.audioSession.type = "play-and-record"; } catch (_) {}
+      let recCtx = null;
+      try {
+        recCtx = new AC();
+        if (recCtx.state === "suspended" && typeof recCtx.resume === "function") {
+          recCtx.resume().catch(() => {});
+        }
+      } catch (_) {
+        startAiMediaRecorder(opts);
+        return;
+      }
+
+      const sid = ++aiWorklogState.voiceSessionId;
+      let stream = null;
+      try {
+        try {
+          stream = await navigator.mediaDevices.getUserMedia({
+            audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+          });
+        } catch (firstErr) {
+          const n = (firstErr && firstErr.name) || "";
+          if (n === "OverconstrainedError" || n === "TypeError") {
+            stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          } else {
+            throw firstErr;
+          }
+        }
+
+        if (sid !== aiWorklogState.voiceSessionId) {
+          try { stream.getTracks().forEach(t => { try { t.stop(); } catch (_) {} }); } catch (_) {}
+          try { recCtx.close(); } catch (_) {}
+          try { if (navigator.audioSession) navigator.audioSession.type = "auto"; } catch (_) {}
+          return;
+        }
+
+        if (recCtx.state === "suspended" && typeof recCtx.resume === "function") {
+          await recCtx.resume().catch(() => {});
+        }
+
+        let source = null;
+        let processor = null;
+        let zeroGain = null;
+        try {
+          source = recCtx.createMediaStreamSource(stream);
+          processor = recCtx.createScriptProcessor(4096, 1, 1);
+          zeroGain = recCtx.createGain();
+          zeroGain.gain.value = 0;
+          source.connect(processor);
+          processor.connect(zeroGain);
+          zeroGain.connect(recCtx.destination);
+        } catch (_) {
+          try { stream.getTracks().forEach(t => { try { t.stop(); } catch (_) {} }); } catch (__) {}
+          try { recCtx.close(); } catch (__) {}
+          try { if (navigator.audioSession) navigator.audioSession.type = "auto"; } catch (__) {}
+          startAiMediaRecorder(opts);
+          return;
+        }
+
+        const inputRate = Number(recCtx.sampleRate) || 48000;
+        const sess = {
+          active: true,
+          chunks: [],
+          totalSamples: 0,
+          startedAt: Date.now(),
+          noiseSum: 0,
+          noiseCount: 0,
+          noiseFloor: 0.008,
+          speechFrames: 0,
+          lastSpeechAt: 0,
+          maxRms: 0,
+          finish: async (canceled, reason) => {
+            if (!sess.active) return;
+            sess.active = false;
+            clearAiMediaTimer();
+            if (aiWorklogState.pcmSession === sess) aiWorklogState.pcmSession = null;
+            aiWorklogState.isRecordingAudio = false;
+            aiWorklogState.isListening = false;
+            try { if (processor) processor.onaudioprocess = null; } catch (_) {}
+            try { if (source) source.disconnect(); } catch (_) {}
+            try { if (processor) processor.disconnect(); } catch (_) {}
+            try { if (zeroGain) zeroGain.disconnect(); } catch (_) {}
+            try { stream.getTracks().forEach(t => { try { t.stop(); } catch (_) {} }); } catch (_) {}
+            try { if (recCtx && recCtx.state !== "closed") recCtx.close(); } catch (_) {}
+            try { if (navigator.audioSession) navigator.audioSession.type = "auto"; } catch (_) {}
+            if (aiWorklogState.mediaStream === stream) aiWorklogState.mediaStream = null;
+            if (meterRow) meterRow.hidden = true;
+            if (meterFill) { meterFill.style.width = "6%"; meterFill.classList.remove("is-active"); }
+
+            if (reason === "no_signal") {
+              resetAiMicButtonsUI();
+              setWakaStatus(aiWorklogState.voiceMode === "urgent" ? "urgent" : "idle");
+              showAiSpeechFallback("ยังไม่ได้รับสัญญาณเสียงจากไมโครโฟน — กรุณาตรวจสิทธิ์ไมค์ของ Safari/WaghorHub ในการตั้งค่า iPhone และตรวจสอบว่าไม่ได้ต่อหูฟังบลูทูธที่ปิดไมค์อยู่ครับ");
+              return;
+            }
+            if (canceled) {
+              resetAiMicButtonsUI();
+              setWakaStatus(aiWorklogState.voiceMode === "urgent" ? "urgent" : "idle");
+              return;
+            }
+            if (sess.totalSamples < inputRate * 0.25) {
+              resetAiMicButtonsUI();
+              setWakaStatus(aiWorklogState.voiceMode === "urgent" ? "urgent" : "idle");
+              showAiSpeechFallback("เสียงสั้นเกินไป — กรุณาแตะปุ่มแล้วพูดใหม่อีกครั้ง");
+              return;
+            }
+            const wavBlob = encodePcmToWavBlob(sess.chunks, sess.totalSamples, inputRate);
+            await transcribeAudioBlobAndFill(wavBlob, "audio/wav");
+          }
+        };
+
+        aiWorklogState.mediaStream = stream;
+        aiWorklogState.pcmSession = sess;
+        aiWorklogState.isListening = true;
+        aiWorklogState.isRecordingAudio = true;
+        setWakaStatus("listening");
+
+        const isUrg = aiWorklogState.voiceMode === "urgent";
+        if (isUrg && urgentBtn) {
+          urgentBtn.classList.add("is-listening");
+          urgentBtn.setAttribute("aria-pressed", "true");
+          if (urgentLbl) urgentLbl.textContent = "หยุดอัด (ด่วน)";
+        } else {
+          if (micBtn) {
+            micBtn.classList.add("is-listening");
+            micBtn.setAttribute("aria-pressed", "true");
+          }
+          if (micLbl) micLbl.textContent = "หยุดพูดและถอดเสียง";
+        }
+        if (meterRow) meterRow.hidden = false;
+        if (meterFill) { meterFill.style.width = "6%"; meterFill.classList.remove("is-active"); }
+
+        if (fallbackMsg) showAiSpeechFallback(fallbackMsg);
+        else {
+          const fb = $("#aiSpeechFallbackBox");
+          if (fb) fb.hidden = true;
+        }
+
+        processor.onaudioprocess = (ev) => {
+          if (!sess.active) return;
+          const input = ev.inputBuffer.getChannelData(0);
+          const copy = new Float32Array(input.length);
+          copy.set(input);
+          sess.chunks.push(copy);
+          sess.totalSamples += copy.length;
+
+          let sumSq = 0;
+          for (let i = 0; i < copy.length; i++) sumSq += copy[i] * copy[i];
+          const rms = Math.sqrt(sumSq / Math.max(1, copy.length));
+          if (rms > sess.maxRms) sess.maxRms = rms;
+
+          const now = Date.now();
+          const elapsed = now - sess.startedAt;
+          if (elapsed <= 300) {
+            sess.noiseSum += rms;
+            sess.noiseCount++;
+            sess.noiseFloor = Math.max(0.004, Math.min(0.032, sess.noiseSum / sess.noiseCount));
+          }
+          const threshold = Math.max(0.013, sess.noiseFloor * 2.2);
+          const isSpeaking = rms > threshold;
+
+          if (meterFill) {
+            const pct = Math.min(100, Math.max(6, Math.round(rms * 650)));
+            meterFill.style.width = pct + "%";
+            meterFill.classList.toggle("is-active", isSpeaking);
+          }
+
+          if (isSpeaking) {
+            sess.speechFrames++;
+            sess.lastSpeechAt = now;
+          }
+          if (sess.speechFrames >= 3 && (now - sess.lastSpeechAt) >= 2200) {
+            sess.finish(false, "vad_silence");
+            return;
+          }
+          if (elapsed >= 10000 && sess.speechFrames === 0 && sess.maxRms < 0.004) {
+            sess.finish(true, "no_signal");
+            return;
+          }
+          if (elapsed >= 35000) {
+            sess.finish(false, "max_duration");
+          }
+        };
+
+        const updateBanner = () => {
+          if (!sess.active) return;
+          const elapsed = Date.now() - sess.startedAt;
+          if (interimEl) {
+            interimEl.textContent = sess.speechFrames > 0
+              ? `🎙️ ได้ยินเสียงแล้ว (${formatRecTimer(elapsed)}) • หยุดพูด 2 วิ หรือแตะปุ่มเพื่อถอดเสียง`
+              : `🎙️ กำลังฟัง... พูดได้เลย (${formatRecTimer(elapsed)}) • หยุดพูด 2 วิ จะถอดเสียงอัตโนมัติ`;
+            interimEl.hidden = false;
+          }
+        };
+        updateBanner();
+        clearAiMediaTimer();
+        aiWorklogState.mediaTimer = setInterval(updateBanner, 500);
+      } catch (err) {
+        try { if (stream) stream.getTracks().forEach(t => { try { t.stop(); } catch (_) {} }); } catch (_) {}
+        try { if (recCtx && recCtx.state !== "closed") recCtx.close(); } catch (_) {}
+        try { if (navigator.audioSession) navigator.audioSession.type = "auto"; } catch (_) {}
+        aiWorklogState.pcmSession = null;
+        aiWorklogState.isRecordingAudio = false;
+        aiWorklogState.isListening = false;
+        resetAiMicButtonsUI();
+        setWakaStatus(aiWorklogState.voiceMode === "urgent" ? "urgent" : "idle");
+        const errName = (err && err.name) || "";
+        if (errName === "NotAllowedError" || errName === "PermissionDeniedError") {
+          showAiSpeechFallback("ไม่ได้รับอนุญาตให้ใช้ไมโครโฟน — กรุณาอนุญาตสิทธิ์ไมค์ในการตั้งค่า Safari/iPhone แล้วลองใหม่ครับ");
+        } else {
+          showAiSpeechFallback("ไม่สามารถเปิดไมโครโฟนได้ — กรุณาตรวจการเชื่อมต่อหูฟังหรือใช้ปุ่มไมโครโฟนบนแป้นพิมพ์มือถือแทน");
+        }
+      }
+    }
+
     async function startAiMediaRecorder(opts) {
       const micBtn = $("#aiMicBtn");
       const micLbl = $("#aiMicBtnLabel");
@@ -10794,8 +11229,8 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
       const fallbackMsg = opts && opts.switchedReason ? String(opts.switchedReason) : "";
 
       if (window.WakaVoiceEngine) window.WakaVoiceEngine.stopAll();
-      if (!canUseAiMediaRecorder()) {
-        showAiSpeechFallback("เบราว์เซอร์นี้ไม่รองรับการอัดเสียงส่ง AI (หรือยังไม่ได้ตั้งค่าลิงก์ AI Router) — กรุณาใช้ปุ่มไมโครโฟนบนแป้นพิมพ์มือถือแทน");
+      if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function" || typeof window.MediaRecorder !== "function") {
+        showAiSpeechFallback("เบราว์เซอร์นี้ไม่รองรับการอัดเสียงส่ง AI — กรุณาใช้ปุ่มไมโครโฟนบนแป้นพิมพ์มือถือแทน");
         return;
       }
 
@@ -10851,7 +11286,7 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
             interimEl.textContent = `🎙️ กำลังอัดเสียงส่ง AI ถอดความ (${formatRecTimer(elapsed)})... พูดจบแล้วแตะปุ่มเดิมเพื่อหยุด`;
             interimEl.hidden = false;
           }
-          if (elapsed >= 45000 && aiWorklogState.isRecordingAudio) {
+          if (elapsed >= 35000 && aiWorklogState.isRecordingAudio) {
             stopAiSpeechRecognition({ commitInterim: false, cancelMediaTranscribe: false });
           }
         };
@@ -10879,81 +11314,8 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
             setWakaStatus(aiWorklogState.voiceMode === "urgent" ? "urgent" : "idle");
             return;
           }
-
           const blob = new Blob(chunks, { type: actualMime });
-          if (blob.size < 400) {
-            resetAiMicButtonsUI();
-            setWakaStatus(aiWorklogState.voiceMode === "urgent" ? "urgent" : "idle");
-            showAiSpeechFallback("เสียงสั้นเกินไป — กรุณาแตะปุ่มแล้วพูดใหม่อีกครั้ง");
-            return;
-          }
-          if (blob.size > 2600000) {
-            resetAiMicButtonsUI();
-            setWakaStatus(aiWorklogState.voiceMode === "urgent" ? "urgent" : "idle");
-            showAiSpeechFallback("ไฟล์เสียงยาวเกินกำหนด — กรุณาอัดไม่เกิน 45 วินาทีต่อครั้งครับ");
-            return;
-          }
-
-          const routerUrl = getAiRouterUrl();
-          const sessionToken = getActiveSsoToken();
-          if (!routerUrl || !sessionToken) {
-            resetAiMicButtonsUI();
-            showAiSpeechFallback("ไม่พบลิงก์ AI Router หรือ Session — กรุณาเข้าสู่ระบบใหม่ครับ");
-            return;
-          }
-
-          aiWorklogState.isTranscribingAudio = true;
-          setWakaStatus("thinking");
-          if (interimEl) {
-            interimEl.textContent = "⏳ กำลังส่งเสียงให้ AI ถอดความภาษาไทย...";
-            interimEl.hidden = false;
-          }
-          if (micBtn) { micBtn.classList.remove("is-listening"); micBtn.setAttribute("aria-pressed", "false"); micBtn.disabled = true; }
-          if (micLbl) micLbl.textContent = "กำลังถอดเสียง...";
-          if (urgentBtn) { urgentBtn.classList.remove("is-listening"); urgentBtn.setAttribute("aria-pressed", "false"); urgentBtn.disabled = true; }
-
-          try {
-            const b64 = await blobToBase64(blob);
-            const resp = await fetchWithTimeout(routerUrl, {
-              method: "POST",
-              headers: { "Content-Type": "text/plain;charset=utf-8" },
-              body: JSON.stringify({
-                action: "transcribeAudio",
-                sessionToken,
-                audioBase64: b64,
-                audioMimeType: actualMime
-              })
-            }, 30000);
-            const data = await resp.json();
-            if (!data || !data.ok) {
-              throw new Error((data && data.error) || "ถอดเสียงไม่สำเร็จ");
-            }
-            const heard = String(data.text || "").trim();
-            if (heard) {
-              appendTranscriptToTextarea(heard);
-              const fb = $("#aiSpeechFallbackBox");
-              if (fb) fb.hidden = true;
-              if (interimEl) {
-                interimEl.textContent = "✓ ถอดเสียงเรียบร้อย — ตรวจสอบแล้วกดส่งให้น้องวากะได้เลย";
-                interimEl.hidden = false;
-              }
-            } else {
-              showAiSpeechFallback("AI ไม่ได้ยินเสียงพูดในคลิป — กรุณาลองพูดใกล้ไมค์ขึ้นอีกนิดครับ");
-              if (interimEl) { interimEl.textContent = ""; interimEl.hidden = true; }
-            }
-          } catch (err) {
-            showAiSpeechFallback("ถอดเสียงด้วย AI ไม่สำเร็จ: " + (err && err.message ? err.message : String(err)) + " — ลองพูดใหม่หรือพิมพ์แทนได้เลย");
-            if (interimEl) { interimEl.textContent = ""; interimEl.hidden = true; }
-          } finally {
-            aiWorklogState.isTranscribingAudio = false;
-            if (micBtn) micBtn.disabled = false;
-            if (urgentBtn) urgentBtn.disabled = false;
-            resetAiMicButtonsUI();
-            if (interimEl && interimEl.textContent && interimEl.textContent.startsWith("✓")) {
-              interimEl.hidden = false;
-            }
-            setWakaStatus(aiWorklogState.voiceMode === "urgent" ? "urgent" : "idle");
-          }
+          await transcribeAudioBlobAndFill(blob, actualMime);
         };
 
         rec.start();
@@ -10984,8 +11346,8 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
       const sttMode = (window.WakaVoiceEngine && window.WakaVoiceEngine.loadPrefs().sttMode) || "auto";
 
       if (!SpeechRec) {
-        if (sttMode !== "webspeech" && canUseAiMediaRecorder()) {
-          startAiMediaRecorder({
+        if (sttMode !== "webspeech" && canUseAiVoiceRecorder()) {
+          startAiPcmWavRecorder({
             autoStarted,
             switchedReason: "เบราว์เซอร์นี้ไม่รองรับ Web Speech — สลับเป็นอัดเสียงส่ง AI ถอดความให้อัตโนมัติครับ"
           });
@@ -11010,7 +11372,8 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
           if (aiWorklogState.isListening) {
             stopAiSpeechRecognition({ commitInterim: true, cancelMediaTranscribe: true });
             if (!receivedSpeech) {
-              showAiSpeechFallback("ยังไม่ได้ยินเสียงภายใน 12 วินาที — แตะปุ่ม “พูดด้วยเสียง” เพื่อลองใหม่ หรือเลือกโหมด “อัดเสียงส่ง AI ถอดความ” ใน ⚙️ ตั้งค่า");
+              aiWorklogState.webSpeechFailedOnce = true;
+              showAiSpeechFallback("ยังไม่ได้ยินเสียงภายใน 12 วินาที — แตะปุ่ม “พูดด้วยเสียง” อีกครั้งเพื่อสลับเป็นโหมดอัดเสียงส่ง AI อัตโนมัติครับ");
             }
           }
         }, 12000);
@@ -11084,7 +11447,7 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
           if (sid !== aiWorklogState.voiceSessionId) return;
           const code = String((ev && ev.error) || "");
           if (code === "no-speech" && isMobile && aiWorklogState.userWantsListen && receivedSpeech) {
-            return; // Let onend restart cleanly for continuous mobile dictation
+            return;
           }
           if (code === "not-allowed") {
             fatalError = true;
@@ -11094,17 +11457,17 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
           }
           if (code === "no-speech") {
             fatalError = true;
+            if (!receivedSpeech) aiWorklogState.webSpeechFailedOnce = true;
             stopAiSpeechRecognition({ commitInterim: true, cancelMediaTranscribe: true });
-            showAiSpeechFallback("ยังไม่ได้ยินเสียง — แตะปุ่ม “พูดด้วยเสียง” เพื่อลองใหม่ หรือเปลี่ยนเป็น “อัดเสียงส่ง AI” ใน ⚙️ ตั้งค่า");
+            showAiSpeechFallback("ยังไม่ได้ยินเสียง — แตะปุ่ม “พูดด้วยเสียง” อีกครั้งเพื่อลองโหมดอัดเสียงส่ง AI อัตโนมัติครับ");
             return;
           }
-          // service-not-allowed, network, audio-capture, language-not-supported, unexpected aborted
-          if (code && code !== "aborted" || (code === "aborted" && aiWorklogState.userWantsListen && !receivedSpeech)) {
-            if (sttMode === "auto" && canUseAiMediaRecorder()) {
+          if ((code && code !== "aborted") || (code === "aborted" && aiWorklogState.userWantsListen && !receivedSpeech)) {
+            if (sttMode === "auto" && canUseAiVoiceRecorder()) {
               switchingToRecorder = true;
               aiWorklogState.webSpeechFailedOnce = true;
               stopAiSpeechRecognition({ commitInterim: true, cancelMediaTranscribe: true });
-              startAiMediaRecorder({
+              startAiPcmWavRecorder({
                 autoStarted: false,
                 switchedReason: `ระบบรับเสียงเบราว์เซอร์ขัดข้อง (${code || "unknown"}) — สลับเป็นอัดเสียงส่ง AI ถอดความอัตโนมัติครับ`
               });
@@ -11136,10 +11499,10 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
         aiWorklogState.recognition = rec;
         rec.start();
       } catch (_) {
-        if (sttMode === "auto" && canUseAiMediaRecorder()) {
+        if (sttMode === "auto" && canUseAiVoiceRecorder()) {
           aiWorklogState.webSpeechFailedOnce = true;
           stopAiSpeechRecognition({ commitInterim: true, cancelMediaTranscribe: true });
-          startAiMediaRecorder({
+          startAiPcmWavRecorder({
             autoStarted: false,
             switchedReason: "ไม่สามารถเริ่ม Web Speech ได้ — สลับเป็นอัดเสียงส่ง AI ถอดความอัตโนมัติครับ"
           });
@@ -11170,14 +11533,15 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
       const sttMode = (window.WakaVoiceEngine && window.WakaVoiceEngine.loadPrefs().sttMode) || "auto";
       const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
 
-      if (sttMode === "ai_recorder" && canUseAiMediaRecorder()) {
-        startAiMediaRecorder(opts);
+      if (sttMode === "ai_recorder" && canUseAiVoiceRecorder()) {
+        startAiPcmWavRecorder(opts);
         return;
       }
-      if (sttMode === "auto" && (!SpeechRec || aiWorklogState.webSpeechFailedOnce) && canUseAiMediaRecorder()) {
-        startAiMediaRecorder({
+      // iOS Safari / Standalone PWA WebKit bug 317741/321436: ALWAYS use direct PCM WAV AI recorder in auto mode
+      if (sttMode === "auto" && (isIOSDevice() || !SpeechRec || aiWorklogState.webSpeechFailedOnce) && canUseAiVoiceRecorder()) {
+        startAiPcmWavRecorder({
           autoStarted: Boolean(opts && opts.autoStarted),
-          switchedReason: !SpeechRec
+          switchedReason: (!SpeechRec && !isIOSDevice())
             ? "เบราว์เซอร์นี้ไม่รองรับ Web Speech — ใช้โหมดอัดเสียงส่ง AI ถอดความแทนครับ"
             : ""
         });
@@ -13019,9 +13383,23 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
     const WakaVoiceEngine = (() => {
       let sfxAudio = null;
       let audioCtx = null;
+      let activeBufferSource = null;
+      const bufferCache = new Map();
       let unlocked = false;
       let playSeq = 0;
       let currentUtterance = null;
+
+      function getAudioCtx() {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!audioCtx || audioCtx.state === "closed") {
+          audioCtx = new AC();
+        }
+        if (audioCtx.state === "suspended" && typeof audioCtx.resume === "function") {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
 
       function loadPrefs() {
         try {
@@ -13070,17 +13448,12 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
       function unlock() {
         if (unlocked) return;
         try {
-          // Unlock Web Audio + speechSynthesis WITHOUT touching sfxAudio.src or calling sfxAudio.pause()
-          const AC = window.AudioContext || window.webkitAudioContext;
-          if (AC) {
-            if (!audioCtx) audioCtx = new AC();
-            if (audioCtx.state === "suspended" && typeof audioCtx.resume === "function") {
-              audioCtx.resume().catch(() => {});
-            }
-            const buf = audioCtx.createBuffer(1, 1, 22050);
-            const src = audioCtx.createBufferSource();
+          const ctx = getAudioCtx();
+          if (ctx) {
+            const buf = ctx.createBuffer(1, 1, 22050);
+            const src = ctx.createBufferSource();
             src.buffer = buf;
-            src.connect(audioCtx.destination);
+            src.connect(ctx.destination);
             src.start(0);
           }
         } catch (_) {}
@@ -13097,6 +13470,14 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
 
       function stopAll() {
         playSeq++;
+        if (activeBufferSource) {
+          try {
+            activeBufferSource.onended = null;
+            activeBufferSource.stop();
+          } catch (_) {}
+          try { activeBufferSource.disconnect(); } catch (_) {}
+          activeBufferSource = null;
+        }
         if (sfxAudio) {
           try {
             sfxAudio.onended = null;
@@ -13153,6 +13534,28 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
         }
       }
 
+      function playViaHtmlAudio(sfxClipId, mySeq, finishChain) {
+        if (mySeq !== playSeq) return;
+        try {
+          if (!sfxAudio) {
+            sfxAudio = new Audio();
+            sfxAudio.preload = "auto";
+            sfxAudio.playsInline = true;
+          }
+          sfxAudio.muted = false;
+          sfxAudio.volume = 1;
+          sfxAudio.onended = () => finishChain(false);
+          sfxAudio.onerror = () => finishChain(true);
+          sfxAudio.src = `./audio/waka/${sfxClipId}.mp3`;
+          const p = sfxAudio.play();
+          if (p && typeof p.catch === "function") {
+            p.catch(() => finishChain(true));
+          }
+        } catch (_) {
+          finishChain(true);
+        }
+      }
+
       function speakHybrid(sfxClipId, dynamicTtsText, onEnd, opts) {
         const forcePlay = Boolean(opts && opts.forcePlay);
         const prefs = loadPrefs();
@@ -13162,16 +13565,20 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
         }
         stopAll();
         const mySeq = playSeq;
-        if (!sfxAudio) {
-          sfxAudio = new Audio();
-          sfxAudio.preload = "auto";
-          sfxAudio.playsInline = true;
-        }
         unlocked = true;
+
+        // Synchronously init & resume Web Audio inside user gesture to prevent iOS HTMLAudioElement AVAudioSession lock
+        let ctx = null;
+        try { ctx = getAudioCtx(); } catch (_) { ctx = null; }
+
         let chainStarted = false;
         const finishChain = (sfxFailed) => {
           if (chainStarted || mySeq !== playSeq) return;
           chainStarted = true;
+          if (activeBufferSource) {
+            try { activeBufferSource.onended = null; } catch (_) {}
+            activeBufferSource = null;
+          }
           if (sfxAudio) {
             sfxAudio.onended = null;
             sfxAudio.onerror = null;
@@ -13186,23 +13593,43 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
             onEnd({ sfxFailed: Boolean(sfxFailed), ttsFailed: false });
           }
         };
+
         if (!sfxClipId) {
           finishChain(false);
           return;
         }
-        try {
-          sfxAudio.muted = false;
-          sfxAudio.volume = 1;
-          sfxAudio.onended = () => finishChain(false);
-          sfxAudio.onerror = () => finishChain(true);
-          sfxAudio.src = `./audio/waka/${sfxClipId}.mp3`;
-          const p = sfxAudio.play();
-          if (p && typeof p.catch === "function") {
-            p.catch(() => finishChain(true));
-          }
-        } catch (_) {
-          finishChain(true);
+
+        if (ctx) {
+          (async () => {
+            try {
+              let decoded = bufferCache.get(sfxClipId);
+              if (!decoded) {
+                const resp = await fetch(`./audio/waka/${sfxClipId}.mp3`);
+                if (!resp.ok) throw new Error("HTTP " + resp.status);
+                const arrBuf = await resp.arrayBuffer();
+                if (mySeq !== playSeq) return;
+                decoded = await ctx.decodeAudioData(arrBuf.slice(0));
+                bufferCache.set(sfxClipId, decoded);
+              }
+              if (mySeq !== playSeq) return;
+              if (ctx.state === "suspended" && typeof ctx.resume === "function") {
+                await ctx.resume().catch(() => {});
+              }
+              if (mySeq !== playSeq) return;
+              const src = ctx.createBufferSource();
+              src.buffer = decoded;
+              src.connect(ctx.destination);
+              src.onended = () => finishChain(false);
+              activeBufferSource = src;
+              src.start(0);
+            } catch (_) {
+              if (mySeq === playSeq) playViaHtmlAudio(sfxClipId, mySeq, finishChain);
+            }
+          })();
+          return;
         }
+
+        playViaHtmlAudio(sfxClipId, mySeq, finishChain);
       }
 
       return { loadPrefs, savePrefs, unlock, speakHybrid, speakDynamic, stopAll, hasThaiTtsVoice };
