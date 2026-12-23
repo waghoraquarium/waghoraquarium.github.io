@@ -1,0 +1,24 @@
+{
+  "name": "Waghor AquaCodex — คู่มือวิทยากรพิพิธภัณฑ์สัตว์น้ำหว้ากอ",
+  "short_name": "AquaCodex",
+  "description": "คลังความรู้สัตว์น้ำและคู่มือวิทยากร พิพิธภัณฑ์สัตว์น้ำหว้ากอ ซิงก์ข้อมูลปลาจัดแสดงปัจจุบันจาก AquaLog",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0B2545",
+  "theme_color": "#0B2545",
+  "lang": "th",
+  "icons": [
+    {
+      "src": "./icons/app-aquacodex-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/app-aquacodex.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

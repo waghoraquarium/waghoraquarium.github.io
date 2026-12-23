@@ -1,0 +1,152 @@
+{
+  "version": "3A-v1",
+  "voice": "th-TH-NiwatNeural",
+  "pitch": "+8Hz",
+  "rate": "+6%",
+  "clips": [
+    {
+      "id": "greet_ready",
+      "file": "./audio/waka/greet_ready.mp3",
+      "text": "สวัสดีครับ น้องวากะพร้อมช่วยงานแล้วครับ",
+      "bytes": 19728
+    },
+    {
+      "id": "listen_ready",
+      "file": "./audio/waka/listen_ready.mp3",
+      "text": "ว่ามาได้เลยครับ",
+      "bytes": 11232
+    },
+    {
+      "id": "listen_urgent",
+      "file": "./audio/waka/listen_urgent.mp3",
+      "text": "โหมดแจ้งซ่อมด่วน บอกจุดและอาการได้เลยครับ",
+      "bytes": 18576
+    },
+    {
+      "id": "walkthrough_on",
+      "file": "./audio/waka/walkthrough_on.mp3",
+      "text": "เปิดโหมดมือเปียกแล้วครับ พูดสั่งทีละตู้ได้เลยนะครับ",
+      "bytes": 22176
+    },
+    {
+      "id": "ack_checking",
+      "file": "./audio/waka/ack_checking.mp3",
+      "text": "สักครู่นะครับ วากะเช็คข้อมูลให้ครับ",
+      "bytes": 16560
+    },
+    {
+      "id": "ack_working",
+      "file": "./audio/waka/ack_working.mp3",
+      "text": "รับทราบครับ กำลังจัดการ์ดงานให้นะครับ",
+      "bytes": 18000
+    },
+    {
+      "id": "draft_single",
+      "file": "./audio/waka/draft_single.mp3",
+      "text": "เตรียมการ์ดร่างให้แล้วครับ ตรวจแล้วกดยืนยันได้เลยนะครับ",
+      "bytes": 21456
+    },
+    {
+      "id": "draft_multi",
+      "file": "./audio/waka/draft_multi.mp3",
+      "text": "วากะแยกการ์ดหลายแอปให้แล้วครับ เช็คก่อนกดยืนยันนะครับ",
+      "bytes": 22320
+    },
+    {
+      "id": "draft_appended",
+      "file": "./audio/waka/draft_appended.mp3",
+      "text": "เพิ่มการ์ดใหม่ต่อท้ายคิวให้แล้วครับ",
+      "bytes": 16272
+    },
+    {
+      "id": "draft_urgent_lock",
+      "file": "./audio/waka/draft_urgent_lock.mp3",
+      "text": "งานแจ้งซ่อมด่วน รบกวนแตะปุ่มสีแดงบนหน้าจอเพื่อยืนยันนะครับ",
+      "bytes": 25200
+    },
+    {
+      "id": "draft_mortality",
+      "file": "./audio/waka/draft_mortality.mp3",
+      "text": "เตรียมใบแจ้งสัตว์น้ำตายเข้าคิวรอตัดล็อตให้แล้วครับ",
+      "bytes": 21888
+    },
+    {
+      "id": "walkthrough_confirm",
+      "file": "./audio/waka/walkthrough_confirm.mp3",
+      "text": "ถ้าถูกต้อง พูดคำว่า ยืนยัน เพื่อบันทึกได้เลยครับ",
+      "bytes": 20880
+    },
+    {
+      "id": "ask_tank",
+      "file": "./audio/waka/ask_tank.mp3",
+      "text": "เป็นตู้ไหน หรือจุดไหนครับ แตะเลือกหรือพูดบอกได้เลยครับ",
+      "bytes": 22896
+    },
+    {
+      "id": "ask_detail",
+      "file": "./audio/waka/ask_detail.mp3",
+      "text": "ขอข้อมูลเพิ่มอีกนิดนะครับ",
+      "bytes": 13824
+    },
+    {
+      "id": "intro_briefing",
+      "file": "./audio/waka/intro_briefing.mp3",
+      "text": "สรุปงานวันนี้ครับ",
+      "bytes": 11952
+    },
+    {
+      "id": "intro_data",
+      "file": "./audio/waka/intro_data.mp3",
+      "text": "เช็คข้อมูลล่าสุดให้แล้วครับ",
+      "bytes": 14112
+    },
+    {
+      "id": "data_clear",
+      "file": "./audio/waka/data_clear.mp3",
+      "text": "เช็คเรียบร้อยครับ ตอนนี้ไม่มีรายการค้างเลยครับ",
+      "bytes": 20448
+    },
+    {
+      "id": "undo_start",
+      "file": "./audio/waka/undo_start.mp3",
+      "text": "กำลังจะบันทึกในห้าวินาทีครับ",
+      "bytes": 15840
+    },
+    {
+      "id": "undo_cancelled",
+      "file": "./audio/waka/undo_cancelled.mp3",
+      "text": "ยกเลิกการส่งแล้วครับ แก้ไขการ์ดต่อได้เลยนะครับ",
+      "bytes": 20592
+    },
+    {
+      "id": "save_ok",
+      "file": "./audio/waka/save_ok.mp3",
+      "text": "บันทึกข้อมูลเรียบร้อยแล้วครับ",
+      "bytes": 13968
+    },
+    {
+      "id": "save_urgent_ok",
+      "file": "./audio/waka/save_urgent_ok.mp3",
+      "text": "ส่งใบแจ้งซ่อมด่วนและแจ้งเตือนทีมช่างเรียบร้อยแล้วครับ",
+      "bytes": 22752
+    },
+    {
+      "id": "save_partial",
+      "file": "./audio/waka/save_partial.mp3",
+      "text": "บันทึกสำเร็จบางรายการครับ รบกวนเช็ครายการที่ค้างบนจอนะครับ",
+      "bytes": 26064
+    },
+    {
+      "id": "offline_saved",
+      "file": "./audio/waka/offline_saved.mp3",
+      "text": "สัญญาณเน็ตขัดข้อง วากะเก็บเข้าคิวออฟไลน์ไว้ซิงก์ให้ครับ",
+      "bytes": 22176
+    },
+    {
+      "id": "perm_blocked",
+      "file": "./audio/waka/perm_blocked.mp3",
+      "text": "ขออภัยครับ บัญชีของคุณไม่มีสิทธิ์ทำรายการในส่วนนี้นะครับ",
+      "bytes": 24480
+    }
+  ]
+}

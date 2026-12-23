@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="th" data-waghor-app="aquacodex">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0B2545">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com;">
+  <title>Waghor AquaCodex — คู่มือวิทยากรพิพิธภัณฑ์สัตว์น้ำหว้ากอ</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" href="./icons/app-aquacodex-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style id="waghor-aquacodex-static">
+    :root {
+      --navy-900: #0B2545;
+      --navy-800: #133B6B;
+      --teal-700: #0E7490;
+      --teal-600: #0891B2;
+      --fresh-700: #15803D;
+      --fresh-bg: #F0FDF4;
+      --marine-bg: #F0F9FF;
+      --surface: #F8FAFC;
+      --card-bg: #FFFFFF;
+      --border: #E2E8F0;
+      --text: #0F172A;
+      --muted: #475569;
+      --amber-600: #D97706;
+      --danger-600: #DC2626;
+      --radius: 12px;
+      --shadow-sm: 0 2px 10px rgba(11, 37, 69, 0.06);
+      --shadow-md: 0 10px 28px rgba(11, 37, 69, 0.14);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--surface);
+      color: var(--text);
+      font-family: 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    /* Top App Header */
+    .app-header {
+      background: linear-gradient(135deg, var(--navy-900) 0%, #0F4C5C 58%, var(--teal-700) 100%);
+      color: #FFFFFF;
+      padding: calc(14px + env(safe-area-inset-top)) 16px 18px;
+      position: sticky; top: 0; z-index: 40;
+      box-shadow: 0 4px 18px rgba(11, 37, 69, 0.18);
+    }
+    .header-inner { max-width: 1040px; margin: 0 auto; }
+    .header-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .brand-group { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand-mark {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .brand-title {
+      font-family: 'Anuphan', 'IBM Plex Sans Thai', sans-serif;
+      font-size: 20px; font-weight: 700; margin: 0; line-height: 1.2;
+    }
+    .brand-sub { font-size: 12.5px; color: #BAE6FD; margin-top: 2px; }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn-ghost {
+      min-height: 44px; padding: 8px 14px; border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      background: rgba(255, 255, 255, 0.12); color: #FFFFFF;
+      font-family: inherit; font-size: 14px; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.22); }
+    .sync-pill {
+      margin-top: 10px; display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12.5px; color: #E0F2FE;
+      background: rgba(11, 37, 69, 0.34); padding: 4px 10px; border-radius: 999px;
+    }
+
+    /* Admin Toolbar */
+    .admin-bar {
+      background: #FEF3C7; border-bottom: 1px solid #FDE68A; color: #78350F;
+      padding: 10px 16px;
+    }
+    .admin-bar-inner {
+      max-width: 1040px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .admin-identity { font-size: 13.5px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+    .admin-badge {
+      background: #B45309; color: #FFFFFF; font-size: 11px; font-weight: 700;
+      padding: 2px 8px; border-radius: 999px; letter-spacing: 0.03em;
+    }
+    .admin-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn-admin {
+      min-height: 44px; padding: 8px 14px; border-radius: 9px; border: 1px solid #D97706;
+      background: #FFFFFF; color: #92400E; font-family: inherit; font-size: 13.5px; font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-admin.primary { background: var(--navy-900); border-color: var(--navy-900); color: #FFFFFF; }
+    .btn-admin.active { background: #D97706; color: #FFFFFF; }
+    .btn-admin:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    /* Main Container */
+    .page-shell { max-width: 1040px; margin: 0 auto; padding: 16px 16px 48px; }
+
+    /* Summary KPI Row */
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px; margin-bottom: 14px;
+    }
+    .kpi-card {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-top: 3px solid var(--teal-700); border-radius: var(--radius);
+      padding: 12px 14px; box-shadow: var(--shadow-sm);
+    }
+    .kpi-card.warn { border-top-color: var(--amber-600); }
+    .kpi-val {
+      font-family: 'Anuphan', sans-serif; font-size: 24px; font-weight: 700;
+      color: var(--navy-900); line-height: 1.15; font-variant-numeric: tabular-nums;
+    }
+    .kpi-label { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+    /* Filter Panel */
+    .filter-panel {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 14px; margin-bottom: 18px;
+      box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 10px;
+    }
+    .filter-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .search-input, .tank-select {
+      min-height: 44px; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid #CBD5E1; background: #FFFFFF; color: var(--text);
+      font-family: inherit; font-size: 16px; /* >=16px prevents iOS zoom */
+    }
+    .search-input { flex: 1 1 240px; }
+    .tank-select { flex: 1 1 220px; max-width: 100%; }
+    .zone-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .zone-pill {
+      min-height: 44px; padding: 8px 14px; border-radius: 999px;
+      border: 1px solid #CBD5E1; background: #F8FAFC; color: var(--muted);
+      font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+    }
+    .zone-pill.active { background: var(--navy-900); border-color: var(--navy-900); color: #FFFFFF; }
+    .filter-meta { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+    /* Zone & Tank Blocks */
+    .zone-section { margin-bottom: 24px; }
+    .zone-heading {
+      font-family: 'Anuphan', sans-serif; font-size: 19px; font-weight: 700;
+      color: var(--navy-900); margin: 0 0 12px; padding-bottom: 6px;
+      border-bottom: 2.5px solid var(--teal-700);
+    }
+    .tank-block {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 14px; margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .tank-header {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      padding: 8px 12px; border-radius: 8px; margin-bottom: 10px;
+      border-inline-start: 4px solid var(--teal-700); background: var(--marine-bg);
+    }
+    .tank-header.water-fresh { border-inline-start-color: var(--fresh-700); background: var(--fresh-bg); }
+    .tank-code {
+      background: var(--navy-900); color: #FFFFFF; font-weight: 700;
+      font-size: 13px; padding: 3px 10px; border-radius: 6px; white-space: nowrap;
+    }
+    .tank-header.water-fresh .tank-code { background: var(--fresh-700); }
+    .tank-title { font-size: 15.5px; font-weight: 700; margin: 0; flex: 1; min-width: 180px; }
+    .tank-count { font-size: 13px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+    .tank-note {
+      font-size: 13.5px; color: var(--muted); background: #F8FAFC;
+      border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; margin-bottom: 10px;
+    }
+
+    /* Species Items */
+    .species-list { display: flex; flex-direction: column; }
+    .species-item {
+      display: flex; gap: 16px; align-items: flex-start;
+      padding: 14px 4px; border-bottom: 1px solid var(--border);
+    }
+    .species-item:last-child { border-bottom: none; padding-bottom: 4px; }
+    .species-item.is-missing { background: #FFFBEB; border-radius: 8px; padding: 12px; margin-bottom: 8px; border: 1px dashed #F59E0B; }
+
+    .photo-col { width: 222px; flex-shrink: 0; }
+    .photo-slot {
+      width: 222px; height: 144px; border-radius: 8px;
+      border: 1px dashed #CBD5E1; background: #F8FAFC;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; padding: 3px;
+    }
+    .photo-slot.has-photo { border-style: solid; border-color: #CBD5E1; }
+    .photo-slot img {
+      width: 100%; height: 100%; object-fit: contain; object-position: center; display: block;
+    }
+    .photo-placeholder { font-size: 12.5px; color: #64748B; text-align: center; padding: 8px; }
+    .photo-credit { font-size: 11.5px; line-height: 1.35; color: #64748B; margin-top: 5px; overflow-wrap: anywhere; }
+    .photo-credit a { color: #475569; text-decoration: none; }
+    .photo-credit a:hover { text-decoration: underline; color: var(--teal-700); }
+
+    .info-col { flex: 1; min-width: 0; }
+    .species-head {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .species-title { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; font-size: 16.5px; }
+    .sp-num { font-weight: 700; color: var(--teal-700); }
+    .sp-en { color: var(--muted); font-size: 14px; }
+    .sp-sci-line { font-size: 14px; color: #334155; margin: 2px 0 6px; }
+    .sp-id-sub { font-size: 12.5px; color: #64748B; margin: 2px 0 6px; }
+    .species-meta { font-size: 13.5px; color: #334155; margin-bottom: 6px; line-height: 1.5; }
+    .species-desc { font-size: 14px; color: var(--text); margin: 0; line-height: 1.6; }
+    .species-desc.is-placeholder-text { color: #92400E; font-style: italic; }
+
+    .badge-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .pill {
+      font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; white-space: nowrap;
+    }
+    .pill-lc { background: #DCFCE7; color: #166534; }
+    .pill-nt { background: #E0F2FE; color: #075985; }
+    .pill-vu { background: #FEF3C7; color: #92400E; }
+    .pill-en { background: #FFEDD5; color: #9A3412; }
+    .pill-cr { background: #FEE2E2; color: #991B1B; }
+    .pill-prot { background: #EDE9FE; color: #5B21B6; }
+    .pill-alien { background: #F1F5F9; color: #334155; }
+    .pill-pending { background: #FEF3C7; color: #92400E; border: 1px solid #F59E0B; }
+    .pill-neutral { background: #F1F5F9; color: #475569; }
+
+    .btn-card-edit {
+      min-height: 36px; padding: 4px 12px; border-radius: 8px;
+      border: 1px solid var(--teal-700); background: #FFFFFF; color: var(--teal-700);
+      font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .btn-card-edit:hover { background: var(--teal-700); color: #FFFFFF; }
+
+    .empty-state {
+      text-align: center; padding: 48px 20px; background: var(--card-bg);
+      border: 1px solid var(--border); border-radius: var(--radius); color: var(--muted);
+    }
+
+    /* Footer */
+    .app-footer {
+      text-align: center; font-size: 12.5px; color: var(--muted);
+      padding: 18px 16px calc(24px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--border); background: #FFFFFF;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.62);
+      z-index: 100; display: flex; align-items: center; justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop[hidden] { display: none; }
+    .modal-card {
+      background: #FFFFFF; width: 100%; max-width: 640px; max-height: 90vh;
+      border-radius: 14px; overflow: hidden; display: flex; flex-direction: column;
+      box-shadow: var(--shadow-md);
+    }
+    .modal-header {
+      padding: 14px 18px; background: var(--navy-900); color: #FFFFFF;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .modal-header h3 { margin: 0; font-size: 16px; font-weight: 700; }
+    .btn-close-x {
+      min-width: 44px; min-height: 44px; border: none; background: transparent;
+      color: #FFFFFF; font-size: 22px; cursor: pointer;
+    }
+    .modal-body { padding: 16px 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .form-field { display: flex; flex-direction: column; gap: 4px; }
+    .form-field.full { grid-column: 1 / -1; }
+    .form-field label { font-size: 13px; font-weight: 600; color: #334155; }
+    .form-field input, .form-field select, .form-field textarea {
+      min-height: 44px; padding: 10px 12px; border-radius: 8px;
+      border: 1px solid #CBD5E1; font-family: inherit; font-size: 16px; color: var(--text);
+    }
+    .form-field textarea { min-height: 88px; resize: vertical; }
+    .photo-preview-box {
+      width: 100%; height: 150px; border-radius: 8px; border: 1px dashed #CBD5E1;
+      background: #F8FAFC; display: flex; align-items: center; justify-content: center;
+      color: #64748B; font-size: 13px; overflow: hidden; padding: 6px;
+    }
+    .photo-preview-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .modal-footer {
+      padding: 12px 18px; border-top: 1px solid var(--border);
+      display: flex; justify-content: flex-end; gap: 10px; background: #F8FAFC;
+    }
+    .btn-primary {
+      min-height: 44px; padding: 10px 18px; border-radius: 10px; border: none;
+      background: var(--navy-900); color: #FFFFFF; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
+    }
+    .btn-secondary {
+      min-height: 44px; padding: 10px 16px; border-radius: 10px;
+      border: 1px solid #CBD5E1; background: #FFFFFF; color: var(--text);
+      font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: calc(20px + env(safe-area-inset-bottom)); left: 50%;
+      transform: translateX(-50%) translateY(20px); opacity: 0; pointer-events: none;
+      background: var(--navy-900); color: #FFFFFF; padding: 12px 18px;
+      border-radius: 10px; font-size: 14px; font-weight: 500; z-index: 200;
+      box-shadow: var(--shadow-md); transition: opacity 0.2s, transform 0.2s; max-width: 92vw;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .toast.toast-success { background: #166534; }
+    .toast.toast-error { background: #B91C1C; }
+
+    /* Print-Only Cover & Guard */
+    .print-only-cover, .print-denied-msg { display: none; }
+
+    /* Mobile Responsive */
+    @media (max-width: 640px) {
+      .species-item { flex-direction: column; gap: 10px; }
+      .photo-col, .photo-slot { width: 100%; }
+      .photo-slot { height: 185px; }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Admin-Only A4 Print / PDF Export Styles */
+    @page {
+      size: A4;
+      margin: 15mm 14mm 17mm;
+      @bottom-left {
+        content: "Waghor AquaCodex • คู่มือวิทยากร พิพิธภัณฑ์สัตว์น้ำหว้ากอ";
+        font-family: 'IBM Plex Sans Thai', sans-serif;
+        font-size: 9pt;
+        color: #64748B;
+      }
+      @bottom-right {
+        content: "หน้า " counter(page) " / " counter(pages);
+        font-family: 'IBM Plex Sans Thai', sans-serif;
+        font-size: 9pt;
+        color: #64748B;
+      }
+    }
+    @page :first {
+      @bottom-left { content: none; }
+      @bottom-right { content: none; }
+    }
+
+    @media print {
+      body { background: #FFFFFF !important; font-size: 10.5pt; line-height: 1.5; }
+      .app-header, .admin-bar, .kpi-grid, .filter-panel, .no-print, .modal-backdrop, .toast, .app-footer {
+        display: none !important;
+      }
+      body:not(.is-admin) .page-shell { display: none !important; }
+      body:not(.is-admin) .print-denied-msg {
+        display: block !important; text-align: center; padding: 48px 24px;
+        font-size: 14pt; color: #991B1B; border: 1px solid #FCA5A5; border-radius: 10px;
+      }
+      body.is-admin .print-only-cover {
+        display: flex !important; flex-direction: column; gap: 16px;
+        break-after: page; page-break-after: page;
+      }
+      .print-banner {
+        background: #0B2545 !important; color: #FFFFFF !important;
+        -webkit-print-color-adjust: exact; print-color-adjust: exact;
+        padding: 26px; border-radius: 10px;
+      }
+      .print-banner h1 { margin: 0 0 8px; font-size: 22pt; color: #FFFFFF; }
+      .print-banner p { margin: 0; font-size: 11pt; color: #E0F2FE; }
+      .print-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+      .print-stat-box {
+        border: 1px solid #CBD5E1; border-top: 3px solid #0E7490;
+        border-radius: 6px; padding: 10px; text-align: center; background: #F8FAFC;
+        -webkit-print-color-adjust: exact; print-color-adjust: exact;
+      }
+      .print-toc { width: 100%; border-collapse: collapse; font-size: 10pt; }
+      .print-toc th, .print-toc td { border-bottom: 1px solid #CBD5E1; padding: 7px 10px; text-align: left; }
+      .print-toc th { background: #0B2545; color: #FFFFFF; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .print-toc td.num { text-align: right; font-variant-numeric: tabular-nums; }
+      .page-shell { max-width: 100%; padding: 0; }
+      .tank-block { border: none; box-shadow: none; padding: 0; margin-bottom: 12px; }
+      .zone-heading { font-size: 15pt; break-after: avoid; page-break-after: avoid; }
+      .tank-header { break-after: avoid; page-break-after: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .species-item {
+        flex-direction: row !important; gap: 14px; padding: 10px 0;
+        break-inside: avoid; page-break-inside: avoid;
+      }
+      .photo-col, .photo-slot { width: 210px !important; }
+      .photo-slot { height: 136px !important; }
+      .photo-slot img { object-fit: contain !important; }
+      .photo-credit { font-size: 9pt !important; }
+      .species-item.is-missing { border: 1px dashed #CBD5E1; background: #FFFFFF; }
+    }
+  </style>
+<style id="waghor-no-zoom-css">*,*::before,*::after{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y;}html,body{touch-action:pan-x pan-y!important;-ms-touch-action:pan-x pan-y!important;}@supports (-webkit-touch-callout:none){input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:max(16px,1em)!important;}}</style><script id="waghor-no-zoom-js">(function(){var o={passive:false,capture:true};var p=function(e){if(e.cancelable!==false)e.preventDefault();};var t=function(e){if((e.touches&&e.touches.length>1)||(typeof e.scale==="number"&&e.scale!==1)){if(e.cancelable!==false)e.preventDefault();}};["gesturestart","gesturechange","gestureend"].forEach(function(ev){document.addEventListener(ev,p,o);window.addEventListener(ev,p,o);});document.addEventListener("touchstart",t,o);document.addEventListener("touchmove",t,o);})();</script>
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand-group">
+          <div class="brand-mark" aria-hidden="true">
+            <img src="data:image/webp;base64,UklGRj4TAABXRUJQVlA4WAoAAAAQAAAAXwAAXwAAQUxQSC8GAAAB8EXb1nHbtm3lUspX0d2HOodt27Zt27Zt27Zt27Zto7X6IT/UWv+/1ta+yaeImAD8f7Bo5gSQrAnGmxU5FxnzftoNlidxzjnMTT4Ag0h+BM2q+9w0IxT9UaVLguF7nr/7MLQdPBTSyrSPCLosMuJNkm+OkIopzO1/XMUAiCj67PQjId1wOJ7/hB6eDAeozPvT74uJonnluUW7JmJYhB8NFemC4pEQGOJzEAAOO+4FB2Dccbbg86h0y4AqFogfdMfhCvakHt4MQ3OtDhhW++l7hp450HUzCKadAILi0txOZY4GybRgm2bD/GRK6ZcTB4l0QbDPex/sA0NhMWeCZnFOBQAUC973yaPLwMwpABEAigeSZ2SasBuG9UhyE1SljZiiuTZsvMEOzU4BKDAAcACgaK32RGj4+Nq0EHTjZt/b6++AoaUYgBHLH3bzS59+/8u3Hz55yU5zGqAKqVQBYMTSa00BB4iIYkI2rw2HLjqcyJ4eng7XwoD6mrf8zOJvHT0DoAAw/Q53/kz+sSDMADiprLLKsk9xItVuqIx9m3xvQlEAYqjt8B7J6EOMKaUYvCfZuG52DF3yuBc9ydjg59sA9VE1CABUZ0cXRVUUQzbYcDgEgAqWeo0MIbF49GR44CuS9CGRibz/hs9++3hvqDNDNxXtpeKcOdgJpI/sYAoko4+JLVNgyxOhgKhKpwSVaaccOVjRfoKHGCM7nEJk4RBiip6zQtFFw6xvB//H1+89ddtFx+291VpLLv0WG+zTPh0MB7XJJjQppaYGeZKRJQP7duDdMBjOPgpWQgUAhj1Jz5RSDMF770OMkX088rMqtHZU7+97mBQSYJr5F5jrMQb2+zAtrLL+d1+sVUwx+UOBJCP7feBacIZDdoNDQZFhHzCllCL7v+eRcGLDh5kUcdidvcxk4D1QlDZcnXwuIj+rQSBSzOFiZoOM00JR1uHAjASuBVfKsApDNjyP7YBi2shsBt4PLSUY8CVTLiK/qEPKQPEQQy6Y4vTQUg6n0GcjcF24DmySEc/jO2CYmykbgQ9ASwmG/8yUi8gvB0DKQPACQy6Y0ozQUg6X0mcjcD24DuyeEc8TO2BYijEbgQ9BSykm7mHKReTXAyFlBPYBYy6Y0szQMjDcwZANzw3hSjkcRZ+RUzqyDkM2Ah+CllLMnFI2Ij+sorRgyPdMuWDiPLAyEDzNkA3PPeBKOVxIn5HDOrJTRgJvhpYyLMaYjcQfh0LKKCbsYcpHmAJaRmBvMeaCIa0DVwYO59Bnw/OUjhyQkcBHoKUMyzNkI/HbQZAyirF/MOWCTDNCi6iZCob/lJHAFeGKNItUXmDIR1qriGKiS66bCVXsT5+L5DkTtIA+Qr5XN6yTiRSD541QtBXUfmw0GuMDc6eUg0CS1w8RaQfDAeSpcBj1F1MGyDeuXQoQFBXMtzAgYq8x9reU/tl9CgNUUFwAARwuTb5fpOi9Ty0YwyXTS8VQ2gxN27AfxOBZPPI9NSkHNYFg9J/ep76Ugk8k+daNu+7BmFqwwQvgygkA5yo4mGQMvjmEmFLqRvSRJD+/fseZFMBm9KkFA4+ClTEcfikAiO38TIPFUwzeex9bpEKB5A/37Dv/IAAwV8Uu9KlFCtwAVkx0wM+8Z7s9p4QAUyy9zrZ7H3P+jQ++8P7XvwWWjKlFij7w5ROWGQ8AzKkAqOAA+haM6achkGLYMfWS3BrOoagNGjHl7Eustc0Bp1z2DFMg/yCD9yGS5NVVAOpM0NbhWDZaxa8HFhKp35wiQ8PPAgW0UnHOOXOCokskz15utetvbP7r1dOXBpwJCovDOWw09fJYGAoNeIqRIXw1CIL2AhERVXPO1dxq5HOMW2DClTbbYq0FJwIggtJiOIM+pV6+NkilCERwZGqQXAQGtWmnMQUwAgUd1v9lDRzMXQ1tnaGTYriIJF8ZC0VxRf0vvnPfK/NDITj1VKhhsz93h2sjGHdCKDadA2bOOVN0Whz2++GT4wZDUVb1prsHo1mGLPfNN8sNrmDb3l0LNBsUfVEwvA4oOqiAQaAy1wfkhzOJYiwKiwIw7QMwwAQdFUGzwJ56fRgE/VcEXa5g+51QAaD9pQ9KvS74914kd/9nCQBWUDgg6AwAABA1AJ0BKmAAYAA+PRiJQ6IhoRgLHgAgA8S2AGPPlWWP5/zY6s/duDUMT2S5EfU5+ffYI/W7/N9SfzAfsL+znuu/639lfd7+xH4V/IB/P/7d//+wZ/aP2AP2l9M391Pgo/bn92fgJ/mH94/+XWAegB2GH8U/Bb9RvJH/K/jl5z+L/1H7ccoDonxR/g39r5s97/w01Avx7+h99LtrLE/7P1Avbz63/vfC11Ne+fou/p3/B8obwoPr3+M9gL+Vf0r/m/378u/kM/4/MT+f/43/vf534B/5J/Rv93/ff3v/z3zk+xD9qvY1/VBxEIDxuHsp/dhyTy/nXz8rCKiChKX1enpRtyaGTH3G+wfqb89RG3ZHUyilMC/ZrHrHEWqQn+WyRgApcJDwBF/b9nxBrIbxs/1r8N2P3jI8JpQVPhtxUiJv+id5W7bCHJoCsrCzWggdimfhBgZCJ/vVnzsOiQj34h9duM0kkx2LD4PHi7ewnsRPNeMahSRpBlzyotRRJfn7/EFodj2FgTqunCuuQUVqZ3B2CP+3/2j1J//3FEW1tqUwNw/Vc4KHBi0sKLx3t0G1zYAA/v9gGFD9Q14hz4/pHvrgdWzCrgs63bm+JTE7el038i8t2nHvxYp1/wE8KyES+0/X7nC0nDDx+LlVbc30AKA9BzCONJmL2o4WxmW1RuZ/xUR/0rf27svw/krGx5XfeaKf2yQEnrgwlA0tHJ4/hQ3scItIlk40CciG9fGbYJVGLvzJ8mAhDF5n8TIy5S1GiBIkinIJDj1sYuNxr36UPrEtldDqcLTxpI5zhbzWne8nHF8ZRLD5CRAMNSowKbl+rSg9JpiIvyHfPodD786ThUyz9tnb0CIbNIEoux9DEjWOy5IZZ3+/Xikdao2B7cf+jDphK4WTPB5Sx61UoRRVinE41n43jsv6oz/VSQsjJqOnpDMslw2mlq0RBHmyDtfh8FdsfxbQjzqeixL/pjASzkv8G5ZeVFP9Zh7dpAo6sPuinnN8pQef6mrrByL2Qi058PAenP3H5MDaoh+AUqR0R4izqC3Q2s3IE6N69k/PV1sPL0GX0cFk9TEpzdkIeTP+ZmneZ1EAsu1KeCONcB2h/UtV3kwmtQk/ERgoPmjzbpECoMzCI5EacxN0Tp/F1jTLiAKmplxt/ttS/pPkckmH/36hHyK43PazG3ybQ/+jkMZyGqurCYfysRpcTw89hbVgpTRN/62GAxwQFw0Z1XGem2vpiEEO2qABhnZBw2AWuSGwhZqWPJBrHsMLlpj10nhwuIh/gOeV9hhuQ8tt6Hqp9qHMYNZilSpmnb1F0qkUTFLaWbTgRmRyWMmGhfMgysAVWA/VOGnD/wYDzenonlKm/B3XK8tVSrJ+xSn+fjV2ibZPVZSagtW55Wil9qMOoIxyIolVV6GCF0oDot7It2gVRED0j529PJuqJbHIXTmLavpNUU7EYzEaRK1Mzvt80fkmzmlYGZo4mHLfT7pAltqp7bjX81bUBzAZwIbTvmZvnP4NQgbP5qMjcUoTPd8g+LyLb9BItxJg3p8moPVNG53STIuumRADeAtfN3atah+nE5EekmurZgqi+vVJfymzI5kXTlWWddAFF1b2c8lvNSPtWsOXEfK5pfoDwLGRVv04/bXZWkJJl/qq0jJV6bVPfTlLTNa+rRI+rfc0uaPgp6DhgyojaUNxorlcr6g7yA5miGjPjZOwLjPRgM0pYl+XTM0hq+mn1oPjt9LqUM7VCn0PcA5nXCY89ZzQfPbxCQbjk14dU6Z12UIdmVbFnEgHCXu6lC9xJxHsgFhS7cXXcEwGRb9atQGVrvSn8P/w+uJDXPtolenwPIf2RkZ2pxwjS7OHS83UZIFa4+XRVDZAtc4OOcsgTWtX6cp+2uPAadvd9ZpssZ4v7oZh47FuyVoj68hfwftQhxb+anUlGFl3TwdA5SnmIxXyKCQSeo5ULwR7XTxyQvhOBTkznWYtatM6J5LownD1uI2SXAhp69bAy5qMHltRoKySKSB+WVcDU3h10ELVc1dfZLzJkBRyu/DNVKYxXkLj1huDcRZriWrsPnir0L2qI6mpOR4bSonpTYe7Kfu8tK6qrjzTN2P8XOcPRHS2Eq80/LBwt4MMo5HQmtsPZTSf3XqszrEg5AtVBSf8KS62VjSGiXHMbXD6AwTB+PYtm5YPCIAFtfEMb/CEWN1H/veNTl9CFZYXRElMgS8iVwfT04RMrbffxD+C6LQ0XT6mLBHtuN+Jm7xg2bozPVyRiJDtuXyyGbx2wRp8s60WhDGUOAyXbhWF7+ADZFs4r/gi9LjHkTyUQyB3xD1sylnE1m3yUv4TLjQFetcUd4IBD6kBcRIyKu1pLl7NOQNJzHX9dzrwsLtxVo+amhoGjtC19c/oIpfkixnsaM/DItSB2WVp4T0NWqz0X8QNpQoSydHgiBvMchc3Vj+WPZHMcymLEX7FlncAZvKy+7zrkdKSGcCjhACnuj5ln+PIdFSfZcjxwv//0TG9G5367wu8LpvA5Q2Xb01vmAjFgqirq2t5NnZkwUxTGy7ywnUvt0yBWAWve6K9xGrvrf1M5Xklm4BuuFoRNXbuAYz4t1yl0HRZshOTltIDz/rloweo5vZnPMcDIhrOtqYzoHqOd+qMNY3/7au1t/Ab6BIn3TFIdtsybt9EOycAYJpzrIwgjE0Y2fmOtCtHX1+3Xf3dlE52nLZ9f3wRtTNZVHgnY/q8ldSGd0VGouKCFRvUXN358pdSesv5y2xgvGEdYiTMDOxyvXu7v0QMAno3qUjOwlwb6jcwOnLL+ylwfIDP94o6UQ21iI2x7FuR+J/Hziojm/ng1KPAUDdZMay3zgiXNWpKdrIG7BuWHub6hkcXRsYdRXOsWCspDLr0hmDlWuNGnbbBzceXdRWVrMKyuS6V/S/Mdd8Mm574hcnCpJHeWAUyHFyOwUfxrvKfh5c16NSgIU57oxXk22CZm+2OMatBqu3o2ncdN4PMruGlk1e5n+0JmsPvPgrEvPswdPOz2T8HucKu1VD61aiRcDyXKDfzlPSXnUh4TSJqwQqcTEHcNgW1piIqKRsSo1cGof2ot61czE2gT0vYYguTA2GK2cxX+rFQvuF5Y/IgKX7HcWUmSyVuhbSnejoQJNBaHuw8GlgnVu+1WfJ7ivZv1AYQgRjF73k56vGIQ8bG9tsYu5od2UthVqZJcYci+lpZKzfEcz6ynj8ziEYuKZqLobmUZem+4SwRZu+KNdyL0NVA39Y5EwV5HZurwAGytA+x/TjigyqZQZi1lIdYiUKCBlqNjc6VHU/WCJlpbmKX8mzFjYkvlZpLxmM1tdgMDO+t//QaHIAH2Yna4Z0dXERqA87quF2SIYoY4ToPBBMpC7JKjG5oF5Nsm8lP/QUfqOoRbJMaSmg2Pv0OEP8jRLv/RgOrRi6CDQ80o8VdACijsfIPqL3N4R6/SopWxPcxBhFSOGoCmueZk3U5/1VqwgZAlrb/T3bh4LIP3dNq69wpV4ksKQqcrMy5i6xDhHh7dKEaqK4uQfZSBOJy3B921g+Y+oVoKkFgir4/FFDEfU2D3vUp2usvOXd36XqwLvrQO5/vhs7CtSTDRsEhcw8X4YWaN+BR7FS3hXRAKAwBNqoOBHxyT4UKtekhakSu5ApT6ezIfvJYV1k4eUYhE8hVG9N3/LQ9SFs/HQSDsF7ECwRHGrVmJFv1451umpnsotFk73YjSZd8rI0OdsOXApS576H+LISpsebzna+hqN9Ga5mz1168HDg8myRMpvk5O+cuQzO2WzYUfwnkwl75OdNUB99Bm7xZsGUBgoMog2Z85Y/Zlr6AseCha2MOWPUa3wn+Pq4gQ8qFVCZlV+BGs4MoVl0KwIEX8vjKaygEpm3XKfS5oPXyUUaRPo0guefntm1+Lag/2VkAXCgg1CwJzm8LH/jM/0TjqLShc5zu5E8tPf8RBwO0Q3oUeHqOnifCl+Gpm/U15iv+CA6nhujtJiWMzqFupCDB7wunjS5eol52A93uKJh11sfHyuzdttLvuX+kYHqSsI8mpsMUtC4ip8WgqGehNMgmKQDBwc24xwd3uhlX7+KLTYUxt13MSWh7I334PyzbDFKq+HLiI8Jdu0QorQXKmMzdC027B07/aNh2bSf3nw2h+MXf8n3nkAAHi8u7GrVUCyEU1kJlIMaE1Y+k/Kow5Fc/3PLyc9rHvu0ZgPA3P0IOLAIxOpZVn+mjJuBRRlSVweKZC+Db6I0CZmf6JqQbrMGTkV0kiiQK64/XUVQ2Pc9IuaHfgheI69Wc1cUdh2EfSt0wC/9+Zo64srYRFUyIF4xThABXlIQRxPf19xXedDq/nymJnql0lFWbH985SjF5L+yeBk8rO3Z2he49riAiPHjUQQY6gwMv/GHslP43DcS4ff5QAAA=" alt="AquaCodex" width="40" height="40" style="width:40px;height:40px;object-fit:contain;display:block;filter:drop-shadow(0 2px 6px rgba(0,0,0,0.22));">
+          </div>
+          <div>
+            <h1 class="brand-title">Waghor AquaCodex</h1>
+            <div class="brand-sub">คู่มือวิทยากรและคลังความรู้สัตว์น้ำ พิพิธภัณฑ์สัตว์น้ำหว้ากอ</div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button type="button" id="btnAdminLogin" class="btn-ghost">เข้าสู่ระบบแอดมิน</button>
+        </div>
+      </div>
+      <div class="sync-pill" id="syncBadge">กำลังโหลดข้อมูล...</div>
+    </div>
+  </header>
+
+  <div class="admin-bar" id="adminBar" hidden>
+    <div class="admin-bar-inner">
+      <div class="admin-identity">
+        <span class="admin-badge">ADMIN MODE</span>
+        <span id="adminUserLabel">ผู้ดูแลระบบ</span>
+      </div>
+      <div class="admin-tools">
+        <button type="button" id="btnPrintPdf" class="btn-admin primary">พิมพ์ / ส่งออก PDF (A4)</button>
+        <button type="button" id="btnForceSync" class="btn-admin">ซิงก์สดจาก AquaLog</button>
+        <button type="button" id="btnToggleMissing" class="btn-admin" aria-pressed="false">เฉพาะชนิดรอเติมข้อมูล</button>
+        <button type="button" id="btnApiSettings" class="btn-admin">ตั้งค่า API</button>
+        <button type="button" id="btnAdminLogout" class="btn-admin">ออกจากระบบ</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="print-denied-msg">
+    ฟังก์ชันพิมพ์และส่งออก PDF สงวนสิทธิ์เฉพาะผู้ดูแลระบบ (Admin) กรุณาเข้าสู่ระบบผ่าน Waghor Central SSO ก่อนสั่งพิมพ์
+  </div>
+
+  <main class="page-shell">
+    <!-- Print-Only A4 Cover Page (Admin Only) -->
+    <section class="print-only-cover">
+      <div class="print-banner">
+        <p>อุทยานวิทยาศาสตร์พระจอมเกล้า ณ หว้ากอ จังหวัดประจวบคีรีขันธ์</p>
+        <h1>Waghor AquaCodex — คู่มือวิทยากรพิพิธภัณฑ์สัตว์น้ำหว้ากอ</h1>
+        <p id="printDateMeta">ข้อมูลสัตว์น้ำจัดแสดงปัจจุบันจาก AquaLog</p>
+      </div>
+      <div class="print-stats">
+        <div class="print-stat-box"><strong id="printStatZones">-</strong></div>
+        <div class="print-stat-box"><strong id="printStatTanks">-</strong></div>
+        <div class="print-stat-box"><strong id="printStatSpecies">-</strong></div>
+      </div>
+      <table class="print-toc">
+        <thead>
+          <tr>
+            <th>โซนจัดแสดง</th>
+            <th>รหัสตู้จัดแสดง</th>
+            <th style="text-align:right">จำนวนตู้</th>
+            <th style="text-align:right">รายการสัตว์น้ำ</th>
+          </tr>
+        </thead>
+        <tbody id="printTocBody"></tbody>
+      </table>
+    </section>
+
+    <section class="kpi-grid" aria-label="สรุปข้อมูลจัดแสดงปัจจุบัน">
+      <div class="kpi-card">
+        <div class="kpi-val" id="statTanks">-</div>
+        <div class="kpi-label">ตู้จัดแสดงที่เปิดชม</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val" id="statSpecies">-</div>
+        <div class="kpi-label">ชนิดสัตว์น้ำจัดแสดงปัจจุบัน</div>
+      </div>
+      <div class="kpi-card warn" id="statMissingWrap" hidden>
+        <div class="kpi-val" id="statMissing">-</div>
+        <div class="kpi-label">รายการที่รอเติมข้อมูลวิชาการ</div>
+      </div>
+    </section>
+
+    <section class="filter-panel" aria-label="ค้นหาและกรองข้อมูล">
+      <div class="filter-row">
+        <input type="search" id="searchInput" class="search-input" placeholder="ค้นหาชื่อปลา (ไทย / อังกฤษ / วิทย์) หรือรหัสตู้ เช่น A1, การ์ตูน..." autocomplete="off">
+        <select id="tankSelect" class="tank-select" aria-label="เลือกตู้จัดแสดง">
+          <option value="ALL">ทุกตู้จัดแสดง</option>
+        </select>
+      </div>
+      <div class="zone-tabs" id="zoneTabs" role="group" aria-label="กรองตามโซน"></div>
+      <div class="filter-meta" id="filterResultCount">กำลังเตรียมรายการ...</div>
+    </section>
+
+    <div id="codexContent"></div>
+    <div id="emptyState" class="empty-state" hidden>
+      ไม่พบรายการสัตว์น้ำที่ตรงกับเงื่อนไขการค้นหา ลองล้างคำค้นหรือเลือกดู "ทุกโซน"
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    พัฒนาโดย นราธิป ลีธีระ • กลุ่มพิพิธภัณฑ์สัตว์น้ำ อุทยานวิทยาศาสตร์พระจอมเกล้า ณ หว้ากอ
+  </footer>
+
+  <!-- Admin Edit Species Modal -->
+  <div class="modal-backdrop" id="editModal" hidden role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="editModalTitle">แก้ไขข้อมูลวิชาการสัตว์น้ำ</h3>
+        <button type="button" class="btn-close-x" id="btnCloseEdit" aria-label="ปิดหน้าต่าง">&times;</button>
+      </div>
+      <form id="editForm" class="modal-body">
+        <input type="hidden" id="edSpeciesId">
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="edThaiName">ชื่อภาษาไทย *</label>
+            <input type="text" id="edThaiName" required>
+          </div>
+          <div class="form-field">
+            <label for="edEngName">ชื่อภาษาอังกฤษ</label>
+            <input type="text" id="edEngName">
+          </div>
+          <div class="form-field">
+            <label for="edSciName">ชื่อวิทยาศาสตร์</label>
+            <input type="text" id="edSciName" placeholder="เช่น Barbonymus schwanenfeldii">
+          </div>
+          <div class="form-field">
+            <label for="edIucn">สถานะอนุรักษ์ (IUCN)</label>
+            <select id="edIucn">
+              <option value="">— ไม่ระบุ —</option>
+              <option value="ความเสี่ยงต่ำ (LC)">ความเสี่ยงต่ำ (LC)</option>
+              <option value="เกือบอยู่ในข่ายเสี่ยงต่อการสูญพันธุ์ (NT)">เกือบอยู่ในข่ายเสี่ยงต่อการสูญพันธุ์ (NT)</option>
+              <option value="มีแนวโน้มใกล้สูญพันธุ์ (VU)">มีแนวโน้มใกล้สูญพันธุ์ (VU)</option>
+              <option value="ใกล้สูญพันธุ์ (EN)">ใกล้สูญพันธุ์ (EN)</option>
+              <option value="ใกล้สูญพันธุ์อย่างยิ่ง (CR)">ใกล้สูญพันธุ์อย่างยิ่ง (CR)</option>
+              <option value="สัตว์ป่าคุ้มครอง">สัตว์ป่าคุ้มครอง</option>
+              <option value="สายพันธุ์ต่างถิ่น / เพาะพันธุ์">สายพันธุ์ต่างถิ่น / เพาะพันธุ์</option>
+            </select>
+          </div>
+          <div class="form-field full">
+            <label for="edHabitat">ถิ่นอาศัย</label>
+            <input type="text" id="edHabitat">
+          </div>
+          <div class="form-field">
+            <label for="edDiet">อาหาร</label>
+            <input type="text" id="edDiet">
+          </div>
+          <div class="form-field">
+            <label for="edSize">ขนาดโตเต็มที่</label>
+            <input type="text" id="edSize">
+          </div>
+          <div class="form-field full">
+            <label for="edDescription">คำบรรยายสำหรับวิทยากร</label>
+            <textarea id="edDescription" rows="3"></textarea>
+          </div>
+          <div class="form-field full">
+            <label for="edPhotoUrl">ลิงก์รูปภาพ (URL หรือ images/ชื่อไฟล์.jpg)</label>
+            <input type="text" id="edPhotoUrl" placeholder="https://... หรือ images/01_barbonymus.jpg">
+          </div>
+          <div class="form-field full">
+            <div class="photo-preview-box" id="edPhotoPreview">ตัวอย่างรูปภาพ</div>
+          </div>
+          <div class="form-field">
+            <label for="edPhotoCredit">เครดิตผู้ถ่ายภาพ</label>
+            <input type="text" id="edPhotoCredit" placeholder="เช่น พิพิธภัณฑ์สัตว์น้ำหว้ากอ">
+          </div>
+          <div class="form-field">
+            <label for="edLicense">สัญญาอนุญาต (License)</label>
+            <input type="text" id="edLicense" placeholder="เช่น CC BY-SA 4.0">
+          </div>
+          <div class="form-field full">
+            <label for="edPhotoSourceUrl">ลิงก์แหล่งที่มาของภาพ</label>
+            <input type="url" id="edPhotoSourceUrl" placeholder="https://commons.wikimedia.org/...">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" id="btnCancelEdit">ยกเลิก</button>
+          <button type="submit" class="btn-primary" id="btnSaveEdit">บันทึกข้อมูลลงฐานข้อมูล</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin API URL Settings Modal -->
+  <div class="modal-backdrop" id="apiModal" hidden role="dialog" aria-modal="true" aria-labelledby="apiModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="apiModalTitle">ตั้งค่าการเชื่อมต่อ Waghor AquaCodex API</h3>
+        <button type="button" class="btn-close-x" id="btnCloseApi" aria-label="ปิดหน้าต่าง">&times;</button>
+      </div>
+      <form id="apiForm" class="modal-body">
+        <div class="form-field full">
+          <label for="apiUrlInput">Google Apps Script Web App URL (AquaCodex)</label>
+          <input type="url" id="apiUrlInput" placeholder="https://script.google.com/macros/s/.../exec">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" id="btnCancelApi">ยกเลิก</button>
+          <button type="submit" class="btn-primary" id="btnSaveApi">บันทึกและซิงก์ทันที</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toastEl" role="status" aria-live="polite"></div>
+
+  <script id="aquacodex-fallback-data" type="application/json">{"updated_at": "2026-12-23T13:30:00+07:00", "source": "Snapshot จาก AquaLogDB (รอเชื่อมต่อ Web App URL)", "stats": {"tank_count": 46, "species_entries": 172, "unique_species": 129, "missing_knowledge": 87}, "tanks": [{"tank_id": "A1", "tank_name": "ตู้ A1 ระบบนิเวศแหล่งต้นน้ำ", "water_type": "น้ำจืด", "zone_name": "โซนสัตว์น้ำจืด", "zone_order": 1, "tank_order": 1, "tank_note": "", "species": [{"species_id": "SP001", "thai_name": "ปลากระแห", "aqualog_name": "ปลากระแห", "eng_name": "Tinfoil barb", "sci_name": "Barbonymus schwanenfeldii", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "พบตามแม่น้ำสายใหญ่ ลำธาร และอ่างเก็บน้ำ", "diet": "กินได้ทั้งพืชและสัตว์ (Omnivore)", "size": "โตเต็มที่ 35 เซนติเมตร", "description": "มีรูปร่างทรวดทรงคล้ายปลาตะเพียนขาว แต่ลำตัวจะมีประกายสีเงินแกมทองสะท้อนแสงแวววาวอย่างเด่นชัด มักอยู่รวมกันเป็นฝูงใหญ่ในระดับกลางน้ำ เป็นปลาที่ว่ายน้ำได้ปราดเปรียวและว่องไวมาก", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Barbonymus_schwanenfeldii_%26_Thorichthys_meeki.jpg/960px-Barbonymus_schwanenfeldii_%26_Thorichthys_meeki.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "Parkenings / Wikimedia Commons (CC BY-SA 4.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Barbonymus_schwanenfeldii_%26_Thorichthys_meeki.jpg", "license": "CC BY-SA 4.0", "has_knowledge": true}, {"species_id": "SP002", "thai_name": "ปลาตะเพียน", "aqualog_name": "ปลาตะเพียนขาว", "eng_name": "Thai Carp", "sci_name": "Barbonymus gonionotus", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "กระจายพันธุ์อยู่ทั่วประเทศตามแม่น้ำ ลำคลอง หนอง บึง และทุ่งนา", "diet": "พืชเป็นหลัก (Herbivore) แต่สามารถกินแมลงและสัตว์หน้าดินขนาดเล็กได้ด้วย", "size": "โตเต็มที่ 30–45 เซนติเมตร", "description": "ปลาเกล็ดน้ำจืดที่เป็นสัญลักษณ์คู่สายน้ำไทยและวิถีชีวิตคนไทยมาอย่างยาวนาน ลำตัวแบนข้าง หัวเล็ก ปากเล็ก มีหนวดสั้นๆ 2 คู่ เกล็ดสีเงินแวววาวสะท้อนแสง สะโพกสูง ครีบท้องและครีบก้นมักมีสีส้มหรือสีเหลืองจางๆ ชอบอยู่รวมกันเป็นฝูง ปราดเปรียว และโตไวมาก", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Barbonymus_gonionotus_-_Yung-Lun_Lin_-_586218900.jpeg/960px-Barbonymus_gonionotus_-_Yung-Lun_Lin_-_586218900.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "Yung-Lun Lin / Wikimedia Commons (CC BY 4.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Barbonymus_gonionotus_-_Yung-Lun_Lin_-_586218900.jpeg", "license": "CC BY 4.0", "has_knowledge": true}, {"species_id": "SP003", "thai_name": "ปลาตะพาก", "aqualog_name": "ปลาตะพาก", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}, {"species_id": "SP004", "thai_name": "ปลาพลวงหิน", "aqualog_name": "ปลาพลวง", "eng_name": "Blue Mahseer", "sci_name": "Neolissochilus stracheyi", "iucn": "สัตว์ป่าคุ้มครอง", "habitat": "พบชุกชุมตามลำธารน้ำตกชั้นต่างๆ และลำห้วยในป่าดิบชื้น", "diet": "กินได้ทั้งพืชและสัตว์ (Omnivore)", "size": "30–60 เซนติเมตร (อาจพบขนาดใหญ่สุดได้ถึง 1 เมตร)", "description": "เป็นปลาน้ำจืดในตระกูลปลาพลวงและปลาเวียน รูปร่างเพรียวยาว ลำตัวแบนข้างเล็กน้อย เกล็ดขนาดใหญ่สีเขียวมะกอกเหลือบเงินหรือฟ้าอมเทา ครีบหางเว้าลึก ชอบอยู่รวมกันเป็นฝูงใหญ่ตามต้นน้ำลำธาร มักแหวกว่ายอย่างเริงร่าในบริเวณที่กระแสน้ำไหลเชี่ยวและเย็นจัด", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Neolissochilus_stracheyi_476544976.jpg/960px-Neolissochilus_stracheyi_476544976.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "dhfischer / Wikimedia Commons (CC BY 4.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Neolissochilus_stracheyi_476544976.jpg", "license": "CC BY 4.0", "has_knowledge": true}, {"species_id": "SP005", "thai_name": "ปลาเวียน", "aqualog_name": "ปลาเวียน", "eng_name": "Thai Mahseer", "sci_name": "Tor tambroides", "iucn": "มีแนวโน้มใกล้สูญพันธุ์ (VU)", "habitat": "ลำธารน้ำตก และต้นแม่น้ำที่ใสสะอาด มีออกซิเจนสูง พื้นเป็นกรวดหิน", "diet": "กินได้ทั้งพืชและสัตว์ (Omnivore)", "size": "60–100 เซนติเมตร (น้ำหนักเกิน 20 กิโลกรัมได้)", "description": "ปลาน้ำจืดขนาดใหญ่ในวงศ์ปลาตะเพียนที่มีความสวยงาม ลำตัวเพรียวยาวทรงกระบอก เกล็ดขนาดใหญ่สีเงินเหลือบทองหรือเขียว ครีบหางเว้าลึกแข็งแรง ปราดเปรียว ชอบว่ายทวนน้ำเชี่ยวอย่างทรงพลัง มีพฤติกรรมอพยพย้ายถิ่นขึ้นไปวางไข่บริเวณต้นน้ำตามฤดูกาล ปัจจุบันสามารถเพาะพันธุ์เพื่อการอนุรักษ์ได้สำเร็จ", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Thai_Mahseer_%28Tor_tambroides%29_%288683085589%29.jpg/960px-Thai_Mahseer_%28Tor_tambroides%29_%288683085589%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "Bernard DUPONT from FRANCE / Wikimedia Commons (CC BY-SA 2.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Thai_Mahseer_(Tor_tambroides)_(8683085589).jpg", "license": "CC BY-SA 2.0", "has_knowledge": true}, {"species_id": "SP006", "thai_name": "ปลากาดำ", "aqualog_name": "ปลากาดำ", "eng_name": "Black Sharkminnow", "sci_name": "Labeo chrysophekadion", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "แม่น้ำสายใหญ่ ลำคลอง ทะเลสาบ และพื้นที่น้ำหลากที่มีพื้นเป็นโคลนหรือทราย", "diet": "พืชและสัตว์ / ซากอินทรีย์ (Omnivore/Detritivore)", "size": "40–60 เซนติเมตร", "description": "ปลาน้ำจืดวงศ์ปลาตะเพียนที่มีรูปร่างปราดเปรียวสง่างาม ลำตัวแบนข้างเล็กน้อย สีลำตัวม่วงเข้ม น้ำตาลเข้ม หรือดำสนิททั้งตัว ครีบหลังสูงและกว้างคล้ายครีบฉลาม ปากงุ้มลงด้านล่างและมีติ่งเนื้อรอบริมฝีปากพร้อมหนวด 2 คู่ ใช้หากินตามพื้นท้องน้ำ", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Black_Sharkminnow_%28Labeo_chrysophekadion%29_%288683050709%29.jpg/960px-Black_Sharkminnow_%28Labeo_chrysophekadion%29_%288683050709%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "Bernard DUPONT from FRANCE / Wikimedia Commons (CC BY-SA 2.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Black_Sharkminnow_(Labeo_chrysophekadion)_(8683050709).jpg", "license": "CC BY-SA 2.0", "has_knowledge": true}, {"species_id": "SP007", "thai_name": "ปลาพลวงชมพู", "aqualog_name": "ปลาพลวงชมพู", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}]}, {"tank_id": "A2", "tank_name": "ตู้ A2 ระบบนิเวศแหล่งน้ำใหญ่", "water_type": "น้ำจืด", "zone_name": "โซนสัตว์น้ำจืด", "zone_order": 1, "tank_order": 2, "tank_note": "", "species": [{"species_id": "SP002", "thai_name": "ปลาตะเพียน", "aqualog_name": "ปลาตะเพียนขาว", "eng_name": "Thai Carp", "sci_name": "Barbonymus gonionotus", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "กระจายพันธุ์อยู่ทั่วประเทศตามแม่น้ำ ลำคลอง หนอง บึง และทุ่งนา", "diet": "พืชเป็นหลัก (Herbivore) แต่สามารถกินแมลงและสัตว์หน้าดินขนาดเล็กได้ด้วย", "size": "โตเต็มที่ 30–45 เซนติเมตร", "description": "ปลาเกล็ดน้ำจืดที่เป็นสัญลักษณ์คู่สายน้ำไทยและวิถีชีวิตคนไทยมาอย่างยาวนาน ลำตัวแบนข้าง หัวเล็ก ปากเล็ก มีหนวดสั้นๆ 2 คู่ เกล็ดสีเงินแวววาวสะท้อนแสง สะโพกสูง ครีบท้องและครีบก้นมักมีสีส้มหรือสีเหลืองจางๆ ชอบอยู่รวมกันเป็นฝูง ปราดเปรียว และโตไวมาก", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Barbonymus_gonionotus_-_Yung-Lun_Lin_-_586218900.jpeg/960px-Barbonymus_gonionotus_-_Yung-Lun_Lin_-_586218900.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "Yung-Lun Lin / Wikimedia Commons (CC BY 4.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Barbonymus_gonionotus_-_Yung-Lun_Lin_-_586218900.jpeg", "license": "CC BY 4.0", "has_knowledge": true}, {"species_id": "SP003", "thai_name": "ปลาตะพาก", "aqualog_name": "ปลาตะพาก", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}, {"species_id": "SP008", "thai_name": "ปลาสลิดหินบั้ง 5 แถบ", "aqualog_name": "ปลาสลิด", "eng_name": "Indo-Pacific Sergeant", "sci_name": "Abudefduf vaigiensis", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "น้ำเค็ม", "diet": "กินได้ทั้งพืชและสัตว์ (Omnivore)", "size": "โตเต็มที่ 15–20 เซนติเมตร", "description": "วงศ์ปลาสลิดหิน รูปร่างป้อมสั้นเป็นรูปไข่แบนข้าง กระฉับกระเฉง ว่องไว กล้าหาญไม่ตื่นกลัวคน ชอบรวมฝูงใหญ่หลักสิบถึงหลายร้อยตัวว่ายหากินเหนือแนวปะการังและโขดหินชายฝั่ง", "photo_url": "https://upload.wikimedia.org/wikipedia/commons/5/54/Abudefduf_vaigiensis_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled", "photo_credit": "Photo2222 / Wikimedia Commons (CC BY-SA 3.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Abudefduf_vaigiensis_1.jpg", "license": "CC BY-SA 3.0", "has_knowledge": true}, {"species_id": "SP009", "thai_name": "ปลากราย", "aqualog_name": "ปลากราย", "eng_name": "Clown Featherback", "sci_name": "Chitala ornata", "iucn": "สัตว์น้ำท้องถิ่น / สัตว์น้ำเศรษฐกิจและปลาสวยงาม", "habitat": "น้ำจืด แม่น้ำสายใหญ่ คลอง หนอง บึง และอ่างเก็บน้ำ", "diet": "กินเนื้อเป็นหลัก (Carnivore)", "size": "โตเต็มที่ 60–100 เซนติเมตร", "description": "ลำตัวแบนข้าง สันครีบก้นยาวเชื่อมต่อกับครีบหาง ว่ายน้ำด้วยการโบกพัดครีบก้นพลิ้วไหว ลำตัวสีเทาเงิน มีจุดกลมสีดำขอบขาวเรียงเป็นแถวเหนือครีบก้นประมาณ 5–10 จุด ชอบหลบอยู่ตามตอไม้", "photo_url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Chitala_Ornata.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled", "photo_credit": "Parkourprincess / Wikimedia Commons (CC BY-SA 4.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Chitala_Ornata.jpg", "license": "CC BY-SA 4.0", "has_knowledge": true}, {"species_id": "SP010", "thai_name": "ปลาไน", "aqualog_name": "ปลาไน", "eng_name": "Common Carp", "sci_name": "Cyprinus carpio", "iucn": "มีแนวโน้มใกล้สูญพันธุ์ (VU)", "habitat": "น้ำจืด", "diet": "กินได้ทั้งพืชและสัตว์ (Omnivore) ชอบใช้ปากคุ้ยเขี่ยตามพื้นโคลน", "size": "40–80 เซนติเมตร (ยาวได้เกิน 1 เมตร หนักกว่า 30 กิโลกรัม)", "description": "ปลาน้ำจืดขนาดใหญ่ในวงศ์ปลาตะเพียน ถิ่นกำเนิดดั้งเดิมในยุโรปและเอเชีย ลำตัวป้อมหนา หัวมน มีหนวดสั้น 2 คู่ที่มุมปาก เกล็ดใหญ่หนา สีเขียวมะกอก น้ำตาล หรือเทาเงิน ทนทานต่อสภาพอากาศได้ดีเยี่ยม", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Cyprinus_carpio_2008_G1_%28cropped%29.jpg/960px-Cyprinus_carpio_2008_G1_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "George Chernilevsky / Wikimedia Commons (CC BY-SA 3.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Cyprinus_carpio_2008_G1_(cropped).jpg", "license": "CC BY-SA 3.0", "has_knowledge": true}, {"species_id": "SP011", "thai_name": "ปลาตะเพียนทอง", "aqualog_name": "ปลาตะเพียนทอง", "eng_name": "Red-tailed Tinfoil Barb", "sci_name": "Barbonymus altus", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "น้ำจืด แม่น้ำสายใหญ่ ลำคลอง หนอง บึง และพื้นที่ราบลุ่มน้ำท่วมถึง", "diet": "กินได้ทั้งพืชและสัตว์ (Omnivore)", "size": "โตเต็มที่ 15–22 เซนติเมตร", "description": "คล้ายปลาตะเพียนขาวแต่ลำตัวกว้างและสะโพกสูงกว่า เกล็ดสีเงินระยิบระยับเหลือบทองคำอร่ามตา นิสัยรักสงบ ชอบอยู่รวมกันเป็นฝูง ว่ายน้ำปราดเปรียวว่องไว", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Aquarium_tropical_de_Pierrefitte-Nestalas_03082018_Barbus_%C3%A0_queue_rouge_Barbonymus_altus_1.jpg/960px-Aquarium_tropical_de_Pierrefitte-Nestalas_03082018_Barbus_%C3%A0_queue_rouge_Barbonymus_altus_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "Vassil / Wikimedia Commons (CC0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Aquarium_tropical_de_Pierrefitte-Nestalas_03082018_Barbus_%C3%A0_queue_rouge_Barbonymus_altus_1.jpg", "license": "CC0", "has_knowledge": true}, {"species_id": "SP012", "thai_name": "ปลาหางไหม้", "aqualog_name": "ปลาฉลามหางไหม้", "eng_name": "Bala-Shark", "sci_name": "Balantiocheilos melanopterus", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "น้ำจืด", "diet": "กินได้ทั้งพืชและสัตว์ (Omnivore)", "size": "โตเต็มที่ประมาณ 35 เซนติเมตร", "description": "ปลาน้ำจืดวงศ์ปลาตะเพียนทรงสง่างาม ลำตัวเพรียวยาว เกล็ดสีเงินระยิบระยับ จุดเด่นคือครีบหลังตั้งชันและครีบหางเว้าลึกดูคล้ายปลาฉลาม ชอบอยู่รวมกันเป็นฝูงใหญ่", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Balantiocheilos_melanopterus.JPG/960px-Balantiocheilos_melanopterus.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "Lerdsuwa / Wikimedia Commons (CC BY-SA 3.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Balantiocheilos_melanopterus.JPG", "license": "CC BY-SA 3.0", "has_knowledge": true}, {"species_id": "SP013", "thai_name": "ปลาทับทิม", "aqualog_name": "ปลาทับทิม", "eng_name": "Red Tilapia", "sci_name": "Oreochromis niloticus", "iucn": "สายพันธุ์เพาะเลี้ยง/ลูกผสม", "habitat": "น้ำจืดและน้ำกร่อย (เลี้ยงในกระชังในแม่น้ำหรือป่าชายเลนความเค็มต่ำได้ดี)", "diet": "กินได้ทั้งพืชและสัตว์ (Omnivore)", "size": "โตเต็มที่ 30–45 เซนติเมตร", "description": "พัฒนาและปรับปรุงสายพันธุ์มาจาก \"ปลานิลจิตรลดา\" โดยคัดเลือกสายพันธุ์ผิวเผือกบางส่วนจนได้ผิวสีแดงอมชมพูเนียนใสคล้ายพลอยทับทิม ลำตัวป้อมหนา เนื้อแน่น ทนทานต่อสภาพแวดล้อมได้ดี", "photo_url": "images/09_oreochromis_niloticus.jpg", "photo_credit": "พิพิธภัณฑ์สัตว์น้ำหว้ากอ", "photo_source_url": "", "license": "", "has_knowledge": true}, {"species_id": "SP014", "thai_name": "ปลาเปคูแดง", "aqualog_name": "ปลาเปคูแดง", "eng_name": "Red Bellied Pacu", "sci_name": "Piaractus brachypomus", "iucn": "สัตว์น้ำต่างถิ่น", "habitat": "น้ำจืด", "diet": "กินพืชและผลไม้เป็นหลัก (Herbivore/Frugivore) และกินเนื้อได้", "size": "50–80 เซนติเมตร (น้ำหนักถึง 15–25 กิโลกรัม)", "description": "รูปร่างคล้ายปลาปิรันยาแดงแต่ตัวใหญ่กว่า กรามล่างไม่ยื่นยาว และฟันไม่แหลมคมเท่าปิรันยา นิยมเลี้ยงเป็นปลาสวยงาม แต่การปล่อยลงแหล่งน้ำธรรมชาติทำให้กลายเป็นปัญหาชนิดพันธุ์ต่างถิ่น (Alien Species)", "photo_url": "https://upload.wikimedia.org/wikipedia/commons/9/91/Piaractus_brachypomus_-_Flickr_-_Dick_Culbert.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled", "photo_credit": "Dick Culbert from Gibsons, B.C., Canada / Wikimedia Commons (CC BY 2.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Piaractus_brachypomus_-_Flickr_-_Dick_Culbert.jpg", "license": "CC BY 2.0", "has_knowledge": true}, {"species_id": "SP015", "thai_name": "ปลาแก้มช้ำ", "aqualog_name": "ปลาแก้มช้ำ", "eng_name": "Red-cheek Barb", "sci_name": "Systomus orphoides", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "น้ำจืด แม่น้ำ ลำคลอง และอ่างเก็บน้ำทั่วประเทศ", "diet": "กินได้ทั้งพืชและสัตว์ (Omnivore)", "size": "โตเต็มที่ 15–25 เซนติเมตร", "description": "ทรงลำตัวค่อนข้างสูง เกล็ดสีเงินเหลือบเขียวมะกอก มีจุดเด่นคือแต้มสีแดงส้มสดบริเวณแผ่นปิดเหงือก ดูคล้ายแก้มช้ำ", "photo_url": "https://upload.wikimedia.org/wikipedia/commons/4/46/Systomus_rubripinnis.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled", "photo_credit": "S. Kulabtong / Wikimedia Commons (CC BY 3.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Systomus_rubripinnis.jpg", "license": "CC BY 3.0", "has_knowledge": true}, {"species_id": "SP016", "thai_name": "ปลากระดี่", "aqualog_name": "ปลากระดี่", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}, {"species_id": "SP017", "thai_name": "ปลาบู่ทราย", "aqualog_name": "ปลาบู่", "eng_name": "Ornate Goby", "sci_name": "Istigobius ornatus", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "น้ำเค็ม", "diet": "กินได้ทั้งพืชและสัตว์หน้าดิน (Omnivore)", "size": "โตเต็มที่ 9–11 เซนติเมตร", "description": "ผู้บริโภคหน้าดินที่ช่วยคุ้ยเขี่ยเศษซากอินทรีย์ พฤติกรรมการอมทรายแล้วพ่นออกทางเหงือกเพื่อกรองหาอาหารช่วยพลิกฟื้นหน้าทรายไม่ให้เกิดแก๊สพิษหมักหมม ทำให้พื้นตู้สะอาด", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Istigobius_ornatus_251430295.jpg/960px-Istigobius_ornatus_251430295.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "Donald Davesne / Wikimedia Commons (CC BY 4.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Istigobius_ornatus_251430295.jpg", "license": "CC BY 4.0", "has_knowledge": true}, {"species_id": "SP018", "thai_name": "ปลาแรด", "aqualog_name": "ปลาแรด", "eng_name": "Giant Gourami", "sci_name": "Osphronemus goramy", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "น้ำจืด แหล่งน้ำนิ่งขนาดใหญ่ที่มีพืชน้ำหนาแน่น เช่น บึง หนอง อ่างเก็บน้ำ และแม่น้ำไหลช้า", "diet": "กินได้ทั้งพืชและสัตว์ (Omnivore) แต่กินพืชเป็นหลัก", "size": "50–70 เซนติเมตร (น้ำหนักถึง 8–10 กิโลกรัม)", "description": "ปลาน้ำจืดขนาดใหญ่ในกลุ่มปลากระดี่ ครีบท้องคู่แรกยาวแหลมเป็นเส้นคล้ายหนวดใช้สัมผัสและคลำทาง เมื่อโตเต็มวัยส่วนหัวจะหนาขึ้นและมีโหนกเนื้อนูนเด่นชัดระหว่างนัยน์ตาคล้าย \"นอ\" ของแรด", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Giant_Goumani_%28Osphronemus_goramy%29_-_GRB.JPG/960px-Giant_Goumani_%28Osphronemus_goramy%29_-_GRB.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "George Berninger Jr. / Wikimedia Commons (CC BY-SA 3.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Giant_Goumani_(Osphronemus_goramy)_-_GRB.JPG", "license": "CC BY-SA 3.0", "has_knowledge": true}]}, {"tank_id": "B1", "tank_name": "ตู้ B1 ปลาน้ำจืดที่ไม่มีเกล็ดของไทย", "water_type": "น้ำจืด", "zone_name": "โซนสัตว์น้ำจืด", "zone_order": 1, "tank_order": 3, "tank_note": "", "species": [{"species_id": "SP020", "thai_name": "ปลาสวาย", "aqualog_name": "ปลาสวาย", "eng_name": "Striped Catfish", "sci_name": "Pangasianodon hypophthalmus", "iucn": "มีแนวโน้มใกล้สูญพันธุ์ (VU)", "habitat": "น้ำจืด", "diet": "กินได้ทั้งพืชและสัตว์ (Omnivore)", "size": "70–130 เซนติเมตร", "description": "ปลาน้ำจืดขนาดใหญ่ในวงศ์ปลาสวาย (Pangasiidae) หรือกลุ่มปลาหนัง ลำตัวเพรียวยาวแบนข้างเล็กน้อย หัวเล็กแบนราบ ปากกว้าง ตาอยู่ต่ำกว่ามุมปาก มีหนวดสั้น 2 คู่ ผิวลำตัวเรียบไม่มีเกล็ด", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Hal_-_Pangasianodon_hypophthalmus_-_1.jpg/960px-Hal_-_Pangasianodon_hypophthalmus_-_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "Emőke Dénes / Wikimedia Commons (CC BY-SA 4.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Hal_-_Pangasianodon_hypophthalmus_-_1.jpg", "license": "CC BY-SA 4.0", "has_knowledge": true}]}, {"tank_id": "B2", "tank_name": "ตู้ B2 ปลาน้ำจืดที่มีเกล็ดของไทย", "water_type": "น้ำจืด", "zone_name": "โซนสัตว์น้ำจืด", "zone_order": 1, "tank_order": 4, "tank_note": "", "species": [{"species_id": "SP001", "thai_name": "ปลากระแห", "aqualog_name": "ปลากระแห", "eng_name": "Tinfoil barb", "sci_name": "Barbonymus schwanenfeldii", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "พบตามแม่น้ำสายใหญ่ ลำธาร และอ่างเก็บน้ำ", "diet": "กินได้ทั้งพืชและสัตว์ (Omnivore)", "size": "โตเต็มที่ 35 เซนติเมตร", "description": "มีรูปร่างทรวดทรงคล้ายปลาตะเพียนขาว แต่ลำตัวจะมีประกายสีเงินแกมทองสะท้อนแสงแวววาวอย่างเด่นชัด มักอยู่รวมกันเป็นฝูงใหญ่ในระดับกลางน้ำ เป็นปลาที่ว่ายน้ำได้ปราดเปรียวและว่องไวมาก", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Barbonymus_schwanenfeldii_%26_Thorichthys_meeki.jpg/960px-Barbonymus_schwanenfeldii_%26_Thorichthys_meeki.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "Parkenings / Wikimedia Commons (CC BY-SA 4.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Barbonymus_schwanenfeldii_%26_Thorichthys_meeki.jpg", "license": "CC BY-SA 4.0", "has_knowledge": true}, {"species_id": "SP011", "thai_name": "ปลาตะเพียนทอง", "aqualog_name": "ปลาตะเพียนทอง", "eng_name": "Red-tailed Tinfoil Barb", "sci_name": "Barbonymus altus", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "น้ำจืด แม่น้ำสายใหญ่ ลำคลอง หนอง บึง และพื้นที่ราบลุ่มน้ำท่วมถึง", "diet": "กินได้ทั้งพืชและสัตว์ (Omnivore)", "size": "โตเต็มที่ 15–22 เซนติเมตร", "description": "คล้ายปลาตะเพียนขาวแต่ลำตัวกว้างและสะโพกสูงกว่า เกล็ดสีเงินระยิบระยับเหลือบทองคำอร่ามตา นิสัยรักสงบ ชอบอยู่รวมกันเป็นฝูง ว่ายน้ำปราดเปรียวว่องไว", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Aquarium_tropical_de_Pierrefitte-Nestalas_03082018_Barbus_%C3%A0_queue_rouge_Barbonymus_altus_1.jpg/960px-Aquarium_tropical_de_Pierrefitte-Nestalas_03082018_Barbus_%C3%A0_queue_rouge_Barbonymus_altus_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "Vassil / Wikimedia Commons (CC0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Aquarium_tropical_de_Pierrefitte-Nestalas_03082018_Barbus_%C3%A0_queue_rouge_Barbonymus_altus_1.jpg", "license": "CC0", "has_knowledge": true}, {"species_id": "SP021", "thai_name": "ปลาร่องไม้ตับ", "aqualog_name": "ปลาร่องไม้ตับ", "eng_name": "Bonylip Barb", "sci_name": "Osteochilus microcephalus", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "น้ำจืด แม่น้ำ ลำคลอง", "diet": "กินพืชและอินทรียสารเป็นหลัก (Herbivore/Detritivore)", "size": "โตเต็มที่ 10–15 เซนติเมตร", "description": "ปลาน้ำจืดขนาดเล็กในวงศ์ปลาตะเพียน ลำตัวเพรียวยาว ใช้ริมฝีปากหนาที่เป็นตุ่มเนื้อคอยขูดลอกกินตะไคร่น้ำ สาหร่ายขนาดเล็ก และอินทรียสารตามตอไม้ กองหิน หรือพื้นโคลน", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Osteochilus_microchephalus.jpg/960px-Osteochilus_microchephalus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "Ahsan al hidayat / Wikimedia Commons (CC BY-SA 4.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Osteochilus_microchephalus.jpg", "license": "CC BY-SA 4.0", "has_knowledge": true}, {"species_id": "SP022", "thai_name": "ปลาเสือตอ", "aqualog_name": "ปลาเสือตอ", "eng_name": "Tigerfish", "sci_name": "Datnioidessp.", "iucn": "สูญพันธุ์ในธรรมชาติ (EW)", "habitat": "น้ำจืดและน้ำกร่อยจางๆ ชอบอาศัยตามตอไม้ กองหิน หรือรากไม้", "diet": "กินเนื้อเป็นหลัก (Carnivore)", "size": "30–40 เซนติเมตร (บางชนิดถึง 50–60 เซนติเมตร)", "description": "ลำตัวป้อมสั้นแบนข้างมาก ทรงหลังยกสูงคล้ายสามเหลี่ยม พื้นตัวเหลืองนวล ทอง หรือส้มสด มีแถบสีดำสนิทพาดขวางคล้ายลายเสือโคร่ง ปากยืดหดได้กว้างเพื่อฮุบเหยื่ออย่างรวดเร็ว", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Tigerfish037.JPG/960px-Tigerfish037.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "Ginkgo100 / Wikimedia Commons (CC BY-SA 3.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Tigerfish037.JPG", "license": "CC BY-SA 3.0", "has_knowledge": true}]}, {"tank_id": "B3", "tank_name": "ตู้ B3 ปลาน้ำจืดของไทยที่ใกล้สูญพันธุ์", "water_type": "น้ำจืด", "zone_name": "โซนสัตว์น้ำจืด", "zone_order": 1, "tank_order": 5, "tank_note": "", "species": [{"species_id": "SP009", "thai_name": "ปลากราย", "aqualog_name": "ปลากราย", "eng_name": "Clown Featherback", "sci_name": "Chitala ornata", "iucn": "สัตว์น้ำท้องถิ่น / สัตว์น้ำเศรษฐกิจและปลาสวยงาม", "habitat": "น้ำจืด แม่น้ำสายใหญ่ คลอง หนอง บึง และอ่างเก็บน้ำ", "diet": "กินเนื้อเป็นหลัก (Carnivore)", "size": "โตเต็มที่ 60–100 เซนติเมตร", "description": "ลำตัวแบนข้าง สันครีบก้นยาวเชื่อมต่อกับครีบหาง ว่ายน้ำด้วยการโบกพัดครีบก้นพลิ้วไหว ลำตัวสีเทาเงิน มีจุดกลมสีดำขอบขาวเรียงเป็นแถวเหนือครีบก้นประมาณ 5–10 จุด ชอบหลบอยู่ตามตอไม้", "photo_url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Chitala_Ornata.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled", "photo_credit": "Parkourprincess / Wikimedia Commons (CC BY-SA 4.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Chitala_Ornata.jpg", "license": "CC BY-SA 4.0", "has_knowledge": true}, {"species_id": "SP023", "thai_name": "ปลายี่สกไทย", "aqualog_name": "ปลายี่สกไทย", "eng_name": "Seven-banded Barb", "sci_name": "Probarbus jullieni", "iucn": "ใกล้สูญพันธุ์อย่างยิ่ง (CR)", "habitat": "น้ำจืด", "diet": "กินได้ทั้งพืชและสัตว์ (Omnivore)", "size": "โตเต็มที่ 100–150 เซนติเมตร (หนักถึง 40–60 กิโลกรัม)", "description": "ปลาน้ำจืดขนาดใหญ่ยักษ์ในวงศ์ปลาตะเพียน ลำตัวหนาทรงกระบอก หัวแหลม มีหนวดสั้น 1 คู่ วงรอบตาสีแดงสด ผิวสีเหลืองทองหรือครีมเหลือบส้ม เป็นสัตว์น้ำคุ้มครองตาม พ.ร.บ.สงวนและคุ้มครองสัตว์ป่า ห้ามจับจากธรรมชาติเด็ดขาด ปัจจุบันกรมประมงผสมเทียมได้แล้ว", "photo_url": "https://upload.wikimedia.org/wikipedia/commons/8/88/Cyprinidae_Probarbus_jullieni_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled", "photo_credit": "NasserHalaweh / Wikimedia Commons (CC BY-SA 4.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Cyprinidae_Probarbus_jullieni_2.jpg", "license": "CC BY-SA 4.0", "has_knowledge": true}, {"species_id": "SP024", "thai_name": "ปลากรายเผือก", "aqualog_name": "ปลากรายเผือก", "eng_name": "Albino Clown Featherback", "sci_name": "Chitala ornata(Albino)", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "น้ำจืด", "diet": "กินเนื้อเป็นหลัก (Carnivore)", "size": "50–100 เซนติเมตร (น้ำหนักเฉลี่ย 2–5 กิโลกรัม)", "description": "เกิดจากความผิดปกติทางพันธุกรรม (Leucism/Albinism) ของปลากรายปกติ ทำให้ไม่สามารถสร้างเม็ดสีเข้มได้ ลำตัวสีขาวทั้งตัว จุดกลมท้ายลำตัวอาจจางลงเป็นสีเทาหรือยังคงเห็นเป็นวงขอบขาวตัดกับพื้นตัว", "photo_url": "images/22_chitala_ornata_albino.jpg", "photo_credit": "พิพิธภัณฑ์สัตว์น้ำหว้ากอ", "photo_source_url": "", "license": "", "has_knowledge": true}, {"species_id": "SP025", "thai_name": "ปลาสะตือ", "aqualog_name": "ปลาสะตือ", "eng_name": "Giant Featherback", "sci_name": "Chitala lopis", "iucn": "ใกล้สูญพันธุ์อย่างยิ่ง (CR)", "habitat": "น้ำจืด", "diet": "กินเนื้อเป็นหลัก (Carnivore)", "size": "60–100 เซนติเมตร (ยาวได้สูงสุดถึง 1.5 เมตร)", "description": "ปลาน้ำจืดขนาดใหญ่ยักษ์ในวงศ์ปลากราย ลำตัวแบนข้างมาก หลังยกสูงเป็นสันหนา ครีบก้นและครีบหางเชื่อมเป็นเนื้อเดียว จุดต่างจากปลากรายคือลำตัวเรียบเนียน ไม่มีจุดกลมสีดำ (บางตัวอาจมีจุดดำดวงเดี่ยวที่โคนครีบหู)", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Chitala_cf._lopis_%2810.3897-BDJ.11.e100337%29_Figure_2.jpg/960px-Chitala_cf._lopis_%2810.3897-BDJ.11.e100337%29_Figure_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "Aqmal-Naser et al. (2023) / Wikimedia Commons (CC BY 4.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Chitala_cf._lopis_(10.3897-BDJ.11.e100337)_Figure_2.jpg", "license": "CC BY 4.0", "has_knowledge": true}, {"species_id": "SP026", "thai_name": "ปลากระโห้", "aqualog_name": "ปลากระโห้", "eng_name": "Siamese Giant Carp", "sci_name": "Catlocarpio siamensis", "iucn": "ใกล้สูญพันธุ์อย่างยิ่ง (CR)", "habitat": "น้ำจืด", "diet": "แพลงก์ตอนและพืชน้ำเป็นหลัก (Phytoplankton/Detritivore)", "size": "150–300 เซนติเมตร (หนักได้ถึง 100–300 กิโลกรัม)", "description": "ปลาน้ำจืดขนาดใหญ่ยักษ์ที่มีสัดส่วนเป็นเอกลักษณ์ ส่วนหัวกว้างและโตมากเมื่อเทียบกับลำตัว ปากกว้างทู่อยู่ด้านล่าง ไม่มีหนวด เกล็ดขนาดใหญ่หนาสีเทาอมดำหรือเขียวมะกอกเข้ม ว่ายน้ำเชื่องช้าสง่างามและทรงพลัง ปัจจุบันกรมประมงเพาะพันธุ์ได้สำเร็จ", "photo_url": "https://upload.wikimedia.org/wikipedia/commons/3/31/Cyprinidae_Catlocarpio_siamensis_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled", "photo_credit": "NasserHalaweh / Wikimedia Commons (CC BY-SA 4.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Cyprinidae_Catlocarpio_siamensis_2.jpg", "license": "CC BY-SA 4.0", "has_knowledge": true}, {"species_id": "SP027", "thai_name": "ปลาตองลาย", "aqualog_name": "ปลาตองลาย", "eng_name": "Royal Knifefish", "sci_name": "Chitala blanci", "iucn": "ใกล้มีแนวโน้มสูญพันธุ์ (NT)", "habitat": "น้ำจืด", "diet": "กินเนื้อเป็นหลัก (Carnivore)", "size": "50–90 เซนติเมตร (หนักได้ถึง 5–7 กิโลกรัม)", "description": "จุดต่างจากปลากรายทั่วไป: ปลาตองลายจะมีจุดและเส้นลายเสือขีดทั่วตัวตั้งแต่กลางลำตัวไปจนถึงปลายหาง (ไม่จำกัดแค่แถวจุดท้ายลำตัวเหมือนปลากราย) และรูปทรงหัวจะเรียวแหลม หน้าค่อนข้างงุ้มกว่า", "photo_url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Chitala_blanci.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled", "photo_credit": "BEDO (Thailand) / Wikimedia Commons (CC BY-SA 4.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Chitala_blanci.jpg", "license": "CC BY-SA 4.0", "has_knowledge": true}]}, {"tank_id": "B4", "tank_name": "ตู้ B4 ปลาที่มีอวัยวะพิเศษช่วยหายใจ", "water_type": "น้ำจืด", "zone_name": "โซนสัตว์น้ำจืด", "zone_order": 1, "tank_order": 6, "tank_note": "", "species": [{"species_id": "SP028", "thai_name": "ปลาหมอไทย", "aqualog_name": "ปลาหมอไทย", "eng_name": "Climbing Perch", "sci_name": "Anabas testudineus", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "น้ำจืด พบได้แทบทุกแหล่งน้ำตั้งแต่แม่น้ำ ลำคลอง หนอง บึง จนถึงร่องน้ำในสวน", "diet": "กินเนื้อและสิ่งมีชีวิตขนาดเล็กเป็นหลัก (Carnivore/Insectivore)", "size": "โตเต็มที่ 15–25 เซนติเมตร", "description": "เดินและปีนข้ามฝั่งบนบกได้ในช่วงฝนตกหนัก โดยใช้แผ่นปิดเหงือกที่มีหนามคมค้ำยันดินร่วมกับการสะบัดหาง และมีอวัยวะช่วยหายใจพิเศษ (Labyrinth organ) ฮุบอากาศได้โดยตรง ทนต่อน้ำเน่าเสียหรือขาดน้ำได้นานเป็นวันๆ ตราบใดที่ตัวยังชื้น", "photo_url": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Anabas_testudineus.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled", "photo_credit": "Sahat Ratmuangkhwang / Wikimedia Commons (CC BY 3.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Anabas_testudineus.png", "license": "CC BY 3.0", "has_knowledge": true}, {"species_id": "SP029", "thai_name": "ปลาแรดเผือก", "aqualog_name": "ปลาแรดเผือก", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}, {"species_id": "SP030", "thai_name": "ปลาชะโด", "aqualog_name": "ปลาชะโด", "eng_name": "Indonesian Snakehead", "sci_name": "Channa micropeltes", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "น้ำจืด", "diet": "กินเนื้อเป็นหลัก (Carnivore)", "size": "70–130 เซนติเมตร (หนักถึง 10–20 กิโลกรัม)", "description": "นักล่าที่ทรหดและทนทานต่อสภาพแวดล้อมวิกฤต เพราะมีอวัยวะช่วยหายใจพิเศษ \"Suprabranchial organ\" (โพรงอากาศเหนือกะโหลกเหงือกที่มีเส้นเลือดฝอยหนาแน่น) กักเก็บอากาศเมื่อว่ายขึ้นมาผุดฮุบอากาศที่ผิวน้ำและแลกเปลี่ยนออกซิเจนเข้าสู่กระแสเลือดโดยตรง", "photo_url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Channa_micropeltes%2C.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled", "photo_credit": "BEDO (Thailand) / Wikimedia Commons (CC BY-SA 4.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Channa_micropeltes,.jpg", "license": "CC BY-SA 4.0", "has_knowledge": true}]}, {"tank_id": "B5", "tank_name": "ตู้ B5 ปลาน้ำจืดสวยงาม (ปลาหมอสีมาลาวี)", "water_type": "น้ำจืด", "zone_name": "โซนสัตว์น้ำจืด", "zone_order": 1, "tank_order": 7, "tank_note": "", "species": [{"species_id": "SP031", "thai_name": "ปลาหมอสีมาลาวี", "aqualog_name": "ปลาหมอสีแตงไทย", "eng_name": "Malawi Cichlid", "sci_name": "Aulonocaraspp. /Pseudotropheusspp.", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "น้ำจืด (*ป้ายต้นฉบับระบุแหล่งน้ำนิ่งที่มีพืชน้ำหนาแน่น ควรตรวจแก้เป็นทะเลสาบมาลาวี)", "diet": "กินได้ทั้งพืชและสัตว์ (Omnivore)", "size": "โตเต็มที่ 10–25 เซนติเมตร", "description": "ปลาน้ำจืดสีสันฉูดฉาดจัดจ้านและเกล็ดสะท้อนแสงราวกับปลาทะเล จนได้ฉายา \"แนวปะการังแห่งน้ำจืด\" (Freshwater Coral Reef) กระฉับกระเฉง ว่ายน้ำตลอดเวลา หวงถิ่นและก้าวร้าวปานกลางถึงสูง นิยมเลี้ยงรวมเป็นฝูงใหญ่ในตู้โขดหินเพื่อลดการไล่กัดกันเอง", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Aulonocara_20241123.jpg/960px-Aulonocara_20241123.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "Rjcastillo / Wikimedia Commons (CC BY-SA 4.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Aulonocara_20241123.jpg", "license": "CC BY-SA 4.0", "has_knowledge": true}]}, {"tank_id": "B6", "tank_name": "ตู้ B6 ปลาน้ำจืดสวยงาม (ปลาหมอนกแก้ว)", "water_type": "น้ำจืด", "zone_name": "โซนสัตว์น้ำจืด", "zone_order": 1, "tank_order": 8, "tank_note": "", "species": [{"species_id": "SP032", "thai_name": "ปลานกแก้วเหลือง", "aqualog_name": "ปลานกแก้วเหลือง", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}, {"species_id": "SP033", "thai_name": "ปลาหมอนกแก้ว", "aqualog_name": "ปลานกแก้วแดง", "eng_name": "Parrot Cichlid", "sci_name": "Cichlasomasp.", "iucn": "สายพันธุ์เพาะเลี้ยง/ลูกผสม", "habitat": "ไม่มีในธรรมชาติ เกิดจากการผสมข้ามสายพันธุ์โดยมนุษย์ในระบบปิด", "diet": "กินได้ทั้งพืชและสัตว์ (Omnivore)", "size": "โตเต็มที่ 15–25 เซนติเมตร", "description": "ปลาลูกผสมยอดนิยมในตระกูลปลาหมอสี จุดเด่นคือลำตัวกลมป้อมคล้ายลูกบอล สันหลังโหนกสูง และปากเล็กงุ้มคล้ายจะงอยปากนกแก้วทำให้หุบปากไม่สนิท โตเต็มวัยมีสีส้มสดถึงแดงเพลิง อึด ทนทาน ขี้เล่น ฉลาด และเชื่องกับผู้เลี้ยง", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Blood_parrot_cichlid.jpg/960px-Blood_parrot_cichlid.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "LIS ARISH / Wikimedia Commons (CC BY 4.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Blood_parrot_cichlid.jpg", "license": "CC BY 4.0", "has_knowledge": true}, {"species_id": "SP034", "thai_name": "ปลานกแก้วเลิฟ", "aqualog_name": "ปลานกแก้วเลิฟ", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}]}, {"tank_id": "C1", "tank_name": "ตู้ C1 ปลาน้ำจืด (ปลากลับหัว-แบล็คโกสต์)", "water_type": "น้ำจืด", "zone_name": "โซนสัตว์น้ำจืด", "zone_order": 1, "tank_order": 9, "tank_note": "", "species": [{"species_id": "SP035", "thai_name": "ปลาแบลคโกส", "aqualog_name": "ปลาแบลคโกส", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}, {"species_id": "SP036", "thai_name": "ปลากลับหัว", "aqualog_name": "ปลากลับหัว", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}, {"species_id": "SP037", "thai_name": "ปลางวงช้างจมูกสั้น", "aqualog_name": "ปลางวงช้างจมูกสั้น", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}, {"species_id": "SP038", "thai_name": "ปลานกแก้วบลูไทเกอร์", "aqualog_name": "ปลานกแก้วบลูไทเกอร์", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}]}, {"tank_id": "C2", "tank_name": "ตู้ C2 ปลาปอมปาดัวร์", "water_type": "น้ำจืด", "zone_name": "โซนสัตว์น้ำจืด", "zone_order": 1, "tank_order": 10, "tank_note": "", "species": [{"species_id": "SP042", "thai_name": "ปลาแป้น", "aqualog_name": "ปลาแป้น", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}, {"species_id": "SP043", "thai_name": "ปลาเทวดา", "aqualog_name": "ปลาเทวดา", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}, {"species_id": "SP044", "thai_name": "ปลาแพะกลับหัว", "aqualog_name": "ปลาแพะกลับหัว", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}]}, {"tank_id": "C3", "tank_name": "ตู้ C3 ปลาเทวดา", "water_type": "น้ำจืด", "zone_name": "โซนสัตว์น้ำจืด", "zone_order": 1, "tank_order": 11, "tank_note": "", "species": [{"species_id": "SP039", "thai_name": "ปลาหมูอินโด", "aqualog_name": "ปลาหมูอินโด", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}, {"species_id": "SP040", "thai_name": "ปลาปอมปาดัวร์", "aqualog_name": "ปลาปอมปาดัวร์", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}, {"species_id": "SP041", "thai_name": "ปลาก้างพระร่วง", "aqualog_name": "ปลาก้างพระร่วง", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}, {"species_id": "SP042", "thai_name": "ปลาแป้น", "aqualog_name": "ปลาแป้น", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}]}, {"tank_id": "บ่อน้ำตก", "tank_name": "บ่อน้ำตก ปลาน้ำจืดต่างประเทศ", "water_type": "น้ำจืด", "zone_name": "โซนสัตว์น้ำจืด", "zone_order": 1, "tank_order": 12, "tank_note": "", "species": [{"species_id": "SP036", "thai_name": "ปลากลับหัว", "aqualog_name": "ปลากลับหัว", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}, {"species_id": "SP045", "thai_name": "ปลาคาร์พ", "aqualog_name": "ปลาคาร์พ", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}, {"species_id": "SP046", "thai_name": "ปลาซัคเกอร์", "aqualog_name": "ปลาซัคเกอร์", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}, {"species_id": "SP047", "thai_name": "ปลาอัลลิเกเตอร์", "aqualog_name": "ปลาอัลลิเกเตอร์", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}]}, {"tank_id": "ลำธาร", "tank_name": "ลำธาร", "water_type": "น้ำจืด", "zone_name": "โซนสัตว์น้ำจืด", "zone_order": 1, "tank_order": 13, "tank_note": "", "species": [{"species_id": "SP048", "thai_name": "ปลาซิวข้างขวานใหญ่", "aqualog_name": "ปลาซิวข้างขวานใหญ่", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}, {"species_id": "SP049", "thai_name": "ปลาเซเป้", "aqualog_name": "ปลาเซเป้", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}, {"species_id": "SP050", "thai_name": "ปลารัมมี่โนส", "aqualog_name": "ปลารัมมี่โนส", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}, {"species_id": "SP051", "thai_name": "ปลาซิวอ้าว", "aqualog_name": "ปลาซิวอ้าว", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}, {"species_id": "SP052", "thai_name": "ปลากริม", "aqualog_name": "ปลากริม", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}, {"species_id": "SP053", "thai_name": "ปลากระสูบจุด", "aqualog_name": "ปลากระสูบจุด", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}, {"species_id": "SP054", "thai_name": "ปลาเล็บมือนาง", "aqualog_name": "ปลาเล็บมือนาง", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}]}, {"tank_id": "A3", "tank_name": "ตู้ A3 ระบบนิเวศป่าชายเลน", "water_type": "น้ำเค็ม", "zone_name": "โซนสัตว์น้ำเค็มและแนวปะการัง", "zone_order": 2, "tank_order": 14, "tank_note": "", "species": [{"species_id": "SP055", "thai_name": "ปลาตะกรับเสือดาว", "aqualog_name": "ปลาตะกรับเสือดาว", "eng_name": "Spotted Scat", "sci_name": "Scatophagus argus", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "น้ำเค็มและน้ำกร่อย ตามชายฝั่งหรือปากแม่น้ำ ปรับตัวในน้ำจืดได้", "diet": "กินได้ทั้งพืชและสัตว์ / ซากสิ่งมีชีวิต (Omnivore/Detritivore)", "size": "โตเต็มที่ 20–30 เซนติเมตร", "description": "ปลาน้ำกร่อยลำตัวแบนข้างทรงป้อมคล้ายสี่เหลี่ยม ผิวสีเขียวมะกอกเหลือบเงินหรือทอง มีจุดกลมสีดำกระจายทั่วตัวคล้ายลายเสือดาว วัยอ่อนมีแถบสีส้มหรือแดงที่หัวและหลัง ชอบอยู่เป็นฝูงและนิยมเลี้ยงกินตะไคร่ในตู้ปลา", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Scatophagus_argus.jpg/960px-Scatophagus_argus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "Fokko Toelstede, Wikipedia-User „Nyks“ / Wikimedia Commons (CC BY-SA 3.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Scatophagus_argus.jpg", "license": "CC BY-SA 3.0", "has_knowledge": true}, {"species_id": "SP056", "thai_name": "ปลาเฉี่ยวหิน", "aqualog_name": "ปลาเฉี่ยวหิน", "eng_name": "Silver Moony", "sci_name": "Monodactylus argenteus", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "น้ำเค็มและน้ำกร่อย ตามชายฝั่งทะเลหรือปากแม่น้ำ ปรับตัวในน้ำจืดได้", "diet": "กินได้ทั้งพืชและสัตว์ (Omnivore)", "size": "โตเต็มที่ 15–25 เซนติเมตร", "description": "รูปร่างแปลกตาและโดดเด่นมาก ลำตัวแบนข้างมาก ทรงป้อมสั้นและลึกคล้ายรูปสี่เหลี่ยมข้าวหลามตัดหรือใบโพธิ์ เกล็ดสีเงินแวววาว สามารถปรับตัวอยู่ในน้ำจืดสนิทได้และนิยมเลี้ยงเป็นปลาสวยงาม", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Monodactylus_argenteus_%28Silver_Linglung%29.jpg/960px-Monodactylus_argenteus_%28Silver_Linglung%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "22Kartika / Wikimedia Commons (CC BY-SA 4.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Monodactylus_argenteus_(Silver_Linglung).jpg", "license": "CC BY-SA 4.0", "has_knowledge": true}]}, {"tank_id": "A4", "tank_name": "ตู้ A4 ระบบนิเวศหาดหินและหาดทราย", "water_type": "น้ำเค็ม", "zone_name": "โซนสัตว์น้ำเค็มและแนวปะการัง", "zone_order": 2, "tank_order": 15, "tank_note": "", "species": [{"species_id": "SP057", "thai_name": "ปลาข้างลาย", "aqualog_name": "ปลาข้างลาย", "eng_name": "Tiger Perch", "sci_name": "Terapon jarbua", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "น้ำกร่อยและน้ำเค็ม พบชุกชุมตามชายฝั่งทะเล", "diet": "กินได้ทั้งพืชและสัตว์ (Omnivore)", "size": "โตเต็มที่ 15–30 เซนติเมตร", "description": "วงศ์ปลาครืดคราด (Terapontidae) ผิวสีเทาเงินแวววาว มีแถบสีดำเข้ม 3–4 เส้นพาดตามยาวโค้งลงตามแนวหน้าท้องคล้ายลายเสือ และมีแต้มสีดำขนาดใหญ่บนครีบหลังอันแรก ปราดเปรียว หากินเป็นฝูงใหญ่", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Crescent_Grunter_or_Tiger_Perch..jpg/960px-Crescent_Grunter_or_Tiger_Perch..jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "Jeevitha VM / Wikimedia Commons (CC BY-SA 4.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Crescent_Grunter_or_Tiger_Perch..jpg", "license": "CC BY-SA 4.0", "has_knowledge": true}, {"species_id": "SP058", "thai_name": "ปลากด", "aqualog_name": "ปลากด", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}]}, {"tank_id": "B7", "tank_name": "ตู้ B7 ปลาเศรษฐกิจของไทย", "water_type": "น้ำเค็ม", "zone_name": "โซนสัตว์น้ำเค็มและแนวปะการัง", "zone_order": 2, "tank_order": 16, "tank_note": "", "species": [{"species_id": "SP060", "thai_name": "ปลากะรังดอกแดง", "aqualog_name": "ปลากะรังดอกแดง", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}]}, {"tank_id": "B8", "tank_name": "ตู้ B8 ปลาทะเลมีพิษ", "water_type": "น้ำเค็ม", "zone_name": "โซนสัตว์น้ำเค็มและแนวปะการัง", "zone_order": 2, "tank_order": 17, "tank_note": "", "species": [{"species_id": "SP061", "thai_name": "ปลาสลิดหินจุดขาว", "aqualog_name": "ปลาสลิดหินจุดขาว", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}, {"species_id": "SP062", "thai_name": "ปลาสลิดทะเล", "aqualog_name": "ปลาสลิดทะเล", "eng_name": "Foxface Rabbitfish", "sci_name": "Siganus vulpinus", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "น้ำเค็ม", "diet": "กินพืชเป็นหลัก (Herbivore)", "size": "โตเต็มที่ 20–25 เซนติเมตร", "description": "วงศ์ปลาสลิดทะเล (Siganidae) ลำตัวแบนข้าง มีจะงอยปากยื่นยาวคล้ายใบหน้าสุนัขจิ้งจอก รักสงบแต่ตื่นตกใจง่าย ชอบหากินเป็นคู่หรือกลุ่มเล็กตามแนวปะการัง ขยันแทะเล็มสาหร่าย", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Foxface_rabbitfish_%28Siganus_vulpinus%29_%2828822255057%29.jpg/960px-Foxface_rabbitfish_%28Siganus_vulpinus%29_%2828822255057%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "Rickard Zerpe / Wikimedia Commons (CC BY 2.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Foxface_rabbitfish_(Siganus_vulpinus)_(28822255057).jpg", "license": "CC BY 2.0", "has_knowledge": true}]}, {"tank_id": "B9", "tank_name": "ตู้ B9 สัตว์ทะเลที่เป็นอันตราย", "water_type": "น้ำเค็ม", "zone_name": "โซนสัตว์น้ำเค็มและแนวปะการัง", "zone_order": 2, "tank_order": 18, "tank_note": "", "species": [{"species_id": "SP055", "thai_name": "ปลาตะกรับเสือดาว", "aqualog_name": "ปลาตะกรับเสือดาว", "eng_name": "Spotted Scat", "sci_name": "Scatophagus argus", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "น้ำเค็มและน้ำกร่อย ตามชายฝั่งหรือปากแม่น้ำ ปรับตัวในน้ำจืดได้", "diet": "กินได้ทั้งพืชและสัตว์ / ซากสิ่งมีชีวิต (Omnivore/Detritivore)", "size": "โตเต็มที่ 20–30 เซนติเมตร", "description": "ปลาน้ำกร่อยลำตัวแบนข้างทรงป้อมคล้ายสี่เหลี่ยม ผิวสีเขียวมะกอกเหลือบเงินหรือทอง มีจุดกลมสีดำกระจายทั่วตัวคล้ายลายเสือดาว วัยอ่อนมีแถบสีส้มหรือแดงที่หัวและหลัง ชอบอยู่เป็นฝูงและนิยมเลี้ยงกินตะไคร่ในตู้ปลา", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Scatophagus_argus.jpg/960px-Scatophagus_argus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "Fokko Toelstede, Wikipedia-User „Nyks“ / Wikimedia Commons (CC BY-SA 3.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Scatophagus_argus.jpg", "license": "CC BY-SA 3.0", "has_knowledge": true}, {"species_id": "SP063", "thai_name": "ปลาไหลมอเรย์หินอ่อน", "aqualog_name": "ปลาไหลมอเลย์", "eng_name": "Laced Moray", "sci_name": "Gymnothorax favagineus", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "น้ำเค็ม ตามแนวกองหินใต้น้ำและแนวปะการังที่สมบูรณ์", "diet": "กินเนื้อเป็นหลัก (Carnivore)", "size": "โตเต็มที่ 2.5–3 เมตร", "description": "ชอบอาศัยในโพรงถ้ำหรือซอกหิน ยื่นเฉพาะหัวออกมาอ้า-หุบปากตลอดเวลาเพื่อหายใจและรอพุ่งฉกเหยื่ออย่างรวดเร็ว จัดเป็นสัตว์อันตรายระดับท็อป ฟันคมกริบโค้งไปด้านหลังจับแล้วไม่ปล่อย แรงขบกรามมหาศาล", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Gymnothorax_favagineus_2.jpg/960px-Gymnothorax_favagineus_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "jon hanson from london, UK / Wikimedia Commons (CC BY-SA 2.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Gymnothorax_favagineus_2.jpg", "license": "CC BY-SA 2.0", "has_knowledge": true}, {"species_id": "SP064", "thai_name": "ปลาพยาบาล", "aqualog_name": "ปลาพยาบาล", "eng_name": "Bluestreak Cleaner Wrasse", "sci_name": "Labroides dimidiatus", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "น้ำเค็ม", "diet": "กินปรสิตเป็นหลัก (Carnivore)", "size": "โตเต็มที่ 10–14 เซนติเมตร", "description": "วงศ์ปลานกขุนทอง (Labridae) มีความสำคัญต่อแนวปะการังอย่างยิ่งด้วยพฤติกรรมตั้ง \"สถานีทำความสะอาด\" กำจัดปรสิตและเนื้อเยื่อตายให้ปลาชนิดอื่น ฉลาด คล่องแคล่ว ว่ายโยกย้ายลำตัวตลอดเวลาเพื่อดึงดูดลูกค้า", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Bluestreak_Cleaner_Wrasses_%28Labroides_dimidiatus%29_%288473254957%29.jpg/960px-Bluestreak_Cleaner_Wrasses_%28Labroides_dimidiatus%29_%288473254957%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "Bernard DUPONT from FRANCE / Wikimedia Commons (CC BY-SA 2.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Bluestreak_Cleaner_Wrasses_(Labroides_dimidiatus)_(8473254957).jpg", "license": "CC BY-SA 2.0", "has_knowledge": true}, {"species_id": "SP065", "thai_name": "ปลาตะกรับหน้าแดง", "aqualog_name": "ปลาตะกรับหน้าแดง", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}]}, {"tank_id": "B10", "tank_name": "ตู้ B10 ระบบนิเวศหญ้าทะเล", "water_type": "น้ำเค็ม", "zone_name": "โซนสัตว์น้ำเค็มและแนวปะการัง", "zone_order": 2, "tank_order": 19, "tank_note": "", "species": [{"species_id": "SP066", "thai_name": "ปลาหูช้าง", "aqualog_name": "ปลาหูช้าง", "eng_name": "Batfish", "sci_name": "Plataxspp.", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "น้ำเค็มและน้ำกร่อย", "diet": "กินได้ทั้งพืชและสัตว์ (Omnivore)", "size": "40–60 เซนติเมตร (ขึ้นอยู่กับชนิด)", "description": "ลำตัวแบนข้างมาก มีพัฒนาการสรีระน่าทึ่ง ในวัยเด็กมีครีบหลังและครีบก้นแผ่ยาวโย่งคล้ายปีกค้างคาวหรือใบไม้ เมื่อโตขึ้นครีบจะหดสั้นลงส่วนลำตัวขยายกว้างกลมคล้ายจานบิน ว่ายน้ำเชื่องช้า", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Ephippidae_Platax_teira_1.jpg/960px-Ephippidae_Platax_teira_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "NasserHalaweh / Wikimedia Commons (CC BY-SA 4.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Ephippidae_Platax_teira_1.jpg", "license": "CC BY-SA 4.0", "has_knowledge": true}, {"species_id": "SP067", "thai_name": "ปลาตาเหลือก", "aqualog_name": "ปลาตาเหลือก", "eng_name": "Indo-Pacific Tarpon", "sci_name": "Megalops cyprinoides", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "น้ำเค็ม น้ำกร่อย และน้ำจืด", "diet": "กินเนื้อเป็นหลัก (Carnivore)", "size": "50–100 เซนติเมตร", "description": "ปลากระดูกแข็งโบราณที่มีสายวิวัฒนาการยาวนาน ลำตัวเพรียวยาวคล้ายปลาทูขนาดใหญ่ เกล็ดสีเงินแวววาว จุดเด่นคือดวงตากลมโตขนาดใหญ่และปากเฉียงขึ้นด้านบน ว่ายน้ำรวดเร็วปราดเปรียว ชอบรวมฝูงระดับผิวน้ำถึงกลางน้ำ", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Megalopidae_Megalops_cyprinoides_1.1.jpg/960px-Megalopidae_Megalops_cyprinoides_1.1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "NasserHalaweh / Wikimedia Commons (CC BY-SA 4.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Megalopidae_Megalops_cyprinoides_1.1.jpg", "license": "CC BY-SA 4.0", "has_knowledge": true}]}, {"tank_id": "B11", "tank_name": "ตู้ B11 ระบบนิเวศแนวปะการัง", "water_type": "น้ำเค็ม", "zone_name": "โซนสัตว์น้ำเค็มและแนวปะการัง", "zone_order": 2, "tank_order": 20, "tank_note": "", "species": [{"species_id": "SP068", "thai_name": "ปลาผีเสื้อคอขาว", "aqualog_name": "ปลาผีเสื้อคอขาว", "eng_name": "Collare Butterflyfish", "sci_name": "Chaetodon collare", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "น้ำเค็ม แนวปะการังที่สมบูรณ์", "diet": "กินสิ่งมีชีวิตขนาดเล็ก รวมถึงตัวอ่อนของปะการัง", "size": "โตเต็มที่ 16–18 เซนติเมตร", "description": "กลุ่มปลาผีเสื้อที่มีสีสันฉูดฉาดและลวดลายงดงาม รูปร่างกลมป้อมแบนข้างมาก ปากยื่นยาวคล้ายหลอดหรือคีมสำหรับจิกแทะสิ่งมีชีวิตตามซอกปะการัง ว่ายน้ำคล่องแคล่ว มักอยู่เป็นคู่หรือฝูงเล็ก เป็นดัชนีชี้วัดความสมบูรณ์ของแนวปะการัง", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Chaetodon_collare_174126452.jpg/960px-Chaetodon_collare_174126452.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "luluchouette / Wikimedia Commons (CC BY 4.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Chaetodon_collare_174126452.jpg", "license": "CC BY 4.0", "has_knowledge": true}, {"species_id": "SP069", "thai_name": "ปลาผีเสื้อลายไขว้ท้ายดำ", "aqualog_name": "ปลาผีเสื้อลายไขว้ท้ายดำ", "eng_name": "Indian Vagabond Butterflyfish", "sci_name": "Chaetodon decussatus", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "น้ำเค็ม แนวปะการังที่สมบูรณ์", "diet": "กินสิ่งมีชีวิตขนาดเล็ก รวมถึงตัวอ่อนของปะการัง", "size": "โตเต็มที่ 20 เซนติเมตร", "description": "กลุ่มปลาผีเสื้อแนวปะการัง (บนป้ายระบุชื่ออังกฤษ Indiabond Butterflyfish) รูปร่างกลมป้อมแบนข้างมาก ปากยื่นยาวสำหรับจิกแทะอาหารตามซอกหิน อยู่เป็นคู่หรือฝูงเล็ก และเป็นดัชนีชี้วัดความสมบูรณ์ของแนวปะการัง", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Bep_chaetodon_decussatus.jpg/960px-Bep_chaetodon_decussatus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "Bernard E. Picton BernardP / Wikimedia Commons (CC BY-SA 4.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Bep_chaetodon_decussatus.jpg", "license": "CC BY-SA 4.0", "has_knowledge": true}, {"species_id": "SP070", "thai_name": "ปลาผีเสื้อลายไขว้ท้ายตรง", "aqualog_name": "ปลาผีเสื้อลายไขว้ท้ายตรง", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}, {"species_id": "SP071", "thai_name": "ปลาผีเสื้อกระจิบปากยาว", "aqualog_name": "ปลาผีเสื้อกระจิบปากยาว", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}, {"species_id": "SP072", "thai_name": "ปลาผีเสื้อนกกระจิบปากสั้น", "aqualog_name": "ปลาผีเสื้อนกกระจิบปากสั้น", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}, {"species_id": "SP073", "thai_name": "ปลาผีเสื้อแปดเส้น", "aqualog_name": "ปลาผีเสื้อแปดเส้น", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}]}, {"tank_id": "B12", "tank_name": "ตู้ B12 ปลาขนาดใหญ่ในแนวปะการังฝั่งอ่าวไทย", "water_type": "น้ำเค็ม", "zone_name": "โซนสัตว์น้ำเค็มและแนวปะการัง", "zone_order": 2, "tank_order": 21, "tank_note": "", "species": [{"species_id": "SP074", "thai_name": "ปลาขี้ตังเบ็ด", "aqualog_name": "ปลาขี้ตังเบ็ดครีบเหลือง", "eng_name": "Chocolate Surgeonfish", "sci_name": "Acanthurus pyroferus", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "น้ำเค็ม แนวปะการังที่สมบูรณ์", "diet": "กินพืชและตะกอนเป็นหลัก (Herbivore/Detritivore)", "size": "โตเต็มที่ 20–25 เซนติเมตร", "description": "วงศ์ปลาขี้ตังเบ็ด รักสงบแต่ตื่นตัวว่ายน้ำตลอดเวลา รักสันโดษมักหากินตามลำพังหรือเป็นคู่ ทำหน้าที่เป็น \"ผู้ช่วยควบคุมตะไคร่น้ำ\" คอยตอดกินสาหร่ายตลอดวันเพื่อปกป้องแนวปะการัง", "photo_url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Acanthurus_pyroferus_Juvenil.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled", "photo_credit": "Rick Stuart-Smith / Reef life Survey / Wikimedia Commons (CC BY 3.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Acanthurus_pyroferus_Juvenil.jpg", "license": "CC BY 3.0", "has_knowledge": true}, {"species_id": "SP075", "thai_name": "ปลากล้วยหางเหลือง", "aqualog_name": "ปลากล้วยหางเหลือง", "eng_name": "Yellowback Fusilier", "sci_name": "Caesiosp.", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "น้ำเค็ม", "diet": "กินสัตว์ขนาดเล็กเป็นหลัก (Planktivore)", "size": "โตเต็มที่ 30–40 เซนติเมตร", "description": "วงศ์ปลาหางเหลือง (Caesionidae) รูปร่างเพรียวยาวทรงกระสวยหรือตอร์ปิโดลดแรงเสียดทานน้ำได้ดีเยี่ยม ลำตัวล่างสีขาวเงินปนฟ้าอมเทา กระฉับกระเฉง ว่องไว ชอบรวมฝูงขนาดใหญ่นับพันนับหมื่นตัว", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Blue_and_yellow_fusilier_%28Caesio_teres%29_%2845998127474%29_%28cropped%29.jpg/960px-Blue_and_yellow_fusilier_%28Caesio_teres%29_%2845998127474%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "Rickard Zerpe / Wikimedia Commons (CC BY 2.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Blue_and_yellow_fusilier_(Caesio_teres)_(45998127474)_(cropped).jpg", "license": "CC BY 2.0", "has_knowledge": true}, {"species_id": "SP076", "thai_name": "ปลากะพงข้างปาน", "aqualog_name": "ปลากะพงข้างปาน", "eng_name": "Russell's Snapper", "sci_name": "Lutjanus russellii", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "น้ำเค็มและน้ำกร่อย แนวปะการัง กองหิน ปากแม่น้ำ และป่าชายเลน", "diet": "กินสัตว์ (Carnivore) ชอบสัตว์หน้าดินเปลือกแข็งเป็นหลัก", "size": "โตเต็มที่ 30–50 เซนติเมตร", "description": "จุดเด่นคือแต้มสีดำใหญ่คล้าย \"ปาน\" บริเวณส่วนหลังค่อนไปทางโคนหาง (เหนือเส้นข้างลำตัว) เห็นชัดทั้งวัยอ่อนและตัวเต็มวัย ลูกปลาอาศัยหลบภัยตามรากไม้ป่าชายเลนก่อนอพยพสู่แนวปะการังน้ำลึกเมื่อโต", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Lutjanidae_Lutjanus_russellii_1.jpg/960px-Lutjanidae_Lutjanus_russellii_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "NasserHalaweh / Wikimedia Commons (CC BY-SA 4.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Lutjanidae_Lutjanus_russellii_1.jpg", "license": "CC BY-SA 4.0", "has_knowledge": true}]}, {"tank_id": "B13", "tank_name": "ตู้ B13 ปลาขนาดเล็กในแนวปะการังฝั่งอ่าวไทย", "water_type": "น้ำเค็ม", "zone_name": "โซนสัตว์น้ำเค็มและแนวปะการัง", "zone_order": 2, "tank_order": 22, "tank_note": "", "species": [{"species_id": "SP064", "thai_name": "ปลาพยาบาล", "aqualog_name": "ปลาพยาบาล", "eng_name": "Bluestreak Cleaner Wrasse", "sci_name": "Labroides dimidiatus", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "น้ำเค็ม", "diet": "กินปรสิตเป็นหลัก (Carnivore)", "size": "โตเต็มที่ 10–14 เซนติเมตร", "description": "วงศ์ปลานกขุนทอง (Labridae) มีความสำคัญต่อแนวปะการังอย่างยิ่งด้วยพฤติกรรมตั้ง \"สถานีทำความสะอาด\" กำจัดปรสิตและเนื้อเยื่อตายให้ปลาชนิดอื่น ฉลาด คล่องแคล่ว ว่ายโยกย้ายลำตัวตลอดเวลาเพื่อดึงดูดลูกค้า", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Bluestreak_Cleaner_Wrasses_%28Labroides_dimidiatus%29_%288473254957%29.jpg/960px-Bluestreak_Cleaner_Wrasses_%28Labroides_dimidiatus%29_%288473254957%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "Bernard DUPONT from FRANCE / Wikimedia Commons (CC BY-SA 2.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Bluestreak_Cleaner_Wrasses_(Labroides_dimidiatus)_(8473254957).jpg", "license": "CC BY-SA 2.0", "has_knowledge": true}, {"species_id": "SP077", "thai_name": "ปลาการ์ตูนอินเดียน", "aqualog_name": "ปลาการ์ตูนอินเดียนท้องเหลือง", "eng_name": "Whitebacked Clownfish", "sci_name": "Amphiprion akallopisos", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "น้ำเค็ม", "diet": "กินได้ทั้งพืชและสัตว์ (Omnivore)", "size": "โตเต็มที่ 10–11 เซนติเมตร", "description": "ลำตัวเรียวยาวกว่าปลาการ์ตูนชนิดอื่นเล็กน้อย อาศัยร่วมกับดอกไม้ทะเลแบบพึ่งพาอาศัยกันชนิดไม่ห่างไกล น่ารัก กระฉับกระเฉง ว่ายน้ำแบบเยื้องยักลำตัว และหวงถิ่นฐานสูงมาก", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Pez_payaso_zorrillo_%28Amphiprion_akallopisos%29_en_una_an%C3%A9mona_magn%C3%ADfica_%28Heteractis_magnifica%29%2C_Zanz%C3%ADbar%2C_Tanzania%2C_2024-05-29%2C_DD_02.jpg/960px-Pez_payaso_zorrillo_%28Amphiprion_akallopisos%29_en_una_an%C3%A9mona_magn%C3%ADfica_%28Heteractis_magnifica%29%2C_Zanz%C3%ADbar%2C_Tanzania%2C_2024-05-29%2C_DD_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "Diego Delso / Wikimedia Commons (CC BY-SA 4.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Pez_payaso_zorrillo_(Amphiprion_akallopisos)_en_una_an%C3%A9mona_magn%C3%ADfica_(Heteractis_magnifica),_Zanz%C3%ADbar,_Tanzania,_2024-05-29,_DD_02.jpg", "license": "CC BY-SA 4.0", "has_knowledge": true}]}, {"tank_id": "B14", "tank_name": "ตู้ B14 ปลาขนาดเล็กในแนวปะการังฝั่งอันดามัน", "water_type": "น้ำเค็ม", "zone_name": "โซนสัตว์น้ำเค็มและแนวปะการัง", "zone_order": 2, "tank_order": 23, "tank_note": "", "species": [{"species_id": "SP064", "thai_name": "ปลาพยาบาล", "aqualog_name": "ปลาพยาบาล", "eng_name": "Bluestreak Cleaner Wrasse", "sci_name": "Labroides dimidiatus", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "น้ำเค็ม", "diet": "กินปรสิตเป็นหลัก (Carnivore)", "size": "โตเต็มที่ 10–14 เซนติเมตร", "description": "วงศ์ปลานกขุนทอง (Labridae) มีความสำคัญต่อแนวปะการังอย่างยิ่งด้วยพฤติกรรมตั้ง \"สถานีทำความสะอาด\" กำจัดปรสิตและเนื้อเยื่อตายให้ปลาชนิดอื่น ฉลาด คล่องแคล่ว ว่ายโยกย้ายลำตัวตลอดเวลาเพื่อดึงดูดลูกค้า", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Bluestreak_Cleaner_Wrasses_%28Labroides_dimidiatus%29_%288473254957%29.jpg/960px-Bluestreak_Cleaner_Wrasses_%28Labroides_dimidiatus%29_%288473254957%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "Bernard DUPONT from FRANCE / Wikimedia Commons (CC BY-SA 2.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Bluestreak_Cleaner_Wrasses_(Labroides_dimidiatus)_(8473254957).jpg", "license": "CC BY-SA 2.0", "has_knowledge": true}, {"species_id": "SP068", "thai_name": "ปลาผีเสื้อคอขาว", "aqualog_name": "ปลาผีเสื้อคอขาว", "eng_name": "Collare Butterflyfish", "sci_name": "Chaetodon collare", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "น้ำเค็ม แนวปะการังที่สมบูรณ์", "diet": "กินสิ่งมีชีวิตขนาดเล็ก รวมถึงตัวอ่อนของปะการัง", "size": "โตเต็มที่ 16–18 เซนติเมตร", "description": "กลุ่มปลาผีเสื้อที่มีสีสันฉูดฉาดและลวดลายงดงาม รูปร่างกลมป้อมแบนข้างมาก ปากยื่นยาวคล้ายหลอดหรือคีมสำหรับจิกแทะสิ่งมีชีวิตตามซอกปะการัง ว่ายน้ำคล่องแคล่ว มักอยู่เป็นคู่หรือฝูงเล็ก เป็นดัชนีชี้วัดความสมบูรณ์ของแนวปะการัง", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Chaetodon_collare_174126452.jpg/960px-Chaetodon_collare_174126452.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "luluchouette / Wikimedia Commons (CC BY 4.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Chaetodon_collare_174126452.jpg", "license": "CC BY 4.0", "has_knowledge": true}, {"species_id": "SP071", "thai_name": "ปลาผีเสื้อกระจิบปากยาว", "aqualog_name": "ปลาผีเสื้อกระจิบปากยาว", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}, {"species_id": "SP072", "thai_name": "ปลาผีเสื้อนกกระจิบปากสั้น", "aqualog_name": "ปลาผีเสื้อนกกระจิบปากสั้น", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}, {"species_id": "SP073", "thai_name": "ปลาผีเสื้อแปดเส้น", "aqualog_name": "ปลาผีเสื้อแปดเส้น", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}, {"species_id": "SP078", "thai_name": "ปลากระรอกลายแดง", "aqualog_name": "ปลากระรอกลายแดง", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}, {"species_id": "SP079", "thai_name": "ปลาผีเสื้อโนรี", "aqualog_name": "ปลาผีเสื้อโนรี", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}, {"species_id": "SP080", "thai_name": "ปลาข้าวเม่าน้ำลึก", "aqualog_name": "ปลาข้าวเม่าน้ำลึก", "eng_name": "Blotcheye Soldierfish", "sci_name": "Myripristis berndti", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "น้ำเค็ม", "diet": "กินเนื้อเป็นหลัก (Carnivore)", "size": "โตเต็มที่ 25–30 เซนติเมตร", "description": "วงศ์ปลาข้าวเม่าโบราณ (Holocentridae) เกล็ดใหญ่หนาขรุขระ สีแดงสดอมชมพูแวววาว หากินเวลากลางคืน (Nocturnal) กลางวันมักรวมกลุ่มลอยนิ่งใต้ชะง่อนผาหรือในถ้ำใต้น้ำ แล้วแยกย้ายออกหากินเมื่อมืด", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Marignan_%C3%A0_%C5%93ill%C3%A8res_%28Myripristis_berndti%29_%28Ifremer_00536-64738_-_8999%29.jpg/960px-Marignan_%C3%A0_%C5%93ill%C3%A8res_%28Myripristis_berndti%29_%28Ifremer_00536-64738_-_8999%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "Marc Taquet / Wikimedia Commons (CC BY 4.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Marignan_%C3%A0_%C5%93ill%C3%A8res_(Myripristis_berndti)_(Ifremer_00536-64738_-_8999).jpg", "license": "CC BY 4.0", "has_knowledge": true}, {"species_id": "SP081", "thai_name": "ปลาขี้ตังเบ็ดน้ำเงิน", "aqualog_name": "ปลาขี้ตังเบ็ดน้ำเงิน(บลูแทงค์)", "eng_name": "Blue Tang", "sci_name": "Paracanthurus hepatus", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "น้ำเค็ม", "diet": "วัยเด็กกินแพลงก์ตอนสัตว์ วัยโตกินสาหร่ายและตะไคร่น้ำตามโขดหิน", "size": "โตเต็มที่ 25–30 เซนติเมตร", "description": "วงศ์ปลาขี้ตังเบ็ด (Acanthuridae) ทรงไข่แบนข้างมาก กระฉับกระเฉง ว่ายน้ำเร็วพลิ้วไหว วัยเด็กชอบรวมฝูงใหญ่กับปลาโครมิสเขียวเหนือยอดปะการัง และมุดซ่อนตัวระหว่างกิ่งปะการังพร้อมกันเมื่อมีภัย", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Blue_tang_%28Paracanthurus_hepatus%29_02.jpg/960px-Blue_tang_%28Paracanthurus_hepatus%29_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "Tewy / Wikimedia Commons (CC BY 2.5)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Blue_tang_(Paracanthurus_hepatus)_02.jpg", "license": "CC BY 2.5", "has_knowledge": true}]}, {"tank_id": "B15", "tank_name": "ตู้ B15 ปลาขนาดใหญ่ในแนวปะการังฝั่งอันดามัน", "water_type": "น้ำเค็ม", "zone_name": "โซนสัตว์น้ำเค็มและแนวปะการัง", "zone_order": 2, "tank_order": 24, "tank_note": "", "species": [{"species_id": "SP064", "thai_name": "ปลาพยาบาล", "aqualog_name": "ปลาพยาบาล", "eng_name": "Bluestreak Cleaner Wrasse", "sci_name": "Labroides dimidiatus", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "น้ำเค็ม", "diet": "กินปรสิตเป็นหลัก (Carnivore)", "size": "โตเต็มที่ 10–14 เซนติเมตร", "description": "วงศ์ปลานกขุนทอง (Labridae) มีความสำคัญต่อแนวปะการังอย่างยิ่งด้วยพฤติกรรมตั้ง \"สถานีทำความสะอาด\" กำจัดปรสิตและเนื้อเยื่อตายให้ปลาชนิดอื่น ฉลาด คล่องแคล่ว ว่ายโยกย้ายลำตัวตลอดเวลาเพื่อดึงดูดลูกค้า", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Bluestreak_Cleaner_Wrasses_%28Labroides_dimidiatus%29_%288473254957%29.jpg/960px-Bluestreak_Cleaner_Wrasses_%28Labroides_dimidiatus%29_%288473254957%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "Bernard DUPONT from FRANCE / Wikimedia Commons (CC BY-SA 2.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Bluestreak_Cleaner_Wrasses_(Labroides_dimidiatus)_(8473254957).jpg", "license": "CC BY-SA 2.0", "has_knowledge": true}, {"species_id": "SP066", "thai_name": "ปลาหูช้าง", "aqualog_name": "ปลาหูช้าง", "eng_name": "Batfish", "sci_name": "Plataxspp.", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "น้ำเค็มและน้ำกร่อย", "diet": "กินได้ทั้งพืชและสัตว์ (Omnivore)", "size": "40–60 เซนติเมตร (ขึ้นอยู่กับชนิด)", "description": "ลำตัวแบนข้างมาก มีพัฒนาการสรีระน่าทึ่ง ในวัยเด็กมีครีบหลังและครีบก้นแผ่ยาวโย่งคล้ายปีกค้างคาวหรือใบไม้ เมื่อโตขึ้นครีบจะหดสั้นลงส่วนลำตัวขยายกว้างกลมคล้ายจานบิน ว่ายน้ำเชื่องช้า", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Ephippidae_Platax_teira_1.jpg/960px-Ephippidae_Platax_teira_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "NasserHalaweh / Wikimedia Commons (CC BY-SA 4.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Ephippidae_Platax_teira_1.jpg", "license": "CC BY-SA 4.0", "has_knowledge": true}, {"species_id": "SP074", "thai_name": "ปลาขี้ตังเบ็ด", "aqualog_name": "ปลาขี้ตังเบ็ดครีบเหลือง", "eng_name": "Chocolate Surgeonfish", "sci_name": "Acanthurus pyroferus", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "น้ำเค็ม แนวปะการังที่สมบูรณ์", "diet": "กินพืชและตะกอนเป็นหลัก (Herbivore/Detritivore)", "size": "โตเต็มที่ 20–25 เซนติเมตร", "description": "วงศ์ปลาขี้ตังเบ็ด รักสงบแต่ตื่นตัวว่ายน้ำตลอดเวลา รักสันโดษมักหากินตามลำพังหรือเป็นคู่ ทำหน้าที่เป็น \"ผู้ช่วยควบคุมตะไคร่น้ำ\" คอยตอดกินสาหร่ายตลอดวันเพื่อปกป้องแนวปะการัง", "photo_url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Acanthurus_pyroferus_Juvenil.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled", "photo_credit": "Rick Stuart-Smith / Reef life Survey / Wikimedia Commons (CC BY 3.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Acanthurus_pyroferus_Juvenil.jpg", "license": "CC BY 3.0", "has_knowledge": true}, {"species_id": "SP079", "thai_name": "ปลาผีเสื้อโนรี", "aqualog_name": "ปลาผีเสื้อโนรี", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}, {"species_id": "SP082", "thai_name": "ปลาสลิดใบขนุน", "aqualog_name": "ปลาสลิดใบขนุน", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}]}, {"tank_id": "B16", "tank_name": "ตู้ B16 ปลาทะเลและปะการัง", "water_type": "น้ำเค็ม", "zone_name": "โซนสัตว์น้ำเค็มและแนวปะการัง", "zone_order": 2, "tank_order": 25, "tank_note": "", "species": [{"species_id": "SP084", "thai_name": "ปลาทองทะเล (มีป้ายแยกเพศผู้ และเพศเมีย)", "aqualog_name": "ปลาทองทะเล", "eng_name": "Anthias Fish", "sci_name": "Pseudanthiassp.", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "น้ำเค็ม", "diet": "กินแพลงก์ตอนเป็นหลัก (Planktivore)", "size": "โตเต็มที่ 7–15 เซนติเมตร", "description": "ปลาสังคมระดับสูง ชอบรวมฝูงใหญ่หลักร้อยถึงหลักพันตัว ในหนึ่งฝูงมีเพศเมียจำนวนมากและเพศผู้ที่ตัวใหญ่สีสดที่สุด 1–3 ตัว หากเพศผู้จ่าฝูงตายลง ปลาเพศเมียที่ตัวใหญ่ที่สุดสามารถเปลี่ยนเพศมาเป็นเพศผู้จ่าฝูงแทนได้", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Anthias_cola_de_lira_%28Pseudanthias_squamipinnis%29%2C_parque_nacional_Ras_Muhammad%2C_Egipto%2C_2022-03-28%2C_DD_98.jpg/960px-Anthias_cola_de_lira_%28Pseudanthias_squamipinnis%29%2C_parque_nacional_Ras_Muhammad%2C_Egipto%2C_2022-03-28%2C_DD_98.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "Diego Delso / Wikimedia Commons (CC BY-SA 4.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Anthias_cola_de_lira_(Pseudanthias_squamipinnis),_parque_nacional_Ras_Muhammad,_Egipto,_2022-03-28,_DD_98.jpg", "license": "CC BY-SA 4.0", "has_knowledge": true}]}, {"tank_id": "B17", "tank_name": "ตู้ B17 ปลาทะเลและปะการัง", "water_type": "น้ำเค็ม", "zone_name": "โซนสัตว์น้ำเค็มและแนวปะการัง", "zone_order": 2, "tank_order": 26, "tank_note": "", "species": [{"species_id": "SP071", "thai_name": "ปลาผีเสื้อกระจิบปากยาว", "aqualog_name": "ปลาผีเสื้อกระจิบปากยาว", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}, {"species_id": "SP085", "thai_name": "ปลาเยลโล่สโคป้า", "aqualog_name": "ปลาเยลโล่สโคป้า", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}, {"species_id": "SP087", "thai_name": "ปลาอมไข่ห้าแถบ", "aqualog_name": "ปลาอมไข่ห้าแถบ", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}, {"species_id": "SP088", "thai_name": "กุ้งนักเลง", "aqualog_name": "กุ้งนักเลง", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}, {"species_id": "SP089", "thai_name": "กุ้งพยาบาล", "aqualog_name": "กุ้งพยาบาล", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}, {"species_id": "SP090", "thai_name": "ปลาบู่ไบคัลเลอร์", "aqualog_name": "ปลาบู่ไบคัลเลอร์", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}, {"species_id": "SP091", "thai_name": "ปลาฟอกเฟส", "aqualog_name": "ปลาฟอกเฟส", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}]}, {"tank_id": "B18", "tank_name": "ตู้ B18 ปลาทะเลและปะการัง", "water_type": "น้ำเค็ม", "zone_name": "โซนสัตว์น้ำเค็มและแนวปะการัง", "zone_order": 2, "tank_order": 27, "tank_note": "", "species": [{"species_id": "SP092", "thai_name": "กุ้งมดแดง", "aqualog_name": "กุ้งมดแดง", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}, {"species_id": "SP093", "thai_name": "ปลานกขุนทองเหลือง", "aqualog_name": "ปลานกขุนทองเหลือง", "eng_name": "Yellow Wrasse", "sci_name": "Halichoeres chrysus", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "น้ำเค็ม แนวปะการัง", "diet": "กินเนื้อเป็นหลัก (Carnivore)", "size": "โตเต็มที่ 11–12 เซนติเมตร", "description": "มีพฤติกรรมธรรมชาติที่น่าสนใจมากคือ \"การนอนหลับใต้พื้นทราย\" เมื่อพลบค่ำหรือรู้สึกมีอันตราย จะพุ่งดิ่งหัวมุดหายลงใต้ผืนทรายอย่างรวดเร็วเพื่อหลับอย่างปลอดภัยตลอดคืน", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Canary_wrasse_%28Halichoeres_chrysus%29_%2838692766060%29.jpg/960px-Canary_wrasse_%28Halichoeres_chrysus%29_%2838692766060%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "Rickard Zerpe / Wikimedia Commons (CC BY 2.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Canary_wrasse_(Halichoeres_chrysus)_(38692766060).jpg", "license": "CC BY 2.0", "has_knowledge": true}]}, {"tank_id": "C4", "tank_name": "ตู้ C4 ปลาวัว", "water_type": "น้ำเค็ม", "zone_name": "โซนสัตว์น้ำเค็มและแนวปะการัง", "zone_order": 2, "tank_order": 28, "tank_note": "", "species": [{"species_id": "SP094", "thai_name": "ปลาวัวดำ", "aqualog_name": "ปลาวัวดำ", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}]}, {"tank_id": "C5", "tank_name": "ตู้ C5 ลูกปลาฉลามกบ", "water_type": "น้ำเค็ม", "zone_name": "โซนสัตว์น้ำเค็มและแนวปะการัง", "zone_order": 2, "tank_order": 29, "tank_note": "", "species": [{"species_id": "SP068", "thai_name": "ปลาผีเสื้อคอขาว", "aqualog_name": "ปลาผีเสื้อคอขาว", "eng_name": "Collare Butterflyfish", "sci_name": "Chaetodon collare", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "น้ำเค็ม แนวปะการังที่สมบูรณ์", "diet": "กินสิ่งมีชีวิตขนาดเล็ก รวมถึงตัวอ่อนของปะการัง", "size": "โตเต็มที่ 16–18 เซนติเมตร", "description": "กลุ่มปลาผีเสื้อที่มีสีสันฉูดฉาดและลวดลายงดงาม รูปร่างกลมป้อมแบนข้างมาก ปากยื่นยาวคล้ายหลอดหรือคีมสำหรับจิกแทะสิ่งมีชีวิตตามซอกปะการัง ว่ายน้ำคล่องแคล่ว มักอยู่เป็นคู่หรือฝูงเล็ก เป็นดัชนีชี้วัดความสมบูรณ์ของแนวปะการัง", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Chaetodon_collare_174126452.jpg/960px-Chaetodon_collare_174126452.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "luluchouette / Wikimedia Commons (CC BY 4.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Chaetodon_collare_174126452.jpg", "license": "CC BY 4.0", "has_knowledge": true}, {"species_id": "SPB008", "thai_name": "หมึกกระดองก้นไหม้", "aqualog_name": "หมึกกระดองก้นไหม้", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}]}, {"tank_id": "SG", "tank_name": "ตู้หญ้าทะเล", "water_type": "น้ำเค็ม", "zone_name": "โซนสัตว์น้ำเค็มและแนวปะการัง", "zone_order": 2, "tank_order": 30, "tank_note": "", "species": [{"species_id": "SPX001", "thai_name": "ปลาแป้นกระจก", "aqualog_name": "ปลาแป้นกระจก", "eng_name": "Bald Glassy", "sci_name": "Ambassis gymnocephalus", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "น้ำเค็มและน้ำกร่อย", "diet": "กินเนื้อเป็นหลัก (Carnivore)", "size": "โตเต็มที่ 8–10 เซนติเมตร", "description": "ปลากระดูกแข็งขนาดเล็กในวงศ์ปลาแป้นแก้ว (Ambassidae) ลำตัวป้อมสั้นแบนข้าง เป็นปลาสังคมชอบรวมฝูงขนาดใหญ่หนาแน่น กระฉับกระเฉง ว่องไว พึ่งพาสายตาของฝูงในการเฝ้าระวังผู้ล่า", "photo_url": "images/73_ambassis_gymnocephalus.jpg", "photo_credit": "พิพิธภัณฑ์สัตว์น้ำหว้ากอ", "photo_source_url": "", "license": "", "has_knowledge": true}]}, {"tank_id": "C6", "tank_name": "ตู้ C6 ปลากะรังหัวโขน", "water_type": "น้ำเค็ม", "zone_name": "โซนสัตว์น้ำเค็มและแนวปะการัง", "zone_order": 2, "tank_order": 31, "tank_note": "", "species": [{"species_id": "SP097", "thai_name": "ปลากะรังหัวโขน", "aqualog_name": "ปลากะรังหัวโขน", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}]}, {"tank_id": "C7", "tank_name": "ตู้ C7 ปลาทะเล (ปลากระรอกลายแดง-กะพงเหลือง)", "water_type": "น้ำเค็ม", "zone_name": "โซนสัตว์น้ำเค็มและแนวปะการัง", "zone_order": 2, "tank_order": 32, "tank_note": "", "species": [{"species_id": "SP098", "thai_name": "ปลากะพงเหลืองลายฟ้า", "aqualog_name": "ปลากะพงเหลืองลายฟ้า", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}]}, {"tank_id": "C9", "tank_name": "ตู้ C9 ปลาการ์ตูนอินเดียนท้องเหลือง", "water_type": "น้ำเค็ม", "zone_name": "โซนสัตว์น้ำเค็มและแนวปะการัง", "zone_order": 2, "tank_order": 33, "tank_note": "", "species": [{"species_id": "SP077", "thai_name": "ปลาการ์ตูนอินเดียน", "aqualog_name": "ปลาการ์ตูนอินเดียนท้องเหลือง", "eng_name": "Whitebacked Clownfish", "sci_name": "Amphiprion akallopisos", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "น้ำเค็ม", "diet": "กินได้ทั้งพืชและสัตว์ (Omnivore)", "size": "โตเต็มที่ 10–11 เซนติเมตร", "description": "ลำตัวเรียวยาวกว่าปลาการ์ตูนชนิดอื่นเล็กน้อย อาศัยร่วมกับดอกไม้ทะเลแบบพึ่งพาอาศัยกันชนิดไม่ห่างไกล น่ารัก กระฉับกระเฉง ว่ายน้ำแบบเยื้องยักลำตัว และหวงถิ่นฐานสูงมาก", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Pez_payaso_zorrillo_%28Amphiprion_akallopisos%29_en_una_an%C3%A9mona_magn%C3%ADfica_%28Heteractis_magnifica%29%2C_Zanz%C3%ADbar%2C_Tanzania%2C_2024-05-29%2C_DD_02.jpg/960px-Pez_payaso_zorrillo_%28Amphiprion_akallopisos%29_en_una_an%C3%A9mona_magn%C3%ADfica_%28Heteractis_magnifica%29%2C_Zanz%C3%ADbar%2C_Tanzania%2C_2024-05-29%2C_DD_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "Diego Delso / Wikimedia Commons (CC BY-SA 4.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Pez_payaso_zorrillo_(Amphiprion_akallopisos)_en_una_an%C3%A9mona_magn%C3%ADfica_(Heteractis_magnifica),_Zanz%C3%ADbar,_Tanzania,_2024-05-29,_DD_02.jpg", "license": "CC BY-SA 4.0", "has_knowledge": true}, {"species_id": "SP099", "thai_name": "ดอกไม้ทะเลฐานม่วง", "aqualog_name": "ดอกไม้ทะเลฐานม่วง", "eng_name": "Magnificent Sea Anemone", "sci_name": "Heteractis magnifica", "iucn": "สัตว์ป่าคุ้มครอง", "habitat": "น้ำเค็ม", "diet": "การสังเคราะห์แสงของสาหร่ายซูแซนเทลลี ร่วมกับเข็มพิษที่ปลายหนวดดักจับสัตว์ขนาดเล็ก", "size": "ไม่ระบุบนป้าย", "description": "(*หมายเหตุสำหรับวิทยากร: บนไฟล์ป้ายต้นฉบับใส่ข้อความช่องข้อมูลทั่วไปซ้ำกับปลาการ์ตูนลายปล้อง ควรตรวจสอบและแก้ไขป้ายต้นฉบับก่อนใช้งานจริง — ดูรายละเอียดในภาคผนวกท้ายเล่ม)", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Amphiprion_ocellaris_%28Clown_anemonefish%29_in_Heteractis_magnifica_%28Sea_anemone%29.jpg/960px-Amphiprion_ocellaris_%28Clown_anemonefish%29_in_Heteractis_magnifica_%28Sea_anemone%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "Nhobgood Nick Hobgood / Wikimedia Commons (CC BY-SA 3.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Amphiprion_ocellaris_(Clown_anemonefish)_in_Heteractis_magnifica_(Sea_anemone).jpg", "license": "CC BY-SA 3.0", "has_knowledge": true}]}, {"tank_id": "C10", "tank_name": "ตู้ C10 ปลาการ์ตูนมะเขือเทศ", "water_type": "น้ำเค็ม", "zone_name": "โซนสัตว์น้ำเค็มและแนวปะการัง", "zone_order": 2, "tank_order": 34, "tank_note": "", "species": [{"species_id": "SP099", "thai_name": "ดอกไม้ทะเลฐานม่วง", "aqualog_name": "ดอกไม้ทะเลฐานม่วง", "eng_name": "Magnificent Sea Anemone", "sci_name": "Heteractis magnifica", "iucn": "สัตว์ป่าคุ้มครอง", "habitat": "น้ำเค็ม", "diet": "การสังเคราะห์แสงของสาหร่ายซูแซนเทลลี ร่วมกับเข็มพิษที่ปลายหนวดดักจับสัตว์ขนาดเล็ก", "size": "ไม่ระบุบนป้าย", "description": "(*หมายเหตุสำหรับวิทยากร: บนไฟล์ป้ายต้นฉบับใส่ข้อความช่องข้อมูลทั่วไปซ้ำกับปลาการ์ตูนลายปล้อง ควรตรวจสอบและแก้ไขป้ายต้นฉบับก่อนใช้งานจริง — ดูรายละเอียดในภาคผนวกท้ายเล่ม)", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Amphiprion_ocellaris_%28Clown_anemonefish%29_in_Heteractis_magnifica_%28Sea_anemone%29.jpg/960px-Amphiprion_ocellaris_%28Clown_anemonefish%29_in_Heteractis_magnifica_%28Sea_anemone%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "Nhobgood Nick Hobgood / Wikimedia Commons (CC BY-SA 3.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Amphiprion_ocellaris_(Clown_anemonefish)_in_Heteractis_magnifica_(Sea_anemone).jpg", "license": "CC BY-SA 3.0", "has_knowledge": true}, {"species_id": "SP100", "thai_name": "ปลาการ์ตูนมะเขือเทศ", "aqualog_name": "ปลาการ์ตูนมะเขือเทศ", "eng_name": "Tomato Clownfish", "sci_name": "Amphiprion frenatus", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "น้ำเค็ม", "diet": "กินได้ทั้งพืชและสัตว์ (Omnivore)", "size": "โตเต็มที่ 13–14 เซนติเมตร", "description": "ลำตัวป้อมสั้นและแบนข้างมากกว่าปลาการ์ตูนชนิดอื่น อาศัยร่วมกับดอกไม้ทะเลแบบพึ่งพาอาศัยกัน (Symbiosis) นิสัยรักถิ่นฐานรุนแรง กล้าหาญ ดุร้าย และหวงอาณาเขตเป็นอันดับต้นๆ ของตระกูลปลาการ์ตูน", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Pez_payaso_tomate_%28Amphiprion_frenatus%29%2C_Anilao%2C_Filipinas%2C_2023-08-21%2C_DD_34.jpg/960px-Pez_payaso_tomate_%28Amphiprion_frenatus%29%2C_Anilao%2C_Filipinas%2C_2023-08-21%2C_DD_34.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "Diego Delso / Wikimedia Commons (CC BY-SA 4.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Pez_payaso_tomate_(Amphiprion_frenatus),_Anilao,_Filipinas,_2023-08-21,_DD_34.jpg", "license": "CC BY-SA 4.0", "has_knowledge": true}]}, {"tank_id": "C11", "tank_name": "ตู้ C11 ปลาการ์ตูนส้มขาว", "water_type": "น้ำเค็ม", "zone_name": "โซนสัตว์น้ำเค็มและแนวปะการัง", "zone_order": 2, "tank_order": 35, "tank_note": "", "species": [{"species_id": "SP099", "thai_name": "ดอกไม้ทะเลฐานม่วง", "aqualog_name": "ดอกไม้ทะเลฐานม่วง", "eng_name": "Magnificent Sea Anemone", "sci_name": "Heteractis magnifica", "iucn": "สัตว์ป่าคุ้มครอง", "habitat": "น้ำเค็ม", "diet": "การสังเคราะห์แสงของสาหร่ายซูแซนเทลลี ร่วมกับเข็มพิษที่ปลายหนวดดักจับสัตว์ขนาดเล็ก", "size": "ไม่ระบุบนป้าย", "description": "(*หมายเหตุสำหรับวิทยากร: บนไฟล์ป้ายต้นฉบับใส่ข้อความช่องข้อมูลทั่วไปซ้ำกับปลาการ์ตูนลายปล้อง ควรตรวจสอบและแก้ไขป้ายต้นฉบับก่อนใช้งานจริง — ดูรายละเอียดในภาคผนวกท้ายเล่ม)", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Amphiprion_ocellaris_%28Clown_anemonefish%29_in_Heteractis_magnifica_%28Sea_anemone%29.jpg/960px-Amphiprion_ocellaris_%28Clown_anemonefish%29_in_Heteractis_magnifica_%28Sea_anemone%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "Nhobgood Nick Hobgood / Wikimedia Commons (CC BY-SA 3.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Amphiprion_ocellaris_(Clown_anemonefish)_in_Heteractis_magnifica_(Sea_anemone).jpg", "license": "CC BY-SA 3.0", "has_knowledge": true}, {"species_id": "SP101", "thai_name": "ปลาการ์ตูนส้มขาว", "aqualog_name": "ปลาการ์ตูนส้มขาว", "eng_name": "Clownfish", "sci_name": "Amphiprion ocellaris", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "น้ำเค็ม", "diet": "กินได้ทั้งพืชและสัตว์ (Omnivore)", "size": "โตเต็มที่ 12–13 เซนติเมตร", "description": "สายพันธุ์ปลาการ์ตูนที่ผู้คนทั่วโลกคุ้นตาและนิยมมากที่สุด รูปร่างป้อมแบนข้าง ครีบโค้งมน อาศัยร่วมกับดอกไม้ทะเลเป็นครอบครัว ว่ายส่ายลำตัวคล้ายการลอยคอ และกล้าหาญปกป้องบ้านเสมอ", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Amphiprion_ocellaris_%28Clown_anemonefish%29_Nemo.jpg/960px-Amphiprion_ocellaris_%28Clown_anemonefish%29_Nemo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "Nhobgood Nick Hobgood / Wikimedia Commons (CC BY-SA 3.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Amphiprion_ocellaris_(Clown_anemonefish)_Nemo.jpg", "license": "CC BY-SA 3.0", "has_knowledge": true}]}, {"tank_id": "C12", "tank_name": "ตู้ C12 ปลาการ์ตูนลายปล้อง", "water_type": "น้ำเค็ม", "zone_name": "โซนสัตว์น้ำเค็มและแนวปะการัง", "zone_order": 2, "tank_order": 36, "tank_note": "", "species": [{"species_id": "SP099", "thai_name": "ดอกไม้ทะเลฐานม่วง", "aqualog_name": "ดอกไม้ทะเลฐานม่วง", "eng_name": "Magnificent Sea Anemone", "sci_name": "Heteractis magnifica", "iucn": "สัตว์ป่าคุ้มครอง", "habitat": "น้ำเค็ม", "diet": "การสังเคราะห์แสงของสาหร่ายซูแซนเทลลี ร่วมกับเข็มพิษที่ปลายหนวดดักจับสัตว์ขนาดเล็ก", "size": "ไม่ระบุบนป้าย", "description": "(*หมายเหตุสำหรับวิทยากร: บนไฟล์ป้ายต้นฉบับใส่ข้อความช่องข้อมูลทั่วไปซ้ำกับปลาการ์ตูนลายปล้อง ควรตรวจสอบและแก้ไขป้ายต้นฉบับก่อนใช้งานจริง — ดูรายละเอียดในภาคผนวกท้ายเล่ม)", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Amphiprion_ocellaris_%28Clown_anemonefish%29_in_Heteractis_magnifica_%28Sea_anemone%29.jpg/960px-Amphiprion_ocellaris_%28Clown_anemonefish%29_in_Heteractis_magnifica_%28Sea_anemone%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "Nhobgood Nick Hobgood / Wikimedia Commons (CC BY-SA 3.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Amphiprion_ocellaris_(Clown_anemonefish)_in_Heteractis_magnifica_(Sea_anemone).jpg", "license": "CC BY-SA 3.0", "has_knowledge": true}, {"species_id": "SP102", "thai_name": "ปลาการ์ตูนลายปล้อง", "aqualog_name": "ปลาการ์ตูนลายปล้อง", "eng_name": "Clark's Anemonefish", "sci_name": "Amphiprion clarkii", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "น้ำเค็ม", "diet": "กินได้ทั้งพืชและสัตว์ (Omnivore)", "size": "โตเต็มที่ 13–15 เซนติเมตร", "description": "สายพันธุ์ปลาการ์ตูนที่ทรหด อดทน ปรับตัวเก่ง และกระจายพันธุ์กว้างขวางที่สุดในโลก ร่าเริง กระฉับกระเฉง ว่ายส่ายตัวตลอดเวลา หวงถิ่นและกล้าหาญ แต่อยู่ร่วมกับปลาอื่นขนาดใกล้เคียงกันได้ดี", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Peces_payaso_de_cola_amarilla_%28Amphiprion_clarkii%29%2C_Anilao%2C_Filipinas%2C_2023-08-21%2C_DD_134.jpg/960px-Peces_payaso_de_cola_amarilla_%28Amphiprion_clarkii%29%2C_Anilao%2C_Filipinas%2C_2023-08-21%2C_DD_134.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "Diego Delso / Wikimedia Commons (CC BY-SA 4.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Peces_payaso_de_cola_amarilla_(Amphiprion_clarkii),_Anilao,_Filipinas,_2023-08-21,_DD_134.jpg", "license": "CC BY-SA 4.0", "has_knowledge": true}]}, {"tank_id": "XY1", "tank_name": "ตู้ XY1 ปลาทะเลสวยงามขนาดเล็ก", "water_type": "น้ำเค็ม", "zone_name": "โซนสัตว์น้ำเค็มและแนวปะการัง", "zone_order": 2, "tank_order": 39, "tank_note": "", "species": [{"species_id": "SP071", "thai_name": "ปลาผีเสื้อกระจิบปากยาว", "aqualog_name": "ปลาผีเสื้อกระจิบปากยาว", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}, {"species_id": "SP081", "thai_name": "ปลาขี้ตังเบ็ดน้ำเงิน", "aqualog_name": "ปลาขี้ตังเบ็ดน้ำเงิน(บลูแทงค์)", "eng_name": "Blue Tang", "sci_name": "Paracanthurus hepatus", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "น้ำเค็ม", "diet": "วัยเด็กกินแพลงก์ตอนสัตว์ วัยโตกินสาหร่ายและตะไคร่น้ำตามโขดหิน", "size": "โตเต็มที่ 25–30 เซนติเมตร", "description": "วงศ์ปลาขี้ตังเบ็ด (Acanthuridae) ทรงไข่แบนข้างมาก กระฉับกระเฉง ว่ายน้ำเร็วพลิ้วไหว วัยเด็กชอบรวมฝูงใหญ่กับปลาโครมิสเขียวเหนือยอดปะการัง และมุดซ่อนตัวระหว่างกิ่งปะการังพร้อมกันเมื่อมีภัย", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Blue_tang_%28Paracanthurus_hepatus%29_02.jpg/960px-Blue_tang_%28Paracanthurus_hepatus%29_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "Tewy / Wikimedia Commons (CC BY 2.5)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Blue_tang_(Paracanthurus_hepatus)_02.jpg", "license": "CC BY 2.5", "has_knowledge": true}, {"species_id": "SP121", "thai_name": "ปลาการ์ตูนซุปเปอร์แบล็ค", "aqualog_name": "ปลาการ์ตูนซุปเปอร์แบล็ค", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}]}, {"tank_id": "XY2", "tank_name": "ตู้ XY2 ปลาทะเลสวยงามขนาดเล็ก", "water_type": "น้ำเค็ม", "zone_name": "โซนสัตว์น้ำเค็มและแนวปะการัง", "zone_order": 2, "tank_order": 40, "tank_note": "", "species": [{"species_id": "SP071", "thai_name": "ปลาผีเสื้อกระจิบปากยาว", "aqualog_name": "ปลาผีเสื้อกระจิบปากยาว", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}, {"species_id": "SP072", "thai_name": "ปลาผีเสื้อนกกระจิบปากสั้น", "aqualog_name": "ปลาผีเสื้อนกกระจิบปากสั้น", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}, {"species_id": "SP122", "thai_name": "ปลาอมไข่ครีบยาว", "aqualog_name": "ปลาอมไข่ครีบยาว", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}]}, {"tank_id": "BIGTANK", "tank_name": "BIGTANK ระบบนิเวศทะเลเปิด", "water_type": "น้ำเค็ม", "zone_name": "โซนทะเลเปิด อุโมงค์ และบ่อสัมผัส", "zone_order": 3, "tank_order": 37, "tank_note": "", "species": [{"species_id": "SP055", "thai_name": "ปลาตะกรับเสือดาว", "aqualog_name": "ปลาตะกรับเสือดาว", "eng_name": "Spotted Scat", "sci_name": "Scatophagus argus", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "น้ำเค็มและน้ำกร่อย ตามชายฝั่งหรือปากแม่น้ำ ปรับตัวในน้ำจืดได้", "diet": "กินได้ทั้งพืชและสัตว์ / ซากสิ่งมีชีวิต (Omnivore/Detritivore)", "size": "โตเต็มที่ 20–30 เซนติเมตร", "description": "ปลาน้ำกร่อยลำตัวแบนข้างทรงป้อมคล้ายสี่เหลี่ยม ผิวสีเขียวมะกอกเหลือบเงินหรือทอง มีจุดกลมสีดำกระจายทั่วตัวคล้ายลายเสือดาว วัยอ่อนมีแถบสีส้มหรือแดงที่หัวและหลัง ชอบอยู่เป็นฝูงและนิยมเลี้ยงกินตะไคร่ในตู้ปลา", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Scatophagus_argus.jpg/960px-Scatophagus_argus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "Fokko Toelstede, Wikipedia-User „Nyks“ / Wikimedia Commons (CC BY-SA 3.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Scatophagus_argus.jpg", "license": "CC BY-SA 3.0", "has_knowledge": true}, {"species_id": "SP062", "thai_name": "ปลาสลิดทะเล", "aqualog_name": "ปลาสลิดทะเล", "eng_name": "Foxface Rabbitfish", "sci_name": "Siganus vulpinus", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "น้ำเค็ม", "diet": "กินพืชเป็นหลัก (Herbivore)", "size": "โตเต็มที่ 20–25 เซนติเมตร", "description": "วงศ์ปลาสลิดทะเล (Siganidae) ลำตัวแบนข้าง มีจะงอยปากยื่นยาวคล้ายใบหน้าสุนัขจิ้งจอก รักสงบแต่ตื่นตกใจง่าย ชอบหากินเป็นคู่หรือกลุ่มเล็กตามแนวปะการัง ขยันแทะเล็มสาหร่าย", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Foxface_rabbitfish_%28Siganus_vulpinus%29_%2828822255057%29.jpg/960px-Foxface_rabbitfish_%28Siganus_vulpinus%29_%2828822255057%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "Rickard Zerpe / Wikimedia Commons (CC BY 2.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Foxface_rabbitfish_(Siganus_vulpinus)_(28822255057).jpg", "license": "CC BY 2.0", "has_knowledge": true}, {"species_id": "SP064", "thai_name": "ปลาพยาบาล", "aqualog_name": "ปลาพยาบาล", "eng_name": "Bluestreak Cleaner Wrasse", "sci_name": "Labroides dimidiatus", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "น้ำเค็ม", "diet": "กินปรสิตเป็นหลัก (Carnivore)", "size": "โตเต็มที่ 10–14 เซนติเมตร", "description": "วงศ์ปลานกขุนทอง (Labridae) มีความสำคัญต่อแนวปะการังอย่างยิ่งด้วยพฤติกรรมตั้ง \"สถานีทำความสะอาด\" กำจัดปรสิตและเนื้อเยื่อตายให้ปลาชนิดอื่น ฉลาด คล่องแคล่ว ว่ายโยกย้ายลำตัวตลอดเวลาเพื่อดึงดูดลูกค้า", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Bluestreak_Cleaner_Wrasses_%28Labroides_dimidiatus%29_%288473254957%29.jpg/960px-Bluestreak_Cleaner_Wrasses_%28Labroides_dimidiatus%29_%288473254957%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "Bernard DUPONT from FRANCE / Wikimedia Commons (CC BY-SA 2.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Bluestreak_Cleaner_Wrasses_(Labroides_dimidiatus)_(8473254957).jpg", "license": "CC BY-SA 2.0", "has_knowledge": true}, {"species_id": "SP074", "thai_name": "ปลาขี้ตังเบ็ด", "aqualog_name": "ปลาขี้ตังเบ็ดครีบเหลือง", "eng_name": "Chocolate Surgeonfish", "sci_name": "Acanthurus pyroferus", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "น้ำเค็ม แนวปะการังที่สมบูรณ์", "diet": "กินพืชและตะกอนเป็นหลัก (Herbivore/Detritivore)", "size": "โตเต็มที่ 20–25 เซนติเมตร", "description": "วงศ์ปลาขี้ตังเบ็ด รักสงบแต่ตื่นตัวว่ายน้ำตลอดเวลา รักสันโดษมักหากินตามลำพังหรือเป็นคู่ ทำหน้าที่เป็น \"ผู้ช่วยควบคุมตะไคร่น้ำ\" คอยตอดกินสาหร่ายตลอดวันเพื่อปกป้องแนวปะการัง", "photo_url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Acanthurus_pyroferus_Juvenil.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled", "photo_credit": "Rick Stuart-Smith / Reef life Survey / Wikimedia Commons (CC BY 3.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Acanthurus_pyroferus_Juvenil.jpg", "license": "CC BY 3.0", "has_knowledge": true}, {"species_id": "SP098", "thai_name": "ปลากะพงเหลืองลายฟ้า", "aqualog_name": "ปลากะพงเหลืองลายฟ้า", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}, {"species_id": "SP103", "thai_name": "ปลาหมอทะเล", "aqualog_name": "ปลาหมอทะเล", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}, {"species_id": "SP104", "thai_name": "ปลาฉลามหูดำ", "aqualog_name": "ปลาฉลามหูดำ", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}, {"species_id": "SP105", "thai_name": "ปลากะรังลายตุ๊กแก", "aqualog_name": "ปลากะรังลายตุ๊กแก", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}, {"species_id": "SP106", "thai_name": "ปลากะพงเหลือง", "aqualog_name": "ปลากะพงเหลือง", "eng_name": "Bigeye Snapper", "sci_name": "Lutjanusspp.", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "น้ำเค็ม ชายฝั่ง แนวปะการัง และกองหินใต้น้ำ", "diet": "กินสัตว์ (Carnivore)", "size": "โตเต็มที่ 20–30 เซนติเมตร", "description": "วงศ์ปลากะพงแดง (Lutjanidae) โดดเด่นด้วยโทนสีเหลืองทอง ชอบอยู่รวมฝูงใหญ่ กลางวันรวมฝูงลอยตัวพักตามซอกหิน ปะการัง หรือซากเรือจม และกระจายตัวออกหากินอย่างแข็งขันในเวลากลางคืน", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Banco_de_pargos_%28Lutjanus_lutjanus%29%2C_Nosy_Sakatia%2C_Madagascar%2C_2025-09-18%2C_DD_55.jpg/960px-Banco_de_pargos_%28Lutjanus_lutjanus%29%2C_Nosy_Sakatia%2C_Madagascar%2C_2025-09-18%2C_DD_55.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "Diego Delso / Wikimedia Commons (CC BY-SA 4.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Banco_de_pargos_(Lutjanus_lutjanus),_Nosy_Sakatia,_Madagascar,_2025-09-18,_DD_55.jpg", "license": "CC BY-SA 4.0", "has_knowledge": true}, {"species_id": "SP108", "thai_name": "ปลาสลิดลายบั้ง", "aqualog_name": "ปลาสลิดลายบั้ง", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}, {"species_id": "SP109", "thai_name": "ปลากะรังหางซ้อน", "aqualog_name": "ปลากะรังหางซ้อน", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}, {"species_id": "SP110", "thai_name": "ปลากะรังช็อกโกแลต", "aqualog_name": "ปลากะรังช็อกโกแลต", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}, {"species_id": "SP111", "thai_name": "ปลาทรายแดงคอขาว", "aqualog_name": "ปลาทรายแดงคอขาว", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}, {"species_id": "SP112", "thai_name": "ปลากะรังลายน้ำเงิน", "aqualog_name": "ปลากะรังลายน้ำเงิน", "eng_name": "Bluelined Grouper", "sci_name": "Cephalopholis formosa", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "น้ำเค็ม แนวปะการังชายฝั่ง กองหินใต้น้ำ และซอกหินน้ำตื้น", "diet": "กินเนื้อเป็นหลัก (Carnivore)", "size": "โตเต็มที่ 30–40 เซนติเมตร", "description": "วงศ์ปลาเก๋าและปลากะรัง (Serranidae) ลำตัวป้อมหนา หัวโต ปากกว้างกลืนเหยื่อใหญ่ได้ ผิวสีน้ำตาลเข้ม ช็อกโกแลต หรือมะกอก เคลื่อนไหวสุขุมเยือกเย็น ชอบกบดานตามซอกหินเพื่อดักซุ่มโจมตีเหยื่อ", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Cephalopholis_formosa_249119166.jpg/960px-Cephalopholis_formosa_249119166.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "Donald Davesne / Wikimedia Commons (CC BY 4.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Cephalopholis_formosa_249119166.jpg", "license": "CC BY 4.0", "has_knowledge": true}, {"species_id": "SP113", "thai_name": "ปลากะมงพร้าว", "aqualog_name": "ปลากะมง", "eng_name": "Giant Trevally", "sci_name": "Caranx ignobilis", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "น้ำเค็ม แนวปะการัง ชายฝั่ง เกาะ และบางครั้งพบเขตน้ำกร่อยปากแม่น้ำ", "diet": "กินเนื้อ (Carnivore)", "size": "100–170 เซนติเมตร (น้ำหนักสูงสุดถึง 80 กิโลกรัม)", "description": "ปลาทะเลขนาดใหญ่ที่สุดในสกุลนี้ วงศ์ปลาหางแข็ง หัวใหญ่หนา หน้าผากลาดชัน ลำตัวสีเงินวาว เป็นนักล่าทรงพลังจุดสูงสุดของห่วงโซ่อาหารแนวปะการัง ว่ายน้ำเร็วมากและได้รับความนิยมสูงในกีฬาตกปลาทั่วโลก", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Carangidae_Caranx_ignobilis_1.jpg/960px-Carangidae_Caranx_ignobilis_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "NasserHalaweh / Wikimedia Commons (CC BY-SA 4.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Carangidae_Caranx_ignobilis_1.jpg", "license": "CC BY-SA 4.0", "has_knowledge": true}]}, {"tank_id": "Tunnel", "tank_name": "อุโมงค์ปลา (Tunnel)", "water_type": "น้ำเค็ม", "zone_name": "โซนทะเลเปิด อุโมงค์ และบ่อสัมผัส", "zone_order": 3, "tank_order": 38, "tank_note": "", "species": [{"species_id": "SP064", "thai_name": "ปลาพยาบาล", "aqualog_name": "ปลาพยาบาล", "eng_name": "Bluestreak Cleaner Wrasse", "sci_name": "Labroides dimidiatus", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "น้ำเค็ม", "diet": "กินปรสิตเป็นหลัก (Carnivore)", "size": "โตเต็มที่ 10–14 เซนติเมตร", "description": "วงศ์ปลานกขุนทอง (Labridae) มีความสำคัญต่อแนวปะการังอย่างยิ่งด้วยพฤติกรรมตั้ง \"สถานีทำความสะอาด\" กำจัดปรสิตและเนื้อเยื่อตายให้ปลาชนิดอื่น ฉลาด คล่องแคล่ว ว่ายโยกย้ายลำตัวตลอดเวลาเพื่อดึงดูดลูกค้า", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Bluestreak_Cleaner_Wrasses_%28Labroides_dimidiatus%29_%288473254957%29.jpg/960px-Bluestreak_Cleaner_Wrasses_%28Labroides_dimidiatus%29_%288473254957%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "Bernard DUPONT from FRANCE / Wikimedia Commons (CC BY-SA 2.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Bluestreak_Cleaner_Wrasses_(Labroides_dimidiatus)_(8473254957).jpg", "license": "CC BY-SA 2.0", "has_knowledge": true}, {"species_id": "SP075", "thai_name": "ปลากล้วยหางเหลือง", "aqualog_name": "ปลากล้วยหางเหลือง", "eng_name": "Yellowback Fusilier", "sci_name": "Caesiosp.", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "น้ำเค็ม", "diet": "กินสัตว์ขนาดเล็กเป็นหลัก (Planktivore)", "size": "โตเต็มที่ 30–40 เซนติเมตร", "description": "วงศ์ปลาหางเหลือง (Caesionidae) รูปร่างเพรียวยาวทรงกระสวยหรือตอร์ปิโดลดแรงเสียดทานน้ำได้ดีเยี่ยม ลำตัวล่างสีขาวเงินปนฟ้าอมเทา กระฉับกระเฉง ว่องไว ชอบรวมฝูงขนาดใหญ่นับพันนับหมื่นตัว", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Blue_and_yellow_fusilier_%28Caesio_teres%29_%2845998127474%29_%28cropped%29.jpg/960px-Blue_and_yellow_fusilier_%28Caesio_teres%29_%2845998127474%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "Rickard Zerpe / Wikimedia Commons (CC BY 2.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Blue_and_yellow_fusilier_(Caesio_teres)_(45998127474)_(cropped).jpg", "license": "CC BY 2.0", "has_knowledge": true}, {"species_id": "SP076", "thai_name": "ปลากะพงข้างปาน", "aqualog_name": "ปลากะพงข้างปาน", "eng_name": "Russell's Snapper", "sci_name": "Lutjanus russellii", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "น้ำเค็มและน้ำกร่อย แนวปะการัง กองหิน ปากแม่น้ำ และป่าชายเลน", "diet": "กินสัตว์ (Carnivore) ชอบสัตว์หน้าดินเปลือกแข็งเป็นหลัก", "size": "โตเต็มที่ 30–50 เซนติเมตร", "description": "จุดเด่นคือแต้มสีดำใหญ่คล้าย \"ปาน\" บริเวณส่วนหลังค่อนไปทางโคนหาง (เหนือเส้นข้างลำตัว) เห็นชัดทั้งวัยอ่อนและตัวเต็มวัย ลูกปลาอาศัยหลบภัยตามรากไม้ป่าชายเลนก่อนอพยพสู่แนวปะการังน้ำลึกเมื่อโต", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Lutjanidae_Lutjanus_russellii_1.jpg/960px-Lutjanidae_Lutjanus_russellii_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "NasserHalaweh / Wikimedia Commons (CC BY-SA 4.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Lutjanidae_Lutjanus_russellii_1.jpg", "license": "CC BY-SA 4.0", "has_knowledge": true}, {"species_id": "SP105", "thai_name": "ปลากะรังลายตุ๊กแก", "aqualog_name": "ปลากะรังลายตุ๊กแก", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}, {"species_id": "SP106", "thai_name": "ปลากะพงเหลือง", "aqualog_name": "ปลากะพงเหลือง", "eng_name": "Bigeye Snapper", "sci_name": "Lutjanusspp.", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "น้ำเค็ม ชายฝั่ง แนวปะการัง และกองหินใต้น้ำ", "diet": "กินสัตว์ (Carnivore)", "size": "โตเต็มที่ 20–30 เซนติเมตร", "description": "วงศ์ปลากะพงแดง (Lutjanidae) โดดเด่นด้วยโทนสีเหลืองทอง ชอบอยู่รวมฝูงใหญ่ กลางวันรวมฝูงลอยตัวพักตามซอกหิน ปะการัง หรือซากเรือจม และกระจายตัวออกหากินอย่างแข็งขันในเวลากลางคืน", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Banco_de_pargos_%28Lutjanus_lutjanus%29%2C_Nosy_Sakatia%2C_Madagascar%2C_2025-09-18%2C_DD_55.jpg/960px-Banco_de_pargos_%28Lutjanus_lutjanus%29%2C_Nosy_Sakatia%2C_Madagascar%2C_2025-09-18%2C_DD_55.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "Diego Delso / Wikimedia Commons (CC BY-SA 4.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Banco_de_pargos_(Lutjanus_lutjanus),_Nosy_Sakatia,_Madagascar,_2025-09-18,_DD_55.jpg", "license": "CC BY-SA 4.0", "has_knowledge": true}, {"species_id": "SP112", "thai_name": "ปลากะรังลายน้ำเงิน", "aqualog_name": "ปลากะรังลายน้ำเงิน", "eng_name": "Bluelined Grouper", "sci_name": "Cephalopholis formosa", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "น้ำเค็ม แนวปะการังชายฝั่ง กองหินใต้น้ำ และซอกหินน้ำตื้น", "diet": "กินเนื้อเป็นหลัก (Carnivore)", "size": "โตเต็มที่ 30–40 เซนติเมตร", "description": "วงศ์ปลาเก๋าและปลากะรัง (Serranidae) ลำตัวป้อมหนา หัวโต ปากกว้างกลืนเหยื่อใหญ่ได้ ผิวสีน้ำตาลเข้ม ช็อกโกแลต หรือมะกอก เคลื่อนไหวสุขุมเยือกเย็น ชอบกบดานตามซอกหินเพื่อดักซุ่มโจมตีเหยื่อ", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Cephalopholis_formosa_249119166.jpg/960px-Cephalopholis_formosa_249119166.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "Donald Davesne / Wikimedia Commons (CC BY 4.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Cephalopholis_formosa_249119166.jpg", "license": "CC BY 4.0", "has_knowledge": true}, {"species_id": "SP113", "thai_name": "ปลากะมงพร้าว", "aqualog_name": "ปลากะมง", "eng_name": "Giant Trevally", "sci_name": "Caranx ignobilis", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "น้ำเค็ม แนวปะการัง ชายฝั่ง เกาะ และบางครั้งพบเขตน้ำกร่อยปากแม่น้ำ", "diet": "กินเนื้อ (Carnivore)", "size": "100–170 เซนติเมตร (น้ำหนักสูงสุดถึง 80 กิโลกรัม)", "description": "ปลาทะเลขนาดใหญ่ที่สุดในสกุลนี้ วงศ์ปลาหางแข็ง หัวใหญ่หนา หน้าผากลาดชัน ลำตัวสีเงินวาว เป็นนักล่าทรงพลังจุดสูงสุดของห่วงโซ่อาหารแนวปะการัง ว่ายน้ำเร็วมากและได้รับความนิยมสูงในกีฬาตกปลาทั่วโลก", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Carangidae_Caranx_ignobilis_1.jpg/960px-Carangidae_Caranx_ignobilis_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "NasserHalaweh / Wikimedia Commons (CC BY-SA 4.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Carangidae_Caranx_ignobilis_1.jpg", "license": "CC BY-SA 4.0", "has_knowledge": true}, {"species_id": "SP115", "thai_name": "ปลาขี้เหม็น", "aqualog_name": "ปลาขี้เหม็น", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}, {"species_id": "SP116", "thai_name": "ปลานวลจันทร์ทะเล", "aqualog_name": "ปลานวลจันทร์ทะเล", "eng_name": "Milkfish", "sci_name": "Chanos chanos", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "น้ำเค็มและน้ำกร่อย ชายฝั่ง แนวปะการัง ปากแม่น้ำ และป่าชายเลน", "diet": "กินได้ทั้งพืชและสัตว์ (Omnivore) เน้นตะไคร่ สาหร่าย แพลงก์ตอน และสัตว์หน้าดิน", "size": "โตเต็มที่ 100–150 เซนติเมตร", "description": "ลำตัวเพรียวยาว เกล็ดสีเงินแวววาว ตาโต ปากเล็กไม่มีฟัน ครีบหางเว้าลึกเป็นแฉกช่วยให้ว่ายน้ำเร็ว ปรับตัวต่อความเค็มได้หลากหลายระดับ (Euryhaline) เป็นปลาเศรษฐกิจสำคัญ แม้มีก้างรูปตัว Y มากแต่เนื้อขาวหวานอร่อย", "photo_url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Chanidae_-_Chanos_chanos.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled", "photo_credit": "Hectonichus / Wikimedia Commons (CC BY-SA 4.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Chanidae_-_Chanos_chanos.JPG", "license": "CC BY-SA 4.0", "has_knowledge": true}, {"species_id": "SP117", "thai_name": "ปลากระเบนนก", "aqualog_name": "ปลากระเบนนก", "eng_name": "Spotted Eagle Ray", "sci_name": "Aetobatussp.", "iucn": "ใกล้สูญพันธุ์ (EN)", "habitat": "น้ำเค็ม ชายฝั่งเขตร้อน แนวปะการัง อ่าว และผิวน้ำเปิด", "diet": "กินสัตว์ (Carnivore) ชอบสัตว์หน้าดินเปลือกแข็งเป็นหลัก", "size": "กว้าง 2.5–3 เมตร (ยาวรวมหางถึง 5 เมตร หนักกว่า 200 กิโลกรัม)", "description": "ด้านบนลำตัวสีเข้มมีจุดวงกลมสีขาวกระจายทั่ว หัวยื่นคล้ายจะงอยปากนก หางเรียวยาวคล้ายแส้มีเงี่ยงพิษที่โคนหาง เวลาว่ายน้ำขยับครีบใหญ่ด้านข้างขึ้นลงคล้ายนกโบยบินใต้น้ำ และบางครั้งพุ่งกระโดดเหนือน้ำได้สูง", "photo_url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Aetobatus_ocellatus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled", "photo_credit": "BEDO (Thailand) / Wikimedia Commons (CC BY-SA 4.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Aetobatus_ocellatus.jpg", "license": "CC BY-SA 4.0", "has_knowledge": true}, {"species_id": "SP118", "thai_name": "ปลาจวดแดง", "aqualog_name": "ปลาจวดแดง", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}, {"species_id": "SP119", "thai_name": "ปลาสร้อยนกเขา", "aqualog_name": "ปลาสร้อยนกเขา", "eng_name": "Painted Sweetlips", "sci_name": "Diagramma pictum", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "น้ำเค็ม", "diet": "กินสัตว์ (Carnivore) ชอบสัตว์หน้าดินเปลือกแข็งเป็นหลัก", "size": "โตเต็มที่ 90–100 เซนติเมตร", "description": "วงศ์ปลาสร้อยนกเขา (Haemulidae) จุดเด่นคือริมฝีปากหนาใหญ่ซึ่งเป็นที่มาของชื่อภาษาอังกฤษ (Sweetlips) ตัวเต็มวัยลำตัวสีเงินอมเทาและมีจุดสีเหลืองทองหรือส้มกระจายทั่วตัว", "photo_url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Diagramma_picta.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled", "photo_credit": "Parviz Tavakoli-Kolour / Wikimedia Commons (CC BY 3.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Diagramma_picta.png", "license": "CC BY 3.0", "has_knowledge": true}, {"species_id": "SP120", "thai_name": "ปลาอังเกย", "aqualog_name": "ปลาอังเกย", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}]}, {"tank_id": "TP1", "tank_name": "บ่อ TP1 ปลากระเบนและปลาฉลามกบ", "water_type": "น้ำเค็ม", "zone_name": "โซนทะเลเปิด อุโมงค์ และบ่อสัมผัส", "zone_order": 3, "tank_order": 41, "tank_note": "", "species": [{"species_id": "SP123", "thai_name": "ปลากระเบนทองจุดฟ้า", "aqualog_name": "ปลากระเบนทองจุดฟ้า", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}]}, {"tank_id": "TP2", "tank_name": "บ่อ TP2 สัตว์ไม่มีกระดูกสันหลังและปลาทะเล", "water_type": "น้ำเค็ม", "zone_name": "โซนทะเลเปิด อุโมงค์ และบ่อสัมผัส", "zone_order": 3, "tank_order": 42, "tank_note": "", "species": [{"species_id": "SP057", "thai_name": "ปลาข้างลาย", "aqualog_name": "ปลาข้างลาย", "eng_name": "Tiger Perch", "sci_name": "Terapon jarbua", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "น้ำกร่อยและน้ำเค็ม พบชุกชุมตามชายฝั่งทะเล", "diet": "กินได้ทั้งพืชและสัตว์ (Omnivore)", "size": "โตเต็มที่ 15–30 เซนติเมตร", "description": "วงศ์ปลาครืดคราด (Terapontidae) ผิวสีเทาเงินแวววาว มีแถบสีดำเข้ม 3–4 เส้นพาดตามยาวโค้งลงตามแนวหน้าท้องคล้ายลายเสือ และมีแต้มสีดำขนาดใหญ่บนครีบหลังอันแรก ปราดเปรียว หากินเป็นฝูงใหญ่", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Crescent_Grunter_or_Tiger_Perch..jpg/960px-Crescent_Grunter_or_Tiger_Perch..jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "Jeevitha VM / Wikimedia Commons (CC BY-SA 4.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Crescent_Grunter_or_Tiger_Perch..jpg", "license": "CC BY-SA 4.0", "has_knowledge": true}, {"species_id": "SP095", "thai_name": "ปลาฉลามกบ", "aqualog_name": "ปลาฉลามกบ", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}, {"species_id": "SP125", "thai_name": "ปลาปิ่นแก้ว", "aqualog_name": "ปลาปิ่นแก้ว", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}]}, {"tank_id": "TP3", "tank_name": "บ่อ TP3 สัตว์ไม่มีกระดูกสันหลัง (Touch Pool)", "water_type": "น้ำเค็ม", "zone_name": "โซนทะเลเปิด อุโมงค์ และบ่อสัมผัส", "zone_order": 3, "tank_order": 43, "tank_note": "", "species": [{"species_id": "SP126", "thai_name": "ดาวแดงหนามดำ", "aqualog_name": "ดาวแดงหนามดำ", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}, {"species_id": "SP127", "thai_name": "ดาวหนามส้ม", "aqualog_name": "ดาวหนามส้ม", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}, {"species_id": "SP128", "thai_name": "ดาวหมอนปักเข็ม", "aqualog_name": "ดาวหมอนปักเข็ม", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}, {"species_id": "SP129", "thai_name": "ดาวดินน้ำมัน", "aqualog_name": "ดาวดินน้ำมัน", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}, {"species_id": "SP130", "thai_name": "ปลาปักเป้าหนามทุเรียน", "aqualog_name": "ปลาปักเป้าหนามทุเรียน", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}, {"species_id": "SP131", "thai_name": "กุ้งกุลาดำ", "aqualog_name": "กุ้งกุลาดำ", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}]}, {"tank_id": "TP4", "tank_name": "บ่อ TP4 สัตว์ไม่มีกระดูกสันหลัง (เม่นทะเล)", "water_type": "น้ำเค็ม", "zone_name": "โซนทะเลเปิด อุโมงค์ และบ่อสัมผัส", "zone_order": 3, "tank_order": 44, "tank_note": "", "species": [{"species_id": "SP068", "thai_name": "ปลาผีเสื้อคอขาว", "aqualog_name": "ปลาผีเสื้อคอขาว", "eng_name": "Collare Butterflyfish", "sci_name": "Chaetodon collare", "iucn": "ความเสี่ยงต่ำ (LC)", "habitat": "น้ำเค็ม แนวปะการังที่สมบูรณ์", "diet": "กินสิ่งมีชีวิตขนาดเล็ก รวมถึงตัวอ่อนของปะการัง", "size": "โตเต็มที่ 16–18 เซนติเมตร", "description": "กลุ่มปลาผีเสื้อที่มีสีสันฉูดฉาดและลวดลายงดงาม รูปร่างกลมป้อมแบนข้างมาก ปากยื่นยาวคล้ายหลอดหรือคีมสำหรับจิกแทะสิ่งมีชีวิตตามซอกปะการัง ว่ายน้ำคล่องแคล่ว มักอยู่เป็นคู่หรือฝูงเล็ก เป็นดัชนีชี้วัดความสมบูรณ์ของแนวปะการัง", "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Chaetodon_collare_174126452.jpg/960px-Chaetodon_collare_174126452.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "photo_credit": "luluchouette / Wikimedia Commons (CC BY 4.0)", "photo_source_url": "https://commons.wikimedia.org/wiki/File:Chaetodon_collare_174126452.jpg", "license": "CC BY 4.0", "has_knowledge": true}, {"species_id": "SP071", "thai_name": "ปลาผีเสื้อกระจิบปากยาว", "aqualog_name": "ปลาผีเสื้อกระจิบปากยาว", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}, {"species_id": "SP132", "thai_name": "เม่นดำหนามยาว", "aqualog_name": "เม่นดำหนามยาว", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}]}, {"tank_id": "TURTLE", "tank_name": "บ่อเต่าทะเล (TURTLE)", "water_type": "น้ำเค็ม", "zone_name": "โซนทะเลเปิด อุโมงค์ และบ่อสัมผัส", "zone_order": 3, "tank_order": 45, "tank_note": "", "species": [{"species_id": "SP133", "thai_name": "เต่าตนุ", "aqualog_name": "เต่าตนุ", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}, {"species_id": "SP134", "thai_name": "เต่ากระ", "aqualog_name": "เต่ากระ", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}]}, {"tank_id": "แมงกะพรุน", "tank_name": "ตู้แมงกะพรุน (แมงกะพรุนวงพระจันทร์)", "water_type": "น้ำเค็ม", "zone_name": "โซนทะเลเปิด อุโมงค์ และบ่อสัมผัส", "zone_order": 3, "tank_order": 46, "tank_note": "", "species": [{"species_id": "SP135", "thai_name": "แมงกะพรุนวงเดือน", "aqualog_name": "แมงกะพรุนวงเดือน", "eng_name": "", "sci_name": "", "iucn": "", "habitat": "", "diet": "", "size": "", "description": "", "photo_url": "", "photo_credit": "", "photo_source_url": "", "license": "", "has_knowledge": false}]}]}</script>
+  <script src="../shared/auth/waghor_auth.js?v=20261222" defer></script>
+  <script>
+(function () {
+  'use strict';
+
+  const APP_CONFIG = {
+    // วาง Web App URL หลัง Deploy Waghor AquaCodex/Code.gs ที่นี่
+    DEFAULT_API_URL: 'https://script.google.com/macros/s/AKfycbzQu2KiInuIQsh5VWOyEPC5RMez4hcWD1sncjR2iJ9zqEw-o3KUgD3Tc_CVVWzhPIrq/exec',
+    AUTH_URL: 'https://script.google.com/macros/s/AKfycbwd1QzNACiolz6p1VJc_4_TYtrsXojE5TjwmqTf5ju6eKAUrJ-LBO4uaYgx81K9Ow/exec',
+    HUB_URL: '../WaghorHub/',
+    APP_PERM: 'Perm_AquaCodex',
+    CACHE_KEY: 'waghor_aquacodex_cache_v1',
+    API_OVERRIDE_KEY: 'waghor_aquacodex_api_url_v1',
+    FETCH_TIMEOUT_MS: 12000
+  };
+
+  const state = {
+    data: null,
+    isAdmin: false,
+    profile: null,
+    sessionToken: '',
+    searchQuery: '',
+    zoneFilter: 'ALL',
+    tankFilter: 'ALL',
+    onlyMissing: false,
+    editingSpecies: null,
+    isSaving: false,
+    isSyncing: false
+  };
+
+  const els = {};
+
+  function qs(id) { return document.getElementById(id); }
+
+  function initElements() {
+    [
+      'syncBadge', 'statTanks', 'statSpecies', 'statMissing', 'statMissingWrap',
+      'searchInput', 'zoneTabs', 'tankSelect', 'filterResultCount',
+      'adminBar', 'btnAdminLogin', 'btnAdminLogout', 'adminUserLabel',
+      'btnPrintPdf', 'btnForceSync', 'btnToggleMissing', 'btnApiSettings',
+      'codexContent', 'emptyState', 'toastEl',
+      'editModal', 'editForm', 'editModalTitle', 'btnCloseEdit', 'btnCancelEdit', 'btnSaveEdit',
+      'edSpeciesId', 'edThaiName', 'edEngName', 'edSciName', 'edIucn',
+      'edHabitat', 'edDiet', 'edSize', 'edDescription',
+      'edPhotoUrl', 'edPhotoCredit', 'edPhotoSourceUrl', 'edLicense', 'edPhotoPreview',
+      'apiModal', 'apiForm', 'apiUrlInput', 'btnCloseApi', 'btnCancelApi', 'btnSaveApi',
+      'printDateMeta', 'printStatTanks', 'printStatSpecies', 'printStatZones', 'printTocBody'
+    ].forEach((id) => { els[id] = qs(id); });
+  }
+
+  function getApiUrl() {
+    try {
+      const saved = localStorage.getItem(APP_CONFIG.API_OVERRIDE_KEY);
+      if (saved && saved.trim().startsWith('https://')) return saved.trim();
+    } catch (e) { console.error(e); }
+    return APP_CONFIG.DEFAULT_API_URL.trim();
+  }
+
+  function showToast(msg, type) {
+    if (!els.toastEl) return;
+    els.toastEl.textContent = msg;
+    els.toastEl.className = 'toast show' + (type === 'error' ? ' toast-error' : (type === 'success' ? ' toast-success' : ''));
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => {
+      els.toastEl.classList.remove('show');
+    }, 3400);
+  }
+
+  function formatThaiDateTime(isoStr) {
+    if (!isoStr) return '-';
+    const d = new Date(isoStr);
+    if (isNaN(d.getTime())) return String(isoStr);
+    const months = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+    const dd = d.getDate();
+    const mm = months[d.getMonth()];
+    const yy = d.getFullYear() + 543;
+    const hh = String(d.getHours()).padStart(2, '0');
+    const mi = String(d.getMinutes()).padStart(2, '0');
+    return `${dd} ${mm} ${yy} เวลา ${hh}:${mi} น.`;
+  }
+
+  function loadFallbackData() {
+    try {
+      const raw = document.getElementById('aquacodex-fallback-data');
+      if (raw && raw.textContent) return JSON.parse(raw.textContent);
+    } catch (e) {
+      console.error('Failed to parse fallback snapshot:', e);
+    }
+    return { updated_at: '', source: 'Offline', stats: { tank_count: 0, species_entries: 0, unique_species: 0, missing_knowledge: 0 }, tanks: [] };
+  }
+
+  function loadCachedData() {
+    try {
+      const raw = localStorage.getItem(APP_CONFIG.CACHE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.tanks)) return parsed;
+      }
+    } catch (e) { console.error(e); }
+    return null;
+  }
+
+  function saveCachedData(data) {
+    try {
+      localStorage.setItem(APP_CONFIG.CACHE_KEY, JSON.stringify(data));
+    } catch (e) { console.error(e); }
+  }
+
+  async function fetchWithTimeout(url, options) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), APP_CONFIG.FETCH_TIMEOUT_MS);
+    try {
+      const res = await fetch(url, Object.assign({}, options || {}, { signal: controller.signal }));
+      return res;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  async function syncFromServer(forceRefresh) {
+    const apiUrl = getApiUrl();
+    if (!apiUrl) {
+      updateSyncBadge('โหมดข้อมูลตั้งต้น (ยังไม่ได้เชื่อม URL API)');
+      return;
+    }
+    if (state.isSyncing) return;
+    state.isSyncing = true;
+    if (els.btnForceSync) els.btnForceSync.disabled = true;
+    updateSyncBadge('กำลังซิงก์ข้อมูลปลาปัจจุบันจาก AquaLog...');
+
+    try {
+      const sep = apiUrl.includes('?') ? '&' : '?';
+      const url = `${apiUrl}${sep}action=getCodexLive${forceRefresh ? '&nocache=1' : ''}`;
+      const res = await fetchWithTimeout(url, { method: 'GET', cache: 'no-store' });
+      const json = await res.json();
+      if (!json || !json.ok || !json.data) {
+        throw new Error((json && json.error) || 'ไม่สามารถดึงข้อมูลจากเซิร์ฟเวอร์ได้');
+      }
+      state.data = json.data;
+      saveCachedData(json.data);
+      renderAll();
+      updateSyncBadge('ซิงก์ล่าสุด: ' + formatThaiDateTime(json.data.updated_at));
+      if (forceRefresh) showToast('อัปเดตข้อมูลปลาปัจจุบันจาก AquaLog เรียบร้อยแล้ว', 'success');
+    } catch (err) {
+      console.error('Sync failed:', err);
+      const fallbackLabel = state.data && state.data.updated_at
+        ? 'ออฟไลน์ • ข้อมูลเมื่อ ' + formatThaiDateTime(state.data.updated_at)
+        : 'เชื่อมต่อเซิร์ฟเวอร์ไม่สำเร็จ';
+      updateSyncBadge(fallbackLabel);
+      if (forceRefresh) showToast('ไม่สามารถซิงก์ข้อมูลได้: ' + (err.message || 'เครือข่ายขัดข้อง'), 'error');
+    } finally {
+      state.isSyncing = false;
+      if (els.btnForceSync) els.btnForceSync.disabled = false;
+    }
+  }
+
+  function updateSyncBadge(text) {
+    if (els.syncBadge) els.syncBadge.textContent = text;
+  }
+
+  /* ======================================================================== *
+   * WAGHOR CENTRAL SSO (ON-DEMAND ADMIN ONLY)
+   * ======================================================================== */
+
+  function checkProfileIsAdmin(profile) {
+    if (!profile) return false;
+    const role = String(profile.role || '').trim().toUpperCase();
+    if (role === 'ADMIN') return true;
+    if (profile.permissions && profile.permissions[APP_CONFIG.APP_PERM] === true) return true;
+    return false;
+  }
+
+  function applyAuthSession(session) {
+    const profile = session && session.profile ? session.profile : null;
+    const token = session && session.token ? String(session.token).trim() : '';
+    const isAdmin = Boolean(token && checkProfileIsAdmin(profile));
+    state.isAdmin = isAdmin;
+    state.profile = profile;
+    state.sessionToken = isAdmin ? token : '';
+
+    document.body.classList.toggle('is-admin', isAdmin);
+    if (els.adminBar) els.adminBar.hidden = !isAdmin;
+    if (els.btnAdminLogin) els.btnAdminLogin.hidden = isAdmin;
+    if (els.statMissingWrap) els.statMissingWrap.hidden = !isAdmin;
+    if (els.adminUserLabel && profile) {
+      els.adminUserLabel.textContent = `${profile.fullName || profile.staffId} (${profile.role || 'ADMIN'})`;
+    }
+    if (!isAdmin) state.onlyMissing = false;
+    renderAll();
+  }
+
+  function initCentralSSO() {
+    if (!window.WaghorAuth || typeof window.WaghorAuth.init !== 'function') {
+      // Fallback: read shared SSO session from localStorage if opened standalone without SDK
+      try {
+        const raw = localStorage.getItem('waghor_sso_session');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.token && parsed.profile) applyAuthSession(parsed);
+        }
+      } catch (e) { console.error(e); }
+      return;
+    }
+
+    try {
+      window.WaghorAuth.init({
+        authUrl: APP_CONFIG.AUTH_URL,
+        appKey: null,
+        requireLogin: false, // Public read-only by default!
+        hubUrl: APP_CONFIG.HUB_URL,
+        optimisticSession: true,
+        onReady: function (session) {
+          if (session && session.profile) {
+            applyAuthSession(session);
+          }
+        },
+        onAuthenticated: function (session) {
+          if (session && checkProfileIsAdmin(session.profile)) {
+            applyAuthSession(session);
+            showToast('เข้าสู่โหมดผู้ดูแลระบบ (Admin) เรียบร้อยแล้ว', 'success');
+          } else {
+            applyAuthSession(null);
+            showToast('บัญชีนี้มีสิทธิ์ดูอย่างเดียว (ต้องเป็น ADMIN หรือมีสิทธิ์ Perm_AquaCodex)', 'error');
+          }
+        },
+        onLogout: function () {
+          applyAuthSession(null);
+          showToast('ออกจากโหมดผู้ดูแลระบบแล้ว', 'success');
+        }
+      });
+    } catch (err) {
+      console.error('WaghorAuth init error:', err);
+    }
+  }
+
+  function triggerAdminLogin() {
+    if (window.WaghorAuth && typeof window.WaghorAuth.openLogin === 'function') {
+      window.WaghorAuth.openLogin();
+    } else if (window.WaghorAuth && typeof window.WaghorAuth.login === 'function') {
+      window.WaghorAuth.login();
+    } else {
+      showToast('กรุณาเข้าสู่ระบบผ่าน WaghorHub แล้วเปิดแอปนี้อีกครั้ง', 'error');
+    }
+  }
+
+  function triggerAdminLogout() {
+    if (window.WaghorAuth && typeof window.WaghorAuth.logout === 'function') {
+      window.WaghorAuth.logout();
+    } else {
+      applyAuthSession(null);
+    }
+  }
+
+  /* ======================================================================== *
+   * SAFE DOM RENDERING (ZERO innerHTML WITH USER/SHEET DATA)
+   * ======================================================================== */
+
+  function getIucnBadgeClass(iucn) {
+    const s = String(iucn || '').toUpperCase();
+    if (s.includes('(CR)') || s.includes('วิกฤต')) return 'pill-cr';
+    if (s.includes('(EN)') || s.includes('ใกล้สูญพันธุ์')) return 'pill-en';
+    if (s.includes('(VU)') || s.includes('แนวโน้ม')) return 'pill-vu';
+    if (s.includes('(NT)') || s.includes('เกือบ')) return 'pill-nt';
+    if (s.includes('คุ้มครอง')) return 'pill-prot';
+    if (s.includes('ต่างถิ่น') || s.includes('เพาะพันธุ์')) return 'pill-alien';
+    if (s.includes('(LC)') || s.includes('เสี่ยงต่ำ')) return 'pill-lc';
+    return 'pill-neutral';
+  }
+
+  function renderSciNameNode(sciText) {
+    const wrap = document.createElement('div');
+    wrap.className = 'sp-sci-line';
+    const raw = String(sciText || '').trim();
+    if (!raw) return wrap;
+
+    // Keep sp., spp., and parenthetical Thai notes non-italicized per taxonomy standard
+    const tokens = raw.split(/(\bspp?\.|\([^)]*\))/g);
+    tokens.forEach((tok) => {
+      if (!tok) return;
+      if (/^(?:spp?\.|\([^)]*\))$/.test(tok)) {
+        const span = document.createElement('span');
+        span.textContent = tok;
+        wrap.appendChild(span);
+      } else {
+        const em = document.createElement('em');
+        em.textContent = tok;
+        wrap.appendChild(em);
+      }
+    });
+    return wrap;
+  }
+
+  function buildZoneAndTankControls(tanks) {
+    // Zone tabs
+    const zones = ['ALL'];
+    tanks.forEach((t) => {
+      if (t.zone_name && !zones.includes(t.zone_name)) zones.push(t.zone_name);
+    });
+
+    if (els.zoneTabs) {
+      els.zoneTabs.textContent = '';
+      zones.forEach((z) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'zone-pill' + (state.zoneFilter === z ? ' active' : '');
+        btn.textContent = z === 'ALL' ? 'ทุกโซน' : z;
+        btn.setAttribute('aria-pressed', state.zoneFilter === z ? 'true' : 'false');
+        btn.addEventListener('click', () => {
+          state.zoneFilter = z;
+          state.tankFilter = 'ALL';
+          renderAll();
+        });
+        els.zoneTabs.appendChild(btn);
+      });
+    }
+
+    // Tank select dropdown
+    if (els.tankSelect) {
+      const prevVal = state.tankFilter;
+      els.tankSelect.textContent = '';
+      const optAll = document.createElement('option');
+      optAll.value = 'ALL';
+      optAll.textContent = 'ทุกตู้จัดแสดง';
+      els.tankSelect.appendChild(optAll);
+
+      tanks
+        .filter((t) => state.zoneFilter === 'ALL' || t.zone_name === state.zoneFilter)
+        .forEach((t) => {
+          const opt = document.createElement('option');
+          opt.value = t.tank_id;
+          opt.textContent = `${t.tank_id} — ${t.tank_name.replace(/^ตู้\s*/, '')} (${t.species.length} ชนิด)`;
+          els.tankSelect.appendChild(opt);
+        });
+      els.tankSelect.value = prevVal;
+    }
+  }
+
+  function buildSpeciesCard(sp, idx, tankId) {
+    const item = document.createElement('article');
+    item.className = 'species-item' + (sp.has_knowledge ? '' : ' is-missing');
+
+    // Photo column
+    const photoCol = document.createElement('div');
+    photoCol.className = 'photo-col';
+
+    const slot = document.createElement('div');
+    slot.className = 'photo-slot' + (sp.photo_url ? ' has-photo' : '');
+
+    if (sp.photo_url) {
+      const img = document.createElement('img');
+      img.src = sp.photo_url;
+      img.alt = sp.sci_name ? `${sp.thai_name} (${sp.sci_name})` : sp.thai_name;
+      img.loading = 'lazy';
+      img.width = 222;
+      img.height = 144;
+      img.addEventListener('error', () => {
+        slot.classList.remove('has-photo');
+        slot.textContent = '';
+        const ph = document.createElement('div');
+        ph.className = 'photo-placeholder';
+        ph.textContent = sp.species_id + ' • รออัปโหลดภาพ';
+        slot.appendChild(ph);
+      });
+      slot.appendChild(img);
+    } else {
+      const ph = document.createElement('div');
+      ph.className = 'photo-placeholder';
+      ph.textContent = sp.species_id + ' • ยังไม่มีภาพประกอบ';
+      slot.appendChild(ph);
+    }
+    photoCol.appendChild(slot);
+
+    if (sp.photo_credit) {
+      const cred = document.createElement('div');
+      cred.className = 'photo-credit';
+      const label = document.createTextNode('ภาพ: ');
+      cred.appendChild(label);
+      if (sp.photo_source_url && sp.photo_source_url.startsWith('http')) {
+        const a = document.createElement('a');
+        a.href = sp.photo_source_url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.textContent = sp.photo_credit;
+        cred.appendChild(a);
+      } else {
+        cred.appendChild(document.createTextNode(sp.photo_credit));
+      }
+      photoCol.appendChild(cred);
+    }
+
+    // Info column
+    const infoCol = document.createElement('div');
+    infoCol.className = 'info-col';
+
+    const head = document.createElement('div');
+    head.className = 'species-head';
+
+    const titleWrap = document.createElement('div');
+    titleWrap.className = 'species-title';
+    const numSpan = document.createElement('span');
+    numSpan.className = 'sp-num';
+    numSpan.textContent = `${idx + 1}.`;
+    const strong = document.createElement('strong');
+    strong.textContent = sp.thai_name;
+    titleWrap.appendChild(numSpan);
+    titleWrap.appendChild(strong);
+
+    if (sp.eng_name) {
+      const enSpan = document.createElement('span');
+      enSpan.className = 'sp-en';
+      enSpan.textContent = `(${sp.eng_name})`;
+      titleWrap.appendChild(enSpan);
+    }
+    head.appendChild(titleWrap);
+
+    const badgeRow = document.createElement('div');
+    badgeRow.className = 'badge-row';
+
+    if (sp.iucn) {
+      const pill = document.createElement('span');
+      pill.className = 'pill ' + getIucnBadgeClass(sp.iucn);
+      pill.textContent = sp.iucn;
+      badgeRow.appendChild(pill);
+    } else if (!sp.has_knowledge) {
+      const pill = document.createElement('span');
+      pill.className = 'pill pill-pending';
+      pill.textContent = 'รอเติมข้อมูลวิชาการ';
+      badgeRow.appendChild(pill);
+    }
+
+    if (state.isAdmin) {
+      const editBtn = document.createElement('button');
+      editBtn.type = 'button';
+      editBtn.className = 'btn-card-edit no-print';
+      editBtn.textContent = sp.has_knowledge ? 'แก้ไขข้อมูล' : 'เติมข้อมูล';
+      editBtn.addEventListener('click', () => openEditModal(sp, tankId));
+      badgeRow.appendChild(editBtn);
+    }
+
+    head.appendChild(badgeRow);
+    infoCol.appendChild(head);
+
+    if (sp.sci_name) {
+      infoCol.appendChild(renderSciNameNode(sp.sci_name));
+    } else {
+      const idLine = document.createElement('div');
+      idLine.className = 'sp-id-sub';
+      idLine.textContent = `รหัสชนิดใน AquaLog: ${sp.species_id}`;
+      infoCol.appendChild(idLine);
+    }
+
+    const metaItems = [];
+    if (sp.habitat) metaItems.push(['ถิ่นอาศัย:', sp.habitat]);
+    if (sp.diet) metaItems.push(['อาหาร:', sp.diet]);
+    if (sp.size) metaItems.push(['ขนาด:', sp.size]);
+
+    if (metaItems.length > 0) {
+      const metaDiv = document.createElement('div');
+      metaDiv.className = 'species-meta';
+      metaItems.forEach((pair, mIdx) => {
+        if (mIdx > 0) metaDiv.appendChild(document.createTextNode(' • '));
+        const spEl = document.createElement('span');
+        const b = document.createElement('strong');
+        b.textContent = pair[0] + ' ';
+        spEl.appendChild(b);
+        spEl.appendChild(document.createTextNode(pair[1]));
+        metaDiv.appendChild(spEl);
+      });
+      infoCol.appendChild(metaDiv);
+    }
+
+    const descP = document.createElement('p');
+    descP.className = 'species-desc';
+    if (sp.description) {
+      descP.textContent = sp.description;
+    } else {
+      descP.classList.add('is-placeholder-text');
+      descP.textContent = 'พบสัตว์น้ำชนิดนี้จัดแสดงอยู่ในตู้จริงตามข้อมูล AquaLog — อยู่ระหว่างจัดทำรายละเอียดวิชาการสำหรับวิทยากร';
+    }
+    infoCol.appendChild(descP);
+
+    item.appendChild(photoCol);
+    item.appendChild(infoCol);
+    return item;
+  }
+
+  function renderAll() {
+    if (!state.data) return;
+    const tanks = Array.isArray(state.data.tanks) ? state.data.tanks : [];
+    buildZoneAndTankControls(tanks);
+
+    // Update top KPIs
+    const stats = state.data.stats || {};
+    if (els.statTanks) els.statTanks.textContent = String(stats.tank_count || tanks.length);
+    if (els.statSpecies) els.statSpecies.textContent = String(stats.unique_species || 0);
+    if (els.statMissing) els.statMissing.textContent = String(stats.missing_knowledge || 0);
+
+    const q = state.searchQuery.trim().toLowerCase();
+    const groupedByZone = new Map();
+    let visibleTanks = 0;
+    let visibleSpecies = 0;
+
+    tanks.forEach((tank) => {
+      if (state.zoneFilter !== 'ALL' && tank.zone_name !== state.zoneFilter) return;
+      if (state.tankFilter !== 'ALL' && tank.tank_id !== state.tankFilter) return;
+
+      const filteredSpecies = (tank.species || []).filter((sp) => {
+        if (state.onlyMissing && sp.has_knowledge) return false;
+        if (!q) return true;
+        const hay = [
+          tank.tank_id, tank.tank_name, sp.species_id,
+          sp.thai_name, sp.eng_name, sp.sci_name, sp.description, sp.habitat
+        ].join(' ').toLowerCase();
+        return hay.includes(q);
+      });
+
+      if (filteredSpecies.length === 0) return;
+      visibleTanks += 1;
+      visibleSpecies += filteredSpecies.length;
+
+      if (!groupedByZone.has(tank.zone_name)) groupedByZone.set(tank.zone_name, []);
+      groupedByZone.get(tank.zone_name).push({ tank, species: filteredSpecies });
+    });
+
+    if (els.filterResultCount) {
+      els.filterResultCount.textContent = `แสดง ${visibleTanks} ตู้ • ${visibleSpecies} รายการสัตว์น้ำ`;
+    }
+
+    // Populate print cover metadata
+    if (els.printDateMeta) els.printDateMeta.textContent = 'ข้อมูลสัตว์น้ำจัดแสดงปัจจุบันจาก AquaLog • ' + formatThaiDateTime(state.data.updated_at);
+    if (els.printStatTanks) els.printStatTanks.textContent = `${visibleTanks} ตู้จัดแสดง`;
+    if (els.printStatSpecies) els.printStatSpecies.textContent = `${visibleSpecies} รายการสัตว์น้ำ`;
+    if (els.printStatZones) els.printStatZones.textContent = `${groupedByZone.size} โซนจัดแสดง`;
+    if (els.printTocBody) {
+      els.printTocBody.textContent = '';
+      groupedByZone.forEach((list, zName) => {
+        const tr = document.createElement('tr');
+        const td1 = document.createElement('td'); td1.textContent = zName;
+        const td2 = document.createElement('td'); td2.textContent = list.map((x) => x.tank.tank_id).join(', ');
+        const td3 = document.createElement('td'); td3.className = 'num'; td3.textContent = `${list.length} ตู้`;
+        const spTotal = list.reduce((acc, x) => acc + x.species.length, 0);
+        const td4 = document.createElement('td'); td4.className = 'num'; td4.textContent = `${spTotal} รายการ`;
+        tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3); tr.appendChild(td4);
+        els.printTocBody.appendChild(tr);
+      });
+    }
+
+    if (els.codexContent) {
+      els.codexContent.textContent = '';
+      if (groupedByZone.size === 0) {
+        if (els.emptyState) els.emptyState.hidden = false;
+        return;
+      }
+      if (els.emptyState) els.emptyState.hidden = true;
+
+      groupedByZone.forEach((tankGroup, zoneName) => {
+        const zoneSec = document.createElement('section');
+        zoneSec.className = 'zone-section';
+
+        const h2 = document.createElement('h2');
+        h2.className = 'zone-heading';
+        h2.textContent = zoneName;
+        zoneSec.appendChild(h2);
+
+        tankGroup.forEach(({ tank, species }) => {
+          const tankBlock = document.createElement('div');
+          tankBlock.className = 'tank-block';
+
+          const header = document.createElement('div');
+          header.className = 'tank-header ' + (tank.water_type === 'น้ำจืด' ? 'water-fresh' : 'water-marine');
+
+          const codeBadge = document.createElement('span');
+          codeBadge.className = 'tank-code';
+          codeBadge.textContent = tank.tank_id;
+
+          const h3 = document.createElement('h3');
+          h3.className = 'tank-title';
+          h3.textContent = tank.tank_name;
+
+          const countBadge = document.createElement('span');
+          countBadge.className = 'tank-count';
+          countBadge.textContent = `${species.length} ชนิด`;
+
+          header.appendChild(codeBadge);
+          header.appendChild(h3);
+          header.appendChild(countBadge);
+          tankBlock.appendChild(header);
+
+          if (tank.tank_note) {
+            const note = document.createElement('div');
+            note.className = 'tank-note';
+            note.textContent = tank.tank_note;
+            tankBlock.appendChild(note);
+          }
+
+          const listDiv = document.createElement('div');
+          listDiv.className = 'species-list';
+          species.forEach((sp, idx) => {
+            listDiv.appendChild(buildSpeciesCard(sp, idx, tank.tank_id));
+          });
+
+          tankBlock.appendChild(listDiv);
+          zoneSec.appendChild(tankBlock);
+        });
+
+        els.codexContent.appendChild(zoneSec);
+      });
+    }
+  }
+
+  /* ======================================================================== *
+   * ADMIN EDITOR MODAL
+   * ======================================================================== */
+
+  function openEditModal(sp, tankId) {
+    if (!state.isAdmin) return;
+    state.editingSpecies = sp;
+    els.editModalTitle.textContent = `แก้ไขข้อมูลวิชาการ: ${sp.thai_name} (${sp.species_id} • ตู้ ${tankId})`;
+    els.edSpeciesId.value = sp.species_id || '';
+    els.edThaiName.value = sp.thai_name || '';
+    els.edEngName.value = sp.eng_name || '';
+    els.edSciName.value = sp.sci_name || '';
+    els.edIucn.value = sp.iucn || '';
+    els.edHabitat.value = sp.habitat || '';
+    els.edDiet.value = sp.diet || '';
+    els.edSize.value = sp.size || '';
+    els.edDescription.value = sp.description || '';
+    els.edPhotoUrl.value = sp.photo_url || '';
+    els.edPhotoCredit.value = sp.photo_credit || '';
+    els.edPhotoSourceUrl.value = sp.photo_source_url || '';
+    els.edLicense.value = sp.license || '';
+    updateEditPhotoPreview();
+    els.editModal.hidden = false;
+    els.edThaiName.focus();
+  }
+
+  function closeEditModal() {
+    if (els.editModal) els.editModal.hidden = true;
+    state.editingSpecies = null;
+  }
+
+  function updateEditPhotoPreview() {
+    if (!els.edPhotoPreview) return;
+    const url = els.edPhotoUrl.value.trim();
+    els.edPhotoPreview.textContent = '';
+    if (!url) {
+      els.edPhotoPreview.textContent = 'ยังไม่มีรูปภาพ';
+      return;
+    }
+    const img = document.createElement('img');
+    img.src = url;
+    img.alt = 'ตัวอย่างรูปภาพ';
+    img.addEventListener('error', () => {
+      els.edPhotoPreview.textContent = 'ไม่สามารถโหลดรูปภาพจากลิงก์นี้ได้';
+    });
+    els.edPhotoPreview.appendChild(img);
+  }
+
+  async function handleSaveSpecies(evt) {
+    evt.preventDefault();
+    if (!state.isAdmin || state.isSaving) return;
+
+    const apiUrl = getApiUrl();
+    if (!apiUrl) {
+      showToast('กรุณาตั้งค่า Web App URL ของ AquaCodex ก่อนบันทึกข้อมูล', 'error');
+      openApiModal();
+      return;
+    }
+
+    const payload = {
+      species_id: els.edSpeciesId.value.trim(),
+      thai_name: els.edThaiName.value.trim(),
+      eng_name: els.edEngName.value.trim(),
+      sci_name: els.edSciName.value.trim(),
+      iucn: els.edIucn.value.trim(),
+      habitat: els.edHabitat.value.trim(),
+      diet: els.edDiet.value.trim(),
+      size: els.edSize.value.trim(),
+      description: els.edDescription.value.trim(),
+      photo_url: els.edPhotoUrl.value.trim(),
+      photo_credit: els.edPhotoCredit.value.trim(),
+      photo_source_url: els.edPhotoSourceUrl.value.trim(),
+      license: els.edLicense.value.trim()
+    };
+
+    if (!payload.species_id || !payload.thai_name) {
+      showToast('กรุณากรอกชื่อภาษาไทยให้ครบถ้วน', 'error');
+      return;
+    }
+
+    state.isSaving = true;
+    els.btnSaveEdit.disabled = true;
+    els.btnSaveEdit.textContent = 'กำลังบันทึก...';
+
+    try {
+      const res = await fetchWithTimeout(apiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'saveSpeciesKnowledge',
+          sessionToken: state.sessionToken,
+          data: payload
+        })
+      });
+      const json = await res.json();
+      if (!json || !json.ok) {
+        throw new Error((json && json.error) || 'บันทึกข้อมูลไม่สำเร็จ');
+      }
+      closeEditModal();
+      showToast(`บันทึกข้อมูล "${payload.thai_name}" เรียบร้อยแล้ว`, 'success');
+      await syncFromServer(true);
+    } catch (err) {
+      console.error('Save species failed:', err);
+      showToast('เกิดข้อผิดพลาดในการบันทึก: ' + (err.message || 'กรุณาลองใหม่'), 'error');
+    } finally {
+      state.isSaving = false;
+      els.btnSaveEdit.disabled = false;
+      els.btnSaveEdit.textContent = 'บันทึกข้อมูลลงฐานข้อมูล';
+    }
+  }
+
+  function openApiModal() {
+    if (!state.isAdmin) return;
+    els.apiUrlInput.value = getApiUrl();
+    els.apiModal.hidden = false;
+    els.apiUrlInput.focus();
+  }
+
+  function closeApiModal() {
+    if (els.apiModal) els.apiModal.hidden = true;
+  }
+
+  function handleSaveApiUrl(evt) {
+    evt.preventDefault();
+    const val = els.apiUrlInput.value.trim();
+    if (val && !val.startsWith('https://')) {
+      showToast('URL ต้องขึ้นต้นด้วย https:// เท่านั้น', 'error');
+      return;
+    }
+    try {
+      if (val) localStorage.setItem(APP_CONFIG.API_OVERRIDE_KEY, val);
+      else localStorage.removeItem(APP_CONFIG.API_OVERRIDE_KEY);
+    } catch (e) { console.error(e); }
+    closeApiModal();
+    showToast('บันทึก API URL เรียบร้อยแล้ว กำลังซิงก์ข้อมูล...', 'success');
+    syncFromServer(true);
+  }
+
+  /* ======================================================================== *
+   * EVENT BINDINGS & BOOTSTRAP
+   * ======================================================================== */
+
+  function bindEvents() {
+    let searchTimer = null;
+    if (els.searchInput) {
+      els.searchInput.addEventListener('input', (e) => {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => {
+          state.searchQuery = e.target.value;
+          renderAll();
+        }, 250);
+      });
+    }
+
+    if (els.tankSelect) {
+      els.tankSelect.addEventListener('change', (e) => {
+        state.tankFilter = e.target.value;
+        renderAll();
+      });
+    }
+
+    if (els.btnAdminLogin) els.btnAdminLogin.addEventListener('click', triggerAdminLogin);
+    if (els.btnAdminLogout) els.btnAdminLogout.addEventListener('click', triggerAdminLogout);
+    if (els.btnForceSync) els.btnForceSync.addEventListener('click', () => syncFromServer(true));
+    if (els.btnPrintPdf) {
+      els.btnPrintPdf.addEventListener('click', () => {
+        if (!state.isAdmin) return;
+        window.print();
+      });
+    }
+    if (els.btnToggleMissing) {
+      els.btnToggleMissing.addEventListener('click', () => {
+        if (!state.isAdmin) return;
+        state.onlyMissing = !state.onlyMissing;
+        els.btnToggleMissing.classList.toggle('active', state.onlyMissing);
+        els.btnToggleMissing.setAttribute('aria-pressed', state.onlyMissing ? 'true' : 'false');
+        renderAll();
+      });
+    }
+    if (els.btnApiSettings) els.btnApiSettings.addEventListener('click', openApiModal);
+
+    if (els.btnCloseEdit) els.btnCloseEdit.addEventListener('click', closeEditModal);
+    if (els.btnCancelEdit) els.btnCancelEdit.addEventListener('click', closeEditModal);
+    if (els.editForm) els.editForm.addEventListener('submit', handleSaveSpecies);
+    if (els.edPhotoUrl) els.edPhotoUrl.addEventListener('input', updateEditPhotoPreview);
+
+    if (els.btnCloseApi) els.btnCloseApi.addEventListener('click', closeApiModal);
+    if (els.btnCancelApi) els.btnCancelApi.addEventListener('click', closeApiModal);
+    if (els.apiForm) els.apiForm.addEventListener('submit', handleSaveApiUrl);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeEditModal();
+        closeApiModal();
+      }
+    });
+  }
+
+  function registerSW() {
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch((err) => {
+          console.error('SW registration failed:', err);
+        });
+      });
+    }
+  }
+
+  function boot() {
+    initElements();
+    bindEvents();
+    state.data = loadCachedData() || loadFallbackData();
+    renderAll();
+    updateSyncBadge(
+      getApiUrl()
+        ? 'กำลังตรวจสอบข้อมูลล่าสุดจาก AquaLog...'
+        : 'ข้อมูลจาก AquaLogDB (' + formatThaiDateTime(state.data.updated_at) + ')'
+    );
+    initCentralSSO();
+    syncFromServer(false);
+    registerSW();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+})();
+
+  </script>
+
+<style id="waghor-edge-back-css">#wg-eb-wrap{position:fixed;left:0;top:64%;transform:translateY(-50%);z-index:2147483000;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}#wg-eb-hit{padding:18px 22px 18px 0;display:flex;align-items:center;cursor:ew-resize}#wg-eb-bar{width:8px;height:55px;border-radius:0 999px 999px 0;opacity:0.05;transition:width .24s cubic-bezier(.22,1,.36,1),opacity .42s ease,box-shadow .28s ease}#wg-eb-bar.wg-awake{width:9px;opacity:0.88}#wg-eb-pill{position:fixed;left:12px;top:64%;transform:translateY(-50%);z-index:2147483001;display:none;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;font:700 13px/1 system-ui,-apple-system,"Noto Sans Thai",sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.32);-webkit-tap-highlight-color:transparent}#wg-eb-pill.wg-show{display:inline-flex}#wg-eb-svg{position:fixed;inset:0;width:100vw;height:100vh;z-index:2147482999;pointer-events:none;display:none}#wg-eb-badge{position:fixed;z-index:2147483002;pointer-events:none;display:none;align-items:center;gap:3px;font:700 12px/1 system-ui,-apple-system,"Noto Sans Thai",sans-serif}@media (hover:hover) and (pointer:fine){#wg-eb-hit:hover #wg-eb-bar{width:9px;opacity:0.88}}@media print{#wg-eb-wrap,#wg-eb-pill,#wg-eb-svg,#wg-eb-badge{display:none!important}}</style><script id="waghor-edge-back-js">(function(){try{var isStandalone=(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||window.navigator.standalone===true;if(!isStandalone||document.getElementById("wg-eb-wrap"))return;var CFG={sleepOp:0.05,sleepW:8,awakeOp:0.88,awakeW:9,h:55,topPct:64,threshold:48,delay:1500,glow:true,key:"waghor_edge_back_top"};var isLightBg=function(){try{var bg=window.getComputedStyle(document.body).backgroundColor;if(!bg||bg==="transparent"||bg==="rgba(0, 0, 0, 0)")bg=window.getComputedStyle(document.documentElement).backgroundColor;var m=String(bg||"").match(/\d+/g);if(!m||m.length<3)return false;return((+m[0]*299+ +m[1]*587+ +m[2]*114)/1000)>165;}catch(e){return false;}};var mount=function(){if(document.getElementById("wg-eb-wrap")||!document.body)return;try{var sv=Number(localStorage.getItem(CFG.key));if(sv>=20&&sv<=82)CFG.topPct=sv;}catch(e){}var light=isLightBg();var barCol=light?"#0f172a":"#38bdf8";var txtCol=light?"#ffffff":"#082f49";var glowCss=light?"0 0 10px rgba(15,23,42,.38)":"0 0 12px rgba(56,189,248,.68)";var wrap=document.createElement("div");wrap.id="wg-eb-wrap";wrap.style.top=CFG.topPct+"%";var hit=document.createElement("div");hit.id="wg-eb-hit";var bar=document.createElement("div");bar.id="wg-eb-bar";bar.style.backgroundColor=barCol;bar.style.height=CFG.h+"px";hit.appendChild(bar);wrap.appendChild(hit);var pill=document.createElement("a");pill.id="wg-eb-pill";pill.href="../WaghorHub/";pill.style.top=CFG.topPct+"%";pill.style.backgroundColor=barCol;pill.style.color=txtCol;pill.setAttribute("aria-label","กลับหน้าหลัก Waghor Hub");pill.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 19l-7-7 7-7"/></svg><span>Waghor Hub</span>';var ns="http://www.w3.org/2000/svg";var svg=document.createElementNS(ns,"svg");svg.id="wg-eb-svg";var path=document.createElementNS(ns,"path");svg.appendChild(path);var badge=document.createElement("div");badge.id="wg-eb-badge";badge.style.color=txtCol;badge.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 19l-7-7 7-7"/></svg><span id="wg-eb-lbl" style="display:none">Hub</span>';document.body.appendChild(svg);document.body.appendChild(wrap);document.body.appendChild(pill);document.body.appendChild(badge);var lbl=document.getElementById("wg-eb-lbl");var timer=null;var awake=false;var tapOpen=false;var hovering=false;var hidePill=function(){tapOpen=false;pill.classList.remove("wg-show");};var sleep=function(){awake=false;clearTimeout(timer);bar.classList.remove("wg-awake");bar.style.width=CFG.sleepW+"px";bar.style.opacity=String(CFG.sleepOp);bar.style.boxShadow="none";};var wake=function(hold){awake=true;bar.classList.add("wg-awake");bar.style.width=CFG.awakeW+"px";bar.style.opacity=String(CFG.awakeOp);bar.style.boxShadow=CFG.glow?glowCss:"none";clearTimeout(timer);if(!hold)timer=setTimeout(sleep,CFG.delay);};var clearCurve=function(){svg.style.display="none";badge.style.display="none";path.setAttribute("d","");};var drawCurve=function(dist,cy){var vh=window.innerHeight||700;var vw=window.innerWidth||390;svg.setAttribute("viewBox","0 0 "+vw+" "+vh);var d=Math.max(0,Math.min(dist,128));var w=Math.min(d*0.78,86);var hh=62+d*0.36;var ty=Math.max(40,cy-hh);var by=Math.min(vh-40,cy+hh);path.setAttribute("d","M 0 "+ty+" C 0 "+(cy-hh*0.45)+", "+w+" "+(cy-hh*0.32)+", "+w+" "+cy+" C "+w+" "+(cy+hh*0.32)+", 0 "+(cy+hh*0.45)+", 0 "+by+" Z");path.setAttribute("fill",barCol);path.setAttribute("fill-opacity",d>=CFG.threshold?"0.96":"0.78");svg.style.display="block";badge.style.display="flex";badge.style.left=Math.max(6,w-46)+"px";badge.style.top=(cy-9)+"px";badge.style.opacity=d>12?"1":"0";if(lbl)lbl.style.display=d>=CFG.threshold?"inline":"none";};var st={on:false,mode:null,sx:0,sy:0,sTop:CFG.topPct,dx:0,cy:0};hit.addEventListener("pointerdown",function(e){e.preventDefault();st={on:true,mode:null,sx:e.clientX,sy:e.clientY,sTop:CFG.topPct,dx:0,cy:e.clientY};try{hit.setPointerCapture(e.pointerId);}catch(err){}});hit.addEventListener("pointermove",function(e){if(!st.on)return;var dx=e.clientX-st.sx;var dy=e.clientY-st.sy;if(!st.mode&&(Math.abs(dx)>7||Math.abs(dy)>7)){if(dx>7&&Math.abs(dx)>=Math.abs(dy)){st.mode="pull";hidePill();clearTimeout(timer);bar.style.opacity="0";}else if(Math.abs(dy)>Math.abs(dx)){st.mode="move";hidePill();clearTimeout(timer);wake();}}if(st.mode==="pull"){st.dx=Math.max(0,dx);drawCurve(st.dx,st.cy);}else if(st.mode==="move"){var vh=window.innerHeight||700;CFG.topPct=Math.round(Math.max(20,Math.min(82,st.sTop+(dy/vh)*100)));wrap.style.top=CFG.topPct+"%";pill.style.top=CFG.topPct+"%";}});var endDrag=function(){if(!st.on)return;var m=st.mode;var d=st.dx;st.on=false;clearCurve();if(m==="pull"){if(d>=CFG.threshold){window.location.href="../WaghorHub/";return;}wake();}else if(m==="move"){try{localStorage.setItem(CFG.key,String(CFG.topPct));}catch(e){}wake();}else{tapOpen=!tapOpen;pill.classList.toggle("wg-show",tapOpen);if(tapOpen)wake();else sleep();}};hit.addEventListener("pointerup",endDrag);hit.addEventListener("pointercancel",endDrag);var canHover=window.matchMedia&&window.matchMedia("(hover: hover) and (pointer: fine)").matches;if(canHover){var lastEdgeTs=0;hit.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse"){hovering=true;wake(true);}});hit.addEventListener("pointerleave",function(e){if(e.pointerType==="mouse"){hovering=false;if(!st.on&&!tapOpen){clearTimeout(timer);timer=setTimeout(sleep,CFG.delay);}}});document.addEventListener("pointermove",function(e){if(e.pointerType!=="mouse"||st.on||hovering)return;if(e.clientX<=18){var now=Date.now();if(!awake||now-lastEdgeTs>400){lastEdgeTs=now;wake(false);}}},{passive:true});}document.addEventListener("pointerdown",function(e){if(tapOpen&&!pill.contains(e.target)&&!wrap.contains(e.target))hidePill();},true);var lastWinY=window.scrollY||0;var scMap=typeof WeakMap==="function"?new WeakMap():null;var onScroll=function(ev){var t=ev&&ev.target;var y=0;var prev=0;if(!t||t===document||t===window){y=window.scrollY||document.documentElement.scrollTop||0;prev=lastWinY;lastWinY=Math.max(0,y);}else if(typeof t.scrollTop==="number"){y=t.scrollTop;prev=scMap?(scMap.get(t)||0):0;if(scMap)scMap.set(t,Math.max(0,y));}else return;if(y>prev+8){if(tapOpen)hidePill();if(awake&&!hovering)sleep();}else if(y<prev-8){wake(false);}};window.addEventListener("scroll",onScroll,{passive:true});document.addEventListener("scroll",onScroll,{passive:true,capture:true});sleep();};if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",mount);}else{mount();}}catch(e){}})();</script>
+</body>
+</html>
