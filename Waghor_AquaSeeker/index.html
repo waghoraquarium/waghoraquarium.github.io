@@ -287,6 +287,17 @@
       border-color: var(--c-acc);
       box-shadow: 0 0 14px rgba(77, 255, 136, 0.22);
     }
+    .hud-btn.amber {
+      background: rgba(255, 176, 0, 0.10);
+      color: var(--c-amber);
+      border-color: rgba(255, 176, 0, 0.45);
+      padding: 0 10px;
+    }
+    .hud-btn.amber:hover,
+    .hud-btn.amber:focus-visible {
+      background: rgba(255, 176, 0, 0.20);
+      border-color: var(--c-amber);
+    }
 
     /* Main Content Workspace */
     .main-view {
@@ -1471,6 +1482,13 @@
     }
     .admin-test-bar.show {
       display: flex;
+      flex-wrap: wrap;
+    }
+    .admin-test-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     .nav-btn {
@@ -2444,6 +2462,7 @@ button {
           <div class="brand-sub">นักค้นหาสัตว์น้ำปริศนา • WAGHOR AQUARIUM</div>
         </div>
         <div class="hud-actions">
+          <button type="button" class="hud-btn amber" id="btnHudReset" aria-label="ล้างข้อมูลและเริ่มเล่นใหม่" title="ล้างข้อมูลเพื่อเล่นใหม่">เริ่มใหม่</button>
           <button type="button" class="hud-btn" id="btnSoundToggle" role="switch" aria-checked="true" aria-pressed="true" aria-label="เปิดหรือปิดเสียงเอฟเฟกต์">SFX:ON</button>
         </div>
       </header>
@@ -2454,8 +2473,11 @@ button {
         </span>
       </div>
       <div id="adminTestBar" class="admin-test-bar" role="region" aria-label="แถบโหมดทดสอบผู้ดูแลระบบ">
-        <span>ADMIN TEST MODE // โหมดเล่นทดสอบ</span>
-        <button type="button" class="btn-secondary amber" id="btnBackToAdmin" style="min-height:44px;padding:6px 12px;font-size:12px;">กลับหน้า Admin</button>
+        <span>ADMIN // โหมดเล่นจริง</span>
+        <div class="admin-test-actions">
+          <button type="button" class="btn-secondary" id="btnAdminTestReset" style="min-height:44px;padding:6px 10px;font-size:12px;">ล้างข้อมูลเริ่มใหม่</button>
+          <button type="button" class="btn-secondary amber" id="btnBackToAdmin" style="min-height:44px;padding:6px 12px;font-size:12px;">กลับหน้า Admin</button>
+        </div>
       </div>
 
       <main class="main-view" id="mainContent" tabindex="-1">
@@ -2600,7 +2622,7 @@ button {
             <p style="font-size:13.5px;line-height:1.55;">
               สแกนยืนยันสัตว์น้ำให้ครบทุกเป้าหมาย เพื่อรับเกียรติบัตร A4
             </p>
-            <button type="button" class="btn-secondary full" id="btnBackToMissions">กลับไปดูคำใบ้ภารกิจ</button>
+            <button type="button" class="btn-secondary full" id="btnCertBackToMissions">กลับไปดูคำใบ้ภารกิจ</button>
           </div>
 
           <div class="card glow" id="certFormBox" style="display:none;">
@@ -2636,17 +2658,20 @@ button {
             <button type="button" class="btn-primary full" id="btnDownloadCert">
               บันทึกรูปเกียรติบัตรลงเครื่อง (PNG)
             </button>
+            <button type="button" class="btn-secondary full" id="btnCertPlayAgain">
+              ล้างข้อมูลเพื่อเล่นภารกิจใหม่อีกครั้ง
+            </button>
           </div>
         </section>
 
         <!-- ================= TAB 4: SETUP (SHEET + TM + A4 TEMPLATE) ================= -->
         <section class="view-panel" id="panel-setup" aria-label="ตั้งค่าระบบสำหรับเจ้าหน้าที่">
           <div class="staff-mode-bar">
-            <span>STAFF SETUP MODE // โหมดตั้งค่าเจ้าหน้าที่</span>
-            <div class="staff-mode-actions">
-              <button type="button" class="btn-primary" id="btnSwitchPlayTest" style="min-height:44px;padding:6px 12px;font-size:12px;">สลับไปโหมดเล่น (ทดสอบ)</button>
-              <button type="button" class="btn-secondary" id="btnExitSetupMode" style="min-height:44px;padding:6px 12px;font-size:12px;">ออกจากโหมดตั้งค่า</button>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;flex-wrap:wrap;">
+              <span>STAFF ADMIN // โหมดผู้ดูแลระบบ</span>
+              <button type="button" class="btn-secondary" id="btnExitSetupMode" style="min-height:44px;padding:6px 12px;font-size:12px;">ออกจากโหมด Admin</button>
             </div>
+            <button type="button" class="btn-primary full" id="btnSwitchPlayTest" style="min-height:46px;font-size:13.5px;">สลับไปโหมดเล่นจริง (กล้อง + AI)</button>
           </div>
           <div id="seekerSsoBadgeSlot" class="seeker-sso-badge-slot"></div>
           <div class="card">
@@ -3157,7 +3182,7 @@ button {
         demoControlsCard: document.getElementById('demoControlsCard'),
         demoStrip: document.getElementById('demoStrip'),
         certLockedBox: document.getElementById('certLockedBox'),
-        btnBackToMissions: document.getElementById('btnBackToMissions'),
+        btnCertBackToMissions: document.getElementById('btnCertBackToMissions'),
         certFormBox: document.getElementById('certFormBox'),
         finalRankBadge: document.getElementById('finalRankBadge'),
         playerNameInput: document.getElementById('playerNameInput'),
@@ -3182,6 +3207,9 @@ button {
         templateFileInput: document.getElementById('templateFileInput'),
         templateStatusBox: document.getElementById('templateStatusBox'),
         btnOpenResetModal: document.getElementById('btnOpenResetModal'),
+        btnHudReset: document.getElementById('btnHudReset'),
+        btnAdminTestReset: document.getElementById('btnAdminTestReset'),
+        btnCertPlayAgain: document.getElementById('btnCertPlayAgain'),
         toast: document.getElementById('toast'),
         dossierModal: document.getElementById('dossierModal'),
         modalCode: document.getElementById('modalCode'),
@@ -4790,7 +4818,7 @@ button {
       const btnBackToMissions = document.getElementById('btnBackToMissions');
       if (btnBackToMissions) btnBackToMissions.addEventListener('click', () => { SFX.play('tap'); switchTab('missions'); });
       el.btnGoClaimCert.addEventListener('click', () => { SFX.play('tap'); switchTab('cert'); });
-      el.btnBackToMissions.addEventListener('click', () => { SFX.play('tap'); switchTab('missions'); });
+      if (el.btnCertBackToMissions) el.btnCertBackToMissions.addEventListener('click', () => { SFX.play('tap'); switchTab('missions'); });
 
       // Hidden 3-second long-press Staff Setup Gate (Waghor Central SSO on-demand) + Exit Setup Mode
       (function initStaffSetupGate() {
@@ -4867,8 +4895,15 @@ button {
         if (btnSwitchPlay) {
           btnSwitchPlay.addEventListener('click', () => {
             SFX.play('tap');
+            if (el.demoControlsCard) el.demoControlsCard.style.display = 'none';
+            staticPhotoActive = false;
+            if (!state.tmModel) {
+              const liveModelUrl = state.tmModelUrl || DEFAULT_TM_MODEL_URL;
+              state.tmModelUrl = liveModelUrl;
+              loadTMModel(liveModelUrl);
+            }
             switchTab('missions');
-            showToast('สลับไปโหมดเล่นทดสอบแล้ว — กด "กลับหน้า Admin" ด้านบนได้ทุกเมื่อ');
+            showToast('สลับไปโหมดเล่นจริงแล้ว — กด "กลับหน้า Admin" ด้านบนได้ทุกเมื่อ');
           });
         }
 
@@ -5182,9 +5217,12 @@ button {
         });
       });
 
-      el.btnOpenResetModal.addEventListener('click', () => {
-        SFX.play('tap');
-        openModal(el.resetModal);
+      [el.btnOpenResetModal, el.btnHudReset, el.btnAdminTestReset, el.btnCertPlayAgain].forEach((btn) => {
+        if (!btn) return;
+        btn.addEventListener('click', () => {
+          SFX.play('tap');
+          openModal(el.resetModal);
+        });
       });
 
       el.btnCancelReset.addEventListener('click', () => {
@@ -5199,13 +5237,22 @@ button {
         state.startedAt = Date.now();
         state.completedAt = null;
         state.certCode = '';
+        staticPhotoActive = false;
+        if (el.vfDemoImg) {
+          el.vfDemoImg.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 3'%3E%3C/svg%3E";
+        }
+        if (el.photoFileInput) el.photoFileInput.value = '';
+        if (el.playerNameInput) el.playerNameInput.value = '';
+        if (el.pdpaConsent) el.pdpaConsent.checked = false;
+        if (el.playerNameError) el.playerNameError.textContent = '';
+        if (el.pdpaError) el.pdpaError.textContent = '';
         saveLocalState();
         el.certPreviewCard.style.display = 'none';
         closeModal(el.resetModal);
         renderMissions();
         updateHeaderCounters();
         switchTab('missions');
-        showToast('รีเซ็ตภารกิจเรียบร้อย');
+        showToast('ล้างข้อมูลเรียบร้อย พร้อมเริ่มเล่นใหม่แล้ว');
       });
 
       // Preload built-in 06 CRT A4 certificate frame
