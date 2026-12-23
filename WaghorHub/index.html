@@ -16,7 +16,7 @@
 
   <!-- ===== Security Headers ===== -->
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com https://script.google.com https://script.googleusercontent.com https://waghor-push-gateway.waghoraquarium.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com https://script.google.com https://script.googleusercontent.com https://waghor-push-gateway.waghoraquarium.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
 
   <!-- ===== PWA Manifest ===== -->
   <link rel="manifest" href="../manifest.json" />
@@ -4732,6 +4732,186 @@ html[data-theme="dark"] .ai-voice-fab-dot {
 [data-theme="dark"] .ai-wl-muted {
   color: #94A3B8 !important;
 }
+/* === WAKA AGENT PHASE 3A: STATUS RING, CHAT STREAM & VOICE SETTINGS === */
+.waka-avatar-ring {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle, #E0F2FE 0%, #BAE6FD 100%);
+  color: #0B1F3A;
+  border: 2.5px solid #0B1F3A;
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+[data-theme="dark"] .waka-avatar-ring {
+  background: radial-gradient(circle, rgba(224, 242, 254, 0.92) 0%, rgba(56, 189, 248, 0.38) 100%);
+}
+#wakaHeaderMascotImg {
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+.waka-avatar-ring[data-status="idle"] { border-color: #0B1F3A; }
+.waka-avatar-ring[data-status="listening"] {
+  border-color: #06B6D4;
+  box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.28);
+  animation: wakaPulse 1.3s ease-in-out infinite;
+}
+.waka-avatar-ring[data-status="thinking"] {
+  border-color: #0284C7;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.24);
+}
+.waka-avatar-ring[data-status="thinking"] #wakaHeaderMascotImg {
+  animation: wakaFloat 1.6s ease-in-out infinite;
+}
+.waka-avatar-ring[data-status="draft"] {
+  border-color: #059669;
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.24);
+}
+.waka-avatar-ring[data-status="success"] {
+  border-color: #059669;
+  box-shadow: 0 0 0 5px rgba(16, 185, 129, 0.35);
+}
+.waka-avatar-ring[data-status="success"] #wakaHeaderMascotImg {
+  animation: wakaHop 0.65s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+.waka-avatar-ring[data-status="urgent"] {
+  border-color: #E11D48;
+  box-shadow: 0 0 0 4px rgba(225, 29, 72, 0.28);
+}
+.waka-avatar-ring[data-status="offline"] {
+  border-color: #D97706;
+  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.24);
+}
+@keyframes wakaFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2.5px); }
+}
+@keyframes wakaHop {
+  0% { transform: translateY(0) scale(1); }
+  40% { transform: translateY(-5px) scale(1.06); }
+  100% { transform: translateY(0) scale(1); }
+}
+.waka-fab-mascot {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  border-radius: 9999px;
+  background: radial-gradient(circle, #E0F2FE 0%, #BAE6FD 100%);
+  padding: 2px;
+  pointer-events: none;
+}
+.waka-fab-mic-badge {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #0284C7;
+  color: #FFFFFF;
+  border: 2px solid #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 5px rgba(15, 23, 42, 0.3);
+}
+.waka-fab-mic-badge svg {
+  width: 11px;
+  height: 11px;
+}
+.waka-bubble-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  align-self: flex-start;
+  max-width: 94%;
+}
+.waka-bubble-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  object-fit: cover;
+  object-position: 50% 18%;
+  background: radial-gradient(circle, #E0F2FE 0%, #BAE6FD 100%);
+  border: 1.5px solid #0284C7;
+  flex-shrink: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .waka-avatar-ring,
+  .waka-avatar-ring[data-status="listening"],
+  .waka-avatar-ring[data-status="thinking"] #wakaHeaderMascotImg,
+  .waka-avatar-ring[data-status="success"] #wakaHeaderMascotImg {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@keyframes wakaPulse {
+  0%, 100% { box-shadow: 0 0 0 2px rgba(6, 182, 212, 0.25); }
+  50% { box-shadow: 0 0 0 7px rgba(6, 182, 212, 0.45); }
+}
+.waka-chat-stream {
+  max-height: 240px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 16px;
+  border: 1px solid #E2E8F0;
+  background: #F8FAFC;
+}
+[data-theme="dark"] .waka-chat-stream {
+  background: rgba(15, 23, 42, 0.55);
+  border-color: #2C3440;
+}
+.waka-bubble-user {
+  align-self: flex-end;
+  max-width: 86%;
+  padding: 8px 12px;
+  border-radius: 14px 14px 4px 14px;
+  background: #0284C7;
+  color: #FFFFFF;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.waka-bubble-agent {
+  align-self: flex-start;
+  max-width: 92%;
+  padding: 9px 12px;
+  border-radius: 14px 14px 14px 4px;
+  background: #FFFFFF;
+  color: #0F172A;
+  border: 1px solid #CBD5E1;
+  font-size: 13px;
+  line-height: 1.5;
+}
+[data-theme="dark"] .waka-bubble-agent {
+  background: #1E293B;
+  color: #F1F5F9;
+  border-color: #334155;
+}
+.waka-quick-reply-btn {
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  border: 1px solid #0284C7;
+  background: #EFF6FF;
+  color: #0369A1;
+  font-size: 12px;
+  font-weight: 700;
+}
+[data-theme="dark"] .waka-quick-reply-btn {
+  background: rgba(2, 132, 199, 0.2);
+  color: #7DD3FC;
+  border-color: #38BDF8;
+}
 </style>
 
 <style id="waghor-no-zoom-css">*,*::before,*::after{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y;}html,body{touch-action:pan-x pan-y!important;-ms-touch-action:pan-x pan-y!important;}@supports (-webkit-touch-callout:none){input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:max(16px,1em)!important;}}</style><script id="waghor-no-zoom-js">(function(){var o={passive:false,capture:true};var p=function(e){if(e.cancelable!==false)e.preventDefault();};var t=function(e){if((e.touches&&e.touches.length>1)||(typeof e.scale==="number"&&e.scale!==1)){if(e.cancelable!==false)e.preventDefault();}};["gesturestart","gesturechange","gestureend"].forEach(function(ev){document.addEventListener(ev,p,o);window.addEventListener(ev,p,o);});document.addEventListener("touchstart",t,o);document.addEventListener("touchmove",t,o);})();</script>
@@ -5501,8 +5681,9 @@ html[data-theme="dark"] .ai-voice-fab-dot {
   </div>
 
   <!-- Smart Scroll-to-Thumb AI Voice FAB (H1: appears only when Omnibar scrolls out of view) -->
-  <button type="button" id="aiWorklogFab" class="ai-voice-fab is-hidden" aria-label="บันทึกงานด้วยเสียง AI" title="พูดสั่งงาน AI" hidden>
-    <svg aria-hidden="true"><use href="#i-mic"/></svg>
+  <button type="button" id="aiWorklogFab" class="ai-voice-fab is-hidden" aria-label="พูดสั่งงานน้องวากะ AI" title="พูดสั่งงานน้องวากะ" hidden>
+    <img id="wakaFabMascotImg" class="waka-fab-mascot" src="./icons/waka-wave.webp" alt="" width="44" height="44" decoding="async" />
+    <span class="waka-fab-mic-badge" aria-hidden="true"><svg><use href="#i-mic"/></svg></span>
     <span class="ai-voice-fab-dot" id="aiWorklogFabDot" aria-hidden="true"></span>
   </button>
 
@@ -5512,32 +5693,89 @@ html[data-theme="dark"] .ai-voice-fab-dot {
       <div class="sheet-handle"></div>
       <div class="sheet-head">
         <div class="flex items-center gap-2.5 min-w-0">
-          <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-600 to-blue-800 text-white flex items-center justify-center shrink-0" aria-hidden="true">
-            <svg class="w-4 h-4"><use href="#i-sparkles"/></svg>
+          <span id="wakaAvatarRing" class="waka-avatar-ring shrink-0" data-status="idle" aria-hidden="true">
+            <img id="wakaHeaderMascotImg" src="./icons/waka-wave.webp" alt="น้องวากะ" width="46" height="46" decoding="async" />
           </span>
           <div class="min-w-0">
-            <h2 id="aiWorklogModalTitle" class="truncate">บันทึกงานด้วยเสียง / AI</h2>
-            <p class="text-xs text-slate-500 ai-wl-muted" id="aiWorklogModalSub">พูดหรือพิมพ์สรุปงาน 1 ครั้ง — ตรวจทานการ์ดก่อนบันทึกจริง</p>
+            <div class="flex items-center gap-1.5">
+              <h2 id="aiWorklogModalTitle" class="truncate">น้องวากะ (Waka Agent)</h2>
+              <span id="wakaStatusBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700 ai-wl-chip shrink-0">พร้อมฟัง</span>
+            </div>
+            <p class="text-xs text-slate-500 ai-wl-muted truncate" id="aiWorklogModalSub">คุยต่อเนื่อง สั่งหลายแอปพร้อมกัน — ตรวจทานการ์ดก่อนบันทึก</p>
           </div>
         </div>
-        <div class="flex items-center gap-1.5 shrink-0">
-          <button type="button" id="aiToggleRouterUrlBtn" class="min-h-[36px] px-2.5 py-1 rounded-lg border border-slate-300 text-xs font-semibold hover:bg-slate-100 ai-wl-chip" aria-expanded="false" aria-controls="aiRouterUrlPanel">ตั้งค่า URL</button>
-          <button type="button" class="icon-btn" id="closeAiWorklogModal" aria-label="ปิดหน้าต่างบันทึกงานด้วยเสียง"><svg><use href="#i-x"/></svg></button>
+        <div class="flex items-center gap-1 shrink-0">
+          <button type="button" id="wakaMuteToggleBtn" class="min-h-[36px] min-w-[36px] px-2 py-1 rounded-lg border border-slate-300 text-xs font-semibold hover:bg-slate-100 ai-wl-chip" aria-pressed="false" title="เปิด/ปิดเสียงพูดน้องวากะ">🔊</button>
+          <button type="button" id="wakaNewChatBtn" class="min-h-[36px] px-2 py-1 rounded-lg border border-slate-300 text-xs font-semibold hover:bg-slate-100 ai-wl-chip" title="ล้างบทสนทนาเริ่มรอบใหม่">เริ่มใหม่</button>
+          <button type="button" id="aiToggleRouterUrlBtn" class="min-h-[36px] px-2.5 py-1 rounded-lg border border-slate-300 text-xs font-semibold hover:bg-slate-100 ai-wl-chip" aria-expanded="false" aria-controls="aiRouterUrlPanel">⚙️</button>
+          <button type="button" class="icon-btn" id="closeAiWorklogModal" aria-label="ปิดหน้าต่างน้องวากะ"><svg><use href="#i-x"/></svg></button>
         </div>
       </div>
 
-      <!-- Collapsible AI Router GAS URL Configuration (Auto-shown only when URL is not yet set) -->
-      <div id="aiRouterUrlPanel" class="mb-3.5 p-3 rounded-xl border border-slate-200 bg-slate-50 ai-wl-subbox" hidden>
-        <div class="flex items-center justify-between gap-2 mb-1.5">
-          <label for="aiRouterUrlInput" class="text-xs font-bold">ลิงก์ Web App ของ Waghor_AI_Router</label>
-          <span class="text-[11px] font-medium text-slate-500 ai-wl-muted" id="aiRouterUrlStatus">ยังไม่ได้ตั้งค่า</span>
+      <!-- Collapsible Settings Panel: Router URL + Waka Hybrid Voice Preferences -->
+      <div id="aiRouterUrlPanel" class="mb-3.5 p-3 rounded-xl border border-slate-200 bg-slate-50 ai-wl-subbox space-y-3" hidden>
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <label for="aiRouterUrlInput" class="text-xs font-bold">ลิงก์ Web App ของ Waghor_AI_Router</label>
+            <span class="text-[11px] font-medium text-slate-500 ai-wl-muted" id="aiRouterUrlStatus">ยังไม่ได้ตั้งค่า</span>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input type="url" id="aiRouterUrlInput" class="ai-wl-input flex-1 min-h-[44px] px-3 py-2 rounded-xl text-base" inputmode="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" />
+            <button type="button" id="aiSaveRouterUrlBtn" class="min-h-[44px] px-4 py-2 rounded-xl bg-slate-900 text-white text-sm font-semibold shrink-0 hover:bg-slate-800">บันทึกลิงก์</button>
+          </div>
+          <p id="aiRouterUrlFeedback" class="text-xs mt-1.5 text-slate-600 ai-wl-muted" role="status" aria-live="polite">วางลิงก์ /exec ของ Waghor_AI_Router/Code.gs (บันทึกไว้ในเครื่องนี้)</p>
         </div>
-        <div class="flex flex-col sm:flex-row gap-2">
-          <input type="url" id="aiRouterUrlInput" class="ai-wl-input flex-1 min-h-[44px] px-3 py-2 rounded-xl text-base" inputmode="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" />
-          <button type="button" id="aiSaveRouterUrlBtn" class="min-h-[44px] px-4 py-2 rounded-xl bg-slate-900 text-white text-sm font-semibold shrink-0 hover:bg-slate-800">บันทึกลิงก์</button>
+
+        <div id="wakaVoiceSettingsPanel" class="pt-2.5 border-t border-slate-200 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold">ตั้งค่าเสียงน้องวากะ (Hybrid Free TTS)</span>
+            <button type="button" id="wakaTestVoiceBtn" class="min-h-[34px] px-3 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold">🔊 ทดสอบเสียงต่อประโยค</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div>
+              <label for="wakaVoiceModeSelect" class="block text-[11px] font-semibold mb-1">โหมดเสียงตอบกลับ</label>
+              <select id="wakaVoiceModeSelect" class="ai-wl-input w-full min-h-[40px] px-2.5 rounded-xl text-base">
+                <option value="hybrid">เปิดเสียง Hybrid (แนะนำ)</option>
+                <option value="walkthrough">เฉพาะโหมดมือเปียก</option>
+                <option value="mute">ปิดเสียงพูด (อ่านอย่างเดียว)</option>
+              </select>
+            </div>
+            <div>
+              <label for="wakaVoiceSelect" class="block text-[11px] font-semibold mb-1">เสียงอ่านข้อมูลในเครื่อง (th-TH)</label>
+              <select id="wakaVoiceSelect" class="ai-wl-input w-full min-h-[40px] px-2.5 rounded-xl text-base">
+                <option value="">เลือกเสียงชายไทยอัตโนมัติ</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <div class="flex justify-between text-[11px] font-semibold mb-1">
+                <label for="wakaPitchRange">ความสูงเสียง (Pitch)</label>
+                <span id="wakaPitchVal">1.04</span>
+              </div>
+              <input type="range" id="wakaPitchRange" min="0.80" max="1.30" step="0.02" value="1.04" class="w-full accent-sky-600" />
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px] font-semibold mb-1">
+                <label for="wakaRateRange">ความเร็ว (Rate)</label>
+                <span id="wakaRateVal">1.05</span>
+              </div>
+              <input type="range" id="wakaRateRange" min="0.85" max="1.30" step="0.05" value="1.05" class="w-full accent-sky-600" />
+            </div>
+          </div>
         </div>
-        <p id="aiRouterUrlFeedback" class="text-xs mt-1.5 text-slate-600 ai-wl-muted" role="status" aria-live="polite">วางลิงก์ /exec ที่ได้จากการ Deploy สคริปต์ Waghor_AI_Router/Code.gs (บันทึกไว้ในเครื่องนี้)</p>
       </div>
+
+      <!-- Phase 3A: Dynamic Quick Chips + Multi-Turn Conversation Stream -->
+      <div id="wakaQuickChipsBar" class="mb-2.5 flex items-center gap-1.5 overflow-x-auto pb-1">
+        <button type="button" class="ai-macro-chip" data-waka-prompt="สรุปงานวันนี้ให้หน่อย">✨ สรุปงานวันนี้</button>
+        <button type="button" class="ai-macro-chip" data-waka-prompt="วันนี้เหลือตู้ไหนของฉันที่ยังไม่ได้เช็คบ้าง" data-perm="canCare">🐠 ตู้ไหนยังไม่เช็ค</button>
+        <button type="button" id="wakaRoutineQuickChip" class="ai-macro-chip" data-waka-prompt="ลงรอบเช้าปกติทุกตู้ที่รับผิดชอบ" data-perm="canCare">✅ รอบเช้าปกติทุกตู้</button>
+        <button type="button" class="ai-macro-chip" data-waka-prompt="ค่าน้ำล่าสุด 4 จุดเป็นยังไงบ้าง" data-perm="canLabRead">🧪 ค่าน้ำล่าสุด</button>
+        <button type="button" class="ai-macro-chip" data-waka-prompt="มีงานซ่อมค้างอะไรบ้าง" data-perm="canRepair">🔧 งานซ่อมค้าง</button>
+        <button type="button" class="ai-macro-chip" data-waka-prompt="วันนี้มีคณะนำชมกี่คณะ">🚌 คิวนำชมวันนี้</button>
+      </div>
+      <div id="wakaChatStream" class="waka-chat-stream mb-3" role="log" aria-live="polite" hidden></div>
 
       <!-- Phase 2C: Mode Switcher (Record vs Query/Briefing) & Offline Queue Bar -->
       <div class="ai-mode-tabs" role="tablist" aria-label="โหมดผู้ช่วยเสียง Waghor AI">
@@ -5727,7 +5965,7 @@ html[data-theme="dark"] .ai-voice-fab-dot {
   const HUB_CONFIG = {
     name: "Waghor Hub",
     subtitle: "อุทยานวิทยาศาสตร์พระจอมเกล้า ณ หว้ากอ จ.ประจวบคีรีขันธ์",
-    version: "2.5.0",
+    version: "2.6.0",
     aiRouterUrl: "https://script.google.com/macros/s/AKfycby-69vDnmpGYhgeIyFdj1MSR_BCHWtApsCKe5D186lS4Zrk7X5rH3Gnp05moVQGfugRyw/exec",
     aiRouterUrlStorageKey: "waghor_ai_router_url",
     aqualabApiUrl: "https://script.google.com/macros/s/AKfycbzmysyXnWDb47Kgwfvw7wsNDYMDr03FQHa6OTa_Gjb5SBJh0Mqr9ANd81ryuEQulVq4/exec",
@@ -5828,6 +6066,7 @@ html[data-theme="dark"] .ai-voice-fab-dot {
       category: "exhibit",
       url: "../Waghor_AquaCheck/",
       badge: "Staff Only",
+      permKey: "Perm_AquaCheck",
       color: "#0EA5E9",
       keywords: ["ตรวจเช็ค", "เช็คประจำวัน", "daily", "check", "นิทรรศการ", "ตู้ปลา", "ความพร้อม", "เจ้าหน้าที่"]
     },
@@ -9338,8 +9577,57 @@ html[data-theme="dark"] .ai-voice-fab-dot {
       walkthroughActive: false,
       awaitingVoiceConfirm: false,
       lastQuerySpeech: "",
+      chatHistory: [],
+      wakaStatus: "idle",
+      successTimer: null,
       cardSeq: 1
     };
+
+    const WAKA_MASCOT_BY_STATUS = {
+      idle: "./icons/waka-wave.webp",
+      listening: "./icons/waka-tablet.webp",
+      thinking: "./icons/waka-thinking.webp",
+      draft: "./icons/waka-tablet.webp",
+      success: "./icons/waka-happy.webp",
+      urgent: "./icons/waka-surprised.webp",
+      offline: "./icons/waka-tablet.webp"
+    };
+
+    function setWakaStatus(status, opts) {
+      const st = status || "idle";
+      if (aiWorklogState.successTimer) {
+        clearTimeout(aiWorklogState.successTimer);
+        aiWorklogState.successTimer = null;
+      }
+      aiWorklogState.wakaStatus = st;
+      const ring = $("#wakaAvatarRing");
+      const badge = $("#wakaStatusBadge");
+      const img = $("#wakaHeaderMascotImg");
+      const labels = {
+        idle: "พร้อมฟัง",
+        listening: "กำลังฟัง...",
+        thinking: "กำลังคิด...",
+        draft: "การ์ดร่างพร้อม",
+        success: "บันทึกแล้ว!",
+        urgent: "ซ่อมด่วน",
+        offline: "ออฟไลน์"
+      };
+      if (ring) ring.setAttribute("data-status", st);
+      if (badge) badge.textContent = labels[st] || "พร้อมฟัง";
+      if (img) {
+        const nextSrc = WAKA_MASCOT_BY_STATUS[st] || WAKA_MASCOT_BY_STATUS.idle;
+        if (!img.getAttribute("src") || img.getAttribute("src") !== nextSrc) {
+          img.setAttribute("src", nextSrc);
+        }
+      }
+      const holdMs = opts && Number(opts.holdMs);
+      if (st === "success" && holdMs > 0) {
+        aiWorklogState.successTimer = setTimeout(() => {
+          aiWorklogState.successTimer = null;
+          setWakaStatus(aiWorklogState.voiceMode === "urgent" ? "urgent" : "idle");
+        }, holdMs);
+      }
+    }
 
     function findExhibitTankMeta(queryText) {
       const q = String(queryText || "").trim();
@@ -9379,7 +9667,15 @@ html[data-theme="dark"] .ai-voice-fab-dot {
       const banner = $("#aiUrgentModeBanner");
       const analyzeBtn = $("#aiAnalyzeBtn");
       const analyzeLbl = $("#aiAnalyzeBtnLabel");
+      const photoBtn = $("#aiPhotoBtn");
       if (banner) banner.hidden = !isUrg;
+      if (photoBtn) {
+        photoBtn.hidden = isUrg;
+        photoBtn.disabled = isUrg;
+      }
+      if (isUrg && typeof clearAiAttachedPhoto === "function") {
+        clearAiAttachedPhoto();
+      }
       if (analyzeBtn) {
         analyzeBtn.classList.toggle("from-rose-600", isUrg);
         analyzeBtn.classList.toggle("to-red-700", isUrg);
@@ -9387,7 +9683,10 @@ html[data-theme="dark"] .ai-voice-fab-dot {
         analyzeBtn.classList.toggle("to-blue-700", !isUrg);
       }
       if (analyzeLbl && !aiWorklogState.isAnalyzing) {
-        analyzeLbl.textContent = isUrg ? "วิเคราะห์แจ้งซ่อมด่วน" : "วิเคราะห์งาน";
+        analyzeLbl.textContent = isUrg ? "วิเคราะห์แจ้งซ่อมด่วน" : "ส่งให้น้องวากะ";
+      }
+      if (!aiWorklogState.isListening && !aiWorklogState.isAnalyzing) {
+        setWakaStatus(isUrg ? "urgent" : "idle");
       }
     }
 
@@ -9418,19 +9717,35 @@ html[data-theme="dark"] .ai-voice-fab-dot {
       return bkk.toISOString().slice(0, 10);
     }
 
+    const WAKA_STAFF_ID_RE = /^STF0(0[1-9]|1[0-3])$/;
+
     function getAiWorklogPerms(user) {
+      const denied = {
+        allowed: false, canCare: false, canRepair: false,
+        canLabRead: false, canLabWrite: false, canCheck: false,
+        canLog: false, canBreed: false, canSchedule: false
+      };
       if (!user || typeof user !== "object" || isSupportOnlyAccount(user)) {
-        return { allowed: false, canCare: false, canRepair: false };
+        return denied;
       }
       const sid = String(user.staffId || user.staff_id || "").trim().toUpperCase();
       const role = String(user.role || "").trim().toUpperCase();
-      if (sid.startsWith("DIR") || role === "VIEWER" || role === "DIRECTOR") {
-        return { allowed: false, canCare: false, canRepair: false };
+      const blockedRoles = ["VIEWER", "DIRECTOR", "SUPPORT_HEAD", "SUPPORT", "TECHNICIAN", "TECH_LEAD", "SUPERVISOR"];
+      if (!WAKA_STAFF_ID_RE.test(sid) || sid.startsWith("DIR") || sid.startsWith("SUP") || blockedRoles.includes(role)) {
+        return denied;
       }
       const perms = (user.permissions && typeof user.permissions === "object") ? user.permissions : {};
+      const labRaw = String(perms.Perm_AquaLab || "").trim().toUpperCase();
       const canCare = hasAppPerm(perms, "Perm_AquaCare");
       const canRepair = hasAppPerm(perms, "Perm_Repair");
-      return { allowed: canCare || canRepair, canCare, canRepair };
+      const canLabWrite = labRaw === "EDIT" || perms.Perm_AquaLab === true;
+      const canLabRead = canLabWrite || labRaw === "VIEW";
+      const canCheck = hasAppPerm(perms, "Perm_AquaCheck");
+      const canLog = hasAppPerm(perms, "Perm_AquaLog");
+      const canBreed = hasAppPerm(perms, "Perm_Breeding");
+      const canSchedule = true;
+      const allowed = canCare || canRepair || canLabRead || canCheck || canLog || canBreed;
+      return { allowed, canCare, canRepair, canLabRead, canLabWrite, canCheck, canLog, canBreed, canSchedule };
     }
 
     function getAiRouterUrl() {
@@ -9523,6 +9838,23 @@ html[data-theme="dark"] .ai-voice-fab-dot {
       if (addServiceBtn) addServiceBtn.hidden = !p.canRepair;
       const urgentMicBtn = $("#aiUrgentMicBtn");
       if (urgentMicBtn) urgentMicBtn.hidden = !p.canRepair;
+      const quickBar = $("#wakaQuickChipsBar");
+      if (quickBar) {
+        quickBar.querySelectorAll("[data-perm]").forEach(btn => {
+          const need = btn.getAttribute("data-perm");
+          btn.hidden = need ? !p[need] : false;
+        });
+      }
+      const routineChip = $("#wakaRoutineQuickChip");
+      if (routineChip) {
+        let bkkHour = new Date().getHours();
+        try {
+          bkkHour = Number(new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Bangkok", hour: "2-digit", hour12: false }).format(new Date())) || bkkHour;
+        } catch (_) {}
+        const isAfternoon = bkkHour >= 12;
+        routineChip.textContent = isAfternoon ? "✅ รอบบ่ายปกติทุกตู้" : "✅ รอบเช้าปกติทุกตู้";
+        routineChip.setAttribute("data-waka-prompt", isAfternoon ? "ลงรอบบ่ายปกติทุกตู้ที่รับผิดชอบ" : "ลงรอบเช้าปกติทุกตู้ที่รับผิดชอบ");
+      }
       syncAiVoiceOnboardingUI();
     }
 
@@ -9576,6 +9908,9 @@ html[data-theme="dark"] .ai-voice-fab-dot {
         interimEl.textContent = "";
         interimEl.hidden = true;
       }
+      if (!aiWorklogState.isAnalyzing && !aiWorklogState.isCommitting) {
+        syncAiCommitFooterState();
+      }
     }
 
     function showAiSpeechFallback(msg) {
@@ -9612,6 +9947,7 @@ html[data-theme="dark"] .ai-voice-fab-dot {
 
         rec.onstart = () => {
           aiWorklogState.isListening = true;
+          setWakaStatus("listening");
           const isUrg = aiWorklogState.voiceMode === "urgent";
           const urgentBtn = $("#aiUrgentMicBtn");
           const urgentLbl = $("#aiUrgentMicBtnLabel");
@@ -9713,10 +10049,14 @@ html[data-theme="dark"] .ai-voice-fab-dot {
       }
       const url = getAiRouterUrl();
       const autoListen = Boolean(opts && opts.autoListen) && Boolean(url);
+      if (window.WakaVoiceEngine) window.WakaVoiceEngine.unlock();
       const focusTarget = autoListen ? $("#aiMicBtn") : (url ? $("#aiWorklogTextarea") : $("#aiRouterUrlInput"));
       openModalEl(modal, focusTarget || $("#closeAiWorklogModal"));
       if (autoListen) {
         startAiSpeechRecognition({ autoStarted: true });
+      } else if (!aiWorklogState._greetedOnce && window.WakaVoiceEngine) {
+        aiWorklogState._greetedOnce = true;
+        window.WakaVoiceEngine.speakHybrid("greet_ready", "");
       }
     }
 
@@ -9828,7 +10168,9 @@ html[data-theme="dark"] .ai-voice-fab-dot {
 
       const summaryEl = $("#aiSelectedSummary");
       const commitBtn = $("#aiCommitBtn");
+      const commitLbl = $("#aiCommitBtnLabel");
       const countTitle = $("#aiPreviewCountText");
+      const hasUrgentCard = aiWorklogState.voiceMode === "urgent" || enabledSrv.some(c => Boolean(c.isUrgent));
 
       if (countTitle) {
         const parts = [];
@@ -9841,10 +10183,26 @@ html[data-theme="dark"] .ai-voice-fab-dot {
         countTitle.textContent = parts.length ? `การ์ดตรวจทาน (${parts.join(" · ")})` : "การ์ดรอตรวจทาน";
       }
       if (summaryEl) {
-        summaryEl.textContent = `เลือกบันทึกทั้งหมด ${totalSelected} รายการ`;
+        summaryEl.textContent = hasUrgentCard && enabledSrv.length > 0
+          ? `เลือกบันทึก ${totalSelected} รายการ (แจ้งซ่อมด่วน — แตะยืนยันบนจอเท่านั้น)`
+          : `เลือกบันทึกทั้งหมด ${totalSelected} รายการ`;
       }
       if (commitBtn && !aiWorklogState.isCommitting) {
         commitBtn.disabled = totalSelected === 0;
+        commitBtn.classList.toggle("bg-rose-600", hasUrgentCard && enabledSrv.length > 0);
+        commitBtn.classList.toggle("hover:bg-rose-700", hasUrgentCard && enabledSrv.length > 0);
+        commitBtn.classList.toggle("bg-emerald-600", !(hasUrgentCard && enabledSrv.length > 0));
+        commitBtn.classList.toggle("hover:bg-emerald-700", !(hasUrgentCard && enabledSrv.length > 0));
+      }
+      if (commitLbl && !aiWorklogState.isCommitting) {
+        commitLbl.textContent = (hasUrgentCard && enabledSrv.length > 0)
+          ? "แตะยืนยันแจ้งซ่อมด่วนทันที"
+          : "ยืนยันบันทึกทั้งหมด";
+      }
+      if (!aiWorklogState.isListening && !aiWorklogState.isAnalyzing && !aiWorklogState.isCommitting && !aiWorklogState.successTimer) {
+        if (hasUrgentCard && enabledSrv.length > 0) setWakaStatus("urgent");
+        else if (totalSelected > 0) setWakaStatus("draft");
+        else setWakaStatus("idle");
       }
     }
 
@@ -10605,9 +10963,109 @@ html[data-theme="dark"] .ai-voice-fab-dot {
       });
     }
 
+    function appendWakaChatBubble(role, text, opts) {
+      const stream = $("#wakaChatStream");
+      if (!stream || !text) return;
+      stream.hidden = false;
+      const bubble = makeEl("div", role === "user" ? "waka-bubble-user" : "waka-bubble-agent");
+      bubble.appendChild(makeEl("div", "", text));
+
+      const extra = opts || {};
+      if (Array.isArray(extra.readCards) && extra.readCards.length > 0) {
+        const cardsBox = makeEl("div", "mt-2 space-y-1.5");
+        extra.readCards.forEach(c => {
+          const rc = makeEl("div", "p-2 rounded-xl bg-slate-50 border border-slate-200 ai-wl-subbox text-xs");
+          const top = makeEl("div", "flex items-center justify-between gap-2 font-bold");
+          top.appendChild(makeEl("span", "", c.title || c.app || "ข้อมูล"));
+          if (c.metric) top.appendChild(makeEl("span", "px-2 py-0.5 rounded-full bg-cyan-100 text-cyan-900 text-[10px]", c.metric));
+          rc.appendChild(top);
+          if (c.headline) rc.appendChild(makeEl("div", "mt-0.5 text-slate-700 ai-wl-muted", c.headline));
+          if (Array.isArray(c.details) && c.details.length > 0) {
+            const ul = makeEl("ul", "mt-1 list-disc pl-4 text-[11px] text-slate-600 ai-wl-muted");
+            c.details.slice(0, 4).forEach(d => ul.appendChild(makeEl("li", "", d)));
+            rc.appendChild(ul);
+          }
+          cardsBox.appendChild(rc);
+        });
+        bubble.appendChild(cardsBox);
+      }
+
+      if (extra.clarification && Array.isArray(extra.clarification.quick_replies) && extra.clarification.quick_replies.length > 0) {
+        const qrWrap = makeEl("div", "mt-2 flex flex-wrap gap-1.5");
+        extra.clarification.quick_replies.forEach(replyOpt => {
+          const b = makeEl("button", "waka-quick-reply-btn", replyOpt);
+          b.type = "button";
+          b.addEventListener("click", () => {
+            const ta = $("#aiWorklogTextarea");
+            if (ta) {
+              ta.value = replyOpt;
+              handleAnalyzeAiWorklog({ overrideText: replyOpt });
+            }
+          });
+          qrWrap.appendChild(b);
+        });
+        bubble.appendChild(qrWrap);
+      }
+
+      if (extra.navigation && extra.navigation.app_id) {
+        const targetApp = (typeof APPS_DATA !== "undefined") ? APPS_DATA.find(a => a.id === extra.navigation.app_id) : null;
+        const userPerms = (currentUser && currentUser.permissions && typeof currentUser.permissions === "object") ? currentUser.permissions : {};
+        if (targetApp && hasAppPerm(userPerms, targetApp.permKey)) {
+          const navBtn = makeEl("button", "mt-2 min-h-[36px] px-3 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold", `เปิดแอป ${targetApp.title} ↗`);
+          navBtn.type = "button";
+          navBtn.addEventListener("click", () => {
+            if (typeof openApp === "function") openApp(targetApp);
+            else window.open(targetApp.url, "_blank", "noopener");
+          });
+          bubble.appendChild(navBtn);
+        }
+      }
+
+      if (role === "user") {
+        stream.appendChild(bubble);
+      } else {
+        const row = makeEl("div", "waka-bubble-row");
+        const av = document.createElement("img");
+        av.className = "waka-bubble-avatar";
+        av.src = extra.mascotSrc || WAKA_MASCOT_BY_STATUS[aiWorklogState.wakaStatus] || WAKA_MASCOT_BY_STATUS.idle;
+        av.alt = "น้องวากะ";
+        av.width = 28;
+        av.height = 28;
+        row.appendChild(av);
+        row.appendChild(bubble);
+        stream.appendChild(row);
+      }
+      stream.scrollTop = stream.scrollHeight;
+    }
+
+    function resetWakaConversation() {
+      aiWorklogState.chatHistory = [];
+      const stream = $("#wakaChatStream");
+      if (stream) {
+        stream.textContent = "";
+        stream.hidden = true;
+      }
+      cancelAiUndoCountdown();
+      aiWorklogState.voiceMode = "normal";
+      syncAiVoiceModeUI();
+      aiWorklogState.careCards = [];
+      aiWorklogState.serviceCards = [];
+      aiWorklogState.labCards = [];
+      aiWorklogState.checkCards = [];
+      aiWorklogState.logCards = [];
+      aiWorklogState.breedCards = [];
+      aiWorklogState.unmatchedNotes = [];
+      const wrap = $("#aiPreviewWrap");
+      const resWrap = $("#aiCommitResultWrap");
+      if (wrap) wrap.hidden = true;
+      if (resWrap) resWrap.hidden = true;
+      setWakaStatus("idle");
+    }
+
     async function handleAnalyzeAiWorklog(opts) {
       if (aiWorklogState.isAnalyzing || aiWorklogState.isCommitting) return;
       stopAiSpeechRecognition();
+      if (window.WakaVoiceEngine) window.WakaVoiceEngine.unlock();
 
       const alertBox = $("#aiParseAlertBox");
       const resultWrap = $("#aiCommitResultWrap");
@@ -10621,7 +11079,7 @@ html[data-theme="dark"] .ai-voice-fab-dot {
         if (panel) panel.hidden = false;
         if (toggleBtn) toggleBtn.setAttribute("aria-expanded", "true");
         if (alertBox) {
-          alertBox.textContent = "กรุณาวางลิงก์ Web App (/exec) ของ Waghor_AI_Router ในช่องตั้งค่า URL ด้านบนก่อนใช้งานครั้งแรก";
+          alertBox.textContent = "กรุณาวางลิงก์ Web App (/exec) ของ Waghor_AI_Router ในช่องตั้งค่า ⚙️ ด้านบนก่อนใช้งานครั้งแรก";
           alertBox.hidden = false;
         }
         const inp = $("#aiRouterUrlInput");
@@ -10630,10 +11088,10 @@ html[data-theme="dark"] .ai-voice-fab-dot {
       }
 
       const textarea = $("#aiWorklogTextarea");
-      const text = String((textarea && textarea.value) || "").trim();
-      if (!text) {
+      const text = String((opts && opts.overrideText) || (textarea && textarea.value) || "").trim();
+      if (!text && (!aiWorklogState.photoBase64 || aiWorklogState.voiceMode === "urgent")) {
         if (alertBox) {
-          alertBox.textContent = "กรุณาพิมพ์หรือพูดสรุปงานที่ทำวันนี้ก่อนกดวิเคราะห์งาน";
+          alertBox.textContent = "กรุณาพิมพ์หรือพูดคำสั่งก่อนกดส่งให้น้องวากะ";
           alertBox.hidden = false;
         }
         if (textarea) textarea.focus();
@@ -10653,102 +11111,187 @@ html[data-theme="dark"] .ai-voice-fab-dot {
       const analyzeLbl = $("#aiAnalyzeBtnLabel");
       const loadingBox = $("#aiLoadingState");
       aiWorklogState.isAnalyzing = true;
+      setWakaStatus("thinking");
       if (analyzeBtn) analyzeBtn.disabled = true;
-      if (analyzeLbl) analyzeLbl.textContent = "กำลังวิเคราะห์...";
+      if (analyzeLbl) analyzeLbl.textContent = "กำลังคิด...";
       if (loadingBox) loadingBox.hidden = false;
 
-      try {
-        const resp = await fetchWithTimeout(routerUrl, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({
-            action: "parseWorklog",
-            sessionToken,
-            mode: aiWorklogState.voiceMode || "normal",
-            macroId: (opts && opts.macroId) ? opts.macroId : "",
-            photoBase64: (aiWorklogState.voiceMode !== "urgent" && aiWorklogState.photoBase64) ? aiWorklogState.photoBase64 : "",
-            photoMimeType: (aiWorklogState.voiceMode !== "urgent" && aiWorklogState.photoMimeType) ? aiWorklogState.photoMimeType : "",
-            text
-          })
-        }, 45000);
+      if (text) appendWakaChatBubble("user", text);
 
-        const data = await resp.json();
-        if (!data || !data.ok) {
-          throw new Error((data && data.error) || `เซิร์ฟเวอร์ตอบกลับ HTTP ${resp.status}`);
+      try {
+        const isUrgentMode = aiWorklogState.voiceMode === "urgent";
+        const useMacroShortcut = Boolean(opts && opts.macroId);
+        let data = null;
+
+        if (!useMacroShortcut) {
+          try {
+            const resp = await fetchWithTimeout(routerUrl, {
+              method: "POST",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify({
+                action: "agentChat",
+                sessionToken,
+                voiceMode: aiWorklogState.voiceMode || "normal",
+                history: aiWorklogState.chatHistory.slice(-6),
+                userText: text,
+                photoBase64: (!isUrgentMode && aiWorklogState.photoBase64) ? aiWorklogState.photoBase64 : "",
+                photoMimeType: (!isUrgentMode && aiWorklogState.photoMimeType) ? aiWorklogState.photoMimeType : ""
+              })
+            }, 45000);
+            data = await resp.json();
+          } catch (_) {
+            data = null;
+          }
+        }
+
+        // Automatic fallback to 1-shot parseWorklog if agentChat unavailable or macro requested
+        if (!data || !data.ok || data.code === "UNKNOWN_ACTION") {
+          const respFallback = await fetchWithTimeout(routerUrl, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              action: "parseWorklog",
+              sessionToken,
+              mode: aiWorklogState.voiceMode || "normal",
+              macroId: (opts && opts.macroId) ? opts.macroId : "",
+              photoBase64: (!isUrgentMode && aiWorklogState.photoBase64) ? aiWorklogState.photoBase64 : "",
+              photoMimeType: (!isUrgentMode && aiWorklogState.photoMimeType) ? aiWorklogState.photoMimeType : "",
+              text
+            })
+          }, 45000);
+          const pData = await respFallback.json();
+          if (!pData || !pData.ok) {
+            throw new Error((pData && pData.error) || "เซิร์ฟเวอร์ตอบกลับไม่สำเร็จ");
+          }
+          data = {
+            ok: true,
+            modeUsed: "fallback_1shot",
+            replyText: "วากะแยกการ์ดร่างให้ตรวจทานแล้วครับ กดยืนยันได้เลยนะครับ",
+            sfxClipId: "draft_single",
+            dynamicTtsText: "",
+            draftCards: {
+              aquacare_items: pData.aquacare_items || [],
+              aquaservice_items: pData.aquaservice_items || [],
+              aqualab_items: pData.aqualab_items || [],
+              aquacheck_items: pData.aquacheck_items || [],
+              aqualog_items: pData.aqualog_items || [],
+              aquabreed_items: pData.aquabreed_items || []
+            },
+            unmatched_notes: pData.unmatched_notes || [],
+            meta: pData.meta || {}
+          };
         }
 
         const meta = (data.meta && typeof data.meta === "object") ? data.meta : {};
-        if (Array.isArray(meta.allowed_tanks)) {
-          aiWorklogState.allowedTanks = meta.allowed_tanks;
-        }
-        if (Array.isArray(meta.exhibit_catalog)) {
-          aiWorklogState.exhibitCatalog = meta.exhibit_catalog;
-        }
+        if (Array.isArray(meta.allowed_tanks)) aiWorklogState.allowedTanks = meta.allowed_tanks;
+        if (Array.isArray(meta.exhibit_catalog)) aiWorklogState.exhibitCatalog = meta.exhibit_catalog;
         if (meta.urgent_recipients_preview && typeof meta.urgent_recipients_preview === "object") {
           aiWorklogState.urgentRecipientsPreview = meta.urgent_recipients_preview;
         }
-        aiWorklogState.careCards = Array.isArray(data.aquacare_items)
-          ? data.aquacare_items.map(buildCareCardModel)
-          : [];
-        aiWorklogState.serviceCards = Array.isArray(data.aquaservice_items)
-          ? data.aquaservice_items.map(buildServiceCardModel)
-          : [];
-        aiWorklogState.labCards = Array.isArray(data.aqualab_items)
-          ? data.aqualab_items.map(buildLabCardModel)
-          : [];
-        aiWorklogState.checkCards = Array.isArray(data.aquacheck_items)
-          ? data.aquacheck_items.map(buildCheckCardModel)
-          : [];
-        aiWorklogState.logCards = Array.isArray(data.aqualog_items)
-          ? data.aqualog_items.map(buildLogCardModel)
-          : [];
-        aiWorklogState.breedCards = Array.isArray(data.aquabreed_items)
-          ? data.aquabreed_items.map(buildBreedCardModel)
-          : [];
-        aiWorklogState.unmatchedNotes = Array.isArray(data.unmatched_notes)
-          ? data.unmatched_notes.map(s => String(s || "").trim()).filter(Boolean)
-          : [];
+
+        const dc = (data.draftCards && typeof data.draftCards === "object") ? data.draftCards : data;
+        const hadExistingUnsaved = (
+          aiWorklogState.careCards.some(c => !c.saved) ||
+          aiWorklogState.serviceCards.some(c => !c.saved) ||
+          aiWorklogState.labCards.some(c => !c.saved) ||
+          aiWorklogState.checkCards.some(c => !c.saved) ||
+          aiWorklogState.logCards.some(c => !c.saved) ||
+          aiWorklogState.breedCards.some(c => !c.saved)
+        );
+
+        const newCare = Array.isArray(dc.aquacare_items) ? dc.aquacare_items.map(buildCareCardModel) : [];
+        const newSrv = Array.isArray(dc.aquaservice_items) ? dc.aquaservice_items.map(buildServiceCardModel) : [];
+        const newLab = Array.isArray(dc.aqualab_items) ? dc.aqualab_items.map(buildLabCardModel) : [];
+        const newChk = Array.isArray(dc.aquacheck_items) ? dc.aquacheck_items.map(buildCheckCardModel) : [];
+        const newLog = Array.isArray(dc.aqualog_items) ? dc.aqualog_items.map(buildLogCardModel) : [];
+        const newBreed = Array.isArray(dc.aquabreed_items) ? dc.aquabreed_items.map(buildBreedCardModel) : [];
+
+        // Sticky Multi-Intent Card Queue: append new cards onto un-saved cards
+        aiWorklogState.careCards = aiWorklogState.careCards.filter(c => !c.saved).concat(newCare);
+        aiWorklogState.serviceCards = aiWorklogState.serviceCards.filter(c => !c.saved).concat(newSrv);
+        aiWorklogState.labCards = aiWorklogState.labCards.filter(c => !c.saved).concat(newLab);
+        aiWorklogState.checkCards = aiWorklogState.checkCards.filter(c => !c.saved).concat(newChk);
+        aiWorklogState.logCards = aiWorklogState.logCards.filter(c => !c.saved).concat(newLog);
+        aiWorklogState.breedCards = aiWorklogState.breedCards.filter(c => !c.saved).concat(newBreed);
+
+        const newDraftCount = newCare.length + newSrv.length + newLab.length + newChk.length + newLog.length + newBreed.length;
+        if (Array.isArray(data.unmatched_notes) && data.unmatched_notes.length > 0) {
+          aiWorklogState.unmatchedNotes = data.unmatched_notes.map(s => String(s || "").trim()).filter(Boolean);
+        } else if (newDraftCount > 0) {
+          aiWorklogState.unmatchedNotes = [];
+        }
+
+        if (Array.isArray(data.historyAppend)) {
+          aiWorklogState.chatHistory = aiWorklogState.chatHistory.concat(data.historyAppend).slice(-6);
+        }
+
+        if (data.replyText) {
+          const replyPose = (isUrgentMode || data.sfxClipId === "perm_blocked" || newSrv.some(c => Boolean(c.isUrgent)))
+            ? WAKA_MASCOT_BY_STATUS.urgent
+            : (newDraftCount > 0 ? WAKA_MASCOT_BY_STATUS.draft : WAKA_MASCOT_BY_STATUS.idle);
+          appendWakaChatBubble("model", data.replyText, {
+            mascotSrc: replyPose,
+            readCards: data.readCards || [],
+            clarification: data.clarification || null,
+            navigation: data.navigation || null
+          });
+        }
+
+        if (newDraftCount > 0) {
+          if (textarea) {
+            textarea.value = "";
+            const cc = $("#aiCharCounter");
+            if (cc) cc.textContent = "0 / 3,000";
+          }
+          clearAiAttachedPhoto();
+        }
 
         const providerPill = $("#aiProviderPill");
         if (providerPill) {
-          if (meta.provider) {
-            providerPill.textContent = meta.provider === "groq" ? "AI: Groq Fallback" : "AI: Gemini";
+          if (data.modeUsed === "fallback_1shot") {
+            providerPill.textContent = "Fallback 1-Shot";
+            providerPill.hidden = false;
+          } else if (data.modeUsed === "agent_v4") {
+            providerPill.textContent = "Waka Agent v4";
             providerPill.hidden = false;
           } else {
             providerPill.hidden = true;
           }
         }
 
-        const parsedCardCount = aiWorklogState.careCards.length + aiWorklogState.serviceCards.length +
-          aiWorklogState.labCards.length + aiWorklogState.checkCards.length +
-          aiWorklogState.logCards.length + aiWorklogState.breedCards.length;
-        if (parsedCardCount === 0 && aiWorklogState.unmatchedNotes.length === 0) {
-          if (alertBox) {
-            alertBox.textContent = "AI ไม่พบรายการงานในข้อความนี้ กรุณาพิมพ์รายละเอียดเพิ่มเติม เช่น รหัสตู้หรืออาการอุปกรณ์ที่ต้องการแจ้งซ่อม";
-            alertBox.hidden = false;
-          }
-        }
-
         renderAiWorklogPreview();
-        if (aiWorklogState.walkthroughActive && parsedCardCount > 0) {
+
+        const clipId = (hadExistingUnsaved && newDraftCount > 0 && data.sfxClipId === "draft_single")
+          ? "draft_appended"
+          : (data.sfxClipId || "ack_working");
+
+        if (aiWorklogState.walkthroughActive && newDraftCount > 0) {
           runWalkthroughReadbackAndConfirm();
+        } else if (window.WakaVoiceEngine) {
+          window.WakaVoiceEngine.speakHybrid(clipId, data.dynamicTtsText || "");
         }
       } catch (err) {
         if (!navigator.onLine) {
+          setWakaStatus("offline");
           await enqueueOfflineVoiceItem({ type: "parse", text, mode: aiWorklogState.voiceMode || "normal", createdAt: new Date().toISOString() });
+          if (window.WakaVoiceEngine) window.WakaVoiceEngine.speakHybrid("offline_saved", "");
           if (alertBox) {
             alertBox.textContent = "ไม่มีสัญญาณอินเทอร์เน็ต — บันทึกข้อความลงคิวออฟไลน์แล้ว จะซิงก์อัตโนมัติเมื่อกลับมามีสัญญาณ";
             alertBox.hidden = false;
           }
-        } else if (alertBox) {
-          alertBox.textContent = "วิเคราะห์งานไม่สำเร็จ: " + (err && err.message ? err.message : String(err));
-          alertBox.hidden = false;
+        } else {
+          setWakaStatus("idle");
+          if (alertBox) {
+            alertBox.textContent = "วิเคราะห์งานไม่สำเร็จ: " + (err && err.message ? err.message : String(err));
+            alertBox.hidden = false;
+          }
         }
       } finally {
         aiWorklogState.isAnalyzing = false;
         if (analyzeBtn) analyzeBtn.disabled = false;
-        if (analyzeLbl) analyzeLbl.textContent = "วิเคราะห์งาน";
+        if (analyzeLbl) analyzeLbl.textContent = aiWorklogState.voiceMode === "urgent" ? "วิเคราะห์แจ้งซ่อมด่วน" : "ส่งให้น้องวากะ";
         if (loadingBox) loadingBox.hidden = true;
+        syncAiCommitFooterState();
       }
     }
 
@@ -10800,6 +11343,37 @@ html[data-theme="dark"] .ai-voice-fab-dot {
           errors.push(`การ์ด AquaService (${c.location || "ยังไม่ระบุตำแหน่ง"}): ขาด ${m.join(", ")}`);
         }
       });
+      activeLab.forEach(c => {
+        const m = [];
+        if (!String(c.point_id || "").trim()) m.push("จุดตรวจน้ำ");
+        const ph = Number(c.ph_value);
+        if (c.ph_value === "" || !Number.isFinite(ph) || ph <= 0 || ph > 14) m.push("ค่า pH (0-14)");
+        const sal = Number(c.salinity_ppt);
+        if (c.salinity_ppt === "" || !Number.isFinite(sal) || sal < 0 || sal > 60) m.push("ความเค็ม ppt (0-60)");
+        if (m.length > 0) {
+          if (!firstBrokenUid) firstBrokenUid = c.uid;
+          errors.push(`การ์ด AquaLab (${c.point_name || c.point_id || "ค่าน้ำ"}): ขาด/ไม่ถูกต้อง ${m.join(", ")}`);
+        }
+      });
+      activeLog.forEach(c => {
+        const m = [];
+        if (!String(c.tank_id || "").trim()) m.push("รหัสตู้");
+        if (!String(c.species_name || "").trim()) m.push("ชื่อชนิดสัตว์น้ำ");
+        if (m.length > 0) {
+          if (!firstBrokenUid) firstBrokenUid = c.uid;
+          errors.push(`การ์ด AquaLog แจ้งสัตว์น้ำตาย: ขาด ${m.join(", ")}`);
+        }
+      });
+      activeBreed.forEach(c => {
+        const m = [];
+        if (c.sub_type === "live_feed" && !(Number(c.amount_g) > 0)) m.push("ปริมาณกรัม");
+        if (c.sub_type === "plankton_lab" && !((Number(c.lab_liters) || 0) + (Number(c.field_liters) || 0) + (Number(c.other_liters) || 0) > 0)) m.push("ปริมาตรลิตร");
+        if (c.sub_type === "mass_algae" && !String(c.tank_name || "").trim()) m.push("ชื่อบ่อ/ถังสาหร่าย");
+        if (m.length > 0) {
+          if (!firstBrokenUid) firstBrokenUid = c.uid;
+          errors.push(`การ์ด AquaBreed: ขาด ${m.join(", ")}`);
+        }
+      });
 
       if (errors.length > 0) {
         if (warnBox) {
@@ -10838,6 +11412,7 @@ html[data-theme="dark"] .ai-voice-fab-dot {
         if (cBtn) cBtn.disabled = true;
         if (msg) msg.textContent = `กำลังบันทึกงาน ${nonSrvCount} รายการใน ${aiWorklogState.undoCountdown} วินาที...`;
         if (bar) bar.hidden = false;
+        if (window.WakaVoiceEngine) window.WakaVoiceEngine.speakHybrid("undo_start", "");
         aiWorklogState.undoTimer = setInterval(() => {
           aiWorklogState.undoCountdown -= 1;
           if (aiWorklogState.undoCountdown <= 0) {
@@ -10935,6 +11510,12 @@ html[data-theme="dark"] .ai-voice-fab-dot {
         renderAiCommitResults(results, savedCount, failedCount);
 
         if (savedCount > 0) {
+          const hasUrgentSaved = activeSrv.some(c => Boolean(c.isUrgent));
+          setWakaStatus("success", { holdMs: 3500 });
+          if (window.WakaVoiceEngine) {
+            const clip = hasUrgentSaved ? "save_urgent_ok" : (failedCount > 0 ? "save_partial" : "save_ok");
+            window.WakaVoiceEngine.speakHybrid(clip, "");
+          }
           toast(`บันทึกงานสำเร็จ ${savedCount} รายการ`);
           if (currentUser && typeof hydrateAndSyncActionCenter === "function") {
             hydrateAndSyncActionCenter(currentUser, { forceNetwork: true });
@@ -10944,6 +11525,8 @@ html[data-theme="dark"] .ai-voice-fab-dot {
         }
       } catch (err) {
         if (!navigator.onLine) {
+          setWakaStatus("offline");
+          if (window.WakaVoiceEngine) window.WakaVoiceEngine.speakHybrid("offline_saved", "");
           await enqueueOfflineVoiceItem({
             type: "commit",
             payload: {
@@ -11254,22 +11837,149 @@ html[data-theme="dark"] .ai-voice-fab-dot {
       } catch (_) {}
     }
 
+    // --- Phase 3A: Hybrid Male WakaVoiceEngine (24 SFX .mp3 + Dynamic speechSynthesis) ---
+    const WAKA_VOICE_PREFS_KEY = "waghor_waka_voice_prefs_v1";
+
+    function formatTextForThaiSpeech(text) {
+      return String(text || "")
+        .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}•|]/gu, " ")
+        .replace(/\b([A-Za-z])(\d{1,2})\b/g, (_, ch, num) => `ตู้ ${ch.toUpperCase()} ${num}`)
+        .replace(/\bpH\b/gi, "พีเอช")
+        .replace(/\bppt\b/gi, "พีพีที")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    const WakaVoiceEngine = (() => {
+      let sfxAudio = null;
+      let unlocked = false;
+
+      function loadPrefs() {
+        try {
+          const raw = safeGetStorage(localStorage, WAKA_VOICE_PREFS_KEY, "");
+          if (raw) {
+            const p = JSON.parse(raw);
+            return {
+              mode: p.mode || "hybrid",
+              voiceURI: p.voiceURI || "",
+              pitch: Number(p.pitch) || 1.04,
+              rate: Number(p.rate) || 1.05
+            };
+          }
+        } catch (_) {}
+        return { mode: "hybrid", voiceURI: "", pitch: 1.04, rate: 1.05 };
+      }
+
+      function savePrefs(next) {
+        safeSetStorage(localStorage, WAKA_VOICE_PREFS_KEY, JSON.stringify(next));
+      }
+
+      function pickThaiMaleVoice(preferredUri) {
+        if (!("speechSynthesis" in window)) return { voice: null, isFemaleFallback: false };
+        const voices = window.speechSynthesis.getVoices() || [];
+        const thVoices = voices.filter(v => String(v.lang || "").toLowerCase().startsWith("th"));
+        if (preferredUri) {
+          const exact = thVoices.find(v => v.voiceURI === preferredUri);
+          if (exact) {
+            const fem = /(premwadee|kanya|female|หญิง)/i.test(exact.name);
+            return { voice: exact, isFemaleFallback: fem };
+          }
+        }
+        const male = thVoices.find(v => /(niwat|sarawut|pattara|male|ชาย)/i.test(v.name));
+        if (male) return { voice: male, isFemaleFallback: false };
+        const first = thVoices[0] || null;
+        return { voice: first, isFemaleFallback: Boolean(first) };
+      }
+
+      function unlock() {
+        if (!sfxAudio) {
+          sfxAudio = new Audio();
+          sfxAudio.preload = "auto";
+        }
+        if (unlocked) return;
+        try {
+          // Unlock HTMLAudioElement synchronously inside user gesture for iOS Safari
+          sfxAudio.muted = true;
+          sfxAudio.src = "./audio/waka/listen_ready.mp3";
+          const pr = sfxAudio.play();
+          if (pr && typeof pr.then === "function") {
+            pr.then(() => {
+              sfxAudio.pause();
+              sfxAudio.currentTime = 0;
+              sfxAudio.muted = false;
+              unlocked = true;
+            }).catch(() => { sfxAudio.muted = false; });
+          } else {
+            unlocked = true;
+          }
+        } catch (_) {}
+      }
+
+      function speakDynamic(text, onEnd) {
+        const clean = formatTextForThaiSpeech(text);
+        if (!("speechSynthesis" in window) || !clean) {
+          if (typeof onEnd === "function") onEnd();
+          return;
+        }
+        try {
+          const prefs = loadPrefs();
+          const picked = pickThaiMaleVoice(prefs.voiceURI);
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(clean);
+          utter.lang = "th-TH";
+          if (picked.voice) utter.voice = picked.voice;
+          utter.pitch = picked.isFemaleFallback ? Math.max(0.82, Math.min(0.96, prefs.pitch - 0.1)) : prefs.pitch;
+          utter.rate = prefs.rate;
+          utter.onend = () => { if (typeof onEnd === "function") onEnd(); };
+          utter.onerror = () => { if (typeof onEnd === "function") onEnd(); };
+          window.speechSynthesis.speak(utter);
+        } catch (_) {
+          if (typeof onEnd === "function") onEnd();
+        }
+      }
+
+      function speakHybrid(sfxClipId, dynamicTtsText, onEnd) {
+        const prefs = loadPrefs();
+        if (prefs.mode === "mute" || (prefs.mode === "walkthrough" && !aiWorklogState.walkthroughActive)) {
+          if (typeof onEnd === "function") onEnd();
+          return;
+        }
+        if (!sfxAudio) sfxAudio = new Audio();
+        const finishChain = () => {
+          if (dynamicTtsText) {
+            setTimeout(() => speakDynamic(dynamicTtsText, onEnd), 100);
+          } else if (typeof onEnd === "function") {
+            onEnd();
+          }
+        };
+        if (!sfxClipId) {
+          finishChain();
+          return;
+        }
+        try {
+          sfxAudio.pause();
+          sfxAudio.muted = false;
+          sfxAudio.src = `./audio/waka/${sfxClipId}.mp3`;
+          sfxAudio.onended = finishChain;
+          sfxAudio.onerror = finishChain;
+          const p = sfxAudio.play();
+          if (p && typeof p.catch === "function") p.catch(finishChain);
+        } catch (_) {
+          finishChain();
+        }
+      }
+
+      function stopAll() {
+        try { if (sfxAudio) sfxAudio.pause(); } catch (_) {}
+        try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (_) {}
+      }
+
+      return { loadPrefs, savePrefs, unlock, speakHybrid, speakDynamic, stopAll };
+    })();
+    window.WakaVoiceEngine = WakaVoiceEngine;
+
     function speakThaiText(text, onEnd) {
-      if (!("speechSynthesis" in window) || !text) {
-        if (typeof onEnd === "function") onEnd();
-        return;
-      }
-      try {
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(String(text));
-        utter.lang = "th-TH";
-        utter.rate = 1.05;
-        utter.onend = () => { if (typeof onEnd === "function") onEnd(); };
-        utter.onerror = () => { if (typeof onEnd === "function") onEnd(); };
-        window.speechSynthesis.speak(utter);
-      } catch (_) {
-        if (typeof onEnd === "function") onEnd();
-      }
+      WakaVoiceEngine.speakDynamic(text, onEnd);
     }
 
     function setAiWalkthroughMode(enabled) {
@@ -11284,6 +11994,7 @@ html[data-theme="dark"] .ai-voice-fab-dot {
       if (banner) banner.hidden = !aiWorklogState.walkthroughActive;
       if (aiWorklogState.walkthroughActive) {
         playAiBeep(880, 0.12);
+        if (window.WakaVoiceEngine) window.WakaVoiceEngine.speakHybrid("walkthrough_on", "");
         toast("เปิดโหมดเดินตรวจมือเปียกแล้ว — พูดทีละตู้ได้เลย");
       } else if ("speechSynthesis" in window) {
         window.speechSynthesis.cancel();
@@ -11652,6 +12363,116 @@ html[data-theme="dark"] .ai-voice-fab-dot {
       const addServiceBtn = $("#aiAddServiceBtn");
       const commitBtn = $("#aiCommitBtn");
       const resetFormBtn = $("#aiResetFormBtn");
+      const muteToggleBtn = $("#wakaMuteToggleBtn");
+      const newChatBtn = $("#wakaNewChatBtn");
+      const voiceModeSel = $("#wakaVoiceModeSelect");
+      const voiceSel = $("#wakaVoiceSelect");
+      const pitchRange = $("#wakaPitchRange");
+      const pitchVal = $("#wakaPitchVal");
+      const rateRange = $("#wakaRateRange");
+      const rateVal = $("#wakaRateVal");
+      const testVoiceBtn = $("#wakaTestVoiceBtn");
+      const quickChipsBar = $("#wakaQuickChipsBar");
+
+      if (window.WakaVoiceEngine) {
+        const syncVoiceUi = () => {
+          const vp = window.WakaVoiceEngine.loadPrefs();
+          if (muteToggleBtn) {
+            const isMuted = vp.mode === "mute";
+            muteToggleBtn.textContent = isMuted ? "🔇" : "🔊";
+            muteToggleBtn.setAttribute("aria-pressed", String(isMuted));
+          }
+          if (voiceModeSel) voiceModeSel.value = vp.mode;
+          if (pitchRange) pitchRange.value = String(vp.pitch);
+          if (pitchVal) pitchVal.textContent = Number(vp.pitch).toFixed(2);
+          if (rateRange) rateRange.value = String(vp.rate);
+          if (rateVal) rateVal.textContent = Number(vp.rate).toFixed(2);
+        };
+        const populateThaiVoices = () => {
+          if (!voiceSel || !("speechSynthesis" in window)) return;
+          const thList = (window.speechSynthesis.getVoices() || []).filter(v => String(v.lang || "").toLowerCase().startsWith("th"));
+          const vp = window.WakaVoiceEngine.loadPrefs();
+          voiceSel.textContent = "";
+          const defOpt = document.createElement("option");
+          defOpt.value = "";
+          defOpt.textContent = "เลือกเสียงชายไทยอัตโนมัติ";
+          voiceSel.appendChild(defOpt);
+          thList.forEach(v => {
+            const opt = document.createElement("option");
+            opt.value = v.voiceURI;
+            opt.textContent = v.name;
+            if (v.voiceURI === vp.voiceURI) opt.selected = true;
+            voiceSel.appendChild(opt);
+          });
+        };
+        syncVoiceUi();
+        populateThaiVoices();
+        if ("speechSynthesis" in window && typeof window.speechSynthesis.addEventListener === "function") {
+          window.speechSynthesis.addEventListener("voiceschanged", populateThaiVoices);
+        }
+        if (muteToggleBtn) {
+          muteToggleBtn.addEventListener("click", () => {
+            const vp = window.WakaVoiceEngine.loadPrefs();
+            vp.mode = vp.mode === "mute" ? "hybrid" : "mute";
+            window.WakaVoiceEngine.savePrefs(vp);
+            if (vp.mode === "mute") window.WakaVoiceEngine.stopAll();
+            syncVoiceUi();
+          });
+        }
+        if (voiceModeSel) {
+          voiceModeSel.addEventListener("change", () => {
+            const vp = window.WakaVoiceEngine.loadPrefs();
+            vp.mode = voiceModeSel.value;
+            window.WakaVoiceEngine.savePrefs(vp);
+            syncVoiceUi();
+          });
+        }
+        if (voiceSel) {
+          voiceSel.addEventListener("change", () => {
+            const vp = window.WakaVoiceEngine.loadPrefs();
+            vp.voiceURI = voiceSel.value;
+            window.WakaVoiceEngine.savePrefs(vp);
+          });
+        }
+        if (pitchRange) {
+          pitchRange.addEventListener("input", () => {
+            const vp = window.WakaVoiceEngine.loadPrefs();
+            vp.pitch = Number(pitchRange.value);
+            window.WakaVoiceEngine.savePrefs(vp);
+            if (pitchVal) pitchVal.textContent = vp.pitch.toFixed(2);
+          });
+        }
+        if (rateRange) {
+          rateRange.addEventListener("input", () => {
+            const vp = window.WakaVoiceEngine.loadPrefs();
+            vp.rate = Number(rateRange.value);
+            window.WakaVoiceEngine.savePrefs(vp);
+            if (rateVal) rateVal.textContent = vp.rate.toFixed(2);
+          });
+        }
+        if (testVoiceBtn) {
+          testVoiceBtn.addEventListener("click", () => {
+            window.WakaVoiceEngine.unlock();
+            window.WakaVoiceEngine.speakHybrid("intro_data", "ตู้ B1 ค่า pH 8.1 ความเค็ม 32 ppt ปกติครับ");
+          });
+        }
+      }
+
+      if (newChatBtn) {
+        newChatBtn.addEventListener("click", () => {
+          resetWakaConversation();
+          toast("เริ่มบทสนทนาใหม่กับน้องวากะแล้ว");
+        });
+      }
+
+      if (quickChipsBar) {
+        quickChipsBar.querySelectorAll("[data-waka-prompt]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const prompt = btn.getAttribute("data-waka-prompt") || "";
+            if (prompt) handleAnalyzeAiWorklog({ overrideText: prompt });
+          });
+        });
+      }
 
       const fabBtn = $("#aiWorklogFab");
       const cmTryBtn = $("#aiCoachmarkTryBtn");
@@ -11769,16 +12590,19 @@ html[data-theme="dark"] .ai-voice-fab-dot {
 
       if (micBtn) {
         micBtn.addEventListener("click", () => {
+          if (window.WakaVoiceEngine) window.WakaVoiceEngine.unlock();
           if (aiWorklogState.voiceMode === "urgent" && aiWorklogState.isListening) {
             stopAiSpeechRecognition();
           }
           aiWorklogState.voiceMode = "normal";
           syncAiVoiceModeUI();
+          setWakaStatus("listening");
           startAiSpeechRecognition({ autoStarted: false });
         });
       }
       if (urgentMicBtn) {
         urgentMicBtn.addEventListener("click", () => {
+          if (window.WakaVoiceEngine) window.WakaVoiceEngine.unlock();
           if (aiWorklogState.isListening && aiWorklogState.voiceMode === "urgent") {
             stopAiSpeechRecognition();
             return;
@@ -11786,6 +12610,7 @@ html[data-theme="dark"] .ai-voice-fab-dot {
           if (aiWorklogState.isListening) stopAiSpeechRecognition();
           aiWorklogState.voiceMode = "urgent";
           syncAiVoiceModeUI();
+          setWakaStatus("listening");
           startAiSpeechRecognition({ autoStarted: false });
         });
       }
@@ -11799,6 +12624,7 @@ html[data-theme="dark"] .ai-voice-fab-dot {
       if (undoCancelBtn) {
         undoCancelBtn.addEventListener("click", () => {
           cancelAiUndoCountdown();
+          if (window.WakaVoiceEngine) window.WakaVoiceEngine.speakHybrid("undo_cancelled", "");
           toast("ยกเลิกการบันทึกแล้ว — สามารถแก้ไขการ์ดต่อได้");
         });
       }
