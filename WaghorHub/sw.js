@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'waghor-hub-';
-const CACHE_NAME = 'waghor-hub-v2.6.4-gh1-97a7ea6b';
+const CACHE_NAME = 'waghor-hub-v2.6.5-gh1-6dd6386f';
 const PUSH_GATEWAY_URL = 'https://waghor-push-gateway.waghoraquarium.workers.dev';
 const ASSETS_TO_CACHE = [
   './',
@@ -123,6 +123,66 @@ function offlineFallbackResponse(isNavigate) {
   return new Response('', { status: 503, statusText: 'Service Unavailable' });
 }
 
+async function handleRangeRequest_(request, cachedResponse) {
+  const rangeHeader = request.headers.get('range') || '';
+  const match = /^bytes=(\d*)-(\d*)$/i.exec(rangeHeader.trim());
+  if (!match) return cachedResponse;
+
+  const buf = await cachedResponse.arrayBuffer();
+  const total = buf.byteLength;
+  if (total === 0) {
+    return new Response(null, {
+      status: 416,
+      statusText: 'Range Not Satisfiable',
+      headers: { 'Content-Range': 'bytes */0' }
+    });
+  }
+
+  let start;
+  let end;
+  if (match[1] === '' && match[2] === '') {
+    return new Response(null, {
+      status: 416,
+      statusText: 'Range Not Satisfiable',
+      headers: { 'Content-Range': 'bytes */' + total }
+    });
+  } else if (match[1] === '') {
+    const suffixLen = Number(match[2]);
+    if (!Number.isFinite(suffixLen) || suffixLen <= 0) {
+      return new Response(null, {
+        status: 416,
+        statusText: 'Range Not Satisfiable',
+        headers: { 'Content-Range': 'bytes */' + total }
+      });
+    }
+    start = Math.max(0, total - suffixLen);
+    end = total - 1;
+  } else {
+    start = Number(match[1]);
+    end = match[2] !== '' ? Math.min(Number(match[2]), total - 1) : total - 1;
+  }
+
+  if (!Number.isFinite(start) || !Number.isFinite(end) || start < 0 || start >= total || start > end) {
+    return new Response(null, {
+      status: 416,
+      statusText: 'Range Not Satisfiable',
+      headers: { 'Content-Range': 'bytes */' + total }
+    });
+  }
+
+  const chunk = buf.slice(start, end + 1);
+  return new Response(chunk, {
+    status: 206,
+    statusText: 'Partial Content',
+    headers: {
+      'Content-Type': cachedResponse.headers.get('Content-Type') || 'audio/mpeg',
+      'Content-Length': String(chunk.byteLength),
+      'Content-Range': 'bytes ' + start + '-' + end + '/' + total,
+      'Accept-Ranges': 'bytes'
+    }
+  });
+}
+
 // Network-First for HTML navigation (always get freshest content), Stale-While-Revalidate for waghor_auth.*, Cache-First for static assets
 self.addEventListener('fetch', (event) => {
   const { request } = event;
@@ -185,6 +245,15 @@ self.addEventListener('fetch', (event) => {
             .then((cached) => cached || offlineFallbackResponse(true))
             .catch(() => offlineFallbackResponse(true))
         )
+    );
+    return;
+  }
+
+  if (request.headers.has('range')) {
+    event.respondWith(
+      caches.match(request.url)
+        .then((cached) => (cached ? handleRangeRequest_(request, cached) : fetch(request)))
+        .catch(() => offlineFallbackResponse(false))
     );
     return;
   }
