@@ -682,6 +682,10 @@
       #deck-scroller { scroll-behavior: auto; }
       .hero-layer, #hero-z-title, .px-far, .px-mid, .px-near { transform: none !important; }
       .eco-flow-line { animation: none !important; }
+      #slide-progress-bar { transition: none !important; }
+      .slide-slot.is-current .hub-unit-card,
+      .slide-slot.is-current .kpi-mini-card,
+      .slide-slot.is-current .exec-table-wrap { animation: none !important; opacity: 1 !important; transform: none !important; }
     }
   
     /* PeerJS Mobile Remote Control UI */
@@ -796,7 +800,73 @@
     }
     #remote-laser-dot.is-active { opacity: 1; }
     @media print {
-      #presenter-top-bar, #sso-profile-popover, .waghor-auth-floating, #remote-blackout-overlay, #remote-toast, #remote-dialog, #remote-laser-dot, #partial-data-banner, #vertical-slide-rail { display: none !important; }
+      #slide-progress-bar, #presenter-top-bar, #sso-profile-popover, .waghor-auth-floating, #remote-blackout-overlay, #remote-toast, #remote-dialog, #remote-laser-dot, #partial-data-banner, #vertical-slide-rail { display: none !important; }
+      .slide-slot .hub-unit-card, .slide-slot .kpi-mini-card, .slide-slot .exec-table-wrap { animation: none !important; opacity: 1 !important; transform: none !important; }
+    }
+
+    /* === Slides Skill Enhancements: Progress Bar, Per-Unit Accent Stripes & Entrance Choreography === */
+    #slide-progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3.5px;
+      width: 11.11%;
+      z-index: 55;
+      background: linear-gradient(90deg, #0284C7 0%, #0D9488 55%, #38BDF8 100%);
+      box-shadow: 0 1px 8px rgba(2, 132, 199, 0.42);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .slide-slot:not([data-slide="0"]) .ppt-frame::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      z-index: 12;
+      background: linear-gradient(90deg, var(--slide-accent-start, #0284C7), var(--slide-accent-end, #0D9488));
+    }
+    .slide-slot:not([data-slide="0"]) .ppt-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background:
+        radial-gradient(640px 260px at 96% -4%, var(--slide-ambient, rgba(2, 132, 199, 0.06)), transparent 70%),
+        linear-gradient(to right, rgba(11, 31, 58, 0.022) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(11, 31, 58, 0.022) 1px, transparent 1px);
+      background-size: auto, 48px 48px, 48px 48px;
+    }
+    .slide-slot[data-slide="1"] { --slide-accent-start: #0284C7; --slide-accent-end: #0D9488; --slide-ambient: rgba(2, 132, 199, 0.07); }
+    .slide-slot[data-slide="2"] { --slide-accent-start: #0284C7; --slide-accent-end: #38BDF8; --slide-ambient: rgba(2, 132, 199, 0.06); }
+    .slide-slot[data-slide="3"] { --slide-accent-start: #0D9488; --slide-accent-end: #10B981; --slide-ambient: rgba(13, 148, 136, 0.06); }
+    .slide-slot[data-slide="4"] { --slide-accent-start: #D97706; --slide-accent-end: #F59E0B; --slide-ambient: rgba(217, 119, 6, 0.06); }
+    .slide-slot[data-slide="5"] { --slide-accent-start: #EA580C; --slide-accent-end: #F97316; --slide-ambient: rgba(234, 88, 12, 0.06); }
+    .slide-slot[data-slide="6"] { --slide-accent-start: #4F46E5; --slide-accent-end: #0284C7; --slide-ambient: rgba(79, 70, 229, 0.06); }
+    .slide-slot[data-slide="7"] { --slide-accent-start: #64748B; --slide-accent-end: #94A3B8; --slide-ambient: rgba(100, 116, 139, 0.05); }
+    .slide-slot[data-slide="8"] { --slide-accent-start: #E11D48; --slide-accent-end: #FB7185; --slide-ambient: rgba(225, 29, 72, 0.06); }
+
+    @keyframes slideCardFadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .slide-slot.is-current .hub-unit-card,
+    .slide-slot.is-current .kpi-mini-card {
+      animation: slideCardFadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .slide-slot.is-current .hub-unit-card:nth-child(2),
+    .slide-slot.is-current .kpi-mini-card:nth-child(2) { animation-delay: 0.06s; }
+    .slide-slot.is-current .hub-unit-card:nth-child(3),
+    .slide-slot.is-current .kpi-mini-card:nth-child(3) { animation-delay: 0.12s; }
+    .slide-slot.is-current .hub-unit-card:nth-child(4),
+    .slide-slot.is-current .kpi-mini-card:nth-child(4) { animation-delay: 0.18s; }
+    .slide-slot.is-current .hub-unit-card:nth-child(5) { animation-delay: 0.24s; }
+    .slide-slot.is-current .hub-unit-card:nth-child(6) { animation-delay: 0.30s; }
+    .slide-slot.is-current .exec-table-wrap {
+      animation: slideCardFadeUp 0.46s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
     }
 
     /* === Slide Frame Inner Container & Complete Static Utilities === */
@@ -866,7 +936,7 @@
       z-index: 2;
       background: #F1F5F9;
       color: var(--ink-soft);
-      font-family: 'Prompt', sans-serif;
+      font-family: var(--font-display);
       font-weight: 600;
       font-size: 11.5px;
       text-align: left;
@@ -876,7 +946,7 @@
     }
     .exec-table thead th.num, .exec-table tbody td.num {
       text-align: right;
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
     }
     .exec-table tbody td {
@@ -884,6 +954,10 @@
       border-bottom: 1px solid #EEF2F6;
       color: var(--ink);
       vertical-align: middle;
+      transition: background-color 0.15s ease;
+    }
+    .exec-table tbody tr:not(.row-total):hover td {
+      background: #F8FAFC;
     }
     .exec-table tbody tr:last-child td { border-bottom: none; }
     .exec-table tbody tr.row-total td {
@@ -936,18 +1010,44 @@
       gap: 16px;
     }
     .hub-unit-card {
+      position: relative;
       text-align: left;
-      padding: 18px 20px;
+      padding: 18px 20px 18px 22px;
       border-radius: 18px;
       border: 1px solid var(--slate-line);
+      border-left: 4px solid var(--card-accent, var(--ocean));
       background: var(--surface);
+      box-shadow: 0 4px 14px -8px rgba(11, 31, 58, 0.12);
       transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
       cursor: pointer;
     }
+    .hub-unit-card[data-jump-slide="2"] { --card-accent: #0284C7; }
+    .hub-unit-card[data-jump-slide="3"] { --card-accent: #0D9488; }
+    .hub-unit-card[data-jump-slide="4"] { --card-accent: #D97706; }
+    .hub-unit-card[data-jump-slide="6"] { --card-accent: #4F46E5; }
+    .hub-unit-card[data-jump-slide="7"] { --card-accent: #94A3B8; }
+    .hub-unit-card[data-jump-slide="8"] { --card-accent: #E11D48; }
+    .hub-unit-card::after {
+      content: "→";
+      position: absolute;
+      right: 16px;
+      bottom: 14px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--card-accent, var(--ocean));
+      opacity: 0;
+      transform: translateX(-4px);
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
     .hub-unit-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 24px -10px rgba(15, 23, 42, 0.14);
-      border-color: var(--ocean);
+      transform: translateY(-3px);
+      box-shadow: 0 14px 28px -12px rgba(11, 31, 58, 0.18);
+      border-color: var(--card-accent, var(--ocean));
+    }
+    .hub-unit-card:hover::after {
+      opacity: 0.9;
+      transform: translateX(0);
     }
     .kpi-mini-grid {
       display: grid;
@@ -955,14 +1055,30 @@
       gap: 12px;
     }
     .kpi-mini-card {
-      padding: 12px 14px;
+      padding: 13px 15px;
       border-radius: 16px;
       border: 1px solid var(--slate-line);
-      background: var(--surface);
+      background: linear-gradient(180deg, #FFFFFF 0%, #FAFCFF 100%);
+      box-shadow: 0 3px 12px -6px rgba(11, 31, 58, 0.10);
+      transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
     }
-    .kpi-mini-label { font-size: 11px; color: var(--ink-muted); font-weight: 500; }
-    .kpi-mini-val { font-family: 'Prompt', sans-serif; font-weight: 700; font-size: 22px; line-height: 1.2; margin-top: 2px; color: var(--ink); }
-    .kpi-mini-sub { font-size: 11px; color: var(--ink-soft); margin-top: 2px; }
+    .kpi-mini-card:hover {
+      transform: translateY(-1.5px);
+      box-shadow: 0 10px 20px -10px rgba(11, 31, 58, 0.16);
+      border-color: rgba(2, 132, 199, 0.28);
+    }
+    .kpi-mini-label { font-size: 11.5px; color: var(--ink-muted); font-weight: 500; }
+    .kpi-mini-val {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 24px;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      margin-top: 3px;
+      color: var(--ink);
+    }
+    .kpi-mini-sub { font-size: 11px; color: var(--ink-soft); margin-top: 3px; }
     .feedback-card {
       padding: 8px 10px;
       border-radius: 12px;
@@ -1126,6 +1242,9 @@
        NATIVE VERTICAL SCROLL-SNAP POWERPOINT DECK
        ========================================================= -->
   <div id="app-deck" class="hidden">
+    <!-- Top Slide Progress Bar -->
+    <div id="slide-progress-bar" aria-hidden="true"></div>
+
     <!-- Top Floating Bar -->
     <header id="presenter-top-bar">
       <div class="pointer-events-auto flex items-center gap-2">
@@ -1270,7 +1389,7 @@
          ========================================================= -->
     <main id="deck-scroller" tabindex="0">
       <!-- SLIDE 0: 3-PLANE 2.5D PARALLAX COVER -->
-      <section class="slide-slot" data-slide="0" aria-label="หน้าปกนำเสนอ">
+      <section class="slide-slot is-current" data-slide="0" aria-label="หน้าปกนำเสนอ">
         <div class="ppt-frame">
           <img id="hero-z-scene" class="hero-layer"
                onerror="this.style.display='none'" src="assets/hero_scene.webp" width="1920" height="1080" decoding="async" fetchpriority="high"
@@ -2382,6 +2501,13 @@
         if (isActive) dot.setAttribute('aria-current', 'step');
         else dot.removeAttribute('aria-current');
       });
+      document.querySelectorAll('.slide-slot').forEach(slot => {
+        slot.classList.toggle('is-current', Number(slot.dataset.slide) === idx);
+      });
+      const progressEl = document.getElementById('slide-progress-bar');
+      if (progressEl) {
+        progressEl.style.width = `${((idx + 1) / state.totalSlides) * 100}%`;
+      }
     }
 
     function syncActiveSlideUI(idx) {
@@ -2394,13 +2520,21 @@
 
     document.addEventListener('keydown', (e) => {
       if (!state.loggedIn) return;
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+      if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
       if (document.getElementById('brief-dialog').open || document.getElementById('json-dialog').open || document.getElementById('remote-dialog').open) return;
-      if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
         e.preventDefault();
         scrollToSlide(state.slide + 1);
-      } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+      } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft' || e.key === 'PageUp') {
         e.preventDefault();
         scrollToSlide(state.slide - 1);
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        scrollToSlide(0);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        scrollToSlide(state.totalSlides - 1);
       }
     });
 
@@ -2785,6 +2919,39 @@
       safeCreateIcons();
     }
 
+    const standardBandPlugin = {
+      id: 'standardBand',
+      beforeDatasetsDraw(chart, _args, opts) {
+        if (!opts || opts.min === undefined || opts.max === undefined) return;
+        const { ctx, chartArea, scales } = chart;
+        const yScale = scales && scales.y;
+        if (!chartArea || !yScale) return;
+        const yTop = Math.max(chartArea.top, yScale.getPixelForValue(opts.max));
+        const yBot = Math.min(chartArea.bottom, yScale.getPixelForValue(opts.min));
+        if (yBot <= yTop) return;
+        ctx.save();
+        ctx.fillStyle = opts.fill || 'rgba(16, 185, 129, 0.08)';
+        ctx.fillRect(chartArea.left, yTop, chartArea.right - chartArea.left, yBot - yTop);
+        ctx.strokeStyle = opts.border || 'rgba(16, 185, 129, 0.42)';
+        ctx.lineWidth = 1;
+        ctx.setLineDash([4, 4]);
+        [yTop, yBot].forEach(y => {
+          ctx.beginPath();
+          ctx.moveTo(chartArea.left, y);
+          ctx.lineTo(chartArea.right, y);
+          ctx.stroke();
+        });
+        ctx.setLineDash([]);
+        if (opts.label) {
+          ctx.fillStyle = 'rgba(5, 150, 105, 0.85)';
+          ctx.font = "600 10px 'IBM Plex Sans Thai', sans-serif";
+          ctx.textAlign = 'right';
+          ctx.fillText(opts.label, chartArea.right - 6, yTop + 12);
+        }
+        ctx.restore();
+      }
+    };
+
     function renderCharts(d) {
       destroyCharts();
       if (typeof Chart === 'undefined') return;
@@ -2803,14 +2970,22 @@
               data: [edu.formal || 0, edu.nonFormal || 0, edu.general || 0],
               backgroundColor: ['#0284C7', '#0D9488', '#F59E0B'],
               borderWidth: 2,
-              borderColor: '#FFFFFF'
+              borderColor: '#FFFFFF',
+              hoverOffset: 6
             }]
           },
           options: {
             responsive: true,
             maintainAspectRatio: false,
-            cutout: '62%',
-            plugins: { legend: { display: false } }
+            cutout: '64%',
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: (ctx) => ` ${ctx.label}: ${fmtNum(ctx.parsed)} คน`
+                }
+              }
+            }
           }
         }));
       }
@@ -2826,14 +3001,22 @@
             datasets: [{
               data: [fb.views || 0, (fb.engagements !== undefined ? fb.engagements : fb.interactions) || 0, (fb.shares !== undefined ? fb.shares : fb.reach) || 0],
               backgroundColor: ['#2563EB', '#0891B2', '#7C3AED'],
-              borderRadius: 8
+              borderRadius: 8,
+              maxBarThickness: 28
             }]
           },
           options: {
             indexAxis: 'y',
             responsive: true,
             maintainAspectRatio: false,
-            plugins: { legend: { display: false } },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: (ctx) => ` ${fmtNum(ctx.parsed.x)}`
+                }
+              }
+            },
             scales: {
               x: { beginAtZero: true, grid: { color: '#EEF2F6' } },
               y: { grid: { display: false } }
@@ -2856,6 +3039,7 @@
       if (cPh) {
         state.charts.push(new Chart(cPh, {
           type: 'line',
+          plugins: [standardBandPlugin],
           data: {
             labels: labels.length ? labels : ['ยังไม่มีข้อมูล'],
             datasets: seriesMeta.map(s => ({
@@ -2863,8 +3047,9 @@
               data: rounds.map(r => (r.points && r.points[s.key] && r.points[s.key].ph !== undefined) ? r.points[s.key].ph : null),
               borderColor: s.color,
               backgroundColor: s.color,
-              borderWidth: 2.2,
+              borderWidth: 2.3,
               pointRadius: 3.5,
+              pointHoverRadius: 6,
               tension: 0.25,
               spanGaps: true
             }))
@@ -2872,9 +3057,13 @@
           options: {
             responsive: true,
             maintainAspectRatio: false,
-            plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } } },
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: { position: 'bottom', labels: { boxWidth: 10, usePointStyle: true, font: { size: 11 } } },
+              standardBand: { min: 7.5, max: 8.9, label: 'เกณฑ์มาตรฐาน 7.5–8.9' }
+            },
             scales: {
-              y: { suggestedMin: 7.2, suggestedMax: 9.0, grid: { color: '#EEF2F6' } },
+              y: { suggestedMin: 7.2, suggestedMax: 9.1, grid: { color: '#EEF2F6' } },
               x: { grid: { display: false }, ticks: { font: { size: 10.5 } } }
             }
           }
@@ -2885,6 +3074,7 @@
       if (cSal) {
         state.charts.push(new Chart(cSal, {
           type: 'line',
+          plugins: [standardBandPlugin],
           data: {
             labels: labels.length ? labels : ['ยังไม่มีข้อมูล'],
             datasets: seriesMeta.map(s => ({
@@ -2892,8 +3082,9 @@
               data: rounds.map(r => (r.points && r.points[s.key] && r.points[s.key].sal !== undefined) ? r.points[s.key].sal : null),
               borderColor: s.color,
               backgroundColor: s.color,
-              borderWidth: 2.2,
+              borderWidth: 2.3,
               pointRadius: 3.5,
+              pointHoverRadius: 6,
               tension: 0.25,
               spanGaps: true
             }))
@@ -2901,7 +3092,11 @@
           options: {
             responsive: true,
             maintainAspectRatio: false,
-            plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } } },
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: { position: 'bottom', labels: { boxWidth: 10, usePointStyle: true, font: { size: 11 } } },
+              standardBand: { min: 29, max: 35, label: 'เกณฑ์มาตรฐาน 29–35 ppt' }
+            },
             scales: {
               y: { suggestedMin: 26, suggestedMax: 36, grid: { color: '#EEF2F6' } },
               x: { grid: { display: false }, ticks: { font: { size: 10.5 } } }
