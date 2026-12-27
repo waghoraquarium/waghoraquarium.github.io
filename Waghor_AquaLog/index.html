@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0B1F3A" />
   <meta name="description" content="ระบบบันทึกและจัดการคลังสัตว์น้ำ พิพิธภัณฑ์สัตว์น้ำหว้ากอ" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://waghoraquarium.github.io https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://waghoraquarium.github.io https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://waghoraquarium.github.io https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://waghoraquarium.github.io https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://waghor-api-gateway.waghoraquarium.workers.dev; worker-src 'self' blob:; object-src 'none'; base-uri 'self';" />
   <title>Waghor AquaLog</title>
   <link rel="icon" type="image/webp" href="./logo.webp" />
   <link rel="apple-touch-icon" href="./logo.webp" />
@@ -4759,8 +4759,8 @@ html.vt-transitioning .tab-enter { animation: none !important; }
     const AUTH_URL_KEY = 'waghor_sso_auth_url';
     const SYNC_META_KEY = 'waghor_aqualog_sync_meta_v1';
     const OUTBOX_MAX_BYTES = 200 * 1024;
-    const DEFAULT_API_URL = 'https://script.google.com/macros/s/AKfycby4MkSWLY9BsuFB73FSGgoOC1m1IPf1q03MLLEzNTZP7JPcjC85_l1zJTeHQ2NC6QZWGQ/exec';
-    const DEFAULT_AUTH_URL = 'https://script.google.com/macros/s/AKfycbwd1QzNACiolz6p1VJc_4_TYtrsXojE5TjwmqTf5ju6eKAUrJ-LBO4uaYgx81K9Ow/exec';
+    const DEFAULT_API_URL = 'https://waghor-api-gateway.waghoraquarium.workers.dev/api/aqualog';
+    const DEFAULT_AUTH_URL = 'https://waghor-api-gateway.waghoraquarium.workers.dev/api/sso';
 
     function formatSyncClock(ts) {
       const d = ts ? new Date(ts) : new Date();

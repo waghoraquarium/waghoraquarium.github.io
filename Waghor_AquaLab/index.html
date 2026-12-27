@@ -1881,7 +1881,7 @@ html.dark #mobileBottomNav .nav-tab.active, html[data-theme="dark"] #mobileBotto
 
   <script>
     /* ===================== CONFIGURATION & SEED DATA ===================== */
-    const DEFAULT_API_URL = 'https://script.google.com/macros/s/AKfycbzmysyXnWDb47Kgwfvw7wsNDYMDr03FQHa6OTa_Gjb5SBJh0Mqr9ANd81ryuEQulVq4/exec';
+    const DEFAULT_API_URL = 'https://waghor-api-gateway.waghoraquarium.workers.dev/api/aqualab';
     const STORAGE_KEY_DATA = 'waghor_aqualab_data_v1';
     const STORAGE_KEY_API = 'waghor_aqualab_api_url';
     const STORAGE_KEY_PREFS = 'waghor_aqualab_prefs_v1';
@@ -4631,7 +4631,7 @@ function generateSmartMonthlySummary(openForm = true) {
       renderAll();
       if (window.WaghorAuth && typeof window.WaghorAuth.init === 'function') {
         window.WaghorAuth.init({
-          authUrl: 'https://script.google.com/macros/s/AKfycbwd1QzNACiolz6p1VJc_4_TYtrsXojE5TjwmqTf5ju6eKAUrJ-LBO4uaYgx81K9Ow/exec',
+          authUrl: 'https://waghor-api-gateway.waghoraquarium.workers.dev/api/sso',
           appKey: 'Perm_AquaLab',
           requireLogin: true,
           badgeContainer: '#waghor-auth-slot',

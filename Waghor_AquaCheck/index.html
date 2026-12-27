@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="description" content="ระบบตรวจเช็คนิทรรศการประจำวัน พิพิธภัณฑ์สัตว์น้ำหว้ากอ" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; manifest-src 'self' data:; connect-src https://waghor-api-gateway.waghoraquarium.workers.dev 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; manifest-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://waghor-api-gateway.waghoraquarium.workers.dev; object-src 'none'; base-uri 'self';" />
 <meta name="theme-color" content="#0B1F3A">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -5538,7 +5538,7 @@ const $ = s => document.querySelector(s);
 let st = fresh();
 let masterAssets = DEFAULT_ASSETS.slice();
 let masterStaff = DEFAULT_STAFF.slice();
-const WAGHOR_AUTH_URL = "https://script.google.com/macros/s/AKfycbwd1QzNACiolz6p1VJc_4_TYtrsXojE5TjwmqTf5ju6eKAUrJ-LBO4uaYgx81K9Ow/exec";
+const WAGHOR_AUTH_URL = "https://waghor-api-gateway.waghoraquarium.workers.dev/api/sso";
 let currentSsoUser = null;
 let tankSpeciesCache = { updatedAt: "", tanks: {}, aliasMap: {} };
 let swOfflineReady = false;
@@ -5641,7 +5641,7 @@ const TANK_ID_ALIASES_FE = {
   "SEAGRASS2": "SG",
   "หญ้าทะเล2": "SG"
 };
-const DEFAULT_API_URL = "https://script.google.com/macros/s/AKfycbz2zgS5RZysYNAMXtNG2fHBp8TBkybJnOSz8KqW1pk4V9IRdvMt4TUb4GF5dsCfefQX/exec";
+const DEFAULT_API_URL = "https://waghor-api-gateway.waghoraquarium.workers.dev/api/aquacheck";
 let cloudCfg = { url: DEFAULT_API_URL, token: "" };
 let cloudStatsCache = null;
 
@@ -5756,7 +5756,8 @@ function isValidAppsScriptUrl(url) {
     const u = new URL(url.trim());
     return u.protocol === "https:" && (
       u.hostname === "script.google.com" ||
-      u.hostname === "script.googleusercontent.com"
+      u.hostname === "script.googleusercontent.com" ||
+      u.hostname === "waghor-api-gateway.waghoraquarium.workers.dev"
     );
   } catch (_) {
     return false;

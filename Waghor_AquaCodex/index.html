@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0B2545">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://waghor-api-gateway.waghoraquarium.workers.dev;">
   <title>Waghor AquaCodex — คู่มือวิทยากรพิพิธภัณฑ์สัตว์น้ำหว้ากอ</title>
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/png" href="./icons/app-aquacodex-192.png">
@@ -641,8 +641,8 @@
 
   const APP_CONFIG = {
     // วาง Web App URL หลัง Deploy Waghor AquaCodex/Code.gs ที่นี่
-    DEFAULT_API_URL: 'https://script.google.com/macros/s/AKfycbzQu2KiInuIQsh5VWOyEPC5RMez4hcWD1sncjR2iJ9zqEw-o3KUgD3Tc_CVVWzhPIrq/exec',
-    AUTH_URL: 'https://script.google.com/macros/s/AKfycbwd1QzNACiolz6p1VJc_4_TYtrsXojE5TjwmqTf5ju6eKAUrJ-LBO4uaYgx81K9Ow/exec',
+    DEFAULT_API_URL: 'https://waghor-api-gateway.waghoraquarium.workers.dev/api/aquacodex',
+    AUTH_URL: 'https://waghor-api-gateway.waghoraquarium.workers.dev/api/sso',
     HUB_URL: '../WaghorHub/',
     APP_PERM: 'Perm_AquaCodex',
     CACHE_KEY: 'waghor_aquacodex_cache_v1',

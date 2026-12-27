@@ -3090,7 +3090,7 @@
     // =========================================================================
     // CONFIGURATION & EMBEDDED ECOSYSTEM BACKGROUNDS
     // =========================================================================
-    const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbzjUQlXXtkxpf9E_a_rgR5p-GYMOBC0Z9RCQBZfQzimddHoD7r68vTIq5Opfq83KCmH/exec'; // Live Waghor_AquaTag_DB Apps Script Web App URL
+    const DEFAULT_GAS_URL = 'https://waghor-api-gateway.waghoraquarium.workers.dev/api/aquatag'; // Live Waghor_AquaTag_DB Apps Script Web App URL
     const STORAGE_KEY = 'waghor_aquatag_state_v1';
     const GAS_URL_KEY = 'waghor_aquatag_gas_url';
     const AQUALOG_SYNC_TS_KEY = 'waghor_aquatag_aqualog_sync_ts';
@@ -6997,7 +6997,7 @@
 
       document.getElementById('btnSaveGasUrl').addEventListener('click', async () => {
         const url = document.getElementById('gasUrlInput').value.trim();
-        if (url && !/^https:\/\/script\.google\.com\/macros\/s\//.test(url)) {
+        if (url && !/^(?:https:\/\/script\.google\.com\/macros\/s\/|https:\/\/waghor-api-gateway\.waghoraquarium\.workers\.dev\/api\/)/i.test(url)) {
           showToast('URL ต้องขึ้นต้นด้วย https://script.google.com/macros/s/', 'error');
           return;
         }
@@ -7273,7 +7273,7 @@
     updateOutboxUI();
     renderAll();
     if (window.WaghorAuth && typeof window.WaghorAuth.init === 'function') {
-      const authUrl = localStorage.getItem('waghor_sso_auth_url') || 'https://script.google.com/macros/s/AKfycbwd1QzNACiolz6p1VJc_4_TYtrsXojE5TjwmqTf5ju6eKAUrJ-LBO4uaYgx81K9Ow/exec';
+      const authUrl = localStorage.getItem('waghor_sso_auth_url') || 'https://waghor-api-gateway.waghoraquarium.workers.dev/api/sso';
       window.WaghorAuth.init({
         authUrl,
         appKey: 'Perm_AquaTag',

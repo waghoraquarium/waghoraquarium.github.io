@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'waghor-aquacheck-';
-const CACHE_NAME = 'waghor-aquacheck-v1.4.3-gh1-da195d24';
+const CACHE_NAME = 'waghor-aquacheck-v1.4.3-gh1-372d41b5';
 const NAV_NETWORK_TIMEOUT_MS = 4000;
 
 const GOOGLE_FONTS_URL =

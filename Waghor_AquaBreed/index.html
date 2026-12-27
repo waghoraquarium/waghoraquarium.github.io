@@ -2,7 +2,7 @@
 <html lang="th" data-waghor-app="aquabreed">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://script.google.com https://script.googleusercontent.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src https://waghor-api-gateway.waghoraquarium.workers.dev 'self' https://script.google.com https://script.googleusercontent.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://script.google.com https://script.googleusercontent.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://waghor-api-gateway.waghoraquarium.workers.dev; worker-src 'self' blob:; object-src 'none'; base-uri 'self';" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta id="theme-color-meta" name="theme-color" content="#047857" />
   <meta name="description" content="Waghor AquaBreed ระบบบันทึกงานเพาะเลี้ยงสัตว์น้ำและแพลงก์ตอน พิพิธภัณฑ์สัตว์น้ำหว้ากอ" />
@@ -4984,7 +4984,7 @@ html[data-theme="dark"] {
   'use strict';
 
   const API_URL_KEY = 'waghor_aquabreed_api_url_v1';
-  const DEFAULT_API_URL = 'https://script.google.com/macros/s/AKfycbzXvBGokDV2LTsr1eVqyktGUz5RtwFA9bvnWZR92q3fp_qPMQLgqCh58PrRoYo2HDuS/exec';
+  const DEFAULT_API_URL = 'https://waghor-api-gateway.waghoraquarium.workers.dev/api/aquabreed';
   const SSO_STORAGE_KEY = 'waghor_sso_session';
   const DEMO_USER_KEY = 'waghor_aquabreed_demo_staff';
   const DATA_CACHE_KEY = 'waghor_aquabreed_cache_v1';
@@ -11408,7 +11408,7 @@ html[data-theme="dark"] {
       // Central SSO bridge (preserves existing waghor_sso_session & Code.gs sessionToken flow)
       if (window.WaghorAuth && typeof window.WaghorAuth.init === 'function') {
         try {
-          const authUrl = localStorage.getItem('waghor_sso_auth_url') || 'https://script.google.com/macros/s/AKfycbwd1QzNACiolz6p1VJc_4_TYtrsXojE5TjwmqTf5ju6eKAUrJ-LBO4uaYgx81K9Ow/exec';
+          const authUrl = localStorage.getItem('waghor_sso_auth_url') || 'https://waghor-api-gateway.waghoraquarium.workers.dev/api/sso';
           window.WaghorAuth.init({
             authUrl,
             appKey: 'Perm_Breeding',
