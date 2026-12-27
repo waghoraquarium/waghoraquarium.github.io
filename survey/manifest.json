@@ -1,0 +1,23 @@
+{
+  "name": "แบบประเมินความพึงพอใจ | พิพิธภัณฑ์สัตว์น้ำหว้ากอ",
+  "short_name": "ประเมินหว้ากอ",
+  "description": "แบบประเมินความพึงพอใจผู้รับบริการ พิพิธภัณฑ์สัตว์น้ำหว้ากอ",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F2F9FC",
+  "theme_color": "#0369A1",
+  "icons": [
+    {
+      "src": "./hero-logo.webp",
+      "sizes": "192x192",
+      "type": "image/webp"
+    },
+    {
+      "src": "./hero-logo.webp",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "any maskable"
+    }
+  ]
+}

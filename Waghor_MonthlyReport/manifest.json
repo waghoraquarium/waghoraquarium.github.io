@@ -1,0 +1,23 @@
+{
+  "name": "รายงานผลการปฏิบัติงานประจำเดือน | พิพิธภัณฑ์สัตว์น้ำหว้ากอ",
+  "short_name": "MonthlyReport",
+  "description": "สไลด์รายงานผลการปฏิบัติงานประจำเดือน พิพิธภัณฑ์สัตว์น้ำหว้ากอ",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0B1F3A",
+  "theme_color": "#0B1F3A",
+  "icons": [
+    {
+      "src": "../WaghorHub/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "../WaghorHub/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

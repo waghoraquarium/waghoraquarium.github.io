@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="description" content="WAGHOR AQUA QUEST ภารกิจพิชิตโลกใต้น้ำ เกมการเรียนรู้ พิพิธภัณฑ์สัตว์น้ำหว้ากอ">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://waghor-api-gateway.waghoraquarium.workers.dev; object-src 'none'; base-uri 'self';">
 <meta id="themeColorMeta" name="theme-color" content="#3f8db5">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -2883,7 +2883,7 @@ function stageCodeOf(id){
   return String(STAGE_CODES[Number(id)]||'');
 }
 function hashCodeStr(str){let h=2166136261;const s=String(str||'');for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)}
-const STAFF_PIN_HASH='14e10s5';
+// Legacy STAFF_PIN_HASH removed (migrated to Waghor Central SSO)
 
 const STAGES_DATA=STAGE_ORDER.map((origId,idx)=>{
   const base=STAGE_CATALOG[origId]||STAGE_CATALOG[1];
@@ -2917,7 +2917,7 @@ function countCorePassed(){
 function stZone(s){return LANG==='en'?s.zone_en:s.zone}
 function stName(s){return LANG==='en'?s.name_en:s.name}
 function stDesc(s){return LANG==='en'?s.desc_en:s.desc}
-const KEY='waghor_7stage_passport_v10', PASS_RATE=0.5, SESSION_TTL_MS=8*60*60*1000;
+const KEY='waghor_7stage_passport_admin_v10', PASS_RATE=0.5, SESSION_TTL_MS=8*60*60*1000;
 /* เกณฑ์ผ่านรายด่าน: อ้างอิงจาก passRate ของด่านใน STAGE_CATALOG อัตโนมัติ */
 const STAGE_PASS=Object.fromEntries(STAGES_DATA.map(s=>[s.id,s.passRate||PASS_RATE]));
 function stagePassRate(id){const s=getStage(id);return (s&&s.passRate)||STAGE_PASS[id]||PASS_RATE}
@@ -3842,7 +3842,6 @@ function extractPinFromQr(raw){
 
 function loadJsQrLib(){
   if(window.jsQR) return Promise.resolve(true);
-  if(navigator.onLine===false) return Promise.resolve(false);
   if(qrJsLoaded) return new Promise(r=>{const iv=setInterval(()=>{if(window.jsQR){clearInterval(iv);r(true)}},100);setTimeout(()=>{clearInterval(iv);r(false)},4000)});
   qrJsLoaded=true;
   return new Promise(res=>{
@@ -6893,7 +6892,7 @@ async function downloadCertificatePNG(){
 const SURVEY_CONFIG={
   googleFormUrl:'https://waghoraquarium.github.io/survey/',
   // วาง URL ของ Google Apps Script Web App ที่นี่เพื่อให้ผู้เล่นทุกคนส่งข้อมูลเข้า Google Sheet เดียวกันทันที
-  sheetWebhookUrl:'https://script.google.com/macros/s/AKfycbw_sDZzp7wqtU-KOUS4JV4d4jKJmQ5fLNHQHwWmvxGqs02-gDTh94kCnqJz5AOM7dR6/exec',
+  sheetWebhookUrl:'https://waghor-api-gateway.waghoraquarium.workers.dev/api/aquaquest',
   // (ทางเลือก) วางลิงก์หน้าตาราง Google Sheet เพื่อให้ผู้ดูแลกดเปิดตารางจากหน้าสรุปผลได้ทันที
   sheetViewUrl:'https://docs.google.com/spreadsheets/d/1oc_WGUb8bVB6uBBLKceGwNS31lrfnbzzZtdW0HI23O8/edit?gid=2043458521#gid=2043458521'
 };
@@ -7015,7 +7014,7 @@ function selectFbStar(n){
 
 /* ---------- คิวส่งซ้ำ: เก็บชั่วคราวเฉพาะรายการที่ยังส่งไม่สำเร็จ แล้วลบทิ้งทันทีเมื่อ Sheet ตอบรับ ---------- */
 const GAME_VERSION='admin';
-const FB_QUEUE_KEY='wk_fb_queue_v1';
+const FB_QUEUE_KEY='wk_fb_queue_admin_v1';
 const FB_HIST_KEY='wk_fb_history_v1';
 const FB_MAX_COMMENT=500, FB_COOLDOWN_MS=30000, FB_MAX_QUEUE=50;
 let lastFbSentAt=0, fbFlushing=false;
@@ -7377,35 +7376,22 @@ async function fetchFeedbackFromSheet(silent=false){
   );
   _feedbackFetchInFlight=(async ()=>{
     try{
+      const ssoTok=(window.WaghorAuth && typeof window.WaghorAuth.getToken==='function' ? window.WaghorAuth.getToken() : '') || '';
       const rawTok=(safeStorageGet('wk_admin_token')||'').trim();
-      const tok=encodeURIComponent(rawTok);
-      const sep=webhook.includes('?')?'&':'?';
-      const ts=Date.now();
 
       const fetchSheetAction=async (actionName)=>{
-        // 1) ลองดึงผ่าน GET แบบไม่ส่งคุกกี้ (แก้บั๊กล็อกอินหลายบัญชี Google แล้วขึ้น "ไม่สามารถเปิดไฟล์ได้ในเวลานี้")
         try{
-          const res=await fetchWithTimeout(webhook+sep+'action='+actionName+'&token='+tok+'&t='+ts,{
-            method:'GET',
+          const res=await fetchWithTimeout(webhook,{
+            method:'POST',
             credentials:'omit',
-            redirect:'follow'
+            redirect:'follow',
+            headers:{'Content-Type':'text/plain;charset=utf-8'},
+            body:JSON.stringify({action:actionName,sessionToken:ssoTok,token:rawTok})
           },20000);
           return await res.json();
-        }catch(e1){
-          // 2) หาก GET ติดบล็อก ให้ลองส่งผ่าน POST แทน เพราะ POST ทำงานผ่านได้แล้ว
-          try{
-            const res2=await fetchWithTimeout(webhook,{
-              method:'POST',
-              credentials:'omit',
-              redirect:'follow',
-              headers:{'Content-Type':'text/plain;charset=utf-8'},
-              body:JSON.stringify({action:actionName,token:rawTok})
-            },20000);
-            return await res2.json();
-          }catch(e2){
-            if(actionName==='session_summary') console.error('fetch session_summary fallback failed',e2);
-            return null;
-          }
+        }catch(e2){
+          if(actionName==='session_summary') console.error('fetch session_summary failed',e2);
+          return null;
         }
       };
 
@@ -8944,7 +8930,7 @@ document.addEventListener('keydown', function(e){
       window.WaghorAuth.init({
         appKey: 'Perm_QuestAdmin',
         requireLogin: true,
-        authUrl: 'https://script.google.com/macros/s/AKfycbwd1QzNACiolz6p1VJc_4_TYtrsXojE5TjwmqTf5ju6eKAUrJ-LBO4uaYgx81K9Ow/exec',
+        authUrl: 'https://waghor-api-gateway.waghoraquarium.workers.dev/api/sso',
         hubUrl: '../WaghorHub/'
       });
     }
