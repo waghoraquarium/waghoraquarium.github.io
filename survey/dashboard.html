@@ -9,6 +9,8 @@
   <script>(function(){try{var t=localStorage.getItem('aquavoice_dash_theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#121212':'#0B1F3A');}}catch (err) { console.warn('[AquaVoice] Theme boot read failed:', err); }})();</script>
   <meta name="description" content="แดชบอร์ดสรุปผลความพึงพอใจผู้รับบริการแบบเรียลไทม์ พิพิธภัณฑ์สัตว์น้ำหว้ากอ (เฉพาะผู้ดูแลระบบ)">
   <title>AquaVoice — สรุปผลความพึงพอใจผู้รับบริการ | พิพิธภัณฑ์สัตว์น้ำหว้ากอ</title>
+  <link rel="icon" type="image/png" href="../WaghorHub/icons/app-aqua-voice.png?v=1" />
+  <link rel="apple-touch-icon" href="../WaghorHub/icons/app-aqua-voice.png?v=1" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -1229,9 +1231,12 @@
   <header class="dash-header">
     <div id="waghor-auth-slot"></div>
     <div class="dash-header-inner">
-      <div class="dash-brand">
-        <h1 class="dash-brand-title">AquaVoice — สรุปผลความพึงพอใจ</h1>
-        <p class="dash-brand-sub">พิพิธภัณฑ์สัตว์น้ำหว้ากอ • สำหรับผู้ดูแลระบบ (ADMIN)</p>
+      <div class="dash-brand" style="flex-direction:row;align-items:center;gap:12px;">
+        <img src="../WaghorHub/icons/app-aqua-voice.png?v=1" alt="AquaVoice" width="40" height="40" style="width:40px;height:40px;object-fit:contain;flex-shrink:0;display:block;" />
+        <div style="min-width:0;display:flex;flex-direction:column;gap:2px;">
+          <h1 class="dash-brand-title">AquaVoice — สรุปผลความพึงพอใจ</h1>
+          <p class="dash-brand-sub">พิพิธภัณฑ์สัตว์น้ำหว้ากอ • สำหรับผู้ดูแลระบบ (ADMIN)</p>
+        </div>
       </div>
       <div class="dash-header-actions">
         <span id="admin-user-pill" class="admin-pill" hidden></span>

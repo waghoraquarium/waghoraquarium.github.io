@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'waghor-aquaschedule-';
-const CACHE_NAME = 'waghor-aquaschedule-v1.2.7-gh1-13c41625';
+const CACHE_NAME = 'waghor-aquaschedule-v1.2.8-gh1-15682ef8';
 const FETCH_TIMEOUT_MS = 4000;
 
 const ASSETS_TO_CACHE = [
@@ -55,7 +55,6 @@ self.addEventListener('install', (event) => {
           })
         )
       )
-      .then(() => self.skipWaiting())
   );
 });
 

@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'waghor-heictojpg-';
-const CACHE_NAME = 'waghor-heictojpg-v1.1.0-gh1-fb8bd302';
+const CACHE_NAME = 'waghor-heictojpg-v1.1.1-gh1-f617193e';
 
 const CORE_ASSETS = [
   './',

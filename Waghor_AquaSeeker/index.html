@@ -6,6 +6,8 @@
   <meta name="theme-color" content="#050b0b">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://script.google.com https://script.googleusercontent.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' blob: mediastream: data: https:; connect-src 'self' https://cdn.jsdelivr.net https://unpkg.com https://script.google.com https://script.googleusercontent.com https://waghor-api-gateway.waghoraquarium.workers.dev https://teachablemachine.withgoogle.com https://storage.googleapis.com blob: data:; worker-src 'self' blob:;">
   <title>Waghor AquaSeeker | ปฏิบัติการนักค้นหาสัตว์น้ำปริศนา</title>
+  <link rel="icon" type="image/png" href="../WaghorHub/icons/app-aqua-seeker.png?v=1" />
+  <link rel="apple-touch-icon" href="../WaghorHub/icons/app-aqua-seeker.png?v=1" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -2454,12 +2456,15 @@ button {
   <div class="stage">
     <div class="app-shell">
       <header class="hud-header">
-        <div id="brandStaffGate" class="brand-staff-trigger">
-          <h1 class="brand-title">
-            <span class="pulse-dot" aria-hidden="true"></span>
-            <span>AQUASEEKER // v1.0</span>
-          </h1>
-          <div class="brand-sub">นักค้นหาสัตว์น้ำปริศนา • WAGHOR AQUARIUM</div>
+        <div id="brandStaffGate" class="brand-staff-trigger" style="display:flex;align-items:center;gap:10px;">
+          <img src="../WaghorHub/icons/app-aqua-seeker.png?v=1" alt="AquaSeeker" width="38" height="38" style="width:38px;height:38px;object-fit:contain;flex-shrink:0;display:block;" />
+          <div style="min-width:0;">
+            <h1 class="brand-title">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span>AQUASEEKER // v1.0</span>
+            </h1>
+            <div class="brand-sub">นักค้นหาสัตว์น้ำปริศนา • WAGHOR AQUARIUM</div>
+          </div>
         </div>
         <div class="hud-actions">
           <button type="button" class="hud-btn amber" id="btnHudReset" aria-label="ล้างข้อมูลและเริ่มเล่นใหม่" title="ล้างข้อมูลเพื่อเล่นใหม่">เริ่มใหม่</button>

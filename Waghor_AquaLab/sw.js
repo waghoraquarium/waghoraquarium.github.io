@@ -1,4 +1,4 @@
-const CACHE_NAME = 'waghor-aqualab-v1.0.0-gh1-f13d0575';
+const CACHE_NAME = 'waghor-aqualab-v1.0.1-gh1-e4796fee';
 const APP_SHELL = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (event) => {

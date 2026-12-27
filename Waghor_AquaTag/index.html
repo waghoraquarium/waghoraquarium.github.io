@@ -9,7 +9,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://lh3.googleusercontent.com https://drive.google.com https://upload.wikimedia.org https://commons.wikimedia.org https://thumb.wikimedia.org https://inaturalist-open-data.s3.amazonaws.com https://static.inaturalist.org; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://waghor-api-gateway.waghoraquarium.workers.dev https://api.inaturalist.org https://commons.wikimedia.org https://upload.wikimedia.org https://thumb.wikimedia.org https://inaturalist-open-data.s3.amazonaws.com https://static.inaturalist.org; object-src 'none'; base-uri 'self';" />
   <title>Waghor AquaTag | ระบบสร้างป้ายชื่อสัตว์น้ำ พิพิธภัณฑ์สัตว์น้ำหว้ากอ</title>
   <link rel="manifest" href="manifest.json" />
-  <link rel="apple-touch-icon" href="/WaghorHub/icons/icon-192.png" />
+  <link rel="icon" type="image/png" href="../WaghorHub/icons/app-aqua-tag.png?v=1" />
+  <link rel="apple-touch-icon" href="../WaghorHub/icons/app-aqua-tag.png?v=1" />
   <link rel="apple-touch-startup-image" href="/WaghorHub/icons/splash-waghor.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -87,9 +88,9 @@
     .brand-icon {
       width: 40px;
       height: 40px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 0;
+      background: transparent;
+      border: none;
       display: grid;
       place-items: center;
       flex-shrink: 0;
@@ -2491,12 +2492,7 @@
   <header class="topbar">
     <div class="brand">
       <div class="brand-icon" aria-hidden="true">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFE047" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z"/>
-          <path d="M18 12v.5"/>
-          <path d="M16 17.93a9.77 9.77 0 0 1 0-11.86"/>
-          <path d="M7 10.67C5.45 10.22 3.74 9.75 2 9.5c.8 1.67.8 3.33 0 5 1.74-.25 3.45-.72 5-1.17"/>
-        </svg>
+        <img src="../WaghorHub/icons/app-aqua-tag.png?v=1" alt="AquaTag" width="40" height="40" style="width:100%;height:100%;object-fit:contain;display:block;" />
       </div>
       <div>
         <div class="brand-title">Waghor AquaTag</div>

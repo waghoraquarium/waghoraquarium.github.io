@@ -866,6 +866,13 @@
     }
     .chip[aria-selected="true"] .count { color: #FFFFFF; }
     .chip[aria-selected="true"] svg { opacity: 1; }
+    .chip-dot {
+      width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+      background: var(--cat-color, var(--muted));
+    }
+    .chip[aria-selected="true"] .chip-dot {
+      box-shadow: 0 0 0 2px rgba(255,255,255,.55);
+    }
 
     /* =========================================================================
        8) APP CARDS GRID
@@ -960,8 +967,93 @@
       border-top: 1px solid var(--border);
     }
     .tag-cat {
-      font-size: .75rem; color: var(--muted);
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: .72rem; font-weight: 600; line-height: 1.3;
+      padding: 2px 9px; border-radius: var(--r-pill);
+      color: var(--cat-fg, var(--muted));
+      background: var(--cat-bg, var(--surface-2));
+      border: 1px solid var(--cat-bd, var(--border));
+      white-space: nowrap;
+    }
+    .tag-cat-dot {
+      width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0;
+      background: var(--cat-color, var(--muted));
+    }
+    .tag-cat[data-cat="exhibit"], .cat-exhibit {
+      --cat-color: #0284C7; --cat-fg: #0369A1; --cat-bg: rgba(2,132,199,.10); --cat-bd: rgba(2,132,199,.24);
+    }
+    .tag-cat[data-cat="visitor"], .cat-visitor {
+      --cat-color: #059669; --cat-fg: #047857; --cat-bg: rgba(5,150,105,.10); --cat-bd: rgba(5,150,105,.24);
+    }
+    .tag-cat[data-cat="media"], .cat-media {
+      --cat-color: #7C3AED; --cat-fg: #6D28D9; --cat-bg: rgba(124,58,237,.10); --cat-bd: rgba(124,58,237,.24);
+    }
+    .tag-cat[data-cat="admin"], .cat-admin {
+      --cat-color: #334155; --cat-fg: #1E293B; --cat-bg: rgba(51,65,85,.10); --cat-bd: rgba(51,65,85,.22);
+    }
+    .app-meta-row {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px;
+    }
+    .tag-audience {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: .7rem; font-weight: 500; line-height: 1.3;
+      padding: 2px 8px; border-radius: var(--r-pill);
+      white-space: nowrap;
+    }
+    .tag-audience--staff {
+      color: #475569; background: rgba(100,116,139,.10); border: 1px solid rgba(100,116,139,.20);
+    }
+    .tag-audience--visitor {
+      color: #0F766E; background: rgba(20,184,166,.12); border: 1px solid rgba(20,184,166,.26);
+    }
+    .app-card {
+      scroll-margin-top: 112px;
+    }
+    .app-card.is-jump-target {
+      animation: catJumpPulse 1.15s ease-out;
+    }
+    @keyframes catJumpPulse {
+      0%   { box-shadow: 0 0 0 3px rgba(2,132,199,.45), var(--shadow-hover); }
+      100% { box-shadow: var(--shadow); }
+    }
+    .app-card.is-locked {
+      cursor: default;
+      opacity: 0.64;
+      background: var(--surface-2);
+    }
+    .app-card.is-locked:hover {
+      transform: none;
+      box-shadow: var(--shadow);
+      border-color: var(--border);
+    }
+    .app-card.is-locked:active { transform: none; }
+    .app-card.is-locked .app-icon {
+      position: relative;
+      filter: grayscale(0.85) opacity(0.7);
+    }
+    .app-card.is-locked:hover .app-icon { transform: none; }
+    .app-lock-wrap {
+      position: relative; flex-shrink: 0;
+    }
+    .app-lock-badge {
+      position: absolute; right: -4px; bottom: -4px;
+      width: 24px; height: 24px; border-radius: 50%;
+      display: grid; place-items: center;
+      background: #475569; color: #FFFFFF;
+      border: 2px solid var(--surface);
+      box-shadow: 0 2px 6px rgba(15,23,42,.22);
+    }
+    .app-lock-badge svg { width: 12px; height: 12px; }
+    .locked-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      min-height: 36px; padding: 0 12px; border-radius: var(--r-md);
+      font-size: .78rem; font-weight: 600;
+      color: var(--muted); background: var(--surface);
+      border: 1px dashed var(--border-strong);
+    }
+    .locked-pill svg { width: 14px; height: 14px; }
+    @media (max-width: 639px) {
+      .app-card { scroll-margin-top: 96px; }
     }
     .actions-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .btn-card-action {
@@ -2069,6 +2161,32 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       background: #1D4ED8;
       border-color: #3B82F6;
       color: #FFFFFF;
+    }
+    html[data-theme="dark"] .tag-cat[data-cat="exhibit"], html[data-theme="dark"] .cat-exhibit {
+      --cat-color: #38BDF8; --cat-fg: #7DD3FC; --cat-bg: rgba(56,189,248,.16); --cat-bd: rgba(56,189,248,.32);
+    }
+    html[data-theme="dark"] .tag-cat[data-cat="visitor"], html[data-theme="dark"] .cat-visitor {
+      --cat-color: #34D399; --cat-fg: #6EE7B7; --cat-bg: rgba(52,211,153,.16); --cat-bd: rgba(52,211,153,.32);
+    }
+    html[data-theme="dark"] .tag-cat[data-cat="media"], html[data-theme="dark"] .cat-media {
+      --cat-color: #A78BFA; --cat-fg: #C4B5FD; --cat-bg: rgba(167,139,250,.18); --cat-bd: rgba(167,139,250,.34);
+    }
+    html[data-theme="dark"] .tag-cat[data-cat="admin"], html[data-theme="dark"] .cat-admin {
+      --cat-color: #94A3B8; --cat-fg: #CBD5E1; --cat-bg: rgba(148,163,184,.16); --cat-bd: rgba(148,163,184,.30);
+    }
+    html[data-theme="dark"] .tag-audience--staff {
+      color: #CBD5E1; background: rgba(148,163,184,.14); border-color: rgba(148,163,184,.26);
+    }
+    html[data-theme="dark"] .tag-audience--visitor {
+      color: #5EEAD4; background: rgba(45,212,191,.16); border-color: rgba(45,212,191,.30);
+    }
+    html[data-theme="dark"] .app-card.is-locked {
+      background: rgba(15, 23, 42, 0.55);
+      opacity: 0.62;
+    }
+    html[data-theme="dark"] .app-lock-badge {
+      background: #334155;
+      border-color: var(--surface);
     }
     html[data-theme="dark"] .search-input {
       background: var(--surface);
@@ -5750,6 +5868,9 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
       <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
       <symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></symbol>
       <symbol id="i-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/><path d="M5 3v4"/><path d="M3 5h4"/><path d="M19 17v4"/><path d="M17 19h4"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+      <symbol id="i-palette" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></symbol>
     </defs>
   </svg>
 
@@ -6749,13 +6870,19 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
     ]
   };
 
-  /** หมวดหมู่แอปพลิเคชัน (ใช้ SVG Icon แทน Emoji) */
+  /** หมวดหมู่แอปพลิเคชัน (ใช้ SVG Icon และจุดสีประจำหมวด) */
   const CATEGORIES = [
-    { id: "all",     label: "ทั้งหมด",             icon: "i-grid",   match: null },
-    { id: "exhibit", label: "งานตู้ & สัตว์น้ำ",    icon: "i-fish",   match: ["exhibit"] },
-    { id: "service", label: "นำชม & ซ่อม",          icon: "i-wrench", match: ["operations", "schedule"] },
-    { id: "office",  label: "สารบรรณ & เครื่องมือ", icon: "i-doc",    match: ["saraban", "tools"] }
+    { id: "all",      label: "ทั้งหมด",                      icon: "i-grid",    match: null,          color: null },
+    { id: "favorite", label: "ปักหมุด",                      icon: "i-star",    match: null,          color: "#D97706" },
+    { id: "exhibit",  label: "ดูแลสัตว์น้ำและนิทรรศการ",     icon: "i-fish",    match: ["exhibit"],   color: "#0284C7" },
+    { id: "visitor",  label: "บริการผู้เข้าชมและการเรียนรู้", icon: "i-users",   match: ["visitor"],   color: "#059669" },
+    { id: "media",    label: "สื่อและเครื่องมือออกแบบ",       icon: "i-palette", match: ["media"],     color: "#7C3AED" },
+    { id: "admin",    label: "บริหารงานและรายงาน",            icon: "i-doc",     match: ["admin"],     color: "#334155" }
   ];
+
+  const CATEGORY_ORDER = new Map(
+    CATEGORIES.filter(c => c.id !== "all" && c.id !== "favorite").map((c, i) => [c.id, i])
+  );
 
   /** รูปแบบ Badge */
   const BADGE_STYLES = {
@@ -6763,24 +6890,13 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
     "New": "badge--new",
     "Staff Only": "badge--staff",
     "Beta": "badge--beta",
+    "Admin": "badge--staff",
     "เร็วๆ นี้": "badge--beta"
   };
 
-  /** รายการแอปพลิเคชันสำหรับเจ้าหน้าที่อุทยานฯ หว้ากอ */
+  /** รายการแอปพลิเคชันสำหรับเจ้าหน้าที่อุทยานฯ หว้ากอ (เรียงตามหมวด 1 -> 4) */
   const APPS_DATA = [
-    {
-      id: "aqua-quest-admin",
-      title: "Aqua Quest (Admin)",
-      desc: "ระบบเกมสำหรับเจ้าหน้าที่ ดูสรุปคะแนน",
-      icon: "icons/app-aqua-quest.png?v=5",
-      fallbackIcon: "i-award",
-      category: "exhibit",
-      url: "../Waghor_AquaQuest_Admin/",
-      badge: "Staff Only",
-      permKey: "Perm_QuestAdmin",
-      color: "#0284C7",
-      keywords: ["admin", "aqua", "quest", "จัดการ", "เจ้าหน้าที่", "ผู้ดูแล", "พาสปอร์ต"]
-    },
+    /* ---------- 1. ดูแลสัตว์น้ำและนิทรรศการ (5) ---------- */
     {
       id: "daily-check",
       title: "AquaCheck",
@@ -6788,6 +6904,7 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
       icon: "icons/app-daily-check.png?v=5",
       fallbackIcon: "i-check-list",
       category: "exhibit",
+      audience: "เฉพาะเจ้าหน้าที่",
       url: "../Waghor_AquaCheck/",
       badge: "Staff Only",
       permKey: "Perm_AquaCheck",
@@ -6795,66 +6912,18 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
       keywords: ["ตรวจเช็ค", "เช็คประจำวัน", "daily", "check", "นิทรรศการ", "ตู้ปลา", "ความพร้อม", "เจ้าหน้าที่"]
     },
     {
-      id: "maintenance-request",
-      title: "AquaService",
-      desc: "แจ้งซ่อม-ติดตั้งและติดตามสถานะงาน",
-      icon: "icons/app-maintenance.png?v=2",
-      fallbackIcon: "i-wrench",
-      category: "operations",
-      url: "../Waghor_AquaService/",
-      badge: "Live",
-      permKey: "Perm_Repair",
-      color: "#D97706",
-      keywords: ["แจ้งซ่อม", "แจ้งติดตั้ง", "ซ่อมบำรุง", "maintenance", "request", "อุปกรณ์", "ช่าง"]
-    },
-    {
-      id: "tour-schedule",
-      title: "AquaSchedule",
-      desc: "ตารางลงเวลานัดหมายของคณะเข้าชมและศึกษาดูงาน",
-      icon: "icons/app-schedule.png?v=5",
-      fallbackIcon: "i-calendar",
-      category: "schedule",
-      url: "../Waghor_AquaSchedule/",
-      badge: "Live",
-      color: "#059669",
-      keywords: ["ตารางนำชม", "นำชม", "คณะเข้าชม", "สถิติ", "ตาราง", "google sheet", "รอบเข้าชม"]
-    },
-    {
-      id: "best-tank",
-      title: "AquaChoice",
-      desc: "ระบบโหวตและมอนิเตอร์ผลคะแนนตู้จัดแสดงที่ผู้รับบริการชื่นชอบมากที่สุด",
-      icon: "icons/app-best-tank.png?v=5",
-      fallbackIcon: "i-heart",
+      id: "aqua-care",
+      title: "AquaCare",
+      desc: "ระบบบันทึกการดูแลตู้จัดแสดงและให้อาหารสัตว์น้ำประจำวัน",
+      icon: "icons/app-aqua-care.png?v=1",
+      fallbackIcon: "i-droplet",
       category: "exhibit",
-      url: "../Waghor_AquaChoice/",
-      badge: "Live",
-      color: "#0891B2",
-      keywords: ["aquachoice", "choice", "vote", "โหวต", "ตู้ปลา", "ตู้ขวัญใจมหาชน", "ขวัญใจมหาชน", "แทงค์", "ปลาที่ชอบ", "best tank"]
-    },
-    {
-      id: "wg-smart-saraban",
-      title: "E-Saraban",
-      desc: "ระบบ E-Saraban เข้าสู่ระบบตรวจสอบหนังสือราชการ (เปิดใช้งานเฉพาะวัน-เวลาราชการ)",
-      icon: "icons/app-saraban.png?v=5",
-      fallbackIcon: "i-doc",
-      category: "saraban",
-      url: "http://118.172.207.96:94/waghor-eoffice/saraban.php?doctype=incoming_int",
-      badge: "Staff Only",
-      color: "#0B1F3A",
-      officeHoursOnly: true,
-      keywords: ["saraban", "สารบรรณ", "หนังสือราชการ", "intranet", "เวลาราชการ", "เจ้าหน้าที่", "login"]
-    },
-    {
-      id: "heic-to-jpg",
-      title: "HEIC to JPG",
-      desc: "แปลงรูปจาก iPhone (.HEIC) เป็น .JPG ในเครื่องโดยไม่อัปโหลดไฟล์",
-      icon: "icons/app-heic-jpg.png?v=1",
-      fallbackIcon: "i-image",
-      category: "tools",
-      url: "../HEICtoJPG/",
+      audience: "เฉพาะเจ้าหน้าที่",
+      url: "../AquaCare/",
       badge: "New",
-      color: "#6366F1",
-      keywords: ["heic", "jpg", "jpeg", "แปลงไฟล์", "รูปภาพ", "ภาพ", "convert", "iphone", "image"]
+      permKey: "Perm_AquaCare",
+      color: "#0284C7",
+      keywords: ["aquacare", "care", "ดูแลตู้", "ให้อาหารปลา", "ให้อาหารสัตว์น้ำ", "เช็คลิสต์", "ตู้ปลา", "aqualog", "ประจำวัน", "เจ้าหน้าที่"]
     },
     {
       id: "fish-manager",
@@ -6863,125 +6932,210 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
       icon: "icons/app-fish-manager.png?v=1",
       fallbackIcon: "i-fish",
       category: "exhibit",
+      audience: "เฉพาะเจ้าหน้าที่",
       url: "../Waghor_AquaLog/",
       badge: "New",
       permKey: "Perm_AquaLog",
       color: "#1D4ED8",
       keywords: ["สัตว์น้ำ", "ปลา", "สถิติ", "บันทึก", "fish", "manager", "census", "ข้อมูลสัตว์น้ำ"]
     },
-      {
-        id: "aqua-tag",
-        title: "AquaTag",
-        desc: "ระบบออกแบบและสร้างป้ายชื่อสัตว์น้ำ",
-        icon: "icons/app-aqua-tag.png?v=1",
-        fallbackIcon: "i-tag",
-        category: "exhibit",
-        url: "../Waghor_AquaTag/",
-        badge: "New",
-        permKey: "Perm_AquaTag",
-        color: "#0284C7",
-        keywords: ["aquatag", "tag", "ป้ายชื่อ", "ป้ายปลา", "ป้ายจัดแสดง", "สัตว์น้ำ", "canva", "ออกแบบป้าย"]
-      },
-      {
-        id: "aqua-care",
-        title: "AquaCare",
-        desc: "ระบบบันทึกการดูแลตู้จัดแสดงและให้อาหารสัตว์น้ำประจำวัน",
-        icon: "icons/app-aqua-care.png?v=1",
-        fallbackIcon: "i-droplet",
-        category: "exhibit",
-        url: "../AquaCare/",
-        badge: "New",
-        permKey: "Perm_AquaCare",
-        color: "#0284C7",
-        keywords: ["aquacare", "care", "ดูแลตู้", "ให้อาหารปลา", "ให้อาหารสัตว์น้ำ", "เช็คลิสต์", "ตู้ปลา", "aqualog", "ประจำวัน", "เจ้าหน้าที่"]
-      },
-      {
-        id: "aqua-breed",
-        title: "AquaBreed",
-        desc: "ระบบบริหารจัดการสัตว์น้ำสำหรับงานเพาะเลี้ยงและห้องแลปแพลงก์ตอน",
-        icon: "icons/app-aqua-breed.png?v=2",
-        fallbackIcon: "i-sprout",
-        category: "exhibit",
-        url: "../Waghor_AquaBreed/",
-        badge: "New",
-        permKey: "Perm_Breeding",
-        color: "#047857",
-        keywords: ["aquabreed", "breed", "เพาะเลี้ยง", "เพาะพันธุ์", "แพลงก์ตอน", "plankton", "สาหร่าย", "tetraselmis", "ลูกพันธุ์", "พ่อแม่พันธุ์", "ปลาการ์ตูน", "หมึกกระดอง"]
-      },
-      {
-        id: "aqua-lab",
-        title: "AquaLab",
-        desc: "ระบบบันทึกและวิเคราะห์คุณภาพน้ำ (pH และความเค็ม) พิพิธภัณฑ์สัตว์น้ำหว้ากอ",
-        icon: "icons/app-aqua-lab.png?v=1",
-        fallbackIcon: "i-droplet",
-        category: "exhibit",
-        url: "../Waghor_AquaLab/",
-        badge: "New",
-        permKey: "Perm_AquaLab",
-        color: "#0284C7",
-        keywords: ["aqualab", "lab", "คุณภาพน้ำ", "water quality", "ph", "ความเค็ม", "salinity", "ppt", "กรดด่าง", "น้ำดาดฟ้า", "น้ำดิบ", "น้ำชายฝั่ง", "ตรวจน้ำ"]
-      },
-      {
-        id: "monthly-report",
-        title: "AquaReport",
-        desc: "สไลด์นำเสนอผลการปฏิบัติงานประจำเดือน 5 กลุ่มงาน (16:9 Scroll Parallax สำหรับนำเสนอ ผอ.)",
-        icon: "icons/app-monthly-report.png?v=2",
-        fallbackIcon: "i-bar-chart-3",
-        category: "admin",
-        url: "../Waghor_MonthlyReport/",
-        badge: "New",
-        color: "#0B1F3A",
-        keywords: ["report", "monthly", "aquareport", "รายงานประจำเดือน", "นำเสนอ", "ผอ", "สไลด์", "สรุปผล", "ผู้บริหาร"]
-      },
-      {
-        id: "aqua-edia",
-        title: "AquaEdia",
-        desc: "ระบบบันทึกผลการปฏิบัติงาน งานส่งเสริมวิชาการและพัฒนาสื่อ ดึงข้อมูลอัตโนมัติและส่งออกรายงาน Word (.docx)",
-        icon: "icons/app-aquaedia.png?v=1",
-        fallbackIcon: "i-book-open",
-        category: "admin",
-        url: "../Waghor_AquaEdia/",
-        badge: "New",
-        permKey: "Perm_AquaEdia",
-        color: "#0369A1",
-        keywords: ["aquaedia", "edia", "ส่งเสริมวิชาการ", "พัฒนาสื่อ", "บันทึกผลการปฏิบัติงาน", "รายงานประจำเดือน", "docx", "word", "นำชม", "วิทยากร"]
-      },
-      {
-        id: "aqua-codex",
-        title: "AquaCodex",
-        desc: "คู่มือวิทยากรและคลังความรู้สัตว์น้ำ ซิงก์รายชื่อสัตว์น้ำจัดแสดงปัจจุบันจาก AquaLog พร้อมส่งออก PDF",
-        icon: "icons/app-aquacodex.png?v=1",
-        fallbackIcon: "i-book-open",
-        category: "exhibit",
-        url: "../Waghor_AquaCodex/",
-        badge: "New",
-        color: "#0E7490",
-        keywords: ["aquacodex", "codex", "คู่มือวิทยากร", "คู่มือ", "สัตว์น้ำ", "คลังความรู้", "ตู้จัดแสดง", "guidebook", "ปลา", "pdf", "นำชม"]
-      },
-      {
-        id: "aqua-seeker",
-        title: "AquaSeeker",
-        desc: "เกมปฏิบัติการนักค้นหาสัตว์น้ำปริศนา สแกนภารกิจและรับใบประกาศนียบัตร",
-        icon: "icons/app-aqua-seeker.png?v=1",
-        fallbackIcon: "i-search",
-        category: "exhibit",
-        url: "../Waghor_AquaSeeker/",
-        badge: "Beta",
-        color: "#059669",
-        keywords: ["aquaseeker", "seeker", "เกม", "สแกน", "ค้นหาสัตว์น้ำ", "สัตว์น้ำปริศนา", "ภารกิจ", "ใบประกาศ", "matrix", "scanner", "qr"]
-      },
-      {
-        id: "aqua-voice",
-        title: "AquaVoice",
-        desc: "สรุปผลความพึงพอใจ",
-        icon: "icons/app-aqua-voice.png?v=1",
-        fallbackIcon: "i-heart",
-        category: "exhibit",
-        url: "../survey/dashboard.html",
-        badge: "Admin",
-        color: "#0369A1",
-        keywords: ["aquavoice", "voice", "survey", "ความพึงพอใจ", "แบบสอบถาม", "สรุปผล", "สถิติ", "ข้อเสนอแนะ", "ผู้เข้าชม", "admin"]
-      }
+    {
+      id: "aqua-breed",
+      title: "AquaBreed",
+      desc: "ระบบบริหารจัดการสัตว์น้ำสำหรับงานเพาะเลี้ยงและห้องแลปแพลงก์ตอน",
+      icon: "icons/app-aqua-breed.png?v=2",
+      fallbackIcon: "i-sprout",
+      category: "exhibit",
+      audience: "เฉพาะเจ้าหน้าที่",
+      url: "../Waghor_AquaBreed/",
+      badge: "New",
+      permKey: "Perm_Breeding",
+      color: "#047857",
+      keywords: ["aquabreed", "breed", "เพาะเลี้ยง", "เพาะพันธุ์", "แพลงก์ตอน", "plankton", "สาหร่าย", "tetraselmis", "ลูกพันธุ์", "พ่อแม่พันธุ์", "ปลาการ์ตูน", "หมึกกระดอง"]
+    },
+    {
+      id: "aqua-lab",
+      title: "AquaLab",
+      desc: "ระบบบันทึกและวิเคราะห์คุณภาพน้ำ (pH และความเค็ม) พิพิธภัณฑ์สัตว์น้ำหว้ากอ",
+      icon: "icons/app-aqua-lab.png?v=1",
+      fallbackIcon: "i-droplet",
+      category: "exhibit",
+      audience: "เฉพาะเจ้าหน้าที่",
+      url: "../Waghor_AquaLab/",
+      badge: "New",
+      permKey: "Perm_AquaLab",
+      color: "#0284C7",
+      keywords: ["aqualab", "lab", "คุณภาพน้ำ", "water quality", "ph", "ความเค็ม", "salinity", "ppt", "กรดด่าง", "น้ำดาดฟ้า", "น้ำดิบ", "น้ำชายฝั่ง", "ตรวจน้ำ"]
+    },
+
+    /* ---------- 2. บริการผู้เข้าชมและการเรียนรู้ (6) ---------- */
+    {
+      id: "tour-schedule",
+      title: "AquaSchedule",
+      desc: "ตารางลงเวลานัดหมายของคณะเข้าชมและศึกษาดูงาน",
+      icon: "icons/app-schedule.png?v=5",
+      fallbackIcon: "i-calendar",
+      category: "visitor",
+      audience: "เฉพาะเจ้าหน้าที่",
+      url: "../Waghor_AquaSchedule/",
+      badge: "Live",
+      color: "#059669",
+      keywords: ["ตารางนำชม", "นำชม", "คณะเข้าชม", "สถิติ", "ตาราง", "google sheet", "รอบเข้าชม"]
+    },
+    {
+      id: "aqua-codex",
+      title: "AquaCodex",
+      desc: "คู่มือวิทยากรและคลังความรู้สัตว์น้ำ ซิงก์รายชื่อสัตว์น้ำจัดแสดงปัจจุบันจาก AquaLog พร้อมส่งออก PDF",
+      icon: "icons/app-aquacodex.png?v=1",
+      fallbackIcon: "i-book-open",
+      category: "visitor",
+      audience: "เฉพาะเจ้าหน้าที่",
+      url: "../Waghor_AquaCodex/",
+      badge: "New",
+      color: "#0E7490",
+      keywords: ["aquacodex", "codex", "คู่มือวิทยากร", "คู่มือ", "สัตว์น้ำ", "คลังความรู้", "ตู้จัดแสดง", "guidebook", "ปลา", "pdf", "นำชม"]
+    },
+    {
+      id: "aqua-seeker",
+      title: "AquaSeeker",
+      desc: "เกมปฏิบัติการนักค้นหาสัตว์น้ำปริศนา สแกนภารกิจและรับใบประกาศนียบัตร",
+      icon: "icons/app-aqua-seeker.png?v=1",
+      fallbackIcon: "i-search",
+      category: "visitor",
+      audience: "สำหรับผู้เข้าชม",
+      url: "../Waghor_AquaSeeker/",
+      badge: "Beta",
+      color: "#059669",
+      keywords: ["aquaseeker", "seeker", "เกม", "สแกน", "ค้นหาสัตว์น้ำ", "สัตว์น้ำปริศนา", "ภารกิจ", "ใบประกาศ", "matrix", "scanner", "qr"]
+    },
+    {
+      id: "aqua-quest-admin",
+      title: "Aqua Quest (Admin)",
+      desc: "ระบบเกมสำหรับเจ้าหน้าที่ ดูสรุปคะแนน",
+      icon: "icons/app-aqua-quest.png?v=5",
+      fallbackIcon: "i-award",
+      category: "visitor",
+      audience: "เฉพาะเจ้าหน้าที่",
+      url: "../Waghor_AquaQuest_Admin/",
+      badge: "Staff Only",
+      permKey: "Perm_QuestAdmin",
+      color: "#0284C7",
+      keywords: ["admin", "aqua", "quest", "จัดการ", "เจ้าหน้าที่", "ผู้ดูแล", "พาสปอร์ต"]
+    },
+    {
+      id: "best-tank",
+      title: "AquaChoice",
+      desc: "ระบบโหวตและมอนิเตอร์ผลคะแนนตู้จัดแสดงที่ผู้รับบริการชื่นชอบมากที่สุด",
+      icon: "icons/app-best-tank.png?v=5",
+      fallbackIcon: "i-heart",
+      category: "visitor",
+      audience: "สำหรับผู้เข้าชม",
+      url: "../Waghor_AquaChoice/",
+      badge: "Live",
+      color: "#0891B2",
+      keywords: ["aquachoice", "choice", "vote", "โหวต", "ตู้ปลา", "ตู้ขวัญใจมหาชน", "ขวัญใจมหาชน", "แทงค์", "ปลาที่ชอบ", "best tank"]
+    },
+    {
+      id: "aqua-voice",
+      title: "AquaVoice",
+      desc: "สรุปผลความพึงพอใจ",
+      icon: "icons/app-aqua-voice.png?v=1",
+      fallbackIcon: "i-heart",
+      category: "visitor",
+      audience: "เฉพาะเจ้าหน้าที่",
+      url: "../survey/dashboard.html",
+      badge: "Admin",
+      permKey: "Perm_AquaVoice",
+      color: "#0369A1",
+      keywords: ["aquavoice", "voice", "survey", "ความพึงพอใจ", "แบบสอบถาม", "สรุปผล", "สถิติ", "ข้อเสนอแนะ", "ผู้เข้าชม", "admin"]
+    },
+
+    /* ---------- 3. สื่อและเครื่องมือออกแบบ (2) ---------- */
+    {
+      id: "aqua-tag",
+      title: "AquaTag",
+      desc: "ระบบออกแบบและสร้างป้ายชื่อสัตว์น้ำ",
+      icon: "icons/app-aqua-tag.png?v=1",
+      fallbackIcon: "i-tag",
+      category: "media",
+      audience: "เฉพาะเจ้าหน้าที่",
+      url: "../Waghor_AquaTag/",
+      badge: "New",
+      permKey: "Perm_AquaTag",
+      color: "#0284C7",
+      keywords: ["aquatag", "tag", "ป้ายชื่อ", "ป้ายปลา", "ป้ายจัดแสดง", "สัตว์น้ำ", "canva", "ออกแบบป้าย"]
+    },
+    {
+      id: "heic-to-jpg",
+      title: "HEIC to JPG",
+      desc: "แปลงรูปจาก iPhone (.HEIC) เป็น .JPG ในเครื่องโดยไม่อัปโหลดไฟล์",
+      icon: "icons/app-heic-jpg.png?v=1",
+      fallbackIcon: "i-image",
+      category: "media",
+      audience: "เฉพาะเจ้าหน้าที่",
+      url: "../HEICtoJPG/",
+      badge: "New",
+      color: "#6366F1",
+      keywords: ["heic", "jpg", "jpeg", "แปลงไฟล์", "รูปภาพ", "ภาพ", "convert", "iphone", "image"]
+    },
+
+    /* ---------- 4. บริหารงานและรายงาน (4) ---------- */
+    {
+      id: "maintenance-request",
+      title: "AquaService",
+      desc: "แจ้งซ่อม-ติดตั้งและติดตามสถานะงาน",
+      icon: "icons/app-maintenance.png?v=2",
+      fallbackIcon: "i-wrench",
+      category: "admin",
+      audience: "เฉพาะเจ้าหน้าที่",
+      url: "../Waghor_AquaService/",
+      badge: "Live",
+      permKey: "Perm_Repair",
+      color: "#D97706",
+      keywords: ["แจ้งซ่อม", "แจ้งติดตั้ง", "ซ่อมบำรุง", "maintenance", "request", "อุปกรณ์", "ช่าง"]
+    },
+    {
+      id: "monthly-report",
+      title: "AquaReport",
+      desc: "สไลด์นำเสนอผลการปฏิบัติงานประจำเดือน 5 กลุ่มงาน (16:9 Scroll Parallax สำหรับนำเสนอ ผอ.)",
+      icon: "icons/app-monthly-report.png?v=2",
+      fallbackIcon: "i-bar-chart-3",
+      category: "admin",
+      audience: "เฉพาะเจ้าหน้าที่",
+      url: "../Waghor_MonthlyReport/",
+      badge: "New",
+      permKey: "Perm_AquaReport",
+      color: "#0B1F3A",
+      keywords: ["report", "monthly", "aquareport", "รายงานประจำเดือน", "นำเสนอ", "ผอ", "สไลด์", "สรุปผล", "ผู้บริหาร"]
+    },
+    {
+      id: "aqua-edia",
+      title: "AquaEdia",
+      desc: "ระบบบันทึกผลการปฏิบัติงาน งานส่งเสริมวิชาการและพัฒนาสื่อ ดึงข้อมูลอัตโนมัติและส่งออกรายงาน Word (.docx)",
+      icon: "icons/app-aquaedia.png?v=1",
+      fallbackIcon: "i-book-open",
+      category: "admin",
+      audience: "เฉพาะเจ้าหน้าที่",
+      url: "../Waghor_AquaEdia/",
+      badge: "New",
+      permKey: "Perm_AquaEdia",
+      color: "#0369A1",
+      keywords: ["aquaedia", "edia", "ส่งเสริมวิชาการ", "พัฒนาสื่อ", "บันทึกผลการปฏิบัติงาน", "รายงานประจำเดือน", "docx", "word", "นำชม", "วิทยากร"]
+    },
+    {
+      id: "wg-smart-saraban",
+      title: "E-Saraban",
+      desc: "ระบบ E-Saraban เข้าสู่ระบบตรวจสอบหนังสือราชการ (เปิดใช้งานเฉพาะวัน-เวลาราชการ)",
+      icon: "icons/app-saraban.png?v=5",
+      fallbackIcon: "i-doc",
+      category: "admin",
+      audience: "เฉพาะเจ้าหน้าที่",
+      url: "http://118.172.207.96:94/waghor-eoffice/saraban.php?doctype=incoming_int",
+      badge: "Staff Only",
+      color: "#0B1F3A",
+      officeHoursOnly: true,
+      keywords: ["saraban", "สารบรรณ", "หนังสือราชการ", "intranet", "เวลาราชการ", "เจ้าหน้าที่", "login"]
+    }
   ];
 
   (() => {
@@ -7065,6 +7219,11 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
       return s === "TRUE" || s === "VIEW" || s === "EDIT";
     }
 
+    function isViewerAccount(user) {
+      if (!user || typeof user !== "object") return false;
+      return String(user.role || "").trim().toUpperCase() === "VIEWER";
+    }
+
     function getPermittedApps() {
       if (!currentUser) return [];
       const perms = (currentUser && currentUser.permissions && typeof currentUser.permissions === "object")
@@ -7073,7 +7232,32 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
       if (isSupportOnlyAccount(currentUser)) {
         return APPS_DATA.filter(app => app.id === "maintenance-request" && hasAppPerm(perms, app.permKey));
       }
+      if (isViewerAccount(currentUser)) {
+        return APPS_DATA.slice();
+      }
       return APPS_DATA.filter(app => hasAppPerm(perms, app.permKey));
+    }
+
+    function isAppLocked(app) {
+      if (!app) return true;
+      const perms = (currentUser && currentUser.permissions && typeof currentUser.permissions === "object")
+        ? currentUser.permissions
+        : {};
+      if (isSupportOnlyAccount(currentUser)) {
+        return app.id !== "maintenance-request" || !hasAppPerm(perms, app.permKey);
+      }
+      if (!app.permKey) return false;
+      if (isViewerAccount(currentUser)) return false;
+      return !hasAppPerm(perms, app.permKey);
+    }
+
+    function getDisplayApps() {
+      if (!currentUser) return [];
+      return APPS_DATA.slice().sort((a, b) => {
+        const oa = CATEGORY_ORDER.has(a.category) ? CATEGORY_ORDER.get(a.category) : 99;
+        const ob = CATEGORY_ORDER.has(b.category) ? CATEGORY_ORDER.get(b.category) : 99;
+        return oa - ob;
+      });
     }
 
     function getPermittedFavorites() {
@@ -7493,25 +7677,24 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
 
     /* ---------- Render: Category Filter ---------- */
     function renderFilters() {
-      const permittedApps = getPermittedApps();
+      const displayApps = getDisplayApps();
       const permittedFavs = getPermittedFavorites();
-      const isSup = isSupportOnlyAccount(currentUser);
       const appMatchesCat = (app, cat) => {
         if (!cat || cat.id === "all") return true;
+        if (cat.id === "favorite") return false;
         if (Array.isArray(cat.match)) return cat.match.includes(app.category);
         return app.category === cat.id;
       };
-      const visibleCategories = isSup
-        ? CATEGORIES.filter(cat => cat.id === "all" || permittedApps.some(a => appMatchesCat(a, cat)))
-        : CATEGORIES;
-      if (!visibleCategories.some(cat => cat.id === state.category) && state.category !== "favorite") {
+      const visibleCategories = CATEGORIES;
+      if (!visibleCategories.some(cat => cat.id === state.category)) {
         state.category = "all";
       }
       el.filterBar.textContent = "";
       visibleCategories.forEach(cat => {
         let count = 0;
-        if (cat.id === "all") count = permittedApps.length;
-        else count = permittedApps.filter(a => appMatchesCat(a, cat)).length;
+        if (cat.id === "all") count = displayApps.length;
+        else if (cat.id === "favorite") count = permittedFavs.length;
+        else count = displayApps.filter(a => appMatchesCat(a, cat)).length;
 
         const isSelected = cat.id === state.category;
         const btn = document.createElement("button");
@@ -7523,7 +7706,15 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
         btn.setAttribute("aria-selected", String(isSelected));
         btn.setAttribute("aria-controls", "appsPanel");
         btn.tabIndex = isSelected ? 0 : -1;
-        btn.innerHTML = `<svg aria-hidden="true"><use href="#${cat.icon}"/></svg>`;
+        if (cat.color) {
+          btn.style.setProperty("--cat-color", cat.color);
+          const dot = document.createElement("span");
+          dot.className = "chip-dot";
+          dot.setAttribute("aria-hidden", "true");
+          btn.appendChild(dot);
+        } else {
+          btn.innerHTML = `<svg aria-hidden="true"><use href="#${cat.icon}"/></svg>`;
+        }
         btn.appendChild(document.createTextNode(cat.label));
         const cnt = document.createElement("span");
         cnt.className = "count";
@@ -7548,20 +7739,24 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
       wrap.classList.toggle("can-scroll-right", scrollLeft + clientWidth < scrollWidth - 4);
     }
 
-    /* ---------- Render: App Cards ---------- */
+    /* ---------- Render: App Cards (Single-Grid grouped by category) ---------- */
     function getFilteredApps() {
       const q = normalize(state.query);
       const favSet = new Set(getPermittedFavorites());
-      return getPermittedApps().filter(app => {
-        const activeCatObj = CATEGORIES.find(c => c.id === state.category);
-        const matchCat = state.category === "all" ? true
-          : state.category === "favorite" ? favSet.has(app.id)
-          : (activeCatObj && Array.isArray(activeCatObj.match) ? activeCatObj.match.includes(app.category) : app.category === state.category);
-        if (!matchCat) return false;
+      const showOnlyFav = state.category === "favorite";
+      return getDisplayApps().filter(app => {
+        if (showOnlyFav && !favSet.has(app.id)) return false;
         if (!q) return true;
-        const haystack = normalize([app.title, app.desc, app.badge, catLabel(app.category), ...(app.keywords || [])].join(" "));
+        const haystack = normalize([
+          app.title,
+          app.desc,
+          app.badge,
+          app.audience || "",
+          catLabel(app.category),
+          ...(app.keywords || [])
+        ].join(" "));
         return q.split(/\s+/).every(term => haystack.includes(term));
-      }).sort((a, b) => Number(favSet.has(b.id)) - Number(favSet.has(a.id)));
+      });
     }
 
     function renderApps() {
@@ -7572,17 +7767,36 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
 
       apps.forEach(app => {
         const badgeClass = BADGE_STYLES[app.badge] || "badge--beta";
-        const isFav = permittedFavSet.has(app.id);
-        const safeUrl = resolveSafeHttpUrl(app.url) || "#";
+        const isLocked = isAppLocked(app);
+        const isFav = !isLocked && permittedFavSet.has(app.id);
+        const safeUrl = isLocked ? "" : (resolveSafeHttpUrl(app.url) || "#");
 
         const card = document.createElement("article");
-        card.className = "app-card";
+        card.className = "app-card" + (isLocked ? " is-locked" : "");
         card.dataset.id = app.id;
-        card.dataset.url = safeUrl;
+        card.dataset.cat = app.category;
+        if (isLocked) {
+          card.setAttribute("aria-disabled", "true");
+        } else {
+          card.dataset.url = safeUrl;
+        }
 
         const main = document.createElement("div");
         main.className = "app-card-main";
-        main.appendChild(buildIconNode(app, 74, "app-icon"));
+        const iconNode = buildIconNode(app, 74, "app-icon");
+        if (isLocked) {
+          const lockWrap = document.createElement("div");
+          lockWrap.className = "app-lock-wrap";
+          lockWrap.appendChild(iconNode);
+          const lockBadge = document.createElement("span");
+          lockBadge.className = "app-lock-badge";
+          lockBadge.setAttribute("aria-hidden", "true");
+          lockBadge.innerHTML = `<svg aria-hidden="true"><use href="#i-lock"/></svg>`;
+          lockWrap.appendChild(lockBadge);
+          main.appendChild(lockWrap);
+        } else {
+          main.appendChild(iconNode);
+        }
 
         const body = document.createElement("div");
         body.className = "app-body";
@@ -7608,6 +7822,28 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
         body.appendChild(top);
         body.appendChild(desc);
 
+        const metaRow = document.createElement("div");
+        metaRow.className = "app-meta-row";
+
+        const catSpan = document.createElement("span");
+        catSpan.className = "tag-cat";
+        catSpan.dataset.cat = app.category;
+        const catDot = document.createElement("span");
+        catDot.className = "tag-cat-dot";
+        catDot.setAttribute("aria-hidden", "true");
+        catSpan.appendChild(catDot);
+        catSpan.appendChild(document.createTextNode(catLabel(app.category)));
+        metaRow.appendChild(catSpan);
+
+        if (app.audience) {
+          const audSpan = document.createElement("span");
+          const isVisitorAud = app.audience === "สำหรับผู้เข้าชม";
+          audSpan.className = "tag-audience " + (isVisitorAud ? "tag-audience--visitor" : "tag-audience--staff");
+          audSpan.textContent = app.audience;
+          metaRow.appendChild(audSpan);
+        }
+        body.appendChild(metaRow);
+
         if (app.officeHoursOnly) {
           const hrs = document.createElement("div");
           hrs.className = "hours-note" + (officeOpen ? "" : " closed");
@@ -7629,49 +7865,61 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
         const foot = document.createElement("div");
         foot.className = "app-footer";
 
-        const catSpan = document.createElement("span");
-        catSpan.className = "tag-cat";
-        catSpan.textContent = catLabel(app.category);
+        if (isLocked) {
+          const lockNote = document.createElement("span");
+          lockNote.style.cssText = "font-size:.75rem;color:var(--muted);";
+          lockNote.textContent = "ไม่มีสิทธิ์เข้าใช้งาน";
+          const lockPill = document.createElement("span");
+          lockPill.className = "locked-pill";
+          lockPill.setAttribute("aria-label", `${app.title} ล็อกสิทธิ์`);
+          lockPill.innerHTML = `<svg aria-hidden="true"><use href="#i-lock"/></svg>ล็อกอยู่`;
+          foot.appendChild(lockNote);
+          foot.appendChild(lockPill);
+        } else {
+          const statusSpacer = document.createElement("span");
+          statusSpacer.style.cssText = "font-size:.74rem;color:var(--muted);";
+          statusSpacer.textContent = isFav ? "ปักหมุดแล้ว" : "";
 
-        const actions = document.createElement("div");
-        actions.className = "actions-right";
+          const actions = document.createElement("div");
+          actions.className = "actions-right";
 
-        const favBtn = document.createElement("button");
-        favBtn.type = "button";
-        favBtn.className = "btn-card-action" + (isFav ? " active-fav" : "");
-        favBtn.dataset.action = "fav";
-        favBtn.dataset.id = app.id;
-        favBtn.setAttribute("aria-pressed", String(isFav));
-        favBtn.setAttribute("aria-label", isFav ? `เลิกปักหมุด ${app.title}` : `ปักหมุด ${app.title}`);
-        favBtn.title = isFav ? "เลิกปักหมุด" : "ปักหมุดที่ใช้บ่อย";
-        favBtn.innerHTML = `<svg aria-hidden="true"><use href="${isFav ? "#i-star-filled" : "#i-star"}"/></svg>`;
+          const favBtn = document.createElement("button");
+          favBtn.type = "button";
+          favBtn.className = "btn-card-action" + (isFav ? " active-fav" : "");
+          favBtn.dataset.action = "fav";
+          favBtn.dataset.id = app.id;
+          favBtn.setAttribute("aria-pressed", String(isFav));
+          favBtn.setAttribute("aria-label", isFav ? `เลิกปักหมุด ${app.title}` : `ปักหมุด ${app.title}`);
+          favBtn.title = isFav ? "เลิกปักหมุด" : "ปักหมุดที่ใช้บ่อย";
+          favBtn.innerHTML = `<svg aria-hidden="true"><use href="${isFav ? "#i-star-filled" : "#i-star"}"/></svg>`;
 
-        const qrBtn = document.createElement("button");
-        qrBtn.type = "button";
-        qrBtn.className = "btn-card-action";
-        qrBtn.dataset.action = "qr";
-        qrBtn.dataset.id = app.id;
-        qrBtn.setAttribute("aria-label", `แสดง QR Code สำหรับ ${app.title}`);
-        qrBtn.title = `แชร์ QR Code ${app.title}`;
-        qrBtn.innerHTML = `<svg aria-hidden="true"><use href="#i-qr"/></svg>`;
+          const qrBtn = document.createElement("button");
+          qrBtn.type = "button";
+          qrBtn.className = "btn-card-action";
+          qrBtn.dataset.action = "qr";
+          qrBtn.dataset.id = app.id;
+          qrBtn.setAttribute("aria-label", `แสดง QR Code สำหรับ ${app.title}`);
+          qrBtn.title = `แชร์ QR Code ${app.title}`;
+          qrBtn.innerHTML = `<svg aria-hidden="true"><use href="#i-qr"/></svg>`;
 
-        const launch = document.createElement("a");
-        launch.className = "btn-launch";
-        launch.href = safeUrl;
-        launch.dataset.action = "launch";
-        launch.setAttribute("aria-label", `เปิดใช้งาน ${app.title}`);
-        if (shouldOpenInNewTab(safeUrl)) {
-          launch.target = "_blank";
-          launch.rel = "noopener noreferrer";
+          const launch = document.createElement("a");
+          launch.className = "btn-launch";
+          launch.href = safeUrl;
+          launch.dataset.action = "launch";
+          launch.setAttribute("aria-label", `เปิดใช้งาน ${app.title}`);
+          if (shouldOpenInNewTab(safeUrl)) {
+            launch.target = "_blank";
+            launch.rel = "noopener noreferrer";
+          }
+          launch.appendChild(document.createTextNode("เปิดแอป"));
+          launch.insertAdjacentHTML("beforeend", `<svg aria-hidden="true"><use href="#i-arrow"/></svg>`);
+
+          actions.appendChild(favBtn);
+          actions.appendChild(qrBtn);
+          actions.appendChild(launch);
+          foot.appendChild(statusSpacer);
+          foot.appendChild(actions);
         }
-        launch.appendChild(document.createTextNode("เปิดแอป"));
-        launch.insertAdjacentHTML("beforeend", `<svg aria-hidden="true"><use href="#i-arrow"/></svg>`);
-
-        actions.appendChild(favBtn);
-        actions.appendChild(qrBtn);
-        actions.appendChild(launch);
-        foot.appendChild(catSpan);
-        foot.appendChild(actions);
         card.appendChild(foot);
 
         el.grid.appendChild(card);
@@ -7689,8 +7937,12 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
         $("#emptyClearSearchBtn").hidden = normalize(state.query).length === 0;
         $("#emptyViewAllBtn").hidden = !emptyFav && state.category === "all";
       }
-      el.count.textContent = `${apps.length} แอป`;
-      el.sectionTitle.textContent = state.category === "all" ? "แอปทั้งหมด" : catLabel(state.category);
+      const unlockedCount = apps.filter(a => !isAppLocked(a)).length;
+      const lockedCount = apps.length - unlockedCount;
+      el.count.textContent = lockedCount > 0
+        ? `${apps.length} แอป (ใช้ได้ ${unlockedCount})`
+        : `${apps.length} แอป`;
+      el.sectionTitle.textContent = state.category === "favorite" ? "ปักหมุด" : "แอปทั้งหมด";
     }
 
     function updateOfficeHoursUI() {
@@ -7807,7 +8059,20 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
     function bindEvents() {
       function selectCategoryChip(chip, focusChip) {
         if (!chip) return;
-        state.category = chip.dataset.cat;
+        const targetCat = chip.dataset.cat;
+        const prevCat = state.category;
+        const hadQuery = normalize(state.query).length > 0;
+        const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const scrollBehavior = prefersReduced ? "auto" : "smooth";
+
+        // Clear search when switching to a category tab (locked A3 behavior)
+        if (hadQuery && targetCat !== "favorite") {
+          el.search.value = "";
+          state.query = "";
+          el.searchClear.classList.remove("show");
+        }
+
+        state.category = targetCat;
         $$(".chip", el.filterBar).forEach(c => {
           const active = c === chip;
           c.setAttribute("aria-selected", String(active));
@@ -7817,13 +8082,32 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
         if (panel) panel.setAttribute("aria-labelledby", chip.id);
         if (focusChip) {
           chip.focus();
-          const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-          chip.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth", block: "nearest", inline: "nearest" });
         }
-        if (typeof window.__wgViewTransition === "function") {
-          window.__wgViewTransition(renderApps);
+        chip.scrollIntoView({ behavior: scrollBehavior, block: "nearest", inline: "nearest" });
+
+        const isJumpCat = targetCat !== "all" && targetCat !== "favorite";
+        const needsRerender = hadQuery || prevCat === "favorite" || targetCat === "favorite" || !isJumpCat;
+
+        const jumpToCategory = () => {
+          if (!isJumpCat) return;
+          const targetCard = el.grid.querySelector(`.app-card[data-cat="${targetCat}"]`);
+          if (targetCard) {
+            targetCard.scrollIntoView({ behavior: scrollBehavior, block: "start" });
+            targetCard.classList.remove("is-jump-target");
+            void targetCard.offsetWidth;
+            targetCard.classList.add("is-jump-target");
+          }
+        };
+
+        if (needsRerender) {
+          if (typeof window.__wgViewTransition === "function") {
+            window.__wgViewTransition(renderApps);
+          } else {
+            renderApps();
+          }
+          if (isJumpCat) requestAnimationFrame(() => requestAnimationFrame(jumpToCategory));
         } else {
-          renderApps();
+          jumpToCategory();
         }
       }
 
@@ -7883,6 +8167,7 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
 
         const card = e.target.closest(".app-card");
         if (card) {
+          if (card.classList.contains("is-locked")) return;
           const cardLaunch = card.querySelector("[data-action='launch']");
           if (cardLaunch) cardLaunch.click();
         }

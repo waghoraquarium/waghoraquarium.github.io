@@ -13,6 +13,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src https://waghor-api-gateway.waghoraquarium.workers.dev 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self';">
   <title>ใบแจ้งซ่อม/แจ้งติดตั้ง - หว้ากอ</title>
   <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="../WaghorHub/icons/app-maintenance.png?v=2">
   <link rel="apple-touch-icon" href="../WaghorHub/icons/app-maintenance.png?v=2">
   <script>(function(){try{var t=localStorage.getItem("waghor_theme");if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t);}}catch(_){}})();</script>
   <link rel="apple-touch-startup-image" href="/WaghorHub/icons/splash-waghor.png" />
@@ -4641,9 +4642,12 @@ html[data-theme="dark"] #wakaPillNav .waka-pill-btn[aria-current="page"]::before
         </div>
       </div>
       <div class="header-title-row">
-        <div class="header-title-block">
-          <h1 id="headerTitle">ใบแจ้งซ่อม / แจ้งติดตั้ง</h1>
-          <p id="headerSubtitle">กลุ่มสนับสนุนและบริการ อุทยานวิทยาศาสตร์พระจอมเกล้า ณ หว้ากอ จังหวัดประจวบคีรีขันธ์</p>
+        <div class="header-title-block" style="display:flex;align-items:center;gap:12px;">
+          <img src="../WaghorHub/icons/app-maintenance.png?v=2" alt="AquaService" width="42" height="42" style="width:42px;height:42px;object-fit:contain;flex-shrink:0;display:block;" />
+          <div style="min-width:0;">
+            <h1 id="headerTitle">ใบแจ้งซ่อม / แจ้งติดตั้ง</h1>
+            <p id="headerSubtitle">กลุ่มสนับสนุนและบริการ อุทยานวิทยาศาสตร์พระจอมเกล้า ณ หว้ากอ จังหวัดประจวบคีรีขันธ์</p>
+          </div>
         </div>
         <div class="header-actions-cluster">
           <div id="wsu-font-controls" class="no-print" style="display:flex;align-items:center;"></div>
