@@ -2,7 +2,7 @@
 <html lang="th" data-waghor-app="aquabreed">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://script.google.com https://script.googleusercontent.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://script.google.com https://script.googleusercontent.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src https://waghor-api-gateway.waghoraquarium.workers.dev 'self' https://script.google.com https://script.googleusercontent.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self';" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta id="theme-color-meta" name="theme-color" content="#047857" />
   <meta name="description" content="Waghor AquaBreed ระบบบันทึกงานเพาะเลี้ยงสัตว์น้ำและแพลงก์ตอน พิพิธภัณฑ์สัตว์น้ำหว้ากอ" />
@@ -11326,8 +11326,21 @@ html[data-theme="dark"] {
     });
   }
 
-  // Expose live state & formatting helpers for companion report/export modules
+  // Expose live state & helpers for companion script modules (Split Lot, Edit Movement, SSO Bridge, IDB)
   Object.defineProperty(window, 'state', { get: () => state, configurable: true });
+  Object.defineProperty(window, 'currentUser', {
+    get: () => (typeof currentUser !== 'undefined' ? currentUser : null),
+    set: (v) => { if (typeof currentUser !== 'undefined') currentUser = v; },
+    configurable: true
+  });
+  Object.defineProperty(window, 'plkPhotos', {
+    get: () => (typeof plkPhotos !== 'undefined' ? plkPhotos : null),
+    configurable: true
+  });
+  if (typeof apiPost === 'function') window.apiPost = apiPost;
+  if (typeof renderAll === 'function') window.renderAll = renderAll;
+  if (typeof showToast === 'function') window.showToast = showToast;
+  if (typeof bootstrapAuth === 'function') window.bootstrapAuth = bootstrapAuth;
   window.tankName = tankName;
   window.fmtThaiDate = fmtThaiDate;
   window.fmtThaiMonthYear = fmtThaiMonthYear;

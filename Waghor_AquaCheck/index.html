@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="description" content="ระบบตรวจเช็คนิทรรศการประจำวัน พิพิธภัณฑ์สัตว์น้ำหว้ากอ" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; manifest-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; manifest-src 'self' data:; connect-src https://waghor-api-gateway.waghoraquarium.workers.dev 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self';" />
 <meta name="theme-color" content="#0B1F3A">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -6500,12 +6500,19 @@ async function syncPendingToCloud(silent) {
         if (err && (err.isServerReject || err.isHttpReject)) {
           netUnreachable = false;
           const errMsg = err.message || "เซิร์ฟเวอร์ปฏิเสธคำขอ";
-          rollbackRejectedRecords_([rec.id]);
-          if (/token|auth|pin|สิทธิ์/i.test(errMsg)) {
+          if (/token|auth|pin|สิทธิ์|expired/i.test(errMsg)) {
+            // Keep offline outbox intact on auth expiry so user data is never lost
             cloudCfg.token = "";
             saveCloudCfg(cloudCfg);
-            openCloudModal();
+            if (window.WaghorAuth && typeof window.WaghorAuth.forceRelogin === "function") {
+              window.WaghorAuth.forceRelogin(errMsg);
+            } else {
+              openCloudModal();
+            }
+            toast("เซสชันหมดอายุ — เก็บข้อมูลไว้ในคิวออฟไลน์แล้ว กรุณาเข้าสู่ระบบใหม่เพื่อซิงก์ต่อ");
+            return false;
           }
+          rollbackRejectedRecords_([rec.id]);
           toast("ส่งข้อมูลไม่สำเร็จ (เซิร์ฟเวอร์ปฏิเสธ): " + errMsg);
           return false;
         }
@@ -7223,22 +7230,34 @@ $("#preview-toggle").addEventListener("click", () => {
 });
 
 /* Main Actions */
-$("#share-line").addEventListener("click", () => {
+let _lastSavedRec = null;
+let _lastPersistTs = 0;
+function getOrPersistOnce_() {
+  const now = Date.now();
+  if (_lastSavedRec && (now - _lastPersistTs) < 5000) return _lastSavedRec;
   const rec = persist();
+  if (rec) {
+    _lastSavedRec = rec;
+    _lastPersistTs = now;
+  }
+  return rec;
+}
+
+$("#share-line").addEventListener("click", () => {
+  const rec = _lastSavedRec || getOrPersistOnce_();
   if (!rec) return;
   const text = report(rec);
   window.open("https://line.me/R/msg/text/?" + encodeURIComponent(text), "_blank", "noopener");
-  toast("บันทึกแล้ว กำลังเปิดแอป LINE");
+  toast("กำลังเปิดแอป LINE");
 });
 
 $("#copy").addEventListener("click", async (e) => {
-  const rec = persist();
+  const rec = _lastSavedRec || getOrPersistOnce_();
   if (!rec) return;
   const ok = await copyText(report(rec), e.currentTarget);
   toast(ok ? "คัดลอกรายงานแล้ว นำไปวางใน LINE ได้เลย" : "คัดลอกไม่สำเร็จ ลองคัดลอกจากหน้าประวัติ");
 });
 
-let _lastSavedRec = null;
 function showSaveCheckStamp_(rec) {
   const el = document.getElementById("save-check-stamp");
   const titleEl = document.getElementById("save-stamp-title");
@@ -7274,7 +7293,7 @@ document.getElementById("btn-stamp-copy")?.addEventListener("click", async (e) =
 });
 
 $("#save").addEventListener("click", () => {
-  const rec = persist();
+  const rec = getOrPersistOnce_();
   if (!rec) return;
   showSaveCheckStamp_(rec);
   toast(isValidAppsScriptUrl(cloudCfg.url) ? "บันทึกแล้ว กำลังซิงก์ขึ้น Google Sheet" : "บันทึกผลการตรวจวันนี้เรียบร้อย");

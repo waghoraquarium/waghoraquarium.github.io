@@ -16,7 +16,7 @@
 
   <!-- ===== Security Headers ===== -->
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com https://script.google.com https://script.googleusercontent.com https://waghor-push-gateway.waghoraquarium.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com https://script.google.com https://script.googleusercontent.com https://waghor-api-gateway.waghoraquarium.workers.dev https://waghor-push-gateway.waghoraquarium.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
 
   <!-- ===== PWA Manifest ===== -->
   <link rel="manifest" href="../manifest.json" />
@@ -6689,16 +6689,16 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
   const HUB_CONFIG = {
     name: "Waghor Hub",
     subtitle: "อุทยานวิทยาศาสตร์พระจอมเกล้า ณ หว้ากอ จ.ประจวบคีรีขันธ์",
-    version: "2.6.4",
-    aiRouterUrl: "https://script.google.com/macros/s/AKfycby-69vDnmpGYhgeIyFdj1MSR_BCHWtApsCKe5D186lS4Zrk7X5rH3Gnp05moVQGfugRyw/exec",
+    version: "2.7.0",
+    aiRouterUrl: "https://waghor-api-gateway.waghoraquarium.workers.dev/api/ai-router",
     aiRouterUrlStorageKey: "waghor_ai_router_url",
-    aqualabApiUrl: "https://script.google.com/macros/s/AKfycbzmysyXnWDb47Kgwfvw7wsNDYMDr03FQHa6OTa_Gjb5SBJh0Mqr9ANd81ryuEQulVq4/exec",
-    aquavoiceApiUrl: "https://script.google.com/macros/s/AKfycbySbQ6bVgtBW7Dx5VkrngIG3iBRpYNrrFwCjpT6fNLXSmpKoYzf6_RLSFyFLSiA2xtb/exec",
+    aqualabApiUrl: "https://waghor-api-gateway.waghoraquarium.workers.dev/api/aqualab",
+    aquavoiceApiUrl: "https://waghor-api-gateway.waghoraquarium.workers.dev/api/voice",
     credit: "อุทยานวิทยาศาสตร์พระจอมเกล้า ณ หว้ากอ จังหวัดประจวบคีรีขันธ์",
     developer: "นราธิป ลีธีระ (นักวิชาการศึกษา) งานส่งเสริมวิชาการ และพัฒนาสื่อ กลุ่มพิพิธภัณฑ์สัตว์น้ำ",
     supportUrl: "https://www.waghor.go.th",
     openLinksInNewTab: true,
-    authUrl: "https://script.google.com/macros/s/AKfycbwd1QzNACiolz6p1VJc_4_TYtrsXojE5TjwmqTf5ju6eKAUrJ-LBO4uaYgx81K9Ow/exec",
+    authUrl: "https://waghor-api-gateway.waghoraquarium.workers.dev/api/sso",
     authUrlStorageKey: "waghor_sso_auth_url",
     pushGatewayUrl: "https://waghor-push-gateway.waghoraquarium.workers.dev",
     ghSyncWebAppUrl: "https://script.google.com/macros/s/AKfycbzlGz9xmsTA2YlW9znN8KjfatiZP9VH8nyIaJShiAAZZoKoVlSqDtSSwTTb5rTf5qZW/exec",
@@ -6717,7 +6717,7 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
         color: "#1D4ED8",
         permKey: "Perm_AquaLog",
         action: "getActionSummary",
-        url: "https://script.google.com/macros/s/AKfycby4MkSWLY9BsuFB73FSGgoOC1m1IPf1q03MLLEzNTZP7JPcjC85_l1zJTeHQ2NC6QZWGQ/exec"
+        url: "https://waghor-api-gateway.waghoraquarium.workers.dev/api/aqualog"
       },
       {
         id: "aquaservice",
@@ -6735,7 +6735,7 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
         color: "#0284C7",
         permKey: "Perm_AquaCare",
         action: "getDailySummary",
-        url: "https://script.google.com/macros/s/AKfycbwxzFgZZYKyfL2XtheoT7XGMxYQqYBXe4RhbwDev8aTz6yrrsyrAlRyf8HxTtH8L7Db/exec"
+        url: "https://waghor-api-gateway.waghoraquarium.workers.dev/api/aquacare"
       },
       {
         id: "aquaschedule",
@@ -6744,7 +6744,7 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
         color: "#059669",
         permKey: null,
         action: "getActionSummary",
-        url: "https://script.google.com/macros/s/AKfycbz0Ed6qrZsusRUkj-386FgUwfbb0Ayy_AIo7Fww4m3cNVELV5D_MndkcQbnLJrl95Ebjg/exec"
+        url: "https://waghor-api-gateway.waghoraquarium.workers.dev/api/schedule"
       }
     ]
   };
@@ -9711,11 +9711,11 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
       let stepTimer = null;
       let successResetTimer = null;
       let copyResetTimer = null;
-      let rememberEnabled = true;
+      let rememberEnabled = false;
 
       try {
-        const savedRem = safeGetStorage(localStorage, REM_KEY, "1");
-        rememberEnabled = savedRem !== "0";
+        const savedRem = safeGetStorage(localStorage, REM_KEY, "0");
+        rememberEnabled = savedRem === "1";
         const savedUrl = safeGetStorage(localStorage, URL_KEY, "");
         const savedSec = safeGetStorage(localStorage, SEC_KEY, "");
         if (urlInput) urlInput.value = savedUrl || HUB_CONFIG.ghSyncWebAppUrl || "";
@@ -10284,7 +10284,7 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
       "อาคารสุขภาพสัตว์น้ำ"
     ];
 
-    const GAS_EXEC_URL_RE = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/i;
+    const GAS_EXEC_URL_RE = /^(?:https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec|https:\/\/waghor-api-gateway\.waghoraquarium\.workers\.dev\/api\/[a-z0-9-]+)$/i;
 
     const aiWorklogState = {
       isAnalyzing: false,
@@ -15045,13 +15045,17 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
     }
     const labGrid = $("todayLabGrid");
     if (labGrid && Array.isArray(lab.points)) {
+      const escLab = (v) => String(v === null || v === undefined ? "" : v)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
       labGrid.innerHTML = lab.points.map(pt => {
         const isAlert = pt.status === "alert";
+        const phNum = pt.ph !== null && pt.ph !== undefined && Number.isFinite(Number(pt.ph)) ? Number(pt.ph).toFixed(2) : "-";
+        const salVal = pt.salinity !== null && pt.salinity !== undefined ? escLab(pt.salinity) : "-";
         return '<div class="lab-mini-pt ' + (isAlert ? 'lab-mini-pt--alert' : '') + '">' +
-          '<div class="lab-mini-pt-name"><span>' + pt.name + '</span><span style="color:' + (isAlert ? '#B45309' : '#047857') + '">' + (isAlert ? 'เฝ้าระวัง' : 'ปกติ') + '</span></div>' +
+          '<div class="lab-mini-pt-name"><span>' + escLab(pt.name) + '</span><span style="color:' + (isAlert ? '#B45309' : '#047857') + '">' + (isAlert ? 'เฝ้าระวัง' : 'ปกติ') + '</span></div>' +
           '<div class="lab-mini-vals">' +
-            '<span>pH <strong class="' + (pt.phOk === false ? 'is-alert' : '') + '">' + (pt.ph !== null ? Number(pt.ph).toFixed(2) : '-') + '</strong></span>' +
-            '<span><strong class="' + (pt.salOk === false ? 'is-alert' : '') + '">' + (pt.salinity !== null ? pt.salinity : '-') + '</strong> ppt</span>' +
+            '<span>pH <strong class="' + (pt.phOk === false ? 'is-alert' : '') + '">' + phNum + '</strong></span>' +
+            '<span><strong class="' + (pt.salOk === false ? 'is-alert' : '') + '">' + salVal + '</strong> ppt</span>' +
           '</div>' +
         '</div>';
       }).join("");
@@ -15156,7 +15160,7 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
     }
 
     // 2. AquaSchedule summary (all visitor groups scheduled today in Asia/Bangkok via POST getSheet)
-    const schUrl = "https://script.google.com/macros/s/AKfycbz0Ed6qrZsusRUkj-386FgUwfbb0Ayy_AIo7Fww4m3cNVELV5D_MndkcQbnLJrl95Ebjg/exec";
+    const schUrl = "https://waghor-api-gateway.waghoraquarium.workers.dev/api/schedule";
     if (token) {
       const bkkNow = new Date(Date.now() + 7 * 3600000);
       const bkkYear = bkkNow.getUTCFullYear();
@@ -15218,7 +15222,7 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
     }
 
     // 3. AquaCare daily summary
-    const careUrl = "https://script.google.com/macros/s/AKfycbwxzFgZZYKyfL2XtheoT7XGMxYQqYBXe4RhbwDev8aTz6yrrsyrAlRyf8HxTtH8L7Db/exec";
+    const careUrl = "https://waghor-api-gateway.waghoraquarium.workers.dev/api/aquacare";
     if (token) {
       tasks.push(
         fetchJsonSafe(careUrl + "?action=getDailySummary&token=" + encodeURIComponent(token))
@@ -15236,7 +15240,7 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
     }
 
     // 4. AquaVoice satisfaction summary (ADMIN / allowed)
-    const voiceUrl = "https://script.google.com/macros/s/AKfycbySbQ6bVgtBW7Dx5VkrngIG3iBRpYNrrFwCjpT6fNLXSmpKoYzf6_RLSFyFLSiA2xtb/exec";
+    const voiceUrl = "https://waghor-api-gateway.waghoraquarium.workers.dev/api/voice";
     if (token) {
       tasks.push(
         fetchJsonSafe(voiceUrl + "?action=getDashboardData&token=" + encodeURIComponent(token))

@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0B1F3A" />
   <meta name="description" content="ระบบสร้างและจัดการป้ายชื่อสัตว์น้ำ พิพิธภัณฑ์สัตว์น้ำหว้ากอ" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://upload.wikimedia.org https://commons.wikimedia.org https://thumb.wikimedia.org https://inaturalist-open-data.s3.amazonaws.com https://static.inaturalist.org; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://api.inaturalist.org https://commons.wikimedia.org https://upload.wikimedia.org https://thumb.wikimedia.org https://inaturalist-open-data.s3.amazonaws.com https://static.inaturalist.org; object-src 'none'; base-uri 'self';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://lh3.googleusercontent.com https://drive.google.com https://upload.wikimedia.org https://commons.wikimedia.org https://thumb.wikimedia.org https://inaturalist-open-data.s3.amazonaws.com https://static.inaturalist.org; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://waghor-api-gateway.waghoraquarium.workers.dev https://api.inaturalist.org https://commons.wikimedia.org https://upload.wikimedia.org https://thumb.wikimedia.org https://inaturalist-open-data.s3.amazonaws.com https://static.inaturalist.org; object-src 'none'; base-uri 'self';" />
   <title>Waghor AquaTag | ระบบสร้างป้ายชื่อสัตว์น้ำ พิพิธภัณฑ์สัตว์น้ำหว้ากอ</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="/WaghorHub/icons/icon-192.png" />
@@ -4509,6 +4509,8 @@
           });
         }
         sign.photo_data = dataUri;
+        sign.photo_file_id = '';
+        sign._photoDirty = true;
         sign.photo_credit = 'Photo: ' + ph.credit;
         sign.photo_zoom = 1;
         sign.photo_pan_x = 0;
@@ -7137,9 +7139,10 @@
           }
           driveThumbInFlight++;
           callGas('getImageBase64', { fileId }).then(res => {
-            if (res && res.dataUrl) {
-              driveThumbCache[fileId] = res.dataUrl;
-              if (imgEl.isConnected) imgEl.src = res.dataUrl;
+            const imgSrc = res && (res.dataUri || res.dataUrl);
+            if (imgSrc) {
+              driveThumbCache[fileId] = imgSrc;
+              if (imgEl.isConnected) imgEl.src = imgSrc;
             }
           }).catch(() => {}).finally(() => {
             driveThumbInFlight--;
