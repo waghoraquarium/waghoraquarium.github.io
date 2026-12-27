@@ -14122,8 +14122,11 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
       let activeBufferSource = null;
       const bufferCache = new Map();
       let unlocked = false;
+      let ttsPrimed = false;
+      let htmlAudioUnlocked = false;
       let playSeq = 0;
       let currentUtterance = null;
+      const SILENT_WAV_DATA_URI = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
 
       function getAudioCtx() {
         const AC = window.AudioContext || window.webkitAudioContext;
@@ -14193,13 +14196,39 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
             src.start(0);
           }
         } catch (_) {}
-        if (!skipTtsPrime && !unlocked) {
+        // Pre-unlock persistent HTMLAudioElement synchronously inside user gesture so iOS allows async .mp3 playback after mic/fetch
+        if (!htmlAudioUnlocked) {
+          try {
+            if (!sfxAudio) {
+              sfxAudio = new Audio();
+              sfxAudio.preload = "auto";
+              sfxAudio.playsInline = true;
+            }
+            sfxAudio.muted = true;
+            sfxAudio.src = SILENT_WAV_DATA_URI;
+            const p = sfxAudio.play();
+            if (p && typeof p.then === "function") {
+              p.then(() => {
+                try { sfxAudio.pause(); sfxAudio.currentTime = 0; sfxAudio.muted = false; } catch (_) {}
+                htmlAudioUnlocked = true;
+              }).catch(() => {
+                try { sfxAudio.muted = false; } catch (_) {}
+              });
+            } else {
+              sfxAudio.muted = false;
+              htmlAudioUnlocked = true;
+            }
+          } catch (_) {}
+        }
+        // Track ttsPrimed separately from unlocked so tapping Mic first does not permanently skip speechSynthesis priming on iOS
+        if (!skipTtsPrime && !ttsPrimed) {
           try {
             if ("speechSynthesis" in window && !window.speechSynthesis.speaking && !window.speechSynthesis.pending) {
               const prime = new SpeechSynthesisUtterance(" ");
               prime.volume = 0;
               prime.lang = "th-TH";
               window.speechSynthesis.speak(prime);
+              ttsPrimed = true;
             }
           } catch (_) {}
         }
@@ -14261,7 +14290,8 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
         try {
           const prefs = loadPrefs();
           const picked = pickThaiMaleVoice(prefs.voiceURI);
-          if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+          const needCancel = Boolean(window.speechSynthesis.speaking || window.speechSynthesis.pending);
+          if (needCancel) {
             window.speechSynthesis.cancel();
           }
           if (window.speechSynthesis.paused && typeof window.speechSynthesis.resume === "function") {
@@ -14277,7 +14307,13 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
           utter.onend = () => done(false);
           utter.onerror = () => done(true);
           currentUtterance = utter;
-          window.speechSynthesis.speak(utter);
+          const doSpeak = () => {
+            if (finished || mySeq !== playSeq) return;
+            try { window.speechSynthesis.speak(utter); } catch (_) { done(true); }
+          };
+          // iOS Safari drops speak() if called synchronously right after cancel()
+          if (needCancel) setTimeout(doSpeak, 70);
+          else doSpeak();
         } catch (_) {
           done(true);
         }
