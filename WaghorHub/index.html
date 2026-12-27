@@ -989,7 +989,7 @@
       --cat-color: #7C3AED; --cat-fg: #6D28D9; --cat-bg: rgba(124,58,237,.10); --cat-bd: rgba(124,58,237,.24);
     }
     .tag-cat[data-cat="admin"], .cat-admin {
-      --cat-color: #334155; --cat-fg: #1E293B; --cat-bg: rgba(51,65,85,.10); --cat-bd: rgba(51,65,85,.22);
+      --cat-color: #D97706; --cat-fg: #B45309; --cat-bg: rgba(217,119,6,.12); --cat-bd: rgba(217,119,6,.28);
     }
     .app-meta-row {
       display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px;
@@ -1010,44 +1010,30 @@
       scroll-margin-top: 112px;
     }
     .app-card[data-cat="exhibit"] {
-      --cat-glow: rgba(2, 132, 199, 0.28);
-      --cat-glow-hover: rgba(2, 132, 199, 0.42);
-      --cat-ring: rgba(2, 132, 199, 0.28);
-      --cat-tint: rgba(2, 132, 199, 0.08);
+      --c-rgb: 2, 132, 199;
+      --c-rgb2: 56, 189, 248;
     }
     .app-card[data-cat="visitor"] {
-      --cat-glow: rgba(5, 150, 105, 0.26);
-      --cat-glow-hover: rgba(5, 150, 105, 0.40);
-      --cat-ring: rgba(5, 150, 105, 0.28);
-      --cat-tint: rgba(5, 150, 105, 0.08);
+      --c-rgb: 5, 150, 105;
+      --c-rgb2: 52, 211, 153;
     }
     .app-card[data-cat="media"] {
-      --cat-glow: rgba(124, 58, 237, 0.28);
-      --cat-glow-hover: rgba(124, 58, 237, 0.42);
-      --cat-ring: rgba(124, 58, 237, 0.28);
-      --cat-tint: rgba(124, 58, 237, 0.08);
+      --c-rgb: 124, 58, 237;
+      --c-rgb2: 167, 139, 250;
     }
     .app-card[data-cat="admin"] {
-      --cat-glow: rgba(51, 65, 85, 0.26);
-      --cat-glow-hover: rgba(51, 65, 85, 0.40);
-      --cat-ring: rgba(51, 65, 85, 0.28);
-      --cat-tint: rgba(51, 65, 85, 0.08);
+      --c-rgb: 217, 119, 6;
+      --c-rgb2: 251, 191, 36;
     }
     .app-card[data-cat]:not(.is-locked) {
-      background: radial-gradient(120% 90% at 12% 0%, var(--cat-tint) 0%, var(--surface) 64%);
-      border-color: var(--cat-ring);
-      box-shadow:
-        0 10px 26px -6px var(--cat-glow),
-        0 0 18px -4px var(--cat-glow),
-        var(--shadow);
+      border-color: rgba(var(--c-rgb), 0.34);
+      background: linear-gradient(150deg, rgba(var(--c-rgb), 0.15) 0%, rgba(var(--c-rgb2), 0.08) 55%, rgba(255, 255, 255, 0.94) 100%);
+      box-shadow: 0 10px 24px -10px rgba(var(--c-rgb), 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.8);
     }
     @media (hover: hover) {
       .app-card[data-cat]:not(.is-locked):hover {
-        border-color: var(--cat-glow-hover);
-        box-shadow:
-          0 16px 34px -6px var(--cat-glow-hover),
-          0 0 26px -4px var(--cat-glow),
-          var(--shadow-hover);
+        border-color: rgba(var(--c-rgb), 0.58);
+        box-shadow: 0 16px 32px -10px rgba(var(--c-rgb), 0.44), var(--shadow-hover);
       }
     }
     .app-footer-left {
@@ -2216,7 +2202,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       --cat-color: #A78BFA; --cat-fg: #C4B5FD; --cat-bg: rgba(167,139,250,.18); --cat-bd: rgba(167,139,250,.34);
     }
     html[data-theme="dark"] .tag-cat[data-cat="admin"], html[data-theme="dark"] .cat-admin {
-      --cat-color: #94A3B8; --cat-fg: #CBD5E1; --cat-bg: rgba(148,163,184,.16); --cat-bd: rgba(148,163,184,.30);
+      --cat-color: #FBBF24; --cat-fg: #FCD34D; --cat-bg: rgba(251,191,36,.16); --cat-bd: rgba(251,191,36,.34);
     }
     html[data-theme="dark"] .tag-audience--staff {
       color: #CBD5E1; background: rgba(148,163,184,.14); border-color: rgba(148,163,184,.26);
@@ -2224,29 +2210,14 @@ html[data-theme="dark"] .waka-pill-btn:hover,
     html[data-theme="dark"] .tag-audience--visitor {
       color: #5EEAD4; background: rgba(45,212,191,.16); border-color: rgba(45,212,191,.30);
     }
-    html[data-theme="dark"] .app-card[data-cat="exhibit"] {
-      --cat-glow: rgba(56, 189, 248, 0.30);
-      --cat-glow-hover: rgba(56, 189, 248, 0.48);
-      --cat-ring: rgba(56, 189, 248, 0.34);
-      --cat-tint: rgba(56, 189, 248, 0.12);
-    }
-    html[data-theme="dark"] .app-card[data-cat="visitor"] {
-      --cat-glow: rgba(52, 211, 153, 0.28);
-      --cat-glow-hover: rgba(52, 211, 153, 0.45);
-      --cat-ring: rgba(52, 211, 153, 0.32);
-      --cat-tint: rgba(52, 211, 153, 0.12);
-    }
-    html[data-theme="dark"] .app-card[data-cat="media"] {
-      --cat-glow: rgba(167, 139, 250, 0.32);
-      --cat-glow-hover: rgba(167, 139, 250, 0.48);
-      --cat-ring: rgba(167, 139, 250, 0.34);
-      --cat-tint: rgba(167, 139, 250, 0.13);
-    }
-    html[data-theme="dark"] .app-card[data-cat="admin"] {
-      --cat-glow: rgba(148, 163, 184, 0.26);
-      --cat-glow-hover: rgba(148, 163, 184, 0.42);
-      --cat-ring: rgba(148, 163, 184, 0.30);
-      --cat-tint: rgba(148, 163, 184, 0.12);
+    html[data-theme="dark"] .app-card[data-cat="exhibit"] { --c-rgb: 56, 189, 248; --c-rgb2: 56, 189, 248; }
+    html[data-theme="dark"] .app-card[data-cat="visitor"] { --c-rgb: 52, 211, 153; --c-rgb2: 52, 211, 153; }
+    html[data-theme="dark"] .app-card[data-cat="media"]   { --c-rgb: 167, 139, 250; --c-rgb2: 167, 139, 250; }
+    html[data-theme="dark"] .app-card[data-cat="admin"]   { --c-rgb: 251, 191, 36; --c-rgb2: 251, 191, 36; }
+    html[data-theme="dark"] .app-card[data-cat]:not(.is-locked) {
+      border-color: rgba(var(--c-rgb), 0.34);
+      background: linear-gradient(150deg, rgba(var(--c-rgb), 0.22) 0%, rgba(var(--c-rgb), 0.10) 58%, rgba(13, 27, 47, 0.95) 100%);
+      box-shadow: 0 12px 28px -10px rgba(var(--c-rgb), 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
     html[data-theme="dark"] .app-card.is-locked {
       background: rgba(15, 23, 42, 0.55);
@@ -6947,7 +6918,7 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
     { id: "exhibit",  label: "ดูแลสัตว์น้ำและนิทรรศการ",     icon: "i-fish",    match: ["exhibit"],   color: "#0284C7" },
     { id: "visitor",  label: "บริการผู้เข้าชมและการเรียนรู้", icon: "i-users",   match: ["visitor"],   color: "#059669" },
     { id: "media",    label: "สื่อและเครื่องมือออกแบบ",       icon: "i-palette", match: ["media"],     color: "#7C3AED" },
-    { id: "admin",    label: "บริหารงานและรายงาน",            icon: "i-doc",     match: ["admin"],     color: "#334155" }
+    { id: "admin",    label: "บริหารงานและรายงาน",            icon: "i-doc",     match: ["admin"],     color: "#D97706" }
   ];
 
   const CATEGORY_ORDER = new Map(
