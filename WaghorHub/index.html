@@ -13361,8 +13361,12 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
           appendWakaChatBubble("user", "🎙️ " + String(data.heardTranscript));
         }
 
-        if (hasDirectAudio && data && data.ok === false && data.code === "EMPTY_SPEECH") {
-          throw new Error(data.error || "ไม่ได้ยินเสียงพูดชัดเจนครับ ลองพูดใกล้ไมค์อีกครั้งนะครับ");
+        if (hasDirectAudio && (!data || data.ok === false)) {
+          if (data && data.code === "EMPTY_SPEECH") {
+            throw new Error(data.error || "ไม่ได้ยินเสียงพูดชัดเจนครับ ลองพูดใกล้ไมค์อีกครั้งนะครับ");
+          }
+          const detailTag = (data && data.debugDetail) ? (" (" + String(data.debugDetail).slice(0, 90) + ")") : "";
+          throw new Error(((data && data.error) || "ส่งเสียงให้ AI ถอดความไม่สำเร็จ กรุณาลองพูดใหม่หรือพิมพ์ข้อความครับ") + detailTag);
         }
 
         // Automatic fallback to 1-shot parseWorklog if agentChat unavailable or macro requested
