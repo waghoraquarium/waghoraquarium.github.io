@@ -61,9 +61,9 @@
     }
     .brand-group { display: flex; align-items: center; gap: 12px; min-width: 0; }
     .brand-mark {
-      width: 44px; height: 44px;
-      background: transparent;
-      border: none;
+      width: 44px; height: 44px; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
     .brand-title {
@@ -249,6 +249,33 @@
     .empty-state {
       text-align: center; padding: 48px 20px; background: var(--card-bg);
       border: 1px solid var(--border); border-radius: var(--radius); color: var(--muted);
+    }
+
+    /* Archived ("สัตว์น้ำที่เคยมี") Section */
+    .zone-section.archived-section { margin-top: 32px; }
+    .zone-heading.archived-heading {
+      color: #475569;
+      border-bottom-color: #94A3B8;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .archived-block {
+      background: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .tank-header.water-archived {
+      border-inline-start-color: #64748B;
+      background: #F1F5F9;
+    }
+    .tank-header.water-archived .tank-code { background: #475569; }
+    .archived-note {
+      font-size: 13px; color: #64748B; margin: 0 0 8px;
     }
 
     /* Footer */
@@ -945,12 +972,13 @@
     return wrap;
   }
 
-  function buildZoneAndTankControls(tanks) {
+  function buildZoneAndTankControls(tanks, archivedCount) {
     // Zone tabs
     const zones = ['ALL'];
     tanks.forEach((t) => {
       if (t.zone_name && !zones.includes(t.zone_name)) zones.push(t.zone_name);
     });
+    if (archivedCount > 0) zones.push('__ARCHIVED__');
 
     if (els.zoneTabs) {
       els.zoneTabs.textContent = '';
@@ -958,7 +986,7 @@
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'zone-pill' + (state.zoneFilter === z ? ' active' : '');
-        btn.textContent = z === 'ALL' ? 'ทุกโซน' : z;
+        btn.textContent = z === 'ALL' ? 'ทุกโซน' : (z === '__ARCHIVED__' ? `สัตว์น้ำที่เคยมี (${archivedCount})` : z);
         btn.setAttribute('aria-pressed', state.zoneFilter === z ? 'true' : 'false');
         btn.addEventListener('click', () => {
           state.zoneFilter = z;
@@ -1142,7 +1170,8 @@
   function renderAll() {
     if (!state.data) return;
     const tanks = Array.isArray(state.data.tanks) ? state.data.tanks : [];
-    buildZoneAndTankControls(tanks);
+    const archivedAll = Array.isArray(state.data.archived_species) ? state.data.archived_species : [];
+    buildZoneAndTankControls(tanks, archivedAll.length);
 
     // Update top KPIs
     const stats = state.data.stats || {};
@@ -1155,30 +1184,44 @@
     let visibleTanks = 0;
     let visibleSpecies = 0;
 
-    tanks.forEach((tank) => {
-      if (state.zoneFilter !== 'ALL' && tank.zone_name !== state.zoneFilter) return;
-      if (state.tankFilter !== 'ALL' && tank.tank_id !== state.tankFilter) return;
+    if (state.zoneFilter !== '__ARCHIVED__') {
+      tanks.forEach((tank) => {
+        if (state.zoneFilter !== 'ALL' && tank.zone_name !== state.zoneFilter) return;
+        if (state.tankFilter !== 'ALL' && tank.tank_id !== state.tankFilter) return;
 
-      const filteredSpecies = (tank.species || []).filter((sp) => {
-        if (state.onlyMissing && sp.has_knowledge) return false;
-        if (!q) return true;
-        const hay = [
-          tank.tank_id, tank.tank_name, sp.species_id,
-          sp.thai_name, sp.eng_name, sp.sci_name, sp.description, sp.habitat
-        ].join(' ').toLowerCase();
-        return hay.includes(q);
+        const filteredSpecies = (tank.species || []).filter((sp) => {
+          if (state.onlyMissing && sp.has_knowledge) return false;
+          if (!q) return true;
+          const hay = [
+            tank.tank_id, tank.tank_name, sp.species_id,
+            sp.thai_name, sp.eng_name, sp.sci_name, sp.description, sp.habitat
+          ].join(' ').toLowerCase();
+          return hay.includes(q);
+        });
+
+        if (filteredSpecies.length === 0) return;
+        visibleTanks += 1;
+        visibleSpecies += filteredSpecies.length;
+
+        if (!groupedByZone.has(tank.zone_name)) groupedByZone.set(tank.zone_name, []);
+        groupedByZone.get(tank.zone_name).push({ tank, species: filteredSpecies });
       });
+    }
 
-      if (filteredSpecies.length === 0) return;
-      visibleTanks += 1;
-      visibleSpecies += filteredSpecies.length;
-
-      if (!groupedByZone.has(tank.zone_name)) groupedByZone.set(tank.zone_name, []);
-      groupedByZone.get(tank.zone_name).push({ tank, species: filteredSpecies });
-    });
+    const showArchived = state.tankFilter === 'ALL' && (state.zoneFilter === 'ALL' || state.zoneFilter === '__ARCHIVED__');
+    const filteredArchived = showArchived ? archivedAll.filter((sp) => {
+      if (state.onlyMissing && sp.has_knowledge) return false;
+      if (!q) return true;
+      const hay = [
+        'สัตว์น้ำที่เคยมี', sp.species_id,
+        sp.thai_name, sp.eng_name, sp.sci_name, sp.description, sp.habitat
+      ].join(' ').toLowerCase();
+      return hay.includes(q);
+    }) : [];
 
     if (els.filterResultCount) {
-      els.filterResultCount.textContent = `แสดง ${visibleTanks} ตู้ • ${visibleSpecies} รายการสัตว์น้ำ`;
+      const archText = filteredArchived.length > 0 ? ` • สัตว์น้ำที่เคยมี ${filteredArchived.length} ชนิด` : '';
+      els.filterResultCount.textContent = `แสดง ${visibleTanks} ตู้ • ${visibleSpecies} รายการสัตว์น้ำ${archText}`;
     }
 
     // Populate print cover metadata
@@ -1202,7 +1245,7 @@
 
     if (els.codexContent) {
       els.codexContent.textContent = '';
-      if (groupedByZone.size === 0) {
+      if (groupedByZone.size === 0 && filteredArchived.length === 0) {
         if (els.emptyState) els.emptyState.hidden = false;
         return;
       }
@@ -1260,6 +1303,54 @@
 
         els.codexContent.appendChild(zoneSec);
       });
+
+      if (filteredArchived.length > 0) {
+        const archSec = document.createElement('section');
+        archSec.className = 'zone-section archived-section';
+
+        const h2 = document.createElement('h2');
+        h2.className = 'zone-heading archived-heading';
+        h2.textContent = 'สัตว์น้ำที่เคยมี';
+        archSec.appendChild(h2);
+
+        const archBlock = document.createElement('div');
+        archBlock.className = 'archived-block';
+
+        const header = document.createElement('div');
+        header.className = 'tank-header water-archived';
+
+        const codeBadge = document.createElement('span');
+        codeBadge.className = 'tank-code';
+        codeBadge.textContent = 'คลังประวัติ';
+
+        const h3 = document.createElement('h3');
+        h3.className = 'tank-title';
+        h3.textContent = 'สัตว์น้ำที่เคยจัดแสดงในพิพิธภัณฑ์';
+
+        const countBadge = document.createElement('span');
+        countBadge.className = 'tank-count';
+        countBadge.textContent = `${filteredArchived.length} ชนิด`;
+
+        header.appendChild(codeBadge);
+        header.appendChild(h3);
+        header.appendChild(countBadge);
+        archBlock.appendChild(header);
+
+        const note = document.createElement('p');
+        note.className = 'archived-note';
+        note.textContent = 'รายการนี้เก็บไว้เป็นฐานข้อมูลถาวร ไม่มีการลบข้อมูล หากนำสัตว์น้ำชนิดใดกลับมาจัดแสดงในอนาคต ระบบจะย้ายกลับขึ้นไปอยู่ในตู้นั้นโดยอัตโนมัติ';
+        archBlock.appendChild(note);
+
+        const listDiv = document.createElement('div');
+        listDiv.className = 'species-list';
+        filteredArchived.forEach((sp, idx) => {
+          listDiv.appendChild(buildSpeciesCard(sp, idx, 'ARCHIVE'));
+        });
+
+        archBlock.appendChild(listDiv);
+        archSec.appendChild(archBlock);
+        els.codexContent.appendChild(archSec);
+      }
     }
   }
 
@@ -1270,7 +1361,8 @@
   function openEditModal(sp, tankId) {
     if (!state.isAdmin) return;
     state.editingSpecies = sp;
-    els.editModalTitle.textContent = `แก้ไขข้อมูลวิชาการ: ${sp.thai_name} (${sp.species_id} • ตู้ ${tankId})`;
+    const ctxLabel = tankId === 'ARCHIVE' ? 'สัตว์น้ำที่เคยมี' : `ตู้ ${tankId}`;
+    els.editModalTitle.textContent = `แก้ไขข้อมูลวิชาการ: ${sp.thai_name} (${sp.species_id} • ${ctxLabel})`;
     els.edSpeciesId.value = sp.species_id || '';
     els.edThaiName.value = sp.thai_name || '';
     els.edEngName.value = sp.eng_name || '';
