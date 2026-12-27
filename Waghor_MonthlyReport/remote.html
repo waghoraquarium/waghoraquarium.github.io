@@ -5,8 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="theme-color" content="#0B1F3A" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com https://0.peerjs.com wss://0.peerjs.com https://*.peerjs.com wss://*.peerjs.com; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src https://waghor-api-gateway.waghoraquarium.workers.dev 'self' https://fonts.googleapis.com https://fonts.gstatic.com https://0.peerjs.com wss://0.peerjs.com https://*.peerjs.com wss://*.peerjs.com; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <title>AquaReport Remote — รีโมทคุมสไลด์ประชุมหว้ากอ</title>
+  <link rel="icon" type="image/png" href="../WaghorHub/icons/app-monthly-report.png?v=3" />
+  <link rel="apple-touch-icon" href="../WaghorHub/icons/app-monthly-report.png?v=3" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
@@ -645,9 +647,14 @@
 
     <!-- PAIRING VIEW -->
     <section id="pair-view" class="card pair-card">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <img src="../WaghorHub/icons/app-monthly-report.png?v=3" alt="AquaReport" width="48" height="48" style="width:48px;height:48px;object-fit:contain;flex-shrink:0;display:block;" />
+        <div style="min-width:0;">
+          <p class="pair-kicker">Stage Remote</p>
+          <h1 class="pair-title">รีโมท AquaReport</h1>
+        </div>
+      </div>
       <div>
-        <p class="pair-kicker">Stage Remote</p>
-        <h1 class="pair-title">รีโมท AquaReport</h1>
         <p class="pair-sub">กรอกรหัสห้อง 4 หลักที่แสดงบนหน้าจอคอมห้องประชุม หรือสแกน QR Code เพื่อเชื่อมต่ออัตโนมัติ</p>
       </div>
       <input id="room-code-input" class="room-input" type="text" inputmode="numeric" maxlength="6" placeholder="0000" autocomplete="off" aria-label="รหัสห้อง 4 หลัก" />

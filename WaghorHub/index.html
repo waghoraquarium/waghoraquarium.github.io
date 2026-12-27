@@ -1010,20 +1010,45 @@
       scroll-margin-top: 112px;
     }
     .app-card[data-cat="exhibit"] {
-      background: linear-gradient(155deg, rgba(2,132,199,.075) 0%, rgba(255,255,255,.97) 62%);
-      border-color: rgba(2,132,199,.22);
+      --cat-glow: rgba(2, 132, 199, 0.28);
+      --cat-glow-hover: rgba(2, 132, 199, 0.42);
+      --cat-ring: rgba(2, 132, 199, 0.28);
+      --cat-tint: rgba(2, 132, 199, 0.08);
     }
     .app-card[data-cat="visitor"] {
-      background: linear-gradient(155deg, rgba(5,150,105,.075) 0%, rgba(255,255,255,.97) 62%);
-      border-color: rgba(5,150,105,.22);
+      --cat-glow: rgba(5, 150, 105, 0.26);
+      --cat-glow-hover: rgba(5, 150, 105, 0.40);
+      --cat-ring: rgba(5, 150, 105, 0.28);
+      --cat-tint: rgba(5, 150, 105, 0.08);
     }
     .app-card[data-cat="media"] {
-      background: linear-gradient(155deg, rgba(124,58,237,.075) 0%, rgba(255,255,255,.97) 62%);
-      border-color: rgba(124,58,237,.22);
+      --cat-glow: rgba(124, 58, 237, 0.28);
+      --cat-glow-hover: rgba(124, 58, 237, 0.42);
+      --cat-ring: rgba(124, 58, 237, 0.28);
+      --cat-tint: rgba(124, 58, 237, 0.08);
     }
     .app-card[data-cat="admin"] {
-      background: linear-gradient(155deg, rgba(51,65,85,.08) 0%, rgba(255,255,255,.97) 62%);
-      border-color: rgba(51,65,85,.22);
+      --cat-glow: rgba(51, 65, 85, 0.26);
+      --cat-glow-hover: rgba(51, 65, 85, 0.40);
+      --cat-ring: rgba(51, 65, 85, 0.28);
+      --cat-tint: rgba(51, 65, 85, 0.08);
+    }
+    .app-card[data-cat]:not(.is-locked) {
+      background: radial-gradient(120% 90% at 12% 0%, var(--cat-tint) 0%, var(--surface) 64%);
+      border-color: var(--cat-ring);
+      box-shadow:
+        0 10px 26px -6px var(--cat-glow),
+        0 0 18px -4px var(--cat-glow),
+        var(--shadow);
+    }
+    @media (hover: hover) {
+      .app-card[data-cat]:not(.is-locked):hover {
+        border-color: var(--cat-glow-hover);
+        box-shadow:
+          0 16px 34px -6px var(--cat-glow-hover),
+          0 0 26px -4px var(--cat-glow),
+          var(--shadow-hover);
+      }
     }
     .app-footer-left {
       display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0;
@@ -2200,24 +2225,33 @@ html[data-theme="dark"] .waka-pill-btn:hover,
       color: #5EEAD4; background: rgba(45,212,191,.16); border-color: rgba(45,212,191,.30);
     }
     html[data-theme="dark"] .app-card[data-cat="exhibit"] {
-      background: linear-gradient(155deg, rgba(56,189,248,.11) 0%, var(--surface) 64%);
-      border-color: rgba(56,189,248,.26);
+      --cat-glow: rgba(56, 189, 248, 0.30);
+      --cat-glow-hover: rgba(56, 189, 248, 0.48);
+      --cat-ring: rgba(56, 189, 248, 0.34);
+      --cat-tint: rgba(56, 189, 248, 0.12);
     }
     html[data-theme="dark"] .app-card[data-cat="visitor"] {
-      background: linear-gradient(155deg, rgba(52,211,153,.11) 0%, var(--surface) 64%);
-      border-color: rgba(52,211,153,.26);
+      --cat-glow: rgba(52, 211, 153, 0.28);
+      --cat-glow-hover: rgba(52, 211, 153, 0.45);
+      --cat-ring: rgba(52, 211, 153, 0.32);
+      --cat-tint: rgba(52, 211, 153, 0.12);
     }
     html[data-theme="dark"] .app-card[data-cat="media"] {
-      background: linear-gradient(155deg, rgba(167,139,250,.12) 0%, var(--surface) 64%);
-      border-color: rgba(167,139,250,.28);
+      --cat-glow: rgba(167, 139, 250, 0.32);
+      --cat-glow-hover: rgba(167, 139, 250, 0.48);
+      --cat-ring: rgba(167, 139, 250, 0.34);
+      --cat-tint: rgba(167, 139, 250, 0.13);
     }
     html[data-theme="dark"] .app-card[data-cat="admin"] {
-      background: linear-gradient(155deg, rgba(148,163,184,.12) 0%, var(--surface) 64%);
-      border-color: rgba(148,163,184,.26);
+      --cat-glow: rgba(148, 163, 184, 0.26);
+      --cat-glow-hover: rgba(148, 163, 184, 0.42);
+      --cat-ring: rgba(148, 163, 184, 0.30);
+      --cat-tint: rgba(148, 163, 184, 0.12);
     }
     html[data-theme="dark"] .app-card.is-locked {
       background: rgba(15, 23, 42, 0.55);
       border-color: var(--border);
+      box-shadow: var(--shadow);
       opacity: 0.62;
     }
     html[data-theme="dark"] .app-lock-badge {
@@ -6951,7 +6985,7 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
       id: "aqua-care",
       title: "AquaCare",
       desc: "ระบบบันทึกการดูแลตู้จัดแสดงและให้อาหารสัตว์น้ำประจำวัน",
-      icon: "icons/app-aqua-care.png?v=1",
+      icon: "icons/app-aqua-care.png?v=2",
       fallbackIcon: "i-droplet",
       category: "exhibit",
       audience: "เฉพาะเจ้าหน้าที่",
@@ -7075,7 +7109,7 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
       id: "aqua-voice",
       title: "AquaVoice",
       desc: "สรุปผลความพึงพอใจ",
-      icon: "icons/app-aqua-voice.png?v=1",
+      icon: "icons/app-aqua-voice.png?v=2",
       fallbackIcon: "i-heart",
       category: "visitor",
       audience: "เฉพาะเจ้าหน้าที่",
@@ -7134,7 +7168,7 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
       id: "monthly-report",
       title: "AquaReport",
       desc: "สไลด์นำเสนอผลการปฏิบัติงานประจำเดือน 5 กลุ่มงาน (16:9 Scroll Parallax สำหรับนำเสนอ ผอ.)",
-      icon: "icons/app-monthly-report.png?v=2",
+      icon: "icons/app-monthly-report.png?v=3",
       fallbackIcon: "i-bar-chart-3",
       category: "admin",
       audience: "เฉพาะเจ้าหน้าที่",
@@ -7146,9 +7180,9 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
     },
     {
       id: "aqua-edia",
-      title: "AquaEdia",
+      title: "AquaEduLog",
       desc: "ระบบบันทึกผลการปฏิบัติงาน งานส่งเสริมวิชาการและพัฒนาสื่อ ดึงข้อมูลอัตโนมัติและส่งออกรายงาน Word (.docx)",
-      icon: "icons/app-aquaedia.png?v=1",
+      icon: "icons/app-aquaedia.png?v=2",
       fallbackIcon: "i-book-open",
       category: "admin",
       audience: "เฉพาะเจ้าหน้าที่",
@@ -7156,7 +7190,7 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
       badge: "New",
       permKey: "Perm_AquaEdia",
       color: "#0369A1",
-      keywords: ["aquaedia", "edia", "ส่งเสริมวิชาการ", "พัฒนาสื่อ", "บันทึกผลการปฏิบัติงาน", "รายงานประจำเดือน", "docx", "word", "นำชม", "วิทยากร"]
+      keywords: ["aquaedulog", "edulog", "aquaedia", "edia", "ส่งเสริมวิชาการ", "พัฒนาสื่อ", "บันทึกผลการปฏิบัติงาน", "รายงานประจำเดือน", "docx", "word", "นำชม", "วิทยากร"]
     },
     {
       id: "wg-smart-saraban",

@@ -11,8 +11,8 @@
   <link rel="stylesheet" href="../shared/auth/waghor_auth.css?v=20261219" />
   <script src="../shared/auth/waghor_auth.js?v=20261219"></script>
   <title>พิพิธภัณฑ์สัตว์น้ำหว้ากอ : สไลด์รายงานผลการปฏิบัติงานประจำเดือน (16:9 Scroll-Snap Deck)</title>
-  <link rel="icon" type="image/png" href="../WaghorHub/icons/app-monthly-report.png?v=2" />
-  <link rel="apple-touch-icon" href="../WaghorHub/icons/app-monthly-report.png?v=2" />
+  <link rel="icon" type="image/png" href="../WaghorHub/icons/app-monthly-report.png?v=3" />
+  <link rel="apple-touch-icon" href="../WaghorHub/icons/app-monthly-report.png?v=3" />
   
   <style id="waghor-tailwind-static">
     /* Static Zero-CDN Utility Layer (Waghor Production Guardrail) */
@@ -1254,7 +1254,7 @@
         <button id="wordmark-top-btn" type="button"
                 class="flex items-center gap-2 px-3.5 py-1.5 rounded-full border backdrop-blur-md text-xs font-display font-bold shadow-sm"
                 style="background: rgba(250, 252, 255, 0.92); border-color: var(--slate-line); color: var(--ink);">
-          <img src="../WaghorHub/icons/app-monthly-report.png?v=2" alt="AquaReport" width="22" height="22" style="width:22px;height:22px;object-fit:contain;flex-shrink:0;display:block;" />
+          <img src="../WaghorHub/icons/app-monthly-report.png?v=3" alt="AquaReport" width="26" height="26" style="width:26px;height:26px;object-fit:contain;flex-shrink:0;display:block;" />
           <span>WAGHOR AQUARIUM</span>
         </button>
         <span id="top-slide-title" class="px-3.5 py-1.5 rounded-full border text-xs font-display font-medium backdrop-blur-md"
@@ -1696,7 +1696,7 @@
                 <div class="flex items-start justify-between">
                   <div>
                     <div class="font-display font-bold text-sm" style="color: #0D9488;">ความพึงพอใจนักท่องเที่ยว</div>
-                    <div class="text-[11px]" style="color: var(--ink-muted);">อ้างอิงจากรายงานประจำเดือน (AquaEdia)</div>
+                    <div class="text-[11px]" style="color: var(--ink-muted);">อ้างอิงจากรายงานประจำเดือน (AquaEduLog)</div>
                   </div>
                   <span id="s4-sat-level" class="status-chip progress">มากที่สุด</span>
                 </div>
@@ -1748,7 +1748,7 @@
                 <p class="font-mono-sci text-xs uppercase tracking-widest" style="color: #EA580C;">06 · UNIT 03 (2/2) · ADMIN, MEDIA &amp; DEVELOPMENT</p>
                 <h2 class="font-display font-bold text-2xl mt-0.5">3. งานส่งเสริมฯ — งานธุรการ ยอด Facebook และการพัฒนางาน</h2>
               </div>
-              <span id="s5-source-pill" class="px-3 py-1 rounded-full text-xs font-mono-sci border" style="background: #FFEDD5; border-color: #FED7AA; color: #9A3412;">เชื่อมโยงข้อมูลจาก AquaEdia</span>
+              <span id="s5-source-pill" class="px-3 py-1 rounded-full text-xs font-mono-sci border" style="background: #FFEDD5; border-color: #FED7AA; color: #9A3412;">เชื่อมโยงข้อมูลจาก AquaEduLog</span>
             </div>
 
             <div class="grid grid-cols-12 gap-4 flex-1 min-h-0">
@@ -2650,7 +2650,7 @@
       document.getElementById('hub-edu-val').textContent = satObj.mean > 0 ? `${Number(satObj.mean).toFixed(2)} / 5.00` : 'รอบันทึกข้อมูล';
       document.getElementById('hub-edu-sub').textContent = satObj.mean > 0
         ? `ความพึงพอใจระดับ${satObj.level || 'มากที่สุด'} · ผู้ประเมิน ${fmtNum(satObj.respondents)} คน`
-        : 'อ้างอิงจากรายงานประจำเดือน (AquaEdia)';
+        : 'อ้างอิงจากรายงานประจำเดือน (AquaEduLog)';
 
       document.getElementById('hub-water-val').textContent = `ตรวจวัด ${fmtNum(d.water.totalRounds)} รอบ`;
       document.getElementById('hub-water-sub').textContent = computeWaterAvgSummary(d.water.points);
@@ -3765,7 +3765,7 @@
           ['นักเรียน/ครู นอกระบบ (คน)', ed.nonFormal || 0, 'ร้อยละ', ed.nonFormalPct || 0],
           ['ประชาชน / บุคคลทั่วไป (คน)', ed.general || 0, 'ร้อยละ', ed.generalPct || 0],
           [],
-          ['ความพึงพอใจนักท่องเที่ยว (จากรายงานประจำเดือน AquaEdia)'],
+          ['ความพึงพอใจนักท่องเที่ยว (จากรายงานประจำเดือน AquaEduLog)'],
           ['คะแนนเฉลี่ย', sat.mean || 0, 'ระดับ', sat.level || '-', 'ผู้ประเมิน (คน)', sat.respondents || 0],
           ['ข้อเสนอแนะจากนักท่องเที่ยว']
         ];
@@ -3955,7 +3955,7 @@
   <p><b>สรุปภาพรวม:</b> คงเหลือรวม ${escHtml(br.headline)} · แพลงก์ตอนพืช ${fmtNum(pk.phytoTotalLiters)} ลิตร (Lab ${fmtNum(pk.phytoLabLiters)} / ภาคสนาม ${fmtNum(pk.phytoFieldLiters)}) · โรติเฟอร์ ${fmtNum(pk.zooRotiferLiters)} ลิตร · อาร์ทีเมีย ${fmtNum(pk.artemiaGrams)} กรัม</p>
   ${breedTable}
 
-  <h2>3. งานส่งเสริมการเรียนรู้และพัฒนา (AquaSchedule / AquaEdia / AquaQuest)</h2>
+  <h2>3. งานส่งเสริมการเรียนรู้และพัฒนา (AquaSchedule / AquaEduLog / AquaQuest)</h2>
   <ul>
     <li><b>ผู้เข้าชมที่ขอวิทยากร:</b> ${fmtNum(ed.visitors)} คน (${fmtNum(ed.groups)} คณะ) — ในระบบ ${fmtNum(ed.formal)} คน, นอกระบบ ${fmtNum(ed.nonFormal)} คน, ประชาชนทั่วไป ${fmtNum(ed.general)} คน</li>
     <li><b>ความพึงพอใจนักท่องเที่ยว (จากรายงานประจำเดือน):</b> ${escHtml(ed.satScoreText)} ระดับ ${escHtml(sat.level || '-')} (ผู้ประเมิน ${fmtNum(sat.respondents)} คน)</li>

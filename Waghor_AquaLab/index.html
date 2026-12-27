@@ -2429,7 +2429,7 @@ function renderDashboard() {
       const salGaugeHtml = buildGaugeHtml(salVal, pt.salinity_min, pt.salinity_max, 20, 40, salOk);
 
       return `
-        <div class="surface-card p-4 sm:p-5 flex flex-col justify-between gap-4">
+        <div class="surface-card p-4 sm:p-5 flex flex-col justify-between gap-4 overflow-hidden">
           <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
             <div class="flex items-center gap-2 min-w-0">
               <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${escapeHtml(pt.color)}"></span>
@@ -2446,20 +2446,20 @@ function renderDashboard() {
               <div>
                 <div class="text-sm text-slate-600">ค่า pH</div>
                 <div class="text-2xl font-bold mt-0.5 ${phOk ? 'text-slate-900' : 'text-rose-700'}">${phVal.toFixed(2)}</div>
-                <div class="mt-1 flex items-center justify-between gap-1 min-h-[24px]">
+                <div class="mt-1 flex flex-wrap items-center justify-between gap-1 min-h-[24px]">
                   <span class="text-xs font-semibold whitespace-nowrap ${phOk ? 'text-emerald-700' : 'al-badge-warn-ph'}">${escapeHtml(latest.ph_status)}</span>
-                  ${phTrend ? `<span class="al-delta-pill">${escapeHtml(phTrend)}</span>` : ''}
+                  ${phTrend ? `<span class="al-delta-pill shrink-0">${escapeHtml(phTrend)}</span>` : ''}
                 </div>
               </div>
               ${phGaugeHtml}
             </div>
-            <div class="pl-3.5 flex flex-col justify-between min-w-0">
+            <div class="pl-3 flex flex-col justify-between min-w-0">
               <div>
                 <div class="text-sm text-slate-600">ความเค็ม</div>
                 <div class="text-2xl font-bold mt-0.5 ${salOk ? 'text-slate-900' : 'text-amber-800'}">${escapeHtml(latest.salinity_ppt)}<span class="text-sm font-normal text-slate-600 ml-1">ppt</span></div>
-                <div class="mt-1 flex items-center justify-between gap-1 min-h-[24px]">
+                <div class="mt-1 flex flex-wrap items-center justify-between gap-1 min-h-[24px]">
                   <span class="text-xs font-semibold whitespace-nowrap ${salOk ? 'text-emerald-700' : 'al-badge-warn-sal'}">${escapeHtml(latest.salinity_status)}</span>
-                  ${salTrend ? `<span class="al-delta-pill">${escapeHtml(salTrend)}</span>` : ''}
+                  ${salTrend ? `<span class="al-delta-pill shrink-0">${escapeHtml(salTrend)}</span>` : ''}
                 </div>
               </div>
               ${salGaugeHtml}
