@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#0B1F3A">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://waghor-api-gateway.waghoraquarium.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self'">
   <script>(function(){try{var t=localStorage.getItem('aquavoice_dash_theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#121212':'#0B1F3A');}}catch (err) { console.warn('[AquaVoice] Theme boot read failed:', err); }})();</script>
   <meta name="description" content="แดชบอร์ดสรุปผลความพึงพอใจผู้รับบริการแบบเรียลไทม์ พิพิธภัณฑ์สัตว์น้ำหว้ากอ (เฉพาะผู้ดูแลระบบ)">
   <title>AquaVoice — สรุปผลความพึงพอใจผู้รับบริการ | พิพิธภัณฑ์สัตว์น้ำหว้ากอ</title>
@@ -1421,8 +1421,8 @@
 
       // Set this to your deployed Code.gs Web App URL ('https://script.google.com/macros/s/.../exec')
       // Leave empty ('') to inspect interactive Preview Mode with sample 16-column data.
-      const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbySbQ6bVgtBW7Dx5VkrngIG3iBRpYNrrFwCjpT6fNLXSmpKoYzf6_RLSFyFLSiA2xtb/exec';
-      const CENTRAL_AUTH_URL = 'https://script.google.com/macros/s/AKfycbwd1QzNACiolz6p1VJc_4_TYtrsXojE5TjwmqTf5ju6eKAUrJ-LBO4uaYgx81K9Ow/exec';
+      const APPS_SCRIPT_URL = 'https://waghor-api-gateway.waghoraquarium.workers.dev/api/voice';
+      const CENTRAL_AUTH_URL = 'https://waghor-api-gateway.waghoraquarium.workers.dev/api/sso';
       const HUB_URL = '../WaghorHub/';
 
       const THAI_MONTHS = [

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://script.google.com https://script.googleusercontent.com https://fonts.googleapis.com https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; font-src 'self' https://fonts.gstatic.com data:;" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://script.google.com https://script.googleusercontent.com https://fonts.googleapis.com https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://waghor-api-gateway.waghoraquarium.workers.dev; font-src 'self' https://fonts.gstatic.com data:;" />
   <meta name="description" content="ระบบบันทึกผลการปฏิบัติงาน งานส่งเสริมวิชาการและพัฒนาสื่อ พร้อมดึงข้อมูลอัตโนมัติและส่งออกรายงาน Word (.docx) กลุ่มพิพิธภัณฑ์สัตว์น้ำหว้ากอ" />
   <title>AquaEdia : บันทึกผลการปฏิบัติงาน งานส่งเสริมวิชาการและพัฒนาสื่อ</title>
   <meta name="theme-color" content="#0B2545" />
@@ -1433,7 +1433,7 @@
     /* =========================================================================
      * CONSTANTS & EMBEDDED ASSETS
      * ======================================================================= */
-    const DEFAULT_API_URL = 'https://script.google.com/macros/s/AKfycbxiK2m6ggtvEoDrCzJWaZgL-eM-MtGz4X9wHf9gr8I0r1qBHBy6lvLAmdpY0uynPk1b/exec'; // ใส่ Web App URL หลัง Deploy Code.gs ที่นี่
+    const DEFAULT_API_URL = 'https://waghor-api-gateway.waghoraquarium.workers.dev/api/aquaedia'; // ใส่ Web App URL หลัง Deploy Code.gs ที่นี่
     const STORAGE_API_KEY = 'waghor_aquaedia_api_url_v1';
     const STORAGE_DATA_PREFIX = 'waghor_aquaedia_report_v1_';
     const STORAGE_STAFF_KEY = 'waghor_aquaedia_staff_v1';
@@ -1774,7 +1774,7 @@
       }
       if (id === 'apiUrlInput') {
         if (!v) return setFieldError(id, '');
-        const ok = /^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec(?:\?.*)?$/.test(v);
+        const ok = /^(?:https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec(?:\?.*)?|https:\/\/waghor-api-gateway\.waghoraquarium\.workers\.dev\/api\/[a-z0-9-]+(?:\?.*)?)$/i.test(v);
         return setFieldError(id, ok ? '' : 'URL ควรขึ้นต้นด้วย https://script.google.com/macros/s/.../exec');
       }
       return true;

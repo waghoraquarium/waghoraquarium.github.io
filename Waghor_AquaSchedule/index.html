@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0B1F3A" />
   <meta name="description" content="ระบบจัดการตารางนำชมและนัดหมายคณะเข้าชม พิพิธภัณฑ์สัตว์น้ำหว้ากอ" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://waghor-api-gateway.waghoraquarium.workers.dev; object-src 'none'; base-uri 'self';" />
   <title>ระบบจัดการตารางนำชม | พิพิธภัณฑ์สัตว์น้ำหว้ากอ</title>
   <link rel="icon" type="image/webp" href="./assets/logo.webp" />
   <link rel="apple-touch-icon" href="./assets/logo.webp" />
@@ -5461,7 +5461,7 @@ function sendWaghorPush(payload) {
           state.staffUsage = {};
         }
 
-        const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbz0Ed6qrZsusRUkj-386FgUwfbb0Ayy_AIo7Fww4m3cNVELV5D_MndkcQbnLJrl95Ebjg/exec';
+        const DEFAULT_GAS_URL = 'https://waghor-api-gateway.waghoraquarium.workers.dev/api/schedule';
         state.gasUrl = safeGetStorage(GAS_URL_KEY) || DEFAULT_GAS_URL;
         const lastSheet = safeGetStorage(LAST_SHEET_KEY);
         if (lastSheet && SHEET_TABS.includes(lastSheet)) {
@@ -5514,7 +5514,7 @@ function sendWaghorPush(payload) {
       }
 
       function isValidGasUrl(url) {
-        return /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(url.trim());
+        return /^(?:https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec|https:\/\/waghor-api-gateway\.waghoraquarium\.workers\.dev\/api\/[a-z0-9-]+)$/i.test(url.trim());
       }
 
       function sanitizePdfUrl(url) {
@@ -6612,11 +6612,11 @@ function sendWaghorPush(payload) {
         return '';
       }
 
-      const DEFAULT_SSO_AUTH_URL = 'https://script.google.com/macros/s/AKfycbwd1QzNACiolz6p1VJc_4_TYtrsXojE5TjwmqTf5ju6eKAUrJ-LBO4uaYgx81K9Ow/exec';
+      const DEFAULT_SSO_AUTH_URL = 'https://waghor-api-gateway.waghoraquarium.workers.dev/api/sso';
       function getValidatedSsoAuthUrl() {
         try {
           const override = String(localStorage.getItem('waghor_sso_auth_url') || '').trim();
-          if (/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/i.test(override)) {
+          if (/^(?:https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec|https:\/\/waghor-api-gateway\.waghoraquarium\.workers\.dev\/api\/[a-z0-9-]+)$/i.test(override)) {
             return override;
           }
         } catch (_) {}
