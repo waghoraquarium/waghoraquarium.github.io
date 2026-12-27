@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'waghor-aquaseeker-';
-const CACHE_NAME = 'waghor-aquaseeker-v1.5.6-gh1-d06a8bd9';
+const CACHE_NAME = 'waghor-aquaseeker-v1.5.7-gh1-bfc69b6b';
 
 const ASSETS_TO_CACHE = [
   './manifest.json',
@@ -21,6 +21,7 @@ const ASSETS_TO_CACHE = [
   './model/model.json',
   './model/metadata.json',
   './model/weights.bin',
+  'https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.20.0/dist/tf.min.js',
   'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap'
 ];
 

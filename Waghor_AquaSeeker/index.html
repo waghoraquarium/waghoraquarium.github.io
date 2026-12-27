@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#050b0b">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://script.google.com https://script.googleusercontent.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' blob: mediastream: data: https:; connect-src 'self' https://cdn.jsdelivr.net https://unpkg.com https://script.google.com https://script.googleusercontent.com https://teachablemachine.withgoogle.com https://storage.googleapis.com blob: data:; worker-src 'self' blob:;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://script.google.com https://script.googleusercontent.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' blob: mediastream: data: https:; connect-src 'self' https://cdn.jsdelivr.net https://unpkg.com https://script.google.com https://script.googleusercontent.com https://waghor-api-gateway.waghoraquarium.workers.dev https://teachablemachine.withgoogle.com https://storage.googleapis.com blob: data:; worker-src 'self' blob:;">
   <title>Waghor AquaSeeker | ปฏิบัติการนักค้นหาสัตว์น้ำปริศนา</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2805,7 +2805,7 @@ button {
         error: (...args) => { if (DEBUG_MODE) console.error(...args); }
       };
 
-      const DEFAULT_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbykqhv5Ctc3nDTYchBfSSCC_OdZKHE2P2E3R3BJwqP7eV7_K3x8yt_me8_9gxfuNn8jaw/exec';
+      const DEFAULT_APPS_SCRIPT_URL = 'https://waghor-api-gateway.waghoraquarium.workers.dev/api/aquaseeker';
       const DEFAULT_TM_MODEL_URL = './model/';
       const DEFAULT_CERT_TEMPLATE_SRC = './assets/cert-template-default.jpg?v=1';
 
@@ -4677,9 +4677,61 @@ button {
         return task;
       }
 
+      const LOG_QUEUE_KEY = 'waghor_aquaseeker_log_queue_v1';
+
+      function readLogQueue() {
+        try {
+          const arr = JSON.parse(localStorage.getItem(LOG_QUEUE_KEY) || '[]');
+          return Array.isArray(arr) ? arr : [];
+        } catch (_) { return []; }
+      }
+
+      function writeLogQueue(arr) {
+        try {
+          if (arr && arr.length) localStorage.setItem(LOG_QUEUE_KEY, JSON.stringify(arr.slice(-30)));
+          else localStorage.removeItem(LOG_QUEUE_KEY);
+        } catch (_) {}
+      }
+
+      async function flushLogQueue() {
+        if (!isValidHttpsUrl(state.appsScriptUrl) || navigator.onLine === false) return;
+        const q = readLogQueue();
+        if (!q.length) return;
+        const remaining = [];
+        for (const item of q) {
+          try {
+            const controller = new AbortController();
+            const timeout = setTimeout(() => controller.abort(), 10000);
+            const res = await fetch(state.appsScriptUrl, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              signal: controller.signal,
+              body: JSON.stringify(item)
+            });
+            clearTimeout(timeout);
+            if (!res.ok) remaining.push(item);
+          } catch (_) {
+            remaining.push(item);
+          }
+        }
+        writeLogQueue(remaining);
+      }
+
+      window.addEventListener('online', () => { flushLogQueue(); });
+
       async function submitLogToSheet(playerName, certCode) {
         if (!isValidHttpsUrl(state.appsScriptUrl)) return;
+        if (certCode && state.loggedCertCode === certCode) return;
         const rk = computeRank();
+        const payload = {
+          action: 'log_completion',
+          playerName: playerName,
+          rank: `${rk.code} // ${rk.title}`,
+          durationSec: getDurationSec(),
+          hintsUsed: state.hintedIds.size,
+          certCode: certCode,
+          targetCount: state.targets.length
+        };
         const controller = new AbortController();
         const timeout = setTimeout(() => controller.abort(), 10000);
         try {
@@ -4687,19 +4739,18 @@ button {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             signal: controller.signal,
-            body: JSON.stringify({
-              action: 'log_completion',
-              playerName: playerName,
-              rank: `${rk.code} // ${rk.title}`,
-              durationSec: getDurationSec(),
-              hintsUsed: state.hintedIds.size,
-              certCode: certCode,
-              targetCount: state.targets.length
-            })
+            body: JSON.stringify(payload)
           });
           if (!res.ok) throw new Error('HTTP ' + res.status);
+          state.loggedCertCode = certCode;
+          saveLocalState();
         } catch (err) {
-          debugLog.error('Background log submit failed:', err);
+          debugLog.error('Background log submit failed, queued offline:', err);
+          const q = readLogQueue();
+          if (!q.some((x) => x && x.certCode === certCode)) {
+            q.push(payload);
+            writeLogQueue(q);
+          }
         } finally {
           clearTimeout(timeout);
         }
@@ -5237,6 +5288,7 @@ button {
         state.startedAt = Date.now();
         state.completedAt = null;
         state.certCode = '';
+        state.loggedCertCode = '';
         staticPhotoActive = false;
         if (el.vfDemoImg) {
           el.vfDemoImg.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 3'%3E%3C/svg%3E";
@@ -5251,6 +5303,7 @@ button {
         closeModal(el.resetModal);
         renderMissions();
         updateHeaderCounters();
+        startMissionTimer();
         switchTab('missions');
         showToast('ล้างข้อมูลเรียบร้อย พร้อมเริ่มเล่นใหม่แล้ว');
       });
@@ -5266,7 +5319,10 @@ button {
       renderMissions();
       renderDemoStrip();
       updateHeaderCounters();
-      if (state.appsScriptUrl) syncFromSheet();
+      if (state.appsScriptUrl) {
+        syncFromSheet();
+        flushLogQueue();
+      }
       if (state.tmModelUrl) loadTMModel(state.tmModelUrl);
       if (el.btnQuickPhotoRecovery && el.btnPhotoFallback) {
         el.btnQuickPhotoRecovery.addEventListener('click', () => {
@@ -5285,15 +5341,27 @@ button {
       window.addEventListener('pagehide', cleanupIntervals);
       window.addEventListener('beforeunload', cleanupIntervals);
 
-      clearInterval(state.timerInterval);
-      state.timerInterval = setInterval(() => {
-        if (state.completedAt) {
+      function startMissionTimer() {
+        if (state.timerInterval) {
           clearInterval(state.timerInterval);
           state.timerInterval = null;
-          return;
         }
-        el.timerReadout.textContent = `TIME: ${formatDuration(getDurationSec())}`;
-      }, 1000);
+        if (state.completedAt) return;
+        state.timerInterval = setInterval(() => {
+          if (state.completedAt) {
+            clearInterval(state.timerInterval);
+            state.timerInterval = null;
+            return;
+          }
+          el.timerReadout.textContent = `TIME: ${formatDuration(getDurationSec())}`;
+        }, 1000);
+      }
+
+      window.addEventListener('pageshow', () => {
+        startMissionTimer();
+      });
+
+      startMissionTimer();
     })();
   </script>
 

@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'waghor-aquaquest-nopass-';
-const CACHE_NAME = 'waghor-aquaquest-nopass-v1.1.0-gh1-85cd3a84';
+const CACHE_NAME = 'waghor-aquaquest-nopass-v1.1.1-gh1-4c368ab1';
 
 const ASSETS_TO_CACHE = [
   './',
@@ -85,11 +85,7 @@ const ASSETS_TO_CACHE = [
   '../shared/aquaquest/ear-ok_3.mp3?v=1',
   '../shared/aquaquest/ear-win.mp3?v=1',
   '../shared/aquaquest/ear-lose.mp3?v=1',
-  '../shared/aquaquest/ear-admin_reset.mp3?v=1',
   '../shared/aquaquest/ear-ambience_underwater.mp3?v=1',
-  '../shared/aquaquest/ear-admin_open.mp3?v=1',
-  '../shared/aquaquest/ear-admin_save.mp3?v=1',
-  'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js',
   'https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Prompt:wght@400;600;700;800&family=Sarabun:wght@400;600;700&display=swap'
 ];
 
@@ -106,7 +102,7 @@ self.addEventListener('install', (event) => {
         Promise.allSettled(
           ASSETS_TO_CACHE.map((asset) =>
             cache.add(asset).catch((err) => {
-              console.warn('AquaQuest Admin SW pre-cache notice:', asset, err);
+              console.warn('AquaQuest SW pre-cache notice:', asset, err);
               throw err;
             })
           )
@@ -141,7 +137,7 @@ function isCacheableResponse(response, url) {
 function offlineFallbackResponse(isNavigate) {
   if (isNavigate) {
     return new Response(
-      '<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><title>ออฟไลน์ - WAGHOR AQUA QUEST (Admin)</title></head><body><h1>ไม่สามารถเชื่อมต่อเครือข่ายได้</h1><p>กรุณาตรวจสอบการเชื่อมต่ออินเทอร์เน็ตแล้วลองใหม่อีกครั้ง</p></body></html>',
+      '<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><title>ออฟไลน์ - WAGHOR AQUA QUEST</title></head><body><h1>ไม่สามารถเชื่อมต่อเครือข่ายได้</h1><p>กรุณาตรวจสอบการเชื่อมต่ออินเทอร์เน็ตแล้วลองใหม่อีกครั้ง</p></body></html>',
       {
         status: 503,
         statusText: 'Service Unavailable',
