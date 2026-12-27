@@ -11428,7 +11428,10 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
       const meterFill = $("#wakaMicMeterFill");
       const fallbackMsg = opts && opts.switchedReason ? String(opts.switchedReason) : "";
 
-      if (window.WakaVoiceEngine) window.WakaVoiceEngine.stopAll();
+      if (window.WakaVoiceEngine) {
+        window.WakaVoiceEngine.stopAll();
+        window.WakaVoiceEngine.unlock({ skipTtsPrime: true });
+      }
       if (!canUseAiVoiceRecorder()) {
         showAiSpeechFallback("เบราว์เซอร์นี้ไม่รองรับการอัดเสียงส่ง AI (หรือยังไม่ได้ตั้งค่าลิงก์ AI Router) — กรุณาใช้ปุ่มไมโครโฟนบนแป้นพิมพ์มือถือแทน");
         return;
@@ -11471,8 +11474,9 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
 
         if (sid !== aiWorklogState.voiceSessionId) {
           try { stream.getTracks().forEach(t => { try { t.stop(); } catch (_) {} }); } catch (_) {}
-          try { recCtx.close(); } catch (_) {}
-          try { if (navigator.audioSession) navigator.audioSession.type = "auto"; } catch (_) {}
+          try { if (recCtx && recCtx.state !== "closed") recCtx.close(); } catch (_) {}
+          try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (_) {}
+          if (window.WakaVoiceEngine && typeof window.WakaVoiceEngine.restoreAfterMic === "function") window.WakaVoiceEngine.restoreAfterMic();
           return;
         }
 
@@ -11508,8 +11512,9 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
           zeroGain.connect(recCtx.destination);
         } catch (_) {
           try { stream.getTracks().forEach(t => { try { t.stop(); } catch (_) {} }); } catch (__) {}
-          try { recCtx.close(); } catch (__) {}
-          try { if (navigator.audioSession) navigator.audioSession.type = "auto"; } catch (__) {}
+          try { if (recCtx && recCtx.state !== "closed") recCtx.close(); } catch (__) {}
+          try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (__) {}
+          if (window.WakaVoiceEngine && typeof window.WakaVoiceEngine.restoreAfterMic === "function") window.WakaVoiceEngine.restoreAfterMic();
           startAiMediaRecorder(opts);
           return;
         }
@@ -11541,7 +11546,8 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
             try { if (zeroGain) zeroGain.disconnect(); } catch (_) {}
             try { stream.getTracks().forEach(t => { try { t.stop(); } catch (_) {} }); } catch (_) {}
             try { if (recCtx && recCtx.state !== "closed") recCtx.close(); } catch (_) {}
-            try { if (navigator.audioSession) navigator.audioSession.type = "auto"; } catch (_) {}
+            try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (_) {}
+            if (window.WakaVoiceEngine && typeof window.WakaVoiceEngine.restoreAfterMic === "function") window.WakaVoiceEngine.restoreAfterMic();
             if (aiWorklogState.mediaStream === stream) aiWorklogState.mediaStream = null;
             if (meterRow) meterRow.hidden = true;
             if (meterFill) { meterFill.style.width = "6%"; meterFill.classList.remove("is-active"); }
@@ -11657,7 +11663,8 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
       } catch (err) {
         try { if (stream) stream.getTracks().forEach(t => { try { t.stop(); } catch (_) {} }); } catch (_) {}
         try { if (recCtx && recCtx.state !== "closed") recCtx.close(); } catch (_) {}
-        try { if (navigator.audioSession) navigator.audioSession.type = "auto"; } catch (_) {}
+        try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (_) {}
+        if (window.WakaVoiceEngine && typeof window.WakaVoiceEngine.restoreAfterMic === "function") window.WakaVoiceEngine.restoreAfterMic();
         aiWorklogState.pcmSession = null;
         aiWorklogState.isRecordingAudio = false;
         aiWorklogState.isListening = false;
@@ -11680,7 +11687,10 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
       const interimEl = $("#aiInterimTranscript");
       const fallbackMsg = opts && opts.switchedReason ? String(opts.switchedReason) : "";
 
-      if (window.WakaVoiceEngine) window.WakaVoiceEngine.stopAll();
+      if (window.WakaVoiceEngine) {
+        window.WakaVoiceEngine.stopAll();
+        window.WakaVoiceEngine.unlock({ skipTtsPrime: true });
+      }
       if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function" || typeof window.MediaRecorder !== "function") {
         showAiSpeechFallback("เบราว์เซอร์นี้ไม่รองรับการอัดเสียงส่ง AI — กรุณาใช้ปุ่มไมโครโฟนบนแป้นพิมพ์มือถือแทน");
         return;
@@ -11760,6 +11770,8 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
           aiWorklogState.isRecordingAudio = false;
           aiWorklogState.isListening = false;
           releaseAiMediaStream();
+          try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (_) {}
+          if (window.WakaVoiceEngine && typeof window.WakaVoiceEngine.restoreAfterMic === "function") window.WakaVoiceEngine.restoreAfterMic();
 
           if (canceled) {
             resetAiMicButtonsUI();
@@ -12013,8 +12025,8 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
       const url = getAiRouterUrl();
       const autoListen = Boolean(opts && opts.autoListen) && Boolean(url);
       if (window.WakaVoiceEngine) {
-        if (autoListen) window.WakaVoiceEngine.stopAll();
-        else window.WakaVoiceEngine.unlock();
+        window.WakaVoiceEngine.stopAll();
+        window.WakaVoiceEngine.unlock({ skipTtsPrime: autoListen });
       }
       const focusTarget = autoListen ? $("#aiMicBtn") : (url ? $("#aiWorklogTextarea") : $("#aiRouterUrlInput"));
       openModalEl(modal, focusTarget || $("#closeAiWorklogModal"));
@@ -13229,7 +13241,9 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
     async function handleAnalyzeAiWorklog(opts) {
       if (aiWorklogState.isAnalyzing || aiWorklogState.isCommitting) return;
       stopAiSpeechRecognition();
-      if (window.WakaVoiceEngine) window.WakaVoiceEngine.unlock();
+      if (window.WakaVoiceEngine) {
+        window.WakaVoiceEngine.unlock({ skipTtsPrime: Boolean(opts && opts.directAudioBase64) });
+      }
 
       const alertBox = $("#aiParseAlertBox");
       const resultWrap = $("#aiCommitResultWrap");
@@ -13542,6 +13556,7 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
     async function handleCommitAiWorklog() {
       if (aiWorklogState.isCommitting || aiWorklogState.isAnalyzing) return;
       stopAiSpeechRecognition();
+      if (window.WakaVoiceEngine) window.WakaVoiceEngine.unlock();
 
       const warnBox = $("#aiCommitWarnBox");
       if (warnBox) { warnBox.hidden = true; warnBox.textContent = ""; }
@@ -14162,11 +14177,11 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
         return voices.some(v => String(v.lang || "").toLowerCase().startsWith("th"));
       }
 
-      function unlock() {
-        if (unlocked) return;
+      function unlock(opts) {
+        const skipTtsPrime = Boolean(opts && opts.skipTtsPrime);
         try {
           const ctx = getAudioCtx();
-          if (ctx) {
+          if (ctx && (!unlocked || ctx.state !== "running")) {
             const buf = ctx.createBuffer(1, 1, 22050);
             const src = ctx.createBufferSource();
             src.buffer = buf;
@@ -14174,15 +14189,28 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
             src.start(0);
           }
         } catch (_) {}
+        if (!skipTtsPrime && !unlocked) {
+          try {
+            if ("speechSynthesis" in window && !window.speechSynthesis.speaking && !window.speechSynthesis.pending) {
+              const prime = new SpeechSynthesisUtterance(" ");
+              prime.volume = 0;
+              prime.lang = "th-TH";
+              window.speechSynthesis.speak(prime);
+            }
+          } catch (_) {}
+        }
+        unlocked = true;
+      }
+
+      function restoreAfterMic() {
         try {
-          if ("speechSynthesis" in window && !window.speechSynthesis.speaking && !window.speechSynthesis.pending) {
-            const prime = new SpeechSynthesisUtterance(" ");
-            prime.volume = 0;
-            prime.lang = "th-TH";
-            window.speechSynthesis.speak(prime);
+          if (navigator.audioSession) navigator.audioSession.type = "playback";
+        } catch (_) {}
+        try {
+          if (audioCtx && audioCtx.state !== "closed" && audioCtx.state !== "running" && typeof audioCtx.resume === "function") {
+            audioCtx.resume().catch(() => {});
           }
         } catch (_) {}
-        unlocked = true;
       }
 
       function stopAll() {
@@ -14284,12 +14312,27 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
         const mySeq = playSeq;
         unlocked = true;
 
+        // Synchronously switch audioSession to playback (forces speaker output on iOS 17+ even after mic capture or with Silent switch)
+        try {
+          if (navigator.audioSession && !aiWorklogState.isRecordingAudio) {
+            navigator.audioSession.type = "playback";
+          }
+        } catch (_) {}
+
         // Synchronously init & resume Web Audio inside user gesture to prevent iOS HTMLAudioElement AVAudioSession lock
         let ctx = null;
         try { ctx = getAudioCtx(); } catch (_) { ctx = null; }
 
         let chainStarted = false;
+        let safetyTimer = null;
+        const clearSafetyTimer = () => {
+          if (safetyTimer) {
+            clearTimeout(safetyTimer);
+            safetyTimer = null;
+          }
+        };
         const finishChain = (sfxFailed) => {
+          clearSafetyTimer();
           if (chainStarted || mySeq !== playSeq) return;
           chainStarted = true;
           if (activeBufferSource) {
@@ -14329,17 +14372,28 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
                 bufferCache.set(sfxClipId, decoded);
               }
               if (mySeq !== playSeq) return;
-              if (ctx.state === "suspended" && typeof ctx.resume === "function") {
-                await ctx.resume().catch(() => {});
+              if (ctx.state !== "running" && typeof ctx.resume === "function") {
+                await Promise.race([
+                  ctx.resume().catch(() => {}),
+                  new Promise((resolve) => setTimeout(resolve, 400))
+                ]);
               }
               if (mySeq !== playSeq) return;
+              if (ctx.state !== "running") {
+                throw new Error("AudioContext state is " + ctx.state);
+              }
               const src = ctx.createBufferSource();
               src.buffer = decoded;
               src.connect(ctx.destination);
               src.onended = () => finishChain(false);
               activeBufferSource = src;
+              safetyTimer = setTimeout(
+                () => finishChain(false),
+                Math.max(4000, Math.ceil((decoded.duration || 3) * 1000) + 1500)
+              );
               src.start(0);
             } catch (_) {
+              clearSafetyTimer();
               if (mySeq === playSeq) playViaHtmlAudio(sfxClipId, mySeq, finishChain);
             }
           })();
@@ -14349,7 +14403,7 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
         playViaHtmlAudio(sfxClipId, mySeq, finishChain);
       }
 
-      return { loadPrefs, savePrefs, unlock, speakHybrid, speakDynamic, stopAll, hasThaiTtsVoice };
+      return { loadPrefs, savePrefs, unlock, restoreAfterMic, speakHybrid, speakDynamic, stopAll, hasThaiTtsVoice };
     })();
     window.WakaVoiceEngine = WakaVoiceEngine;
 
@@ -14422,6 +14476,7 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
 
     // --- Phase 2C: Voice Query & Daily Briefing ---
     async function runAiVoiceQuery(queryType, customText) {
+      if (window.WakaVoiceEngine) window.WakaVoiceEngine.unlock();
       const routerUrl = getAiRouterUrl();
       const sessionToken = getActiveSsoToken();
       const resWrap = $("#aiQueryResultWrap");
