@@ -14,6 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared/auth/waghor_auth.css?v=20261222">
   <style id="waghor-aquacodex-static">
     :root {
       --navy-900: #0B2545;
@@ -807,9 +808,22 @@
     return false;
   }
 
-  function applyAuthSession(session) {
-    const profile = session && session.profile ? session.profile : null;
-    const token = session && session.token ? String(session.token).trim() : '';
+  function normalizeAuthSession(sessionOrProfile) {
+    if (!sessionOrProfile || typeof sessionOrProfile !== 'object') {
+      return { token: '', profile: null };
+    }
+    const profile = sessionOrProfile.profile && typeof sessionOrProfile.profile === 'object'
+      ? sessionOrProfile.profile
+      : (sessionOrProfile.staffId || sessionOrProfile.role || sessionOrProfile.permissions ? sessionOrProfile : null);
+    let token = sessionOrProfile.token ? String(sessionOrProfile.token).trim() : '';
+    if (!token && window.WaghorAuth && typeof window.WaghorAuth.getToken === 'function') {
+      try { token = String(window.WaghorAuth.getToken() || '').trim(); } catch (e) { token = ''; }
+    }
+    return { token, profile };
+  }
+
+  function applyAuthSession(sessionOrProfile) {
+    const { token, profile } = normalizeAuthSession(sessionOrProfile);
     const isAdmin = Boolean(token && checkProfileIsAdmin(profile));
     state.isAdmin = isAdmin;
     state.profile = profile;
@@ -846,16 +860,18 @@
         requireLogin: false, // Public read-only by default!
         hubUrl: APP_CONFIG.HUB_URL,
         optimisticSession: true,
-        onReady: function (session) {
-          if (session && session.profile) {
-            applyAuthSession(session);
+        onReady: function (sessionOrProfile) {
+          const { profile } = normalizeAuthSession(sessionOrProfile);
+          if (profile) {
+            applyAuthSession(sessionOrProfile);
           }
         },
-        onAuthenticated: function (session) {
-          if (session && checkProfileIsAdmin(session.profile)) {
-            applyAuthSession(session);
+        onAuthenticated: function (sessionOrProfile) {
+          const { token, profile } = normalizeAuthSession(sessionOrProfile);
+          if (token && checkProfileIsAdmin(profile)) {
+            applyAuthSession({ token, profile });
             showToast('เข้าสู่โหมดผู้ดูแลระบบ (Admin) เรียบร้อยแล้ว', 'success');
-          } else {
+          } else if (profile) {
             applyAuthSession(null);
             showToast('บัญชีนี้มีสิทธิ์ดูอย่างเดียว (ต้องเป็น ADMIN หรือมีสิทธิ์ Perm_AquaCodex)', 'error');
           }
@@ -871,7 +887,9 @@
   }
 
   function triggerAdminLogin() {
-    if (window.WaghorAuth && typeof window.WaghorAuth.openLogin === 'function') {
+    if (window.WaghorAuth && typeof window.WaghorAuth.forceRelogin === 'function') {
+      Promise.resolve(window.WaghorAuth.forceRelogin('')).catch(function () {});
+    } else if (window.WaghorAuth && typeof window.WaghorAuth.openLogin === 'function') {
       window.WaghorAuth.openLogin();
     } else if (window.WaghorAuth && typeof window.WaghorAuth.login === 'function') {
       window.WaghorAuth.login();
