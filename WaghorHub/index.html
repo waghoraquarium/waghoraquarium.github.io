@@ -933,7 +933,7 @@
     .app-icon.has-img .icon-fallback { display: none; }
 
     .app-body { min-width: 0; display: flex; flex-direction: column; gap: 5px; }
-    .app-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .app-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 8px; }
     .app-title {
       font-family: var(--font-head); font-size: 1.02rem; font-weight: 600;
       line-height: 1.32; color: var(--ink);
@@ -1008,6 +1008,25 @@
     }
     .app-card {
       scroll-margin-top: 112px;
+    }
+    .app-card[data-cat="exhibit"] {
+      background: linear-gradient(155deg, rgba(2,132,199,.075) 0%, rgba(255,255,255,.97) 62%);
+      border-color: rgba(2,132,199,.22);
+    }
+    .app-card[data-cat="visitor"] {
+      background: linear-gradient(155deg, rgba(5,150,105,.075) 0%, rgba(255,255,255,.97) 62%);
+      border-color: rgba(5,150,105,.22);
+    }
+    .app-card[data-cat="media"] {
+      background: linear-gradient(155deg, rgba(124,58,237,.075) 0%, rgba(255,255,255,.97) 62%);
+      border-color: rgba(124,58,237,.22);
+    }
+    .app-card[data-cat="admin"] {
+      background: linear-gradient(155deg, rgba(51,65,85,.08) 0%, rgba(255,255,255,.97) 62%);
+      border-color: rgba(51,65,85,.22);
+    }
+    .app-footer-left {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0;
     }
     .app-card.is-jump-target {
       animation: catJumpPulse 1.15s ease-out;
@@ -2180,8 +2199,25 @@ html[data-theme="dark"] .waka-pill-btn:hover,
     html[data-theme="dark"] .tag-audience--visitor {
       color: #5EEAD4; background: rgba(45,212,191,.16); border-color: rgba(45,212,191,.30);
     }
+    html[data-theme="dark"] .app-card[data-cat="exhibit"] {
+      background: linear-gradient(155deg, rgba(56,189,248,.11) 0%, var(--surface) 64%);
+      border-color: rgba(56,189,248,.26);
+    }
+    html[data-theme="dark"] .app-card[data-cat="visitor"] {
+      background: linear-gradient(155deg, rgba(52,211,153,.11) 0%, var(--surface) 64%);
+      border-color: rgba(52,211,153,.26);
+    }
+    html[data-theme="dark"] .app-card[data-cat="media"] {
+      background: linear-gradient(155deg, rgba(167,139,250,.12) 0%, var(--surface) 64%);
+      border-color: rgba(167,139,250,.28);
+    }
+    html[data-theme="dark"] .app-card[data-cat="admin"] {
+      background: linear-gradient(155deg, rgba(148,163,184,.12) 0%, var(--surface) 64%);
+      border-color: rgba(148,163,184,.26);
+    }
     html[data-theme="dark"] .app-card.is-locked {
       background: rgba(15, 23, 42, 0.55);
+      border-color: var(--border);
       opacity: 0.62;
     }
     html[data-theme="dark"] .app-lock-badge {
@@ -7808,23 +7844,6 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
         h3.textContent = app.title;
         top.appendChild(h3);
 
-        if (app.badge) {
-          const badge = document.createElement("span");
-          badge.className = `badge ${badgeClass}`;
-          badge.textContent = app.badge;
-          top.appendChild(badge);
-        }
-
-        const desc = document.createElement("p");
-        desc.className = "app-desc";
-        desc.textContent = app.desc;
-
-        body.appendChild(top);
-        body.appendChild(desc);
-
-        const metaRow = document.createElement("div");
-        metaRow.className = "app-meta-row";
-
         const catSpan = document.createElement("span");
         catSpan.className = "tag-cat";
         catSpan.dataset.cat = app.category;
@@ -7833,16 +7852,14 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
         catDot.setAttribute("aria-hidden", "true");
         catSpan.appendChild(catDot);
         catSpan.appendChild(document.createTextNode(catLabel(app.category)));
-        metaRow.appendChild(catSpan);
+        top.appendChild(catSpan);
 
-        if (app.audience) {
-          const audSpan = document.createElement("span");
-          const isVisitorAud = app.audience === "สำหรับผู้เข้าชม";
-          audSpan.className = "tag-audience " + (isVisitorAud ? "tag-audience--visitor" : "tag-audience--staff");
-          audSpan.textContent = app.audience;
-          metaRow.appendChild(audSpan);
-        }
-        body.appendChild(metaRow);
+        const desc = document.createElement("p");
+        desc.className = "app-desc";
+        desc.textContent = app.desc;
+
+        body.appendChild(top);
+        body.appendChild(desc);
 
         if (app.officeHoursOnly) {
           const hrs = document.createElement("div");
@@ -7865,21 +7882,24 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
         const foot = document.createElement("div");
         foot.className = "app-footer";
 
+        const footLeft = document.createElement("div");
+        footLeft.className = "app-footer-left";
+        if (app.audience) {
+          const audSpan = document.createElement("span");
+          const isVisitorAud = app.audience === "สำหรับผู้เข้าชม";
+          audSpan.className = "tag-audience " + (isVisitorAud ? "tag-audience--visitor" : "tag-audience--staff");
+          audSpan.textContent = app.audience;
+          footLeft.appendChild(audSpan);
+        }
+
         if (isLocked) {
-          const lockNote = document.createElement("span");
-          lockNote.style.cssText = "font-size:.75rem;color:var(--muted);";
-          lockNote.textContent = "ไม่มีสิทธิ์เข้าใช้งาน";
           const lockPill = document.createElement("span");
           lockPill.className = "locked-pill";
-          lockPill.setAttribute("aria-label", `${app.title} ล็อกสิทธิ์`);
-          lockPill.innerHTML = `<svg aria-hidden="true"><use href="#i-lock"/></svg>ล็อกอยู่`;
-          foot.appendChild(lockNote);
+          lockPill.setAttribute("aria-label", `${app.title} ไม่มีสิทธิ์เข้าใช้งาน`);
+          lockPill.innerHTML = `<svg aria-hidden="true"><use href="#i-lock"/></svg>ไม่มีสิทธิ์เข้าใช้งาน`;
+          foot.appendChild(footLeft);
           foot.appendChild(lockPill);
         } else {
-          const statusSpacer = document.createElement("span");
-          statusSpacer.style.cssText = "font-size:.74rem;color:var(--muted);";
-          statusSpacer.textContent = isFav ? "ปักหมุดแล้ว" : "";
-
           const actions = document.createElement("div");
           actions.className = "actions-right";
 
@@ -7917,7 +7937,7 @@ html[data-theme="dark"] #aiWorklogModal .bg-cyan-100 { background-color: rgba(6,
           actions.appendChild(favBtn);
           actions.appendChild(qrBtn);
           actions.appendChild(launch);
-          foot.appendChild(statusSpacer);
+          foot.appendChild(footLeft);
           foot.appendChild(actions);
         }
         card.appendChild(foot);

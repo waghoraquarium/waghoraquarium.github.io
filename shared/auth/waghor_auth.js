@@ -368,7 +368,11 @@
 
   function hasAppPermission(profile, appKey) {
     if (!appKey) return true;
-    return Boolean(profile && profile.permissions && profile.permissions[appKey] === true);
+    if (!profile || !profile.permissions) return false;
+    var val = profile.permissions[appKey];
+    if (val === true) return true;
+    var norm = String(val === null || val === undefined ? '' : val).trim().toUpperCase();
+    return norm === 'TRUE' || norm === 'VIEW' || norm === 'EDIT';
   }
 
   function sanitizeHubUrl(url) {
