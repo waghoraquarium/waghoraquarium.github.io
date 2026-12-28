@@ -1746,3 +1746,31 @@ body.waghor-auth-locked {
   align-items: center;
   justify-content: center;
 }
+
+
+/* ==========================================================================
+ * Runaway Login Button (Minimal & Local Zone)
+ * ========================================================================== */
+.waghor-auth-runaway-arena {
+  position: relative;
+  z-index: 15;
+  overflow: visible;
+  background: transparent;
+  border: none;
+}
+
+.waghor-auth-runaway-arena .waghor-auth-btn--primary {
+  position: relative;
+  z-index: 25;
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1.4, 0.36, 1),
+    background 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .waghor-auth-runaway-arena .waghor-auth-btn--primary {
+    transform: none !important;
+  }
+}

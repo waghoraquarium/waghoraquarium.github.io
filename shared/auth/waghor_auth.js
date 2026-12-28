@@ -2778,13 +2778,127 @@
     helpLinkRow.appendChild(openHelpBtn);
 
     var actions = doc.createElement('div');
-    actions.className = 'waghor-auth-actions';
+    actions.className = 'waghor-auth-actions waghor-auth-runaway-arena';
     var submitBtn = doc.createElement('button');
     submitBtn.type = 'submit';
     submitBtn.id = 'waghor-auth-submit';
     submitBtn.className = 'waghor-auth-btn waghor-auth-btn--primary';
     submitBtn.textContent = 'เข้าสู่ระบบ';
     actions.appendChild(submitBtn);
+
+    var runawayPos = { x: 0, y: 0 };
+    var lastDodgeAt = 0;
+
+    function isRunawayReducedMotion() {
+      try {
+        var g = getGlobal();
+        if (g && typeof g.matchMedia === 'function') {
+          return Boolean(g.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        }
+      } catch (_) {}
+      return false;
+    }
+
+    function isLoginReady() {
+      var idOk = String(staffInput.value || '').trim().length >= 2;
+      var pinOk = String(pinInput.value || '').trim().length >= 4;
+      return idOk && pinOk;
+    }
+
+    function resetSubmitPosition() {
+      runawayPos.x = 0;
+      runawayPos.y = 0;
+      if (submitBtn.style) {
+        submitBtn.style.transform = '';
+      }
+    }
+
+    function syncRunawayState() {
+      var ready = isLoginReady();
+      setClassFlag(submitBtn, 'waghor-auth-btn--ready', ready);
+      if (ready) resetSubmitPosition();
+      return ready;
+    }
+
+    function dodgeSubmitBtn() {
+      if (state.isSubmitting || isRunawayReducedMotion() || syncRunawayState()) return;
+      var now = Date.now();
+      if (now - lastDodgeAt < 120) return;
+      lastDodgeAt = now;
+
+      // Local playful zone around the button's natural position
+      var minX = -68;
+      var maxX = 68;
+      var minY = -28;
+      var maxY = 34;
+
+      // Clamp safely inside card/viewport so the button never clips off-screen on mobile
+      if (typeof submitBtn.getBoundingClientRect === 'function') {
+        var btnRect = submitBtn.getBoundingClientRect();
+        var boundsEl = (card && typeof card.getBoundingClientRect === 'function') ? card : formPane;
+        if (boundsEl && typeof boundsEl.getBoundingClientRect === 'function') {
+          var bRect = boundsEl.getBoundingClientRect();
+          var baseLeft = btnRect.left - runawayPos.x;
+          var baseTop = btnRect.top - runawayPos.y;
+          var btnW = btnRect.width || submitBtn.offsetWidth || 152;
+          var btnH = btnRect.height || submitBtn.offsetHeight || 46;
+          var pad = 12;
+
+          var safeMinX = (bRect.left + pad) - baseLeft;
+          var safeMaxX = (bRect.right - pad - btnW) - baseLeft;
+          var safeMinY = (bRect.top + pad) - baseTop;
+          var safeMaxY = (bRect.bottom - pad - btnH) - baseTop;
+
+          if (safeMinX <= safeMaxX) {
+            minX = Math.max(minX, safeMinX);
+            maxX = Math.min(maxX, safeMaxX);
+          }
+          if (safeMinY <= safeMaxY) {
+            minY = Math.max(minY, safeMinY);
+            maxY = Math.min(maxY, safeMaxY);
+          }
+        }
+      }
+
+      if (minX > maxX) { minX = -24; maxX = 24; }
+      if (minY > maxY) { minY = -20; maxY = 24; }
+
+      var span = Math.sqrt(Math.pow(maxX - minX, 2) + Math.pow(maxY - minY, 2));
+      var minJump = Math.min(54, Math.max(22, span * 0.42));
+      var nx = 0;
+      var ny = 0;
+
+      for (var attempt = 0; attempt < 14; attempt++) {
+        nx = minX + Math.random() * (maxX - minX);
+        ny = minY + Math.random() * (maxY - minY);
+        var dx = nx - runawayPos.x;
+        var dy = ny - runawayPos.y;
+        if (Math.sqrt(dx * dx + dy * dy) >= minJump) {
+          break;
+        }
+      }
+
+      runawayPos.x = nx;
+      runawayPos.y = ny;
+      var tilt = (Math.random() * 6 - 3).toFixed(1);
+      if (submitBtn.style) {
+        submitBtn.style.transform =
+          'translate(' + nx.toFixed(1) + 'px, ' + ny.toFixed(1) + 'px) rotate(' + tilt + 'deg)';
+      }
+    }
+
+    submitBtn.addEventListener('mouseenter', dodgeSubmitBtn);
+    submitBtn.addEventListener('touchstart', function (e) {
+      if (!state.isSubmitting && !isRunawayReducedMotion() && !isLoginReady()) {
+        if (e && typeof e.preventDefault === 'function') e.preventDefault();
+        dodgeSubmitBtn();
+      }
+    }, { passive: false });
+    staffInput.addEventListener('input', syncRunawayState);
+    staffInput.addEventListener('change', syncRunawayState);
+    pinInput.addEventListener('input', syncRunawayState);
+    pinInput.addEventListener('change', syncRunawayState);
+    syncRunawayState();
 
     form.appendChild(staffField);
     form.appendChild(pinField);
@@ -2838,6 +2952,7 @@
       submitBtn.disabled = loading;
       openHelpBtn.disabled = loading;
       if (switchToBioBtn) switchToBioBtn.disabled = loading;
+      if (loading) resetSubmitPosition();
       submitBtn.textContent = loading ? 'กำลังตรวจสอบ...' : 'เข้าสู่ระบบ';
     }
 
@@ -2851,6 +2966,7 @@
       var pinVal = String(pinInput.value || '').trim();
 
       if (!staffIdVal || !pinVal) {
+        dodgeSubmitBtn();
         showError(THAI_MESSAGES.BAD_REQUEST);
         return;
       }
@@ -2898,6 +3014,7 @@
         var code = res && res.code ? res.code : 'INVALID_CREDENTIALS';
         showError(mapErrorMessage(code, res && res.error));
         pinInput.value = '';
+        syncRunawayState();
       }).catch(function () {
         if (submitResetGen !== state.resetGeneration || submitEpoch !== state.authEpoch) {
           return;
@@ -2910,6 +3027,7 @@
     function switchModeWithLiquid(targetMode, targetSwapped, focusEl) {
       if (state.isSubmitting) return;
       clearError();
+      resetSubmitPosition();
       function applyView() {
         if (bioWrap) setClassFlag(bioWrap, 'waghor-auth-hidden', targetMode !== 'bio');
         setClassFlag(form, 'waghor-auth-hidden', targetMode !== 'pin');
