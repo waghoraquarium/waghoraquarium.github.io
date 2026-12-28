@@ -9,9 +9,15 @@
   "lang": "th",
   "icons": [
     {
-      "src": "./waghor-qr-logo.jpg",
-      "sizes": "320x320",
-      "type": "image/jpeg",
+      "src": "./app-aquacode-homescreen.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./app-aquacode.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any"
     }
   ]
