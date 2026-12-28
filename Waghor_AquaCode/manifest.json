@@ -1,0 +1,18 @@
+{
+  "name": "Waghor AquaCode — Dynamic QR Manager",
+  "short_name": "AquaCode",
+  "description": "ระบบสร้างและจัดการ Dynamic QR Code ปลอดภัย พร้อมโลโก้พิพิธภัณฑ์สัตว์น้ำหว้ากอ",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0B1F3A",
+  "theme_color": "#0B1F3A",
+  "lang": "th",
+  "icons": [
+    {
+      "src": "./waghor-qr-logo.jpg",
+      "sizes": "320x320",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
