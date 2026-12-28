@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'waghor-aquaquest-pin-';
-const CACHE_NAME = 'waghor-aquaquest-pin-v1.1.1-gh1-f662517e';
+const CACHE_NAME = 'waghor-aquaquest-pin-v1.1.1-gh1-d670ba92';
 
 const ASSETS_TO_CACHE = [
   './',

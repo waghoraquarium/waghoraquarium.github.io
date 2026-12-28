@@ -6101,16 +6101,16 @@ function sendWaghorPush(payload) {
               <td class="text-right">
                 <div class="inline-flex items-center justify-end gap-1 whitespace-nowrap">
                   ${safePdf
-                    ? `<a href="${escapeHtml(safePdf)}" target="_blank" rel="noopener noreferrer" class="pdf-doc-btn pdf-doc-btn-compact" title="เปิดหนังสือ (PDF)" aria-label="เปิดหนังสือ PDF ของ ${escapeHtml(r.org)}"><i data-lucide="file-text" class="w-3.5 h-3.5 shrink-0"></i><span>PDF</span></a>`
+                    ? `<a href="${escapeHtml(safePdf)}" target="_blank" rel="noopener noreferrer" class="pdf-doc-btn pdf-doc-btn-compact" title="เปิดหนังสือ (PDF)" aria-label="เปิดหนังสือ PDF ของ ${escapeHtml(r.org)}"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>PDF</span></a>`
                     : `<span class="pdf-doc-empty pdf-doc-empty-compact" title="ยังไม่แนบเอกสาร PDF" aria-label="ยังไม่แนบเอกสาร PDF">—</span>`}
                   <button type="button" data-copy-line="${escapeHtml(r.id)}" class="btn-compact tbl-icon-btn flex items-center justify-center" style="background: var(--emerald-soft); color: var(--emerald-600);" title="คัดลอกแจ้งเตือน LINE" aria-label="คัดลอกแจ้งเตือน LINE ของ ${escapeHtml(r.org)}">
-                    <i data-lucide="message-square-share" class="w-3.5 h-3.5"></i>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"><path d="M21 12v3a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h7"/><path d="M16 3h5v5"/><path d="m16 8 5-5"/></svg>
                   </button>
                   <button type="button" data-edit-id="${escapeHtml(r.id)}" class="btn-compact tbl-icon-btn flex items-center justify-center" style="background: var(--sky-soft); color: var(--blue-600);" title="แก้ไข" aria-label="แก้ไขรายการ ${escapeHtml(r.org)}">
-                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>
                   </button>
                   <button type="button" data-delete-id="${escapeHtml(r.id)}" class="btn-compact tbl-icon-btn flex items-center justify-center" style="background: var(--rose-soft); color: var(--rose-600);" title="ลบ" aria-label="ลบรายการ ${escapeHtml(r.org)}">
-                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>
                   </button>
                 </div>
               </td>
@@ -6167,19 +6167,20 @@ function sendWaghorPush(payload) {
                 </select>
                 <div class="flex items-center flex-wrap gap-1.5">
                   ${safePdf
-                    ? `<a href="${escapeHtml(safePdf)}" target="_blank" rel="noopener noreferrer" class="pdf-doc-btn" aria-label="เปิดหนังสือ PDF ของ ${escapeHtml(r.org)}"><i data-lucide="file-text" class="w-3.5 h-3.5 shrink-0"></i><span>เปิดหนังสือ (PDF)</span></a>`
+                    ? `<a href="${escapeHtml(safePdf)}" target="_blank" rel="noopener noreferrer" class="pdf-doc-btn" aria-label="เปิดหนังสือ PDF ของ ${escapeHtml(r.org)}"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>เปิดหนังสือ (PDF)</span></a>`
                     : `<span class="pdf-doc-empty">ยังไม่แนบ</span>`}
                   <button type="button" data-copy-line="${escapeHtml(r.id)}" class="btn-compact px-2.5 rounded-lg text-xs font-semibold flex items-center gap-1" style="background: var(--emerald-soft); color: var(--emerald-600);" aria-label="คัดลอกแจ้งเตือน LINE ของ ${escapeHtml(r.org)}">
-                    <i data-lucide="copy" class="w-3.5 h-3.5"></i><span>LINE</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>LINE</span>
                   </button>
                   <button type="button" data-edit-id="${escapeHtml(r.id)}" class="btn-compact px-2.5 rounded-lg text-xs font-semibold" style="background: var(--sky-soft); color: var(--blue-600);" aria-label="แก้ไขรายการ ${escapeHtml(r.org)}">แก้ไข</button>
                   <button type="button" data-delete-id="${escapeHtml(r.id)}" class="btn-compact min-w-[44px] rounded-lg flex items-center justify-center" style="background: var(--rose-soft); color: var(--rose-600);" aria-label="ลบรายการ ${escapeHtml(r.org)}">
-                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>
                   </button>
                 </div>
               </div>
             </article>`;
         }).join('');
+        if (window.lucide) window.lucide.createIcons();
       }
 
       // ============================================================
@@ -6435,7 +6436,7 @@ function sendWaghorPush(payload) {
               <div class="flex items-center justify-between flex-wrap pt-2 border-t text-xs gap-2" style="border-color: var(--border);">
                 <span>ผู้รับผิดชอบ: <strong>${escapeHtml(r.assignee || 'ยังไม่มอบหมาย')}</strong></span>
                 <div class="flex items-center gap-1 flex-wrap">
-                  ${safePdf ? `<a href="${escapeHtml(safePdf)}" target="_blank" rel="noopener noreferrer" class="pdf-doc-btn" style="min-height:36px;padding:0 8px;font-size:11.5px;" aria-label="เปิดหนังสือ PDF ของ ${escapeHtml(r.org)}"><i data-lucide="file-text" class="w-3.5 h-3.5"></i><span>PDF</span></a>` : ''}
+                  ${safePdf ? `<a href="${escapeHtml(safePdf)}" target="_blank" rel="noopener noreferrer" class="pdf-doc-btn" style="min-height:36px;padding:0 8px;font-size:11.5px;" aria-label="เปิดหนังสือ PDF ของ ${escapeHtml(r.org)}"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>PDF</span></a>` : ''}
                   <button type="button" data-copy-line="${escapeHtml(r.id)}" class="btn-compact px-2 rounded-md font-semibold" style="background: var(--emerald-soft); color: var(--emerald-600);">คัดลอก LINE</button>
                   <button type="button" data-edit-id="${escapeHtml(r.id)}" class="btn-compact px-2 rounded-md font-semibold" style="background: var(--sky-soft); color: var(--blue-600);">แก้ไข</button>
                 </div>
@@ -6443,6 +6444,7 @@ function sendWaghorPush(payload) {
             </div>`;
           }).join('');
         }
+        if (window.lucide) window.lucide.createIcons();
       }
 
       // ============================================================
@@ -7810,6 +7812,7 @@ function sendWaghorPush(payload) {
       window.addEventListener('pageshow', () => {
         clearSearchAutofill();
         renderSchedule();
+        if (window.lucide) window.lucide.createIcons();
       });
       // Bind mascot scroll-to-top, empty-state SSO CTA, and Today Load Timeline accordion
       const wakaMascotTopBtn = document.getElementById('wakaMascotTopBtn');

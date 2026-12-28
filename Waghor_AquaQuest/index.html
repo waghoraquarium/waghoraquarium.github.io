@@ -1433,13 +1433,13 @@ body.anim-paused #startSwim .rays,body.anim-paused #startSwim .sbub,body.anim-pa
 .wmi-toast-stack{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:2147482000;display:flex;flex-direction:column;gap:8px;width:min(92vw,420px);pointer-events:none}
 .wmi-toast{position:relative;overflow:hidden;pointer-events:auto;background:#0F172A;color:#F8FAFC;border:1px solid rgba(148,163,184,.28);border-radius:12px;padding:10px 12px 13px;box-shadow:0 12px 28px rgba(2,6,23,.42);display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13.5px;line-height:1.35}
 .wmi-toast-msg{flex:1;min-width:0}
-.wmi-toast-undo{min-height:36px;padding:4px 12px;border:0;border-radius:8px;background:#38BDF8;color:#0B1F3A;font-weight:700;font-size:13px;cursor:pointer;flex-shrink:0;touch-action:manipulation}
+.wmi-toast-undo{min-height:36px;padding:4px 12px;border:0;border-radius:8px;background:#38BDF8;color:#0B1F3A;font-weight:700;font-size:13px;cursor:pointer;flex-shrink:0;touch-action: pan-x pan-y}
 .wmi-toast-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:#38BDF8;transform-origin:left;animation:wmi-countdown var(--wmi-toast-dur,5000ms) linear forwards}
 .wmi-ptr-indicator{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translate(-50%,-120%);z-index:2147481000;pointer-events:none;transition:transform 160ms ease,opacity 160ms ease;opacity:0;display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:#0F172A;color:#F8FAFC;font-size:12.5px;font-weight:700;box-shadow:0 8px 22px rgba(2,6,23,.32)}
 .wmi-ptr-indicator.is-pulling,.wmi-ptr-indicator.is-refreshing{opacity:1;transform:translate(-50%,0)}
 .wmi-ptr-spinner{width:14px;height:14px;border:2px solid #38BDF8;border-right-color:transparent;border-radius:999px;display:inline-block}
 .wmi-ptr-indicator.is-refreshing .wmi-ptr-spinner{animation:wmi-spin .7s linear infinite}
-[role="switch"]{cursor:pointer;touch-action:manipulation}
+[role="switch"]{cursor:pointer;touch-action: pan-x pan-y}
 :where([role="switch"]:focus-visible){outline:2.5px solid #0284C7;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){
   .wmi-btn-loading::after,.wmi-ptr-indicator.is-refreshing .wmi-ptr-spinner{animation:none}
