@@ -445,6 +445,69 @@
       .photo-credit { font-size: 9pt !important; }
       .species-item.is-missing { border: 1px dashed #CBD5E1; background: #FFFFFF; }
     }
+  
+    /* === Image Cropper Modal === */
+    .btn-crop-existing {
+      min-height: 44px; padding: 8px 14px; border-radius: 10px;
+      border: 1px solid #0284C7; background: #FFFFFF; color: #0369A1;
+      font-family: inherit; font-size: 14px; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn-crop-existing:hover:not(:disabled) { background: #E0F2FE; border-color: #0369A1; }
+    .btn-crop-existing:disabled { opacity: 0.5; cursor: not-allowed; }
+    .crop-modal-card { max-width: 720px; }
+    .crop-stage-wrap {
+      position: relative; width: 100%; background: #0F172A;
+      border-radius: 12px; overflow: hidden; display: flex;
+      align-items: center; justify-content: center;
+      min-height: 280px; max-height: 52vh; padding: 12px;
+      user-select: none; -webkit-user-select: none; touch-action: none;
+    }
+    #cropCanvas {
+      display: block; max-width: 100%; max-height: 48vh;
+      cursor: grab; border-radius: 6px; background: #020617;
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.85);
+      touch-action: none;
+    }
+    #cropCanvas:active { cursor: grabbing; }
+    .crop-hint {
+      font-size: 12.5px; color: #64748B; text-align: center; margin: 8px 0 10px;
+    }
+    .crop-controls {
+      display: flex; flex-direction: column; gap: 10px;
+      background: #F8FAFC; border: 1px solid #E2E8F0;
+      border-radius: 10px; padding: 12px;
+    }
+    .crop-row {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .crop-row label {
+      font-size: 13px; font-weight: 600; color: #334155; min-width: 82px;
+    }
+    .crop-row input[type="range"] { flex: 1; min-width: 140px; accent-color: #0284C7; }
+    .crop-val {
+      font-size: 12.5px; font-weight: 600; color: #0369A1;
+      min-width: 48px; text-align: right; font-variant-numeric: tabular-nums;
+    }
+    .crop-preset-group {
+      display: flex; gap: 6px; flex-wrap: wrap; flex: 1;
+    }
+    .crop-preset-btn {
+      padding: 6px 11px; border-radius: 8px; border: 1px solid #CBD5E1;
+      background: #FFFFFF; color: #334155; font-family: inherit;
+      font-size: 12.5px; font-weight: 600; cursor: pointer;
+    }
+    .crop-preset-btn.active {
+      background: #0284C7; border-color: #0284C7; color: #FFFFFF;
+    }
+    .crop-action-btn {
+      padding: 6px 10px; border-radius: 8px; border: 1px solid #CBD5E1;
+      background: #FFFFFF; color: #334155; font-family: inherit;
+      font-size: 12.5px; font-weight: 600; cursor: pointer;
+    }
+    .crop-action-btn:hover { background: #F1F5F9; }
+
   </style>
 <style id="waghor-no-zoom-css">*,*::before,*::after{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y;}html,body{touch-action:pan-x pan-y!important;-ms-touch-action:pan-x pan-y!important;}@supports (-webkit-touch-callout:none){input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:max(16px,1em)!important;}}</style><script id="waghor-no-zoom-js">(function(){var o={passive:false,capture:true};var p=function(e){if(e.cancelable!==false)e.preventDefault();};var t=function(e){if((e.touches&&e.touches.length>1)||(typeof e.scale==="number"&&e.scale!==1)){if(e.cancelable!==false)e.preventDefault();}};["gesturestart","gesturechange","gestureend"].forEach(function(ev){document.addEventListener(ev,p,o);window.addEventListener(ev,p,o);});document.addEventListener("touchstart",t,o);document.addEventListener("touchmove",t,o);})();</script>
 </head>
@@ -608,6 +671,7 @@
             <div class="photo-upload-row">
               <input type="file" id="edPhotoFile" accept="image/*" hidden>
               <button type="button" class="btn-upload" id="btnUploadPhoto">📷 ถ่ายภาพ / เลือกรูปจากเครื่อง</button>
+              <button type="button" class="btn-crop-existing" id="btnCropExisting">✂️ ครอบตัด / จัดรูปปัจจุบัน</button>
               <span class="upload-status" id="edUploadStatus" aria-live="polite"></span>
             </div>
           </div>
@@ -638,6 +702,56 @@
       </form>
     </div>
   </div>
+
+  <!-- Interactive Image Cropper Modal -->
+  <div class="modal-backdrop" id="cropModal" hidden role="dialog" aria-modal="true" aria-labelledby="cropModalTitle">
+    <div class="modal-card crop-modal-card">
+      <div class="modal-header">
+        <h3 id="cropModalTitle">✂️ ครอบตัดและจัดกรอบรูปภาพ</h3>
+        <button type="button" class="btn-close-x" id="btnCloseCrop" aria-label="ปิดหน้าต่าง">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="crop-stage-wrap">
+          <canvas id="cropCanvas" width="600" height="450"></canvas>
+        </div>
+        <div class="crop-hint">ลากภาพเพื่อเลื่อนตำแหน่ง • ใช้สไลเดอร์หรือสกอร์ลเมาส์เพื่อซูมเข้า-ออก และปรับองศาให้ตรง</div>
+        <div class="crop-controls">
+          <div class="crop-row">
+            <label>สัดส่วนกรอบ</label>
+            <div class="crop-preset-group" id="cropPresetGroup">
+              <button type="button" class="crop-preset-btn active" data-ratio="4:3">4:3 (กรอบการ์ด)</button>
+              <button type="button" class="crop-preset-btn" data-ratio="16:9">16:9 (จอกว้าง)</button>
+              <button type="button" class="crop-preset-btn" data-ratio="1:1">1:1 (จัตุรัส)</button>
+              <button type="button" class="crop-preset-btn" data-ratio="orig">สัดส่วนเดิม</button>
+            </div>
+          </div>
+          <div class="crop-row">
+            <label for="cropZoomRange">ซูมภาพ</label>
+            <input type="range" id="cropZoomRange" min="1" max="3.5" step="0.01" value="1">
+            <span class="crop-val" id="cropZoomVal">100%</span>
+          </div>
+          <div class="crop-row">
+            <label for="cropAngleRange">ปรับเอียง</label>
+            <input type="range" id="cropAngleRange" min="-15" max="15" step="0.5" value="0">
+            <span class="crop-val" id="cropAngleVal">0.0°</span>
+          </div>
+          <div class="crop-row">
+            <label>หมุน / รีเซ็ต</label>
+            <div class="crop-preset-group">
+              <button type="button" class="crop-action-btn" id="btnCropRotLeft">↺ หมุนซ้าย 90°</button>
+              <button type="button" class="crop-action-btn" id="btnCropRotRight">↻ หมุนขวา 90°</button>
+              <button type="button" class="crop-action-btn" id="btnCropReset">รีเซ็ตกรอบ</button>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" id="btnCancelCrop">ยกเลิก</button>
+          <button type="button" class="btn-primary" id="btnApplyCrop">✂️ ยืนยันครอบตัดและอัปโหลด</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
 
   <!-- Admin API URL Settings Modal -->
   <div class="modal-backdrop" id="apiModal" hidden role="dialog" aria-modal="true" aria-labelledby="apiModalTitle">
@@ -707,7 +821,7 @@
       'editModal', 'editForm', 'editModalTitle', 'btnCloseEdit', 'btnCancelEdit', 'btnSaveEdit',
       'edSpeciesId', 'edThaiName', 'edEngName', 'edSciName', 'edIucn',
       'edHabitat', 'edDiet', 'edSize', 'edDescription',
-      'edPhotoFile', 'btnUploadPhoto', 'edUploadStatus', 'edPhotoUrl', 'edPhotoCredit', 'edPhotoSourceUrl', 'edLicense', 'edPhotoPreview',
+      'edPhotoFile', 'btnUploadPhoto', 'edUploadStatus', 'btnCropExisting', 'cropModal', 'cropCanvas', 'cropPresetGroup', 'cropZoomRange', 'cropZoomVal', 'cropAngleRange', 'cropAngleVal', 'btnCloseCrop', 'btnCancelCrop', 'btnApplyCrop', 'btnCropRotLeft', 'btnCropRotRight', 'btnCropReset', 'edPhotoUrl', 'edPhotoCredit', 'edPhotoSourceUrl', 'edLicense', 'edPhotoPreview',
       'apiModal', 'apiForm', 'apiUrlInput', 'btnCloseApi', 'btnCancelApi', 'btnSaveApi',
       'printDateMeta', 'printStatTanks', 'printStatSpecies', 'printStatZones', 'printTocBody'
     ].forEach((id) => { els[id] = qs(id); });
@@ -1475,38 +1589,174 @@
     });
   }
 
-  async function handlePhotoFileSelected(evt) {
-    const file = evt.target && evt.target.files && evt.target.files[0];
-    if (!file || !state.isAdmin || state.isUploading) return;
 
-    if (!file.type || !file.type.startsWith('image/')) {
-      setUploadStatus('กรุณาเลือกไฟล์รูปภาพเท่านั้น (JPG, PNG, WebP)', 'error');
-      els.edPhotoFile.value = '';
+  /* ======================================================================== *
+   * INTERACTIVE IMAGE CROPPER (CANVAS)
+   * ======================================================================== */
+  const cropState = {
+    img: null,
+    fileName: 'cropped.jpg',
+    ratioMode: '4:3',
+    zoom: 1,
+    baseScale: 1,
+    offsetX: 0,
+    offsetY: 0,
+    rot90: 0,
+    tiltDeg: 0,
+    dragging: false,
+    lastX: 0,
+    lastY: 0
+  };
+
+  function getCropCanvasDims() {
+    const img = cropState.img;
+    const baseW = 600;
+    if (cropState.ratioMode === '16:9') return { w: 640, h: 360 };
+    if (cropState.ratioMode === '1:1') return { w: 480, h: 480 };
+    if (cropState.ratioMode === 'orig' && img) {
+      const rotated = (Math.abs(cropState.rot90) % 180) === 90;
+      const iw = rotated ? img.naturalHeight : img.naturalWidth;
+      const ih = rotated ? img.naturalWidth : img.naturalHeight;
+      if (iw && ih) {
+        const aspect = iw / ih;
+        if (aspect >= 1) return { w: baseW, h: Math.max(240, Math.round(baseW / aspect)) };
+        return { w: Math.max(280, Math.round(450 * aspect)), h: 450 };
+      }
+    }
+    return { w: 600, h: 450 };
+  }
+
+  function resetCropTransform() {
+    if (!cropState.img || !els.cropCanvas) return;
+    const dims = getCropCanvasDims();
+    els.cropCanvas.width = dims.w;
+    els.cropCanvas.height = dims.h;
+    const rotated = (Math.abs(cropState.rot90) % 180) === 90;
+    const iw = rotated ? cropState.img.naturalHeight : cropState.img.naturalWidth;
+    const ih = rotated ? cropState.img.naturalWidth : cropState.img.naturalHeight;
+    cropState.baseScale = Math.max(dims.w / iw, dims.h / ih);
+    cropState.zoom = 1;
+    cropState.offsetX = 0;
+    cropState.offsetY = 0;
+    cropState.tiltDeg = 0;
+    if (els.cropZoomRange) els.cropZoomRange.value = '1';
+    if (els.cropZoomVal) els.cropZoomVal.textContent = '100%';
+    if (els.cropAngleRange) els.cropAngleRange.value = '0';
+    if (els.cropAngleVal) els.cropAngleVal.textContent = '0.0°';
+    renderCropCanvas();
+  }
+
+  function renderCropCanvas(forExport, exportMaxSide) {
+    const img = cropState.img;
+    if (!img || !els.cropCanvas) return null;
+    const srcCanvas = els.cropCanvas;
+    let cw = srcCanvas.width;
+    let ch = srcCanvas.height;
+    let scaleMult = 1;
+    let canvas = srcCanvas;
+
+    if (forExport) {
+      const targetMax = exportMaxSide || 1200;
+      scaleMult = targetMax / Math.max(cw, ch);
+      cw = Math.round(cw * scaleMult);
+      ch = Math.round(ch * scaleMult);
+      canvas = document.createElement('canvas');
+      canvas.width = cw;
+      canvas.height = ch;
+    }
+
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#0F172A';
+    ctx.fillRect(0, 0, cw, ch);
+
+    ctx.save();
+    ctx.translate(cw / 2 + cropState.offsetX * scaleMult, ch / 2 + cropState.offsetY * scaleMult);
+    const totalRad = ((cropState.rot90 + cropState.tiltDeg) * Math.PI) / 180;
+    ctx.rotate(totalRad);
+    const totalScale = cropState.baseScale * cropState.zoom * scaleMult;
+    ctx.scale(totalScale, totalScale);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(img, -img.naturalWidth / 2, -img.naturalHeight / 2);
+    ctx.restore();
+
+    if (!forExport) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.32)';
+      ctx.lineWidth = 1;
+      for (let i = 1; i <= 2; i++) {
+        ctx.beginPath();
+        ctx.moveTo((cw * i) / 3, 0);
+        ctx.lineTo((cw * i) / 3, ch);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(0, (ch * i) / 3);
+        ctx.lineTo(cw, (ch * i) / 3);
+        ctx.stroke();
+      }
+      ctx.restore();
+      return null;
+    }
+    return canvas.toDataURL('image/jpeg', 0.86);
+  }
+
+  function openCropModalWithImage(img, fileName) {
+    cropState.img = img;
+    cropState.fileName = fileName || 'cropped.jpg';
+    cropState.ratioMode = '4:3';
+    cropState.rot90 = 0;
+    if (els.cropPresetGroup) {
+      els.cropPresetGroup.querySelectorAll('.crop-preset-btn').forEach((b) => {
+        b.classList.toggle('active', b.getAttribute('data-ratio') === '4:3');
+      });
+    }
+    if (els.cropModal) els.cropModal.hidden = false;
+    resetCropTransform();
+  }
+
+  function closeCropModal() {
+    if (els.cropModal) els.cropModal.hidden = true;
+    cropState.img = null;
+    cropState.dragging = false;
+  }
+
+  function openCropExistingPhoto() {
+    if (!state.isAdmin || state.isUploading) return;
+    const url = (els.edPhotoUrl && els.edPhotoUrl.value || '').trim();
+    if (!url) {
+      showToast('ยังไม่มีรูปภาพสำหรับครอบตัด กรุณาเลือกรูปหรือวางลิงก์ก่อน', 'error');
       return;
     }
-    if (file.size > 20 * 1024 * 1024) {
-      setUploadStatus('ไฟล์ภาพมีขนาดใหญ่เกิน 20 MB', 'error');
-      els.edPhotoFile.value = '';
-      return;
-    }
+    setUploadStatus('กำลังโหลดรูปภาพเข้าเครื่องมือครอบตัด...', '');
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => {
+      setUploadStatus('', '');
+      openCropModalWithImage(img, ((els.edSpeciesId && els.edSpeciesId.value) || 'SP') + '_cropped.jpg');
+    };
+    img.onerror = () => {
+      setUploadStatus('ไม่สามารถดึงภาพจากลิงก์ภายนอกเพื่อครอบตัดได้โดยตรง กรุณาบันทึกรูปลงเครื่องแล้วกด "เลือกรูปจากเครื่อง"', 'error');
+      showToast('ลิงก์ภายนอกนี้ไม่อนุญาตให้ครอบตัดตรง กรุณาเลือกรูปจากเครื่องแทน', 'error');
+    };
+    img.src = url.startsWith('data:') ? url : (url + (url.includes('?') ? '&' : '?') + '_crop_t=' + Date.now());
+  }
 
+  async function uploadCroppedDataUrl(dataUrl, fileName) {
     const apiUrl = getApiUrl();
     if (!apiUrl) {
       setUploadStatus('ยังไม่ได้ตั้งค่า Web App URL', 'error');
-      els.edPhotoFile.value = '';
       return;
     }
-
     state.isUploading = true;
     if (els.btnUploadPhoto) {
       els.btnUploadPhoto.disabled = true;
       els.btnUploadPhoto.textContent = 'กำลังอัปโหลด...';
     }
+    if (els.btnCropExisting) els.btnCropExisting.disabled = true;
     if (els.btnSaveEdit) els.btnSaveEdit.disabled = true;
-    setUploadStatus('กำลังย่อขนาดและอัปโหลดขึ้น Google Drive...', '');
+    setUploadStatus('กำลังอัปโหลดภาพที่ครอบตัดขึ้น Google Drive...', '');
 
     try {
-      const compressed = await compressImageToJpeg(file, 1200, 0.82);
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 30000);
       let json;
@@ -1519,9 +1769,9 @@
             sessionToken: state.sessionToken,
             data: {
               species_id: (els.edSpeciesId && els.edSpeciesId.value) || 'SP',
-              fileName: file.name || 'photo.jpg',
+              fileName: fileName || 'cropped.jpg',
               mimeType: 'image/jpeg',
-              base64Data: compressed.dataUrl
+              base64Data: dataUrl
             }
           }),
           signal: controller.signal
@@ -1541,16 +1791,19 @@
 
       els.edPhotoUrl.value = json.photo_url;
       if (els.edPhotoCredit && !els.edPhotoCredit.value.trim()) {
-        els.edPhotoCredit.value = 'พิพิธภัณฑ์สัตว์น้ำหว้ากอ';
+        els.edPhotoCredit.value = 'พิพิธภัณฑ์สัตว์น้ำหว้ากอ (Waghor Aquarium)';
       }
       if (els.edLicense && !els.edLicense.value.trim()) {
-        els.edLicense.value = 'ภาพถ่ายโดยพิพิธภัณฑ์สัตว์น้ำหว้ากอ';
+        els.edLicense.value = 'Waghor Aquarium Internal Photo';
+      }
+      if (json.file_url && els.edPhotoSourceUrl) {
+        els.edPhotoSourceUrl.value = json.file_url;
       }
       updateEditPhotoPreview();
-      setUploadStatus('อัปโหลดภาพเรียบร้อย! กด "บันทึกข้อมูลลงฐานข้อมูล" เพื่อยืนยัน', 'ok');
-      showToast('อัปโหลดภาพขึ้น Google Drive เรียบร้อยแล้ว');
+      setUploadStatus('ครอบตัดและอัปโหลดภาพเรียบร้อย! กด "บันทึกข้อมูลลงฐานข้อมูล" เพื่อยืนยัน', 'ok');
+      showToast('ครอบตัดและอัปโหลดภาพขึ้น Google Drive เรียบร้อยแล้ว');
     } catch (err) {
-      console.error('Upload photo failed:', err);
+      console.error('Upload cropped photo failed:', err);
       const msg = (err && err.name === 'AbortError')
         ? 'อัปโหลดใช้เวลานานเกินกำหนด กรุณาลองใหม่อีกครั้ง'
         : (err && err.message ? err.message : 'อัปโหลดภาพไม่สำเร็จ');
@@ -1562,7 +1815,42 @@
         els.btnUploadPhoto.disabled = false;
         els.btnUploadPhoto.textContent = '📷 ถ่ายภาพ / เลือกรูปจากเครื่อง';
       }
+      if (els.btnCropExisting) els.btnCropExisting.disabled = false;
       if (els.btnSaveEdit) els.btnSaveEdit.disabled = false;
+      if (els.edPhotoFile) els.edPhotoFile.value = '';
+    }
+  }
+
+  async function handlePhotoFileSelected(evt) {
+    const file = evt.target && evt.target.files && evt.target.files[0];
+    if (!file || !state.isAdmin || state.isUploading) return;
+
+    if (!file.type || !file.type.startsWith('image/')) {
+      setUploadStatus('กรุณาเลือกไฟล์รูปภาพเท่านั้น (JPG, PNG, WebP)', 'error');
+      els.edPhotoFile.value = '';
+      return;
+    }
+    if (file.size > 20 * 1024 * 1024) {
+      setUploadStatus('ไฟล์ภาพมีขนาดใหญ่เกิน 20 MB', 'error');
+      els.edPhotoFile.value = '';
+      return;
+    }
+
+    setUploadStatus('กำลังเตรียมภาพสำหรับครอบตัด...', '');
+    try {
+      const normalized = await compressImageToJpeg(file, 2000, 0.92);
+      const img = new Image();
+      img.onload = () => {
+        setUploadStatus('', '');
+        openCropModalWithImage(img, file.name || 'photo.jpg');
+      };
+      img.onerror = () => {
+        setUploadStatus('ไม่สามารถเปิดรูปภาพนี้ได้', 'error');
+      };
+      img.src = normalized.dataUrl;
+    } catch (err) {
+      setUploadStatus((err && err.message) || 'ไม่สามารถอ่านไฟล์ภาพได้', 'error');
+    } finally {
       if (els.edPhotoFile) els.edPhotoFile.value = '';
     }
   }
@@ -1708,6 +1996,98 @@
       els.btnUploadPhoto.addEventListener('click', () => els.edPhotoFile.click());
       els.edPhotoFile.addEventListener('change', handlePhotoFileSelected);
     }
+    if (els.btnCropExisting) {
+      els.btnCropExisting.addEventListener('click', openCropExistingPhoto);
+    }
+    if (els.btnCloseCrop) els.btnCloseCrop.addEventListener('click', closeCropModal);
+    if (els.btnCancelCrop) els.btnCancelCrop.addEventListener('click', closeCropModal);
+    if (els.btnCropReset) {
+      els.btnCropReset.addEventListener('click', () => {
+        cropState.rot90 = 0;
+        resetCropTransform();
+      });
+    }
+    if (els.btnCropRotLeft) {
+      els.btnCropRotLeft.addEventListener('click', () => {
+        cropState.rot90 = (cropState.rot90 - 90) % 360;
+        resetCropTransform();
+      });
+    }
+    if (els.btnCropRotRight) {
+      els.btnCropRotRight.addEventListener('click', () => {
+        cropState.rot90 = (cropState.rot90 + 90) % 360;
+        resetCropTransform();
+      });
+    }
+    if (els.cropPresetGroup) {
+      els.cropPresetGroup.addEventListener('click', (e) => {
+        const btn = e.target.closest('.crop-preset-btn');
+        if (!btn) return;
+        cropState.ratioMode = btn.getAttribute('data-ratio') || '4:3';
+        els.cropPresetGroup.querySelectorAll('.crop-preset-btn').forEach((b) => {
+          b.classList.toggle('active', b === btn);
+        });
+        resetCropTransform();
+      });
+    }
+    if (els.cropZoomRange) {
+      els.cropZoomRange.addEventListener('input', (e) => {
+        cropState.zoom = parseFloat(e.target.value) || 1;
+        if (els.cropZoomVal) els.cropZoomVal.textContent = Math.round(cropState.zoom * 100) + '%';
+        renderCropCanvas();
+      });
+    }
+    if (els.cropAngleRange) {
+      els.cropAngleRange.addEventListener('input', (e) => {
+        cropState.tiltDeg = parseFloat(e.target.value) || 0;
+        if (els.cropAngleVal) els.cropAngleVal.textContent = cropState.tiltDeg.toFixed(1) + '°';
+        renderCropCanvas();
+      });
+    }
+    if (els.cropCanvas) {
+      els.cropCanvas.addEventListener('pointerdown', (e) => {
+        cropState.dragging = true;
+        cropState.lastX = e.clientX;
+        cropState.lastY = e.clientY;
+        if (els.cropCanvas.setPointerCapture) els.cropCanvas.setPointerCapture(e.pointerId);
+      });
+      els.cropCanvas.addEventListener('pointermove', (e) => {
+        if (!cropState.dragging) return;
+        const rect = els.cropCanvas.getBoundingClientRect();
+        const scaleX = rect.width ? (els.cropCanvas.width / rect.width) : 1;
+        const scaleY = rect.height ? (els.cropCanvas.height / rect.height) : 1;
+        cropState.offsetX += (e.clientX - cropState.lastX) * scaleX;
+        cropState.offsetY += (e.clientY - cropState.lastY) * scaleY;
+        cropState.lastX = e.clientX;
+        cropState.lastY = e.clientY;
+        renderCropCanvas();
+      });
+      const stopDrag = () => { cropState.dragging = false; };
+      els.cropCanvas.addEventListener('pointerup', stopDrag);
+      els.cropCanvas.addEventListener('pointercancel', stopDrag);
+      els.cropCanvas.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const delta = e.deltaY < 0 ? 0.08 : -0.08;
+        cropState.zoom = Math.min(3.5, Math.max(1, cropState.zoom + delta));
+        if (els.cropZoomRange) els.cropZoomRange.value = String(cropState.zoom);
+        if (els.cropZoomVal) els.cropZoomVal.textContent = Math.round(cropState.zoom * 100) + '%';
+        renderCropCanvas();
+      }, { passive: false });
+    }
+    if (els.btnApplyCrop) {
+      els.btnApplyCrop.addEventListener('click', async () => {
+        if (!cropState.img || state.isUploading) return;
+        try {
+          const dataUrl = renderCropCanvas(true, 1200);
+          const fName = cropState.fileName;
+          closeCropModal();
+          await uploadCroppedDataUrl(dataUrl, fName);
+        } catch (err) {
+          console.error('Export cropped image failed:', err);
+          showToast('ไม่สามารถส่งออกภาพที่ครอบตัดได้ (อาจติดสิทธิ์ CORS ของลิงก์ภายนอก)', 'error');
+        }
+      });
+    }
 
     if (els.btnCloseApi) els.btnCloseApi.addEventListener('click', closeApiModal);
     if (els.btnCancelApi) els.btnCancelApi.addEventListener('click', closeApiModal);
@@ -1715,6 +2095,7 @@
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        if (els.cropModal && !els.cropModal.hidden) { closeCropModal(); return; }
         closeEditModal();
         closeApiModal();
       }
