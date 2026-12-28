@@ -2339,7 +2339,7 @@ body {
 .waka-more-menu {
   position: fixed;
   left: 50%;
-  bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(90px + env(safe-area-inset-bottom, 0px));
   transform: translateX(-50%);
   width: min(calc(100% - 32px), 340px);
   padding: 8px;
@@ -2369,6 +2369,187 @@ body {
 }
 .waka-sr-only {
   position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap;
+}
+
+/* ==================== FLOATING STICKY SAVE BAR (AquaLog Pattern) ==================== */
+:is(a, button, input, select, textarea, [tabindex]) {
+  scroll-margin-bottom: calc(176px + env(safe-area-inset-bottom, 0px));
+}
+body {
+  padding-bottom: calc(176px + env(safe-area-inset-bottom, 0px)) !important;
+}
+.toast {
+  bottom: calc(160px + var(--sab));
+}
+.waka-pill-nav {
+  bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+  height: 60px;
+}
+.waka-pill-mascot {
+  height: 60px;
+}
+/* Compact mascot lift so crown stays cleanly below #voteStickyBar */
+.waka-pill-mascot img {
+  width: 76px;
+  height: 76px;
+  transform: translateY(-10px);
+}
+.waka-pill-mascot:hover img,
+.waka-pill-mascot:active img {
+  transform: translateY(-14px) scale(1.04);
+}
+.vote-sticky-bar {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+  width: min(calc(100% - 24px), 620px);
+  z-index: 46;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(15, 35, 58, 0.14);
+  border-radius: 16px;
+  padding: 8px 10px 8px 14px;
+  box-shadow: 0 8px 24px rgba(11, 31, 58, 0.14), 0 1px 3px rgba(11, 31, 58, 0.06);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+.vote-sticky-bar.has-selection {
+  border-color: rgba(11, 116, 184, 0.36);
+  box-shadow: 0 10px 28px rgba(3, 105, 161, 0.18), 0 1px 3px rgba(11, 31, 58, 0.06);
+}
+@keyframes voteBarPulse {
+  0% { transform: translateX(-50%) scale(1); }
+  40% { transform: translateX(-50%) scale(1.018); }
+  100% { transform: translateX(-50%) scale(1); }
+}
+.vote-sticky-bar.is-pulse {
+  animation: voteBarPulse 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.vote-sticky-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.vote-sticky-summary {
+  min-width: 0;
+  flex: 1;
+  text-align: left;
+  padding: 2px 4px 2px 0;
+  border-radius: 10px;
+  display: block;
+}
+.vote-sticky-main-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.vote-sticky-main {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 0.86rem;
+  line-height: 1.25;
+  color: #0B1F3A;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vote-sticky-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--accent-sky-soft);
+  color: #075385;
+  font-family: var(--font-head);
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+.vote-sticky-pill[hidden] {
+  display: none !important;
+}
+.vote-sticky-sub {
+  font-size: 0.76rem;
+  line-height: 1.3;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 1px;
+}
+.vote-sticky-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 12px;
+  background: #0B1F3A;
+  color: #FFFFFF;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 0.88rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(11, 31, 58, 0.22);
+  transition: transform 140ms ease, background 180ms ease, box-shadow 180ms ease;
+  touch-action: pan-x pan-y;
+}
+.vote-sticky-btn:hover {
+  background: #132F54;
+}
+.vote-sticky-btn.is-ready {
+  background: linear-gradient(135deg, #0369A1, #0B74B8);
+  box-shadow: 0 6px 16px rgba(3, 105, 161, 0.34);
+}
+.vote-sticky-btn.is-ready:hover {
+  background: linear-gradient(135deg, #075985, #0369A1);
+}
+.vote-sticky-btn.is-voted {
+  background: var(--fav);
+  box-shadow: 0 4px 12px rgba(217, 130, 11, 0.28);
+}
+.vote-sticky-btn.is-voted:hover {
+  background: var(--fav-hover);
+}
+.vote-sticky-btn:active {
+  transform: scale(0.96);
+}
+.vote-sticky-btn svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+.vote-sticky-btn:focus-visible,
+.vote-sticky-summary:focus-visible {
+  outline: 2.5px solid var(--accent-sky);
+  outline-offset: 2px;
+}
+@media (max-width: 420px) {
+  .vote-sticky-bar {
+    padding: 8px 8px 8px 12px;
+  }
+  .vote-sticky-btn {
+    padding: 0 13px;
+    font-size: 0.84rem;
+  }
+}
+@media print {
+  .vote-sticky-bar { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vote-sticky-bar, .vote-sticky-btn {
+    transition: none !important;
+    animation: none !important;
+  }
 }
 
     /* ==================== PHASE 2: OFFLINE BANNER, SKELETON & RETRY ==================== */
@@ -3529,6 +3710,23 @@ body {
     </footer>
   </main>
 
+  <!-- ==================== FLOATING STICKY SAVE BAR (Follows Scroll) ==================== -->
+  <div id="voteStickyBar" class="vote-sticky-bar" role="region" aria-label="สรุปและปุ่มบันทึกผลโหวต">
+    <div class="vote-sticky-inner">
+      <button type="button" id="btnStickySummary" class="vote-sticky-summary" aria-label="เปิดสรุปและบันทึกผลโหวต">
+        <div class="vote-sticky-main-row">
+          <span id="stickyVoteMain" class="vote-sticky-main">ยังไม่ได้เลือกตู้</span>
+          <span id="stickyVoteCount" class="vote-sticky-pill" hidden>0</span>
+        </div>
+        <div id="stickyVoteSub" class="vote-sticky-sub">เลือกตู้ที่ชอบ แจ้งปรับปรุง หรือฝากข้อเสนอแนะ</div>
+      </button>
+      <button type="button" id="btnStickySaveVote" class="vote-sticky-btn" aria-label="สรุปและบันทึกผลโหวต">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        <span id="stickySaveLabel">บันทึกโหวต</span>
+      </button>
+    </div>
+  </div>
+
   <!-- ==================== FLOATING BOTTOM SUMMARY BAR ==================== -->
   <nav class="waka-pill-nav" aria-label="แถบนำทางและส่งผลโหวต">
     <button type="button" id="btnNavCards" class="waka-pill-btn active" data-nav-view="cards" aria-current="page">
@@ -4396,11 +4594,57 @@ body {
           submitBtnText.textContent = "ฝากความเห็น / ส่ง";
         }
 
+        const stickyBarEl = document.getElementById("voteStickyBar");
+        const stickyMainEl = document.getElementById("stickyVoteMain");
+        const stickySubEl = document.getElementById("stickyVoteSub");
+        const stickyCountEl = document.getElementById("stickyVoteCount");
+        const stickyBtnEl = document.getElementById("btnStickySaveVote");
+        const stickyLblEl = document.getElementById("stickySaveLabel");
+        if (stickyBarEl && stickyMainEl && stickySubEl && stickyBtnEl && stickyLblEl) {
+          const hasSelection = !voted && (parts.length > 0 || fixCount > 0);
+          stickyBarEl.classList.toggle("has-selection", hasSelection);
+          stickyBtnEl.classList.toggle("is-ready", hasSelection);
+          stickyBtnEl.classList.toggle("is-voted", voted);
+          if (stickyCountEl) {
+            if (hasSelection) {
+              stickyCountEl.textContent = `${totalSelected} รายการ`;
+              stickyCountEl.hidden = false;
+            } else {
+              stickyCountEl.hidden = true;
+            }
+          }
+          if (voted) {
+            stickyMainEl.textContent = "วันนี้คุณร่วมโหวตแล้ว";
+            stickySubEl.textContent = "จำกัด 1 สิทธิ์/เครื่อง/วัน • แตะเพื่อดูอันดับโหวต";
+            stickyLblEl.textContent = "ดูอันดับโหวต";
+          } else if (hasSelection) {
+            stickyMainEl.textContent = parts.length ? `ชอบ: ${parts.join(" • ")}` : `แจ้งปรับปรุง ${fixCount} ตู้`;
+            stickySubEl.textContent = fixCount > 0 && parts.length > 0
+              ? `แจ้งปรับปรุง ${fixCount} ตู้ • กดบันทึกเพื่อยืนยันส่งโหวต`
+              : (favCount === 2
+                ? "เลือกครบ 2/2 โซนแล้ว • กดบันทึกโหวตได้เลย"
+                : "เลือกได้อีกโซน หรือกดบันทึกโหวตได้เลย");
+            stickyLblEl.textContent = "บันทึกโหวต";
+          } else {
+            stickyMainEl.textContent = "ยังไม่ได้เลือกตู้";
+            stickySubEl.textContent = "เลือกตู้ที่ชอบ แจ้งปรับปรุง หรือฝากข้อเสนอแนะ";
+            stickyLblEl.textContent = "บันทึกโหวต";
+          }
+        }
+
         document.getElementById("alreadyVotedBanner").classList.toggle("is-visible", voted);
         document.getElementById("adminTestModeBanner").classList.toggle("is-visible", isAdminTestMode());
 
         renderTankCards();
         renderMapPins();
+      }
+
+      function pulseStickySaveBar() {
+        const bar = document.getElementById("voteStickyBar");
+        if (!bar) return;
+        bar.classList.remove("is-pulse");
+        void bar.offsetWidth;
+        bar.classList.add("is-pulse");
       }
 
       // ==================== ACTIONS: FAV / FIX / DETAIL ====================
@@ -4438,6 +4682,7 @@ body {
         state.pendingSubmitRecord = null;
         syncAllUI();
         if (state.activeDetailTankId === tank.id) refreshDetailButtons(tank);
+        pulseStickySaveBar();
 
         const triggerPop = (el) => {
           if (!el) return;
@@ -4554,6 +4799,7 @@ body {
         syncAllUI();
         if (state.activeDetailTankId === tank.id) refreshDetailButtons(tank);
         showToast(`บันทึกการแจ้งปรับปรุง ${tank.code} แล้ว`);
+        pulseStickySaveBar();
       }
 
       function restoreRemovedSelectionSlot(snap) {
@@ -6105,6 +6351,10 @@ body {
 
         // Submit & Leaderboard bottom-nav interactions
         document.getElementById("btnOpenSubmitSheet").addEventListener("click", openSubmitModal);
+        const btnStickySave = document.getElementById("btnStickySaveVote");
+        if (btnStickySave) btnStickySave.addEventListener("click", openSubmitModal);
+        const btnStickySum = document.getElementById("btnStickySummary");
+        if (btnStickySum) btnStickySum.addEventListener("click", openSubmitModal);
         const btnNavLeaderboard = document.getElementById("btnNavLeaderboard");
         if (btnNavLeaderboard) btnNavLeaderboard.addEventListener("click", openLeaderboardModal);
         document.getElementById("btnResetSelections").addEventListener("click", () => resetAllSelections(false));

@@ -1742,6 +1742,57 @@ html[data-theme="dark"] .ac-check-chip.is-warn {
   }
 }
 
+/* === FLOATING STICKY SAVE ACTION BAR (AquaLog-inspired) === */
+.ac-floating-save-bar {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  max-width: 960px;
+  margin: 0 auto;
+  z-index: 46;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid #DCE2EE;
+  box-shadow: 0 10px 28px rgba(11, 31, 58, 0.14);
+  padding: 10px 12px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.ac-floating-save-bar--matrix {
+  bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+}
+.ac-floating-save-bar--daily {
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+}
+.ac-floating-save-bar.is-dirty {
+  border-color: rgba(0, 47, 167, 0.36);
+  box-shadow: 0 10px 28px rgba(0, 47, 167, 0.16);
+}
+body.has-matrix-sticky-bar {
+  padding-bottom: calc(204px + env(safe-area-inset-bottom, 0px));
+}
+body.has-matrix-sticky-bar .waka-pill-mascot img {
+  width: 78px !important;
+  height: 78px !important;
+  transform: translateY(-12px) !important;
+}
+body.has-matrix-sticky-bar .waka-pill-mascot:hover img,
+body.has-matrix-sticky-bar .waka-pill-mascot:active img {
+  transform: translateY(-16px) scale(1.04) !important;
+}
+html[data-theme="dark"] .ac-floating-save-bar {
+  background: rgba(15, 23, 42, 0.94) !important;
+  border-color: rgba(148, 163, 184, 0.24) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48) !important;
+}
+html[data-theme="dark"] .ac-floating-save-bar.is-dirty {
+  border-color: rgba(96, 165, 250, 0.5) !important;
+}
+@media print {
+  .ac-floating-save-bar { display: none !important; }
+}
+
 </style>
 <style id="waghor-no-zoom-css">*,*::before,*::after{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y;}html,body{touch-action:pan-x pan-y!important;-ms-touch-action:pan-x pan-y!important;}@supports (-webkit-touch-callout:none){input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:max(16px,1em)!important;}}</style><script id="waghor-no-zoom-js">(function(){var o={passive:false,capture:true};var p=function(e){if(e.cancelable!==false)e.preventDefault();};var t=function(e){if((e.touches&&e.touches.length>1)||(typeof e.scale==="number"&&e.scale!==1)){if(e.cancelable!==false)e.preventDefault();}};["gesturestart","gesturechange","gestureend"].forEach(function(ev){document.addEventListener(ev,p,o);window.addEventListener(ev,p,o);});document.addEventListener("touchstart",t,o);document.addEventListener("touchmove",t,o);})();</script>
 </head>
@@ -1951,6 +2002,25 @@ html[data-theme="dark"] .ac-check-chip.is-warn {
     </section>
   
   </main>
+
+  <!-- Floating Sticky Save Bar for 1-31 Matrix Tab (always reachable above bottom nav) -->
+  <div id="matrix-sticky-bar" class="ac-floating-save-bar ac-floating-save-bar--matrix no-print hidden" role="region" aria-label="แถบปุ่มบันทึกตารางติ๊กตรง">
+    <div class="flex items-center justify-between gap-2.5">
+      <div class="min-w-0 flex-1">
+        <div id="matrix-sticky-main" class="text-xs font-bold text-[#111318] truncate">ตารางติ๊กตรง (1-31)</div>
+        <div id="matrix-sticky-sub" class="text-[11px] text-[#57606F] truncate">แตะในช่องเพื่อติ๊ก แล้วกดบันทึกได้ทันที</div>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="btn-matrix-sticky-discard" type="button" class="hidden min-w-[44px] min-h-[44px] px-3 rounded-xl hairline-all bg-white hover:bg-[#F7F7F8] text-xs font-semibold text-[#4B5162]">
+          ยกเลิก
+        </button>
+        <button id="btn-matrix-sticky-save" type="button" disabled class="min-w-[44px] min-h-[44px] px-4 rounded-xl bg-[#002FA7] hover:bg-[#002380] disabled:opacity-40 text-white text-sm font-bold shadow-xs flex items-center gap-1.5 shrink-0 transition">
+          <i data-lucide="save" class="w-4 h-4"></i>
+          <span id="btn-matrix-sticky-save-label">บันทึกทั้งหมด</span>
+        </button>
+      </div>
+    </div>
+  </div>
 
   <nav class="waka-pill-nav no-print" aria-label="เมนูหลัก">
     <button type="button" data-tab="daily" class="nav-tab waka-pill-btn active">
@@ -3157,6 +3227,11 @@ html[data-theme="dark"] .ac-check-chip.is-warn {
         document.getElementById('view-matrix').classList.toggle('hidden', state.activeTab !== 'matrix');
         document.getElementById('view-overview').classList.toggle('hidden', state.activeTab !== 'overview');
         document.getElementById('view-export').classList.toggle('hidden', state.activeTab !== 'export');
+
+        const isMatrixTab = state.activeTab === 'matrix';
+        const matrixStickyBar = document.getElementById('matrix-sticky-bar');
+        if (matrixStickyBar) matrixStickyBar.classList.toggle('hidden', !isMatrixTab);
+        document.body.classList.toggle('has-matrix-sticky-bar', isMatrixTab);
       }
 
       // =========================================================================
@@ -3586,23 +3661,44 @@ html[data-theme="dark"] .ac-check-chip.is-warn {
             '<textarea id="input-daily-note" rows="2" placeholder="ระบุรายละเอียดเพิ่มเติม เช่น ชื่อยา, ค่าความเค็ม, อาการสัตว์น้ำที่ผิดปกติ..." class="w-full p-3 hairline-all text-sm bg-white">' + escapeHtml(state.draft.note) + '</textarea>' +
           '</div>' +
 
-          // Sticky Save Action Bar (bottom nav is hidden while form is open)
-          '<div class="fixed left-0 right-0 z-40 bg-white hairline-t p-3 shadow-[0_-4px_16px_rgba(11,31,58,0.08)]" style="bottom:env(safe-area-inset-bottom, 0px);">' +
-            '<div class="max-w-5xl mx-auto flex items-center gap-2">' +
-              '<button id="btn-save-only" type="button" ' + (state.isSaving ? 'disabled aria-busy="true" ' : '') + 'class="flex-1 h-12 bg-[#002FA7] hover:bg-[#002380] disabled:opacity-60 text-white font-bold text-sm flex items-center justify-center gap-2' + (state.isSaving ? ' wmi-btn-loading' : '') + '">' +
-                '<i data-lucide="save" class="w-4 h-4"></i>' +
-                '<span>' + (state.isSaving ? 'กำลังบันทึก...' : 'บันทึกข้อมูล') + '</span>' +
-              '</button>' +
-              (hasNext
-                ? '<button id="btn-save-next" type="button" ' + (state.isSaving ? 'disabled aria-busy="true" ' : '') + 'class="h-12 px-4 hairline-all bg-[#EEF2FC] hover:bg-[#DFE7FA] text-[#002FA7] font-bold text-sm flex items-center gap-1.5 shrink-0' + (state.isSaving ? ' wmi-btn-loading' : '') + '">' +
-                    '<span>บันทึก & ตู้ถัดไป</span><i data-lucide="arrow-right" class="w-4 h-4"></i>' +
-                  '</button>'
-                : '') +
+          // Floating Sticky Save Action Bar (AquaLog-inspired, bottom nav is hidden while form is open)
+          '<div id="daily-sticky-bar" class="ac-floating-save-bar ac-floating-save-bar--daily no-print" role="region" aria-label="แถบปุ่มบันทึกข้อมูลตู้">' +
+            '<div class="flex items-center justify-between gap-2.5">' +
+              '<div class="min-w-0 flex-1 hidden sm:block">' +
+                '<div id="daily-sticky-main" class="text-xs font-bold text-[#111318] truncate">' + escapeHtml(tank.tank_id + ' — ' + tank.tank_name) + '</div>' +
+                '<div id="daily-sticky-sub" class="text-[11px] text-[#57606F] truncate">' + escapeHtml(shiftName) + ' • แตะบันทึกได้ทันที</div>' +
+              '</div>' +
+              '<div class="flex items-center gap-2 flex-1 sm:flex-initial">' +
+                '<button id="btn-save-only" type="button" ' + (state.isSaving ? 'disabled aria-busy="true" ' : '') + 'class="flex-1 sm:flex-initial min-h-[44px] h-11 px-4 rounded-xl bg-[#002FA7] hover:bg-[#002380] disabled:opacity-60 text-white font-bold text-sm shadow-xs flex items-center justify-center gap-1.5 transition' + (state.isSaving ? ' wmi-btn-loading' : '') + '">' +
+                  '<i data-lucide="save" class="w-4 h-4"></i>' +
+                  '<span>' + (state.isSaving ? 'กำลังบันทึก...' : 'บันทึกข้อมูล') + '</span>' +
+                '</button>' +
+                (hasNext
+                  ? '<button id="btn-save-next" type="button" ' + (state.isSaving ? 'disabled aria-busy="true" ' : '') + 'class="min-h-[44px] h-11 px-3.5 rounded-xl hairline-all bg-[#EEF2FC] hover:bg-[#DFE7FA] text-[#002FA7] font-bold text-sm flex items-center gap-1.5 shrink-0 transition' + (state.isSaving ? ' wmi-btn-loading' : '') + '">' +
+                      '<span>บันทึก & ตู้ถัดไป</span><i data-lucide="arrow-right" class="w-4 h-4"></i>' +
+                    '</button>'
+                  : '') +
+              '</div>' +
             '</div>' +
           '</div>';
 
         // Inline SVG checkmark for zero-rebuild surgical DOM updates (low INP)
         const INLINE_CHECK_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+
+        function syncDailyStickySummary_() {
+          const subEl = document.getElementById('daily-sticky-sub');
+          const barEl = document.getElementById('daily-sticky-bar');
+          if (!subEl) return;
+          const filled = ['tank', 'health', 'pump', 'air'].filter(function (k) { return !!sData[k]; }).length;
+          const hasAbn = ['tank', 'health', 'pump', 'air'].some(function (k) { return sData[k] === 'abnormal'; });
+          if (filled === 4) {
+            subEl.textContent = shiftName + (hasAbn ? ' • ตรวจครบ 4/4 (พบผิดปกติ)' : ' • ตรวจครบ 4/4 พร้อมบันทึก');
+          } else {
+            subEl.textContent = shiftName + ' • ตรวจแล้ว ' + filled + '/4 ข้อหลัก';
+          }
+          if (barEl) barEl.classList.toggle('is-dirty', filled > 0);
+        }
+        syncDailyStickySummary_();
 
         function syncStatusButtons_(key) {
           const val = sData[key];
@@ -3612,6 +3708,7 @@ html[data-theme="dark"] .ac-check-chip.is-warn {
             b.classList.toggle('is-bad', val === 'abnormal' && bv === 'abnormal');
             b.setAttribute('aria-pressed', val === bv ? 'true' : 'false');
           });
+          syncDailyStickySummary_();
         }
 
         function syncSwitchRow_(btn, checked) {
@@ -4194,20 +4291,57 @@ html[data-theme="dark"] .ac-check-chip.is-warn {
       }
 
       function updateMatrixSaveButtons() {
-        const dirtyCount = Object.keys(state.matrixDirtyDates).length + (state.matrixCustomDirty ? 1 : 0);
+        const dDays = Object.keys(state.matrixDirtyDates).length;
+        const dirtyCount = dDays + (state.matrixCustomDirty ? 1 : 0);
+        const isDisabled = state.isSaving || dirtyCount === 0;
+        const saveText = state.isSaving
+          ? 'กำลังบันทึก...'
+          : (dDays > 0 ? ('บันทึกทั้งหมด (' + dDays + ' วัน)') : 'บันทึกทั้งหมด');
+
         const btnSave = document.getElementById('btn-matrix-save');
         const btnLabel = document.getElementById('btn-matrix-save-label');
         const btnDiscard = document.getElementById('btn-matrix-discard');
-        if (!btnSave) return;
-
-        btnSave.disabled = state.isSaving || dirtyCount === 0;
-        if (state.isSaving) {
-          btnLabel.textContent = 'กำลังบันทึก...';
-        } else {
-          const dDays = Object.keys(state.matrixDirtyDates).length;
-          btnLabel.textContent = dDays > 0 ? ('บันทึกทั้งหมด (' + dDays + ' วัน)') : (state.matrixCustomDirty ? 'บันทึกทั้งหมด' : 'บันทึกทั้งหมด');
+        if (btnSave) {
+          btnSave.disabled = isDisabled;
+          if (btnLabel) btnLabel.textContent = saveText;
+          if (btnDiscard) btnDiscard.classList.toggle('hidden', dirtyCount === 0 || state.isSaving);
         }
-        btnDiscard.classList.toggle('hidden', dirtyCount === 0 || state.isSaving);
+
+        const stickyBar = document.getElementById('matrix-sticky-bar');
+        const stickySave = document.getElementById('btn-matrix-sticky-save');
+        const stickyLabel = document.getElementById('btn-matrix-sticky-save-label');
+        const stickyDiscard = document.getElementById('btn-matrix-sticky-discard');
+        const stickyMain = document.getElementById('matrix-sticky-main');
+        const stickySub = document.getElementById('matrix-sticky-sub');
+        const tank = state.tanks.find(function (t) { return t.tank_id === state.matrixTankId; });
+        const tankLabel = tank ? (tank.tank_id + ' — ' + tank.tank_name) : 'ตารางติ๊กตรง (1-31)';
+
+        if (stickySave) stickySave.disabled = isDisabled;
+        if (stickyLabel) {
+          stickyLabel.textContent = state.isSaving
+            ? 'กำลังบันทึก...'
+            : (dDays > 0 ? ('บันทึก (' + dDays + ' วัน)') : 'บันทึกทั้งหมด');
+        }
+        if (stickyDiscard) stickyDiscard.classList.toggle('hidden', dirtyCount === 0 || state.isSaving);
+        if (stickyBar) stickyBar.classList.toggle('is-dirty', dirtyCount > 0);
+        if (stickyMain) {
+          if (dDays > 0) {
+            stickyMain.textContent = 'แก้ไขแล้ว ' + dDays + ' วัน • ' + tankLabel;
+          } else if (state.matrixCustomDirty) {
+            stickyMain.textContent = 'แก้ไขรายการเพิ่มเติม • ' + tankLabel;
+          } else {
+            stickyMain.textContent = tankLabel;
+          }
+        }
+        if (stickySub) {
+          if (state.isSaving) {
+            stickySub.textContent = 'กำลังส่งข้อมูลลงชีต...';
+          } else if (dirtyCount > 0) {
+            stickySub.textContent = 'แตะปุ่มบันทึกด้านขวาเพื่อส่งข้อมูลทันที';
+          } else {
+            stickySub.textContent = 'แตะในช่องเพื่อติ๊ก • แตะเลขวันเพื่อเติมปกติทั้งวัน';
+          }
+        }
       }
 
       function renderMatrixView() {
@@ -4645,13 +4779,14 @@ html[data-theme="dark"] .ac-check-chip.is-warn {
           }
         } finally {
           state.isSaving = false;
+          ['btn-matrix-save', 'btn-matrix-sticky-save'].forEach(function (bid) {
+            const b = document.getElementById(bid);
+            if (b) {
+              b.removeAttribute('aria-busy');
+              b.classList.remove('wmi-btn-loading');
+            }
+          });
           renderMatrixView();
-          const liveMatrixBtn = document.getElementById('btn-matrix-save');
-          if (liveMatrixBtn) {
-            liveMatrixBtn.disabled = false;
-            liveMatrixBtn.removeAttribute('aria-busy');
-            liveMatrixBtn.classList.remove('wmi-btn-loading');
-          }
         }
       }
 
@@ -4842,8 +4977,7 @@ html[data-theme="dark"] .ac-check-chip.is-warn {
           initMatrixDraftForTank();
           renderMatrixView();
         });
-        document.getElementById('btn-matrix-save').addEventListener('click', async function (e) {
-          const btn = e.currentTarget;
+        const handleMatrixSaveClick = async function (btn) {
           try {
             if (window.WaghorMicroUX && typeof window.WaghorMicroUX.withLoading === 'function') {
               await window.WaghorMicroUX.withLoading(btn, function () {
@@ -4854,18 +4988,28 @@ html[data-theme="dark"] .ac-check-chip.is-warn {
             }
           } finally {
             state.isSaving = false;
-            const liveMatrixBtn = document.getElementById('btn-matrix-save');
-            if (liveMatrixBtn) {
-              liveMatrixBtn.disabled = false;
-              liveMatrixBtn.removeAttribute('aria-busy');
-              liveMatrixBtn.classList.remove('wmi-btn-loading');
-            }
+            ['btn-matrix-save', 'btn-matrix-sticky-save'].forEach(function (bid) {
+              const b = document.getElementById(bid);
+              if (b) {
+                b.removeAttribute('aria-busy');
+                b.classList.remove('wmi-btn-loading');
+              }
+            });
+            updateMatrixSaveButtons();
           }
-        });
-        document.getElementById('btn-matrix-discard').addEventListener('click', function () {
+        };
+        const handleMatrixDiscardClick = function () {
           initMatrixDraftForTank();
           renderMatrixView();
           showToast('ยกเลิกการแก้ไขที่ยังไม่บันทึกแล้ว');
+        };
+        ['btn-matrix-save', 'btn-matrix-sticky-save'].forEach(function (bid) {
+          const el = document.getElementById(bid);
+          if (el) el.addEventListener('click', function (e) { handleMatrixSaveClick(e.currentTarget); });
+        });
+        ['btn-matrix-discard', 'btn-matrix-sticky-discard'].forEach(function (bid) {
+          const el = document.getElementById(bid);
+          if (el) el.addEventListener('click', handleMatrixDiscardClick);
         });
 
         // Overview Filters
