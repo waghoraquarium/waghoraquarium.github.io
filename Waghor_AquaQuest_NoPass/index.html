@@ -1414,13 +1414,13 @@ body.anim-paused #startSwim .rays,body.anim-paused #startSwim .sbub,body.anim-pa
 .wmi-toast-stack{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:2147482000;display:flex;flex-direction:column;gap:8px;width:min(92vw,420px);pointer-events:none}
 .wmi-toast{position:relative;overflow:hidden;pointer-events:auto;background:#0F172A;color:#F8FAFC;border:1px solid rgba(148,163,184,.28);border-radius:12px;padding:10px 12px 13px;box-shadow:0 12px 28px rgba(2,6,23,.42);display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13.5px;line-height:1.35}
 .wmi-toast-msg{flex:1;min-width:0}
-.wmi-toast-undo{min-height:36px;padding:4px 12px;border:0;border-radius:8px;background:#38BDF8;color:#0B1F3A;font-weight:700;font-size:13px;cursor:pointer;flex-shrink:0;touch-action: pan-x pan-y}
+.wmi-toast-undo{min-height:36px;padding:4px 12px;border:0;border-radius:8px;background:#38BDF8;color:#0B1F3A;font-weight:700;font-size:13px;cursor:pointer;flex-shrink:0;touch-action:manipulation}
 .wmi-toast-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:#38BDF8;transform-origin:left;animation:wmi-countdown var(--wmi-toast-dur,5000ms) linear forwards}
 .wmi-ptr-indicator{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translate(-50%,-120%);z-index:2147481000;pointer-events:none;transition:transform 160ms ease,opacity 160ms ease;opacity:0;display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:#0F172A;color:#F8FAFC;font-size:12.5px;font-weight:700;box-shadow:0 8px 22px rgba(2,6,23,.32)}
 .wmi-ptr-indicator.is-pulling,.wmi-ptr-indicator.is-refreshing{opacity:1;transform:translate(-50%,0)}
 .wmi-ptr-spinner{width:14px;height:14px;border:2px solid #38BDF8;border-right-color:transparent;border-radius:999px;display:inline-block}
 .wmi-ptr-indicator.is-refreshing .wmi-ptr-spinner{animation:wmi-spin .7s linear infinite}
-[role="switch"]{cursor:pointer;touch-action: pan-x pan-y}
+[role="switch"]{cursor:pointer;touch-action:manipulation}
 :where([role="switch"]:focus-visible){outline:2.5px solid #0284C7;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){
   .wmi-btn-loading::after,.wmi-ptr-indicator.is-refreshing .wmi-ptr-spinner{animation:none}
@@ -2700,6 +2700,8 @@ function createDefaultState(){
     school:'',
     rated:false,
     fbStar:0,
+    sessionId:'',
+    sessionStarted:false,
     activeView:'viewStart',
     activeStageId:firstId,
     createdAt:now,
@@ -2727,6 +2729,8 @@ function load(){
         base.school=typeof d.school==='string'?d.school.slice(0,150):'';
         base.rated=Boolean(d.rated);
         base.fbStar=(Number.isInteger(d.fbStar)&&d.fbStar>=1&&d.fbStar<=5)?d.fbStar:0;
+        base.sessionId=typeof d.sessionId==='string'?d.sessionId.slice(0,60):'';
+        base.sessionStarted=Boolean(d.sessionStarted);
         base.activeView=typeof d.activeView==='string'?d.activeView:'viewStart';
         base.activeStageId=Number(d.activeStageId)||STAGES_DATA[0].id;
         base.createdAt=Number(d.createdAt)||now;
@@ -3328,12 +3332,12 @@ function renderStart(){
   if(dc) dc.textContent=L('พัฒนาโดย นราธิป ลีธีระ (นักวิชาการศึกษา) งานส่งเสริมวิชาการ และพัฒนาสื่อ กลุ่มพิพิธภัณฑ์สัตว์น้ำ','Developed by Narathip Leeteera (Education Officer)');
   if(typeof renderInAppModal==='function') renderInAppModal();
 }
-function enterApp(){sfx.tap();go('viewMap');askName()}
+function enterApp(){sfx.tap();if(!S.sessionStarted){ensurePlaySessionId();S.sessionStarted=true;save();trackPlaySession('start',0);}go('viewMap');askName()}
 function askName(){if(!S.name){if(window._nmNameVal)window._nmNameVal.reset();document.getElementById('nameModal').classList.add('show')}}
 function saveName(){
   const n=document.getElementById('nmName').value.trim();
   if(!n){if(window._nmNameVal)window._nmNameVal.validateNow();return toast(L('กรุณาใส่ชื่อก่อนนะ','Please enter your name first'))}
-  S.name=n;save();document.getElementById('nameModal').classList.remove('show');renderMap();renderStart();
+  S.name=n;if(!S.sessionStarted){ensurePlaySessionId();S.sessionStarted=true;}save();trackPlaySession('name',0);document.getElementById('nameModal').classList.remove('show');renderMap();renderStart();
 }
 
 /* =========================================================================
@@ -3559,6 +3563,7 @@ function finishStage(id,score,max,factSummary,reviewList=[]){
     if(nxt && S.stages[nxt]) S.stages[nxt].unlocked=true;
   }
   save();
+  trackPlaySession('stage',id);
   pass?sfx.win():sfx.lose();
 
   const reviewHTML = resolvedReviews.length ? `
@@ -6142,6 +6147,8 @@ const SURVEY_CONFIG={
 };
 
 let curFbStar=0;
+let fbSubmitting=false;
+
 function getActiveWebhookUrl(){
   return (SURVEY_CONFIG.sheetWebhookUrl || '').trim();
 }
@@ -6180,6 +6187,121 @@ function selectFbStar(n){
 
 /* ---------- คิวส่งซ้ำ: เก็บชั่วคราวเฉพาะรายการที่ยังส่งไม่สำเร็จ แล้วลบทิ้งทันทีเมื่อ Sheet ตอบรับ ---------- */
 const GAME_VERSION='nopass';
+/* ---------- ระบบนับยอดผู้เล่น (ผ่าน/ไม่ผ่าน) แยกเวอร์ชัน Pass & NoPass (ตัดฝั่ง Admin ออก) ---------- */
+const SESSION_QUEUE_KEY='wk_sess_queue_nopin_v1';
+let sessFlushing=false;
+
+function ensurePlaySessionId(){
+  if(!S.sessionId){
+    S.sessionId='np_'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);
+  }
+  return S.sessionId;
+}
+function sessReadQueue(){
+  try{
+    const raw=safeStorageGet(SESSION_QUEUE_KEY);
+    if(!raw) return {};
+    const obj=JSON.parse(raw);
+    return (obj&&typeof obj==='object'&&!Array.isArray(obj))?obj:{};
+  }catch(e){console.error('sessReadQueue error',e);return {};}
+}
+function sessWriteQueue(obj){
+  try{
+    const keys=Object.keys(obj||{});
+    if(!keys.length) safeStorageRemove(SESSION_QUEUE_KEY);
+    else safeStorageSet(SESSION_QUEUE_KEY,JSON.stringify(obj));
+  }catch(e){console.error('sessWriteQueue error',e);}
+}
+async function postSessionPayload(payload){
+  if(GAME_VERSION!=='pass'&&GAME_VERSION!=='nopass') return true;
+  const webhook=getActiveWebhookUrl();
+  if(!webhook) return false;
+  const ctl=new AbortController();
+  const tm=setTimeout(()=>ctl.abort(),15000);
+  try{
+    const res=await fetch(webhook,{
+      method:'POST',
+      credentials:'omit',
+      redirect:'follow',
+      keepalive:true,
+      headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify(payload),
+      signal:ctl.signal
+    });
+    const data=await res.json();
+    return !!data&&(data.status==='ok'||data.status==='ignored_version');
+  }catch(e){
+    console.error('postSessionPayload failed',e);
+    return false;
+  }finally{
+    clearTimeout(tm);
+  }
+}
+async function flushSessionQueue(){
+  if(sessFlushing||(typeof navigator!=='undefined'&&navigator.onLine===false)) return;
+  const q=sessReadQueue();
+  const keys=Object.keys(q);
+  if(!keys.length) return;
+  sessFlushing=true;
+  try{
+    for(const sid of keys){
+      const payload=q[sid];
+      if(!payload) continue;
+      if(!(await postSessionPayload(payload))) break;
+      const latest=sessReadQueue();
+      if(latest[sid]&&latest[sid].seq===payload.seq){
+        delete latest[sid];
+        sessWriteQueue(latest);
+      }
+    }
+  }finally{
+    sessFlushing=false;
+  }
+}
+function trackPlaySession(eventType,lastStageId){
+  if(GAME_VERSION!=='pass'&&GAME_VERSION!=='nopass') return;
+  const sid=ensurePlaySessionId();
+  const passedStages=STAGES_DATA.filter(s=>S.stages[s.id]&&S.stages[s.id].passed).length;
+  const totalScore=STAGES_DATA.reduce((a,s)=>a+Number((S.stages[s.id]&&S.stages[s.id].score)||0),0);
+  const now=new Date();
+  const yyyy=now.getFullYear();
+  const mm=String(now.getMonth()+1).padStart(2,'0');
+  const dd=String(now.getDate()).padStart(2,'0');
+  const hh=String(now.getHours()).padStart(2,'0');
+  const mi=String(now.getMinutes()).padStart(2,'0');
+  const payload={
+    action:'session',
+    sessionId:sid,
+    version:GAME_VERSION,
+    eventType:eventType||'update',
+    dateStr:`${yyyy}-${mm}-${dd} ${hh}:${mi}`,
+    month:`${yyyy}-${mm}`,
+    passedStages,
+    lastStage:Number(lastStageId||0),
+    totalScore,
+    status:passedStages>=STAGES_DATA.length?'ผ่าน':'ยังไม่ผ่าน',
+    name:(S.name||'').trim().slice(0,100),
+    lang:LANG,
+    rated:!!S.rated,
+    seq:Date.now()
+  };
+  const q=sessReadQueue();
+  q[sid]=payload;
+  sessWriteQueue(q);
+  postSessionPayload(payload).then(ok=>{
+    if(ok){
+      const latest=sessReadQueue();
+      if(latest[sid]&&latest[sid].seq===payload.seq){
+        delete latest[sid];
+        sessWriteQueue(latest);
+      }
+      flushSessionQueue();
+    }
+  }).catch(err=>console.error('trackPlaySession error',err));
+}
+window.addEventListener('online',()=>{flushSessionQueue()});
+setTimeout(flushSessionQueue,3000);
+setInterval(flushSessionQueue,60000);
 const FB_QUEUE_KEY='wk_fb_queue_nopin_v1';
 const FB_MAX_COMMENT=500, FB_COOLDOWN_MS=30000, FB_MAX_QUEUE=50;
 let lastFbSentAt=0, fbFlushing=false;
@@ -6288,6 +6410,7 @@ async function submitPlayerFeedback(){
 
   S.rated=true;
   save();
+  trackPlaySession('rated',STAGES_DATA.length);
 
   const btn=document.getElementById('fbSubmitBtn');
   fbSubmitting=true;
