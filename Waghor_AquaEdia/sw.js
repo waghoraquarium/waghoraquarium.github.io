@@ -1,4 +1,4 @@
-const CACHE_NAME = 'waghor-aquaedia-v1.1.4-gh1-d95339c6';
+const CACHE_NAME = 'waghor-aquaedia-v1.1.5-gh1-cef7bb98';
 const SHELL_ASSETS = [
   './',
   './index.html',
@@ -26,7 +26,8 @@ self.addEventListener('fetch', (event) => {
     event.request.method !== 'GET' ||
     url.includes('script.google.com') ||
     url.includes('script.googleusercontent.com') ||
-    url.includes('googleapis.com')
+    url.includes('googleapis.com') ||
+    url.includes('workers.dev')
   ) {
     return;
   }
