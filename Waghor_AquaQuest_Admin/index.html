@@ -2112,8 +2112,29 @@ body:not(.in-stage) .wrap{
   padding-bottom:calc(env(safe-area-inset-bottom,0px) + 72px);
 }
 body:not(.in-stage) #viewStart .start-wrap{
-  padding-top:calc(env(safe-area-inset-top,0px) + 114px)!important;
-  padding-bottom:calc(env(safe-area-inset-bottom,0px) + 64px);
+  width:100%;
+  max-width:none;
+  padding-top:calc(env(safe-area-inset-top,0px) + 64px)!important;
+  padding-bottom:calc(env(safe-area-inset-bottom,0px) + 34px)!important;
+  gap:clamp(4px,1.1vh,10px);
+}
+@media (min-width:768px){
+  body:not(.in-stage) #viewStart .start-wrap{
+    padding-top:calc(env(safe-area-inset-top,0px) + 56px)!important;
+    padding-bottom:calc(env(safe-area-inset-bottom,0px) + 18px)!important;
+    gap:clamp(4px,1vh,10px);
+  }
+  #viewStart.active .start-logo{
+    width:clamp(100px,16vh,160px);
+    height:clamp(100px,16vh,160px);
+  }
+  #viewStart .start-wrap h1{
+    font-size:clamp(1.85rem,min(7.5vw,5.8vh),3rem);
+  }
+  #viewStart #startBtn{
+    min-height:48px;
+    padding:clamp(10px,1.5vh,15px) 20px;
+  }
 }
 body:not(.in-stage) .sdec.d1{top:calc(env(safe-area-inset-top,0px) + 118px)!important}
 body:not(.in-stage) .sdec.d2{top:calc(env(safe-area-inset-top,0px) + 122px)!important}
@@ -2194,8 +2215,8 @@ body.in-stage .admin-mode-pill{opacity:.42}
 
 /* --- VIEW 1: #viewStart (Hero Entry Polish) --- */
 #viewStart .start-wrap{
-  max-width:520px;
-  margin-inline:auto;
+  width:100%;
+  max-width:none;
   padding-inline:18px;
 }
 #stMainTitle{
