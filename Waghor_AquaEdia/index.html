@@ -17,100 +17,154 @@
   <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../shared/auth/waghor_auth.css?v=20261228" onerror="this.remove()" />
   <style id="aquaedia-static-css">
+    /* =========================================================================
+     * AquaEduLog — Liquid Glass Marine Design System (Style 2)
+     * Translucent Ocean-Mist Glass • Ocean Teal & Burnt Coral • Left Sidebar
+     * ======================================================================= */
     :root {
       color-scheme: light;
-      --bg: #F4F7FA;
-      --surface: #FFFFFF;
-      --surface-2: #F8FAFC;
-      --border: #E2E8F0;
-      --border-control: #7B8698;
-      --text: #0F172A;
-      --text-muted: #475569;
-      --text-soft: #526071;
-      --navy: #0B2545;
-      --navy-2: #133B6B;
-      --ocean: #0284C7;
-      --ocean-fill: #0369A1;
-      --ocean-fill-hover: #075985;
-      --ocean-soft: #E0F2FE;
-      --ocean-text: #0369A1;
-      --gold: #D97706;
-      --gold-fill: #B45309;
-      --gold-fill-hover: #92400E;
-      --gold-soft: #FEF3C7;
-      --gold-text: #92400E;
+      --bg: #E8F3F5;
+      --surface: rgba(255, 255, 255, 0.74);
+      --surface-solid: rgba(255, 255, 255, 0.90);
+      --surface-2: rgba(255, 255, 255, 0.56);
+      --surface-hover: rgba(255, 255, 255, 0.84);
+      --border: rgba(255, 255, 255, 0.80);
+      --border-subtle: rgba(15, 76, 86, 0.12);
+      --border-control: rgba(15, 118, 110, 0.28);
+      --text: #0D2329;
+      --text-muted: #345259;
+      --text-soft: #4A6A72;
+
+      /* Liquid Glass Marine Palette */
+      --navy: #0D9488;
+      --navy-2: #0F766E;
+      --navy-soft: rgba(13, 148, 136, 0.14);
+      --navy-border: rgba(13, 148, 136, 0.34);
+
+      --ocean: #0D9488;
+      --ocean-fill: #0D9488;
+      --ocean-fill-hover: #0F766E;
+      --ocean-soft: rgba(13, 148, 136, 0.14);
+      --ocean-text: #0F766E;
+
+      --gold: #EA580C;
+      --gold-fill: #C2410C;
+      --gold-fill-hover: #9A3412;
+      --gold-soft: rgba(234, 88, 12, 0.12);
+      --gold-border: rgba(234, 88, 12, 0.32);
+      --gold-text: #9A3412;
+
       --green: #047857;
       --green-hover: #065F46;
-      --green-soft: #D1FAE5;
+      --green-soft: rgba(4, 120, 87, 0.13);
+      --green-border: rgba(4, 120, 87, 0.32);
       --green-text: #065F46;
+
       --red: #B91C1C;
-      --red-soft: #FEE2E2;
-      --glass-bg: rgba(255, 255, 255, 0.84);
-      --glass-border: rgba(226, 232, 240, 0.9);
-      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
-      --shadow-md: 0 6px 20px rgba(11, 37, 69, 0.08);
-      --shadow-sheet: 0 -10px 32px rgba(15, 23, 42, 0.16);
-      --radius-lg: 16px;
-      --radius-md: 12px;
-      --radius-sm: 8px;
-      --focus-ring: 0 0 0 3px rgba(2, 132, 199, 0.40);
+      --red-soft: rgba(185, 28, 28, 0.12);
+      --red-border: rgba(185, 28, 28, 0.30);
+
+      --glass-bg: rgba(255, 255, 255, 0.70);
+      --glass-border: rgba(255, 255, 255, 0.82);
+      --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.92);
+      --shadow-xs: 0 4px 18px rgba(13, 62, 74, 0.06), var(--glass-specular);
+      --shadow-sm: 0 8px 26px rgba(13, 62, 74, 0.08), var(--glass-specular);
+      --shadow-md: 0 14px 36px rgba(13, 62, 74, 0.12), var(--glass-specular);
+      --shadow-sheet: 0 -10px 36px rgba(13, 45, 55, 0.18);
+
+      --sidebar-w: 276px;
+      --radius-lg: 20px;
+      --radius-md: 15px;
+      --radius-sm: 11px;
+      --focus-ring: 0 0 0 3px rgba(13, 148, 136, 0.30);
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     html[data-theme="dark"] {
       color-scheme: dark;
-      --bg: #181818;
-      --surface: #1F1F1F;
-      --surface-2: #272727;
-      --border: #313131;
-      --border-control: #737373;
-      --text: #F4F4F5;
-      --text-muted: #D4D4D8;
-      --text-soft: #A1A1AA;
-      --navy: #0B2545;
-      --navy-2: #163C6B;
-      --ocean: #38BDF8;
-      --ocean-fill: #0369A1;
-      --ocean-fill-hover: #075985;
-      --ocean-soft: rgba(56, 189, 248, 0.16);
-      --ocean-text: #7DD3FC;
-      --gold: #FBBF24;
-      --gold-fill: #B45309;
-      --gold-fill-hover: #92400E;
-      --gold-soft: rgba(251, 191, 36, 0.16);
-      --gold-text: #FBBF24;
-      --green: #34D399;
-      --green-hover: #047857;
-      --green-soft: rgba(52, 211, 153, 0.16);
-      --green-text: #34D399;
-      --red: #FCA5A5;
-      --red-soft: rgba(248, 113, 113, 0.16);
-      --glass-bg: rgba(31, 31, 31, 0.86);
-      --glass-border: rgba(63, 63, 70, 0.85);
-      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
-      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
-      --shadow-sheet: 0 -10px 36px rgba(0, 0, 0, 0.55);
-      --focus-ring: 0 0 0 3px rgba(56, 189, 248, 0.45);
+      --bg: #081217;
+      --surface: rgba(18, 33, 41, 0.72);
+      --surface-solid: rgba(16, 30, 38, 0.90);
+      --surface-2: rgba(26, 46, 57, 0.60);
+      --surface-hover: rgba(34, 58, 72, 0.74);
+      --border: rgba(255, 255, 255, 0.13);
+      --border-subtle: rgba(255, 255, 255, 0.10);
+      --border-control: rgba(94, 234, 212, 0.28);
+      --text: #EEFDFB;
+      --text-muted: #A7C8C6;
+      --text-soft: #7EA3A1;
+
+      --navy: #14B8A6;
+      --navy-2: #0D9488;
+      --navy-soft: rgba(20, 184, 166, 0.18);
+      --navy-border: rgba(94, 234, 212, 0.36);
+
+      --ocean: #14B8A6;
+      --ocean-fill: #0D9488;
+      --ocean-fill-hover: #14B8A6;
+      --ocean-soft: rgba(20, 184, 166, 0.18);
+      --ocean-text: #5EEAD4;
+
+      --gold: #F97316;
+      --gold-fill: #C2410C;
+      --gold-fill-hover: #EA580C;
+      --gold-soft: rgba(249, 115, 22, 0.16);
+      --gold-border: rgba(251, 146, 60, 0.36);
+      --gold-text: #FDBA74;
+
+      --green: #059669;
+      --green-hover: #10B981;
+      --green-soft: rgba(16, 185, 129, 0.16);
+      --green-border: rgba(52, 211, 153, 0.36);
+      --green-text: #6EE7B7;
+
+      --red: #F87171;
+      --red-soft: rgba(239, 68, 68, 0.18);
+      --red-border: rgba(248, 113, 113, 0.36);
+
+      --glass-bg: rgba(14, 26, 33, 0.76);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      --shadow-xs: 0 4px 20px rgba(0, 0, 0, 0.28), var(--glass-specular);
+      --shadow-sm: 0 8px 28px rgba(0, 0, 0, 0.36), var(--glass-specular);
+      --shadow-md: 0 14px 40px rgba(0, 0, 0, 0.48), var(--glass-specular);
+      --shadow-sheet: 0 -10px 36px rgba(0, 0, 0, 0.58);
+      --focus-ring: 0 0 0 3px rgba(94, 234, 212, 0.34);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      background: var(--bg);
+    html, body { margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background:
+        radial-gradient(circle at 12% 14%, rgba(56, 189, 248, 0.24), transparent 38%),
+        radial-gradient(circle at 86% 18%, rgba(20, 184, 166, 0.20), transparent 42%),
+        radial-gradient(circle at 74% 86%, rgba(251, 146, 60, 0.14), transparent 40%),
+        linear-gradient(155deg, #EBF5F8 0%, #E3F0F4 52%, #EDF4F2 100%);
+      background-attachment: fixed;
       color: var(--text);
-      font-family: 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 16px;
       line-height: 1.55;
-      -webkit-text-size-adjust: 100%;
       min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    html[data-theme="dark"] body {
+      background:
+        radial-gradient(circle at 12% 14%, rgba(14, 165, 233, 0.22), transparent 40%),
+        radial-gradient(circle at 86% 18%, rgba(20, 184, 166, 0.20), transparent 42%),
+        radial-gradient(circle at 72% 88%, rgba(234, 88, 12, 0.12), transparent 42%),
+        linear-gradient(155deg, #071015 0%, #0B1920 100%);
+      background-attachment: fixed;
     }
 
-    h1, h2, h3, h4, .font-display {
+    h1, h2, h3, .font-display {
       font-family: 'Anuphan', 'IBM Plex Sans Thai', sans-serif;
+      letter-spacing: -0.015em;
       margin: 0;
     }
+    button, input, select, textarea { font-family: inherit; }
+    :focus-visible { outline: none; box-shadow: var(--focus-ring); }
 
     .tabular-nums { font-variant-numeric: tabular-nums; }
     .sr-only {
@@ -118,607 +172,594 @@
       overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
     }
     .skip-link {
-      position: absolute; left: -9999px; top: 8px; z-index: 120;
+      position: fixed; top: -64px; left: 12px; z-index: 200;
       background: var(--navy); color: #FFFFFF; padding: 10px 16px;
-      border-radius: var(--radius-sm); font-weight: 600; text-decoration: none;
+      border-radius: 999px; font-weight: 600; font-size: 0.9rem;
+      text-decoration: none; transition: top 0.15s ease;
     }
-    .skip-link:focus { left: 12px; }
+    .skip-link:focus { top: 12px; }
 
-    /* Global Focus Ring (WCAG 2.2) */
-    button, input, select, textarea, a, [tabindex] {
-      font-family: inherit;
-      font-size: 16px;
-      touch-action: pan-x pan-y;
-    }
-    button:focus-visible, input:focus-visible, select:focus-visible,
-    textarea:focus-visible, a:focus-visible, [role="switch"]:focus-visible {
-      outline: 2px solid var(--ocean);
-      outline-offset: 2px;
-      box-shadow: var(--focus-ring);
-    }
-
-    /* Inline SVG Icons */
+    /* Icons */
     .ic {
-      width: 18px;
-      height: 18px;
-      flex-shrink: 0;
-      display: inline-block;
-      vertical-align: middle;
+      width: 17px; height: 17px;
+      stroke: currentColor; stroke-width: 1.85;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      flex-shrink: 0; display: inline-block; vertical-align: middle;
     }
-    .ic-sm { width: 16px; height: 16px; }
-    .ic-lg { width: 28px; height: 28px; }
-    .ic-spin { animation: aeSpin 0.72s linear infinite; }
+    .ic-sm { width: 15px; height: 15px; }
+    .ic-lg { width: 22px; height: 22px; }
+    .ic-spin { animation: aeSpin 0.85s linear infinite; }
     @keyframes aeSpin { to { transform: rotate(360deg); } }
 
-    /* Top Header + 01-Gradient-Glow Activity Bar */
-    .topbar {
+    /* =========================================================================
+     * APP SHELL: Desktop Left Glass Sidebar + Main Workspace
+     * ======================================================================= */
+    .app-shell {
+      display: grid;
+      grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    .app-sidebar {
       position: sticky;
       top: 0;
-      z-index: 40;
-      background: linear-gradient(135deg, #06182C 0%, #0B2545 55%, #133B6B 100%);
-      color: #FFFFFF;
-      padding: 12px 16px;
-      box-shadow: 0 4px 18px rgba(6, 24, 44, 0.25);
-    }
-    .topbar-inner {
-      max-width: 1200px;
-      margin: 0 auto;
+      height: 100vh;
+      overflow-y: auto;
+      background: var(--surface);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border-right: 1px solid var(--border);
+      box-shadow: var(--shadow-xs);
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      flex-direction: column;
+      padding: 18px 14px 16px;
+      gap: 16px;
+      z-index: 30;
     }
+
+    .sidebar-brand-row {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 2px 4px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .sidebar-brand-row .status-pill { max-width: 100%; }
+
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       min-width: 0;
     }
+    /* Transparent floating in-app icon */
     .brand img {
-      width: 42px;
-      height: 42px;
-      border-radius: 0;
+      width: 36px;
+      height: 36px;
       object-fit: contain;
-      background: transparent;
-      padding: 0;
       flex-shrink: 0;
+      background: transparent;
+      border: none;
     }
     .brand-title {
-      font-size: 1.2rem;
+      font-size: 1.08rem;
       font-weight: 700;
-      letter-spacing: -0.01em;
-      line-height: 1.2;
+      color: var(--text);
+      line-height: 1.15;
     }
     .brand-sub {
-      font-size: 0.8rem;
-      color: #BAE6FD;
+      font-size: 0.74rem;
+      color: var(--text-soft);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      margin-top: 2px;
     }
-    .topbar-actions {
+
+    .sidebar-section-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      letter-spacing: 0.04em;
+      padding: 0 10px;
+      margin-bottom: 6px;
+    }
+
+    /* Vertical Sidebar Navigation (#tabsNav) */
+    .tabs-bar { display: flex; flex-direction: column; }
+    .tabs-inner { display: flex; flex-direction: column; gap: 4px; }
+    .tab-btn {
+      position: relative;
+      width: 100%;
+      min-height: 40px;
       display: flex;
       align-items: center;
-      flex-wrap: wrap;
       gap: 10px;
-    }
-
-    /* 01-Gradient-Glow Activity Bar */
-    .activity-bar {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 3px;
-      overflow: hidden;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease;
-    }
-    .activity-bar.active { opacity: 1; }
-    .activity-bar-fill {
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(90deg, #0284C7, #38BDF8, #34D399, #0284C7);
-      background-size: 200% 100%;
-      box-shadow: 0 0 10px rgba(56, 189, 248, 0.7);
-      animation: aeGlowSlide 1.1s linear infinite;
-    }
-    .activity-bar.mode-director .activity-bar-fill {
-      background: linear-gradient(90deg, #0284C7, #38BDF8, #D97706, #FBBF24);
-      background-size: 200% 100%;
-      box-shadow: 0 0 10px rgba(251, 191, 36, 0.75);
-    }
-    .activity-bar.mode-done .activity-bar-fill {
-      background: #34D399;
-      animation: none;
-    }
-    .activity-bar.mode-err .activity-bar-fill {
-      background: #F87171;
-      animation: none;
-    }
-    @keyframes aeGlowSlide {
-      0% { background-position: 200% 0; }
-      100% { background-position: 0 0; }
-    }
-
-    /* Month Picker */
-    .month-picker-wrap {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      border-radius: var(--radius-sm);
-      padding: 0 10px;
-      min-height: 44px;
-    }
-    .month-picker-wrap select {
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid transparent;
       background: transparent;
-      color: #FFFFFF;
-      border: none;
-      font-weight: 600;
-      padding: 6px 2px;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-align: left;
       cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
-    .month-picker-wrap select option { color: #0F172A; background: #FFFFFF; }
-
-    /* Accessible Animated Switch (role="switch") */
-    .switch-btn {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      min-height: 44px;
-      padding: 4px 6px;
-      border: none;
-      background: transparent;
-      color: inherit;
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 0.9rem;
+    .tab-btn:hover {
+      background: var(--surface-2);
+      color: var(--text);
     }
-    .switch-track {
-      position: relative;
-      width: 44px;
-      height: 24px;
+    .tab-btn.active {
+      background: var(--navy-soft);
+      color: var(--ocean-text);
+      font-weight: 700;
+      border-color: var(--navy-border);
+      box-shadow: var(--glass-specular);
+    }
+    .tab-badge {
+      margin-left: auto;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
       border-radius: 999px;
-      background: var(--border-control);
-      transition: background 0.18s var(--ease-out);
+      background: var(--surface-solid);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+      line-height: 1.25;
       flex-shrink: 0;
     }
-    .topbar .switch-track {
-      background: rgba(255, 255, 255, 0.28);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-    }
-    .switch-btn[aria-checked="true"] .switch-track {
-      background: var(--ocean);
-      border-color: var(--ocean);
-    }
-    .switch-thumb {
-      position: absolute;
-      top: 3px;
-      left: 3px;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: #FFFFFF;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
-      transition: transform 0.18s var(--ease-out);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #0B2545;
-    }
-    .topbar .switch-thumb { top: 2px; left: 2px; }
-    .switch-btn[aria-checked="true"] .switch-thumb {
-      transform: translateX(20px);
-    }
-
-    /* Buttons */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      min-height: 44px;
-      padding: 8px 14px;
-      border-radius: var(--radius-sm);
-      border: 1px solid transparent;
-      font-weight: 600;
-      font-size: 0.92rem;
-      cursor: pointer;
-      transition: transform 0.12s var(--ease-out), background 0.15s ease, opacity 0.15s ease, border-color 0.15s ease;
-      white-space: nowrap;
-    }
-    .btn:active:not(:disabled) { transform: scale(0.98); }
-    .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
-
-    .btn-primary { background: var(--ocean-fill); color: #FFFFFF; }
-    .btn-primary:hover:not(:disabled) { background: var(--ocean-fill-hover); }
-    .btn-navy { background: #1E40AF; color: #FFFFFF; }
-    .btn-navy:hover:not(:disabled) { background: #1D4ED8; }
-    .btn-gold { background: var(--gold-fill); color: #FFFFFF; }
-    .btn-gold:hover:not(:disabled) { background: var(--gold-fill-hover); }
-    .btn-green { background: #047857; color: #FFFFFF; }
-    .btn-green:hover:not(:disabled) { background: #065F46; }
-    .btn-outline { background: var(--surface); color: var(--text); border-color: var(--border-control); }
-    .btn-outline:hover:not(:disabled) { background: var(--surface-2); }
-    .btn-danger-soft {
-      background: var(--red-soft); color: var(--red); border-color: transparent;
-      min-height: 44px; min-width: 44px; padding: 8px 12px; font-size: 0.85rem;
-    }
-    .btn-danger-soft:hover:not(:disabled) { filter: brightness(0.95); }
-    .btn-sm { min-height: 44px; padding: 8px 13px; font-size: 0.86rem; }
-    .btn-success-flash { background: #047857 !important; color: #FFFFFF !important; border-color: #047857 !important; }
-
-    /* Toolbar + 10-Checklist Report Readiness Progress Bar */
-    .toolbar-bar {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
-    }
-    .toolbar-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .toolbar-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .toolbar-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: var(--ocean-soft);
+    .tab-btn.active .tab-badge {
+      background: var(--surface-solid);
       color: var(--ocean-text);
+      border-color: var(--navy-border);
     }
 
-    /* Readiness Checklist Bar */
+    /* Report Readiness Glass Widget */
     .readiness-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px 14px;
-      padding: 10px 12px;
-      border-radius: var(--radius-md);
+      margin-top: auto;
       background: var(--surface-2);
       border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--glass-specular);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
     }
     .readiness-meta {
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 0.85rem;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.78rem;
       font-weight: 700;
       color: var(--text);
-      white-space: nowrap;
     }
     .readiness-track {
-      flex: 1;
-      min-width: 120px;
-      height: 8px;
+      width: 100%;
+      height: 6px;
+      background: var(--border-subtle);
       border-radius: 999px;
-      background: var(--border);
       overflow: hidden;
     }
     .readiness-fill {
       height: 100%;
       width: 0%;
       border-radius: 999px;
-      background: var(--ocean);
-      transition: width 0.28s var(--ease-out), background 0.25s ease;
+      background: var(--navy);
+      transition: width 0.35s var(--ease-out), background 0.25s ease;
     }
     .readiness-fill.complete { background: var(--green); }
-    .readiness-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
+    .readiness-chips { display: flex; flex-wrap: wrap; gap: 5px; }
     .ready-chip {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      min-height: 28px;
-      padding: 2px 9px;
+      padding: 3px 8px;
       border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-solid);
       color: var(--text-soft);
-      font-size: 0.78rem;
+      font-size: 0.73rem;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.15s, border-color 0.15s, color 0.15s;
+      transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease;
     }
-    .ready-chip:hover { border-color: var(--ocean); color: var(--text); }
+    .ready-chip:hover { border-color: var(--border-control); color: var(--text); }
     .ready-chip.done {
       background: var(--green-soft);
-      border-color: transparent;
+      border-color: var(--green-border);
       color: var(--green-text);
     }
     .ready-chip.warn {
       background: var(--gold-soft);
-      border-color: transparent;
+      border-color: var(--gold-border);
       color: var(--gold-text);
     }
 
-    /* Desktop Top Tabs */
-    .tabs-bar {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-    }
-    .tabs-bar::-webkit-scrollbar { display: none; }
-    .tabs-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      gap: 4px;
-      padding: 6px 12px 0;
-    }
-    .tab-btn {
-      position: relative;
-      flex-shrink: 0;
-      min-height: 44px;
-      padding: 8px 13px 10px;
-      border: none;
-      border-radius: var(--radius-sm) var(--radius-sm) 0 0;
-      background: transparent;
-      color: var(--text-muted);
-      font-weight: 600;
-      font-size: 0.88rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: background 0.15s, color 0.15s;
-    }
-    .tab-btn:hover { background: var(--surface-2); color: var(--text); }
-    .tab-btn.active {
-      background: var(--ocean-soft);
-      color: var(--ocean-text);
-    }
-    .tab-btn.active::after {
-      content: '';
-      position: absolute;
-      left: 8px;
-      right: 8px;
-      bottom: 0;
-      height: 2.5px;
-      border-radius: 2px 2px 0 0;
-      background: var(--ocean);
-    }
-    .tab-badge {
-      font-size: 0.74rem;
-      padding: 1px 7px;
-      border-radius: 999px;
-      background: var(--border);
-      color: var(--text);
-    }
-    .tab-btn.active .tab-badge { background: var(--ocean-fill); color: #FFFFFF; }
-
-    /* Mobile Bottom Tab Bar — 03-Glass-Bar (iOS Liquid Glass) */
-    .mobile-glass-bar {
-      display: none;
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 50;
-      background: var(--glass-bg);
-      -webkit-backdrop-filter: blur(16px) saturate(180%);
-      backdrop-filter: blur(16px) saturate(180%);
-      border-top: 1px solid var(--glass-border);
-      padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
-    }
-    .mobile-glass-inner {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 4px;
-      max-width: 520px;
-      margin: 0 auto;
-    }
-    .m-tab-btn {
-      position: relative;
+    /* =========================================================================
+     * MAIN WORKSPACE + STICKY SINGLE-ROW LIQUID GLASS COMMAND BAR
+     * ======================================================================= */
+    .app-main-col {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      min-height: 48px;
-      padding: 5px 4px;
-      border: none;
-      border-radius: 12px;
-      background: transparent;
-      color: var(--text-soft);
-      font-size: 0.72rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.2s var(--ease-out), color 0.2s ease, transform 0.12s ease;
+      min-width: 0;
+      min-height: 100vh;
     }
-    .m-tab-btn:active { transform: scale(0.95); }
-    .m-tab-btn.active {
-      background: var(--ocean-soft);
-      color: var(--ocean-text);
-    }
-    .m-tab-badge {
-      position: absolute;
-      top: 3px;
-      right: calc(50% - 20px);
-      min-width: 18px;
-      height: 18px;
-      padding: 0 5px;
-      border-radius: 999px;
-      background: var(--ocean-fill);
-      color: #FFFFFF;
-      font-size: 0.68rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      line-height: 1;
-    }
-    .m-tab-badge:empty, .m-tab-badge[data-zero="true"] { display: none; }
 
-    /* Mobile More Bottom Sheet */
-    .sheet-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 70;
-      background: rgba(15, 23, 42, 0.48);
-      opacity: 0;
-      transition: opacity 0.2s ease;
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--glass-bg);
+      backdrop-filter: blur(24px) saturate(170%);
+      -webkit-backdrop-filter: blur(24px) saturate(170%);
+      border-bottom: 1px solid var(--glass-border);
+      box-shadow: 0 2px 16px rgba(13, 62, 74, 0.05);
     }
-    .sheet-backdrop.open { display: block; opacity: 1; }
-    .more-sheet {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 75;
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      border-radius: 20px 20px 0 0;
-      box-shadow: var(--shadow-sheet);
-      padding: 12px 16px calc(18px + env(safe-area-inset-bottom, 0px));
-      transform: translateY(105%);
-      transition: transform 0.26s var(--ease-out);
-      overscroll-behavior: contain;
-    }
-    .more-sheet.open { transform: translateY(0); }
-    .sheet-handle {
-      width: 40px;
-      height: 4px;
-      border-radius: 999px;
-      background: var(--border-control);
-      margin: 0 auto 12px;
-      opacity: 0.55;
-    }
-    .sheet-title {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-bottom: 10px;
-      padding: 0 4px;
-    }
-    .sheet-item {
+    .topbar-inner {
       width: 100%;
-      min-height: 52px;
+      padding: 9px 22px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 10px 14px;
-      margin-bottom: 8px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
-      background: var(--surface-2);
+      flex-wrap: wrap;
+    }
+    .cmd-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+    .cmd-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .cmd-divider {
+      width: 1px;
+      height: 22px;
+      background: var(--border-subtle);
+      margin: 0 2px;
+      flex-shrink: 0;
+    }
+    #ssoBadgeSlot > * {
+      color: var(--text-muted) !important;
+      background: var(--surface-solid) !important;
+      border-color: var(--border-control) !important;
+    }
+
+    /* Month/Year Selector */
+    .month-picker-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border-control);
+      border-radius: 999px;
+      padding: 2px 10px;
+      box-shadow: var(--glass-specular);
+    }
+    .month-picker-wrap select {
+      border: none;
+      background: transparent;
       color: var(--text);
+      font-size: 0.875rem;
       font-weight: 600;
-      font-size: 0.95rem;
+      min-height: 34px;
+      padding: 2px 6px;
       cursor: pointer;
+      outline: none;
     }
-    .sheet-item.active {
-      background: var(--ocean-soft);
-      border-color: var(--ocean);
-      color: var(--ocean-text);
-    }
-    .sheet-item-left { display: flex; align-items: center; gap: 10px; }
+    .month-picker-wrap select:focus-visible { box-shadow: none; text-decoration: underline; }
 
-    /* Main Container */
+    /* Status Pill */
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: var(--surface-solid);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+      white-space: nowrap;
+      max-width: 220px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .status-pill.ok {
+      background: var(--green-soft);
+      color: var(--green-text);
+      border-color: var(--green-border);
+    }
+    .status-pill.warn {
+      background: var(--gold-soft);
+      color: var(--gold-text);
+      border-color: var(--gold-border);
+    }
+    .status-pill.err {
+      background: var(--red-soft);
+      color: var(--red);
+      border-color: var(--red-border);
+    }
+
+    /* Activity Progress Bar */
+    .activity-bar {
+      height: 2px;
+      width: 100%;
+      background: transparent;
+      overflow: hidden;
+      position: relative;
+    }
+    .activity-bar-fill {
+      position: absolute; inset: 0; width: 40%;
+      background: var(--navy); opacity: 0; transform: translateX(-100%);
+    }
+    .activity-bar.active .activity-bar-fill {
+      opacity: 1; animation: aeSlide 1.15s ease-in-out infinite;
+    }
+    .activity-bar.mode-director .activity-bar-fill { background: var(--gold); }
+    .activity-bar.mode-done .activity-bar-fill {
+      width: 100%; opacity: 1; transform: translateX(0);
+      background: var(--green); animation: none;
+    }
+    .activity-bar.mode-err .activity-bar-fill {
+      width: 100%; opacity: 1; transform: translateX(0);
+      background: var(--red); animation: none;
+    }
+    @keyframes aeSlide {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(350%); }
+    }
+
+    /* =========================================================================
+     * PILL BUTTONS & SWITCHES
+     * ======================================================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 0.855rem;
+      font-weight: 600;
+      line-height: 1.2;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
+    }
+    .btn:active:not(:disabled) { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-sm { min-height: 34px; padding: 5px 11px; font-size: 0.79rem; }
+
+    .btn-primary, .btn-navy {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+    .btn-primary:hover:not(:disabled), .btn-navy:hover:not(:disabled) {
+      background: var(--navy-2);
+      border-color: var(--navy-2);
+    }
+    .btn-gold {
+      background: var(--gold-fill);
+      color: #FFFFFF;
+      border-color: var(--gold-fill);
+    }
+    .btn-gold:hover:not(:disabled) {
+      background: var(--gold-fill-hover);
+      border-color: var(--gold-fill-hover);
+    }
+    .btn-green {
+      background: var(--green);
+      color: #FFFFFF;
+      border-color: var(--green);
+    }
+    .btn-green:hover:not(:disabled) {
+      background: var(--green-hover);
+      border-color: var(--green-hover);
+    }
+    .btn-outline {
+      background: var(--surface-solid);
+      color: var(--text);
+      border-color: var(--border-control);
+    }
+    .btn-outline:hover:not(:disabled) {
+      background: var(--surface-hover);
+      border-color: var(--navy);
+    }
+    .btn-danger-soft {
+      background: var(--red-soft);
+      color: var(--red);
+      border-color: var(--red-border);
+    }
+    .btn-danger-soft:hover:not(:disabled) {
+      background: var(--red);
+      color: #FFFFFF;
+      border-color: var(--red);
+    }
+    .btn-success-flash {
+      background: var(--green) !important;
+      color: #FFFFFF !important;
+      border-color: var(--green) !important;
+    }
+
+    /* Toggle Switch */
+    .switch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px;
+      min-height: 38px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 999px;
+    }
+    .switch-track {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border-control);
+      display: inline-flex;
+      align-items: center;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .switch-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--surface-solid);
+      color: var(--text);
+      border: 1px solid var(--border-control);
+      box-shadow: var(--shadow-xs);
+      transform: translateX(2px);
+      transition: transform 0.2s var(--ease-out);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .switch-btn[aria-checked="true"] .switch-track {
+      background: var(--navy);
+      border-color: var(--navy);
+    }
+    .switch-btn[aria-checked="true"] .switch-thumb {
+      transform: translateX(22px);
+      border-color: transparent;
+      background: #FFFFFF;
+      color: #0F2529;
+    }
+
+    /* =========================================================================
+     * MAIN CONTAINER, GLASS KPI STRIP, CARDS & FORMS
+     * ======================================================================= */
     .container {
-      max-width: 1200px;
+      width: 100%;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 20px 16px 88px;
+      padding: 24px 28px 56px;
+      flex: 1;
     }
-    .tab-panel { display: none; }
+    .tab-panel { display: none; animation: aeFadeIn 0.18s ease-out; }
     .tab-panel.active { display: block; }
+    @keyframes aeFadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
-    /* Cards & Grid */
+    /* Glass KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+    }
+    .kpi-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      line-height: 1.3;
+    }
+    .kpi-val {
+      font-family: 'Anuphan', 'IBM Plex Sans Thai', sans-serif;
+      font-size: 1.58rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 5px 0 3px;
+      line-height: 1.15;
+    }
+    .kpi-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    /* Glass Section Cards */
     .card {
       background: var(--surface);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 20px;
+      padding: 22px 24px;
       margin-bottom: 16px;
       box-shadow: var(--shadow-sm);
     }
     .card-header {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 16px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-    }
-    .card-title { font-size: 1.08rem; font-weight: 700; color: var(--text); }
-    .card-desc { font-size: 0.86rem; color: var(--text-soft); margin-top: 2px; }
-
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 12px;
       margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
     }
-    .kpi-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-top: 3px solid var(--ocean);
-      border-radius: var(--radius-md);
-      padding: 14px 16px;
-      box-shadow: var(--shadow-sm);
-      min-width: 0;
+    .card-title {
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
     }
-    .kpi-card.accent-navy { border-top-color: var(--navy-2); }
-    .kpi-card.accent-green { border-top-color: var(--green); }
-    .kpi-card.accent-ocean { border-top-color: var(--ocean); }
-    .kpi-card.accent-gold { border-top-color: var(--gold); }
-    .kpi-label { font-size: 0.82rem; color: var(--text-soft); font-weight: 600; }
-    .kpi-val { font-size: 1.7rem; font-weight: 700; color: var(--text); margin: 4px 0 2px; line-height: 1.15; }
-    .kpi-sub { font-size: 0.8rem; color: var(--text-muted); }
+    .card-desc {
+      font-size: 0.83rem;
+      color: var(--text-soft);
+      margin-top: 3px;
+    }
 
+    /* Forms — Crisp High-Contrast Inputs over Glass */
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 14px;
     }
     .field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
-    .field label { font-size: 0.86rem; font-weight: 600; color: var(--text-muted); }
+    .field label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
     .input, .select, .textarea {
       width: 100%;
-      min-height: 44px;
-      padding: 9px 12px;
+      min-height: 40px;
+      padding: 8px 12px;
       border: 1px solid var(--border-control);
       border-radius: var(--radius-sm);
-      background: var(--surface);
+      background: var(--surface-solid);
       color: var(--text);
-      font-size: 16px;
-      transition: border-color 0.15s ease;
+      font-size: 0.9375rem;
+      transition: border-color 0.14s ease, background 0.14s ease;
     }
-    .textarea { min-height: 88px; resize: vertical; line-height: 1.5; }
-    .input-sm { min-height: 40px; padding: 6px 10px; }
+    .input:hover, .select:hover, .textarea:hover { border-color: var(--navy); }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--navy); }
+    .textarea { min-height: 84px; resize: vertical; line-height: 1.55; }
+    .input-sm { min-height: 36px; padding: 5px 10px; font-size: 0.88rem; }
     .input.is-invalid, .textarea.is-invalid {
       border-color: var(--red) !important;
       background: var(--red-soft);
@@ -727,23 +768,19 @@
       display: none;
       align-items: center;
       gap: 5px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
       color: var(--red);
       margin-top: 2px;
     }
     .field-error.show { display: flex; }
 
-    .input-with-btn {
-      display: flex;
-      gap: 8px;
-      align-items: stretch;
-    }
+    .input-with-btn { display: flex; gap: 8px; align-items: stretch; }
     .input-with-btn .input { flex: 1; min-width: 0; }
 
-    /* Empty State (Actionable Operate Mode) */
+    /* Empty State */
     .empty-state {
-      border: 1.5px dashed var(--border-control);
+      border: 1px dashed var(--border-control);
       border-radius: var(--radius-md);
       background: var(--surface-2);
       padding: 28px 18px;
@@ -751,88 +788,80 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
-      color: var(--text-soft);
-    }
-    .empty-state-title {
-      font-weight: 700;
-      color: var(--text);
-      font-size: 0.96rem;
-    }
-    .empty-state-desc {
-      font-size: 0.86rem;
-      color: var(--text-soft);
-      max-width: 460px;
-    }
-    .empty-state-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
       gap: 8px;
-      margin-top: 4px;
+      color: var(--text-soft);
     }
+    .empty-state-title { font-weight: 700; color: var(--text); font-size: 0.95rem; }
+    .empty-state-desc { font-size: 0.84rem; color: var(--text-soft); max-width: 440px; }
+    .empty-state-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 6px; }
 
-    /* Tables */
+    /* Data Tables */
     .table-wrap {
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
+      background: var(--surface-solid);
     }
     table.data-table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 780px;
-      font-size: 0.9rem;
+      min-width: 760px;
+      font-size: 0.875rem;
     }
     table.data-table th, table.data-table td {
-      border-bottom: 1px solid var(--border);
-      border-right: 1px solid var(--border);
-      padding: 8px 6px;
+      border-bottom: 1px solid var(--border-subtle);
+      border-right: 1px solid var(--border-subtle);
+      padding: 7px 6px;
       text-align: left;
       vertical-align: middle;
     }
     table.data-table th:last-child, table.data-table td:last-child { border-right: none; }
     table.data-table thead th {
-      background: var(--surface-2);
-      color: var(--text-muted);
+      background: var(--navy-soft);
+      color: var(--text);
       font-weight: 700;
       text-align: center;
-      font-size: 0.82rem;
+      font-size: 0.79rem;
     }
+    table.data-table tbody tr:hover td { background: rgba(13, 148, 136, 0.04); }
     table.data-table tfoot td {
-      background: var(--ocean-soft);
+      background: var(--navy-soft);
       font-weight: 700;
       color: var(--text);
+      border-bottom: none;
     }
-    .cell-num { width: 72px; text-align: center !important; }
+    .cell-num { width: 70px; text-align: center !important; }
     .cell-input {
       width: 100%;
-      min-height: 40px;
-      padding: 5px 8px;
+      min-height: 36px;
+      padding: 4px 7px;
       border: 1px solid transparent;
-      border-radius: 6px;
+      border-radius: 7px;
       background: transparent;
       color: var(--text);
-      font-size: 15px;
+      font-size: 0.88rem;
     }
     .cell-input:hover, .cell-input:focus {
       border-color: var(--border-control);
-      background: var(--surface);
+      background: var(--surface-solid);
     }
     .cell-input-num { text-align: right; font-variant-numeric: tabular-nums; }
 
-    /* Item List Cards */
+    /* Nested Item Cards */
     .item-card {
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-subtle);
       border-left: 3px solid transparent;
       border-radius: var(--radius-md);
-      padding: 14px;
-      margin-bottom: 12px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
       background: var(--surface-2);
-      transition: border-left-color 0.15s ease;
+      transition: border-left-color 0.14s ease, border-color 0.14s ease;
     }
-    .item-card:focus-within { border-left-color: var(--ocean); }
+    .item-card:focus-within {
+      border-left-color: var(--navy);
+      border-color: var(--border-control);
+    }
     .item-card-top {
       display: flex;
       align-items: center;
@@ -840,42 +869,30 @@
       gap: 8px;
       margin-bottom: 10px;
     }
-    .photo-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 10px;
-    }
+
+    /* Photos */
+    .photo-strip { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
     .photo-thumb {
       position: relative;
       width: 112px;
       height: 84px;
-      border-radius: 8px;
+      border-radius: var(--radius-sm);
       overflow: hidden;
       border: 1px solid var(--border-control);
-      background: var(--surface);
+      background: var(--surface-solid);
     }
     .photo-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .photo-thumb button {
-      position: absolute;
-      top: 4px;
-      right: 4px;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      border: none;
-      background: rgba(15, 23, 42, 0.82);
-      color: #FFFFFF;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      position: absolute; top: 4px; right: 4px;
+      width: 26px; height: 26px; border-radius: 50%; border: none;
+      background: rgba(13, 35, 41, 0.82); color: #FFFFFF; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
     }
 
-    /* Feedback List */
+    /* Feedback Grid */
     .fb-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
       gap: 8px;
     }
     .fb-row {
@@ -883,115 +900,228 @@
       align-items: center;
       gap: 6px;
       background: var(--surface-2);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
       padding: 6px 8px;
     }
-    .fb-idx { font-size: 0.82rem; font-weight: 700; color: var(--text-soft); min-width: 24px; }
+    .fb-idx { font-size: 0.8rem; font-weight: 700; color: var(--text-soft); min-width: 24px; }
     .fb-count { width: 64px; text-align: center; }
 
-    /* Toast with 5-Second Undo Action & Timer Bar */
-    .toast {
+    /* =========================================================================
+     * MOBILE BOTTOM GLASS BAR, MORE SHEET, TOAST & PULL-TAB
+     * ======================================================================= */
+    .mobile-glass-bar {
+      display: none;
       position: fixed;
-      bottom: 22px;
-      left: 50%;
-      transform: translateX(-50%) translateY(110px);
-      background: #0F172A;
-      color: #FFFFFF;
-      padding: 12px 16px;
+      left: 0; right: 0; bottom: 0;
+      z-index: 65;
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(170%);
+      -webkit-backdrop-filter: blur(22px) saturate(170%);
+      border-top: 1px solid var(--glass-border);
+      padding: 6px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+    }
+    .mobile-glass-inner {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 4px;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+    .m-tab-btn {
+      position: relative;
+      min-height: 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 4px 2px;
       border-radius: 12px;
+      border: none;
+      background: transparent;
+      color: var(--text-soft);
+      font-size: 0.72rem;
       font-weight: 600;
-      font-size: 0.92rem;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
-      z-index: 95;
-      opacity: 0;
+      cursor: pointer;
+    }
+    .m-tab-btn.active {
+      color: var(--ocean-text);
+      background: var(--navy-soft);
+      font-weight: 700;
+    }
+    .m-tab-badge {
+      position: absolute;
+      top: 3px; right: 10px;
+      min-width: 17px; height: 17px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--navy);
+      color: #FFFFFF;
+      font-size: 0.65rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .m-tab-badge[data-zero="true"] { display: none; }
+
+    /* More Bottom Sheet */
+    .sheet-backdrop {
+      position: fixed; inset: 0; z-index: 75;
+      background: rgba(13, 35, 41, 0.45);
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .sheet-backdrop.open { opacity: 1; pointer-events: auto; }
+    .more-sheet {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 80;
+      background: var(--surface-solid);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-top: 1px solid var(--border);
+      border-radius: 22px 22px 0 0;
+      box-shadow: var(--shadow-sheet);
+      padding: 12px 16px calc(18px + env(safe-area-inset-bottom, 0px));
+      transform: translateY(105%);
+      transition: transform 0.25s var(--ease-out);
+      overscroll-behavior: contain;
+    }
+    .more-sheet.open { transform: translateY(0); }
+    .sheet-handle {
+      width: 36px; height: 4px; border-radius: 999px;
+      background: var(--border-control); margin: 0 auto 12px;
+    }
+    .sheet-title {
+      font-size: 0.88rem; font-weight: 700; color: var(--text-muted);
+      margin-bottom: 10px; padding: 0 4px;
+    }
+    .sheet-item {
+      width: 100%; min-height: 48px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 14px; margin-bottom: 8px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-2);
+      color: var(--text); font-weight: 600; font-size: 0.92rem; cursor: pointer;
+    }
+    .sheet-item.active {
+      background: var(--navy-soft);
+      border-color: var(--navy-border);
+      color: var(--ocean-text);
+    }
+    .sheet-item-left { display: flex; align-items: center; gap: 10px; }
+
+    /* Toast with 5-Second Undo */
+    .toast {
+      position: fixed; bottom: 22px; left: 50%;
+      transform: translateX(-50%) translateY(110px);
+      background: #0F2529; color: #FFFFFF;
+      padding: 11px 18px; border-radius: 999px;
+      font-weight: 600; font-size: 0.88rem;
+      box-shadow: var(--shadow-md);
+      z-index: 95; opacity: 0;
       transition: transform 0.22s var(--ease-out), opacity 0.22s ease;
       max-width: 92vw;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      overflow: hidden;
+      display: flex; align-items: center; gap: 12px; overflow: hidden;
     }
     .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
-    .toast.ok { background: #047857; }
-    .toast.err { background: #B91C1C; }
+    .toast.ok { background: var(--green); }
+    .toast.err { background: var(--red); }
     .toast-undo-btn {
-      min-height: 34px;
-      padding: 4px 12px;
-      border-radius: 8px;
+      min-height: 32px; padding: 4px 12px; border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.35);
       background: rgba(255, 255, 255, 0.16);
-      color: #FFFFFF;
-      font-weight: 700;
-      font-size: 0.86rem;
-      cursor: pointer;
-      white-space: nowrap;
+      color: #FFFFFF; font-weight: 700; font-size: 0.82rem;
+      cursor: pointer; white-space: nowrap;
     }
     .toast-undo-btn:hover { background: rgba(255, 255, 255, 0.28); }
     .toast-timer {
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      height: 3px;
-      width: 100%;
+      position: absolute; left: 0; bottom: 0; height: 3px; width: 100%;
       background: rgba(255, 255, 255, 0.65);
-      transform-origin: left center;
-      transform: scaleX(0);
+      transform-origin: left center; transform: scaleX(0);
     }
-    .toast.has-undo .toast-timer {
-      animation: aeUndoShrink 5s linear forwards;
-    }
-    @keyframes aeUndoShrink {
-      from { transform: scaleX(1); }
-      to { transform: scaleX(0); }
-    }
+    .toast.has-undo .toast-timer { animation: aeUndoShrink 5s linear forwards; }
+    @keyframes aeUndoShrink { from { transform: scaleX(1); } to { transform: scaleX(0); } }
 
     /* Standalone Pull-Tab Back to WaghorHub */
     .hub-pull-tab {
-      position: fixed;
-      left: 0;
-      top: 64%;
-      width: 9px;
-      height: 55px;
-      background: linear-gradient(180deg, #0284C7, #0B2545);
+      position: fixed; left: 0; top: 64%;
+      width: 7px; height: 52px;
+      background: var(--navy);
       border-radius: 0 10px 10px 0;
-      box-shadow: 0 0 12px rgba(2, 132, 199, 0.45);
-      opacity: 0.2;
-      z-index: 60;
-      cursor: pointer;
-      border: none;
-      transition: opacity 0.2s, width 0.2s;
+      opacity: 0.26; z-index: 60; cursor: pointer; border: none;
+      transition: opacity 0.2s ease, width 0.2s ease;
     }
     .hub-pull-tab::before { content: ""; position: absolute; left: 0; top: 0; width: 44px; height: 100%; }
-    .hub-pull-tab:hover, .hub-pull-tab:focus-visible { opacity: 0.95; width: 24px; }
-    html[data-theme="dark"] .sheet-backdrop { background: rgba(0, 0, 0, 0.62); }
-    html[data-theme="dark"] .toast { background: #272727; border: 1px solid var(--border); }
-    html[data-theme="dark"] .photo-thumb button { background: rgba(0, 0, 0, 0.78); }
+    .hub-pull-tab:hover, .hub-pull-tab:focus-visible { opacity: 0.92; width: 20px; }
 
     /* Footer */
     .app-footer {
       text-align: center;
-      padding: 20px 16px 32px;
+      padding: 16px 20px 26px;
       color: var(--text-soft);
-      font-size: 0.82rem;
-      border-top: 1px solid var(--border);
-      background: var(--surface);
+      font-size: 0.78rem;
+      border-top: 1px solid var(--border-subtle);
+      background: transparent;
+    }
+
+    /* =========================================================================
+     * RESPONSIVE: Tablet & Mobile (< 1024px)
+     * ======================================================================= */
+    @media (max-width: 1023px) {
+      .app-shell { display: flex; flex-direction: column; }
+      .app-sidebar {
+        position: static;
+        height: auto;
+        overflow: visible;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 12px 16px;
+        gap: 10px;
+      }
+      .sidebar-brand-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        padding: 0;
+        border-bottom: none;
+      }
+      .sidebar-nav-block { display: none; }
+      .readiness-bar { margin-top: 0; padding: 10px 12px; gap: 7px; }
+      .topbar-inner { padding: 10px 16px; }
+      .cmd-divider { display: none; }
+      .container { padding: 18px 16px 28px; }
+      .mobile-glass-bar { display: block; }
+      .app-footer { padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
+      .toast { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); border-radius: 16px; }
     }
 
     @media (max-width: 768px) {
-      .tabs-bar { display: none; }
-      .mobile-glass-bar { display: block; }
-      .container { padding: 16px 14px calc(24px + env(safe-area-inset-bottom, 0px)); }
-      .app-footer { padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
-      .toast { bottom: calc(78px + env(safe-area-inset-bottom, 0px)); }
-      .card { padding: 16px; }
       .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .kpi-val { font-size: 1.45rem; }
-      .topbar-inner { flex-direction: column; align-items: stretch; }
-      .topbar-actions { justify-content: space-between; }
-      .toolbar-row { flex-direction: column; align-items: stretch; }
-      .toolbar-group { width: 100%; }
-      .toolbar-group .btn { flex: 1; }
+      .kpi-val { font-size: 1.38rem; }
+      .card { padding: 16px; }
+      .input, .select, .textarea { min-height: 44px; font-size: 16px; }
+      .btn { min-height: 42px; }
+      .topbar-inner { flex-direction: column; align-items: stretch; gap: 8px; }
+      .cmd-left { justify-content: space-between; width: 100%; }
+      .cmd-right { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; width: 100%; }
+      .cmd-right .btn { width: 100%; padding: 8px 10px; font-size: 0.8rem; white-space: normal; text-align: center; }
+      .cmd-utility {
+        grid-column: 1 / -1;
+        display: flex; align-items: center; justify-content: space-between;
+        padding-top: 4px; border-top: 1px solid var(--border-subtle);
+      }
+      .status-pill { max-width: 100%; }
+    }
+
+    @media (max-width: 380px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+      .cmd-right { grid-template-columns: 1fr; }
+      .app-sidebar { padding: 10px 12px; }
+      .topbar-inner { padding: 8px 12px; }
+      .container { padding: 14px 12px 24px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1009,44 +1139,36 @@
   <a href="#mainContent" class="skip-link">ข้ามไปยังเนื้อหาหลัก</a>
   <button type="button" class="hub-pull-tab" id="hubPullTab" title="กลับหน้า WaghorHub" aria-label="กลับหน้า WaghorHub"></button>
 
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <img src="../WaghorHub/icons/app-aquaedia.png?v=2" alt="โลโก้แอป AquaEduLog" width="44" height="44" />
-        <div style="min-width:0;">
-          <h1 class="brand-title font-display">AquaEduLog</h1>
-          <div class="brand-sub">บันทึกผลการปฏิบัติงาน • งานส่งเสริมวิชาการและพัฒนาสื่อ</div>
+  <div class="app-shell">
+    <!-- Left Sidebar: Brand + 7 Report Sections + Report Readiness -->
+    <aside class="app-sidebar" aria-label="แถบนำทางหลัก">
+      <div class="sidebar-brand-row">
+        <div class="brand">
+          <img src="../WaghorHub/icons/app-aquaedia.png?v=2" onerror="this.onerror=null;this.src='./app-aquaedia.png';" alt="โลโก้แอป AquaEduLog" width="36" height="36" />
+          <div style="min-width:0;">
+            <h1 class="brand-title font-display">AquaEduLog</h1>
+            <div class="brand-sub">งานส่งเสริมวิชาการและพัฒนาสื่อ</div>
+          </div>
         </div>
-      </div>
-      <div class="topbar-actions">
-        <div class="month-picker-wrap" aria-label="เลือกเดือนและปี พ.ศ.">
-          <select id="selMonth" aria-label="เดือน"></select>
-          <select id="selYearBE" aria-label="ปี พ.ศ."></select>
-        </div>
-        <button type="button" class="switch-btn" id="themeSwitch" role="switch" aria-checked="false" aria-label="สลับโหมดมืด">
-          <span class="switch-track"><span class="switch-thumb" id="themeThumbIcon"></span></span>
-        </button>
-        <div id="ssoBadgeSlot"></div>
-      </div>
-    </div>
-    <div class="activity-bar" id="activityBar" aria-hidden="true"><div class="activity-bar-fill"></div></div>
-  </header>
-
-  <div class="toolbar-bar">
-    <div class="toolbar-inner">
-      <div class="toolbar-row">
-        <div class="toolbar-group">
-          <button type="button" class="btn btn-primary" id="btnSync"></button>
-          <button type="button" class="btn btn-green" id="btnSave"></button>
-          <span class="status-pill" id="syncStatusPill" role="status" aria-live="polite">พร้อมใช้งาน (ข้อมูลในเครื่อง)</span>
-        </div>
-        <div class="toolbar-group">
-          <button type="button" class="btn btn-navy" id="btnExportHead"></button>
-          <button type="button" class="btn btn-gold" id="btnExportDirector"></button>
-        </div>
+        <span class="status-pill" id="syncStatusPill" role="status" aria-live="polite">พร้อมใช้งาน (ข้อมูลในเครื่อง)</span>
       </div>
 
-      <!-- 10-Checklist Report Readiness Progress Bar -->
+      <div class="sidebar-nav-block">
+        <div class="sidebar-section-label">หมวดหมู่รายงาน (7)</div>
+        <nav class="tabs-bar" aria-label="หมวดหมู่รายงาน">
+          <div class="tabs-inner" id="tabsNav">
+            <button type="button" class="tab-btn active" data-tab="overview" data-ic="layout-dashboard">1. บันทึกข้อความ &amp; ภาพรวม</button>
+            <button type="button" class="tab-btn" data-tab="tours" data-ic="users">2. การนำชม &amp; วิทยากร <span class="tab-badge tabular-nums" id="badgeTours">0</span></button>
+            <button type="button" class="tab-btn" data-tab="media" data-ic="share-2">3. สื่อ &amp; FB <span class="tab-badge tabular-nums" id="badgeFb">0</span></button>
+            <button type="button" class="tab-btn" data-tab="satisfaction" data-ic="smile">4. ความพึงพอใจ <span class="tab-badge tabular-nums" id="badgeSat">-</span></button>
+            <button type="button" class="tab-btn" data-tab="adminDev" data-ic="briefcase">5. ธุรการ &amp; พัฒนางาน</button>
+            <button type="button" class="tab-btn" data-tab="problems" data-ic="alert-triangle">6. ปัญหา (ผอ.) <span class="tab-badge tabular-nums" id="badgeProb">0</span></button>
+            <button type="button" class="tab-btn" data-tab="staff" data-ic="settings">7. บุคลากร &amp; ตั้งค่า</button>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Report Readiness Checklist (Always visible in Sidebar on Desktop, Compact Strip on Mobile) -->
       <div class="readiness-bar" aria-label="ความพร้อมของรายงานก่อนส่งออก">
         <div class="readiness-meta tabular-nums">
           <span id="readinessFraction">0/6 ส่วนพร้อมส่งออก</span>
@@ -1057,325 +1179,342 @@
         </div>
         <div class="readiness-chips" id="readinessChips"></div>
       </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="app-main-col">
+      <header class="topbar">
+        <div class="topbar-inner">
+          <div class="cmd-left">
+            <div class="month-picker-wrap" aria-label="เลือกเดือนและปี พ.ศ.">
+              <select id="selMonth" aria-label="เดือน"></select>
+              <select id="selYearBE" aria-label="ปี พ.ศ."></select>
+            </div>
+          </div>
+
+          <div class="cmd-right">
+            <button type="button" class="btn btn-outline btn-sm" id="btnSync"></button>
+            <button type="button" class="btn btn-green btn-sm" id="btnSave"></button>
+            <span class="cmd-divider" aria-hidden="true"></span>
+            <button type="button" class="btn btn-navy btn-sm" id="btnExportHead"></button>
+            <button type="button" class="btn btn-gold btn-sm" id="btnExportDirector"></button>
+            <span class="cmd-divider" aria-hidden="true"></span>
+            <div class="cmd-utility" style="display:flex;align-items:center;gap:8px;">
+              <button type="button" class="switch-btn" id="themeSwitch" role="switch" aria-checked="false" aria-label="สลับโหมดมืด">
+                <span class="switch-track"><span class="switch-thumb" id="themeThumbIcon"></span></span>
+              </button>
+              <div id="ssoBadgeSlot"></div>
+            </div>
+          </div>
+        </div>
+        <div class="activity-bar" id="activityBar" aria-hidden="true"><div class="activity-bar-fill"></div></div>
+      </header>
+
+      <main class="container" id="mainContent">
+        <!-- TAB 1: OVERVIEW & MEMO -->
+        <section class="tab-panel active" id="panel-overview">
+          <div class="kpi-grid">
+            <div class="kpi-card accent-navy">
+              <div class="kpi-label">การนำชม (AquaSchedule)</div>
+              <div class="kpi-val tabular-nums" id="kpiTours">0 คณะ</div>
+              <div class="kpi-sub tabular-nums" id="kpiVisitors">รวม 0 คน</div>
+            </div>
+            <div class="kpi-card accent-green">
+              <div class="kpi-label">ความพึงพอใจ (AquaVoice)</div>
+              <div class="kpi-val tabular-nums" id="kpiSatMean">-</div>
+              <div class="kpi-sub" id="kpiSatLevel">ระดับ: รอข้อมูล</div>
+            </div>
+            <div class="kpi-card accent-ocean">
+              <div class="kpi-label">สื่อเผยแพร่ Facebook</div>
+              <div class="kpi-val tabular-nums" id="kpiFbCount">0 เรื่อง</div>
+              <div class="kpi-sub tabular-nums" id="kpiFbReach">รับชม 0 • โต้ตอบ 0 • แชร์ 0</div>
+            </div>
+            <div class="kpi-card accent-gold">
+              <div class="kpi-label">งานธุรการ (รับ-ส่ง)</div>
+              <div class="kpi-val tabular-nums" id="kpiAdminOut">ส่ง 0 เรื่อง</div>
+              <div class="kpi-sub tabular-nums" id="kpiAdminIn">รับภายใน 0 • ภายนอก 0</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">หัวบันทึกข้อความ (หน้า 1)</h2>
+                <div class="card-desc">ข้อมูลส่วนราชการ เลขที่หนังสือ วันที่ส่งรายงาน และผู้ลงนาม</div>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" id="btnLoadSample"></button>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="memoNo">ที่ (กพ. ___/พ.ศ.)</label>
+                <input type="text" id="memoNo" name="memoNo" class="input" placeholder="เว้นว่างไว้เติมมือ หรือกรอกเลข" />
+              </div>
+              <div class="field">
+                <label for="memoDateText">วันที่ส่งรายงาน (เช่น ธันวาคม 2569) *</label>
+                <input type="text" id="memoDateText" name="memoDateText" class="input" placeholder="เช่น ธันวาคม 2569" aria-describedby="err-memoDateText" />
+                <div class="field-error" id="err-memoDateText" role="alert"></div>
+              </div>
+              <div class="field">
+                <label for="signerName">ผู้ลงนาม (ในวงเล็บ) *</label>
+                <input type="text" id="signerName" name="signerName" class="input" aria-describedby="err-signerName" />
+                <div class="field-error" id="err-signerName" role="alert"></div>
+              </div>
+              <div class="field">
+                <label for="signerPosition">ตำแหน่ง</label>
+                <input type="text" id="signerPosition" name="signerPosition" class="input" />
+              </div>
+              <div class="field">
+                <label for="signerType">ประเภทบุคลากร</label>
+                <input type="text" id="signerType" name="signerType" class="input" />
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">บทสรุปผู้บริหารบนหน้าบันทึกข้อความ (เฉพาะฉบับส่ง ผอ.)</h2>
+                <div class="card-desc">กดสร้างร่างอัตโนมัติจากข้อมูลทุกแท็บ ปรับแก้ หรือคัดลอกไปวางใน LINE/สารบรรณได้ทันที</div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline btn-sm" id="btnCopyExec"></button>
+                <button type="button" class="btn btn-gold btn-sm" id="btnGenExec"></button>
+              </div>
+            </div>
+            <div id="execSummaryList"></div>
+            <div style="margin-top:10px;">
+              <button type="button" class="btn btn-outline btn-sm" id="btnAddExecLine">+ เพิ่มข้อสรุป</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: TOURS (AQUASCHEDULE) -->
+        <section class="tab-panel" id="panel-tours">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">สถิติกิจกรรมนำชมอาคารพิพิธภัณฑ์สัตว์น้ำ (AquaSchedule)</h2>
+                <div class="card-desc">รวมยอดในระบบ นอกระบบ และประชาชนทั่วไป พร้อมสรุปจำนวนคณะต่อวิทยากรให้อัตโนมัติ</div>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="btnAddTour">+ เพิ่มคณะเข้าชม</button>
+            </div>
+
+            <div id="speakerSummaryBox" style="margin-bottom:12px;font-size:0.86rem;color:var(--text-muted);"></div>
+            <div id="toursEmptyMount"></div>
+
+            <div class="table-wrap" id="toursTableWrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th rowspan="2" style="width:46px;">ลำดับ</th>
+                    <th rowspan="2" style="min-width:210px;">โรงเรียน/หน่วยงาน</th>
+                    <th rowspan="2" style="width:120px;">จังหวัด</th>
+                    <th colspan="2">ในระบบ</th>
+                    <th colspan="2">นอกระบบ</th>
+                    <th rowspan="2" style="width:86px;">ประชาชน / ทั่วไป</th>
+                    <th rowspan="2" style="width:110px;">วิทยากร</th>
+                    <th rowspan="2" style="width:52px;">ลบ</th>
+                  </tr>
+                  <tr>
+                    <th class="cell-num">ครู</th>
+                    <th class="cell-num">นร.</th>
+                    <th class="cell-num">ครู</th>
+                    <th class="cell-num">นร.</th>
+                  </tr>
+                </thead>
+                <tbody id="toursTbody"></tbody>
+                <tfoot id="toursTfoot"></tfoot>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: MEDIA & FACEBOOK -->
+        <section class="tab-panel" id="panel-media">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">2. การพัฒนาสื่อการเรียนรู้ภายในพิพิธภัณฑ์ฯ</h2>
+                <div class="card-desc">ส่วนสื่อออนไลน์ข้อ 2.3 จะซิงก์รายชื่อเรื่องจากตาราง Facebook ด้านล่างให้อัตโนมัติ</div>
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="mediaExhibitCount">2.1 ป้ายนิทรรศการ (จำนวนเรื่อง)</label>
+                <input type="number" min="0" inputmode="numeric" id="mediaExhibitCount" class="input tabular-nums" />
+              </div>
+              <div class="field">
+                <label for="mediaAnimalCount">2.2 ข้อมูลสัตว์น้ำ (จำนวนตู้)</label>
+                <input type="number" min="0" inputmode="numeric" id="mediaAnimalCount" class="input tabular-nums" />
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">สื่อที่เผยแพร่ผ่านเพจเฟซบุ๊ก "Waghor Aquarium"</h2>
+                <div class="card-desc">กรอกครั้งเดียวจะออกทั้งหัวข้อ 1.2.1, 2.3, รูปตัวอย่าง และตารางสถิติเพจอัตโนมัติ</div>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="btnAddFb">+ เพิ่มเรื่องที่เผยแพร่</button>
+            </div>
+            <div id="fbListContainer"></div>
+          </div>
+        </section>
+
+        <!-- TAB 4: SATISFACTION (AQUAVOICE) -->
+        <section class="tab-panel" id="panel-satisfaction">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">ระดับความพึงพอใจของผู้รับบริการ (AquaVoice)</h2>
+                <div class="card-desc">นำเข้าไฟล์ CSV แบบกระดาษมารวมค่าเฉลี่ยและข้อเสนอแนะได้</div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <label class="btn btn-outline btn-sm" id="csvPaperLabel" style="cursor:pointer;">
+                  <input type="file" id="csvPaperInput" accept=".csv,text/csv" style="display:none;" />
+                </label>
+                <button type="button" class="btn btn-primary btn-sm" id="btnAddFeedback">+ เพิ่มข้อเสนอแนะ</button>
+              </div>
+            </div>
+            <div class="form-grid" style="margin-bottom:14px;">
+              <div class="field">
+                <label for="satMean">ค่าเฉลี่ยความพึงพอใจโดยรวม (0.00 - 5.00)</label>
+                <input type="number" step="0.01" min="0" max="5" inputmode="decimal" id="satMean" class="input tabular-nums" aria-describedby="err-satMean" />
+                <div class="field-error" id="err-satMean" role="alert"></div>
+              </div>
+              <div class="field">
+                <label for="satLevel">ระดับความพึงพอใจ (แปลผลอัตโนมัติ)</label>
+                <input type="text" id="satLevel" class="input" />
+              </div>
+              <div class="field">
+                <label for="satRespondents">จำนวนผู้ตอบแบบสอบถาม (คน)</label>
+                <input type="number" min="0" inputmode="numeric" id="satRespondents" class="input tabular-nums" aria-describedby="err-satRespondents" />
+                <div class="field-error" id="err-satRespondents" role="alert"></div>
+              </div>
+            </div>
+            <div class="card-desc" style="margin-bottom:10px;">ข้อเสนอแนะและข้อคิดเห็นเพิ่มเติม (จัดเป็น 2 คอลัมน์อัตโนมัติในไฟล์ Word)</div>
+            <div id="feedbackListContainer"></div>
+          </div>
+        </section>
+
+        <!-- TAB 5: ADMIN & DEVELOPMENT -->
+        <section class="tab-panel" id="panel-adminDev">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">งานธุรการ (หนังสือรับ-ส่ง)</h2>
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="adminOutgoing">หนังสือส่ง (เรื่อง)</label>
+                <input type="number" min="0" inputmode="numeric" id="adminOutgoing" class="input tabular-nums" />
+              </div>
+              <div class="field">
+                <label for="adminInInternal">หนังสือรับ ภายใน (เรื่อง)</label>
+                <input type="number" min="0" inputmode="numeric" id="adminInInternal" class="input tabular-nums" />
+              </div>
+              <div class="field">
+                <label for="adminInExternal">หนังสือรับ ภายนอก (เรื่อง)</label>
+                <input type="number" min="0" inputmode="numeric" id="adminInExternal" class="input tabular-nums" />
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">การพัฒนา / ปรับปรุงงาน</h2>
+                <div class="card-desc">เปิดใช้งานเมื่อเดือนนั้นมีผลงานพัฒนาแอปพลิเคชัน สื่อการเรียนรู้ หรือระบบงาน</div>
+              </div>
+              <button type="button" class="switch-btn" id="devEnableSwitch" role="switch" aria-checked="false">
+                <span class="switch-track"><span class="switch-thumb"></span></span>
+                <span>แสดงหัวข้อนี้ในรายงาน</span>
+              </button>
+            </div>
+
+            <div id="devSectionBody">
+              <div class="field" style="margin-bottom:14px;">
+                <label for="devHeaderText">หัวข้อย่อยแรก (เช่น จัดทำแอปพลิเคชันเพื่อช่วยอำนวยความสะดวกในการปฏิบัติงาน จำนวน 10 แอปพลิเคชัน)</label>
+                <input type="text" id="devHeaderText" class="input" placeholder="เว้นว่างได้หากไม่มีหัวข้อใหญ่แยก" />
+              </div>
+              <div style="margin-bottom:14px;">
+                <label class="btn btn-outline btn-sm" id="devHeaderPhotoLabel" style="cursor:pointer;">
+                  <input type="file" id="devHeaderPhotosInput" accept="image/*" multiple style="display:none;" />
+                </label>
+                <div class="photo-strip" id="devHeaderPhotoStrip"></div>
+              </div>
+
+              <div class="card-header" style="margin-top:12px;">
+                <div class="card-title" style="font-size:0.95rem;">รายการพัฒนา/ปรับปรุงสื่อการเรียนรู้และระบบงาน</div>
+                <button type="button" class="btn btn-primary btn-sm" id="btnAddDevItem">+ เพิ่มรายการผลงาน</button>
+              </div>
+              <div id="devItemsContainer"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 6: PROBLEMS (DIRECTOR) -->
+        <section class="tab-panel" id="panel-problems">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">ปัญหาและอุปสรรคในการทำงาน (แสดงในฉบับส่ง ผอ.)</h2>
+                <div class="card-desc">จัดรูปแบบเป็นตาราง 4 คอลัมน์ (ข้อ | ปัญหาที่พบ | แนวทางการแก้ไข | การดำเนินการ)</div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline btn-sm" id="btnPullPrevProb"></button>
+                <button type="button" class="btn btn-primary btn-sm" id="btnAddProb">+ เพิ่มรายการปัญหา</button>
+              </div>
+            </div>
+            <div id="problemsContainer"></div>
+          </div>
+        </section>
+
+        <!-- TAB 7: STAFF & SETTINGS -->
+        <section class="tab-panel" id="panel-staff">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">บุคลากรงานส่งเสริมวิชาการและพัฒนาสื่อ (Master List)</h2>
+                <div class="card-desc">ใช้ร่วมกันทุกเดือน แก้ไขหรือเพิ่ม-ลบได้เมื่อมีการโยกย้าย</div>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="btnAddStaff">+ เพิ่มบุคลากร</button>
+            </div>
+            <div id="staffListContainer"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">การเชื่อมต่อระบบหลังบ้าน (Google Apps Script)</h2>
+                <div class="card-desc">วาง Web App URL ที่ได้จากการ Deploy ไฟล์ Code.gs เพื่อดึงข้อมูลสดจาก AquaSchedule และ AquaVoice</div>
+              </div>
+            </div>
+            <div class="field" style="margin-bottom:10px;">
+              <label for="apiUrlInput">Apps Script Web App URL</label>
+              <div class="input-with-btn">
+                <input type="url" id="apiUrlInput" class="input" placeholder="https://script.google.com/macros/s/.../exec" aria-describedby="err-apiUrlInput" />
+                <button type="button" class="btn btn-outline btn-sm" id="btnCopyApiUrl" aria-label="คัดลอก Apps Script URL"></button>
+              </div>
+              <div class="field-error" id="err-apiUrlInput" role="alert"></div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary btn-sm" id="btnSaveApiUrl">บันทึก URL การเชื่อมต่อ</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btnTestApi"></button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        พัฒนาโดย นราธิป ลีธีระ • กลุ่มพิพิธภัณฑ์สัตว์น้ำ อุทยานวิทยาศาสตร์พระจอมเกล้า ณ หว้ากอ
+      </footer>
     </div>
   </div>
 
-  <!-- Desktop Navigation Tabs -->
-  <nav class="tabs-bar" aria-label="หมวดหมู่รายงาน">
-    <div class="tabs-inner" id="tabsNav">
-      <button type="button" class="tab-btn active" data-tab="overview" data-ic="layout-dashboard">1. บันทึกข้อความ &amp; ภาพรวม</button>
-      <button type="button" class="tab-btn" data-tab="tours" data-ic="users">2. การนำชม &amp; วิทยากร <span class="tab-badge tabular-nums" id="badgeTours">0</span></button>
-      <button type="button" class="tab-btn" data-tab="media" data-ic="share-2">3. สื่อ &amp; FB <span class="tab-badge tabular-nums" id="badgeFb">0</span></button>
-      <button type="button" class="tab-btn" data-tab="satisfaction" data-ic="smile">4. ความพึงพอใจ <span class="tab-badge tabular-nums" id="badgeSat">-</span></button>
-      <button type="button" class="tab-btn" data-tab="adminDev" data-ic="briefcase">5. ธุรการ &amp; พัฒนางาน</button>
-      <button type="button" class="tab-btn" data-tab="problems" data-ic="alert-triangle">6. ปัญหา (ผอ.) <span class="tab-badge tabular-nums" id="badgeProb">0</span></button>
-      <button type="button" class="tab-btn" data-tab="staff" data-ic="settings">7. บุคลากร &amp; ตั้งค่า</button>
-    </div>
-  </nav>
-
-  <main class="container" id="mainContent">
-    <!-- TAB 1: OVERVIEW & MEMO -->
-    <section class="tab-panel active" id="panel-overview">
-      <div class="kpi-grid">
-        <div class="kpi-card accent-navy">
-          <div class="kpi-label">การนำชม (AquaSchedule)</div>
-          <div class="kpi-val tabular-nums" id="kpiTours">0 คณะ</div>
-          <div class="kpi-sub tabular-nums" id="kpiVisitors">รวม 0 คน</div>
-        </div>
-        <div class="kpi-card accent-green">
-          <div class="kpi-label">ความพึงพอใจ (AquaVoice)</div>
-          <div class="kpi-val tabular-nums" id="kpiSatMean">-</div>
-          <div class="kpi-sub" id="kpiSatLevel">ระดับ: รอข้อมูล</div>
-        </div>
-        <div class="kpi-card accent-ocean">
-          <div class="kpi-label">สื่อเผยแพร่ Facebook</div>
-          <div class="kpi-val tabular-nums" id="kpiFbCount">0 เรื่อง</div>
-          <div class="kpi-sub tabular-nums" id="kpiFbReach">รับชม 0 • โต้ตอบ 0 • แชร์ 0</div>
-        </div>
-        <div class="kpi-card accent-gold">
-          <div class="kpi-label">งานธุรการ (รับ-ส่ง)</div>
-          <div class="kpi-val tabular-nums" id="kpiAdminOut">ส่ง 0 เรื่อง</div>
-          <div class="kpi-sub tabular-nums" id="kpiAdminIn">รับภายใน 0 • ภายนอก 0</div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <h2 class="card-title">หัวบันทึกข้อความ (หน้า 1)</h2>
-            <div class="card-desc">ข้อมูลส่วนราชการ เลขที่หนังสือ วันที่ส่งรายงาน และผู้ลงนาม</div>
-          </div>
-          <button type="button" class="btn btn-outline btn-sm" id="btnLoadSample"></button>
-        </div>
-        <div class="form-grid">
-          <div class="field">
-            <label for="memoNo">ที่ (กพ. ___/พ.ศ.)</label>
-            <input type="text" id="memoNo" name="memoNo" class="input" placeholder="เว้นว่างไว้เติมมือ หรือกรอกเลข" />
-          </div>
-          <div class="field">
-            <label for="memoDateText">วันที่ส่งรายงาน (เช่น ธันวาคม 2569) *</label>
-            <input type="text" id="memoDateText" name="memoDateText" class="input" placeholder="เช่น ธันวาคม 2569" aria-describedby="err-memoDateText" />
-            <div class="field-error" id="err-memoDateText" role="alert"></div>
-          </div>
-          <div class="field">
-            <label for="signerName">ผู้ลงนาม (ในวงเล็บ) *</label>
-            <input type="text" id="signerName" name="signerName" class="input" aria-describedby="err-signerName" />
-            <div class="field-error" id="err-signerName" role="alert"></div>
-          </div>
-          <div class="field">
-            <label for="signerPosition">ตำแหน่ง</label>
-            <input type="text" id="signerPosition" name="signerPosition" class="input" />
-          </div>
-          <div class="field">
-            <label for="signerType">ประเภทบุคลากร</label>
-            <input type="text" id="signerType" name="signerType" class="input" />
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <h2 class="card-title">บทสรุปผู้บริหารบนหน้าบันทึกข้อความ (เฉพาะฉบับส่ง ผอ.)</h2>
-            <div class="card-desc">กดสร้างร่างอัตโนมัติจากข้อมูลทุกแท็บ ปรับแก้ หรือคัดลอกไปวางใน LINE/สารบรรณได้ทันที</div>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-outline btn-sm" id="btnCopyExec"></button>
-            <button type="button" class="btn btn-gold btn-sm" id="btnGenExec"></button>
-          </div>
-        </div>
-        <div id="execSummaryList"></div>
-        <div style="margin-top:10px;">
-          <button type="button" class="btn btn-outline btn-sm" id="btnAddExecLine">+ เพิ่มข้อสรุป</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 2: TOURS (AQUASCHEDULE) -->
-    <section class="tab-panel" id="panel-tours">
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <h2 class="card-title">สถิติกิจกรรมนำชมอาคารพิพิธภัณฑ์สัตว์น้ำ (AquaSchedule)</h2>
-            <div class="card-desc">รวมยอดในระบบ นอกระบบ และประชาชนทั่วไป พร้อมสรุปจำนวนคณะต่อวิทยากรให้อัตโนมัติ</div>
-          </div>
-          <button type="button" class="btn btn-primary btn-sm" id="btnAddTour">+ เพิ่มคณะเข้าชม</button>
-        </div>
-
-        <div id="speakerSummaryBox" style="margin-bottom:12px;font-size:0.9rem;color:var(--text-muted);"></div>
-        <div id="toursEmptyMount"></div>
-
-        <div class="table-wrap" id="toursTableWrap">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th rowspan="2" style="width:46px;">ลำดับ</th>
-                <th rowspan="2" style="min-width:210px;">โรงเรียน/หน่วยงาน</th>
-                <th rowspan="2" style="width:120px;">จังหวัด</th>
-                <th colspan="2">ในระบบ</th>
-                <th colspan="2">นอกระบบ</th>
-                <th rowspan="2" style="width:86px;">ประชาชน / ทั่วไป</th>
-                <th rowspan="2" style="width:110px;">วิทยากร</th>
-                <th rowspan="2" style="width:52px;">ลบ</th>
-              </tr>
-              <tr>
-                <th class="cell-num">ครู</th>
-                <th class="cell-num">นร.</th>
-                <th class="cell-num">ครู</th>
-                <th class="cell-num">นร.</th>
-              </tr>
-            </thead>
-            <tbody id="toursTbody"></tbody>
-            <tfoot id="toursTfoot"></tfoot>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 3: MEDIA & FACEBOOK -->
-    <section class="tab-panel" id="panel-media">
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <h2 class="card-title">2. การพัฒนาสื่อการเรียนรู้ภายในพิพิธภัณฑ์ฯ</h2>
-            <div class="card-desc">ส่วนสื่อออนไลน์ข้อ 2.3 จะซิงก์รายชื่อเรื่องจากตาราง Facebook ด้านล่างให้อัตโนมัติ</div>
-          </div>
-        </div>
-        <div class="form-grid">
-          <div class="field">
-            <label for="mediaExhibitCount">2.1 ป้ายนิทรรศการ (จำนวนเรื่อง)</label>
-            <input type="number" min="0" inputmode="numeric" id="mediaExhibitCount" class="input tabular-nums" />
-          </div>
-          <div class="field">
-            <label for="mediaAnimalCount">2.2 ข้อมูลสัตว์น้ำ (จำนวนตู้)</label>
-            <input type="number" min="0" inputmode="numeric" id="mediaAnimalCount" class="input tabular-nums" />
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <h2 class="card-title">สื่อที่เผยแพร่ผ่านเพจเฟซบุ๊ก "Waghor Aquarium"</h2>
-            <div class="card-desc">กรอกครั้งเดียวจะออกทั้งหัวข้อ 1.2.1, 2.3, รูปตัวอย่าง และตารางสถิติเพจอัตโนมัติ</div>
-          </div>
-          <button type="button" class="btn btn-primary btn-sm" id="btnAddFb">+ เพิ่มเรื่องที่เผยแพร่</button>
-        </div>
-        <div id="fbListContainer"></div>
-      </div>
-    </section>
-
-    <!-- TAB 4: SATISFACTION (AQUAVOICE) -->
-    <section class="tab-panel" id="panel-satisfaction">
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <h2 class="card-title">ระดับความพึงพอใจของผู้รับบริการ (AquaVoice)</h2>
-            <div class="card-desc">นำเข้าไฟล์ CSV แบบกระดาษมารวมค่าเฉลี่ยและข้อเสนอแนะได้</div>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <label class="btn btn-outline btn-sm" id="csvPaperLabel" style="cursor:pointer;">
-              <input type="file" id="csvPaperInput" accept=".csv,text/csv" style="display:none;" />
-            </label>
-            <button type="button" class="btn btn-primary btn-sm" id="btnAddFeedback">+ เพิ่มข้อเสนอแนะ</button>
-          </div>
-        </div>
-        <div class="form-grid" style="margin-bottom:14px;">
-          <div class="field">
-            <label for="satMean">ค่าเฉลี่ยความพึงพอใจโดยรวม (0.00 - 5.00)</label>
-            <input type="number" step="0.01" min="0" max="5" inputmode="decimal" id="satMean" class="input tabular-nums" aria-describedby="err-satMean" />
-            <div class="field-error" id="err-satMean" role="alert"></div>
-          </div>
-          <div class="field">
-            <label for="satLevel">ระดับความพึงพอใจ (แปลผลอัตโนมัติ)</label>
-            <input type="text" id="satLevel" class="input" />
-          </div>
-          <div class="field">
-            <label for="satRespondents">จำนวนผู้ตอบแบบสอบถาม (คน)</label>
-            <input type="number" min="0" inputmode="numeric" id="satRespondents" class="input tabular-nums" aria-describedby="err-satRespondents" />
-            <div class="field-error" id="err-satRespondents" role="alert"></div>
-          </div>
-        </div>
-        <div class="card-desc" style="margin-bottom:10px;">ข้อเสนอแนะและข้อคิดเห็นเพิ่มเติม (จัดเป็น 2 คอลัมน์อัตโนมัติในไฟล์ Word)</div>
-        <div id="feedbackListContainer"></div>
-      </div>
-    </section>
-
-    <!-- TAB 5: ADMIN & DEVELOPMENT -->
-    <section class="tab-panel" id="panel-adminDev">
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <h2 class="card-title">งานธุรการ (หนังสือรับ-ส่ง)</h2>
-          </div>
-        </div>
-        <div class="form-grid">
-          <div class="field">
-            <label for="adminOutgoing">หนังสือส่ง (เรื่อง)</label>
-            <input type="number" min="0" inputmode="numeric" id="adminOutgoing" class="input tabular-nums" />
-          </div>
-          <div class="field">
-            <label for="adminInInternal">หนังสือรับ ภายใน (เรื่อง)</label>
-            <input type="number" min="0" inputmode="numeric" id="adminInInternal" class="input tabular-nums" />
-          </div>
-          <div class="field">
-            <label for="adminInExternal">หนังสือรับ ภายนอก (เรื่อง)</label>
-            <input type="number" min="0" inputmode="numeric" id="adminInExternal" class="input tabular-nums" />
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <h2 class="card-title">การพัฒนา / ปรับปรุงงาน</h2>
-            <div class="card-desc">เปิดใช้งานเมื่อเดือนนั้นมีผลงานพัฒนาแอปพลิเคชัน สื่อการเรียนรู้ หรือระบบงาน</div>
-          </div>
-          <button type="button" class="switch-btn" id="devEnableSwitch" role="switch" aria-checked="false">
-            <span class="switch-track"><span class="switch-thumb"></span></span>
-            <span>แสดงหัวข้อนี้ในรายงาน</span>
-          </button>
-        </div>
-
-        <div id="devSectionBody">
-          <div class="field" style="margin-bottom:14px;">
-            <label for="devHeaderText">หัวข้อย่อยแรก (เช่น จัดทำแอปพลิเคชันเพื่อช่วยอำนวยความสะดวกในการปฏิบัติงาน จำนวน 10 แอปพลิเคชัน)</label>
-            <input type="text" id="devHeaderText" class="input" placeholder="เว้นว่างได้หากไม่มีหัวข้อใหญ่แยก" />
-          </div>
-          <div style="margin-bottom:14px;">
-            <label class="btn btn-outline btn-sm" id="devHeaderPhotoLabel" style="cursor:pointer;">
-              <input type="file" id="devHeaderPhotosInput" accept="image/*" multiple style="display:none;" />
-            </label>
-            <div class="photo-strip" id="devHeaderPhotoStrip"></div>
-          </div>
-
-          <div class="card-header" style="margin-top:12px;">
-            <div class="card-title" style="font-size:0.98rem;">รายการพัฒนา/ปรับปรุงสื่อการเรียนรู้และระบบงาน</div>
-            <button type="button" class="btn btn-primary btn-sm" id="btnAddDevItem">+ เพิ่มรายการผลงาน</button>
-          </div>
-          <div id="devItemsContainer"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 6: PROBLEMS (DIRECTOR) -->
-    <section class="tab-panel" id="panel-problems">
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <h2 class="card-title">ปัญหาและอุปสรรคในการทำงาน (แสดงในฉบับส่ง ผอ.)</h2>
-            <div class="card-desc">จัดรูปแบบเป็นตาราง 4 คอลัมน์ (ข้อ | ปัญหาที่พบ | แนวทางการแก้ไข | การดำเนินการ)</div>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-outline btn-sm" id="btnPullPrevProb"></button>
-            <button type="button" class="btn btn-primary btn-sm" id="btnAddProb">+ เพิ่มรายการปัญหา</button>
-          </div>
-        </div>
-        <div id="problemsContainer"></div>
-      </div>
-    </section>
-
-    <!-- TAB 7: STAFF & SETTINGS -->
-    <section class="tab-panel" id="panel-staff">
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <h2 class="card-title">บุคลากรงานส่งเสริมวิชาการและพัฒนาสื่อ (Master List)</h2>
-            <div class="card-desc">ใช้ร่วมกันทุกเดือน แก้ไขหรือเพิ่ม-ลบได้เมื่อมีการโยกย้าย</div>
-          </div>
-          <button type="button" class="btn btn-primary btn-sm" id="btnAddStaff">+ เพิ่มบุคลากร</button>
-        </div>
-        <div id="staffListContainer"></div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <h2 class="card-title">การเชื่อมต่อระบบหลังบ้าน (Google Apps Script)</h2>
-            <div class="card-desc">วาง Web App URL ที่ได้จากการ Deploy ไฟล์ Code.gs เพื่อดึงข้อมูลสดจาก AquaSchedule และ AquaVoice</div>
-          </div>
-        </div>
-        <div class="field" style="margin-bottom:10px;">
-          <label for="apiUrlInput">Apps Script Web App URL</label>
-          <div class="input-with-btn">
-            <input type="url" id="apiUrlInput" class="input" placeholder="https://script.google.com/macros/s/.../exec" aria-describedby="err-apiUrlInput" />
-            <button type="button" class="btn btn-outline btn-sm" id="btnCopyApiUrl" aria-label="คัดลอก Apps Script URL"></button>
-          </div>
-          <div class="field-error" id="err-apiUrlInput" role="alert"></div>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" class="btn btn-primary btn-sm" id="btnSaveApiUrl">บันทึก URL การเชื่อมต่อ</button>
-          <button type="button" class="btn btn-outline btn-sm" id="btnTestApi"></button>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="app-footer">
-    พัฒนาโดย นราธิป ลีธีระ • กลุ่มพิพิธภัณฑ์สัตว์น้ำ อุทยานวิทยาศาสตร์พระจอมเกล้า ณ หว้ากอ
-  </footer>
-
-  <!-- Mobile Bottom Tab Bar (03-Glass-Bar) -->
+  <!-- Mobile Bottom Tab Bar -->
   <nav class="mobile-glass-bar" aria-label="แถบนำทางมือถือ">
     <div class="mobile-glass-inner" id="mobileTabBar">
       <button type="button" class="m-tab-btn active" data-tab="overview" data-ic="layout-dashboard" aria-label="ภาพรวม">

@@ -1,4 +1,4 @@
-﻿const CACHE_NAME = 'waghor-aquacodex-v1.1.7-gh1-c230c089';
+﻿const CACHE_NAME = 'waghor-aquacodex-v1.1.8-gh1-c230c089';
 const APP_SHELL = [
   './',
   './index.html',

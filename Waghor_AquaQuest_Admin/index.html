@@ -1964,167 +1964,56 @@ body.anim-paused #startSwim .rays,body.anim-paused #startSwim .sbub,body.anim-pa
 })();
 </script>
 
-<style id="aqua-ux-polish-light">
-/* Keep original Waghor Aqua Quest colors, fix cascade & UX ergonomics */
-#hudPauseBtn,#s2HintBtn{min-height:44px!important;min-width:44px!important;padding:6px 14px!important;font-size:.88rem!important}
-@media (max-width:430px){
-  body.in-stage #hudPauseBtn{min-height:44px!important;padding:6px 12px!important;font-size:.84rem!important}
-}
-.lang-btn,.pause-lang-box .lang-btn{height:44px!important;min-height:44px!important}
-.lang-btn .lg-opt{opacity:.92}
-#viewMap > .card:last-of-type .btn{min-height:44px!important}
-#resetBtn{margin-top:16px!important}
-#iabHelpLinkStart,#iabCloseBtn,#iabHelpLinkPause{min-height:44px!important;display:inline-flex!important;align-items:center;justify-content:center;padding:8px 12px!important}
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
 
-/* Stage 5 & 6 Real Clickable Arrow Pill Buttons (Original Light Theme Colors) */
-.swipe-arrows-bar{gap:10px!important}
-button.arrow-pill{
-  font-family:Prompt,Sarabun,Thonburi,Tahoma,sans-serif;
-  min-height:46px;
-  padding:8px 12px;
-  border-radius:14px;
-  font-weight:700;
-  font-size:.88rem;
-  cursor:pointer;
-  transition:transform .12s ease,background-color .15s ease;
-  -webkit-tap-highlight-color:transparent;
-}
-button.arrow-pill:active{transform:scale(.96)}
-button.arrow-pill.left-bad{background:#fbecef;border:1.5px solid #e59aa7;color:#8e1e31}
-button.arrow-pill.right-ok{background:#e6f6ee;border:1.5px solid #7ecaa2;color:#145c38}
-
-/* Stage 7 Readability Floor */
-.s7-bin small{font-size:max(.78rem,12.5px)!important;line-height:1.25!important}
-
-/* Toast & Offline Banner Non-Overlap */
-.toast{bottom:58px!important}
-.offline-pill{bottom:10px!important}
-
-/* Stage 1 Fish Tap Hitbox Padding (>=48px touch comfort) */
-.fish{min-width:48px;min-height:48px;display:flex;align-items:center;justify-content:center}
-
-/* Focus Ring visibility */
-.stage:focus-visible,button.arrow-pill:focus-visible{outline:3px solid #2d7aa6;outline-offset:2px}
-#viewStart :focus-visible{outline:3px solid #f0bf4a!important;outline-offset:2px!important}
-
-/* Expanded Reduced-Motion Coverage */
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{
-    animation-duration:.01ms!important;
-    animation-iteration-count:1!important;
-    transition-duration:.01ms!important;
-    scroll-behavior:auto!important;
-  }
-}
-</style>
-
-  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
-
-<style id="waghor-figma-design-upgrade">
-/* Waghor Aqua Quest — Items 4,5,6,8,9,10 (Zoom lock & gradients strictly preserved) */
-.pdpa-note,
-.stage,
-.fact,
-.fact-item,
-.instant-explain,
-.swipe-feedback-bar,
-.fb-item,
-.no-refresh-warn {
-  border: 1px solid rgba(45, 122, 166, 0.35) !important;
-  border-left-width: 1px !important;
-}
-.btn, .s45-seg button, button.arrow-pill {
-  min-height: 44px !important;
-  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;
-}
-:focus-visible {
-  outline: 2px solid #2d7aa6 !important;
-  outline-offset: 2px !important;
-}
-</style>
-<style id="waghor-admin-auth-layout-fix">
-/* Dedicated non-overlapping top strip for WaghorAuth floating bar (Admin only) */
-.waghor-auth-floating{
-  position:fixed!important;
-  top:0!important;
-  left:0!important;
-  right:0!important;
-  z-index:15000!important;
-  max-width:none!important;
-  width:100%!important;
-  padding:calc(env(safe-area-inset-top,0px) + 6px) max(10px,env(safe-area-inset-right,0px)) 6px max(10px,env(safe-area-inset-left,0px))!important;
-  display:flex!important;
-  align-items:center!important;
-  justify-content:flex-end!important;
-  background:rgba(255,255,255,.78)!important;
-  backdrop-filter:blur(10px)!important;
-  -webkit-backdrop-filter:blur(10px)!important;
-  border-bottom:1px solid rgba(11,79,124,.10)!important;
-  box-sizing:border-box!important;
-  pointer-events:none;
-}
-.waghor-auth-floating .waghor-auth-badge{
-  pointer-events:auto;
-  max-width:100%!important;
-  padding:3px 4px 3px 10px!important;
-  gap:8px!important;
-  box-shadow:0 2px 6px rgba(15,39,68,.08)!important;
-}
-.waghor-auth-floating .waghor-auth-badge-name{
-  font-size:12.5px!important;
-  line-height:1.2!important;
-}
-.waghor-auth-floating .waghor-auth-badge-role{
-  font-size:10.5px!important;
-  line-height:1.15!important;
-}
-.waghor-auth-floating .waghor-auth-badge-logout{
-  min-height:32px!important;
-  padding:4px 10px!important;
-  font-size:11.5px!important;
-}
-/* Push non-stage UI down below the top auth strip */
-body:not(.in-stage) .snd,
-body:not(.in-stage) .lang-btn{
-  top:calc(env(safe-area-inset-top,0px) + 62px)!important;
-}
-body:not(.in-stage) .wrap{
-  padding-top:calc(env(safe-area-inset-top,0px) + 64px)!important;
-}
-body:not(.in-stage) #viewStart .start-wrap{
-  padding-top:calc(env(safe-area-inset-top,0px) + 68px)!important;
-}
-body:not(.in-stage) .sdec.d1{
-  top:calc(env(safe-area-inset-top,0px) + 114px)!important;
-}
-body:not(.in-stage) .sdec.d2{
-  top:calc(env(safe-area-inset-top,0px) + 118px)!important;
-}
-/* Hide floating auth bar during active stage gameplay so it never overlaps HUD */
-body.in-stage:not(.is-paused) .waghor-auth-floating{
-  display:none!important;
-}
-body.in-stage.is-paused .snd,
-body.in-stage.is-paused .lang-btn{
-  top:calc(env(safe-area-inset-top,0px) + 62px)!important;
-}
-</style>
-
-<style id="impeccable-aqua-admin-polish">
+<style id="waghor-aqua-unified-system">
+/* ==========================================================================
+   WAGHOR AQUA QUEST (Admin) — Unified Light Oceanic Design System
+   Refinement & Polish across #viewStart, #viewMap, #viewGame, #viewRate, #viewCert
+   Preserves: Light Oceanic palette, emojis, pinch-zoom lock, #viewRate->#viewCert gate,
+              Stage 7 drag-only, and developer credit.
+   ========================================================================== */
 :root{
-  --deep:#1d3a52;--ocean:#2d6d93;--sea:#2d7aa6;--aqua:#7fc0d8;--foam:#e3eff5;
-  --sand:#f3e7cc;--coral:#e58a7a;--gold:#f0bf4a;--ok:#237349;--bad:#d1566a;
-  --card:rgba(255,255,255,.96);--txt:#152c3f;--muted:#435869;--r:20px;
+  --deep:#1d3a52;
+  --ocean:#2d6d93;
+  --sea:#2d7aa6;
+  --aqua:#7fc0d8;
+  --foam:#e3eff5;
+  --sand:#f3e7cc;
+  --coral:#e58a7a;
+  --gold:#f0bf4a;
+  --ok:#237349;
+  --bad:#d1566a;
+
+  --card:rgba(255,255,255,.97);
+  --surface-tint:#f3faff;
+  --txt:#152c3f;
+  --muted:#435869;
+
+  --border-subtle:rgba(45,122,166,.22);
+  --border-strong:rgba(29,58,82,.34);
+  --shadow-sm:0 2px 8px rgba(29,58,82,.09);
+  --shadow-md:0 8px 22px rgba(29,58,82,.13);
+  --shadow-lg:0 14px 34px rgba(29,58,82,.18);
+
+  --r:20px;
+  --r-card:22px;
+  --r-ctrl:14px;
+  --r-pill:999px;
+
   --sc-ease-out:cubic-bezier(0.22,1,0.36,1);
   --font-display:'Chakra Petch','Prompt','Sarabun',sans-serif;
+  --font-ui:'Prompt','Sarabun','Thonburi','Tahoma',sans-serif;
 }
 
-/* iOS-safe fixed background layer replacing background-attachment: fixed */
+/* --- Base & iOS-safe Fixed Oceanic Backdrop (replaces ) --- */
 body{
   background-color:#cfe2eb;
   background-image:none;
   color:var(--txt);
   isolation:isolate;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
 }
 body::before{
   content:"";
@@ -2141,32 +2030,360 @@ body.in-stage[data-zone="3"]::before{background:linear-gradient(180deg,#bcd5f0 0
 body.in-stage[data-zone="4"]::before{background:linear-gradient(180deg,#b6e5ee 0%,#c9edf1 55%,#d8efe8 100%)}
 body.in-stage[data-zone="5"]::before{background:linear-gradient(180deg,#f3e2a8 0%,#f5e8c2 55%,#eaf0cf 100%)}
 
-/* Accessible Skip Link (hidden until :focus-visible) */
+/* --- Accessible Skip Link & Unified Focus Rings --- */
 .skip-link{
-  position:fixed;top:12px;left:12px;z-index:10000;
+  position:fixed;top:12px;left:12px;z-index:16000;
   display:inline-flex;align-items:center;justify-content:center;
-  min-height:44px;padding:0 18px;border-radius:999px;
-  background:#1d3a52;color:#fff;font-family:var(--font-display);
+  min-height:44px;padding:0 18px;border-radius:var(--r-pill);
+  background:var(--deep);color:#fff;font-family:var(--font-display);
   font-weight:700;font-size:.95rem;text-decoration:none;
   border:2px solid var(--gold);box-shadow:0 6px 18px rgba(29,58,82,.28);
   transform:translateY(-220%);opacity:0;pointer-events:none;
-  transition:transform .16s ease,opacity .16s ease;
+  transition:transform .16s var(--sc-ease-out),opacity .16s ease;
 }
 .skip-link:focus-visible{
   transform:translateY(0);opacity:1;pointer-events:auto;
   outline:3px solid var(--aqua);outline-offset:2px;
 }
+:focus-visible{
+  outline:2.5px solid var(--sea);
+  outline-offset:2px;
+}
+#viewStart :focus-visible{
+  outline:3px solid var(--gold);
+  outline-offset:2px;
+}
 
-/* Bolder #viewMap Station Badge / Stamp (Light Oceanic + Grayscale Skeleton Test) */
+/* --- Admin Auth Top Bar & Non-Overlapping Floating Controls --- */
+.waghor-auth-floating{
+  position:fixed!important;
+  top:0!important;left:0!important;right:0!important;
+  z-index:15000!important;
+  max-width:none!important;width:100%!important;
+  padding:calc(env(safe-area-inset-top,0px) + 6px) max(12px,env(safe-area-inset-right,0px)) 6px max(12px,env(safe-area-inset-left,0px))!important;
+  display:flex!important;align-items:center!important;justify-content:flex-end!important;
+  background:rgba(255,255,255,.84)!important;
+  backdrop-filter:blur(12px)!important;-webkit-backdrop-filter:blur(12px)!important;
+  border-bottom:1px solid rgba(29,58,82,.10)!important;
+  box-sizing:border-box!important;
+  pointer-events:none;
+}
+.waghor-auth-floating .waghor-auth-badge{
+  pointer-events:auto;max-width:100%!important;
+  padding:3px 4px 3px 10px!important;gap:8px!important;
+  box-shadow:0 2px 6px rgba(15,39,68,.08)!important;
+}
+.waghor-auth-floating .waghor-auth-badge-name{font-size:12.5px!important;line-height:1.2!important}
+.waghor-auth-floating .waghor-auth-badge-role{font-size:10.5px!important;line-height:1.15!important}
+.waghor-auth-floating .waghor-auth-badge-logout{min-height:32px!important;padding:4px 10px!important;font-size:11.5px!important}
+body.in-stage:not(.is-paused) .waghor-auth-floating{display:none!important}
+
+/* Floating Lang & Sound Controls: positioned cleanly below Admin strip */
+body:not(.in-stage) .snd,
+body:not(.in-stage) .lang-btn,
+body.in-stage.is-paused .snd,
+body.in-stage.is-paused .lang-btn{
+  top:calc(env(safe-area-inset-top,0px) + 56px)!important;
+}
+.lang-btn,.pause-lang-box .lang-btn{
+  height:44px;min-height:44px;
+  border-radius:var(--r-pill);
+  border:1.5px solid var(--border-subtle);
+  background:rgba(255,255,255,.92);
+  box-shadow:var(--shadow-sm);
+  transition:transform .14s var(--sc-ease-out),box-shadow .18s ease,border-color .18s ease;
+}
+.lang-btn:hover,.snd:hover{
+  transform:translateY(-1px);
+  box-shadow:var(--shadow-md);
+  border-color:var(--sea);
+}
+.lang-btn .lg-opt{opacity:.92}
+.snd{
+  min-width:44px;min-height:44px;
+  border:1.5px solid var(--border-subtle);
+  background:rgba(255,255,255,.92);
+  box-shadow:var(--shadow-sm);
+}
+
+/* CRITICAL LAYOUT FIX: Give .wrap enough top clearance so .lang-btn & .snd NEVER overlap view headings */
+body:not(.in-stage) .wrap{
+  padding-top:calc(env(safe-area-inset-top,0px) + 114px)!important;
+  padding-bottom:calc(env(safe-area-inset-bottom,0px) + 72px);
+}
+body:not(.in-stage) #viewStart .start-wrap{
+  padding-top:calc(env(safe-area-inset-top,0px) + 114px)!important;
+  padding-bottom:calc(env(safe-area-inset-bottom,0px) + 64px);
+}
+body:not(.in-stage) .sdec.d1{top:calc(env(safe-area-inset-top,0px) + 118px)!important}
+body:not(.in-stage) .sdec.d2{top:calc(env(safe-area-inset-top,0px) + 122px)!important}
+
+/* --- Non-Overlapping Bottom Stack: Admin Pill -> Offline Pill -> Toast --- */
+.admin-mode-pill{
+  position:fixed;
+  left:max(10px,env(safe-area-inset-left,0px));
+  bottom:max(10px,env(safe-area-inset-bottom,0px));
+  z-index:60;
+  pointer-events:none;user-select:none;
+  display:inline-flex;align-items:center;gap:5px;
+  padding:4px 10px;border-radius:var(--r-pill);
+  background:rgba(255,255,255,.92);
+  border:1px solid rgba(29,58,82,.24);
+  color:var(--deep);
+  font-family:var(--font-display);font-weight:700;font-size:.7rem;letter-spacing:.05em;
+  box-shadow:0 2px 8px rgba(29,58,82,.14);
+  transition:opacity .2s ease;
+}
+body.in-stage .admin-mode-pill{opacity:.42}
+.offline-pill{
+  bottom:max(10px,env(safe-area-inset-bottom,0px))!important;
+  left:auto!important;
+  right:max(10px,env(safe-area-inset-right,0px))!important;
+  transform:none!important;
+  z-index:65;
+  max-width:calc(100vw - 112px);
+  font-size:.72rem!important;
+  padding:5px 10px!important;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.toast{
+  bottom:max(54px,calc(env(safe-area-inset-bottom,0px) + 50px))!important;
+  z-index:90;
+}
+
+/* --- Unified Card, Button & Input Grammar --- */
+.card{
+  background:var(--card);
+  border-radius:var(--r-card);
+  border:1.5px solid var(--border-subtle);
+  box-shadow:var(--shadow-md);
+}
+.btn,.s45-seg button,button.arrow-pill{
+  min-height:46px;
+  border-radius:var(--r-ctrl);
+  transition:transform .14s var(--sc-ease-out),box-shadow .18s var(--sc-ease-out),background-color .18s ease,border-color .18s ease;
+}
+.btn:hover:not(:disabled){
+  transform:translateY(-1.5px);
+}
+.btn:active:not(:disabled){
+  transform:translateY(1px) scale(.985);
+}
+.btn.ghost{
+  background:rgba(255,255,255,.92);
+  border:1.5px solid var(--border-subtle);
+  color:var(--deep);
+}
+.btn.ghost:hover:not(:disabled){
+  background:var(--surface-tint);
+  border-color:var(--sea);
+}
+
+/* Unified Callout / Info Banners */
+.no-refresh-warn,.pdpa-note,.fact,.fact-item,.instant-explain,.swipe-feedback-bar,.fb-item{
+  border:1.5px solid var(--border-subtle);
+  border-radius:var(--r-ctrl);
+}
+.no-refresh-warn{
+  background:rgba(243,250,255,.92);
+  color:var(--deep);
+  box-shadow:var(--shadow-sm);
+}
+
+/* --- VIEW 1: #viewStart (Hero Entry Polish) --- */
+#viewStart .start-wrap{
+  max-width:520px;
+  margin-inline:auto;
+  padding-inline:18px;
+}
+#stMainTitle{
+  font-family:var(--font-display);
+  line-height:1.18;
+  text-shadow:0 2px 12px rgba(29,58,82,.16);
+}
+#stSubTitle{
+  font-weight:600;
+  letter-spacing:.02em;
+}
+#startBtn{
+  min-height:54px;
+  font-family:var(--font-display);
+  font-size:1.1rem;
+  font-weight:700;
+  letter-spacing:.02em;
+  border-radius:16px;
+  box-shadow:0 5px 0 var(--deep),0 12px 24px rgba(29,58,82,.22);
+}
+#startBtn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 7px 0 var(--deep),0 16px 28px rgba(29,58,82,.26);
+}
+#startBtn:active{
+  transform:translateY(2px);
+  box-shadow:0 2px 0 var(--deep),0 6px 12px rgba(29,58,82,.20);
+}
+#startAdminReportBtn{
+  min-height:44px!important;
+  padding:8px 18px!important;
+  border-radius:var(--r-pill)!important;
+  font-family:var(--font-ui);
+  font-weight:700!important;
+  border:1.5px solid rgba(133,89,0,.22);
+  box-shadow:0 3px 0 rgba(133,89,0,.28),0 6px 14px rgba(74,52,0,.14)!important;
+}
+#startInfo,#devCredit{
+  color:rgba(255,255,255,.92)!important;
+  opacity:.92!important;
+  text-shadow:0 1px 4px rgba(15,39,68,.45);
+}
+#iabHelpLinkStart{
+  min-height:44px!important;
+  display:inline-flex!important;align-items:center;justify-content:center;
+  padding:8px 14px!important;
+  color:rgba(255,255,255,.94)!important;
+  opacity:.95!important;
+  text-shadow:0 1px 4px rgba(15,39,68,.45);
+}
+#iabCloseBtn,#iabHelpLinkPause{
+  min-height:44px!important;
+  display:inline-flex!important;align-items:center;justify-content:center;
+  padding:8px 14px!important;
+}
+
+/* --- VIEW 2: #viewMap (7-Stage Passport Map & XP Bar) --- */
+#viewMap header.top{
+  margin-bottom:14px;
+}
+#mapMainTitle{
+  font-family:var(--font-display);
+  line-height:1.18;
+  color:var(--deep);
+}
+#mapSubTitle{
+  color:var(--ocean);
+  font-weight:600;
+}
+
+/* XP Level-Up Progress Bar */
+.aq-xp-header{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:8px;margin-bottom:8px;flex-wrap:wrap;
+}
+.aq-xp-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 12px;border-radius:var(--r-pill);
+  background:linear-gradient(135deg,#f59e0b,#d97706);
+  color:#fff;font-family:var(--font-display);
+  font-size:.8rem;font-weight:700;letter-spacing:.03em;
+  box-shadow:0 3px 10px rgba(217,119,6,.28);
+}
+.aq-xp-rank{
+  font-size:.86rem;font-weight:700;color:var(--ocean);
+}
+.progress.aq-xp-track{
+  position:relative;height:18px;border-radius:var(--r-pill);
+  background:#e0f2fe;border:2px solid #bae6fd;
+  box-shadow:inset 0 2px 4px rgba(12,74,110,.12);
+  overflow:hidden;
+}
+.progress.aq-xp-track i#progBar{
+  position:relative;
+  background:linear-gradient(90deg,#0ea5e9 0%,#10b981 55%,#f59e0b 100%);
+  border-radius:var(--r-pill);
+  transition:width .65s cubic-bezier(0.34,1.56,0.64,1);
+  box-shadow:0 0 12px rgba(14,165,233,.40);
+}
+.progress.aq-xp-track i#progBar::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,.52) 50%,transparent 100%);
+  transform:translateX(-100%);
+  animation:aqXpShimmer 2.4s ease-in-out infinite;
+}
+@keyframes aqXpShimmer{
+  0%{transform:translateX(-100%)}
+  65%,100%{transform:translateX(180%)}
+}
+
+/* Station Stamp Cards (Conflict-free — no !important fighting!) */
+#viewMap #stageList{
+  gap:12px;
+}
+#viewMap #stageList .stage{
+  gap:10px;
+  padding:11px 12px;
+}
+#viewMap #stageList .stage > div:nth-child(2){
+  flex:1 1 auto;
+  min-width:0;
+}
+#viewMap #stageList .stage > div:nth-child(2) > small:first-child{
+  display:block;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  font-size:clamp(.68rem,2.85vw,.84rem);
+  line-height:1.35;
+  letter-spacing:-0.01em;
+}
+#viewMap #stageList .stage > div:nth-child(2) > h3{
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  font-size:clamp(.84rem,3.6vw,1.02rem);
+  line-height:1.32;
+  margin:1px 0 2px;
+}
+#viewMap #stageList .stage .badge{
+  white-space:nowrap;
+  flex-shrink:0;
+}
+@media (max-width:480px){
+  #viewMap #stageList .stage{
+    padding:10px 10px;
+    gap:9px;
+  }
+  #viewMap #stageList .stage .ic{
+    width:46px;
+    height:46px;
+    border-radius:14px;
+  }
+  #viewMap #stageList .stage .badge{
+    padding:4px 8px;
+    font-size:.74rem;
+  }
+}
+#viewGame .card > h2,
+#viewGame .intro-title{
+  font-size:clamp(1.02rem,4.35vw,1.45rem);
+  line-height:1.28;
+}
+#viewMap #stageList .stage{
+  border-radius:18px;
+  border:1.5px solid var(--border-subtle);
+  background:rgba(255,255,255,.94);
+  box-shadow:var(--shadow-sm);
+  transition:transform .16s var(--sc-ease-out),box-shadow .2s var(--sc-ease-out),border-color .2s ease;
+}
 #viewMap #stageList .stage.unlocked{
   border:2.5px solid var(--sea);
-  box-shadow:inset 0 0 0 2px rgba(240,191,74,.55),0 5px 0 var(--deep),0 10px 20px rgba(29,58,82,.18);
+  box-shadow:inset 0 0 0 2px rgba(240,191,74,.48),0 5px 0 var(--deep),0 10px 20px rgba(29,58,82,.16);
   background:linear-gradient(180deg,#ffffff 0%,#f2f9fc 100%);
+}
+#viewMap #stageList .stage.unlocked:hover{
+  transform:translateY(-2px);
+  box-shadow:inset 0 0 0 2px rgba(240,191,74,.65),0 7px 0 var(--deep),0 14px 26px rgba(29,58,82,.20);
 }
 #viewMap #stageList .stage.passed{
   border:2.5px solid var(--ok);
-  box-shadow:inset 0 0 0 2px rgba(240,191,74,.38),0 4px 0 #185133,0 8px 14px rgba(29,58,82,.12);
+  box-shadow:inset 0 0 0 2px rgba(240,191,74,.36),0 4px 0 #185133,0 8px 14px rgba(29,58,82,.12);
   background:linear-gradient(165deg,#f8fcf9 0%,#f7f1df 100%);
+}
+#viewMap #stageList .stage.locked{
+  background:rgba(241,247,251,.84);
+  border-color:rgba(29,58,82,.16);
+  opacity:.92;
 }
 #viewMap #stageList .stage:first-child.unlocked:not(.passed){
   border-color:var(--deep);
@@ -2175,44 +2392,48 @@ body.in-stage[data-zone="5"]::before{background:linear-gradient(180deg,#f3e2a8 0
   animation:firstStagePulse 2.4s ease-in-out infinite;
 }
 @keyframes firstStagePulse{
-  0%,100%{box-shadow:inset 0 0 0 2px rgba(240,191,74,.55),0 5px 0 var(--deep),0 10px 20px rgba(29,58,82,.18)}
+  0%,100%{box-shadow:inset 0 0 0 2px rgba(240,191,74,.52),0 5px 0 var(--deep),0 10px 20px rgba(29,58,82,.18)}
   50%{box-shadow:inset 0 0 0 2px rgba(240,191,74,.85),0 5px 0 var(--deep),0 0 0 6px rgba(240,191,74,.26),0 12px 24px rgba(29,58,82,.22)}
 }
+#viewMap #progTxt{line-height:1.4;min-width:0}
+#viewMap #scoreTxt{white-space:nowrap;flex-shrink:0;font-weight:700;color:var(--deep);margin-left:10px}
+#viewMap > .card:last-of-type .btn{min-height:48px}
+#resetBtn{margin-top:12px!important}
 
-/* Bolder #viewRate (larger stars & Chakra Petch 700, keeps #viewRate mandatory before #viewCert) */
-#viewRate > .card{
-  border:2px solid var(--sea);
-  box-shadow:0 10px 26px rgba(29,58,82,.16);
+/* --- VIEW 3: #viewGame (HUD, Stages 1-6, and Stage 7 Drag-Only) --- */
+#hudPauseBtn,#s2HintBtn{
+  min-height:44px;min-width:44px;padding:6px 14px;font-size:.88rem;
 }
-#fbHeading,#fbRateTxt{
-  font-family:var(--font-display);
-  font-weight:700;
-  letter-spacing:.01em;
+@media (max-width:430px){
+  body.in-stage #hudPauseBtn{min-height:44px;padding:6px 12px;font-size:.84rem}
 }
-#fbStarRow{gap:clamp(6px,2vw,12px)}
-#fbStarRow .fb-star{
-  min-width:50px;min-height:50px;
-  font-size:clamp(1.65rem,4.5vw,2.1rem);
-  border-radius:14px;border:2px solid transparent;
-  transition:transform .14s ease,border-color .14s ease,background-color .14s ease;
+.fish{
+  min-width:48px;min-height:48px;
+  display:flex;align-items:center;justify-content:center;
 }
-#fbStarRow .fb-star:hover,#fbStarRow .fb-star:focus-visible{
-  transform:scale(1.1);
-  border-color:var(--gold);
-  background:rgba(240,191,74,.16);
+.swipe-arrows-bar{gap:10px}
+button.arrow-pill{
+  font-family:var(--font-ui);
+  min-height:46px;padding:8px 14px;border-radius:14px;
+  font-weight:700;font-size:.88rem;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
 }
+button.arrow-pill:active{transform:scale(.96)}
+button.arrow-pill.left-bad{background:#fbecef;border:1.5px solid #e59aa7;color:#8e1e31}
+button.arrow-pill.right-ok{background:#e6f6ee;border:1.5px solid #7ecaa2;color:#145c38}
 
-/* Stage 7 drag-only crisp snap-zone & tactile lift feedback */
+/* Stage 7 Drag-Only Crisp Snap-Zone & Tactile Feedback */
 .s7-bin{
-  transition:transform .14s ease,box-shadow .14s ease,border-color .14s ease;
+  transition:transform .14s var(--sc-ease-out),box-shadow .16s ease,border-color .16s ease;
 }
+.s7-bin small{font-size:max(.78rem,12.5px)!important;line-height:1.28!important}
 .s7-bin.over{
   transform:scale(1.04);
   border-color:var(--deep);
   box-shadow:0 0 0 4px var(--gold),0 0 0 7px rgba(45,122,166,.32),0 10px 22px rgba(29,58,82,.22);
 }
 .drag-item,.s7-item{
-  transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease;
+  transition:transform .15s var(--sc-ease-out),box-shadow .16s ease,border-color .16s ease;
 }
 .drag-item:active,.s7-item:active,.drag-item.dragging,.s7-item.dragging{
   transform:scale(1.06) rotate(-1.5deg);
@@ -2220,91 +2441,134 @@ body.in-stage[data-zone="5"]::before{background:linear-gradient(180deg,#f3e2a8 0
   box-shadow:0 0 0 3px var(--gold),0 12px 24px rgba(29,58,82,.26);
 }
 
-/* Non-intrusive corner Admin Mode badge */
-.admin-mode-pill{
-  position:fixed;
-  left:max(10px,env(safe-area-inset-left,0px));
-  bottom:max(10px,env(safe-area-inset-bottom,0px));
-  z-index:60;
-  pointer-events:none;
-  user-select:none;
-  display:inline-flex;align-items:center;gap:4px;
-  padding:4px 10px;border-radius:999px;
-  background:rgba(227,239,245,.92);
-  border:1px solid rgba(29,58,82,.28);
-  color:var(--deep);
-  font-family:var(--font-display);font-weight:700;font-size:.7rem;letter-spacing:.04em;
-  box-shadow:0 2px 8px rgba(29,58,82,.14);
-  transition:opacity .2s ease;
+/* --- VIEW 4: #viewRate (Mandatory Rating Gate before #viewCert) --- */
+#viewRate > .card{
+  border:2px solid var(--sea);
+  box-shadow:var(--shadow-lg);
+  padding:22px 18px;
 }
-body.in-stage .admin-mode-pill{opacity:.42}
+#fbHeading{
+  font-family:var(--font-display);
+  font-weight:700;
+  color:var(--deep);
+  line-height:1.28;
+  letter-spacing:.01em;
+}
+#fbRateTxt{
+  font-family:var(--font-display);
+  font-weight:700;
+  margin-top:6px;
+}
+#fbStarRow{
+  gap:clamp(6px,2vw,12px);
+  margin:10px 0 6px;
+}
+#fbStarRow .fb-star{
+  min-width:50px;min-height:50px;
+  font-size:clamp(1.65rem,4.5vw,2.1rem);
+  border-radius:14px;border:2px solid transparent;
+  transition:transform .14s var(--sc-ease-out),border-color .14s ease,background-color .14s ease;
+}
+#fbStarRow .fb-star:hover,#fbStarRow .fb-star:focus-visible{
+  transform:scale(1.1);
+  border-color:var(--gold);
+  background:rgba(240,191,74,.18);
+}
+#fbComment{
+  border-radius:var(--r-ctrl);
+  border:1.5px solid var(--border-subtle);
+  transition:border-color .16s ease,box-shadow .16s ease;
+}
+#fbComment:focus{
+  border-color:var(--sea);
+  box-shadow:0 0 0 3px rgba(45,122,166,.18);
+  outline:none;
+}
+#fbSubmitBtn{
+  min-height:50px;
+  font-family:var(--font-display);
+  font-weight:700;
+}
 
-@media (prefers-reduced-motion:reduce){
-  .skip-link,#viewMap #stageList .stage:first-child.unlocked:not(.passed),.s7-bin,.drag-item,.s7-item,#fbStarRow .fb-star,.admin-mode-pill{
-    animation:none!important;transition:none!important;
+/* --- VIEW 5: #viewCert (E-Certificate Screen) --- */
+#viewCert > .card{
+  border:2px solid var(--sea);
+  box-shadow:var(--shadow-lg);
+  padding:22px 18px;
+}
+#certHeading{
+  font-family:var(--font-display);
+  color:var(--deep);
+  line-height:1.25;
+  margin-bottom:14px;
+}
+#certName,#certSchool{
+  min-height:46px;
+  border-radius:var(--r-ctrl);
+  border:1.5px solid var(--border-subtle);
+  background:#fff;
+  transition:border-color .16s ease,box-shadow .16s ease;
+}
+#certName:focus,#certSchool:focus{
+  border-color:var(--sea);
+  box-shadow:0 0 0 3px rgba(45,122,166,.18);
+  outline:none;
+}
+#viewCert .cert-preview-wrap{
+  border-radius:16px;
+  overflow:hidden;
+  border:1.5px solid var(--border-subtle);
+  box-shadow:var(--shadow-md);
+  background:#fff;
+  margin-top:12px;
+}
+#certSaveTip{
+  background:var(--surface-tint);
+  border:1.5px solid var(--border-subtle);
+  border-radius:var(--r-ctrl);
+  padding:10px 12px;
+  margin-top:12px;
+  color:var(--deep);
+  line-height:1.45;
+}
+#certDlBtn,#googleFormLinkBtn,#certBackBtn{
+  min-height:48px;
+}
+
+/* --- Responsive Polish: Desktop Editorial Width & 320px Safe Wrapping --- */
+@media (min-width:768px){
+  body:not(.in-stage) .wrap{
+    max-width:680px;
+    margin-inline:auto;
+  }
+  #viewRate > .card,#viewCert > .card{
+    padding:28px 28px;
   }
 }
-</style>
+@media (max-width:360px){
+  body:not(.in-stage) .wrap{
+    padding-inline:10px;
+  }
+  #viewRate > .card,#viewCert > .card{
+    padding:16px 12px;
+  }
+  #fbStarRow .fb-star{
+    min-width:44px;min-height:44px;
+    font-size:1.5rem;
+  }
+  #viewStart #stMainTitle{
+    font-size:clamp(1.4rem,7vw,1.9rem);
+  }
+}
 
-
-<style id="waghor-ui-bars-upgrade">
-/* WAGHOR AQUA QUEST 09-xp-level-up Progress Bar */
-.aq-xp-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 6px;
-  flex-wrap: wrap;
-}
-.aq-xp-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: linear-gradient(135deg, #f59e0b, #d97706);
-  color: #ffffff;
-  font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.02em;
-  box-shadow: 0 3px 10px rgba(217, 119, 6, 0.30);
-}
-.aq-xp-rank {
-  font-size: 0.84rem;
-  font-weight: 700;
-  color: #0369a1;
-}
-.progress.aq-xp-track {
-  position: relative;
-  height: 18px !important;
-  border-radius: 999px !important;
-  background: #e0f2fe !important;
-  border: 2px solid #bae6fd;
-  box-shadow: inset 0 2px 4px rgba(12, 74, 110, 0.12);
-  overflow: hidden;
-}
-.progress.aq-xp-track i#progBar {
-  position: relative;
-  background: linear-gradient(90deg, #0ea5e9 0%, #10b981 55%, #f59e0b 100%) !important;
-  border-radius: 999px;
-  transition: width 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
-  box-shadow: 0 0 12px rgba(14, 165, 233, 0.45);
-}
-.progress.aq-xp-track i#progBar::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.5) 50%, transparent 100%);
-  transform: translateX(-100%);
-  animation: aqXpShimmer 2.4s ease-in-out infinite;
-}
-@keyframes aqXpShimmer {
-  0% { transform: translateX(-100%); }
-  65%, 100% { transform: translateX(180%); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .progress.aq-xp-track i#progBar::after { animation: none; }
+/* --- Complete Reduced-Motion Coverage --- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
+  }
 }
 </style>
 
