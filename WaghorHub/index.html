@@ -4451,6 +4451,347 @@ html[data-theme="dark"] .app-card[data-cat]:not(.is-locked) .btn-card-action:not
   .app-card::before, .action-zero-line::after { display: none !important; }
   ::view-transition-old(waghor-app-grid), ::view-transition-new(waghor-app-grid) { animation-duration: 1ms !important; }
 }
+
+/* === Centralized Audit Logs Modal (ADMIN only) === */
+#auditLogsModal .sheet {
+  max-width: 960px;
+  max-height: 90dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 14px 18px calc(18px + var(--sab));
+}
+@media (min-width: 640px) {
+  #auditLogsModal .sheet {
+    padding: 18px 24px 22px;
+  }
+}
+#auditLogsModal .sheet-head {
+  flex-shrink: 0;
+  margin-bottom: 10px;
+}
+.audit-sub {
+  margin: 0 0 12px;
+  font-size: .82rem;
+  color: var(--ink-2);
+  flex-shrink: 0;
+}
+.audit-filters {
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 12px;
+  border-radius: var(--r-md);
+  background: var(--canvas);
+  border: 1px solid var(--border);
+  margin-bottom: 10px;
+}
+@media (min-width: 720px) {
+  .audit-filters {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+.audit-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.audit-field label {
+  font-size: .72rem;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.audit-input,
+.audit-select {
+  width: 100%;
+  min-height: 38px;
+  padding: 0 10px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: .82rem;
+  transition: border-color var(--dur), box-shadow var(--dur);
+}
+.audit-input:focus,
+.audit-select:focus {
+  outline: none;
+  border-color: var(--coral-500);
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, .14);
+}
+.audit-filter-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 4px;
+}
+.audit-summary-text {
+  font-size: .76rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.audit-btn-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.audit-btn {
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: var(--r-sm);
+  font-size: .82rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  transition: background var(--dur), border-color var(--dur), transform 120ms ease;
+}
+.audit-btn:hover:not(:disabled) {
+  background: var(--surface-2);
+}
+.audit-btn:active:not(:disabled) {
+  transform: scale(.97);
+}
+.audit-btn:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+.audit-btn svg {
+  width: 15px;
+  height: 15px;
+}
+.audit-btn.is-primary {
+  background: var(--coral-500);
+  border-color: var(--coral-500);
+  color: #FFFFFF;
+}
+.audit-btn.is-primary:hover:not(:disabled) {
+  background: var(--coral-600);
+  border-color: var(--coral-600);
+}
+.audit-btn.is-loading svg {
+  animation: ac-spin 850ms linear infinite;
+}
+.audit-results-scroll {
+  flex: 1 1 auto;
+  min-height: 180px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-right: 2px;
+}
+.audit-card {
+  padding: 12px 14px;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.audit-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.audit-badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.audit-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: var(--r-pill);
+  font-size: .72rem;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.audit-pill--app {
+  background: var(--new-bg);
+  color: var(--new-fg);
+  font-family: var(--font-mono);
+}
+.audit-pill--action {
+  background: var(--surface-2);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+}
+.audit-pill--status-success {
+  background: var(--live-bg);
+  color: var(--live-fg);
+}
+.audit-pill--status-denied {
+  background: var(--staff-bg);
+  color: var(--staff-fg);
+}
+.audit-pill--status-error {
+  background: #FEF2F2;
+  color: #DC2626;
+}
+.audit-time {
+  font-family: var(--font-mono);
+  font-size: .73rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.audit-summary-line {
+  font-size: .86rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.45;
+  word-break: break-word;
+}
+.audit-meta-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: .77rem;
+  color: var(--ink-2);
+}
+.audit-meta-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  min-width: 0;
+  word-break: break-word;
+}
+.audit-meta-label {
+  color: var(--muted);
+  font-weight: 600;
+  flex-shrink: 0;
+}
+.audit-meta-code {
+  font-family: var(--font-mono);
+  font-size: .74rem;
+}
+.audit-details {
+  margin-top: 2px;
+  border-top: 1px dashed var(--border);
+  padding-top: 6px;
+}
+.audit-details > summary {
+  cursor: pointer;
+  font-size: .76rem;
+  font-weight: 600;
+  color: var(--coral-600);
+  user-select: none;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.audit-details > summary::-webkit-details-marker { display: none; }
+.audit-details > summary::before {
+  content: "▸";
+  display: inline-block;
+  transition: transform 150ms ease;
+}
+.audit-details[open] > summary::before {
+  transform: rotate(90deg);
+}
+.audit-json-grid {
+  margin-top: 8px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+@media (min-width: 720px) {
+  .audit-json-grid.has-multiple {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.audit-json-block {
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  background: var(--canvas);
+  overflow: hidden;
+}
+.audit-json-title {
+  padding: 5px 10px;
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  font-weight: 700;
+  color: var(--ink-2);
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+}
+.audit-json-pre {
+  margin: 0;
+  padding: 8px 10px;
+  font-family: var(--font-mono);
+  font-size: .73rem;
+  line-height: 1.45;
+  color: var(--ink);
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 220px;
+  overflow: auto;
+}
+.audit-state-box {
+  text-align: center;
+  padding: 28px 16px;
+  border-radius: var(--r-md);
+  background: var(--canvas);
+  border: 1px dashed var(--border-strong);
+  color: var(--ink-2);
+  font-size: .86rem;
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+}
+.audit-state-box.is-error {
+  background: #FEF2F2;
+  border-color: #FCA5A5;
+  color: #991B1B;
+}
+.audit-skeleton {
+  height: 86px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border);
+  background: linear-gradient(90deg, #F1F5F9 25%, #E2E8F0 50%, #F1F5F9 75%);
+  background-size: 200% 100%;
+  animation: ac-shimmer 1.2s ease-in-out infinite;
+}
+html[data-theme="dark"] .audit-pill--status-error {
+  background: rgba(220, 38, 38, .22);
+  color: #FCA5A5;
+}
+html[data-theme="dark"] .audit-details > summary {
+  color: #93C5FD;
+}
+html[data-theme="dark"] .audit-state-box.is-error {
+  background: rgba(127, 29, 29, .28);
+  border-color: rgba(248, 113, 113, .45);
+  color: #FECACA;
+}
+html[data-theme="dark"] .audit-skeleton {
+  background: linear-gradient(90deg, #1E293B 25%, #334155 50%, #1E293B 75%);
+  background-size: 200% 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .audit-btn.is-loading svg,
+  .audit-skeleton { animation: none; }
+}
 </style>
 
 <style id="waghor-tailwind-static">
@@ -6637,6 +6978,9 @@ html[data-theme="dark"] #aiPreviewWrap {
           <button class="icon-btn" id="openSyncModalBtn" aria-label="ซิงก์เว็บขึ้น GitHub" data-tip="ซิงก์เว็บขึ้น GitHub (Admin)" hidden>
             <svg><use href="#i-refresh"/></svg>
           </button>
+          <button type="button" class="icon-btn" id="openAuditLogsBtn" aria-label="ประวัติการแก้ไขระบบ (Audit Logs)" data-tip="ประวัติการแก้ไขระบบ (Audit Logs)" hidden>
+            <svg><use href="#i-check-list"/></svg>
+          </button>
           <button class="icon-btn inbox-bell-btn" id="openInboxBtn" aria-label="การแจ้งเตือน" data-tip="กล่องแจ้งเตือน 3 วัน" hidden>
             <svg><use href="#i-bell"/></svg>
             <span class="inbox-badge" id="inboxBadge" hidden></span>
@@ -6667,6 +7011,13 @@ html[data-theme="dark"] #aiPreviewWrap {
                   <span class="hr-pop-item-sub" id="hrPopBioSub">ยังไม่ผูกอุปกรณ์นี้</span>
                 </span>
                 <span class="hr-pop-badge" id="hrPopBioBadge">ตั้งค่า</span>
+              </button>
+              <button type="button" class="hr-pop-item" id="hrPopAuditLogsBtn" role="menuitem" hidden>
+                <span class="hr-pop-item-text">
+                  <span class="hr-pop-item-title">ประวัติการแก้ไขระบบ</span>
+                  <span class="hr-pop-item-sub">Audit Logs (ผู้ดูแลระบบ)</span>
+                </span>
+                <span class="hr-pop-badge">ADMIN</span>
               </button>
               <div class="hr-pop-divider" role="separator"></div>
               <button type="button" class="hr-pop-item is-danger" id="hrPopLogoutBtn" role="menuitem">
@@ -7171,6 +7522,84 @@ html[data-theme="dark"] #aiPreviewWrap {
   </div>
   </div>
 
+  <!-- ===================== ADMIN AUDIT LOGS MODAL ===================== -->
+  <div class="modal-backdrop" id="auditLogsModal" aria-hidden="true" inert>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="auditLogsModalTitle">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h2 id="auditLogsModalTitle">ประวัติการแก้ไขระบบ (Audit Logs)<span class="sync-admin-badge"><svg width="12" height="12" aria-hidden="true"><use href="#i-shield"/></svg>ADMIN</span></h2>
+        <button type="button" class="icon-btn" id="closeAuditLogsModal" aria-label="ปิด"><svg><use href="#i-x"/></svg></button>
+      </div>
+      <p class="audit-sub">บันทึกการเปลี่ยนแปลงข้อมูลกลางจาก Cloudflare D1 (Waghor API Gateway)</p>
+      <form class="audit-filters" id="auditFilterForm" autocomplete="off">
+        <div class="audit-field">
+          <label for="auditFilterApp">แอป (App)</label>
+          <select id="auditFilterApp" class="audit-select">
+            <option value="">ทุกแอป (All)</option>
+            <option value="aquaschedule">aquaschedule</option>
+            <option value="aquaedia">aquaedia</option>
+            <option value="aquaservice">aquaservice</option>
+            <option value="aqualog">aqualog</option>
+            <option value="aquacheck">aquacheck</option>
+            <option value="aquareport">aquareport</option>
+            <option value="aquavoice">aquavoice</option>
+            <option value="aquacode">aquacode</option>
+            <option value="aquacare">aquacare</option>
+            <option value="aqualab">aqualab</option>
+            <option value="aquabreed">aquabreed</option>
+            <option value="aquacodex">aquacodex</option>
+            <option value="aquatag">aquatag</option>
+            <option value="aquaquest">aquaquest</option>
+            <option value="aquaseeker">aquaseeker</option>
+            <option value="aquachoice">aquachoice</option>
+            <option value="sso">sso</option>
+            <option value="audit-logs">audit-logs</option>
+          </select>
+        </div>
+        <div class="audit-field">
+          <label for="auditFilterActor">รหัสผู้ดำเนินการ (Actor ID)</label>
+          <input id="auditFilterActor" class="audit-input" type="text" placeholder="เช่น STF002" />
+        </div>
+        <div class="audit-field">
+          <label for="auditFilterStatus">สถานะ (Status)</label>
+          <select id="auditFilterStatus" class="audit-select">
+            <option value="">ทุกสถานะ (ALL)</option>
+            <option value="SUCCESS">SUCCESS</option>
+            <option value="DENIED">DENIED</option>
+            <option value="ERROR">ERROR</option>
+          </select>
+        </div>
+        <div class="audit-field">
+          <label for="auditFilterFrom">ตั้งแต่วันที่ (From)</label>
+          <input id="auditFilterFrom" class="audit-input" type="date" />
+        </div>
+        <div class="audit-field">
+          <label for="auditFilterTo">ถึงวันที่ (To)</label>
+          <input id="auditFilterTo" class="audit-input" type="date" />
+        </div>
+        <div class="audit-field">
+          <label for="auditFilterLimit">จำนวนสูงสุด (Limit)</label>
+          <select id="auditFilterLimit" class="audit-select">
+            <option value="50" selected>50 รายการ</option>
+            <option value="100">100 รายการ</option>
+            <option value="200">200 รายการ</option>
+          </select>
+        </div>
+        <div class="audit-filter-actions">
+          <span class="audit-summary-text" id="auditSummaryText" role="status" aria-live="polite">พร้อมค้นหาประวัติการแก้ไขระบบ</span>
+          <div class="audit-btn-group">
+            <button type="button" class="audit-btn" id="auditResetBtn">ล้างตัวกรอง</button>
+            <button type="submit" class="audit-btn is-primary" id="auditSearchBtn">
+              <svg aria-hidden="true"><use href="#i-refresh"/></svg>
+              <span>ค้นหา / รีเฟรช</span>
+            </button>
+          </div>
+        </div>
+      </form>
+      <div class="audit-results-scroll" id="auditResultsWrap" aria-live="polite"></div>
+    </div>
+  </div>
+
   <!-- ===================== IN-APP BROWSER BANNER ===================== -->
   <div class="inapp-banner" id="inAppBanner" role="alert">
     <div class="ia-icon"><svg><use href="#i-warn"/></svg></div>
@@ -7639,6 +8068,7 @@ html[data-theme="dark"] #aiPreviewWrap {
     aiRouterUrlStorageKey: "waghor_ai_router_url",
     aqualabApiUrl: "https://waghor-api-gateway.waghoraquarium.workers.dev/api/aqualab",
     aquavoiceApiUrl: "https://waghor-api-gateway.waghoraquarium.workers.dev/api/voice",
+    auditLogsApiUrl: "https://waghor-api-gateway.waghoraquarium.workers.dev/api/audit-logs",
     credit: "อุทยานวิทยาศาสตร์พระจอมเกล้า ณ หว้ากอ จังหวัดประจวบคีรีขันธ์",
     developer: "นราธิป ลีธีระ (นักวิชาการศึกษา) งานส่งเสริมวิชาการ และพัฒนาสื่อ กลุ่มพิพิธภัณฑ์สัตว์น้ำ",
     supportUrl: "https://www.waghor.go.th",
@@ -9031,6 +9461,10 @@ html[data-theme="dark"] #aiPreviewWrap {
           closeQrModal();
           closeInboxModal();
           if (typeof closeAiWorklogModal === "function") closeAiWorklogModal();
+          const auditModalEl = $("#auditLogsModal");
+          if (auditModalEl && auditModalEl.classList.contains("open")) closeModalEl(auditModalEl);
+          const syncModalEl = $("#syncModal");
+          if (syncModalEl && syncModalEl.classList.contains("open")) closeModalEl(syncModalEl);
           return;
         }
         if (e.key === "Tab") {
@@ -10773,9 +11207,335 @@ html[data-theme="dark"] #aiPreviewWrap {
     initPushAndInbox();
     initActionCenter();
     initAdminSyncPanel();
+    initAdminAuditLogsPanel();
 
     function isSyncAdminUser(profile) {
       return Boolean(profile && String(profile.staffId || "").trim().toUpperCase() === "STF002");
+    }
+
+    function isAuditAdminUser(profile) {
+      return Boolean(profile && String(profile.role || "").trim().toUpperCase() === "ADMIN");
+    }
+
+    function initAdminAuditLogsPanel() {
+      const openBtn = $("#openAuditLogsBtn");
+      const modal = $("#auditLogsModal");
+      const closeBtn = $("#closeAuditLogsModal");
+      const form = $("#auditFilterForm");
+      const appSelect = $("#auditFilterApp");
+      const actorInput = $("#auditFilterActor");
+      const statusSelect = $("#auditFilterStatus");
+      const fromInput = $("#auditFilterFrom");
+      const toInput = $("#auditFilterTo");
+      const limitSelect = $("#auditFilterLimit");
+      const searchBtn = $("#auditSearchBtn");
+      const resetBtn = $("#auditResetBtn");
+      const summaryText = $("#auditSummaryText");
+      const resultsWrap = $("#auditResultsWrap");
+      if (!openBtn || !modal || !resultsWrap) return;
+
+      let activeController = null;
+
+      function formatAuditTimestamp(raw) {
+        const s = String(raw || "").trim();
+        if (!s) return "-";
+        const d = new Date(s);
+        if (Number.isNaN(d.getTime())) return s;
+        try {
+          return new Intl.DateTimeFormat("th-TH", {
+            timeZone: "Asia/Bangkok",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit",
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+            hour12: false
+          }).format(d);
+        } catch {
+          return s;
+        }
+      }
+
+      function formatJsonValue(val) {
+        if (val === null || val === undefined) return "";
+        if (typeof val === "string") return val;
+        try {
+          return JSON.stringify(val, null, 2);
+        } catch {
+          return String(val);
+        }
+      }
+
+      function setLoadingState(loading) {
+        if (searchBtn) {
+          searchBtn.disabled = loading;
+          searchBtn.classList.toggle("is-loading", loading);
+        }
+        if (loading) {
+          resultsWrap.textContent = "";
+          for (let i = 0; i < 4; i++) {
+            const sk = document.createElement("div");
+            sk.className = "audit-skeleton";
+            resultsWrap.appendChild(sk);
+          }
+          if (summaryText) summaryText.textContent = "กำลังโหลดประวัติการแก้ไขระบบ...";
+        }
+      }
+
+      function renderStateBox(message, isError) {
+        resultsWrap.textContent = "";
+        const box = document.createElement("div");
+        box.className = isError ? "audit-state-box is-error" : "audit-state-box";
+        const msgEl = document.createElement("div");
+        msgEl.textContent = message;
+        box.appendChild(msgEl);
+        if (isError) {
+          const retryBtn = document.createElement("button");
+          retryBtn.type = "button";
+          retryBtn.className = "audit-btn";
+          retryBtn.textContent = "ลองใหม่อีกครั้ง";
+          retryBtn.addEventListener("click", () => fetchAuditLogs());
+          box.appendChild(retryBtn);
+        }
+        resultsWrap.appendChild(box);
+      }
+
+      function createMetaItem(label, value, isCode) {
+        const span = document.createElement("span");
+        span.className = "audit-meta-item";
+        const lbl = document.createElement("span");
+        lbl.className = "audit-meta-label";
+        lbl.textContent = label + ":";
+        const val = document.createElement("span");
+        if (isCode) val.className = "audit-meta-code";
+        val.textContent = value || "-";
+        span.appendChild(lbl);
+        span.appendChild(val);
+        return span;
+      }
+
+      function renderAuditLogs(logs, totalCount, limitUsed) {
+        resultsWrap.textContent = "";
+        const nowStr = new Intl.DateTimeFormat("th-TH", {
+          timeZone: "Asia/Bangkok",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: false
+        }).format(new Date());
+
+        if (summaryText) {
+          summaryText.textContent = `พบ ${totalCount} รายการ (จำกัดสูงสุด ${limitUsed}) · อัปเดตเมื่อ ${nowStr}`;
+        }
+
+        if (!Array.isArray(logs) || logs.length === 0) {
+          renderStateBox("ไม่พบประวัติการแก้ไขตามเงื่อนไขที่เลือก", false);
+          return;
+        }
+
+        const frag = document.createDocumentFragment();
+        for (const row of logs) {
+          const card = document.createElement("article");
+          card.className = "audit-card";
+
+          const top = document.createElement("div");
+          top.className = "audit-card-top";
+
+          const badges = document.createElement("div");
+          badges.className = "audit-badges";
+
+          const appPill = document.createElement("span");
+          appPill.className = "audit-pill audit-pill--app";
+          appPill.textContent = String(row.app || "-");
+          badges.appendChild(appPill);
+
+          const actionPill = document.createElement("span");
+          actionPill.className = "audit-pill audit-pill--action";
+          actionPill.textContent = String(row.action || "-");
+          badges.appendChild(actionPill);
+
+          const statusNorm = String(row.status || "UNKNOWN").toUpperCase();
+          const statusPill = document.createElement("span");
+          const statusClass = statusNorm === "SUCCESS"
+            ? "audit-pill--status-success"
+            : statusNorm === "DENIED"
+              ? "audit-pill--status-denied"
+              : "audit-pill--status-error";
+          statusPill.className = `audit-pill ${statusClass}`;
+          statusPill.textContent = statusNorm;
+          badges.appendChild(statusPill);
+
+          const timeEl = document.createElement("time");
+          timeEl.className = "audit-time";
+          timeEl.dateTime = String(row.created_at || "");
+          timeEl.title = String(row.created_at || "");
+          timeEl.textContent = formatAuditTimestamp(row.created_at);
+
+          top.appendChild(badges);
+          top.appendChild(timeEl);
+          card.appendChild(top);
+
+          if (row.summary) {
+            const sumLine = document.createElement("div");
+            sumLine.className = "audit-summary-line";
+            sumLine.textContent = String(row.summary);
+            card.appendChild(sumLine);
+          }
+
+          const metaGrid = document.createElement("div");
+          metaGrid.className = "audit-meta-grid";
+          const actorParts = [
+            row.actor_name ? String(row.actor_name) : "",
+            row.actor_id ? `(${row.actor_id})` : "",
+            row.actor_role ? `[${row.actor_role}]` : ""
+          ].filter(Boolean).join(" ");
+          metaGrid.appendChild(createMetaItem("ผู้ดำเนินการ", actorParts || "-", false));
+
+          const targetStr = [row.target_type, row.target_id].filter(Boolean).join(" / ");
+          metaGrid.appendChild(createMetaItem("เป้าหมาย", targetStr || "-", true));
+          card.appendChild(metaGrid);
+
+          const detailPairs = [
+            ["before", row.before !== undefined ? row.before : row.before_json],
+            ["after", row.after !== undefined ? row.after : row.after_json],
+            ["meta", row.meta !== undefined ? row.meta : row.meta_json]
+          ].filter(([, v]) => v !== null && v !== undefined && v !== "");
+
+          if (detailPairs.length > 0) {
+            const details = document.createElement("details");
+            details.className = "audit-details";
+            const summary = document.createElement("summary");
+            summary.textContent = `ดูรายละเอียด JSON (${detailPairs.map(([k]) => k).join(" / ")})`;
+            details.appendChild(summary);
+
+            const jsonGrid = document.createElement("div");
+            jsonGrid.className = detailPairs.length > 1 ? "audit-json-grid has-multiple" : "audit-json-grid";
+
+            for (const [label, val] of detailPairs) {
+              const block = document.createElement("div");
+              block.className = "audit-json-block";
+              const title = document.createElement("div");
+              title.className = "audit-json-title";
+              title.textContent = label;
+              const pre = document.createElement("pre");
+              pre.className = "audit-json-pre";
+              pre.textContent = formatJsonValue(val);
+              block.appendChild(title);
+              block.appendChild(pre);
+              jsonGrid.appendChild(block);
+            }
+
+            details.appendChild(jsonGrid);
+            card.appendChild(details);
+          }
+
+          frag.appendChild(card);
+        }
+        resultsWrap.appendChild(frag);
+      }
+
+      async function fetchAuditLogs() {
+        if (!isAuditAdminUser(currentUser)) {
+          renderStateBox("เฉพาะผู้ดูแลระบบ (ADMIN) เท่านั้นที่สามารถดูประวัติ Audit Logs ได้", true);
+          return;
+        }
+        const token = (window.WaghorAuth && typeof window.WaghorAuth.getToken === "function")
+          ? String(window.WaghorAuth.getToken() || "").trim()
+          : "";
+        if (!token) {
+          renderStateBox("ไม่พบเซสชัน SSO กรุณาเข้าสู่ระบบใหม่อีกครั้ง", true);
+          return;
+        }
+
+        if (activeController) {
+          try { activeController.abort(); } catch {}
+        }
+        const controller = new AbortController();
+        activeController = controller;
+        setLoadingState(true);
+
+        try {
+          const url = new URL(HUB_CONFIG.auditLogsApiUrl);
+          const appVal = appSelect ? String(appSelect.value || "").trim() : "";
+          const actorVal = actorInput ? String(actorInput.value || "").trim() : "";
+          const statusVal = statusSelect ? String(statusSelect.value || "").trim() : "";
+          const fromVal = fromInput ? String(fromInput.value || "").trim() : "";
+          const toVal = toInput ? String(toInput.value || "").trim() : "";
+          const limitVal = limitSelect ? String(limitSelect.value || "50").trim() : "50";
+
+          if (appVal) url.searchParams.set("app", appVal);
+          if (actorVal) url.searchParams.set("actor_id", actorVal);
+          if (statusVal) url.searchParams.set("status", statusVal);
+          if (fromVal) url.searchParams.set("from", fromVal);
+          if (toVal) url.searchParams.set("to", toVal);
+          if (limitVal) url.searchParams.set("limit", limitVal);
+
+          const res = await fetch(url.toString(), {
+            method: "GET",
+            headers: { "X-Session-Token": token },
+            signal: controller.signal
+          });
+
+          let data = null;
+          try { data = await res.json(); } catch {}
+
+          if (!res.ok || !data || data.ok !== true) {
+            const errMsg = (data && data.error)
+              ? data.error
+              : res.status === 401
+                ? "เซสชันหมดอายุหรือไม่ถูกต้อง (401) กรุณาเข้าสู่ระบบใหม่"
+                : res.status === 403
+                  ? "ไม่มีสิทธิ์เข้าถึง (403) — เฉพาะผู้ดูแลระบบ (ADMIN) เท่านั้น"
+                  : `ไม่สามารถโหลดประวัติได้ (HTTP ${res.status})`;
+            if (summaryText) summaryText.textContent = "โหลดข้อมูลไม่สำเร็จ";
+            renderStateBox(errMsg, true);
+            return;
+          }
+
+          renderAuditLogs(data.logs || [], data.count ?? (data.logs ? data.logs.length : 0), data.limit || limitVal);
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+          if (summaryText) summaryText.textContent = "เชื่อมต่อเซิร์ฟเวอร์ไม่สำเร็จ";
+          renderStateBox("ไม่สามารถเชื่อมต่อ Waghor API Gateway ได้ กรุณาตรวจสอบเครือข่ายแล้วลองใหม่", true);
+        } finally {
+          if (activeController === controller) {
+            activeController = null;
+            setLoadingState(false);
+          }
+        }
+      }
+
+      openBtn.addEventListener("click", () => {
+        if (!isAuditAdminUser(currentUser)) {
+          toast("เฉพาะผู้ดูแลระบบ (ADMIN) เท่านั้น");
+          return;
+        }
+        openModalEl(modal, appSelect || closeBtn);
+        fetchAuditLogs();
+      });
+
+      if (closeBtn) closeBtn.addEventListener("click", () => closeModalEl(modal));
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeModalEl(modal);
+      });
+      if (form) {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          fetchAuditLogs();
+        });
+      }
+      if (resetBtn) {
+        resetBtn.addEventListener("click", () => {
+          if (appSelect) appSelect.value = "";
+          if (actorInput) actorInput.value = "";
+          if (statusSelect) statusSelect.value = "";
+          if (fromInput) fromInput.value = "";
+          if (toInput) toInput.value = "";
+          if (limitSelect) limitSelect.value = "50";
+          fetchAuditLogs();
+        });
+      }
     }
 
     function initAdminSyncPanel() {
@@ -11242,6 +12002,8 @@ html[data-theme="dark"] #aiPreviewWrap {
       const pairEl = $("#hubActionPair");
       const statUnreadWrap = $("#statUnreadWrap");
       const syncBtn = $("#openSyncModalBtn");
+      const auditBtn = $("#openAuditLogsBtn");
+      const auditPopBtn = $("#hrPopAuditLogsBtn");
       const timeGreet = getTimeGreetingPrefix();
 
       if (currentUser) {
@@ -11268,6 +12030,9 @@ html[data-theme="dark"] #aiPreviewWrap {
         if (pairEl) pairEl.hidden = false;
         if (statUnreadWrap) statUnreadWrap.hidden = false;
         if (syncBtn) syncBtn.hidden = !isSyncAdminUser(currentUser);
+        const canViewAudit = isAuditAdminUser(currentUser);
+        if (auditBtn) auditBtn.hidden = !canViewAudit;
+        if (auditPopBtn) auditPopBtn.hidden = !canViewAudit;
       } else {
         if (metaEl) metaEl.hidden = true;
         if (greetEl) greetEl.textContent = `${timeGreet} ทีมพิพิธภัณฑ์สัตว์น้ำหว้ากอ`;
@@ -11277,6 +12042,10 @@ html[data-theme="dark"] #aiPreviewWrap {
         if (pairEl) pairEl.hidden = true;
         if (statUnreadWrap) statUnreadWrap.hidden = true;
         if (syncBtn) syncBtn.hidden = true;
+        if (auditBtn) auditBtn.hidden = true;
+        if (auditPopBtn) auditPopBtn.hidden = true;
+        const auditModalEl = $("#auditLogsModal");
+        if (auditModalEl && auditModalEl.classList.contains("open")) closeModalEl(auditModalEl);
       }
       syncQuickBioCard();
     }
@@ -17266,10 +18035,16 @@ html[data-theme="dark"] #aiPreviewWrap {
 
       const popPushBtn = document.getElementById("hrPopPushBtn");
       const popBioBtn = document.getElementById("hrPopBioBtn");
+      const popAuditBtn = document.getElementById("hrPopAuditLogsBtn");
       const popLogoutBtn = document.getElementById("hrPopLogoutBtn");
 
       if (popPushBtn) popPushBtn.addEventListener("click", () => { if (nativePush) nativePush.click(); });
       if (popBioBtn) popBioBtn.addEventListener("click", () => { if (nativeBio) nativeBio.click(); });
+      if (popAuditBtn) popAuditBtn.addEventListener("click", () => {
+        setPopover(false);
+        const openAudit = document.getElementById("openAuditLogsBtn");
+        if (openAudit && !openAudit.hidden) openAudit.click();
+      });
       if (popLogoutBtn) popLogoutBtn.addEventListener("click", () => {
         setPopover(false);
         if (nativeLogout) nativeLogout.click();
