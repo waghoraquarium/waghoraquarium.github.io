@@ -10,7 +10,7 @@
   <meta name="description" content="ระบบแจ้งซ่อม แจ้งติดตั้ง และติดตามสถานะงาน พิพิธภัณฑ์สัตว์น้ำหว้ากอ">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src https://waghor-api-gateway.waghoraquarium.workers.dev 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://waghor-api-gateway.waghoraquarium.workers.dev https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self';">
   <title>ใบแจ้งซ่อม/แจ้งติดตั้ง - หว้ากอ</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" href="../WaghorHub/icons/app-maintenance.png?v=2">
@@ -19,6 +19,7 @@
   <link rel="apple-touch-startup-image" href="/WaghorHub/icons/splash-waghor.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://waghor-api-gateway.waghoraquarium.workers.dev" crossorigin />
   <link rel="preconnect" href="https://script.google.com">
   <link rel="preconnect" href="https://script.googleusercontent.com">
   <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@600;700&family=IBM+Plex+Mono:wght@500;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -5849,7 +5850,9 @@ html[data-theme="dark"] #wakaPillNav .waka-pill-btn[aria-current="page"]::before
 
     const WEB_APP_URL = window.WAGHOR_AQUASERVICE_API_URL
       || 'https://script.google.com/macros/s/AKfycbwcUeTiWoxetMbZHburOufSYC99Mp746wqmr5hkYD2dlrkLk14oqRaZ94WJD9kdSEnblw/exec';
-    const DEFAULT_AUTH_URL = 'https://script.google.com/macros/s/AKfycbwd1QzNACiolz6p1VJc_4_TYtrsXojE5TjwmqTf5ju6eKAUrJ-LBO4uaYgx81K9Ow/exec';
+    const READ_API_URL = window.WAGHOR_AQUASERVICE_READ_API_URL
+      || 'https://waghor-api-gateway.waghoraquarium.workers.dev/api/aquaservice';
+    const DEFAULT_AUTH_URL = 'https://waghor-api-gateway.waghoraquarium.workers.dev/api/sso';
 
     const MAX_IMAGES = 6;
     const MAX_FILE_BYTES = 15 * 1024 * 1024;
@@ -6813,6 +6816,71 @@ html[data-theme="dark"] #wakaPillNav .waka-pill-btn[aria-current="page"]::before
     let supportStaffInFlight = null;
     let staffSheetInFlight = null;
 
+    async function postReadApi(payload, timeoutMs = 25000) {
+      const token = (payload && payload.sessionToken) || getAuthToken();
+      const bodyStr = JSON.stringify(Object.assign({}, payload, token ? { sessionToken: token } : {}));
+      const reqOpts = {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: bodyStr,
+        redirect: 'follow'
+      };
+
+      const fetchFallback = async () => {
+        const fbRes = await fetchWithTimeout(WEB_APP_URL, reqOpts, timeoutMs);
+        if (!fbRes.ok) throw new Error(`HTTP ${fbRes.status}`);
+        return await fbRes.json();
+      };
+
+      if (READ_API_URL && READ_API_URL !== WEB_APP_URL) {
+        let res = null;
+        let shouldFallback = false;
+        try {
+          res = await fetchWithTimeout(READ_API_URL, reqOpts, timeoutMs);
+        } catch (_) {
+          shouldFallback = true;
+        }
+        if (!shouldFallback && res) {
+          if (!res.ok) {
+            if (res.status >= 500 || res.status === 404 || res.status === 405) {
+              shouldFallback = true;
+            } else {
+              throw new Error(`HTTP ${res.status}`);
+            }
+          } else {
+            let primaryData = null;
+            try {
+              primaryData = await res.json();
+            } catch (_) {
+              shouldFallback = true;
+            }
+            if (!shouldFallback) {
+              if (!primaryData) {
+                shouldFallback = true;
+              } else if (primaryData.ok === false) {
+                const code = String(primaryData.code || '').trim().toUpperCase();
+                const isAuthErr = code === 'AUTH_MISSING' || code === 'AUTH_INVALID' || code === 'AUTH_EXPIRED' || code === 'FORBIDDEN';
+                const errText = `${code} ${String(primaryData.error || '')}`;
+                if (!isAuthErr && /UNSUPPORTED|UNKNOWN_?ACTION|NOT_?IMPLEMENTED|NOT_?FOUND|ไม่รองรับ/i.test(errText)) {
+                  shouldFallback = true;
+                } else {
+                  return primaryData;
+                }
+              } else {
+                return primaryData;
+              }
+            }
+          }
+        }
+        if (shouldFallback) {
+          console.warn('[AquaService] READ_API_URL fallback to GAS WEB_APP_URL for action:', payload && payload.action);
+          return await fetchFallback();
+        }
+      }
+
+      return await fetchFallback();
+    }
+
     async function postApiAction(payload) {
       const token = getAuthToken();
       if (!token) {
@@ -6852,6 +6920,13 @@ html[data-theme="dark"] #wakaPillNav .waka-pill-btn[aria-current="page"]::before
         }
         throw rejectErr;
       }
+      if (READ_API_URL && READ_API_URL !== WEB_APP_URL) {
+        fetch(READ_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'invalidateCache', sessionToken: token })
+        }).catch(() => {});
+      }
       return data;
     }
 
@@ -6876,19 +6951,13 @@ html[data-theme="dark"] #wakaPillNav .waka-pill-btn[aria-current="page"]::before
       }
 
       const reqPromise = (async () => {
-        const res = await fetchWithTimeout(WEB_APP_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            action: 'getSummary',
-            month: m,
-            category: c,
-            nocache: !!forceRefresh,
-            sessionToken: token
-          })
+        const data = await postReadApi({
+          action: 'getSummary',
+          month: m,
+          category: c,
+          nocache: !!forceRefresh,
+          sessionToken: token
         }, 25000);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
         if (!data || !data.ok) {
           handleAuthErrorIfNeeded(data);
           throw new Error((data && data.error) ? data.error : 'ไม่สามารถโหลดข้อมูลสรุปได้');
@@ -6921,17 +6990,11 @@ html[data-theme="dark"] #wakaPillNav .waka-pill-btn[aria-current="page"]::before
         throw new Error('กรุณาเข้าสู่ระบบก่อนดึงรายชื่อช่าง');
       }
       const reqPromise = (async () => {
-        const res = await fetchWithTimeout(WEB_APP_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            action: 'getSupportStaff',
-            nocache: !!forceRefresh,
-            sessionToken: token
-          })
+        const data = await postReadApi({
+          action: 'getSupportStaff',
+          nocache: !!forceRefresh,
+          sessionToken: token
         }, 25000);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
         if (!data || !data.ok) {
           handleAuthErrorIfNeeded(data);
           throw new Error((data && data.error) ? data.error : 'ไม่สามารถดึงรายชื่อทีมช่างได้');
@@ -7074,23 +7137,14 @@ html[data-theme="dark"] #wakaPillNav .waka-pill-btn[aria-current="page"]::before
     async function checkExistingSourceRef_(ref) {
       const cleanRef = String(ref || '').trim();
       if (!cleanRef) return null;
-      const endpoint = getApiUrl();
-      if (!endpoint) return null;
       try {
         const token = getAuthToken();
         if (!token) return null;
-        const res = await fetchWithTimeout(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            action: 'checkSourceRef',
-            ref: cleanRef,
-            sessionToken: token
-          }),
-          redirect: 'follow'
+        const data = await postReadApi({
+          action: 'checkSourceRef',
+          ref: cleanRef,
+          sessionToken: token
         }, 12000);
-        if (!res.ok) return null;
-        const data = await res.json();
         if (data && data.ok && data.exists && data.ticket) {
           return data.ticket;
         }
@@ -7434,16 +7488,10 @@ html[data-theme="dark"] #wakaPillNav .waka-pill-btn[aria-current="page"]::before
             if (isInitialSync && window.WaghorSplash) window.WaghorSplash.done();
             return;
           }
-          const res = await fetchWithTimeout(WEB_APP_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({
-              action: 'getStaff',
-              sessionToken: token
-            })
+          const data = await postReadApi({
+            action: 'getStaff',
+            sessionToken: token
           }, 25000);
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          const data = await res.json();
           if (data && data.ok && Array.isArray(data.staff) && data.staff.length > 0) {
             writeCachedStaffList(data.staff);
             const metaNow = loadSyncMeta();

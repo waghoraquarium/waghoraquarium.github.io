@@ -8261,7 +8261,8 @@ html[data-theme="dark"] #aiPreviewWrap {
         color: "#D97706",
         permKey: "Perm_Repair",
         action: "getActionSummary",
-        url: "https://script.google.com/macros/s/AKfycbwcUeTiWoxetMbZHburOufSYC99Mp746wqmr5hkYD2dlrkLk14oqRaZ94WJD9kdSEnblw/exec"
+        url: "https://waghor-api-gateway.waghoraquarium.workers.dev/api/aquaservice",
+        fallbackUrl: "https://script.google.com/macros/s/AKfycbwcUeTiWoxetMbZHburOufSYC99Mp746wqmr5hkYD2dlrkLk14oqRaZ94WJD9kdSEnblw/exec"
       },
       {
         id: "aquacare",
@@ -9064,6 +9065,113 @@ html[data-theme="dark"] #aiPreviewWrap {
       store[cacheKey] = { ts: now, promise };
       window.__wgSharedDailySummaryPromise = promise;
       return promise;
+    };
+
+    /* ---------- Shared in-memory cache/dedup for AquaSchedule getSheet (15s TTL) ---------- */
+    window.__wgGetBangkokScheduleInfo = function wgGetBangkokScheduleInfo() {
+      const bkkNow = new Date(Date.now() + 7 * 3600000);
+      const bkkYear = bkkNow.getUTCFullYear();
+      const bkkMonthIdx = bkkNow.getUTCMonth();
+      const bkkDay = bkkNow.getUTCDate();
+      const thaiMonths = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."];
+      const sheetName = (thaiMonths[bkkMonthIdx] || "ม.ค.") + String((bkkYear + 543) % 100).padStart(2, "0");
+      const isoDate = `${bkkYear}-${String(bkkMonthIdx + 1).padStart(2, "0")}-${String(bkkDay).padStart(2, "0")}`;
+      return { year: bkkYear, monthIdx: bkkMonthIdx, day: bkkDay, sheetName, isoDate };
+    };
+
+    window.__wgFetchScheduleData = function wgFetchScheduleData(schUrl, token, opts) {
+      if (!schUrl || !token) return Promise.resolve(null);
+      const nocache = Boolean(opts && opts.nocache);
+      const bkk = window.__wgGetBangkokScheduleInfo();
+      const sheetName = (opts && opts.sheet) ? String(opts.sheet).trim() : bkk.sheetName;
+      const TTL_MS = 15000;
+      const cacheKey = `${schUrl}::${sheetName}::${token}`;
+      const store = window.__wgSharedScheduleCache || (window.__wgSharedScheduleCache = Object.create(null));
+      const now = Date.now();
+      const existing = store[cacheKey];
+      if (!nocache && existing && (now - existing.ts) < TTL_MS) {
+        return existing.promise;
+      }
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 25000);
+      const promise = fetch(schUrl, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        cache: "no-store",
+        signal: ctrl.signal,
+        body: JSON.stringify({
+          action: "getSheet",
+          sheet: sheetName,
+          nocache: nocache,
+          sessionToken: token,
+          sso_token: token
+        })
+      })
+        .then(async (res) => {
+          clearTimeout(timer);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return await res.json();
+        })
+        .catch((err) => {
+          clearTimeout(timer);
+          if (store[cacheKey] && store[cacheKey].promise === promise) {
+            delete store[cacheKey];
+          }
+          throw err;
+        });
+      store[cacheKey] = { ts: now, promise };
+      window.__wgSharedSchedulePromise = promise;
+      return promise;
+    };
+
+    window.__wgBuildScheduleActionSummary = function wgBuildScheduleActionSummary(sheetData, profile) {
+      const bkk = window.__wgGetBangkokScheduleInfo();
+      const stripHonorific = (name) => String(name || "")
+        .trim()
+        .replace(/^(?:ว่าที่\s*ร\.ต\.|ดร\.|ผศ\.|รศ\.|ศ\.|นางสาว|น\.ส\.|นาย|นาง|คุณ)\s*/i, "")
+        .replace(/\s+/g, " ")
+        .trim();
+      const assigneeMatchesStaff = (assigneeRaw, fullNameRaw) => {
+        const assignee = String(assigneeRaw || "").trim();
+        const cleanFull = stripHonorific(fullNameRaw);
+        if (!assignee || !cleanFull) return false;
+        const normAssignee = assignee.replace(/\s+/g, " ").toLowerCase();
+        const normFull = cleanFull.toLowerCase();
+        if (normAssignee.includes(normFull)) return true;
+        const firstName = normFull.split(" ").filter(Boolean)[0] || "";
+        if (firstName.length >= 2) {
+          const tokens = normAssignee.split(/[\s,/+\n;|()]+/).map(stripHonorific).filter(Boolean);
+          if (tokens.includes(firstName)) return true;
+        }
+        return false;
+      };
+      const rows = sheetData && sheetData.ok && Array.isArray(sheetData.rows) ? sheetData.rows : [];
+      const fullName = profile && profile.fullName ? profile.fullName : "";
+      let myTodayCount = 0;
+      for (const row of rows) {
+        if (row && Number(row.day) === bkk.day && assigneeMatchesStaff(row.assignee, fullName)) {
+          myTodayCount++;
+        }
+      }
+      const items = [];
+      if (myTodayCount > 0) {
+        items.push({
+          id: "tour_today",
+          label: "คิวนำชมที่ได้รับมอบหมายวันนี้",
+          count: myTodayCount,
+          severity: "normal",
+          url: `/Waghor_AquaSchedule/?date=${encodeURIComponent(bkk.isoDate)}&mine=1`
+        });
+      }
+      return {
+        ok: true,
+        app_id: "aquaschedule",
+        status: "ok",
+        date: bkk.isoDate,
+        sheet: (sheetData && sheetData.sheet) || bkk.sheetName,
+        staff_id: String((profile && profile.staffId) || "").trim(),
+        items
+      };
     };
 
     /* ---------- Icon Element Builder (Real PNG with clean SVG fallback) ---------- */
@@ -11170,21 +11278,75 @@ html[data-theme="dark"] #aiPreviewWrap {
           if (source.id === "aquacare" && source.action === "getDailySummary" && typeof window.__wgFetchAquaCareDailySummary === "function") {
             data = await window.__wgFetchAquaCareDailySummary(source.url, token, { nocache: Boolean(nocache || attempt > 0) });
             clearTimeout(timer);
-          } else {
-            const res = await fetch(source.url, {
-              method: "POST",
-              headers: { "Content-Type": "text/plain;charset=utf-8" },
-              signal: ctrl.signal,
-              body: JSON.stringify({
-                action: source.action,
-                sessionToken: token,
-                sso_token: token,
-                nocache: Boolean(nocache && attempt === 0)
-              })
-            });
+          } else if (source.id === "aquaschedule" && source.action === "getActionSummary" && typeof window.__wgFetchScheduleData === "function" && currentUser && String(currentUser.fullName || "").trim()) {
+            const sheetData = await window.__wgFetchScheduleData(source.url, token, { nocache: Boolean(nocache || attempt > 0) });
             clearTimeout(timer);
-            if (!res.ok) throw new Error(`HTTP ${res.status}`);
-            data = await res.json();
+            if (!sheetData || typeof sheetData !== "object") {
+              throw new Error("Invalid response");
+            }
+            if (sheetData.ok === false || sheetData.status === "error") {
+              data = sheetData;
+            } else if (typeof window.__wgBuildScheduleActionSummary === "function") {
+              data = window.__wgBuildScheduleActionSummary(sheetData, currentUser);
+            } else {
+              data = sheetData;
+            }
+          } else {
+            const payloadBody = JSON.stringify({
+              action: source.action,
+              sessionToken: token,
+              sso_token: token,
+              nocache: Boolean(nocache && attempt === 0)
+            });
+            const isAuthFailure = (obj) => {
+              if (!obj || typeof obj !== "object") return false;
+              const code = String(obj.code || "").trim().toUpperCase();
+              return code === "AUTH_MISSING" || code === "AUTH_INVALID" || code === "AUTH_EXPIRED" || code === "FORBIDDEN";
+            };
+            let needFallback = false;
+            try {
+              const res = await fetch(source.url, {
+                method: "POST",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                signal: ctrl.signal,
+                body: payloadBody
+              });
+              clearTimeout(timer);
+              if (!res.ok) throw new Error(`HTTP ${res.status}`);
+              data = await res.json();
+              if (source.fallbackUrl && data && (data.ok === false || data.status === "error") && !isAuthFailure(data)) {
+                needFallback = true;
+              }
+            } catch (primaryErr) {
+              clearTimeout(timer);
+              if (!source.fallbackUrl || (typeof isCancelled === "function" && isCancelled())) {
+                throw primaryErr;
+              }
+              console.warn("[ActionCenter]", source.id, "primary failed, falling back:", String((primaryErr && primaryErr.message) || primaryErr));
+              needFallback = true;
+            }
+            if (needFallback && source.fallbackUrl) {
+              if (typeof isCancelled === "function" && isCancelled()) {
+                return { ok: false, source, error: "cancelled" };
+              }
+              const fbCtrl = new AbortController();
+              actionState.inFlightControllers.push(fbCtrl);
+              const fbTimer = setTimeout(() => fbCtrl.abort(), HUB_CONFIG.actionTimeoutMs);
+              try {
+                const fbRes = await fetch(source.fallbackUrl, {
+                  method: "POST",
+                  headers: { "Content-Type": "text/plain;charset=utf-8" },
+                  signal: fbCtrl.signal,
+                  body: payloadBody
+                });
+                clearTimeout(fbTimer);
+                if (!fbRes.ok) throw new Error(`HTTP ${fbRes.status}`);
+                data = await fbRes.json();
+              } finally {
+                clearTimeout(fbTimer);
+                actionState.inFlightControllers = actionState.inFlightControllers.filter(c => c !== fbCtrl);
+              }
+            }
           }
           return { ok: true, source, items: normalizeActionItems(source, data) };
         } catch (err) {
@@ -18066,26 +18228,36 @@ html[data-theme="dark"] #aiPreviewWrap {
       );
     }
 
-    // 2. AquaSchedule summary (all visitor groups scheduled today in Asia/Bangkok via POST getSheet)
+    // 2. AquaSchedule summary (all visitor groups scheduled today in Asia/Bangkok; shared in-memory dedup with Action Center)
     const schUrl = "https://waghor-api-gateway.waghoraquarium.workers.dev/api/schedule";
     if (token) {
-      const bkkNow = new Date(Date.now() + 7 * 3600000);
-      const bkkYear = bkkNow.getUTCFullYear();
-      const bkkMonthIdx = bkkNow.getUTCMonth();
-      const bkkDay = bkkNow.getUTCDate();
-      const thaiMonths = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."];
-      const sheetName = (thaiMonths[bkkMonthIdx] || "ม.ค.") + String((bkkYear + 543) % 100).padStart(2, "0");
+      const bkkInfo = (typeof window.__wgGetBangkokScheduleInfo === "function")
+        ? window.__wgGetBangkokScheduleInfo()
+        : (() => {
+            const bkkNow = new Date(Date.now() + 7 * 3600000);
+            const bkkYear = bkkNow.getUTCFullYear();
+            const bkkMonthIdx = bkkNow.getUTCMonth();
+            const bkkDay = bkkNow.getUTCDate();
+            const thaiMonths = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."];
+            return { day: bkkDay, sheetName: (thaiMonths[bkkMonthIdx] || "ม.ค.") + String((bkkYear + 543) % 100).padStart(2, "0") };
+          })();
+      const bkkDay = bkkInfo.day;
+      const sheetName = bkkInfo.sheetName;
+      const schReq = (typeof window.__wgFetchScheduleData === "function")
+        ? window.__wgFetchScheduleData(schUrl, token, { sheet: sheetName, nocache: Boolean(forceRefresh) })
+            .catch(err => { console.error("[WaghorHub] AquaSchedule getSheet error:", err); return null; })
+        : fetchJsonSafe(schUrl, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              action: "getSheet",
+              sheet: sheetName,
+              nocache: Boolean(forceRefresh),
+              sessionToken: token
+            })
+          }, 25000);
       tasks.push(
-        fetchJsonSafe(schUrl, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({
-            action: "getSheet",
-            sheet: sheetName,
-            nocache: Boolean(forceRefresh),
-            sessionToken: token
-          })
-        }, 25000)
+        schReq
           .then(res => {
             if (res && (res.ok || res.success)) {
               const rows = Array.isArray(res.rows) ? res.rows : (res.data && Array.isArray(res.data.rows) ? res.data.rows : []);
