@@ -4452,7 +4452,7 @@ html[data-theme="dark"] .app-card[data-cat]:not(.is-locked) .btn-card-action:not
   ::view-transition-old(waghor-app-grid), ::view-transition-new(waghor-app-grid) { animation-duration: 1ms !important; }
 }
 
-/* === Centralized Audit Logs Modal (ADMIN only) === */
+/* === Centralized Admin Bay & Audit Logs Modal (ADMIN only) === */
 #auditLogsModal .sheet {
   max-width: 960px;
   max-height: 90dvh;
@@ -4460,6 +4460,115 @@ html[data-theme="dark"] .app-card[data-cat]:not(.is-locked) .btn-card-action:not
   flex-direction: column;
   overflow: hidden;
   padding: 14px 18px calc(18px + var(--sab));
+}
+.admin-bay-head-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.admin-bay-back {
+  font-family: inherit;
+  font-size: .78rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  background: var(--canvas);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-sm);
+  min-height: 34px;
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background var(--dur), color var(--dur), border-color var(--dur);
+}
+.admin-bay-back:hover {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--coral-500);
+}
+.admin-bay-back[hidden] { display: none; }
+.admin-bay-launcher {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+  padding-bottom: 4px;
+}
+.admin-bay-launcher[hidden],
+.admin-bay-logs-view[hidden] { display: none; }
+.admin-bay-logs-view {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+.admin-bay-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+@media (min-width: 640px) {
+  .admin-bay-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+.admin-bay-tile {
+  font-family: inherit;
+  text-align: left;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--canvas);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  cursor: pointer;
+  transition: transform var(--dur), border-color var(--dur), box-shadow var(--dur), background var(--dur);
+}
+.admin-bay-tile:hover {
+  background: var(--surface);
+  border-color: var(--coral-500);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(11, 37, 56, 0.08);
+}
+.admin-bay-tile-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(11, 85, 122, 0.12);
+  color: var(--coral-500);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.admin-bay-tile-icon svg {
+  width: 21px;
+  height: 21px;
+}
+.admin-bay-tile-title {
+  font-size: .95rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.25;
+}
+.admin-bay-tile-desc {
+  font-size: .78rem;
+  color: var(--ink-2);
+  line-height: 1.45;
+  flex: 1;
+}
+.admin-bay-tile-foot {
+  font-size: .76rem;
+  font-weight: 700;
+  color: var(--coral-500);
+  margin-top: 4px;
 }
 @media (min-width: 640px) {
   #auditLogsModal .sheet {
@@ -6978,7 +7087,7 @@ html[data-theme="dark"] #aiPreviewWrap {
           <button class="icon-btn" id="openSyncModalBtn" aria-label="ซิงก์เว็บขึ้น GitHub" data-tip="ซิงก์เว็บขึ้น GitHub (Admin)" hidden>
             <svg><use href="#i-refresh"/></svg>
           </button>
-          <button type="button" class="icon-btn" id="openAuditLogsBtn" aria-label="ประวัติการแก้ไขระบบ (Audit Logs)" data-tip="ประวัติการแก้ไขระบบ (Audit Logs)" hidden>
+          <button type="button" class="icon-btn" id="openAuditLogsBtn" aria-label="Admin Bay ศูนย์ควบคุมผู้ดูแลระบบ" data-tip="Admin Bay (ผู้ดูแลระบบ)" hidden>
             <svg><use href="#i-check-list"/></svg>
           </button>
           <button class="icon-btn inbox-bell-btn" id="openInboxBtn" aria-label="การแจ้งเตือน" data-tip="กล่องแจ้งเตือน 3 วัน" hidden>
@@ -7014,8 +7123,8 @@ html[data-theme="dark"] #aiPreviewWrap {
               </button>
               <button type="button" class="hr-pop-item" id="hrPopAuditLogsBtn" role="menuitem" hidden>
                 <span class="hr-pop-item-text">
-                  <span class="hr-pop-item-title">ประวัติการแก้ไขระบบ</span>
-                  <span class="hr-pop-item-sub">Audit Logs (ผู้ดูแลระบบ)</span>
+                  <span class="hr-pop-item-title">Admin Bay</span>
+                  <span class="hr-pop-item-sub">ศูนย์ควบคุมผู้ดูแลระบบ</span>
                 </span>
                 <span class="hr-pop-badge">ADMIN</span>
               </button>
@@ -7522,16 +7631,55 @@ html[data-theme="dark"] #aiPreviewWrap {
   </div>
   </div>
 
-  <!-- ===================== ADMIN AUDIT LOGS MODAL ===================== -->
+  <!-- ===================== ADMIN BAY & AUDIT LOGS MODAL ===================== -->
   <div class="modal-backdrop" id="auditLogsModal" aria-hidden="true" inert>
     <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="auditLogsModalTitle">
       <div class="sheet-handle"></div>
       <div class="sheet-head">
-        <h2 id="auditLogsModalTitle">ประวัติการแก้ไขระบบ (Audit Logs)<span class="sync-admin-badge"><svg width="12" height="12" aria-hidden="true"><use href="#i-shield"/></svg>ADMIN</span></h2>
+        <div class="admin-bay-head-left">
+          <button type="button" class="admin-bay-back" id="adminBayBackBtn" hidden>← Admin Bay</button>
+          <h2 id="auditLogsModalTitle"><span id="adminBayTitleText">Admin Bay</span><span class="sync-admin-badge"><svg width="12" height="12" aria-hidden="true"><use href="#i-shield"/></svg>ADMIN</span></h2>
+        </div>
         <button type="button" class="icon-btn" id="closeAuditLogsModal" aria-label="ปิด"><svg><use href="#i-x"/></svg></button>
       </div>
-      <p class="audit-sub">บันทึกการเปลี่ยนแปลงข้อมูลกลางจาก Cloudflare D1 (Waghor API Gateway)</p>
-      <form class="audit-filters" id="auditFilterForm" autocomplete="off">
+
+      <!-- View 1: Admin Bay Launcher -->
+      <div class="admin-bay-launcher" id="adminBayLauncher">
+        <p class="audit-sub" style="margin-bottom:4px;">ศูนย์ควบคุมและเครื่องมือหลังบ้านสำหรับผู้ดูแลระบบ WaghorHub</p>
+        <div class="admin-bay-grid">
+          <button type="button" class="admin-bay-tile" id="adminBayOpenLogsBtn">
+            <div class="admin-bay-tile-icon" aria-hidden="true">
+              <svg><use href="#i-check-list"/></svg>
+            </div>
+            <div class="admin-bay-tile-title">Audit Logs</div>
+            <div class="admin-bay-tile-desc">ตรวจสอบประวัติการแก้ไขข้อมูลกลางจาก Cloudflare D1 แยกตามแอปและผู้ดำเนินการ</div>
+            <div class="admin-bay-tile-foot">เปิดดู Log →</div>
+          </button>
+
+          <a class="admin-bay-tile" href="./visitor-stats.html">
+            <div class="admin-bay-tile-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6" rx="0.5"/><rect x="12" y="8" width="3" height="10" rx="0.5"/><rect x="17" y="5" width="3" height="13" rx="0.5"/></svg>
+            </div>
+            <div class="admin-bay-tile-title">Visitor Stats</div>
+            <div class="admin-bay-tile-desc">สถิติโหมดนักท่องเที่ยว ยอดเข้าชมรายวัน รายเดือน ยอดเปิด 4 ระบบ และส่งออก CSV</div>
+            <div class="admin-bay-tile-foot">เปิด Dashboard →</div>
+          </a>
+
+          <a class="admin-bay-tile" href="../visitor/">
+            <div class="admin-bay-tile-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+            </div>
+            <div class="admin-bay-tile-title">Visitor Portal</div>
+            <div class="admin-bay-tile-desc">เปิดมุมมองโหมดนักท่องเที่ยวเพื่อทดสอบการใช้งานจริงฝั่งสาธารณะ</div>
+            <div class="admin-bay-tile-foot">เปิดหน้าโหมดนักท่องเที่ยว →</div>
+          </a>
+        </div>
+      </div>
+
+      <!-- View 2: Audit Logs -->
+      <div class="admin-bay-logs-view" id="adminBayLogsView" hidden>
+        <p class="audit-sub">บันทึกการเปลี่ยนแปลงข้อมูลกลางจาก Cloudflare D1 (Waghor API Gateway)</p>
+        <form class="audit-filters" id="auditFilterForm" autocomplete="off">
         <div class="audit-field">
           <label for="auditFilterApp">แอป (App)</label>
           <select id="auditFilterApp" class="audit-select">
@@ -7597,6 +7745,7 @@ html[data-theme="dark"] #aiPreviewWrap {
         </div>
       </form>
       <div class="audit-results-scroll" id="auditResultsWrap" aria-live="polite"></div>
+      </div>
     </div>
   </div>
 
@@ -8302,20 +8451,6 @@ html[data-theme="dark"] #aiPreviewWrap {
       permKey: "Perm_AquaVoice",
       color: "#0369A1",
       keywords: ["aquavoice", "voice", "survey", "ความพึงพอใจ", "แบบสอบถาม", "สรุปผล", "สถิติ", "ข้อเสนอแนะ", "ผู้เข้าชม", "admin"]
-    },
-    {
-      id: "visitor-stats",
-      title: "สถิติโหมดนักท่องเที่ยว",
-      desc: "สรุปยอดเข้าใช้งาน WaghorHub โหมดนักท่องเที่ยว ยอดเปิด 4 ระบบ และส่งออก CSV",
-      icon: "icons/app-monthly-report.png?v=2",
-      fallbackIcon: "i-chart",
-      category: "visitor",
-      audience: "เฉพาะเจ้าหน้าที่",
-      url: "./visitor-stats.html",
-      badge: "Staff Only",
-      permKey: "Perm_VisitorStats",
-      color: "#0B557A",
-      keywords: ["visitor", "stats", "สถิติ", "นักท่องเที่ยว", "telemetry", "csv", "รายงาน", "โหมดนักท่องเที่ยว"]
     },
 
     /* ---------- 3. สื่อและเครื่องมือออกแบบ (2) ---------- */
@@ -11520,14 +11655,41 @@ html[data-theme="dark"] #aiPreviewWrap {
         }
       }
 
+      const launcherView = $("#adminBayLauncher");
+      const logsView = $("#adminBayLogsView");
+      const backToBayBtn = $("#adminBayBackBtn");
+      const openLogsTileBtn = $("#adminBayOpenLogsBtn");
+      const titleTextEl = $("#adminBayTitleText");
+
+      function showAdminBayView(viewName) {
+        const isLogs = viewName === "logs";
+        if (launcherView) launcherView.hidden = isLogs;
+        if (logsView) logsView.hidden = !isLogs;
+        if (backToBayBtn) backToBayBtn.hidden = !isLogs;
+        if (titleTextEl) titleTextEl.textContent = isLogs ? "Audit Logs" : "Admin Bay";
+      }
+
       openBtn.addEventListener("click", () => {
         if (!isAuditAdminUser(currentUser)) {
           toast("เฉพาะผู้ดูแลระบบ (ADMIN) เท่านั้น");
           return;
         }
-        openModalEl(modal, appSelect || closeBtn);
-        fetchAuditLogs();
+        showAdminBayView("launcher");
+        openModalEl(modal, openLogsTileBtn || closeBtn);
       });
+
+      if (openLogsTileBtn) {
+        openLogsTileBtn.addEventListener("click", () => {
+          showAdminBayView("logs");
+          fetchAuditLogs();
+        });
+      }
+
+      if (backToBayBtn) {
+        backToBayBtn.addEventListener("click", () => {
+          showAdminBayView("launcher");
+        });
+      }
 
       if (closeBtn) closeBtn.addEventListener("click", () => closeModalEl(modal));
       modal.addEventListener("click", (e) => {
