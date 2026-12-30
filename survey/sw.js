@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'aquavoice-v20261227c-gh1-9d0bc254';
+const CACHE_NAME = 'aquavoice-v20261230c-gh1-b21844ba';
 const SHELL_ASSETS = [
   './',
   './index.html',
