@@ -11312,10 +11312,14 @@ html[data-theme="dark"] #aiPreviewWrap {
                 body: payloadBody
               });
               clearTimeout(timer);
-              if (!res.ok) throw new Error(`HTTP ${res.status}`);
-              data = await res.json();
-              if (source.fallbackUrl && data && (data.ok === false || data.status === "error") && !isAuthFailure(data)) {
-                needFallback = true;
+              if (res.status === 401 || res.status === 403) {
+                data = await res.json().catch(() => ({ ok: false, code: res.status === 403 ? "FORBIDDEN" : "AUTH_INVALID", error: `HTTP ${res.status}` }));
+              } else {
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                data = await res.json();
+                if (source.fallbackUrl && data && (data.ok === false || data.status === "error") && !isAuthFailure(data)) {
+                  needFallback = true;
+                }
               }
             } catch (primaryErr) {
               clearTimeout(timer);
