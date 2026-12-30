@@ -4,11 +4,12 @@
  * NEVER caches POST requests, SSO endpoints, or staff stats endpoints.
  */
 const CACHE_PREFIX = 'waghor-visitor-';
-const CACHE_NAME = 'waghor-visitor-v1.1.0-gh1-a0237bc5';
+const CACHE_NAME = 'waghor-visitor-v1.1.1-gh1-29e9b35b';
 
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
+  'https://waghoraquarium.github.io/WaghorHub/icons/Logo.png?v=5',
   'https://waghoraquarium.github.io/WaghorHub/icons/app-aquacodex.png?v=1',
   'https://waghoraquarium.github.io/WaghorHub/icons/app-aqua-seeker.png?v=1',
   'https://waghoraquarium.github.io/WaghorHub/icons/app-aqua-quest.png?v=5',

@@ -73,6 +73,10 @@
     }
     .brand-sub { font-size: 12.5px; color: #BAE6FD; margin-top: 2px; }
     .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    [hidden] { display: none !important; }
+    html.is-visitor-mode #btnAdminLogin,
+    html.is-visitor-mode #adminBar,
+    html.is-visitor-mode #statMissingWrap { display: none !important; }
     .btn-ghost {
       min-height: 44px; padding: 8px 14px; border-radius: 10px;
       border: 1px solid rgba(255, 255, 255, 0.32);
@@ -544,6 +548,7 @@
     }
   </style>
 <style id="waghor-no-zoom-css">*,*::before,*::after{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y;}html,body{touch-action:pan-x pan-y!important;-ms-touch-action:pan-x pan-y!important;}@supports (-webkit-touch-callout:none){input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:max(16px,1em)!important;}}</style><script id="waghor-no-zoom-js">(function(){var o={passive:false,capture:true};var p=function(e){if(e.cancelable!==false)e.preventDefault();};var t=function(e){if((e.touches&&e.touches.length>1)||(typeof e.scale==="number"&&e.scale!==1)){if(e.cancelable!==false)e.preventDefault();}};["gesturestart","gesturechange","gestureend"].forEach(function(ev){document.addEventListener(ev,p,o);window.addEventListener(ev,p,o);});document.addEventListener("touchstart",t,o);document.addEventListener("touchmove",t,o);})();</script>
+  <script>try{if(new URLSearchParams(window.location.search).get('mode')==='visitor'){document.documentElement.classList.add('is-visitor-mode');}}catch(_){}</script>
 </head>
 <body>
 
@@ -1030,10 +1035,11 @@
     state.profile = null;
     state.sessionToken = '';
     state.onlyMissing = false;
+    document.documentElement.classList.add('is-visitor-mode');
     document.body.classList.remove('is-admin');
-    if (els.adminBar) els.adminBar.hidden = true;
-    if (els.btnAdminLogin) els.btnAdminLogin.hidden = true;
-    if (els.statMissingWrap) els.statMissingWrap.hidden = true;
+    if (els.adminBar) { els.adminBar.hidden = true; els.adminBar.style.display = 'none'; }
+    if (els.btnAdminLogin) { els.btnAdminLogin.hidden = true; els.btnAdminLogin.style.display = 'none'; els.btnAdminLogin.remove(); }
+    if (els.statMissingWrap) { els.statMissingWrap.hidden = true; els.statMissingWrap.style.display = 'none'; }
     const backBtn = document.getElementById('btnBackVisitor');
     if (backBtn) backBtn.hidden = false;
   }
@@ -1089,6 +1095,7 @@
   }
 
   function triggerAdminLogin() {
+    if (IS_VISITOR_MODE) return;
     if (window.WaghorAuth && typeof window.WaghorAuth.forceRelogin === 'function') {
       Promise.resolve(window.WaghorAuth.forceRelogin('')).catch(function () {});
     } else if (window.WaghorAuth && typeof window.WaghorAuth.openLogin === 'function') {

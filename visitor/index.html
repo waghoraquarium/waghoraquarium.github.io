@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#F4F8FA" />
   <title>WaghorHub | พิพิธภัณฑ์สัตว์น้ำหว้ากอ</title>
+  <link rel="apple-touch-icon" href="https://waghoraquarium.github.io/WaghorHub/icons/apple-touch-icon-v5.png" />
+  <link rel="icon" type="image/png" sizes="256x256" href="https://waghoraquarium.github.io/WaghorHub/icons/Logo.png?v=5" />
+  <link rel="icon" type="image/png" sizes="64x64" href="https://waghoraquarium.github.io/WaghorHub/icons/favicon.png?v=5" />
+  <link rel="shortcut icon" href="https://waghoraquarium.github.io/WaghorHub/icons/favicon.png?v=5" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" />
@@ -165,12 +169,20 @@
     }
 
     .brand-emblem {
-      width: 34px;
-      height: 34px;
+      width: 40px;
+      height: 40px;
       flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
+      background: transparent;
+    }
+
+    .brand-emblem img {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+      display: block;
     }
 
     .brand-meta {
@@ -958,11 +970,7 @@
     <header class="topbar" id="topbar">
       <div class="brand-lockup">
         <div class="brand-emblem" aria-hidden="true">
-          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-            <path d="M4.5 16.5C8.5 10.2 17.5 8.5 24 12.6C25.8 10.8 27.6 9.8 29.2 9.6C28.5 12.6 28.5 16.4 29.2 19.4C27.6 19.2 25.8 18.2 24 16.4C17.5 20.5 8.5 18.8 4.5 16.5Z" fill="#0B557A"/>
-            <circle cx="11.2" cy="14.6" r="1.4" fill="#FFFFFF"/>
-            <path d="M4 23.8C8 21.8 12 25.8 16 23.8C20 21.8 24 25.8 28 23.8" stroke="#0E7490" stroke-width="2" stroke-linecap="round"/>
-          </svg>
+          <img src="https://waghoraquarium.github.io/WaghorHub/icons/Logo.png?v=5" alt="WaghorHub" width="40" height="40" loading="eager" decoding="async" />
         </div>
         <div class="brand-meta">
           <div class="brand-title">WaghorHub</div>

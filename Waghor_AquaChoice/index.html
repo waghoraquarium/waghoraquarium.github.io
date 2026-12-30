@@ -3539,6 +3539,17 @@ body {
 }
 </style>
 <style id="waghor-no-zoom-css">*,*::before,*::after{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y;}html,body{touch-action:pan-x pan-y!important;-ms-touch-action:pan-x pan-y!important;}@supports (-webkit-touch-callout:none){input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:max(16px,1em)!important;}}</style><script id="waghor-no-zoom-js">(function(){var o={passive:false,capture:true};var p=function(e){if(e.cancelable!==false)e.preventDefault();};var t=function(e){if((e.touches&&e.touches.length>1)||(typeof e.scale==="number"&&e.scale!==1)){if(e.cancelable!==false)e.preventDefault();}};["gesturestart","gesturechange","gestureend"].forEach(function(ev){document.addEventListener(ev,p,o);window.addEventListener(ev,p,o);});document.addEventListener("touchstart",t,o);document.addEventListener("touchmove",t,o);})();</script>
+  <style id="visitor-mode-css">
+    [hidden] { display: none !important; }
+    html.is-visitor-mode #btnOpenLeaderboard,
+    html.is-visitor-mode #btnVotedLeaderboard,
+    html.is-visitor-mode #btnNavLeaderboard,
+    html.is-visitor-mode #btnTyLeaderboard,
+    html.is-visitor-mode #leaderboardModal {
+      display: none !important;
+    }
+  </style>
+  <script>try{if(new URLSearchParams(window.location.search).get('mode')==='visitor'){document.documentElement.classList.add('is-visitor-mode');}}catch(_){}</script>
 </head>
 <body>
   <div class="scroll-progress-bar" aria-hidden="true"></div>
@@ -3562,6 +3573,7 @@ body {
       </div>
 
       <div class="header-actions">
+        <a id="btnBackVisitor" class="btn btn-ghost" href="https://waghoraquarium.github.io/visitor/?view=hub" style="text-decoration:none;" hidden>← กลับหน้าหลัก</a>
         <button type="button" id="btnOpenLeaderboard" class="btn btn-ghost" aria-label="ดูอันดับผลโหวต">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
           <span>อันดับผลโหวต</span>
@@ -4149,6 +4161,13 @@ body {
         SYNC_META: "waghor_aquachoice_sync_meta_v1"
       };
       const LEADERBOARD_TTL_MS = 60 * 1000;
+      const IS_VISITOR_MODE = (() => {
+        try {
+          return new URLSearchParams(window.location.search || "").get("mode") === "visitor";
+        } catch (_) {
+          return false;
+        }
+      })();
 
       const WAGHOR_CENTRAL_AUTH_URL = (function () {
         try {
@@ -4581,8 +4600,10 @@ body {
 
         if (voted) {
           titleEl.textContent = "วันนี้คุณร่วมโหวตแล้ว";
-          subEl.textContent = "กดดูอันดับตู้ขวัญใจมหาชนได้ที่ปุ่มด้านบน";
-          submitBtnText.textContent = "ดูอันดับผลโหวต";
+          subEl.textContent = IS_VISITOR_MODE
+            ? "ขอบคุณที่ร่วมโหวตและพัฒนาพิพิธภัณฑ์สัตว์น้ำหว้ากอ"
+            : "กดดูอันดับตู้ขวัญใจมหาชนได้ที่ปุ่มด้านบน";
+          submitBtnText.textContent = IS_VISITOR_MODE ? "โหวตแล้ววันนี้" : "ดูอันดับผลโหวต";
         } else if (parts.length > 0 || fixCount > 0) {
           titleEl.textContent = parts.length ? `ชอบ: ${parts.join(" • ")}` : `แจ้งปรับปรุง ${fixCount} ตู้`;
           subEl.textContent = fixCount > 0 && parts.length > 0
@@ -4616,8 +4637,10 @@ body {
           }
           if (voted) {
             stickyMainEl.textContent = "วันนี้คุณร่วมโหวตแล้ว";
-            stickySubEl.textContent = "จำกัด 1 สิทธิ์/เครื่อง/วัน • แตะเพื่อดูอันดับโหวต";
-            stickyLblEl.textContent = "ดูอันดับโหวต";
+            stickySubEl.textContent = IS_VISITOR_MODE
+              ? "จำกัด 1 สิทธิ์/เครื่อง/วัน • ขอบคุณที่ร่วมโหวต"
+              : "จำกัด 1 สิทธิ์/เครื่อง/วัน • แตะเพื่อดูอันดับโหวต";
+            stickyLblEl.textContent = IS_VISITOR_MODE ? "โหวตแล้ววันนี้" : "ดูอันดับโหวต";
           } else if (hasSelection) {
             stickyMainEl.textContent = parts.length ? `ชอบ: ${parts.join(" • ")}` : `แจ้งปรับปรุง ${fixCount} ตู้`;
             stickySubEl.textContent = fixCount > 0 && parts.length > 0
@@ -4863,6 +4886,10 @@ body {
       // ==================== SUBMIT SHEET ====================
       function openSubmitModal() {
         if (hasVotedToday()) {
+          if (IS_VISITOR_MODE) {
+            showToast("วันนี้คุณร่วมโหวตแล้ว ขอบคุณที่ร่วมพัฒนาพิพิธภัณฑ์");
+            return;
+          }
           openLeaderboardModal();
           return;
         }
@@ -5279,6 +5306,7 @@ body {
       }
 
       async function openLeaderboardModal(opts) {
+        if (IS_VISITOR_MODE) return;
         const force = Boolean(opts && opts.force === true);
         runViewTransition(() => openModal("leaderboardModal"));
         const loadingEl = document.getElementById("lbLoading");
@@ -6414,9 +6442,12 @@ body {
         }
 
         // Leaderboard & Thank You
-        document.getElementById("btnOpenLeaderboard").addEventListener("click", openLeaderboardModal);
-        document.getElementById("btnVotedLeaderboard").addEventListener("click", openLeaderboardModal);
-        document.getElementById("btnTyLeaderboard").addEventListener("click", async () => {
+        const _btnOpenLb = document.getElementById("btnOpenLeaderboard");
+        if (_btnOpenLb) _btnOpenLb.addEventListener("click", openLeaderboardModal);
+        const _btnVotedLb = document.getElementById("btnVotedLeaderboard");
+        if (_btnVotedLb) _btnVotedLb.addEventListener("click", openLeaderboardModal);
+        const _btnTyLb = document.getElementById("btnTyLeaderboard");
+        if (_btnTyLb) _btnTyLb.addEventListener("click", async () => {
           const targetId = state.lastVotedTankId;
           closeModal("thankYouModal");
           await openLeaderboardModal();
@@ -6655,14 +6686,15 @@ body {
 
       // ==================== INIT ====================
       async function initialSyncVoteData() {
-        // Hydrate cached leaderboard immediately (SWR) and finish splash without blocking on hidden-modal GAS fetch
-        hydrateLeaderboardFromCache();
         if (window.WaghorSplash) {
           window.WaghorSplash.start({ appName: "AquaChoice" });
           setTimeout(() => {
             if (window.WaghorSplash) window.WaghorSplash.done();
           }, 120);
         }
+        if (IS_VISITOR_MODE) return;
+        // Hydrate cached leaderboard immediately (SWR) and finish splash without blocking on hidden-modal GAS fetch
+        hydrateLeaderboardFromCache();
         if (!state.webhookUrl) return;
         try {
           await fetchLeaderboardData({ force: false, timeoutMs: 8000 });
@@ -6695,9 +6727,19 @@ body {
         const cfg = safeGetStorage(STORAGE_KEYS.SHEET_CONFIG, null);
         if (cfg && cfg.webhookUrl) state.webhookUrl = cfg.webhookUrl;
         state.offlineQueue = safeGetStorage(STORAGE_KEYS.OFFLINE_QUEUE, []);
-        initWaghorSsoNonBlocking();
+        if (IS_VISITOR_MODE) {
+          document.documentElement.classList.add("is-visitor-mode");
+          ["btnOpenLeaderboard", "btnVotedLeaderboard", "btnNavLeaderboard", "btnTyLeaderboard", "leaderboardModal"].forEach((id) => {
+            const el = document.getElementById(id);
+            if (el) { el.hidden = true; el.style.display = "none"; el.remove(); }
+          });
+          const backBtn = document.getElementById("btnBackVisitor");
+          if (backBtn) backBtn.hidden = false;
+        } else {
+          initWaghorSsoNonBlocking();
+        }
         bindEvents();
-        initLogoLongPress();
+        if (!IS_VISITOR_MODE) initLogoLongPress();
         initMapPanZoom("upper");
         initMapPanZoom("lower");
         if (restoreVoteDraftIfNeeded()) {
