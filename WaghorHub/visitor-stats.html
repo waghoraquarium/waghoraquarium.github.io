@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#F4F8FA" />
+  <title>สถิติโหมดนักท่องเที่ยว — WaghorHub</title>
+  <link rel="stylesheet" href="../shared/auth/waghor_auth.css" />
+  <style>
+    :root {
+      --font-sans: 'IBM Plex Sans Thai', 'Plus Jakarta Sans', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --bg-page: #F4F8FA;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #EAF2F6;
+      --bg-tint: #E3F0F7;
+      --ink-primary: #0B2538;
+      --ink-secondary: #435E72;
+      --ink-muted: #5C7689;
+      --brand-primary: #0B557A;
+      --brand-primary-hover: #08415E;
+      --status-teal-bg: #E4F4F1;
+      --status-teal-ink: #0C5F53;
+      --border-subtle: #D8E4EC;
+      --border-strong: #B8CDD9;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 20px;
+      --shadow-card: 0 2px 10px rgba(11, 37, 56, 0.05);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg-page);
+      color: var(--ink-primary);
+      line-height: 1.55;
+      min-height: 100dvh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(244, 248, 250, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 12px 20px;
+    }
+
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-emblem {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 0.76rem;
+      color: var(--ink-secondary);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .page-shell {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 22px 20px 44px;
+      display: none;
+    }
+
+    .page-shell.ready {
+      display: block;
+    }
+
+    .header-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .header-row h1 {
+      font-size: clamp(1.35rem, 3.2vw, 1.65rem);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .header-meta {
+      font-size: 0.82rem;
+      color: var(--ink-secondary);
+      margin-top: 4px;
+    }
+
+    .btn-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      min-height: 40px;
+      padding: 0 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .btn:hover {
+      background: var(--bg-subtle);
+      border-color: var(--border-strong);
+    }
+
+    .btn-primary {
+      background: var(--brand-primary);
+      border-color: var(--brand-primary);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-primary-hover);
+      border-color: var(--brand-primary-hover);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--brand-primary);
+      line-height: 1.15;
+    }
+
+    .kpi-sub {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      margin-top: 6px;
+    }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .section-head h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .pill-tabs {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      padding: 4px;
+      border-radius: 12px;
+      gap: 4px;
+    }
+
+    .pill-tab {
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      padding: 6px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .pill-tab.active {
+      background: var(--bg-surface);
+      color: var(--brand-primary);
+      box-shadow: 0 1px 4px rgba(11, 37, 56, 0.08);
+    }
+
+    .app-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .app-bar-item {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .app-bar-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .app-bar-track {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      overflow: hidden;
+    }
+
+    .app-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--brand-primary);
+      transition: width 0.25s ease;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      min-width: 560px;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      text-align: right;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    th:first-child, td:first-child {
+      text-align: left;
+      font-weight: 600;
+    }
+
+    th {
+      font-size: 0.78rem;
+      color: var(--ink-secondary);
+      background: var(--bg-page);
+    }
+
+    .zero-pii-note {
+      margin-top: 18px;
+      font-size: 0.8rem;
+      color: var(--status-teal-ink);
+      background: var(--status-teal-bg);
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+    }
+
+    .status-banner {
+      display: none;
+      margin-bottom: 16px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      color: #991B1B;
+      font-size: 0.86rem;
+    }
+
+    .status-banner.visible { display: block; }
+  </style>
+<style id="waghor-no-zoom-css">*,*::before,*::after{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y;}html,body{touch-action:pan-x pan-y!important;-ms-touch-action:pan-x pan-y!important;}@supports (-webkit-touch-callout:none){input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:max(16px,1em)!important;}}</style><script id="waghor-no-zoom-js">(function(){var o={passive:false,capture:true};var p=function(e){if(e.cancelable!==false)e.preventDefault();};var t=function(e){if((e.touches&&e.touches.length>1)||(typeof e.scale==="number"&&e.scale!==1)){if(e.cancelable!==false)e.preventDefault();}};["gesturestart","gesturechange","gestureend"].forEach(function(ev){document.addEventListener(ev,p,o);window.addEventListener(ev,p,o);});document.addEventListener("touchstart",t,o);document.addEventListener("touchmove",t,o);})();</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-lockup">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
+            <path d="M5 20C9 14 14 14 18 18C22 22 27 22 31 16" stroke="#0B557A" stroke-width="3" stroke-linecap="round" />
+            <path d="M5 26C9 21 14 21 18 24.5C22 28 27 28 31 22.5" stroke="#0E7490" stroke-width="2.6" stroke-linecap="round" />
+            <circle cx="18" cy="10" r="3.5" fill="#0B557A" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">สถิติโหมดนักท่องเที่ยว</div>
+          <div class="brand-sub">WaghorHub Visitor Telemetry • เฉพาะเจ้าหน้าที่ที่ได้รับสิทธิ์</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <a class="btn" href="./">← กลับ WaghorHub</a>
+        <div id="ssoBadgeMount"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell" id="dashboardRoot">
+    <div class="header-row">
+      <div>
+        <h1>สรุปยอดผู้เข้าใช้งานโหมดนักท่องเที่ยว</h1>
+        <div class="header-meta" id="lastUpdatedMeta">กำลังโหลดข้อมูลสถิติ...</div>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn" id="btnRefresh">รีเฟรชข้อมูล</button>
+        <button type="button" class="btn btn-primary" id="btnExportCsv">ส่งออกรายงาน CSV</button>
+      </div>
+    </div>
+
+    <div class="status-banner" id="errorBanner" role="alert"></div>
+
+    <section class="kpi-grid" aria-label="ตัวเลขสรุปหลัก">
+      <div class="card">
+        <div class="kpi-label">ยอดเข้าใช้งานวันนี้</div>
+        <div class="kpi-value" id="kpiTodayVisits">0</div>
+        <div class="kpi-sub" id="kpiTodayDate">-</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">ยอดเข้าใช้งานเดือนนี้</div>
+        <div class="kpi-value" id="kpiMonthVisits">0</div>
+        <div class="kpi-sub" id="kpiCurrentMonth">-</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">ยอดเข้าใช้งานสะสมทั้งหมด</div>
+        <div class="kpi-value" id="kpiTotalVisits">0</div>
+        <div class="kpi-sub">นับทุกครั้งที่เข้าจากหน้าหลักนักท่องเที่ยว</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">ยอดเปิดใช้งาน 4 ระบบวันนี้</div>
+        <div class="kpi-value" id="kpiTodayEvents">0</div>
+        <div class="kpi-sub" id="kpiTotalEventsSub">สะสมทั้งหมด 0 ครั้ง</div>
+      </div>
+    </section>
+
+    <div class="section-grid">
+      <section class="card" aria-label="สถิติการเปิดใช้ทั้ง 4 ระบบ">
+        <div class="section-head">
+          <h2>ยอดเปิดใช้งานแยกตามระบบ</h2>
+          <div class="pill-tabs" role="tablist" aria-label="เลือกช่วงเวลาของแอป">
+            <button type="button" class="pill-tab active" data-app-range="today">วันนี้</button>
+            <button type="button" class="pill-tab" data-app-range="month">เดือนนี้</button>
+            <button type="button" class="pill-tab" data-app-range="total">สะสมทั้งหมด</button>
+          </div>
+        </div>
+        <div class="app-bars" id="appBarsContainer"></div>
+      </section>
+
+      <section class="card" aria-label="ตารางสถิติรายวันและรายเดือน">
+        <div class="section-head">
+          <h2 id="tableHeading">สถิติย้อนหลังรายวัน</h2>
+          <div class="pill-tabs" role="tablist" aria-label="เลือกมุมมองตาราง">
+            <button type="button" class="pill-tab active" data-table-mode="daily">รายวัน 30 วัน</button>
+            <button type="button" class="pill-tab" data-table-mode="monthly">รายเดือน 12 เดือน</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th id="colPeriod">วันที่</th>
+                <th>เข้าใช้งาน</th>
+                <th>AquaCodex</th>
+                <th>AquaSeeker</th>
+                <th>AquaQuest</th>
+                <th>AquaVoice</th>
+              </tr>
+            </thead>
+            <tbody id="statsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <div class="zero-pii-note">
+      มาตรฐาน Zero-PII: ระบบนี้จัดเก็บเฉพาะตัวเลขสถิติแบบไม่ระบุตัวตน ไม่มีการบันทึกชื่อนักท่องเที่ยวหรือข้อมูลส่วนบุคคลลงฐานข้อมูลกลาง
+    </div>
+  </main>
+
+  <script src="../shared/auth/waghor_auth.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const API_BASE = 'https://waghor-api-gateway.waghoraquarium.workers.dev';
+      const APPS = ['AquaCodex', 'AquaSeeker', 'AquaQuest', 'AquaVoice'];
+
+      let currentToken = '';
+      let statsPayload = null;
+      let activeAppRange = 'today';
+      let activeTableMode = 'daily';
+
+      function fmtNum(n) {
+        return Number(n || 0).toLocaleString('th-TH');
+      }
+
+      function showError(msg) {
+        const el = document.getElementById('errorBanner');
+        if (!msg) {
+          el.textContent = '';
+          el.classList.remove('visible');
+          return;
+        }
+        el.textContent = msg;
+        el.classList.add('visible');
+      }
+
+      function renderAppBars() {
+        const container = document.getElementById('appBarsContainer');
+        container.textContent = '';
+        if (!statsPayload) return;
+
+        const source =
+          activeAppRange === 'today' ? statsPayload.apps_today :
+          activeAppRange === 'month' ? statsPayload.apps_this_month :
+          statsPayload.apps_total;
+
+        const values = APPS.map((a) => Number((source && source[a]) || 0));
+        const maxVal = Math.max(1, ...values);
+
+        APPS.forEach((appName, idx) => {
+          const val = values[idx];
+          const pct = Math.round((val / maxVal) * 100);
+
+          const item = document.createElement('div');
+          item.className = 'app-bar-item';
+
+          const top = document.createElement('div');
+          top.className = 'app-bar-top';
+
+          const nameSpan = document.createElement('span');
+          nameSpan.textContent = appName;
+
+          const countSpan = document.createElement('span');
+          countSpan.textContent = fmtNum(val) + ' ครั้ง';
+
+          top.appendChild(nameSpan);
+          top.appendChild(countSpan);
+
+          const track = document.createElement('div');
+          track.className = 'app-bar-track';
+
+          const fill = document.createElement('div');
+          fill.className = 'app-bar-fill';
+          fill.style.width = pct + '%';
+
+          track.appendChild(fill);
+          item.appendChild(top);
+          item.appendChild(track);
+          container.appendChild(item);
+        });
+      }
+
+      function renderTable() {
+        const tbody = document.getElementById('statsTableBody');
+        const colPeriod = document.getElementById('colPeriod');
+        const heading = document.getElementById('tableHeading');
+        tbody.textContent = '';
+
+        if (!statsPayload) return;
+
+        const isDaily = activeTableMode === 'daily';
+        colPeriod.textContent = isDaily ? 'วันที่' : 'เดือน';
+        heading.textContent = isDaily ? 'สถิติย้อนหลังรายวัน' : 'สถิติย้อนหลังรายเดือน';
+
+        const rows = isDaily ? (statsPayload.daily || []) : (statsPayload.monthly || []);
+        if (!rows.length) {
+          const tr = document.createElement('tr');
+          const td = document.createElement('td');
+          td.colSpan = 6;
+          td.style.textAlign = 'center';
+          td.style.color = 'var(--ink-muted)';
+          td.textContent = 'ยังไม่มีข้อมูลในช่วงเวลานี้';
+          tr.appendChild(td);
+          tbody.appendChild(tr);
+          return;
+        }
+
+        rows.forEach((r) => {
+          const tr = document.createElement('tr');
+          const cells = [
+            isDaily ? r.date : r.month,
+            fmtNum(r.visits),
+            fmtNum(r.apps && r.apps.AquaCodex),
+            fmtNum(r.apps && r.apps.AquaSeeker),
+            fmtNum(r.apps && r.apps.AquaQuest),
+            fmtNum(r.apps && r.apps.AquaVoice),
+          ];
+          cells.forEach((val) => {
+            const td = document.createElement('td');
+            td.textContent = val;
+            tr.appendChild(td);
+          });
+          tbody.appendChild(tr);
+        });
+      }
+
+      function renderDashboard() {
+        if (!statsPayload || !statsPayload.summary) return;
+        const s = statsPayload.summary;
+        document.getElementById('kpiTodayVisits').textContent = fmtNum(s.today_visits);
+        document.getElementById('kpiTodayDate').textContent = 'ประจำวันที่ ' + (s.today_date || '-');
+        document.getElementById('kpiMonthVisits').textContent = fmtNum(s.this_month_visits);
+        document.getElementById('kpiCurrentMonth').textContent = 'ประจำเดือน ' + (s.current_month || '-');
+        document.getElementById('kpiTotalVisits').textContent = fmtNum(s.total_visits);
+        document.getElementById('kpiTodayEvents').textContent = fmtNum(s.today_app_events);
+        document.getElementById('kpiTotalEventsSub').textContent = 'สะสมทั้งหมด ' + fmtNum(s.total_app_events) + ' ครั้ง';
+        document.getElementById('lastUpdatedMeta').textContent = 'อัปเดตล่าสุด ' + (statsPayload.generated_at || '');
+        renderAppBars();
+        renderTable();
+      }
+
+      async function fetchStats(noCache) {
+        if (!currentToken) return;
+        showError('');
+        document.getElementById('lastUpdatedMeta').textContent = 'กำลังดึงข้อมูลจากเซิร์ฟเวอร์...';
+        try {
+          const qs = noCache ? '?days=30&months=12&nocache=1' : '?days=30&months=12';
+          const res = await fetch(API_BASE + '/api/visitor/stats' + qs, {
+            method: 'GET',
+            headers: {
+              'Authorization': 'Bearer ' + currentToken,
+              'X-Session-Token': currentToken,
+            },
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) {
+            showError(data.error || 'ไม่สามารถโหลดข้อมูลสถิติได้');
+            document.getElementById('lastUpdatedMeta').textContent = 'โหลดข้อมูลไม่สำเร็จ';
+            return;
+          }
+          statsPayload = data;
+          renderDashboard();
+        } catch (err) {
+          showError('เชื่อมต่อเซิร์ฟเวอร์ไม่สำเร็จ กรุณาลองใหม่อีกครั้ง');
+          document.getElementById('lastUpdatedMeta').textContent = 'เชื่อมต่อไม่สำเร็จ';
+        }
+      }
+
+      function csvEscape(v) {
+        const s = String(v ?? '');
+        const safe = /^[=+\-@\t\r]/.test(s) ? "'" + s : s;
+        return '"' + safe.replace(/"/g, '""') + '"';
+      }
+
+      function exportCsv() {
+        if (!statsPayload) return;
+        const isDaily = activeTableMode === 'daily';
+        const rows = isDaily ? (statsPayload.daily || []) : (statsPayload.monthly || []);
+        const header = [
+          isDaily ? 'วันที่' : 'เดือน',
+          'ยอดเข้าใช้งาน',
+          'AquaCodex',
+          'AquaSeeker',
+          'AquaQuest',
+          'AquaVoice',
+          'รวมเปิดแอป',
+        ];
+        const lines = [header.map(csvEscape).join(',')];
+        rows.forEach((r) => {
+          lines.push([
+            isDaily ? r.date : r.month,
+            Number(r.visits || 0),
+            Number((r.apps && r.apps.AquaCodex) || 0),
+            Number((r.apps && r.apps.AquaSeeker) || 0),
+            Number((r.apps && r.apps.AquaQuest) || 0),
+            Number((r.apps && r.apps.AquaVoice) || 0),
+            Number(r.app_events || 0),
+          ].map(csvEscape).join(','));
+        });
+
+        const bom = '\uFEFF';
+        const blob = new Blob([bom + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        const dateTag = (statsPayload.summary && statsPayload.summary.today_date) || 'export';
+        a.href = url;
+        a.download = `waghor-visitor-stats-${isDaily ? 'daily' : 'monthly'}-${dateTag}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      document.querySelectorAll('[data-app-range]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeAppRange = btn.dataset.appRange;
+          document.querySelectorAll('[data-app-range]').forEach((b) => b.classList.toggle('active', b === btn));
+          renderAppBars();
+        });
+      });
+
+      document.querySelectorAll('[data-table-mode]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeTableMode = btn.dataset.tableMode;
+          document.querySelectorAll('[data-table-mode]').forEach((b) => b.classList.toggle('active', b === btn));
+          renderTable();
+        });
+      });
+
+      document.getElementById('btnRefresh').addEventListener('click', () => fetchStats(true));
+      document.getElementById('btnExportCsv').addEventListener('click', exportCsv);
+
+      if (window.WaghorAuth) {
+        window.WaghorAuth.init({
+          authUrl: API_BASE + '/api/sso',
+          appKey: 'Perm_VisitorStats',
+          requireLogin: true,
+          hubUrl: './',
+          badgeContainer: document.getElementById('ssoBadgeMount'),
+          onAuthenticated: function (session) {
+            currentToken = (session && session.token) || '';
+            document.getElementById('dashboardRoot').classList.add('ready');
+            fetchStats(false);
+          },
+        });
+      } else {
+        showError('ไม่พบระบบยืนยันตัวตน WaghorAuth');
+        document.getElementById('dashboardRoot').classList.add('ready');
+      }
+    })();
+  </script>
+
+<style id="waghor-edge-back-css">#wg-eb-wrap{position:fixed;left:0;top:64%;transform:translateY(-50%);z-index:2147483000;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}#wg-eb-hit{padding:18px 22px 18px 0;display:flex;align-items:center;cursor:ew-resize}#wg-eb-bar{width:8px;height:55px;border-radius:0 999px 999px 0;opacity:0.05;transition:width .24s cubic-bezier(.22,1,.36,1),opacity .42s ease,box-shadow .28s ease}#wg-eb-bar.wg-awake{width:9px;opacity:0.88}#wg-eb-pill{position:fixed;left:12px;top:64%;transform:translateY(-50%);z-index:2147483001;display:none;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;font:700 13px/1 system-ui,-apple-system,"Noto Sans Thai",sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.32);-webkit-tap-highlight-color:transparent}#wg-eb-pill.wg-show{display:inline-flex}#wg-eb-svg{position:fixed;inset:0;width:100vw;height:100vh;z-index:2147482999;pointer-events:none;display:none}#wg-eb-badge{position:fixed;z-index:2147483002;pointer-events:none;display:none;align-items:center;gap:3px;font:700 12px/1 system-ui,-apple-system,"Noto Sans Thai",sans-serif}@media (hover:hover) and (pointer:fine){#wg-eb-hit:hover #wg-eb-bar{width:9px;opacity:0.88}}@media print{#wg-eb-wrap,#wg-eb-pill,#wg-eb-svg,#wg-eb-badge{display:none!important}}</style><script id="waghor-edge-back-js">(function(){try{var isStandalone=(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||window.navigator.standalone===true;if(!isStandalone||document.getElementById("wg-eb-wrap"))return;var CFG={sleepOp:0.05,sleepW:8,awakeOp:0.88,awakeW:9,h:55,topPct:64,threshold:48,delay:1500,glow:true,key:"waghor_edge_back_top"};var isLightBg=function(){try{var bg=window.getComputedStyle(document.body).backgroundColor;if(!bg||bg==="transparent"||bg==="rgba(0, 0, 0, 0)")bg=window.getComputedStyle(document.documentElement).backgroundColor;var m=String(bg||"").match(/\d+/g);if(!m||m.length<3)return false;return((+m[0]*299+ +m[1]*587+ +m[2]*114)/1000)>165;}catch(e){return false;}};var mount=function(){if(document.getElementById("wg-eb-wrap")||!document.body)return;try{var sv=Number(localStorage.getItem(CFG.key));if(sv>=20&&sv<=82)CFG.topPct=sv;}catch(e){}var light=isLightBg();var barCol=light?"#0f172a":"#38bdf8";var txtCol=light?"#ffffff":"#082f49";var glowCss=light?"0 0 10px rgba(15,23,42,.38)":"0 0 12px rgba(56,189,248,.68)";var wrap=document.createElement("div");wrap.id="wg-eb-wrap";wrap.style.top=CFG.topPct+"%";var hit=document.createElement("div");hit.id="wg-eb-hit";var bar=document.createElement("div");bar.id="wg-eb-bar";bar.style.backgroundColor=barCol;bar.style.height=CFG.h+"px";hit.appendChild(bar);wrap.appendChild(hit);var pill=document.createElement("a");pill.id="wg-eb-pill";pill.href="../WaghorHub/";pill.style.top=CFG.topPct+"%";pill.style.backgroundColor=barCol;pill.style.color=txtCol;pill.setAttribute("aria-label","กลับหน้าหลัก Waghor Hub");pill.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 19l-7-7 7-7"/></svg><span>Waghor Hub</span>';var ns="http://www.w3.org/2000/svg";var svg=document.createElementNS(ns,"svg");svg.id="wg-eb-svg";var path=document.createElementNS(ns,"path");svg.appendChild(path);var badge=document.createElement("div");badge.id="wg-eb-badge";badge.style.color=txtCol;badge.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 19l-7-7 7-7"/></svg><span id="wg-eb-lbl" style="display:none">Hub</span>';document.body.appendChild(svg);document.body.appendChild(wrap);document.body.appendChild(pill);document.body.appendChild(badge);var lbl=document.getElementById("wg-eb-lbl");var timer=null;var awake=false;var tapOpen=false;var hovering=false;var hidePill=function(){tapOpen=false;pill.classList.remove("wg-show");};var sleep=function(){awake=false;clearTimeout(timer);bar.classList.remove("wg-awake");bar.style.width=CFG.sleepW+"px";bar.style.opacity=String(CFG.sleepOp);bar.style.boxShadow="none";};var wake=function(hold){awake=true;bar.classList.add("wg-awake");bar.style.width=CFG.awakeW+"px";bar.style.opacity=String(CFG.awakeOp);bar.style.boxShadow=CFG.glow?glowCss:"none";clearTimeout(timer);if(!hold)timer=setTimeout(sleep,CFG.delay);};var clearCurve=function(){svg.style.display="none";badge.style.display="none";path.setAttribute("d","");};var drawCurve=function(dist,cy){var vh=window.innerHeight||700;var vw=window.innerWidth||390;svg.setAttribute("viewBox","0 0 "+vw+" "+vh);var d=Math.max(0,Math.min(dist,128));var w=Math.min(d*0.78,86);var hh=62+d*0.36;var ty=Math.max(40,cy-hh);var by=Math.min(vh-40,cy+hh);path.setAttribute("d","M 0 "+ty+" C 0 "+(cy-hh*0.45)+", "+w+" "+(cy-hh*0.32)+", "+w+" "+cy+" C "+w+" "+(cy+hh*0.32)+", 0 "+(cy+hh*0.45)+", 0 "+by+" Z");path.setAttribute("fill",barCol);path.setAttribute("fill-opacity",d>=CFG.threshold?"0.96":"0.78");svg.style.display="block";badge.style.display="flex";badge.style.left=Math.max(6,w-46)+"px";badge.style.top=(cy-9)+"px";badge.style.opacity=d>12?"1":"0";if(lbl)lbl.style.display=d>=CFG.threshold?"inline":"none";};var st={on:false,mode:null,sx:0,sy:0,sTop:CFG.topPct,dx:0,cy:0};hit.addEventListener("pointerdown",function(e){e.preventDefault();st={on:true,mode:null,sx:e.clientX,sy:e.clientY,sTop:CFG.topPct,dx:0,cy:e.clientY};try{hit.setPointerCapture(e.pointerId);}catch(err){}});hit.addEventListener("pointermove",function(e){if(!st.on)return;var dx=e.clientX-st.sx;var dy=e.clientY-st.sy;if(!st.mode&&(Math.abs(dx)>7||Math.abs(dy)>7)){if(dx>7&&Math.abs(dx)>=Math.abs(dy)){st.mode="pull";hidePill();clearTimeout(timer);bar.style.opacity="0";}else if(Math.abs(dy)>Math.abs(dx)){st.mode="move";hidePill();clearTimeout(timer);wake();}}if(st.mode==="pull"){st.dx=Math.max(0,dx);drawCurve(st.dx,st.cy);}else if(st.mode==="move"){var vh=window.innerHeight||700;CFG.topPct=Math.round(Math.max(20,Math.min(82,st.sTop+(dy/vh)*100)));wrap.style.top=CFG.topPct+"%";pill.style.top=CFG.topPct+"%";}});var endDrag=function(){if(!st.on)return;var m=st.mode;var d=st.dx;st.on=false;clearCurve();if(m==="pull"){if(d>=CFG.threshold){window.location.href="../WaghorHub/";return;}wake();}else if(m==="move"){try{localStorage.setItem(CFG.key,String(CFG.topPct));}catch(e){}wake();}else{tapOpen=!tapOpen;pill.classList.toggle("wg-show",tapOpen);if(tapOpen)wake();else sleep();}};hit.addEventListener("pointerup",endDrag);hit.addEventListener("pointercancel",endDrag);var canHover=window.matchMedia&&window.matchMedia("(hover: hover) and (pointer: fine)").matches;if(canHover){var lastEdgeTs=0;hit.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse"){hovering=true;wake(true);}});hit.addEventListener("pointerleave",function(e){if(e.pointerType==="mouse"){hovering=false;if(!st.on&&!tapOpen){clearTimeout(timer);timer=setTimeout(sleep,CFG.delay);}}});document.addEventListener("pointermove",function(e){if(e.pointerType!=="mouse"||st.on||hovering)return;if(e.clientX<=18){var now=Date.now();if(!awake||now-lastEdgeTs>400){lastEdgeTs=now;wake(false);}}},{passive:true});}document.addEventListener("pointerdown",function(e){if(tapOpen&&!pill.contains(e.target)&&!wrap.contains(e.target))hidePill();},true);var lastWinY=window.scrollY||0;var scMap=typeof WeakMap==="function"?new WeakMap():null;var onScroll=function(ev){var t=ev&&ev.target;var y=0;var prev=0;if(!t||t===document||t===window){y=window.scrollY||document.documentElement.scrollTop||0;prev=lastWinY;lastWinY=Math.max(0,y);}else if(typeof t.scrollTop==="number"){y=t.scrollTop;prev=scMap?(scMap.get(t)||0):0;if(scMap)scMap.set(t,Math.max(0,y));}else return;if(y>prev+8){if(tapOpen)hidePill();if(awake&&!hovering)sleep();}else if(y<prev-8){wake(false);}};window.addEventListener("scroll",onScroll,{passive:true});document.addEventListener("scroll",onScroll,{passive:true,capture:true});sleep();};if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",mount);}else{mount();}}catch(e){}})();</script>
+</body>
+</html>

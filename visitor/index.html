@@ -1,0 +1,1759 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#F4F8FA" />
+  <title>WaghorHub — โหมดนักท่องเที่ยว | พิพิธภัณฑ์สัตว์น้ำหว้ากอ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" />
+  <style>
+    /* =========================================================================
+       WaghorHub Visitor Portal — Design System (Approach A: Bright Coastal)
+       Single cohesive visual system: high contrast, museum editorial authority,
+       mobile-first ergonomics, strictly read-only / visitor-safe UI.
+       ========================================================================= */
+    :root {
+      --font-sans: 'IBM Plex Sans Thai', 'Anuphan', 'Plus Jakarta Sans', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+      /* Palette — Bright Coastal Field Guide */
+      --bg-page: #F4F8FA;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #EAF2F6;
+      --bg-tint: #E3F0F7;
+
+      --ink-primary: #0B2538;
+      --ink-secondary: #435E72;
+      --ink-muted: #5C7689;
+
+      --brand-primary: #0B557A;
+      --brand-primary-hover: #08415E;
+      --brand-on-primary: #FFFFFF;
+
+      --status-teal-bg: #E4F4F1;
+      --status-teal-ink: #0C5F53;
+      --status-amber-bg: #FEF4E2;
+      --status-amber-ink: #8C4A08;
+
+      --border-subtle: #D8E4EC;
+      --border-strong: #B8CDD9;
+
+      /* Elevation & Radius */
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 20px;
+      --shadow-card: 0 2px 10px rgba(11, 37, 56, 0.05);
+      --shadow-sheet: 0 -8px 32px rgba(11, 37, 56, 0.14);
+
+      /* Layout */
+      --max-shell: 520px;
+      --focus-ring: 0 0 0 3px rgba(11, 85, 122, 0.28);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--ink-primary);
+      line-height: 1.55;
+      min-height: 100dvh;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Subtle desktop framing while remaining full-bleed on smartphones */
+    .app-shell {
+      width: 100%;
+      max-width: var(--max-shell);
+      margin: 0 auto;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-page);
+      position: relative;
+    }
+
+    @media (min-width: 600px) {
+      body {
+        background: linear-gradient(180deg, #E8F1F6 0%, #F4F8FA 100%);
+        padding: 24px 16px;
+      }
+      .app-shell {
+        min-height: calc(100dvh - 48px);
+        border-radius: 28px;
+        border: 1px solid var(--border-subtle);
+        box-shadow: 0 18px 48px rgba(11, 37, 56, 0.08);
+        overflow: hidden;
+      }
+    }
+
+    /* Accessible Focus States */
+    :focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    /* Shared Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(244, 248, 250, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    /* Transparent floating emblem (per WaghorHub icon rule) */
+    .brand-emblem {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-meta {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 0.74rem;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mode-badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--status-teal-ink);
+      background: var(--status-teal-bg);
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .ghost-btn {
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--brand-primary);
+      background: var(--bg-tint);
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      min-height: 40px;
+      padding: 0 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .ghost-btn:hover {
+      background: #D6E9F4;
+      border-color: var(--border-strong);
+    }
+
+    /* Views */
+    .view {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      padding: 20px 20px 28px;
+    }
+
+    .view.active {
+      display: flex;
+      animation: viewIn 0.22s ease;
+    }
+
+    @keyframes viewIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .view.active { animation: none; }
+      * { transition-duration: 0.01ms !important; }
+    }
+
+    /* =========================================================================
+       VIEW 1: ANONYMOUS NICKNAME ENTRY
+       ========================================================================= */
+    .entry-hero {
+      padding-top: 8px;
+      margin-bottom: 22px;
+    }
+
+    .kicker {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--brand-primary);
+      letter-spacing: 0.01em;
+      margin-bottom: 8px;
+    }
+
+    .entry-hero h1 {
+      font-size: clamp(1.48rem, 5.2vw, 1.75rem);
+      font-weight: 700;
+      line-height: 1.28;
+      letter-spacing: -0.015em;
+      color: var(--ink-primary);
+      margin-bottom: 10px;
+    }
+
+    .entry-hero p {
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .entry-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin-bottom: 6px;
+    }
+
+    .text-input {
+      width: 100%;
+      min-height: 48px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      font-family: inherit;
+      font-size: 1rem;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .text-input::placeholder {
+      color: #7D95A6;
+    }
+
+    .text-input:focus {
+      outline: none;
+      border-color: var(--brand-primary);
+      box-shadow: var(--focus-ring);
+    }
+
+    .field-error {
+      font-size: 0.8rem;
+      color: #B91C1C;
+      margin-top: 6px;
+      display: none;
+    }
+
+    .field-error.visible {
+      display: block;
+    }
+
+    .btn-primary {
+      width: 100%;
+      min-height: 50px;
+      padding: 12px 18px;
+      border: none;
+      border-radius: var(--radius-md);
+      background: var(--brand-primary);
+      color: var(--brand-on-primary);
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.16s ease, transform 0.12s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-primary-hover);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.985);
+    }
+
+    .btn-secondary {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 16px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-subtle);
+      border-color: var(--brand-primary);
+    }
+
+    .privacy-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+    }
+
+    .privacy-box svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: var(--brand-primary);
+    }
+
+    .stats-strip {
+      margin-top: auto;
+      padding-top: 22px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .stat-tile {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .stat-label {
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      display: block;
+    }
+
+    .stat-value {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-top: 2px;
+      display: block;
+    }
+
+    /* =========================================================================
+       VIEW 2: VISITOR 4-APP HUB (READ-ONLY)
+       ========================================================================= */
+    .hub-header {
+      margin-bottom: 16px;
+    }
+
+    .hub-header h1 {
+      font-size: clamp(1.32rem, 4.6vw, 1.52rem);
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--ink-primary);
+    }
+
+    .hub-header p {
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+      margin-top: 4px;
+    }
+
+    .session-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 18px;
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+    }
+
+    .session-bar strong {
+      color: var(--ink-primary);
+      font-weight: 700;
+    }
+
+    .section-heading {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      letter-spacing: 0.02em;
+      margin-bottom: 12px;
+    }
+
+    .app-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 340px) {
+      .app-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .app-card {
+      font-family: inherit;
+      text-align: left;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 176px;
+      color: var(--ink-primary);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .app-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--brand-primary);
+      box-shadow: 0 6px 18px rgba(11, 37, 56, 0.08);
+    }
+
+    .app-card:active {
+      transform: scale(0.985);
+    }
+
+    /* Transparent floating in-app icon — no background box */
+    .app-icon-float {
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+    }
+
+    .app-card h2 {
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--ink-primary);
+    }
+
+    .app-card p {
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+    }
+
+    .app-card-foot {
+      margin-top: auto;
+      padding-top: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--brand-primary);
+      white-space: nowrap;
+    }
+
+    .app-mode-pill {
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+
+    .hub-footer {
+      margin-top: auto;
+      padding-top: 24px;
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    /* =========================================================================
+       VIEW 3: AQUACODEX (EMBEDDED READ-ONLY SPECIES LIBRARY)
+       ========================================================================= */
+    .subview-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .back-btn {
+      font-family: inherit;
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .back-btn:hover {
+      background: var(--bg-subtle);
+      border-color: var(--brand-primary);
+    }
+
+    .subview-title h1 {
+      font-size: 1.22rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .subview-title p {
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+
+    .filter-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-pill {
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-pill.active {
+      background: var(--brand-primary);
+      border-color: var(--brand-primary);
+      color: var(--brand-on-primary);
+    }
+
+    .species-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .species-card {
+      font-family: inherit;
+      text-align: left;
+      width: 100%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--ink-primary);
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .species-card:hover {
+      border-color: var(--brand-primary);
+      transform: translateY(-1px);
+    }
+
+    .species-main {
+      min-width: 0;
+    }
+
+    .species-name {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .species-sci {
+      font-size: 0.78rem;
+      font-style: italic;
+      color: var(--ink-muted);
+      margin-top: 1px;
+    }
+
+    .species-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .meta-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--ink-secondary);
+    }
+
+    .chevron {
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+
+    /* =========================================================================
+       VIEW 4: AQUASEEKER (EMBEDDED READ-ONLY SEARCH & ZONES)
+       ========================================================================= */
+    .search-box {
+      position: relative;
+      margin-bottom: 14px;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 48px;
+      padding: 0 14px 0 42px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--brand-primary);
+      box-shadow: var(--focus-ring);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 32px 20px;
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      color: var(--ink-secondary);
+      font-size: 0.88rem;
+    }
+
+    /* =========================================================================
+       BOTTOM SHEET / MODAL (SPECIES DETAIL & HYBRID LAUNCH SHEETS)
+       ========================================================================= */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 37, 56, 0.48);
+      z-index: 50;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .sheet-backdrop.open {
+      display: flex;
+    }
+
+    .sheet-panel {
+      width: 100%;
+      max-width: var(--max-shell);
+      max-height: 86dvh;
+      overflow-y: auto;
+      background: var(--bg-surface);
+      border-radius: 24px;
+      padding: 20px 20px 24px;
+      box-shadow: var(--shadow-sheet);
+      animation: sheetUp 0.2s ease;
+    }
+
+    @keyframes sheetUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .sheet-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .sheet-head h2 {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.25;
+    }
+
+    .sheet-head .sci-sub {
+      font-size: 0.84rem;
+      font-style: italic;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .close-btn {
+      font-family: inherit;
+      min-width: 40px;
+      min-height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-page);
+      color: var(--ink-primary);
+      font-size: 1.1rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .detail-cell {
+      background: var(--bg-page);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+
+    .detail-cell span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+
+    .detail-cell strong {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--ink-primary);
+      margin-top: 2px;
+    }
+
+    .fact-box {
+      background: var(--bg-tint);
+      border-left: 3px solid var(--brand-primary);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 12px 14px;
+      font-size: 0.85rem;
+      color: var(--ink-primary);
+      line-height: 1.55;
+      margin-bottom: 16px;
+    }
+
+    .readonly-foot {
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      text-align: center;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    /* Interactive Sample inside Hybrid Sheets */
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 12px 0 14px;
+    }
+
+    .quiz-opt {
+      font-family: inherit;
+      text-align: left;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .quiz-opt.correct {
+      border-color: #0F766E;
+      background: #E4F4F1;
+      color: #0C5F53;
+      font-weight: 600;
+    }
+
+    .quiz-opt.wrong {
+      border-color: #B91C1C;
+      background: #FEF2F2;
+      color: #991B1B;
+    }
+
+    .rating-row {
+      display: flex;
+      gap: 8px;
+      margin: 12px 0 14px;
+    }
+
+    .rate-btn {
+      flex: 1;
+      min-height: 46px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-subtle);
+      background: var(--bg-surface);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      cursor: pointer;
+    }
+
+    .rate-btn.selected {
+      background: var(--brand-primary);
+      border-color: var(--brand-primary);
+      color: #FFFFFF;
+    }
+
+    .feedback-note {
+      font-size: 0.82rem;
+      color: var(--status-teal-ink);
+      background: var(--status-teal-bg);
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    .feedback-note.visible {
+      display: block;
+    }
+
+    .handoff-url {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      color: var(--ink-secondary);
+      background: var(--bg-page);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 8px 10px;
+      word-break: break-all;
+      margin-bottom: 14px;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--ink-primary);
+      color: #FFFFFF;
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 11px 16px;
+      border-radius: 12px;
+      box-shadow: 0 10px 26px rgba(11, 37, 56, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 60;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+<style id="waghor-no-zoom-css">*,*::before,*::after{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y;}html,body{touch-action:pan-x pan-y!important;-ms-touch-action:pan-x pan-y!important;}@supports (-webkit-touch-callout:none){input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:max(16px,1em)!important;}}</style><script id="waghor-no-zoom-js">(function(){var o={passive:false,capture:true};var p=function(e){if(e.cancelable!==false)e.preventDefault();};var t=function(e){if((e.touches&&e.touches.length>1)||(typeof e.scale==="number"&&e.scale!==1)){if(e.cancelable!==false)e.preventDefault();}};["gesturestart","gesturechange","gestureend"].forEach(function(ev){document.addEventListener(ev,p,o);window.addEventListener(ev,p,o);});document.addEventListener("touchstart",t,o);document.addEventListener("touchmove",t,o);})();</script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Persistent Top Bar -->
+    <header class="topbar">
+      <div class="brand-lockup">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <path d="M4.5 16.5C8.5 10.2 17.5 8.5 24 12.6C25.8 10.8 27.6 9.8 29.2 9.6C28.5 12.6 28.5 16.4 29.2 19.4C27.6 19.2 25.8 18.2 24 16.4C17.5 20.5 8.5 18.8 4.5 16.5Z" fill="#0B557A"/>
+            <circle cx="11.2" cy="14.6" r="1.4" fill="#FFFFFF"/>
+            <path d="M4 23.8C8 21.8 12 25.8 16 23.8C20 21.8 24 25.8 28 23.8" stroke="#0E7490" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-meta">
+          <div class="brand-title">WaghorHub</div>
+          <div class="brand-sub">พิพิธภัณฑ์สัตว์น้ำหว้ากอ</div>
+        </div>
+      </div>
+
+      <span class="mode-badge" id="topbarBadge">โหมดนักท่องเที่ยว</span>
+      <button type="button" class="ghost-btn" id="switchNickBtn" style="display:none;" onclick="goToEntry()">เปลี่ยนชื่อ</button>
+    </header>
+
+    <!-- =====================================================================
+         VIEW 1: ANONYMOUS NICKNAME ENTRY
+         ===================================================================== -->
+    <main class="view active" id="viewEntry" aria-label="เข้าใช้งานโหมดนักท่องเที่ยว">
+      <section class="entry-hero">
+        <span class="kicker">อุทยานวิทยาศาสตร์พระจอมเกล้า ณ หว้ากอ</span>
+        <h1>คู่มือเรียนรู้โลกใต้ทะเล<br />สำหรับนักท่องเที่ยว</h1>
+        <p>กรอกชื่อหรือชื่อเล่นเพื่อเข้าใช้งานได้ทันที ไม่ต้องสมัครสมาชิก ค้นหาข้อมูลสัตว์น้ำและร่วมกิจกรรมเรียนรู้ด้วยตนเอง</p>
+      </section>
+
+      <form class="card entry-form" id="nicknameForm" novalidate>
+        <div class="field-group">
+          <label for="nicknameInput">ชื่อหรือชื่อเล่นที่จะแสดงบนเกียรติบัตร</label>
+          <input
+            id="nicknameInput"
+            name="nickname"
+            class="text-input"
+            type="text"
+            maxlength="50"
+            placeholder="เช่น น้องต้น, เด็กชายต้นกล้า ใจดี"
+            autocomplete="off"
+            required
+          />
+          <p class="field-hint" style="font-size:0.78rem;color:var(--ink-muted);margin-top:6px;line-height:1.45;">ชื่อนี้จะนำไปแสดงบนเกียรติบัตรเมื่อร่วมกิจกรรมเรียนรู้ เช่น AquaQuest และคุณสามารถเปลี่ยนภายหลังได้</p>
+          <p class="field-error" id="nicknameError" role="alert">กรุณากรอกชื่อหรือชื่อเล่นก่อนเริ่มใช้งาน</p>
+        </div>
+
+        <button type="submit" class="btn-primary">เข้าสู่โหมดนักท่องเที่ยว</button>
+      </form>
+
+      <div class="privacy-box">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+        <div>
+          <strong style="color:var(--ink-primary);display:block;margin-bottom:3px;">การคุ้มครองข้อมูลส่วนบุคคล PDPA</strong>
+          <span>ชื่อที่คุณกรอกจะเก็บไว้เฉพาะบนอุปกรณ์ของคุณเพื่อแสดงบนเกียรติบัตร ระบบกลางนับเฉพาะจำนวนครั้งการเข้าใช้งานแบบไม่ระบุตัวตน และไม่เปิดเผยแก่บุคคลภายนอก</span>
+          <button type="button" onclick="openPdpaSheet()" style="display:inline-block;margin-top:6px;padding:0;border:none;background:none;color:var(--brand-primary);font-family:inherit;font-size:0.78rem;font-weight:600;text-decoration:underline;cursor:pointer;">อ่านรายละเอียด PDPA</button>
+        </div>
+      </div>
+
+      <section class="stats-strip" aria-label="สถิติการเข้าใช้งาน">
+        <div class="stat-tile">
+          <span class="stat-label">เข้าใช้งานวันนี้</span>
+          <span class="stat-value" id="statTodayCount">0 ครั้ง</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">เข้าใช้งานสะสมบนเครื่องนี้</span>
+          <span class="stat-value" id="statTotalCount">0 ครั้ง</span>
+        </div>
+      </section>
+    </main>
+
+    <!-- =====================================================================
+         VIEW 2: VISITOR 4-APP HUB (STRICTLY READ-ONLY)
+         ===================================================================== -->
+    <section class="view" id="viewHub" aria-label="หน้าหลักนักท่องเที่ยว">
+      <div class="hub-header">
+        <h1>สวัสดี, <span id="hubNickname">นักสำรวจหว้ากอ</span></h1>
+        <p>เลือกบริการความรู้และกิจกรรมสำหรับนักท่องเที่ยวด้านล่าง</p>
+      </div>
+
+      <div class="session-bar">
+        <span>สิทธิ์การใช้งาน: <strong>ดูข้อมูลอย่างเดียว</strong></span>
+        <span>เข้าใช้งานครั้งที่ <strong id="hubVisitNumber">#1</strong></span>
+      </div>
+
+      <div class="section-heading">บริการความรู้สำหรับนักท่องเที่ยว 4 ระบบ</div>
+
+      <div class="app-grid">
+        <!-- 1. AquaCodex (Embedded Read-Only) -->
+        <button type="button" class="app-card" onclick="openCodex()">
+          <div class="app-icon-float" aria-hidden="true">
+            <img src="../WaghorHub/icons/app-aquacodex.png?v=1" alt="" width="44" height="44" style="width:44px;height:44px;object-fit:contain;background:transparent;" loading="eager" />
+          </div>
+          <div>
+            <h2>AquaCodex</h2>
+            <p>คลังข้อมูลสายพันธุ์สัตว์น้ำ ถิ่นอาศัย และเกร็ดความรู้</p>
+          </div>
+          <div class="app-card-foot">
+            <span class="app-mode-pill">ดูอย่างเดียว</span>
+            <span>เปิดดู →</span>
+          </div>
+        </button>
+
+        <!-- 2. AquaSeeker (Embedded Read-Only) -->
+        <button type="button" class="app-card" onclick="openSeeker()">
+          <div class="app-icon-float" aria-hidden="true">
+            <img src="../WaghorHub/icons/app-aqua-seeker.png?v=1" alt="" width="44" height="44" style="width:44px;height:44px;object-fit:contain;background:transparent;" loading="eager" />
+          </div>
+          <div>
+            <h2>AquaSeeker</h2>
+            <p>ค้นหาสัตว์น้ำและจุดจัดแสดงในแต่ละโซนของอาคาร</p>
+          </div>
+          <div class="app-card-foot">
+            <span class="app-mode-pill">ดูอย่างเดียว</span>
+            <span>ค้นหา →</span>
+          </div>
+        </button>
+
+        <!-- 3. AquaQuest (Hybrid Visitor Handoff) -->
+        <button type="button" class="app-card" onclick="openHybridSheet('quest')">
+          <div class="app-icon-float" aria-hidden="true">
+            <img src="../WaghorHub/icons/app-aqua-quest.png?v=5" alt="" width="44" height="44" style="width:44px;height:44px;object-fit:contain;background:transparent;" loading="eager" />
+          </div>
+          <div>
+            <h2>AquaQuest</h2>
+            <p>ภารกิจตอบคำถามเรียนรู้ระหว่างเดินชมพิพิธภัณฑ์</p>
+          </div>
+          <div class="app-card-foot">
+            <span class="app-mode-pill">ภารกิจ</span>
+            <span>เริ่มเลย →</span>
+          </div>
+        </button>
+
+        <!-- 4. AquaVoice (Hybrid Visitor Handoff) -->
+        <button type="button" class="app-card" onclick="openHybridSheet('voice')">
+          <div class="app-icon-float" aria-hidden="true">
+            <img src="../WaghorHub/icons/app-aqua-voice.png?v=2" alt="" width="44" height="44" style="width:44px;height:44px;object-fit:contain;background:transparent;" loading="eager" />
+          </div>
+          <div>
+            <h2>AquaVoice</h2>
+            <p>ประเมินความพึงพอใจและฝากข้อเสนอแนะหลังเข้าชม</p>
+          </div>
+          <div class="app-card-foot">
+            <span class="app-mode-pill">ส่งความเห็น</span>
+            <span>ประเมิน →</span>
+          </div>
+        </button>
+      </div>
+
+      <footer class="hub-footer">
+        กลุ่มพิพิธภัณฑ์สัตว์น้ำ อุทยานวิทยาศาสตร์พระจอมเกล้า ณ หว้ากอ<br />
+        โหมดบริการความรู้สาธารณะ ไม่มีเครื่องมือแก้ไขข้อมูล
+      </footer>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 3: AQUACODEX — EMBEDDED READ-ONLY SPECIES LIBRARY
+         ===================================================================== -->
+    <section class="view" id="viewCodex" aria-label="AquaCodex คลังข้อมูลสัตว์น้ำ">
+      <div class="subview-head">
+        <button type="button" class="back-btn" onclick="showView('viewHub')" aria-label="กลับหน้าหลัก">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <div class="subview-title">
+          <h1>AquaCodex</h1>
+          <p>คลังความรู้สัตว์น้ำ โหมดอ่านอย่างเดียว</p>
+        </div>
+      </div>
+
+      <div class="filter-row" id="codexFilters" role="tablist" aria-label="กรองตามกลุ่มสิ่งมีชีวิต">
+        <button type="button" class="filter-pill active" data-cat="all" onclick="filterCodex('all')">ทั้งหมด</button>
+        <button type="button" class="filter-pill" data-cat="fish" onclick="filterCodex('fish')">ปลาทะเล</button>
+        <button type="button" class="filter-pill" data-cat="invert" onclick="filterCodex('invert')">สัตว์ไม่มีกระดูกสันหลัง</button>
+        <button type="button" class="filter-pill" data-cat="plant" onclick="filterCodex('plant')">หญ้าทะเลและชายฝั่ง</button>
+      </div>
+
+      <div class="species-list" id="codexList"></div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 4: AQUASEEKER — EMBEDDED READ-ONLY SEARCH & ZONES
+         ===================================================================== -->
+    <section class="view" id="viewSeeker" aria-label="AquaSeeker สำรวจและค้นหา">
+      <div class="subview-head">
+        <button type="button" class="back-btn" onclick="showView('viewHub')" aria-label="กลับหน้าหลัก">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <div class="subview-title">
+          <h1>AquaSeeker</h1>
+          <p>ค้นหาสัตว์น้ำและจุดจัดแสดง โหมดดูอย่างเดียว</p>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="M21 21l-4.35-4.35"></path>
+        </svg>
+        <label for="seekerInput" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">ค้นหาชื่อสัตว์น้ำหรือโซนจัดแสดง</label>
+        <input
+          id="seekerInput"
+          class="search-input"
+          type="search"
+          placeholder="พิมพ์ชื่อสัตว์น้ำ เช่น ฉลาม, หญ้าทะเล, อุโมงค์..."
+          oninput="renderSeeker()"
+        />
+      </div>
+
+      <div class="filter-row" id="zoneFilters" role="tablist" aria-label="เลือกโซนจัดแสดง">
+        <button type="button" class="filter-pill active" data-zone="all" onclick="filterZone('all')">ทุกโซน</button>
+        <button type="button" class="filter-pill" data-zone="อุโมงค์ปลาทะเล" onclick="filterZone('อุโมงค์ปลาทะเล')">อุโมงค์ปลาทะเล</button>
+        <button type="button" class="filter-pill" data-zone="แนวปะการัง" onclick="filterZone('แนวปะการัง')">แนวปะการัง</button>
+        <button type="button" class="filter-pill" data-zone="หญ้าทะเลและชายฝั่ง" onclick="filterZone('หญ้าทะเลและชายฝั่ง')">หญ้าทะเลและชายฝั่ง</button>
+      </div>
+
+      <div class="species-list" id="seekerList"></div>
+    </section>
+  </div>
+
+  <!-- =======================================================================
+       BOTTOM SHEET MODAL (SPECIES READ-ONLY DETAIL & HYBRID LAUNCH SHEETS)
+       ======================================================================= -->
+  <div class="sheet-backdrop" id="sheetBackdrop" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" onclick="closeSheetOnBackdrop(event)">
+    <div class="sheet-panel" id="sheetPanel">
+      <div class="sheet-head">
+        <div>
+          <h2 id="sheetTitle">รายละเอียด</h2>
+          <div class="sci-sub" id="sheetSubtitle"></div>
+        </div>
+        <button type="button" class="close-btn" onclick="closeSheet()" aria-label="ปิดหน้าต่าง">×</button>
+      </div>
+      <div id="sheetBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =========================================================================
+       INTEGRATION CONFIG — Wired to WaghorHub & waghor-api-gateway
+       ========================================================================= */
+    const WAGHOR_VISITOR_CONFIG = {
+      apiBaseUrl: 'https://waghor-api-gateway.waghoraquarium.workers.dev',
+      visitApiEndpoint: 'https://waghor-api-gateway.waghoraquarium.workers.dev/api/visitor/visit',
+      eventApiEndpoint: 'https://waghor-api-gateway.waghoraquarium.workers.dev/api/visitor/event',
+      speciesApiEndpoint: 'https://waghor-api-gateway.waghoraquarium.workers.dev/api/visitor/species',
+      zonesApiEndpoint: 'https://waghor-api-gateway.waghoraquarium.workers.dev/api/visitor/zones',
+      aquaQuestBaseUrl: 'https://waghoraquarium.github.io/waghoraquarium_test_NoPass/',
+      aquaVoiceBaseUrl: 'https://waghoraquarium.github.io/survey/',
+      storageKeyStats: 'waghor_visitor_stats_v1',
+      storageKeyNick: 'waghor_visitor_nick_v1',
+      storageKeySpeciesCache: 'waghor_visitor_species_cache_v1',
+      speciesCacheMaxAgeMs: 6 * 60 * 60 * 1000
+    };
+
+    /* =========================================================================
+       VERIFIED WAGHOR AQUARIUM FALLBACK DATA (OFFLINE BASELINE, READ-ONLY)
+       ========================================================================= */
+    const FALLBACK_SPECIES_DB = [
+      {
+        id: 'sp-1',
+        name: 'ปลาการ์ตูนส้มขาว',
+        sci: 'Amphiprion ocellaris',
+        category: 'fish',
+        categoryLabel: 'ปลาทะเล',
+        zone: 'แนวปะการัง',
+        tank: 'ตู้จัดแสดง B-04',
+        habitat: 'แนวปะการังน้ำตื้นและดอกไม้ทะเล',
+        diet: 'แพลงก์ตอนสัตว์และสาหร่ายขนาดเล็ก',
+        fact: 'เมือกพิเศษบนลำตัวช่วยป้องกันไม่ให้เข็มพิษของดอกไม้ทะเลทำอันตราย ทำให้ทั้งคู่พึ่งพาอาศัยกันได้'
+      },
+      {
+        id: 'sp-2',
+        name: 'ฉลามหูดำ',
+        sci: 'Carcharhinus melanopterus',
+        category: 'fish',
+        categoryLabel: 'ปลาทะเล',
+        zone: 'อุโมงค์ปลาทะเล',
+        tank: 'อุโมงค์หลัก T-01',
+        habitat: 'แนวปะการังและน้ำตื้นชายฝั่งเขตร้อน',
+        diet: 'ปลาขนาดเล็ก หมึก และสัตว์น้ำหน้าดิน',
+        fact: 'สังเกตได้ง่ายจากปลายครีบหลังและครีบหางที่มีสีดำตัดขอบขาว เป็นนักล่าที่ช่วยรักษาสมดุลของแนวปะการัง'
+      },
+      {
+        id: 'sp-3',
+        name: 'แมงกะพรุนกลับหัว',
+        sci: 'Cassiopea spp.',
+        category: 'invert',
+        categoryLabel: 'สัตว์ไม่มีกระดูกสันหลัง',
+        zone: 'หญ้าทะเลและชายฝั่ง',
+        tank: 'ตู้จัดแสดง C-02',
+        habitat: 'น้ำตื้นพื้นทราย ป่าชายเลน และแหล่งหญ้าทะเล',
+        diet: 'อาศัยสาหร่ายซูแซนเทลลีสังเคราะห์แสงร่วมกับแพลงก์ตอน',
+        fact: 'ชอบนอนหงายกางหนวดรับแสงแดดเพื่อให้สาหร่ายขนาดเล็กในเนื้อเยื่อสังเคราะห์อาหารให้ตัวเอง'
+      },
+      {
+        id: 'sp-4',
+        name: 'กั้งกระดาน',
+        sci: 'Thenus orientalis',
+        category: 'invert',
+        categoryLabel: 'สัตว์ไม่มีกระดูกสันหลัง',
+        zone: 'อุโมงค์ปลาทะเล',
+        tank: 'ตู้พื้นทราย T-03',
+        habitat: 'พื้นทะเลที่เป็นทรายปนโคลน',
+        diet: 'หอยสองฝา ปูขนาดเล็ก และอินทรียวัตถุหน้าดิน',
+        fact: 'แม้ชื่อไทยจะเรียกว่ากั้ง แต่ทางวิวัฒนาการใกล้ชิดกับกุ้งมังกรและกั้งกระดานทะเลมากกว่ากั้งตั๊กแตนแท้'
+      },
+      {
+        id: 'sp-5',
+        name: 'หญ้าใบมะกรูด',
+        sci: 'Halophila spp.',
+        category: 'plant',
+        categoryLabel: 'หญ้าทะเลและชายฝั่ง',
+        zone: 'หญ้าทะเลและชายฝั่ง',
+        tank: 'บ่อจำลองระบบนิเวศ M-01',
+        habitat: 'ชายฝั่งน้ำตื้นพื้นทรายและโคลนปนทราย',
+        diet: 'พืชดอกทะเล สังเคราะห์แสงด้วยตนเอง',
+        fact: 'เป็นแหล่งอาหารสำคัญของพะยูนและเต่าทะเล รวมถึงเป็นแหล่งอนุบาลสัตว์น้ำวัยอ่อน'
+      },
+      {
+        id: 'sp-6',
+        name: 'หญ้าคาทะเล',
+        sci: 'Enhalus acoroides',
+        category: 'plant',
+        categoryLabel: 'หญ้าทะเลและชายฝั่ง',
+        zone: 'หญ้าทะเลและชายฝั่ง',
+        tank: 'บ่อจำลองระบบนิเวศ M-02',
+        habitat: 'พื้นทรายปนโคลนบริเวณน้ำขึ้นน้ำลง',
+        diet: 'พืชดอกทะเล สังเคราะห์แสงด้วยตนเอง',
+        fact: 'เป็นหญ้าทะเลที่มีขนาดใบใหญ่ที่สุดในน่านน้ำไทย ช่วยลดแรงคลื่นและดักจับตะกอนชายฝั่ง'
+      }
+    ];
+
+    /* =========================================================================
+       STATE, OFFLINE CACHE & ANONYMOUS VISIT TRACKING (ZERO-PII ADR 0001)
+       ========================================================================= */
+    let SPECIES_DB = FALLBACK_SPECIES_DB.slice();
+    let speciesSourceMode = 'fallback';
+    let currentNickname = '';
+    let activeCodexCat = 'all';
+    let activeSeekerZone = 'all';
+    let toastTimer = null;
+
+    function escapeHtml(raw) {
+      return String(raw ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function loadSpeciesFromOfflineCache() {
+      try {
+        const raw = localStorage.getItem(WAGHOR_VISITOR_CONFIG.storageKeySpeciesCache);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.species) && parsed.species.length > 0) {
+          SPECIES_DB = parsed.species;
+          speciesSourceMode = 'offline_cache';
+          return parsed;
+        }
+      } catch {}
+      return null;
+    }
+
+    function saveSpeciesToOfflineCache(speciesList) {
+      try {
+        localStorage.setItem(
+          WAGHOR_VISITOR_CONFIG.storageKeySpeciesCache,
+          JSON.stringify({ savedAt: Date.now(), species: speciesList })
+        );
+      } catch {}
+    }
+
+    function rebuildDynamicFilters() {
+      // Rebuild Codex category pills dynamically if freshwater exists in live data
+      const codexRow = document.getElementById('codexFilters');
+      if (codexRow) {
+        const cats = [
+          { id: 'all', label: 'ทั้งหมด' },
+          { id: 'fish', label: 'ปลาทะเล' },
+          { id: 'freshwater', label: 'สัตว์น้ำจืด' },
+          { id: 'invert', label: 'สัตว์ไม่มีกระดูกสันหลัง' },
+          { id: 'plant', label: 'หญ้าทะเลและชายฝั่ง' }
+        ].filter(c => c.id === 'all' || SPECIES_DB.some(sp => sp.category === c.id));
+
+        if (!cats.some(c => c.id === activeCodexCat)) activeCodexCat = 'all';
+        codexRow.innerHTML = cats.map(c =>
+          `<button type="button" class="filter-pill ${activeCodexCat === c.id ? 'active' : ''}" data-cat="${escapeHtml(c.id)}" onclick="filterCodex('${escapeHtml(c.id)}')">${escapeHtml(c.label)}</button>`
+        ).join('');
+      }
+
+      // Rebuild Seeker zone pills dynamically from loaded species
+      const zoneRow = document.getElementById('zoneFilters');
+      if (zoneRow) {
+        const uniqueZones = Array.from(new Set(SPECIES_DB.map(sp => sp.zone).filter(Boolean)));
+        if (activeSeekerZone !== 'all' && !uniqueZones.includes(activeSeekerZone)) {
+          activeSeekerZone = 'all';
+        }
+        zoneRow.innerHTML = [
+          `<button type="button" class="filter-pill ${activeSeekerZone === 'all' ? 'active' : ''}" data-zone="all" onclick="filterZone('all')">ทุกโซน</button>`,
+          ...uniqueZones.map(z =>
+            `<button type="button" class="filter-pill ${activeSeekerZone === z ? 'active' : ''}" data-zone="${escapeHtml(z)}" onclick="filterZone(this.dataset.zone)">${escapeHtml(z)}</button>`
+          )
+        ].join('');
+      }
+    }
+
+    async function refreshSpeciesProjection(forceFetch = false) {
+      const cached = loadSpeciesFromOfflineCache();
+      rebuildDynamicFilters();
+
+      if (!forceFetch && cached && (Date.now() - Number(cached.savedAt || 0) < WAGHOR_VISITOR_CONFIG.speciesCacheMaxAgeMs)) {
+        return;
+      }
+
+      if (!WAGHOR_VISITOR_CONFIG.speciesApiEndpoint) return;
+      try {
+        const res = await fetch(WAGHOR_VISITOR_CONFIG.speciesApiEndpoint, { method: 'GET' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && data.ok && Array.isArray(data.species) && data.species.length > 0) {
+          SPECIES_DB = data.species;
+          speciesSourceMode = 'live';
+          saveSpeciesToOfflineCache(data.species);
+          rebuildDynamicFilters();
+          if (document.getElementById('viewCodex').classList.contains('active')) renderCodex();
+          if (document.getElementById('viewSeeker').classList.contains('active')) renderSeeker();
+        }
+      } catch {
+        /* Keep offline cache or fallback baseline silently when tunnel signal is weak */
+      }
+    }
+
+    function getTodayKey() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    }
+
+    function loadStats() {
+      const today = getTodayKey();
+      const fallback = { totalVisits: 0, todayDate: today, todayVisits: 0, appClicks: {} };
+      try {
+        const raw = localStorage.getItem(WAGHOR_VISITOR_CONFIG.storageKeyStats);
+        if (!raw) return fallback;
+        const parsed = JSON.parse(raw);
+        if (parsed.todayDate !== today) {
+          parsed.todayDate = today;
+          parsed.todayVisits = 0;
+        }
+        return { ...fallback, ...parsed };
+      } catch {
+        return fallback;
+      }
+    }
+
+    function saveStats(stats) {
+      try {
+        localStorage.setItem(WAGHOR_VISITOR_CONFIG.storageKeyStats, JSON.stringify(stats));
+      } catch {
+        /* Ignore storage quota errors in restricted private browsing */
+      }
+    }
+
+    async function recordAnonymousVisit() {
+      const stats = loadStats();
+      stats.totalVisits += 1;
+      stats.todayVisits += 1;
+      saveStats(stats);
+      updateStatUI(stats);
+
+      // Zero-PII (ADR 0001): Never send nickname or personal identifiers to waghor-api-gateway
+      if (WAGHOR_VISITOR_CONFIG.visitApiEndpoint) {
+        try {
+          const res = await fetch(WAGHOR_VISITOR_CONFIG.visitApiEndpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ mode: 'visitor_readonly' }),
+            keepalive: true
+          });
+          if (res.ok) {
+            const data = await res.json();
+            if (data && data.ok && typeof data.total_visits === 'number') {
+              stats.todayVisits = data.today_visits;
+              stats.totalVisits = data.total_visits;
+              saveStats(stats);
+              updateStatUI(stats);
+            }
+          }
+        } catch {
+          /* Fail silently so visitor browsing is never blocked */
+        }
+      }
+      return stats;
+    }
+
+    function trackAppOpen(appName) {
+      const stats = loadStats();
+      stats.appClicks[appName] = (stats.appClicks[appName] || 0) + 1;
+      saveStats(stats);
+
+      if (WAGHOR_VISITOR_CONFIG.eventApiEndpoint) {
+        try {
+          fetch(WAGHOR_VISITOR_CONFIG.eventApiEndpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ app_name: appName }),
+            keepalive: true
+          }).catch(() => {});
+        } catch {}
+      }
+    }
+
+    function updateStatUI(stats) {
+      document.getElementById('statTodayCount').textContent = `${Number(stats.todayVisits || 0).toLocaleString('th-TH')} ครั้ง`;
+      document.getElementById('statTotalCount').textContent = `${Number(stats.totalVisits || 0).toLocaleString('th-TH')} ครั้ง`;
+      document.getElementById('hubVisitNumber').textContent = `#${Math.max(Number(stats.totalVisits || 0), 1).toLocaleString('th-TH')}`;
+    }
+
+    /* =========================================================================
+       NAVIGATION & ENTRY FLOW
+       ========================================================================= */
+    function showView(viewId) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById(viewId).classList.add('active');
+
+      const isEntry = viewId === 'viewEntry';
+      document.getElementById('topbarBadge').style.display = isEntry ? 'inline-block' : 'none';
+      document.getElementById('switchNickBtn').style.display = isEntry ? 'none' : 'inline-flex';
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+
+    function goToEntry() {
+      document.getElementById('nicknameInput').value = currentNickname;
+      showView('viewEntry');
+    }
+
+    document.getElementById('nicknameForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const input = document.getElementById('nicknameInput');
+      const err = document.getElementById('nicknameError');
+      const value = input.value.trim().slice(0, 50);
+
+      if (!value) {
+        err.classList.add('visible');
+        input.focus();
+        return;
+      }
+
+      err.classList.remove('visible');
+      currentNickname = value;
+      try {
+        sessionStorage.setItem(WAGHOR_VISITOR_CONFIG.storageKeyNick, value);
+      } catch {}
+
+      document.getElementById('hubNickname').textContent = value;
+      showView('viewHub');
+      const stats = await recordAnonymousVisit();
+      showToast(`ยินดีต้อนรับคุณ ${value} • บันทึกการเข้าชมครั้งที่ #${stats.totalVisits}`);
+    });
+
+    /* =========================================================================
+       AQUACODEX (READ-ONLY + OFFLINE CACHE)
+       ========================================================================= */
+    function openCodex() {
+      trackAppOpen('AquaCodex');
+      renderCodex();
+      showView('viewCodex');
+      refreshSpeciesProjection(false);
+    }
+
+    function filterCodex(cat) {
+      activeCodexCat = cat;
+      document.querySelectorAll('#codexFilters .filter-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.cat === cat);
+      });
+      renderCodex();
+    }
+
+    function renderCodex() {
+      const list = document.getElementById('codexList');
+      const items = activeCodexCat === 'all'
+        ? SPECIES_DB
+        : SPECIES_DB.filter(sp => sp.category === activeCodexCat);
+
+      if (items.length === 0) {
+        list.innerHTML = `<div class="empty-state">ยังไม่มีข้อมูลสัตว์น้ำในหมวดนี้</div>`;
+        return;
+      }
+
+      list.innerHTML = items.map(sp => `
+        <button type="button" class="species-card" data-sp-id="${escapeHtml(sp.id)}" onclick="openSpeciesSheet(this.dataset.spId)">
+          <div class="species-main">
+            <div class="species-name">${escapeHtml(sp.name)}</div>
+            <div class="species-sci">${escapeHtml(sp.sci || sp.eng_name || '')}</div>
+            <div class="species-meta-row">
+              <span class="meta-tag">${escapeHtml(sp.categoryLabel || 'สัตว์น้ำ')}</span>
+              <span class="meta-tag">${escapeHtml(sp.zone || 'โซนจัดแสดง')}</span>
+            </div>
+          </div>
+          <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      `).join('');
+    }
+
+    function openSpeciesSheet(id) {
+      const sp = SPECIES_DB.find(s => String(s.id) === String(id));
+      if (!sp) return;
+
+      const cacheNote = speciesSourceMode === 'offline_cache'
+        ? ' • ข้อมูลจากแคชในอุปกรณ์'
+        : '';
+
+      document.getElementById('sheetTitle').textContent = sp.name || 'รายละเอียดสัตว์น้ำ';
+      document.getElementById('sheetSubtitle').textContent = sp.sci || sp.eng_name || '';
+      document.getElementById('sheetBody').innerHTML = `
+        <div class="detail-grid">
+          <div class="detail-cell">
+            <span>โซนจัดแสดง</span>
+            <strong>${escapeHtml(sp.zone || '-')}</strong>
+          </div>
+          <div class="detail-cell">
+            <span>ตำแหน่งตู้</span>
+            <strong>${escapeHtml(sp.tank || '-')}</strong>
+          </div>
+          <div class="detail-cell">
+            <span>ถิ่นอาศัย</span>
+            <strong>${escapeHtml(sp.habitat || 'กำลังอัปเดตข้อมูล')}</strong>
+          </div>
+          <div class="detail-cell">
+            <span>อาหารหลัก</span>
+            <strong>${escapeHtml(sp.diet || 'กำลังอัปเดตข้อมูล')}</strong>
+          </div>
+        </div>
+        ${sp.fact ? `<div class="fact-box"><strong>เกร็ดน่ารู้:</strong> ${escapeHtml(sp.fact)}</div>` : ''}
+        <p class="readonly-foot">ข้อมูลจาก AquaCodex • โหมดนักท่องเที่ยว ดูข้อมูลอย่างเดียว${cacheNote}</p>
+      `;
+      openSheet();
+    }
+
+    /* =========================================================================
+       AQUASEEKER (READ-ONLY + OFFLINE CACHE)
+       ========================================================================= */
+    function openSeeker() {
+      trackAppOpen('AquaSeeker');
+      renderSeeker();
+      showView('viewSeeker');
+      refreshSpeciesProjection(false);
+    }
+
+    function filterZone(zone) {
+      activeSeekerZone = zone;
+      document.querySelectorAll('#zoneFilters .filter-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.zone === zone);
+      });
+      renderSeeker();
+    }
+
+    function renderSeeker() {
+      const q = document.getElementById('seekerInput').value.trim().toLowerCase();
+      const list = document.getElementById('seekerList');
+
+      const filtered = SPECIES_DB.filter(sp => {
+        const matchZone = activeSeekerZone === 'all' || sp.zone === activeSeekerZone;
+        const haystack = `${sp.name || ''} ${sp.eng_name || ''} ${sp.sci || ''} ${sp.zone || ''} ${sp.tank || ''} ${sp.habitat || ''}`.toLowerCase();
+        const matchText = !q || haystack.includes(q);
+        return matchZone && matchText;
+      });
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="empty-state">ไม่พบสัตว์น้ำหรือโซนที่ตรงกับคำค้นหา ลองพิมพ์คำอื่น เช่น "ฉลาม", "หญ้าทะเล" หรือเลือกทุกโซน</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(sp => `
+        <button type="button" class="species-card" data-sp-id="${escapeHtml(sp.id)}" onclick="openSpeciesSheet(this.dataset.spId)">
+          <div class="species-main">
+            <div class="species-name">${escapeHtml(sp.name)}</div>
+            <div class="species-sci">${escapeHtml(sp.zone || '')} • ${escapeHtml(sp.tank || '')}</div>
+          </div>
+          <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      `).join('');
+    }
+
+    /* =========================================================================
+       HYBRID LAUNCH SHEETS (AQUAQUEST & AQUAVOICE)
+       ========================================================================= */
+    function openHybridSheet(type) {
+      const safeNick = currentNickname || 'นักสำรวจหว้ากอ';
+      const nickParam = encodeURIComponent(safeNick);
+
+      if (type === 'quest') {
+        trackAppOpen('AquaQuest');
+        const targetUrl = `${WAGHOR_VISITOR_CONFIG.aquaQuestBaseUrl}?mode=visitor&nick=${nickParam}`;
+        document.getElementById('sheetTitle').textContent = 'AquaQuest — โหมดนักท่องเที่ยว';
+        document.getElementById('sheetSubtitle').textContent = 'ภารกิจตอบคำถามเรียนรู้ระหว่างเดินชมพิพิธภัณฑ์';
+        document.getElementById('sheetBody').innerHTML = `
+          <p style="font-size:0.88rem;color:var(--ink-secondary);margin-bottom:14px;line-height:1.6;">
+            ระบบจะส่งชื่อ <strong>"${escapeHtml(safeNick)}"</strong> ไปแสดงบนเกียรติบัตรเมื่อผ่านภารกิจครบ 7 ด่าน โดยเปิดในโหมดนักท่องเที่ยวทันที
+          </p>
+          <a class="btn-primary" style="text-decoration:none;margin-bottom:10px;" href="${escapeHtml(targetUrl)}" rel="noopener noreferrer">เริ่มภารกิจ AquaQuest →</a>
+          <button type="button" class="btn-secondary" onclick="closeSheet()">ปิดหน้าต่าง</button>
+        `;
+      } else {
+        trackAppOpen('AquaVoice');
+        const targetUrl = `${WAGHOR_VISITOR_CONFIG.aquaVoiceBaseUrl}?mode=visitor&nick=${nickParam}`;
+        document.getElementById('sheetTitle').textContent = 'AquaVoice — เสียงจากนักท่องเที่ยว';
+        document.getElementById('sheetSubtitle').textContent = 'แบบประเมินความพึงพอใจหลังเข้าชมพิพิธภัณฑ์';
+        document.getElementById('sheetBody').innerHTML = `
+          <p style="font-size:0.88rem;color:var(--ink-secondary);margin-bottom:14px;line-height:1.6;">
+            ร่วมประเมินความพึงพอใจและฝากข้อเสนอแนะเพื่อพัฒนาการให้บริการ ใช้เวลาไม่ถึง 1 นาที และไม่บันทึกชื่อลงฐานข้อมูล
+          </p>
+          <a class="btn-primary" style="text-decoration:none;margin-bottom:10px;" href="${escapeHtml(targetUrl)}" rel="noopener noreferrer">เปิดแบบประเมิน AquaVoice →</a>
+          <button type="button" class="btn-secondary" onclick="closeSheet()">ปิดหน้าต่าง</button>
+        `;
+      }
+
+      openSheet();
+    }
+
+    /* =========================================================================
+       PDPA NOTICE BOTTOM SHEET (พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562)
+       ========================================================================= */
+    function openPdpaSheet() {
+      document.getElementById('sheetTitle').textContent = 'การคุ้มครองข้อมูลส่วนบุคคล PDPA';
+      document.getElementById('sheetSubtitle').textContent = 'พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562';
+      document.getElementById('sheetBody').innerHTML = `
+        <div style="display:flex;flex-direction:column;gap:12px;font-size:0.86rem;color:var(--ink-secondary);line-height:1.6;">
+          <div class="detail-cell">
+            <span>ข้อมูลที่จัดเก็บ</span>
+            <strong style="font-weight:600;">ฐานข้อมูลกลางเก็บเฉพาะจำนวนครั้งการเข้าใช้งาน ส่วนชื่อจะเก็บไว้เฉพาะในเบราว์เซอร์บนอุปกรณ์ของคุณ</strong>
+          </div>
+          <div class="detail-cell">
+            <span>วัตถุประสงค์การใช้งาน</span>
+            <strong style="font-weight:600;">1. แสดงชื่อบนเกียรติบัตรการเรียนรู้ เช่น AquaQuest<br />2. สรุปสถิติผู้เข้าใช้งานเพื่อพัฒนาบริการความรู้ของพิพิธภัณฑ์</strong>
+          </div>
+          <div class="detail-cell">
+            <span>ข้อมูลที่ระบบไม่จัดเก็บ</span>
+            <strong style="font-weight:600;">ไม่เก็บเลขประจำตัวประชาชน เบอร์โทรศัพท์ อีเมล รหัสผ่าน หรือพิกัดตำแหน่งส่วนตัว</strong>
+          </div>
+          <p style="font-size:0.82rem;color:var(--ink-secondary);">
+            การกรอกชื่อถือเป็นความยินยอมให้ใช้ชื่อดังกล่าวในการแสดงผลบนเกียรติบัตรและนับสถิติการใช้งานเท่านั้น โดยสามารถกด <strong>"เปลี่ยนชื่อ"</strong> ได้ตลอดเวลา ข้อมูลสถิติบนอุปกรณ์จะถูกเก็บไว้ในเบราว์เซอร์ของคุณและไม่นำไปเปิดเผยหรือจำหน่ายแก่บุคคลภายนอก
+          </p>
+          <p class="readonly-foot">กลุ่มพิพิธภัณฑ์สัตว์น้ำ อุทยานวิทยาศาสตร์พระจอมเกล้า ณ หว้ากอ</p>
+        </div>
+      `;
+      openSheet();
+    }
+
+    /* =========================================================================
+       SHEET & TOAST HELPERS
+       ========================================================================= */
+    function openSheet() {
+      document.getElementById('toast').classList.remove('show');
+      document.getElementById('sheetBackdrop').classList.add('open');
+    }
+
+    function closeSheet() {
+      document.getElementById('sheetBackdrop').classList.remove('open');
+    }
+
+    function closeSheetOnBackdrop(e) {
+      if (e.target.id === 'sheetBackdrop') closeSheet();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeSheet();
+    });
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+    }
+
+    /* Initialize */
+    try {
+      const savedNick = sessionStorage.getItem(WAGHOR_VISITOR_CONFIG.storageKeyNick);
+      if (savedNick) {
+        currentNickname = savedNick.slice(0, 50);
+        const inp = document.getElementById('nicknameInput');
+        if (inp) inp.value = currentNickname;
+      }
+    } catch {}
+    updateStatUI(loadStats());
+    refreshSpeciesProjection(false);
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
