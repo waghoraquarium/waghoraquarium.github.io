@@ -291,7 +291,7 @@
       width: 100%;
       border-collapse: collapse;
       font-size: 0.86rem;
-      min-width: 560px;
+      min-width: 640px;
     }
 
     th, td {
@@ -389,14 +389,14 @@
         <div class="kpi-sub">นับทุกครั้งที่เข้าจากหน้าหลักนักท่องเที่ยว</div>
       </div>
       <div class="card">
-        <div class="kpi-label">ยอดเปิดใช้งาน 4 ระบบวันนี้</div>
+        <div class="kpi-label">ยอดเปิดใช้งาน 5 ระบบวันนี้</div>
         <div class="kpi-value" id="kpiTodayEvents">0</div>
         <div class="kpi-sub" id="kpiTotalEventsSub">สะสมทั้งหมด 0 ครั้ง</div>
       </div>
     </section>
 
     <div class="section-grid">
-      <section class="card" aria-label="สถิติการเปิดใช้ทั้ง 4 ระบบ">
+      <section class="card" aria-label="สถิติการเปิดใช้ทั้ง 5 ระบบ">
         <div class="section-head">
           <h2>ยอดเปิดใช้งานแยกตามระบบ</h2>
           <div class="pill-tabs" role="tablist" aria-label="เลือกช่วงเวลาของแอป">
@@ -425,6 +425,7 @@
                 <th>AquaCodex</th>
                 <th>AquaSeeker</th>
                 <th>AquaQuest</th>
+                <th>AquaChoice</th>
                 <th>AquaVoice</th>
               </tr>
             </thead>
@@ -445,7 +446,7 @@
       'use strict';
 
       const API_BASE = 'https://waghor-api-gateway.waghoraquarium.workers.dev';
-      const APPS = ['AquaCodex', 'AquaSeeker', 'AquaQuest', 'AquaVoice'];
+      const APPS = ['AquaCodex', 'AquaSeeker', 'AquaQuest', 'AquaChoice', 'AquaVoice'];
 
       let currentToken = '';
       let statsPayload = null;
@@ -529,7 +530,7 @@
         if (!rows.length) {
           const tr = document.createElement('tr');
           const td = document.createElement('td');
-          td.colSpan = 6;
+          td.colSpan = 7;
           td.style.textAlign = 'center';
           td.style.color = 'var(--ink-muted)';
           td.textContent = 'ยังไม่มีข้อมูลในช่วงเวลานี้';
@@ -546,6 +547,7 @@
             fmtNum(r.apps && r.apps.AquaCodex),
             fmtNum(r.apps && r.apps.AquaSeeker),
             fmtNum(r.apps && r.apps.AquaQuest),
+            fmtNum(r.apps && r.apps.AquaChoice),
             fmtNum(r.apps && r.apps.AquaVoice),
           ];
           cells.forEach((val) => {
@@ -615,6 +617,7 @@
           'AquaCodex',
           'AquaSeeker',
           'AquaQuest',
+          'AquaChoice',
           'AquaVoice',
           'รวมเปิดแอป',
         ];
@@ -626,6 +629,7 @@
             Number((r.apps && r.apps.AquaCodex) || 0),
             Number((r.apps && r.apps.AquaSeeker) || 0),
             Number((r.apps && r.apps.AquaQuest) || 0),
+            Number((r.apps && r.apps.AquaChoice) || 0),
             Number((r.apps && r.apps.AquaVoice) || 0),
             Number(r.app_events || 0),
           ].map(csvEscape).join(','));

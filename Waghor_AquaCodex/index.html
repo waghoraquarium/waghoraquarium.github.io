@@ -559,6 +559,7 @@
           </div>
         </div>
         <div class="header-actions">
+          <a id="btnBackVisitor" class="btn-ghost" href="https://waghoraquarium.github.io/visitor/?view=hub" style="text-decoration:none;" hidden>← กลับหน้าหลัก</a>
           <button type="button" id="btnAdminLogin" class="btn-ghost">เข้าสู่ระบบแอดมิน</button>
         </div>
       </div>
@@ -993,6 +994,11 @@
   }
 
   function applyAuthSession(sessionOrProfile) {
+    if (IS_VISITOR_MODE) {
+      applyVisitorReadOnlyMode();
+      renderAll();
+      return;
+    }
     const { token, profile } = normalizeAuthSession(sessionOrProfile);
     const isAdmin = Boolean(token && checkProfileIsAdmin(profile));
     state.isAdmin = isAdmin;
@@ -1010,7 +1016,32 @@
     renderAll();
   }
 
+  const IS_VISITOR_MODE = (() => {
+    try {
+      return new URLSearchParams(window.location.search).get('mode') === 'visitor';
+    } catch {
+      return false;
+    }
+  })();
+
+  function applyVisitorReadOnlyMode() {
+    state.isAdmin = false;
+    state.profile = null;
+    state.sessionToken = '';
+    state.onlyMissing = false;
+    document.body.classList.remove('is-admin');
+    if (els.adminBar) els.adminBar.hidden = true;
+    if (els.btnAdminLogin) els.btnAdminLogin.hidden = true;
+    if (els.statMissingWrap) els.statMissingWrap.hidden = true;
+    const backBtn = document.getElementById('btnBackVisitor');
+    if (backBtn) backBtn.hidden = false;
+  }
+
   function initCentralSSO() {
+    if (IS_VISITOR_MODE) {
+      applyVisitorReadOnlyMode();
+      return;
+    }
     if (!window.WaghorAuth || typeof window.WaghorAuth.init !== 'function') {
       // Fallback: read shared SSO session from localStorage if opened standalone without SDK
       try {

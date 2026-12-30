@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#F4F8FA" />
-  <title>WaghorHub — โหมดนักท่องเที่ยว | พิพิธภัณฑ์สัตว์น้ำหว้ากอ</title>
+  <title>WaghorHub | พิพิธภัณฑ์สัตว์น้ำหว้ากอ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" />
@@ -445,15 +445,11 @@
 
     .app-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: 1fr;
       gap: 12px;
     }
 
-    @media (max-width: 340px) {
-      .app-grid {
-        grid-template-columns: 1fr;
-      }
-    }
+    
 
     .app-card {
       font-family: inherit;
@@ -480,6 +476,27 @@
 
     .app-card:active {
       transform: scale(0.985);
+    }
+
+    .app-card.span-full {
+      grid-column: 1 / -1;
+      min-height: auto;
+      flex-direction: row;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .app-card.span-full .app-card-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .app-card.span-full .app-card-foot {
+      margin-top: 0;
+      padding-top: 0;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
     }
 
     /* Transparent floating in-app icon — no background box */
@@ -971,14 +988,14 @@
         </div>
       </div>
 
-      <span class="mode-badge" id="topbarBadge">โหมดนักท่องเที่ยว</span>
+      
       <button type="button" class="ghost-btn" id="switchNickBtn" style="display:none;" onclick="goToEntry()">เปลี่ยนชื่อ</button>
     </header>
 
     <!-- =====================================================================
          VIEW 1: ANONYMOUS NICKNAME ENTRY
          ===================================================================== -->
-    <main class="view active" id="viewEntry" aria-label="เข้าใช้งานโหมดนักท่องเที่ยว">
+    <main class="view active" id="viewEntry" aria-label="เริ่มต้นใช้งาน WaghorHub">
       <section class="entry-hero">
         <span class="kicker">อุทยานวิทยาศาสตร์พระจอมเกล้า ณ หว้ากอ</span>
         <h1>คู่มือเรียนรู้โลกใต้ทะเล<br />สำหรับนักท่องเที่ยว</h1>
@@ -998,11 +1015,11 @@
             autocomplete="off"
             required
           />
-          <p class="field-hint" style="font-size:0.78rem;color:var(--ink-muted);margin-top:6px;line-height:1.45;">ชื่อนี้จะนำไปแสดงบนเกียรติบัตรเมื่อร่วมกิจกรรมเรียนรู้ เช่น AquaQuest และคุณสามารถเปลี่ยนภายหลังได้</p>
+          <p class="field-hint" style="font-size:0.78rem;color:var(--ink-muted);margin-top:6px;line-height:1.45;">ชื่อนี้จะนำไปแสดงบนเกียรติบัตรเมื่อร่วมกิจกรรมเรียนรู้ เช่น AquaSeeker และ AquaQuest โดยสามารถเปลี่ยนภายหลังได้</p>
           <p class="field-error" id="nicknameError" role="alert">กรุณากรอกชื่อหรือชื่อเล่นก่อนเริ่มใช้งาน</p>
         </div>
 
-        <button type="submit" class="btn-primary">เข้าสู่โหมดนักท่องเที่ยว</button>
+        <button type="submit" class="btn-primary">เริ่มต้นใช้งาน</button>
       </form>
 
       <div class="privacy-box">
@@ -1017,16 +1034,7 @@
         </div>
       </div>
 
-      <section class="stats-strip" aria-label="สถิติการเข้าใช้งาน">
-        <div class="stat-tile">
-          <span class="stat-label">เข้าใช้งานวันนี้</span>
-          <span class="stat-value" id="statTodayCount">0 ครั้ง</span>
-        </div>
-        <div class="stat-tile">
-          <span class="stat-label">เข้าใช้งานสะสมบนเครื่องนี้</span>
-          <span class="stat-value" id="statTotalCount">0 ครั้ง</span>
-        </div>
-      </section>
+
     </main>
 
     <!-- =====================================================================
@@ -1039,49 +1047,49 @@
       </div>
 
       <div class="session-bar">
-        <span>สิทธิ์การใช้งาน: <strong>ดูข้อมูลอย่างเดียว</strong></span>
-        <span>เข้าใช้งานครั้งที่ <strong id="hubVisitNumber">#1</strong></span>
+        <span><strong>พิพิธภัณฑ์สัตว์น้ำหว้ากอ</strong></span>
+        <span>ไม่ระบุตัวตนตาม PDPA</span>
       </div>
 
-      <div class="section-heading">บริการความรู้สำหรับนักท่องเที่ยว 4 ระบบ</div>
+      <div class="section-heading">บริการความรู้และกิจกรรมสำหรับนักท่องเที่ยว 5 ระบบ</div>
 
       <div class="app-grid">
-        <!-- 1. AquaCodex (Embedded Read-Only) -->
-        <button type="button" class="app-card" onclick="openCodex()">
+        <!-- 1. AquaCodex (Real App — Visitor Read-Only Mode) -->
+        <button type="button" class="app-card span-full" onclick="openHybridSheet('codex')">
           <div class="app-icon-float" aria-hidden="true">
-            <img src="../WaghorHub/icons/app-aquacodex.png?v=1" alt="" width="44" height="44" style="width:44px;height:44px;object-fit:contain;background:transparent;" loading="eager" />
+            <img src="https://waghoraquarium.github.io/WaghorHub/icons/app-aquacodex.png?v=1" alt="" width="44" height="44" style="width:44px;height:44px;object-fit:contain;background:transparent;" loading="eager" />
           </div>
-          <div>
+          <div class="app-card-body">
             <h2>AquaCodex</h2>
-            <p>คลังข้อมูลสายพันธุ์สัตว์น้ำ ถิ่นอาศัย และเกร็ดความรู้</p>
+            <p>คลังความรู้สัตว์น้ำ ภาพจริง และข้อมูลตู้จัดแสดง</p>
           </div>
           <div class="app-card-foot">
-            <span class="app-mode-pill">ดูอย่างเดียว</span>
+            <span class="app-mode-pill">คลังความรู้</span>
             <span>เปิดดู →</span>
           </div>
         </button>
 
-        <!-- 2. AquaSeeker (Embedded Read-Only) -->
-        <button type="button" class="app-card" onclick="openSeeker()">
+        <!-- 2. AquaSeeker (Real App — AI Scavenger Hunt Game) -->
+        <button type="button" class="app-card span-full" onclick="openHybridSheet('seeker')">
           <div class="app-icon-float" aria-hidden="true">
-            <img src="../WaghorHub/icons/app-aqua-seeker.png?v=1" alt="" width="44" height="44" style="width:44px;height:44px;object-fit:contain;background:transparent;" loading="eager" />
+            <img src="https://waghoraquarium.github.io/WaghorHub/icons/app-aqua-seeker.png?v=1" alt="" width="44" height="44" style="width:44px;height:44px;object-fit:contain;background:transparent;" loading="eager" />
           </div>
-          <div>
+          <div class="app-card-body">
             <h2>AquaSeeker</h2>
-            <p>ค้นหาสัตว์น้ำและจุดจัดแสดงในแต่ละโซนของอาคาร</p>
+            <p>เกม AI สแกนค้นหาสัตว์น้ำปริศนาตามคำใบ้ พร้อมรับเกียรติบัตร</p>
           </div>
           <div class="app-card-foot">
-            <span class="app-mode-pill">ดูอย่างเดียว</span>
-            <span>ค้นหา →</span>
+            <span class="app-mode-pill">เกม AI สแกน</span>
+            <span>เริ่มล่า →</span>
           </div>
         </button>
 
-        <!-- 3. AquaQuest (Hybrid Visitor Handoff) -->
-        <button type="button" class="app-card" onclick="openHybridSheet('quest')">
+        <!-- 3. AquaQuest (Real App — Quiz Mission) -->
+        <button type="button" class="app-card span-full" onclick="openHybridSheet('quest')">
           <div class="app-icon-float" aria-hidden="true">
-            <img src="../WaghorHub/icons/app-aqua-quest.png?v=5" alt="" width="44" height="44" style="width:44px;height:44px;object-fit:contain;background:transparent;" loading="eager" />
+            <img src="https://waghoraquarium.github.io/WaghorHub/icons/app-aqua-quest.png?v=5" alt="" width="44" height="44" style="width:44px;height:44px;object-fit:contain;background:transparent;" loading="eager" />
           </div>
-          <div>
+          <div class="app-card-body">
             <h2>AquaQuest</h2>
             <p>ภารกิจตอบคำถามเรียนรู้ระหว่างเดินชมพิพิธภัณฑ์</p>
           </div>
@@ -1091,12 +1099,27 @@
           </div>
         </button>
 
-        <!-- 4. AquaVoice (Hybrid Visitor Handoff) -->
-        <button type="button" class="app-card" onclick="openHybridSheet('voice')">
+        <!-- 4. AquaChoice (Real App — Best Tank Vote) -->
+        <button type="button" class="app-card span-full" onclick="openHybridSheet('choice')">
           <div class="app-icon-float" aria-hidden="true">
-            <img src="../WaghorHub/icons/app-aqua-voice.png?v=2" alt="" width="44" height="44" style="width:44px;height:44px;object-fit:contain;background:transparent;" loading="eager" />
+            <img src="https://waghoraquarium.github.io/WaghorHub/icons/app-best-tank.png?v=5" alt="" width="44" height="44" style="width:44px;height:44px;object-fit:contain;background:transparent;" loading="eager" />
           </div>
-          <div>
+          <div class="app-card-body">
+            <h2>AquaChoice</h2>
+            <p>โหวตตู้จัดแสดงสัตว์น้ำที่ชื่นชอบและดูอันดับตู้ยอดนิยม</p>
+          </div>
+          <div class="app-card-foot">
+            <span class="app-mode-pill">โหวตตู้โปรด</span>
+            <span>ร่วมโหวต →</span>
+          </div>
+        </button>
+
+        <!-- 5. AquaVoice (Real App — Satisfaction Survey) -->
+        <button type="button" class="app-card span-full" onclick="openHybridSheet('voice')">
+          <div class="app-icon-float" aria-hidden="true">
+            <img src="https://waghoraquarium.github.io/WaghorHub/icons/app-aqua-voice.png?v=2" alt="" width="44" height="44" style="width:44px;height:44px;object-fit:contain;background:transparent;" loading="eager" />
+          </div>
+          <div class="app-card-body">
             <h2>AquaVoice</h2>
             <p>ประเมินความพึงพอใจและฝากข้อเสนอแนะหลังเข้าชม</p>
           </div>
@@ -1109,72 +1132,10 @@
 
       <footer class="hub-footer">
         กลุ่มพิพิธภัณฑ์สัตว์น้ำ อุทยานวิทยาศาสตร์พระจอมเกล้า ณ หว้ากอ<br />
-        โหมดบริการความรู้สาธารณะ ไม่มีเครื่องมือแก้ไขข้อมูล
+        บริการความรู้และกิจกรรมเรียนรู้สำหรับผู้เข้าชม
       </footer>
     </section>
 
-    <!-- =====================================================================
-         VIEW 3: AQUACODEX — EMBEDDED READ-ONLY SPECIES LIBRARY
-         ===================================================================== -->
-    <section class="view" id="viewCodex" aria-label="AquaCodex คลังข้อมูลสัตว์น้ำ">
-      <div class="subview-head">
-        <button type="button" class="back-btn" onclick="showView('viewHub')" aria-label="กลับหน้าหลัก">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-        </button>
-        <div class="subview-title">
-          <h1>AquaCodex</h1>
-          <p>คลังความรู้สัตว์น้ำ โหมดอ่านอย่างเดียว</p>
-        </div>
-      </div>
-
-      <div class="filter-row" id="codexFilters" role="tablist" aria-label="กรองตามกลุ่มสิ่งมีชีวิต">
-        <button type="button" class="filter-pill active" data-cat="all" onclick="filterCodex('all')">ทั้งหมด</button>
-        <button type="button" class="filter-pill" data-cat="fish" onclick="filterCodex('fish')">ปลาทะเล</button>
-        <button type="button" class="filter-pill" data-cat="invert" onclick="filterCodex('invert')">สัตว์ไม่มีกระดูกสันหลัง</button>
-        <button type="button" class="filter-pill" data-cat="plant" onclick="filterCodex('plant')">หญ้าทะเลและชายฝั่ง</button>
-      </div>
-
-      <div class="species-list" id="codexList"></div>
-    </section>
-
-    <!-- =====================================================================
-         VIEW 4: AQUASEEKER — EMBEDDED READ-ONLY SEARCH & ZONES
-         ===================================================================== -->
-    <section class="view" id="viewSeeker" aria-label="AquaSeeker สำรวจและค้นหา">
-      <div class="subview-head">
-        <button type="button" class="back-btn" onclick="showView('viewHub')" aria-label="กลับหน้าหลัก">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-        </button>
-        <div class="subview-title">
-          <h1>AquaSeeker</h1>
-          <p>ค้นหาสัตว์น้ำและจุดจัดแสดง โหมดดูอย่างเดียว</p>
-        </div>
-      </div>
-
-      <div class="search-box">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="8"></circle>
-          <path d="M21 21l-4.35-4.35"></path>
-        </svg>
-        <label for="seekerInput" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">ค้นหาชื่อสัตว์น้ำหรือโซนจัดแสดง</label>
-        <input
-          id="seekerInput"
-          class="search-input"
-          type="search"
-          placeholder="พิมพ์ชื่อสัตว์น้ำ เช่น ฉลาม, หญ้าทะเล, อุโมงค์..."
-          oninput="renderSeeker()"
-        />
-      </div>
-
-      <div class="filter-row" id="zoneFilters" role="tablist" aria-label="เลือกโซนจัดแสดง">
-        <button type="button" class="filter-pill active" data-zone="all" onclick="filterZone('all')">ทุกโซน</button>
-        <button type="button" class="filter-pill" data-zone="อุโมงค์ปลาทะเล" onclick="filterZone('อุโมงค์ปลาทะเล')">อุโมงค์ปลาทะเล</button>
-        <button type="button" class="filter-pill" data-zone="แนวปะการัง" onclick="filterZone('แนวปะการัง')">แนวปะการัง</button>
-        <button type="button" class="filter-pill" data-zone="หญ้าทะเลและชายฝั่ง" onclick="filterZone('หญ้าทะเลและชายฝั่ง')">หญ้าทะเลและชายฝั่ง</button>
-      </div>
-
-      <div class="species-list" id="seekerList"></div>
-    </section>
   </div>
 
   <!-- =======================================================================
@@ -1203,199 +1164,25 @@
       apiBaseUrl: 'https://waghor-api-gateway.waghoraquarium.workers.dev',
       visitApiEndpoint: 'https://waghor-api-gateway.waghoraquarium.workers.dev/api/visitor/visit',
       eventApiEndpoint: 'https://waghor-api-gateway.waghoraquarium.workers.dev/api/visitor/event',
-      speciesApiEndpoint: 'https://waghor-api-gateway.waghoraquarium.workers.dev/api/visitor/species',
-      zonesApiEndpoint: 'https://waghor-api-gateway.waghoraquarium.workers.dev/api/visitor/zones',
+      aquaCodexBaseUrl: 'https://waghoraquarium.github.io/Waghor_AquaCodex/',
+      aquaSeekerBaseUrl: 'https://waghoraquarium.github.io/Waghor_AquaSeeker/',
       aquaQuestBaseUrl: 'https://waghoraquarium.github.io/waghoraquarium_test_NoPass/',
+      aquaChoiceBaseUrl: 'https://waghoraquarium.github.io/Waghor_Vote/',
       aquaVoiceBaseUrl: 'https://waghoraquarium.github.io/survey/',
       storageKeyStats: 'waghor_visitor_stats_v1',
-      storageKeyNick: 'waghor_visitor_nick_v1',
-      storageKeySpeciesCache: 'waghor_visitor_species_cache_v1',
-      speciesCacheMaxAgeMs: 6 * 60 * 60 * 1000
+      storageKeyNick: 'waghor_visitor_nick_v1'
     };
 
-    /* =========================================================================
-       VERIFIED WAGHOR AQUARIUM FALLBACK DATA (OFFLINE BASELINE, READ-ONLY)
-       ========================================================================= */
-    const FALLBACK_SPECIES_DB = [
-      {
-        id: 'sp-1',
-        name: 'ปลาการ์ตูนส้มขาว',
-        sci: 'Amphiprion ocellaris',
-        category: 'fish',
-        categoryLabel: 'ปลาทะเล',
-        zone: 'แนวปะการัง',
-        tank: 'ตู้จัดแสดง B-04',
-        habitat: 'แนวปะการังน้ำตื้นและดอกไม้ทะเล',
-        diet: 'แพลงก์ตอนสัตว์และสาหร่ายขนาดเล็ก',
-        fact: 'เมือกพิเศษบนลำตัวช่วยป้องกันไม่ให้เข็มพิษของดอกไม้ทะเลทำอันตราย ทำให้ทั้งคู่พึ่งพาอาศัยกันได้'
-      },
-      {
-        id: 'sp-2',
-        name: 'ฉลามหูดำ',
-        sci: 'Carcharhinus melanopterus',
-        category: 'fish',
-        categoryLabel: 'ปลาทะเล',
-        zone: 'อุโมงค์ปลาทะเล',
-        tank: 'อุโมงค์หลัก T-01',
-        habitat: 'แนวปะการังและน้ำตื้นชายฝั่งเขตร้อน',
-        diet: 'ปลาขนาดเล็ก หมึก และสัตว์น้ำหน้าดิน',
-        fact: 'สังเกตได้ง่ายจากปลายครีบหลังและครีบหางที่มีสีดำตัดขอบขาว เป็นนักล่าที่ช่วยรักษาสมดุลของแนวปะการัง'
-      },
-      {
-        id: 'sp-3',
-        name: 'แมงกะพรุนกลับหัว',
-        sci: 'Cassiopea spp.',
-        category: 'invert',
-        categoryLabel: 'สัตว์ไม่มีกระดูกสันหลัง',
-        zone: 'หญ้าทะเลและชายฝั่ง',
-        tank: 'ตู้จัดแสดง C-02',
-        habitat: 'น้ำตื้นพื้นทราย ป่าชายเลน และแหล่งหญ้าทะเล',
-        diet: 'อาศัยสาหร่ายซูแซนเทลลีสังเคราะห์แสงร่วมกับแพลงก์ตอน',
-        fact: 'ชอบนอนหงายกางหนวดรับแสงแดดเพื่อให้สาหร่ายขนาดเล็กในเนื้อเยื่อสังเคราะห์อาหารให้ตัวเอง'
-      },
-      {
-        id: 'sp-4',
-        name: 'กั้งกระดาน',
-        sci: 'Thenus orientalis',
-        category: 'invert',
-        categoryLabel: 'สัตว์ไม่มีกระดูกสันหลัง',
-        zone: 'อุโมงค์ปลาทะเล',
-        tank: 'ตู้พื้นทราย T-03',
-        habitat: 'พื้นทะเลที่เป็นทรายปนโคลน',
-        diet: 'หอยสองฝา ปูขนาดเล็ก และอินทรียวัตถุหน้าดิน',
-        fact: 'แม้ชื่อไทยจะเรียกว่ากั้ง แต่ทางวิวัฒนาการใกล้ชิดกับกุ้งมังกรและกั้งกระดานทะเลมากกว่ากั้งตั๊กแตนแท้'
-      },
-      {
-        id: 'sp-5',
-        name: 'หญ้าใบมะกรูด',
-        sci: 'Halophila spp.',
-        category: 'plant',
-        categoryLabel: 'หญ้าทะเลและชายฝั่ง',
-        zone: 'หญ้าทะเลและชายฝั่ง',
-        tank: 'บ่อจำลองระบบนิเวศ M-01',
-        habitat: 'ชายฝั่งน้ำตื้นพื้นทรายและโคลนปนทราย',
-        diet: 'พืชดอกทะเล สังเคราะห์แสงด้วยตนเอง',
-        fact: 'เป็นแหล่งอาหารสำคัญของพะยูนและเต่าทะเล รวมถึงเป็นแหล่งอนุบาลสัตว์น้ำวัยอ่อน'
-      },
-      {
-        id: 'sp-6',
-        name: 'หญ้าคาทะเล',
-        sci: 'Enhalus acoroides',
-        category: 'plant',
-        categoryLabel: 'หญ้าทะเลและชายฝั่ง',
-        zone: 'หญ้าทะเลและชายฝั่ง',
-        tank: 'บ่อจำลองระบบนิเวศ M-02',
-        habitat: 'พื้นทรายปนโคลนบริเวณน้ำขึ้นน้ำลง',
-        diet: 'พืชดอกทะเล สังเคราะห์แสงด้วยตนเอง',
-        fact: 'เป็นหญ้าทะเลที่มีขนาดใบใหญ่ที่สุดในน่านน้ำไทย ช่วยลดแรงคลื่นและดักจับตะกอนชายฝั่ง'
-      }
-    ];
-
-    /* =========================================================================
-       STATE, OFFLINE CACHE & ANONYMOUS VISIT TRACKING (ZERO-PII ADR 0001)
-       ========================================================================= */
-    let SPECIES_DB = FALLBACK_SPECIES_DB.slice();
-    let speciesSourceMode = 'fallback';
     let currentNickname = '';
-    let activeCodexCat = 'all';
-    let activeSeekerZone = 'all';
     let toastTimer = null;
 
     function escapeHtml(raw) {
-      return String(raw ?? '')
+      return String(raw == null ? '' : raw)
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
-    }
-
-    function loadSpeciesFromOfflineCache() {
-      try {
-        const raw = localStorage.getItem(WAGHOR_VISITOR_CONFIG.storageKeySpeciesCache);
-        if (!raw) return null;
-        const parsed = JSON.parse(raw);
-        if (parsed && Array.isArray(parsed.species) && parsed.species.length > 0) {
-          SPECIES_DB = parsed.species;
-          speciesSourceMode = 'offline_cache';
-          return parsed;
-        }
-      } catch {}
-      return null;
-    }
-
-    function saveSpeciesToOfflineCache(speciesList) {
-      try {
-        localStorage.setItem(
-          WAGHOR_VISITOR_CONFIG.storageKeySpeciesCache,
-          JSON.stringify({ savedAt: Date.now(), species: speciesList })
-        );
-      } catch {}
-    }
-
-    function rebuildDynamicFilters() {
-      // Rebuild Codex category pills dynamically if freshwater exists in live data
-      const codexRow = document.getElementById('codexFilters');
-      if (codexRow) {
-        const cats = [
-          { id: 'all', label: 'ทั้งหมด' },
-          { id: 'fish', label: 'ปลาทะเล' },
-          { id: 'freshwater', label: 'สัตว์น้ำจืด' },
-          { id: 'invert', label: 'สัตว์ไม่มีกระดูกสันหลัง' },
-          { id: 'plant', label: 'หญ้าทะเลและชายฝั่ง' }
-        ].filter(c => c.id === 'all' || SPECIES_DB.some(sp => sp.category === c.id));
-
-        if (!cats.some(c => c.id === activeCodexCat)) activeCodexCat = 'all';
-        codexRow.innerHTML = cats.map(c =>
-          `<button type="button" class="filter-pill ${activeCodexCat === c.id ? 'active' : ''}" data-cat="${escapeHtml(c.id)}" onclick="filterCodex('${escapeHtml(c.id)}')">${escapeHtml(c.label)}</button>`
-        ).join('');
-      }
-
-      // Rebuild Seeker zone pills dynamically from loaded species
-      const zoneRow = document.getElementById('zoneFilters');
-      if (zoneRow) {
-        const uniqueZones = Array.from(new Set(SPECIES_DB.map(sp => sp.zone).filter(Boolean)));
-        if (activeSeekerZone !== 'all' && !uniqueZones.includes(activeSeekerZone)) {
-          activeSeekerZone = 'all';
-        }
-        zoneRow.innerHTML = [
-          `<button type="button" class="filter-pill ${activeSeekerZone === 'all' ? 'active' : ''}" data-zone="all" onclick="filterZone('all')">ทุกโซน</button>`,
-          ...uniqueZones.map(z =>
-            `<button type="button" class="filter-pill ${activeSeekerZone === z ? 'active' : ''}" data-zone="${escapeHtml(z)}" onclick="filterZone(this.dataset.zone)">${escapeHtml(z)}</button>`
-          )
-        ].join('');
-      }
-    }
-
-    async function refreshSpeciesProjection(forceFetch = false) {
-      const cached = loadSpeciesFromOfflineCache();
-      rebuildDynamicFilters();
-
-      if (!forceFetch && cached && (Date.now() - Number(cached.savedAt || 0) < WAGHOR_VISITOR_CONFIG.speciesCacheMaxAgeMs)) {
-        return;
-      }
-
-      if (!WAGHOR_VISITOR_CONFIG.speciesApiEndpoint) return;
-      try {
-        const res = await fetch(WAGHOR_VISITOR_CONFIG.speciesApiEndpoint, { method: 'GET' });
-        if (!res.ok) return;
-        const data = await res.json();
-        if (data && data.ok && Array.isArray(data.species) && data.species.length > 0) {
-          SPECIES_DB = data.species;
-          speciesSourceMode = 'live';
-          saveSpeciesToOfflineCache(data.species);
-          rebuildDynamicFilters();
-          if (document.getElementById('viewCodex').classList.contains('active')) renderCodex();
-          if (document.getElementById('viewSeeker').classList.contains('active')) renderSeeker();
-        }
-      } catch {
-        /* Keep offline cache or fallback baseline silently when tunnel signal is weak */
-      }
-    }
-
-    function getTodayKey() {
-      const now = new Date();
-      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
     }
 
     function loadStats() {
@@ -1472,10 +1259,8 @@
       }
     }
 
-    function updateStatUI(stats) {
-      document.getElementById('statTodayCount').textContent = `${Number(stats.todayVisits || 0).toLocaleString('th-TH')} ครั้ง`;
-      document.getElementById('statTotalCount').textContent = `${Number(stats.totalVisits || 0).toLocaleString('th-TH')} ครั้ง`;
-      document.getElementById('hubVisitNumber').textContent = `#${Math.max(Number(stats.totalVisits || 0), 1).toLocaleString('th-TH')}`;
+    function updateStatUI() {
+      // ซ่อนจำนวนการเข้าใช้งานจากหน้าจอนักท่องเที่ยว (นับสถิติเบื้องหลังสำหรับระบบเจ้าหน้าที่เท่านั้น)
     }
 
     /* =========================================================================
@@ -1486,7 +1271,7 @@
       document.getElementById(viewId).classList.add('active');
 
       const isEntry = viewId === 'viewEntry';
-      document.getElementById('topbarBadge').style.display = isEntry ? 'inline-block' : 'none';
+      const badge = document.getElementById('topbarBadge'); if (badge) badge.style.display = isEntry ? 'inline-block' : 'none';
       document.getElementById('switchNickBtn').style.display = isEntry ? 'none' : 'inline-flex';
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
@@ -1517,150 +1302,62 @@
       document.getElementById('hubNickname').textContent = value;
       showView('viewHub');
       const stats = await recordAnonymousVisit();
-      showToast(`ยินดีต้อนรับคุณ ${value} • บันทึกการเข้าชมครั้งที่ #${stats.totalVisits}`);
+      showToast(`ยินดีต้อนรับคุณ ${value}`);
     });
 
     /* =========================================================================
-       AQUACODEX (READ-ONLY + OFFLINE CACHE)
-       ========================================================================= */
-    function openCodex() {
-      trackAppOpen('AquaCodex');
-      renderCodex();
-      showView('viewCodex');
-      refreshSpeciesProjection(false);
-    }
-
-    function filterCodex(cat) {
-      activeCodexCat = cat;
-      document.querySelectorAll('#codexFilters .filter-pill').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.cat === cat);
-      });
-      renderCodex();
-    }
-
-    function renderCodex() {
-      const list = document.getElementById('codexList');
-      const items = activeCodexCat === 'all'
-        ? SPECIES_DB
-        : SPECIES_DB.filter(sp => sp.category === activeCodexCat);
-
-      if (items.length === 0) {
-        list.innerHTML = `<div class="empty-state">ยังไม่มีข้อมูลสัตว์น้ำในหมวดนี้</div>`;
-        return;
-      }
-
-      list.innerHTML = items.map(sp => `
-        <button type="button" class="species-card" data-sp-id="${escapeHtml(sp.id)}" onclick="openSpeciesSheet(this.dataset.spId)">
-          <div class="species-main">
-            <div class="species-name">${escapeHtml(sp.name)}</div>
-            <div class="species-sci">${escapeHtml(sp.sci || sp.eng_name || '')}</div>
-            <div class="species-meta-row">
-              <span class="meta-tag">${escapeHtml(sp.categoryLabel || 'สัตว์น้ำ')}</span>
-              <span class="meta-tag">${escapeHtml(sp.zone || 'โซนจัดแสดง')}</span>
-            </div>
-          </div>
-          <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
-        </button>
-      `).join('');
-    }
-
-    function openSpeciesSheet(id) {
-      const sp = SPECIES_DB.find(s => String(s.id) === String(id));
-      if (!sp) return;
-
-      const cacheNote = speciesSourceMode === 'offline_cache'
-        ? ' • ข้อมูลจากแคชในอุปกรณ์'
-        : '';
-
-      document.getElementById('sheetTitle').textContent = sp.name || 'รายละเอียดสัตว์น้ำ';
-      document.getElementById('sheetSubtitle').textContent = sp.sci || sp.eng_name || '';
-      document.getElementById('sheetBody').innerHTML = `
-        <div class="detail-grid">
-          <div class="detail-cell">
-            <span>โซนจัดแสดง</span>
-            <strong>${escapeHtml(sp.zone || '-')}</strong>
-          </div>
-          <div class="detail-cell">
-            <span>ตำแหน่งตู้</span>
-            <strong>${escapeHtml(sp.tank || '-')}</strong>
-          </div>
-          <div class="detail-cell">
-            <span>ถิ่นอาศัย</span>
-            <strong>${escapeHtml(sp.habitat || 'กำลังอัปเดตข้อมูล')}</strong>
-          </div>
-          <div class="detail-cell">
-            <span>อาหารหลัก</span>
-            <strong>${escapeHtml(sp.diet || 'กำลังอัปเดตข้อมูล')}</strong>
-          </div>
-        </div>
-        ${sp.fact ? `<div class="fact-box"><strong>เกร็ดน่ารู้:</strong> ${escapeHtml(sp.fact)}</div>` : ''}
-        <p class="readonly-foot">ข้อมูลจาก AquaCodex • โหมดนักท่องเที่ยว ดูข้อมูลอย่างเดียว${cacheNote}</p>
-      `;
-      openSheet();
-    }
-
-    /* =========================================================================
-       AQUASEEKER (READ-ONLY + OFFLINE CACHE)
-       ========================================================================= */
-    function openSeeker() {
-      trackAppOpen('AquaSeeker');
-      renderSeeker();
-      showView('viewSeeker');
-      refreshSpeciesProjection(false);
-    }
-
-    function filterZone(zone) {
-      activeSeekerZone = zone;
-      document.querySelectorAll('#zoneFilters .filter-pill').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.zone === zone);
-      });
-      renderSeeker();
-    }
-
-    function renderSeeker() {
-      const q = document.getElementById('seekerInput').value.trim().toLowerCase();
-      const list = document.getElementById('seekerList');
-
-      const filtered = SPECIES_DB.filter(sp => {
-        const matchZone = activeSeekerZone === 'all' || sp.zone === activeSeekerZone;
-        const haystack = `${sp.name || ''} ${sp.eng_name || ''} ${sp.sci || ''} ${sp.zone || ''} ${sp.tank || ''} ${sp.habitat || ''}`.toLowerCase();
-        const matchText = !q || haystack.includes(q);
-        return matchZone && matchText;
-      });
-
-      if (filtered.length === 0) {
-        list.innerHTML = `<div class="empty-state">ไม่พบสัตว์น้ำหรือโซนที่ตรงกับคำค้นหา ลองพิมพ์คำอื่น เช่น "ฉลาม", "หญ้าทะเล" หรือเลือกทุกโซน</div>`;
-        return;
-      }
-
-      list.innerHTML = filtered.map(sp => `
-        <button type="button" class="species-card" data-sp-id="${escapeHtml(sp.id)}" onclick="openSpeciesSheet(this.dataset.spId)">
-          <div class="species-main">
-            <div class="species-name">${escapeHtml(sp.name)}</div>
-            <div class="species-sci">${escapeHtml(sp.zone || '')} • ${escapeHtml(sp.tank || '')}</div>
-          </div>
-          <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
-        </button>
-      `).join('');
-    }
-
-    /* =========================================================================
-       HYBRID LAUNCH SHEETS (AQUAQUEST & AQUAVOICE)
+       APP LAUNCH SHEETS — ALL 4 PRODUCTION VISITOR APPS
        ========================================================================= */
     function openHybridSheet(type) {
       const safeNick = currentNickname || 'นักสำรวจหว้ากอ';
       const nickParam = encodeURIComponent(safeNick);
 
-      if (type === 'quest') {
+      if (type === 'codex') {
+        trackAppOpen('AquaCodex');
+        const targetUrl = `${WAGHOR_VISITOR_CONFIG.aquaCodexBaseUrl}?mode=visitor`;
+        document.getElementById('sheetTitle').textContent = 'AquaCodex — คลังความรู้สัตว์น้ำ';
+        document.getElementById('sheetSubtitle').textContent = 'คลังความรู้สัตว์น้ำ พิพิธภัณฑ์สัตว์น้ำหว้ากอ';
+        document.getElementById('sheetBody').innerHTML = `
+          <p style="font-size:0.88rem;color:var(--ink-secondary);margin-bottom:14px;line-height:1.6;">
+            เปิดดูข้อมูลสายพันธุ์สัตว์น้ำ ภาพถ่ายจริง และรายละเอียดประจำตู้จัดแสดงแบบอ่านอย่างเดียว พร้อมปุ่มกลับหน้าหลักนักท่องเที่ยว
+          </p>
+          <a class="btn-primary" style="text-decoration:none;margin-bottom:10px;" href="${escapeHtml(targetUrl)}" rel="noopener noreferrer">เปิดคลังความรู้ AquaCodex →</a>
+          <button type="button" class="btn-secondary" onclick="closeSheet()">ปิดหน้าต่าง</button>
+        `;
+      } else if (type === 'seeker') {
+        trackAppOpen('AquaSeeker');
+        const targetUrl = `${WAGHOR_VISITOR_CONFIG.aquaSeekerBaseUrl}?mode=visitor&nick=${nickParam}`;
+        document.getElementById('sheetTitle').textContent = 'AquaSeeker — ปฏิบัติการนักค้นหาสัตว์น้ำปริศนา';
+        document.getElementById('sheetSubtitle').textContent = 'เกม AI สแกนค้นหาสัตว์น้ำตามคำใบ้';
+        document.getElementById('sheetBody').innerHTML = `
+          <p style="font-size:0.88rem;color:var(--ink-secondary);margin-bottom:14px;line-height:1.6;">
+            ใช้กล้องมือถือสแกนค้นหาสัตว์น้ำปริศนาตามคำใบ้ โดยระบบจะเติมชื่อ <strong>"${escapeHtml(safeNick)}"</strong> ไว้สำหรับออกเกียรติบัตรเมื่อผ่านภารกิจ
+          </p>
+          <a class="btn-primary" style="text-decoration:none;margin-bottom:10px;" href="${escapeHtml(targetUrl)}" rel="noopener noreferrer">เข้าสู่เกม AquaSeeker →</a>
+          <button type="button" class="btn-secondary" onclick="closeSheet()">ปิดหน้าต่าง</button>
+        `;
+      } else if (type === 'quest') {
         trackAppOpen('AquaQuest');
         const targetUrl = `${WAGHOR_VISITOR_CONFIG.aquaQuestBaseUrl}?mode=visitor&nick=${nickParam}`;
-        document.getElementById('sheetTitle').textContent = 'AquaQuest — โหมดนักท่องเที่ยว';
+        document.getElementById('sheetTitle').textContent = 'AquaQuest — ภารกิจพิชิตความรู้';
         document.getElementById('sheetSubtitle').textContent = 'ภารกิจตอบคำถามเรียนรู้ระหว่างเดินชมพิพิธภัณฑ์';
         document.getElementById('sheetBody').innerHTML = `
           <p style="font-size:0.88rem;color:var(--ink-secondary);margin-bottom:14px;line-height:1.6;">
-            ระบบจะส่งชื่อ <strong>"${escapeHtml(safeNick)}"</strong> ไปแสดงบนเกียรติบัตรเมื่อผ่านภารกิจครบ 7 ด่าน โดยเปิดในโหมดนักท่องเที่ยวทันที
+            ระบบจะส่งชื่อ <strong>"${escapeHtml(safeNick)}"</strong> ไปแสดงบนเกียรติบัตรเมื่อผ่านภารกิจครบ 7 ด่าน พร้อมเข้าเล่นได้ทันที
           </p>
           <a class="btn-primary" style="text-decoration:none;margin-bottom:10px;" href="${escapeHtml(targetUrl)}" rel="noopener noreferrer">เริ่มภารกิจ AquaQuest →</a>
+          <button type="button" class="btn-secondary" onclick="closeSheet()">ปิดหน้าต่าง</button>
+        `;
+      } else if (type === 'choice') {
+        trackAppOpen('AquaChoice');
+        const targetUrl = `${WAGHOR_VISITOR_CONFIG.aquaChoiceBaseUrl}?mode=visitor`;
+        document.getElementById('sheetTitle').textContent = 'AquaChoice — โหวตตู้จัดแสดงขวัญใจมหาชน';
+        document.getElementById('sheetSubtitle').textContent = 'ร่วมโหวตตู้สัตว์น้ำที่ประทับใจและดูอันดับตู้ยอดนิยม';
+        document.getElementById('sheetBody').innerHTML = `
+          <p style="font-size:0.88rem;color:var(--ink-secondary);margin-bottom:14px;line-height:1.6;">
+            เลือกโหวตตู้จัดแสดงที่ชื่นชอบที่สุด แจ้งจุดที่ควรปรับปรุง และติดตามอันดับตู้ยอดนิยมได้แบบเรียลไทม์
+          </p>
+          <a class="btn-primary" style="text-decoration:none;margin-bottom:10px;" href="${escapeHtml(targetUrl)}" rel="noopener noreferrer">เปิดหน้าโหวต AquaChoice →</a>
           <button type="button" class="btn-secondary" onclick="closeSheet()">ปิดหน้าต่าง</button>
         `;
       } else {
@@ -1744,10 +1441,14 @@
         currentNickname = savedNick.slice(0, 50);
         const inp = document.getElementById('nicknameInput');
         if (inp) inp.value = currentNickname;
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('view') === 'hub') {
+          document.getElementById('hubNickname').textContent = currentNickname;
+          showView('viewHub');
+        }
       }
     } catch {}
     updateStatUI(loadStats());
-    refreshSpeciesProjection(false);
 
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {

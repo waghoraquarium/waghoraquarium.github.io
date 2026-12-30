@@ -2467,6 +2467,7 @@ button {
           </div>
         </div>
         <div class="hud-actions">
+          <a class="hud-btn" id="btnBackVisitor" href="https://waghoraquarium.github.io/visitor/?view=hub" style="text-decoration:none;display:none;align-items:center;" aria-label="กลับหน้าหลัก">← กลับ</a>
           <button type="button" class="hud-btn amber" id="btnHudReset" aria-label="ล้างข้อมูลและเริ่มเล่นใหม่" title="ล้างข้อมูลเพื่อเล่นใหม่">เริ่มใหม่</button>
           <button type="button" class="hud-btn" id="btnSoundToggle" role="switch" aria-checked="true" aria-pressed="true" aria-label="เปิดหรือปิดเสียงเอฟเฟกต์">SFX:ON</button>
         </div>
@@ -4876,8 +4877,32 @@ button {
       el.btnGoClaimCert.addEventListener('click', () => { SFX.play('tap'); switchTab('cert'); });
       if (el.btnCertBackToMissions) el.btnCertBackToMissions.addEventListener('click', () => { SFX.play('tap'); switchTab('missions'); });
 
+      // Visitor Portal Handoff (?mode=visitor&nick=...) — Zero-PII client-side name prefill & lock staff gate
+      const VISITOR_PARAMS = (() => {
+        try {
+          const p = new URLSearchParams(window.location.search);
+          return {
+            isVisitor: p.get('mode') === 'visitor',
+            nick: (p.get('nick') || '').trim().slice(0, 60)
+          };
+        } catch {
+          return { isVisitor: false, nick: '' };
+        }
+      })();
+
+      if (VISITOR_PARAMS.nick && el.playerNameInput && !el.playerNameInput.value.trim()) {
+        el.playerNameInput.value = VISITOR_PARAMS.nick;
+      }
+      if (VISITOR_PARAMS.isVisitor) {
+        const backBtn = document.getElementById('btnBackVisitor');
+        if (backBtn) backBtn.style.display = 'inline-flex';
+        const adminBar = document.getElementById('adminTestBar');
+        if (adminBar) adminBar.classList.remove('show');
+      }
+
       // Hidden 3-second long-press Staff Setup Gate (Waghor Central SSO on-demand) + Exit Setup Mode
       (function initStaffSetupGate() {
+        if (VISITOR_PARAMS.isVisitor) return;
         if (window.WaghorAuth && typeof window.WaghorAuth.init === 'function') {
           window.WaghorAuth.init({
             authUrl: WAGHOR_CENTRAL_AUTH_URL,
