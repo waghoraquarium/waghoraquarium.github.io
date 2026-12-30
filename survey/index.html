@@ -2895,6 +2895,19 @@
       }
 
       document.addEventListener('DOMContentLoaded', function () {
+        try {
+          const usp = new URLSearchParams(window.location.search || '');
+          const mode = (usp.get('mode') || '').trim().toLowerCase();
+          if (mode === 'visitor') {
+            document.documentElement.dataset.waghorMode = 'visitor';
+            const rawNick = (usp.get('nick') || '').trim().slice(0, 50);
+            const heroMeta = document.querySelector('.hero-meta-note');
+            if (heroMeta && rawNick) {
+              heroMeta.textContent = 'สวัสดีคุณ ' + rawNick + ' • ใช้เวลาไม่ถึง 1 นาที • ไม่บันทึกชื่อลงฐานข้อมูล';
+            }
+          }
+        } catch (_) {}
+
         loadDraft();
         renderDemographics();
         renderSatisfactionDomains();

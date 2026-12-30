@@ -6458,6 +6458,20 @@ async function submitPlayerFeedback(){
 })();
 
 /* ================= เริ่มต้นระบบ & กู้คืนความคืบหน้าหลังรีเฟรช ================= */
+(function applyVisitorHandoff(){
+  try{
+    const usp=new URLSearchParams(window.location.search||'');
+    const mode=(usp.get('mode')||'').trim().toLowerCase();
+    const rawNick=(usp.get('nick')||'').trim().slice(0,50);
+    if(mode==='visitor'){
+      document.documentElement.dataset.waghorMode='visitor';
+      if(rawNick){
+        S.name=rawNick;
+        save();
+      }
+    }
+  }catch(_){}
+})();
 loadArtFiles(ART_FILES);
 if(S.name){
   const nmEl=document.getElementById('nmName');if(nmEl)nmEl.value=S.name;

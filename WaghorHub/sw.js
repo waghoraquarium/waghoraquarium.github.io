@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'waghor-hub-';
-const CACHE_NAME = 'waghor-hub-v2.9.6-gh1-ebc39f5c';
+const CACHE_NAME = 'waghor-hub-v2.9.6-gh1-b7eac361';
 const PUSH_GATEWAY_URL = 'https://waghor-push-gateway.waghoraquarium.workers.dev';
 const ASSETS_TO_CACHE = [
   './',
@@ -196,7 +196,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
   if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
-  if (url.pathname.includes('/survey/')) return;
+  if (url.pathname.includes('/survey/') || url.pathname.includes('/visitor/')) return;
 
   const isGoogleFont = url.origin === 'https://fonts.googleapis.com' || url.origin === 'https://fonts.gstatic.com';
   const isCrossOriginApi = url.origin !== self.location.origin && !isGoogleFont;
