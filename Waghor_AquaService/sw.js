@@ -1,18 +1,18 @@
 'use strict';
 
 const CACHE_PREFIX = 'waghor-aquaservice-';
-const CACHE_NAME = 'waghor-aquaservice-v1.2.7-gh1-db01a3d7';
+const CACHE_NAME = 'waghor-aquaservice-v1.2.8-gh1-db01a3d7';
 const FETCH_TIMEOUT_MS = 4000;
 
 const ASSETS_TO_CACHE = [
   './manifest.json',
-  './',
   './index.html',
-  '../shared/auth/waghor_auth.css?v=20261219',
-  '../shared/auth/waghor_auth.js?v=20261219',
+  '../shared/auth/waghor_auth.css?v=20261228',
+  '../shared/auth/waghor_auth.js?v=20261228',
   '../shared/splash/waghor_splash.css?v=20261223',
   '../shared/splash/waghor_splash.js?v=20261221',
   '/WaghorHub/icons/splash-dolphin-emblem.webp',
+  '../shared/ui/waghor_design_tokens.css?v=20261219',
   '../shared/ui/waghor_senior_ui.css?v=20261221',
   '../shared/ui/waghor_senior_ui.js?v=20261221',
   'https://fonts.googleapis.com/css2?family=Anuphan:wght@600;700&family=IBM+Plex+Mono:wght@500;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap'
@@ -70,6 +70,10 @@ function isCacheableResponse(response, url) {
   return response.ok && response.status !== 206 && response.type !== 'error' && response.type !== 'opaqueredirect';
 }
 
+function matchWithFallback(request) {
+  return caches.match(request).then((hit) => hit || caches.match(request, { ignoreSearch: true }));
+}
+
 function offlineFallbackResponse(isNavigate) {
   if (isNavigate) {
     return new Response(
@@ -119,9 +123,9 @@ self.addEventListener('fetch', (event) => {
           return response;
         })
         .catch(() =>
-          caches.match(request)
-            .then((cached) => cached || caches.match('./index.html'))
-            .then((cached) => cached || caches.match('./'))
+          matchWithFallback(request)
+            .then((cached) => cached || caches.match('./index.html', { ignoreSearch: true }))
+            .then((cached) => cached || caches.match('./', { ignoreSearch: true }))
             .then((cached) => cached || offlineFallbackResponse(true))
             .catch(() => offlineFallbackResponse(true))
         )
@@ -130,7 +134,7 @@ self.addEventListener('fetch', (event) => {
   }
 
   event.respondWith(
-    caches.match(request)
+    matchWithFallback(request)
       .then((cached) => {
         if (cached) return cached;
         return fetchWithTimeout(request, FETCH_TIMEOUT_MS).then((networkResponse) => {

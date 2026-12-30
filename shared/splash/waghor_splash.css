@@ -48,7 +48,7 @@ html.wg-splash-booting body > *:not(#wg-splash-overlay):not(.waghor-auth-overlay
   opacity: 1;
   visibility: visible;
   user-select: none;
-  transition: opacity 0.45s ease, visibility 0.45s ease;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
   -webkit-tap-highlight-color: transparent;
 }
 

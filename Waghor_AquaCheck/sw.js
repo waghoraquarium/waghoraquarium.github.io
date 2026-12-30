@@ -1,20 +1,19 @@
 const CACHE_PREFIX = 'waghor-aquacheck-';
-const CACHE_NAME = 'waghor-aquacheck-v1.4.3-gh1-36837b65';
+const CACHE_NAME = 'waghor-aquacheck-v1.4.4-gh1-01432107';
 const NAV_NETWORK_TIMEOUT_MS = 4000;
 
 const GOOGLE_FONTS_URL =
   'https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap';
 
 const ASSETS_TO_CACHE = [
-  './',
   './index.html',
   './dailyCheck.webp',
   './app-daily-check.png',
   '../shared/splash/waghor_splash.css?v=20261223',
   '../shared/splash/waghor_splash.js?v=20261221',
   '/WaghorHub/icons/splash-dolphin-emblem.webp',
-  '../shared/auth/waghor_auth.css?v=20261219',
-  '../shared/auth/waghor_auth.js?v=20261219',
+  '../shared/auth/waghor_auth.css?v=20261228',
+  '../shared/auth/waghor_auth.js?v=20261228',
   '../shared/ui/waghor_design_tokens.css?v=20261219',
   '../shared/ui/waghor_senior_ui.css?v=20261219',
   '../shared/ui/waghor_senior_ui.js?v=20261219',

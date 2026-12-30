@@ -1,9 +1,8 @@
 const CACHE_PREFIX = 'waghor-aquachoice-';
-const CACHE_NAME = 'waghor-aquachoice-v1.1.9-gh1-b79a12c9';
+const CACHE_NAME = 'waghor-aquachoice-v1.1.10-gh1-69f51c4e';
 
 const ASSETS_TO_CACHE = [
   './manifest.json',
-  './',
   './index.html',
   './images/logo.webp',
   './images/favicon.webp',
@@ -14,8 +13,8 @@ const ASSETS_TO_CACHE = [
   '../shared/splash/waghor_splash.css?v=20261223',
   '../shared/splash/waghor_splash.js?v=20261221',
   '/WaghorHub/icons/splash-dolphin-emblem.webp',
-  '../shared/auth/waghor_auth.css?v=20261219',
-  '../shared/auth/waghor_auth.js?v=20261219',
+  '../shared/auth/waghor_auth.css?v=20261228',
+  '../shared/auth/waghor_auth.js?v=20261228',
   '../shared/ui/waghor_design_tokens.css?v=20261219',
   'https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap'
 ];
@@ -62,6 +61,10 @@ function isCacheableResponse(response, url) {
     return url.origin === 'https://fonts.googleapis.com' || url.origin === 'https://fonts.gstatic.com';
   }
   return response.ok && response.status !== 206 && response.type !== 'error' && response.type !== 'opaqueredirect';
+}
+
+function matchWithFallback(request) {
+  return caches.match(request).then((hit) => hit || caches.match(request, { ignoreSearch: true }));
 }
 
 function offlineFallbackResponse(isNavigate) {
@@ -113,9 +116,9 @@ self.addEventListener('fetch', (event) => {
           return response;
         })
         .catch(() =>
-          caches.match(request)
-            .then((cached) => cached || caches.match('./index.html'))
-            .then((cached) => cached || caches.match('./'))
+          matchWithFallback(request)
+            .then((cached) => cached || caches.match('./index.html', { ignoreSearch: true }))
+            .then((cached) => cached || caches.match('./', { ignoreSearch: true }))
             .then((cached) => cached || offlineFallbackResponse(true))
             .catch(() => offlineFallbackResponse(true))
         )
@@ -124,7 +127,7 @@ self.addEventListener('fetch', (event) => {
   }
 
   event.respondWith(
-    caches.match(request)
+    matchWithFallback(request)
       .then((cached) => {
         if (cached) return cached;
         return fetch(request).then((networkResponse) => {

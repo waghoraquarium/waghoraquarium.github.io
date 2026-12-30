@@ -1,6 +1,5 @@
-﻿const CACHE_NAME = 'waghor-aquacodex-v1.1.8-gh1-b6ebf052';
+﻿const CACHE_NAME = 'waghor-aquacodex-v1.1.9-gh1-2a4b4a73';
 const APP_SHELL = [
-  './',
   './index.html',
   './manifest.json',
   './icons/app-aquacodex-192.png',
@@ -30,8 +29,8 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
-  // Bypass Google Apps Script live API calls (always network-first)
-  if (url.hostname.includes('script.google.com') || url.hostname.includes('script.googleusercontent.com')) {
+  // Bypass live API calls (always network-first)
+  if (url.hostname.includes('script.google.com') || url.hostname.includes('script.googleusercontent.com') || url.hostname.endsWith('.workers.dev')) {
     return;
   }
 
@@ -44,14 +43,20 @@ self.addEventListener('fetch', (event) => {
           caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
           return res;
         })
-        .catch(() => caches.match('./index.html'))
+        .catch(() =>
+          caches.match(req)
+            .then((hit) => hit || caches.match(req, { ignoreSearch: true }))
+            .then((hit) => hit || caches.match('./index.html', { ignoreSearch: true }))
+        )
     );
     return;
   }
 
-  // Static assets & images: stale-while-revalidate
+  // Static assets & images: stale-while-revalidate with ignoreSearch fallback
   event.respondWith(
-    caches.match(req).then((cached) => {
+    caches.match(req)
+      .then((hit) => hit || caches.match(req, { ignoreSearch: true }))
+      .then((cached) => {
       const netFetch = fetch(req).then((res) => {
         if (res && res.status === 200) {
           const clone = res.clone();

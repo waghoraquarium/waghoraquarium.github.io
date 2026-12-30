@@ -7,13 +7,13 @@
     appName: 'Waghor Aquarium',
     imageUrl: EMBLEM_URL,
     bootText: 'กำลังเปิดระบบ...',
-    minDisplayMs: 750,
-    fillDurationMs: 3000,
-    slowHintMs: 4500,
-    timeoutMs: 8000,
-    fadeMs: 460,
-    bootFallbackAfterDomMs: 2800,
-    bootHardCapMs: 5500,
+    minDisplayMs: 180,
+    fillDurationMs: 1200,
+    slowHintMs: 2400,
+    timeoutMs: 4000,
+    fadeMs: 200,
+    bootFallbackAfterDomMs: 900,
+    bootHardCapMs: 2200,
     slowText: 'กำลังเชื่อมต่อฐานข้อมูล กรุณารอสักครู่...',
     offlineSplashText: 'เชื่อมต่อไม่ได้ กำลังเข้าสู่โหมดออฟไลน์...',
     offlineBannerText: 'ไม่สามารถเชื่อมต่อฐานข้อมูลได้ กำลังแสดงโหมดออฟไลน์'
@@ -132,7 +132,7 @@
   function finishProgressAndDismiss(onComplete) {
     stopProgressLoop();
     var fromPct = state.pct;
-    var finishDuration = Math.max(220, Math.min(480, Math.round((100 - fromPct) * 6)));
+    var finishDuration = Math.max(60, Math.min(120, Math.round((100 - fromPct) * 2)));
     var start = performance.now();
 
     var step = function (now) {
@@ -561,7 +561,7 @@
 
     var complete = function () {
       finishProgressAndDismiss(function () {
-        state.hideTimer = setTimeout(dismissNow, 140);
+        state.hideTimer = setTimeout(dismissNow, 40);
       });
     };
 

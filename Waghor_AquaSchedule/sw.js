@@ -1,10 +1,9 @@
 const CACHE_PREFIX = 'waghor-aquaschedule-';
-const CACHE_NAME = 'waghor-aquaschedule-v1.2.9-gh1-29a28212';
+const CACHE_NAME = 'waghor-aquaschedule-v1.2.10-gh1-3f220a99';
 const FETCH_TIMEOUT_MS = 4000;
 
 const ASSETS_TO_CACHE = [
   './manifest.json',
-  './',
   './index.html',
   './assets/logo.webp',
   './assets/calendar-icon.webp',
@@ -12,8 +11,8 @@ const ASSETS_TO_CACHE = [
   '../shared/splash/waghor_splash.css?v=20261223',
   '../shared/splash/waghor_splash.js?v=20261221',
   '/WaghorHub/icons/splash-dolphin-emblem.webp',
-  '../shared/auth/waghor_auth.css?v=20261219',
-  '../shared/auth/waghor_auth.js?v=20261219',
+  '../shared/auth/waghor_auth.css?v=20261228',
+  '../shared/auth/waghor_auth.js?v=20261228',
   '../shared/ui/waghor_design_tokens.css?v=20261219',
   '../shared/ui/waghor_senior_ui.css',
   '../shared/ui/waghor_senior_ui.js',
@@ -45,7 +44,7 @@ self.addEventListener('install', (event) => {
       .then((cache) =>
         Promise.allSettled(
           ASSETS_TO_CACHE.map((asset) => {
-            const req = (asset === './' || asset === './index.html' || asset === './manifest.json')
+            const req = (asset === './index.html' || asset === './manifest.json')
               ? new Request(asset, { cache: 'reload' })
               : asset;
             return cache.add(req).catch((err) => {
@@ -94,12 +93,16 @@ function offlineFallbackResponse(isNavigate) {
   return new Response('', { status: 503, statusText: 'Service Unavailable' });
 }
 
+function matchWithFallback(request) {
+  return caches.match(request).then((hit) => hit || caches.match(request, { ignoreSearch: true }));
+}
+
 async function matchNavigateFallback(request) {
-  const cachedExact = await caches.match(request);
+  const cachedExact = await matchWithFallback(request);
   if (cachedExact) return cachedExact;
-  const cachedIndex = await caches.match('./index.html');
+  const cachedIndex = await caches.match('./index.html', { ignoreSearch: true });
   if (cachedIndex) return cachedIndex;
-  const cachedRoot = await caches.match('./');
+  const cachedRoot = await caches.match('./', { ignoreSearch: true });
   if (cachedRoot) return cachedRoot;
   return offlineFallbackResponse(true);
 }
@@ -117,7 +120,11 @@ self.addEventListener('fetch', (event) => {
   }
   if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
 
-  if (url.hostname === 'script.google.com' || url.hostname === 'script.googleusercontent.com') {
+  if (
+    url.hostname === 'script.google.com' ||
+    url.hostname === 'script.googleusercontent.com' ||
+    url.hostname.endsWith('.workers.dev')
+  ) {
     return;
   }
   if (url.origin !== self.location.origin && !ALLOWED_CDN_ORIGINS.has(url.origin)) {
@@ -142,7 +149,7 @@ self.addEventListener('fetch', (event) => {
 
   // Cache-first with timeout-bounded network fill for static & allowed CDN assets
   event.respondWith(
-    caches.match(request)
+    matchWithFallback(request)
       .then((cached) => {
         if (cached) return cached;
         return fetchWithTimeout(request, FETCH_TIMEOUT_MS).then((networkResponse) => {

@@ -10,12 +10,12 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" />
   <style>
     /* =========================================================================
-       WaghorHub Visitor Portal — Design System (Approach A: Bright Coastal)
-       Single cohesive visual system: high contrast, museum editorial authority,
-       mobile-first ergonomics, strictly read-only / visitor-safe UI.
+       WaghorHub Visitor Portal — Design System (Bright Coastal Field Guide)
+       Single cohesive visual system: high contrast, museum editorial clarity,
+       mobile-first ergonomics, tactile micro-interactions, strictly Zero-PII.
        ========================================================================= */
     :root {
-      --font-sans: 'IBM Plex Sans Thai', 'Anuphan', 'Plus Jakarta Sans', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-sans: 'IBM Plex Sans Thai', 'Anuphan', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
       /* Palette — Bright Coastal Field Guide */
       --bg-page: #F4F8FA;
@@ -24,8 +24,8 @@
       --bg-tint: #E3F0F7;
 
       --ink-primary: #0B2538;
-      --ink-secondary: #435E72;
-      --ink-muted: #5C7689;
+      --ink-secondary: #3B566A;
+      --ink-muted: #546F82;
 
       --brand-primary: #0B557A;
       --brand-primary-hover: #08415E;
@@ -33,22 +33,34 @@
 
       --status-teal-bg: #E4F4F1;
       --status-teal-ink: #0C5F53;
-      --status-amber-bg: #FEF4E2;
-      --status-amber-ink: #8C4A08;
+      --status-danger: #B91C1C;
+      --status-danger-bg: #FEF2F2;
+      --status-danger-ring: rgba(185, 28, 28, 0.22);
 
       --border-subtle: #D8E4EC;
-      --border-strong: #B8CDD9;
+      --border-strong: #B4CAD7;
 
       /* Elevation & Radius */
       --radius-sm: 10px;
       --radius-md: 16px;
       --radius-lg: 20px;
-      --shadow-card: 0 2px 10px rgba(11, 37, 56, 0.05);
-      --shadow-sheet: 0 -8px 32px rgba(11, 37, 56, 0.14);
+      --shadow-card: 0 2px 10px rgba(11, 37, 56, 0.05), 0 1px 2px rgba(11, 37, 56, 0.03);
+      --shadow-card-hover: 0 8px 24px rgba(11, 37, 56, 0.09), 0 2px 6px rgba(11, 37, 56, 0.04);
+      --shadow-sheet: 0 -10px 36px rgba(11, 37, 56, 0.16);
+      --shadow-btn: 0 4px 14px rgba(11, 85, 122, 0.22);
+
+      /* Motion Tokens */
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+      --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+      --dur-fast: 140ms;
+      --dur-normal: 240ms;
+      --dur-sheet-in: 320ms;
+      --dur-sheet-out: 210ms;
 
       /* Layout */
       --max-shell: 520px;
-      --focus-ring: 0 0 0 3px rgba(11, 85, 122, 0.28);
+      --focus-ring: 0 0 0 3px rgba(11, 85, 122, 0.30);
     }
 
     *, *::before, *::after {
@@ -69,7 +81,23 @@
       line-height: 1.55;
       min-height: 100dvh;
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
       overflow-x: hidden;
+      font-variant-numeric: tabular-nums;
+      caret-color: var(--brand-primary);
+    }
+
+    body.sheet-open {
+      overflow: hidden;
+    }
+
+    ::selection {
+      background: rgba(11, 85, 122, 0.16);
+      color: var(--ink-primary);
+    }
+
+    button, a, input {
+      -webkit-tap-highlight-color: transparent;
     }
 
     /* Subtle desktop framing while remaining full-bleed on smartphones */
@@ -86,15 +114,15 @@
 
     @media (min-width: 600px) {
       body {
-        background: linear-gradient(180deg, #E8F1F6 0%, #F4F8FA 100%);
+        background: linear-gradient(180deg, #E6EFF5 0%, #F4F8FA 100%);
         padding: 24px 16px;
       }
       .app-shell {
         min-height: calc(100dvh - 48px);
         border-radius: 28px;
         border: 1px solid var(--border-subtle);
-        box-shadow: 0 18px 48px rgba(11, 37, 56, 0.08);
-        overflow: hidden;
+        box-shadow: 0 20px 52px rgba(11, 37, 56, 0.08);
+        overflow: clip;
       }
     }
 
@@ -104,20 +132,29 @@
       box-shadow: var(--focus-ring);
     }
 
-    /* Shared Top Bar */
+    /* Persistent Top Bar (scroll-reactive elevation) */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(244, 248, 250, 0.92);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border-subtle);
-      padding: 12px 20px;
+      background: rgba(244, 248, 250, 0.90);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid transparent;
+      padding: max(12px, env(safe-area-inset-top)) 20px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      transition: border-color var(--dur-normal) var(--ease-standard),
+                  box-shadow var(--dur-normal) var(--ease-standard),
+                  background-color var(--dur-normal) var(--ease-standard);
+    }
+
+    .topbar.is-scrolled {
+      background: rgba(244, 248, 250, 0.96);
+      border-bottom-color: var(--border-subtle);
+      box-shadow: 0 4px 16px rgba(11, 37, 56, 0.05);
     }
 
     .brand-lockup {
@@ -127,7 +164,6 @@
       min-width: 0;
     }
 
-    /* Transparent floating emblem (per WaghorHub icon rule) */
     .brand-emblem {
       width: 34px;
       height: 34px;
@@ -142,11 +178,11 @@
     }
 
     .brand-title {
-      font-size: 0.95rem;
+      font-size: 0.96rem;
       font-weight: 700;
       color: var(--ink-primary);
       line-height: 1.15;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.015em;
     }
 
     .brand-sub {
@@ -157,26 +193,15 @@
       text-overflow: ellipsis;
     }
 
-    .mode-badge {
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--status-teal-ink);
-      background: var(--status-teal-bg);
-      padding: 5px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
     .ghost-btn {
       font-family: inherit;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 600;
       color: var(--brand-primary);
       background: var(--bg-tint);
       border: 1px solid transparent;
       border-radius: var(--radius-sm);
-      min-height: 40px;
+      min-height: 44px;
       padding: 0 14px;
       display: inline-flex;
       align-items: center;
@@ -184,12 +209,20 @@
       cursor: pointer;
       white-space: nowrap;
       flex-shrink: 0;
-      transition: background 0.16s ease, border-color 0.16s ease;
+      transition: background-color var(--dur-fast) var(--ease-standard),
+                  border-color var(--dur-fast) var(--ease-standard),
+                  transform var(--dur-fast) var(--ease-out-expo);
     }
 
-    .ghost-btn:hover {
-      background: #D6E9F4;
-      border-color: var(--border-strong);
+    @media (pointer: fine) and (hover: hover) {
+      .ghost-btn:hover {
+        background: #D6E9F4;
+        border-color: var(--border-strong);
+      }
+    }
+
+    .ghost-btn:active {
+      transform: scale(0.96);
     }
 
     /* Views */
@@ -197,54 +230,42 @@
       display: none;
       flex: 1;
       flex-direction: column;
-      padding: 20px 20px 28px;
+      padding: 18px 20px max(28px, env(safe-area-inset-bottom));
     }
 
     .view.active {
       display: flex;
-      animation: viewIn 0.22s ease;
+      animation: viewIn 0.28s var(--ease-out-expo);
     }
 
     @keyframes viewIn {
-      from { opacity: 0; transform: translateY(6px); }
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .view.active { animation: none; }
-      * { transition-duration: 0.01ms !important; }
     }
 
     /* =========================================================================
        VIEW 1: ANONYMOUS NICKNAME ENTRY
        ========================================================================= */
     .entry-hero {
-      padding-top: 8px;
+      padding-top: 10px;
       margin-bottom: 22px;
     }
 
-    .kicker {
-      display: inline-block;
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--brand-primary);
-      letter-spacing: 0.01em;
-      margin-bottom: 8px;
-    }
-
     .entry-hero h1 {
-      font-size: clamp(1.48rem, 5.2vw, 1.75rem);
+      font-size: clamp(1.52rem, 5.4vw, 1.8rem);
       font-weight: 700;
-      line-height: 1.28;
-      letter-spacing: -0.015em;
+      line-height: 1.26;
+      letter-spacing: -0.02em;
       color: var(--ink-primary);
+      text-wrap: balance;
       margin-bottom: 10px;
     }
 
     .entry-hero p {
       font-size: 0.92rem;
       color: var(--ink-secondary);
-      line-height: 1.6;
+      line-height: 1.62;
+      max-width: 46ch;
     }
 
     .card {
@@ -261,17 +282,41 @@
       gap: 16px;
     }
 
+    .field-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
     .field-group label {
       display: block;
-      font-size: 0.86rem;
+      font-size: 0.87rem;
       font-weight: 600;
       color: var(--ink-primary);
-      margin-bottom: 6px;
+    }
+
+    .char-counter {
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      opacity: 0;
+      transition: opacity var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
+    }
+
+    .char-counter.visible {
+      opacity: 1;
+    }
+
+    .char-counter.near-limit {
+      color: var(--status-danger);
+      font-weight: 600;
     }
 
     .text-input {
       width: 100%;
-      min-height: 48px;
+      min-height: 50px;
       padding: 0 14px;
       border-radius: var(--radius-sm);
       border: 1.5px solid var(--border-strong);
@@ -279,11 +324,12 @@
       color: var(--ink-primary);
       font-family: inherit;
       font-size: 1rem;
-      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+      transition: border-color var(--dur-fast) var(--ease-standard),
+                  box-shadow var(--dur-fast) var(--ease-standard);
     }
 
     .text-input::placeholder {
-      color: #7D95A6;
+      color: #6B8496;
     }
 
     .text-input:focus {
@@ -292,20 +338,51 @@
       box-shadow: var(--focus-ring);
     }
 
+    .text-input[aria-invalid="true"] {
+      border-color: var(--status-danger);
+      box-shadow: 0 0 0 3px var(--status-danger-ring);
+    }
+
+    .text-input.shake {
+      animation: fieldShake 0.36s var(--ease-standard);
+    }
+
+    @keyframes fieldShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-5px); }
+      40% { transform: translateX(5px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(3px); }
+    }
+
+    .field-hint {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-top: 7px;
+      line-height: 1.48;
+    }
+
     .field-error {
       font-size: 0.8rem;
-      color: #B91C1C;
+      font-weight: 500;
+      color: var(--status-danger);
       margin-top: 6px;
       display: none;
     }
 
     .field-error.visible {
       display: block;
+      animation: viewIn 0.18s var(--ease-out-expo);
     }
 
+    /* Buttons */
     .btn-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
       width: 100%;
-      min-height: 50px;
+      min-height: 52px;
       padding: 12px 18px;
       border: none;
       border-radius: var(--radius-md);
@@ -314,36 +391,63 @@
       font-family: inherit;
       font-size: 0.98rem;
       font-weight: 700;
+      text-decoration: none;
       cursor: pointer;
-      transition: background 0.16s ease, transform 0.12s ease;
+      box-shadow: var(--shadow-btn);
+      transition: background-color var(--dur-fast) var(--ease-standard),
+                  transform 100ms var(--ease-out-expo),
+                  box-shadow var(--dur-fast) var(--ease-standard);
     }
 
-    .btn-primary:hover {
-      background: var(--brand-primary-hover);
+    .btn-primary .btn-arrow {
+      display: inline-block;
+      transition: transform var(--dur-fast) var(--ease-out-expo);
+    }
+
+    @media (pointer: fine) and (hover: hover) {
+      .btn-primary:hover {
+        background: var(--brand-primary-hover);
+        box-shadow: 0 6px 18px rgba(11, 85, 122, 0.28);
+      }
+      .btn-primary:hover .btn-arrow {
+        transform: translateX(3px);
+      }
     }
 
     .btn-primary:active {
-      transform: scale(0.985);
+      transform: scale(0.975);
+      box-shadow: 0 2px 8px rgba(11, 85, 122, 0.20);
     }
 
     .btn-secondary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
       width: 100%;
-      min-height: 46px;
+      min-height: 48px;
       padding: 10px 16px;
       border: 1.5px solid var(--border-strong);
       border-radius: var(--radius-md);
       background: var(--bg-surface);
       color: var(--ink-primary);
       font-family: inherit;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.16s ease, border-color 0.16s ease;
+      transition: background-color var(--dur-fast) var(--ease-standard),
+                  border-color var(--dur-fast) var(--ease-standard),
+                  transform 100ms var(--ease-out-expo);
     }
 
-    .btn-secondary:hover {
-      background: var(--bg-subtle);
-      border-color: var(--brand-primary);
+    @media (pointer: fine) and (hover: hover) {
+      .btn-secondary:hover {
+        background: var(--bg-subtle);
+        border-color: var(--brand-primary);
+      }
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.98);
     }
 
     .privacy-box {
@@ -354,7 +458,7 @@
       border: 1px solid var(--border-subtle);
       display: flex;
       align-items: flex-start;
-      gap: 10px;
+      gap: 11px;
       font-size: 0.8rem;
       color: var(--ink-secondary);
       line-height: 1.55;
@@ -366,51 +470,49 @@
       color: var(--brand-primary);
     }
 
-    .stats-strip {
-      margin-top: auto;
-      padding-top: 22px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .stat-tile {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 12px 14px;
-    }
-
-    .stat-label {
-      font-size: 0.74rem;
-      color: var(--ink-muted);
-      display: block;
-    }
-
-    .stat-value {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--ink-primary);
+    .privacy-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
       margin-top: 2px;
-      display: block;
+      padding: 0;
+      border: none;
+      background: none;
+      color: var(--brand-primary);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+
+    .entry-org-foot {
+      margin-top: auto;
+      padding-top: 24px;
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
     }
 
     /* =========================================================================
-       VIEW 2: VISITOR 4-APP HUB (READ-ONLY)
+       VIEW 2: VISITOR 5-APP HUB
        ========================================================================= */
     .hub-header {
       margin-bottom: 16px;
     }
 
     .hub-header h1 {
-      font-size: clamp(1.32rem, 4.6vw, 1.52rem);
+      font-size: clamp(1.36rem, 4.8vw, 1.58rem);
       font-weight: 700;
       line-height: 1.25;
+      letter-spacing: -0.015em;
       color: var(--ink-primary);
     }
 
     .hub-header p {
-      font-size: 0.88rem;
+      font-size: 0.89rem;
       color: var(--ink-secondary);
       margin-top: 4px;
     }
@@ -425,7 +527,7 @@
       border-radius: var(--radius-md);
       background: var(--bg-subtle);
       border: 1px solid var(--border-subtle);
-      margin-bottom: 18px;
+      margin-bottom: 20px;
       font-size: 0.8rem;
       color: var(--ink-secondary);
     }
@@ -435,12 +537,28 @@
       font-weight: 700;
     }
 
+    .session-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--status-teal-ink);
+      font-weight: 600;
+    }
+
+    .session-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--status-teal-ink);
+      flex-shrink: 0;
+    }
+
     .section-heading {
       font-size: 0.8rem;
       font-weight: 700;
       color: var(--ink-muted);
-      letter-spacing: 0.02em;
-      margin-bottom: 12px;
+      letter-spacing: 0.01em;
+      margin-bottom: 10px;
     }
 
     .app-grid {
@@ -449,96 +567,144 @@
       gap: 12px;
     }
 
-    
-
     .app-card {
       font-family: inherit;
       text-align: left;
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      color: var(--ink-primary);
+    }
+
+    /* Inner surface carries hover motion so pointer hit target stays rock-steady */
+    .app-card-surface {
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
       padding: 16px;
       box-shadow: var(--shadow-card);
-      cursor: pointer;
       display: flex;
-      flex-direction: column;
-      gap: 10px;
-      min-height: 176px;
-      color: var(--ink-primary);
-      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
-    }
-
-    .app-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--brand-primary);
-      box-shadow: 0 6px 18px rgba(11, 37, 56, 0.08);
-    }
-
-    .app-card:active {
-      transform: scale(0.985);
-    }
-
-    .app-card.span-full {
-      grid-column: 1 / -1;
-      min-height: auto;
       flex-direction: row;
       align-items: center;
       gap: 14px;
+      min-height: 84px;
+      transition: transform var(--dur-normal) var(--ease-out-expo),
+                  border-color var(--dur-fast) var(--ease-standard),
+                  box-shadow var(--dur-normal) var(--ease-out-expo);
     }
 
-    .app-card.span-full .app-card-body {
+    @media (pointer: fine) and (hover: hover) {
+      .app-card:hover .app-card-surface {
+        transform: translateY(-2px);
+        border-color: var(--brand-primary);
+        box-shadow: var(--shadow-card-hover);
+      }
+      .app-card:hover .app-icon-float img {
+        transform: scale(1.07) rotate(-2deg);
+      }
+      .app-card:hover .cta-arrow {
+        transform: translateX(3px);
+      }
+    }
+
+    .app-card:active .app-card-surface {
+      transform: scale(0.982);
+      border-color: var(--brand-primary);
+      transition-duration: 90ms;
+    }
+
+    .app-card:focus-visible {
+      box-shadow: none;
+    }
+
+    .app-card:focus-visible .app-card-surface {
+      box-shadow: var(--focus-ring);
+      border-color: var(--brand-primary);
+    }
+
+    /* Staggered list entrance (fast, capped total delay under 240ms) */
+    .view.active .app-card {
+      animation: cardEnter 0.32s var(--ease-out-expo) both;
+    }
+    .view.active .app-card:nth-child(1) { animation-delay: 20ms; }
+    .view.active .app-card:nth-child(2) { animation-delay: 55ms; }
+    .view.active .app-card:nth-child(3) { animation-delay: 90ms; }
+    .view.active .app-card:nth-child(4) { animation-delay: 125ms; }
+    .view.active .app-card:nth-child(5) { animation-delay: 160ms; }
+
+    @keyframes cardEnter {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .app-card-body {
       flex: 1;
       min-width: 0;
     }
 
-    .app-card.span-full .app-card-foot {
-      margin-top: 0;
-      padding-top: 0;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 6px;
-    }
-
     /* Transparent floating in-app icon — no background box */
     .app-icon-float {
-      width: 44px;
-      height: 44px;
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
       background: transparent;
     }
 
+    .app-icon-float img {
+      width: 46px;
+      height: 46px;
+      object-fit: contain;
+      background: transparent;
+      transition: transform var(--dur-normal) var(--ease-out-expo);
+    }
+
     .app-card h2 {
       font-size: 1rem;
       font-weight: 700;
-      line-height: 1.2;
+      line-height: 1.24;
+      letter-spacing: -0.01em;
       color: var(--ink-primary);
     }
 
     .app-card p {
-      font-size: 0.8rem;
+      font-size: 0.81rem;
       color: var(--ink-secondary);
       line-height: 1.45;
+      margin-top: 2px;
     }
 
     .app-card-foot {
-      margin-top: auto;
-      padding-top: 6px;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      font-size: 0.74rem;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 7px;
+      flex-shrink: 0;
+      font-size: 0.76rem;
       font-weight: 600;
       color: var(--brand-primary);
       white-space: nowrap;
     }
 
+    .cta-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .cta-arrow {
+      display: inline-block;
+      transition: transform var(--dur-fast) var(--ease-out-expo);
+    }
+
     .app-mode-pill {
-      font-size: 0.68rem;
+      font-size: 0.69rem;
       font-weight: 600;
-      padding: 3px 8px;
+      padding: 3px 9px;
       border-radius: 999px;
       background: var(--bg-subtle);
       color: var(--ink-secondary);
@@ -551,212 +717,34 @@
       text-align: center;
       font-size: 0.76rem;
       color: var(--ink-muted);
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
     /* =========================================================================
-       VIEW 3: AQUACODEX (EMBEDDED READ-ONLY SPECIES LIBRARY)
-       ========================================================================= */
-    .subview-head {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .back-btn {
-      font-family: inherit;
-      min-width: 44px;
-      min-height: 44px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-surface);
-      color: var(--ink-primary);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .back-btn:hover {
-      background: var(--bg-subtle);
-      border-color: var(--brand-primary);
-    }
-
-    .subview-title h1 {
-      font-size: 1.22rem;
-      font-weight: 700;
-      line-height: 1.2;
-    }
-
-    .subview-title p {
-      font-size: 0.8rem;
-      color: var(--ink-secondary);
-    }
-
-    .filter-row {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      margin-bottom: 14px;
-      scrollbar-width: none;
-    }
-
-    .filter-row::-webkit-scrollbar {
-      display: none;
-    }
-
-    .filter-pill {
-      font-family: inherit;
-      font-size: 0.8rem;
-      font-weight: 600;
-      min-height: 38px;
-      padding: 0 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-surface);
-      color: var(--ink-secondary);
-      white-space: nowrap;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .filter-pill.active {
-      background: var(--brand-primary);
-      border-color: var(--brand-primary);
-      color: var(--brand-on-primary);
-    }
-
-    .species-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .species-card {
-      font-family: inherit;
-      text-align: left;
-      width: 100%;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 14px 16px;
-      box-shadow: var(--shadow-card);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      color: var(--ink-primary);
-      transition: border-color 0.15s ease, transform 0.12s ease;
-    }
-
-    .species-card:hover {
-      border-color: var(--brand-primary);
-      transform: translateY(-1px);
-    }
-
-    .species-main {
-      min-width: 0;
-    }
-
-    .species-name {
-      font-size: 0.96rem;
-      font-weight: 700;
-      color: var(--ink-primary);
-    }
-
-    .species-sci {
-      font-size: 0.78rem;
-      font-style: italic;
-      color: var(--ink-muted);
-      margin-top: 1px;
-    }
-
-    .species-meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 8px;
-    }
-
-    .meta-tag {
-      font-size: 0.7rem;
-      font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--bg-subtle);
-      color: var(--ink-secondary);
-    }
-
-    .chevron {
-      color: var(--ink-muted);
-      flex-shrink: 0;
-    }
-
-    /* =========================================================================
-       VIEW 4: AQUASEEKER (EMBEDDED READ-ONLY SEARCH & ZONES)
-       ========================================================================= */
-    .search-box {
-      position: relative;
-      margin-bottom: 14px;
-    }
-
-    .search-box svg {
-      position: absolute;
-      left: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--ink-muted);
-      pointer-events: none;
-    }
-
-    .search-input {
-      width: 100%;
-      min-height: 48px;
-      padding: 0 14px 0 42px;
-      border-radius: var(--radius-md);
-      border: 1.5px solid var(--border-strong);
-      background: var(--bg-surface);
-      color: var(--ink-primary);
-      font-family: inherit;
-      font-size: 0.95rem;
-    }
-
-    .search-input:focus {
-      outline: none;
-      border-color: var(--brand-primary);
-      box-shadow: var(--focus-ring);
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 32px 20px;
-      background: var(--bg-surface);
-      border: 1px dashed var(--border-strong);
-      border-radius: var(--radius-md);
-      color: var(--ink-secondary);
-      font-size: 0.88rem;
-    }
-
-    /* =========================================================================
-       BOTTOM SHEET / MODAL (SPECIES DETAIL & HYBRID LAUNCH SHEETS)
+       BOTTOM SHEET MODAL — Animated Enter/Exit + Swipe-to-Dismiss + Safe Area
        ========================================================================= */
     .sheet-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(11, 37, 56, 0.48);
+      background: rgba(11, 37, 56, 0.46);
       z-index: 50;
-      display: none;
+      display: flex;
       align-items: flex-end;
       justify-content: center;
-      padding: 12px;
+      padding: 12px 12px max(12px, env(safe-area-inset-bottom));
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity var(--dur-sheet-out) var(--ease-exit),
+                  visibility 0s linear var(--dur-sheet-out);
     }
 
     .sheet-backdrop.open {
-      display: flex;
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition: opacity var(--dur-sheet-in) var(--ease-out-expo),
+                  visibility 0s linear 0s;
     }
 
     .sheet-panel {
@@ -764,16 +752,41 @@
       max-width: var(--max-shell);
       max-height: 86dvh;
       overflow-y: auto;
+      overscroll-behavior: contain;
       background: var(--bg-surface);
-      border-radius: 24px;
-      padding: 20px 20px 24px;
+      border-radius: 26px;
+      padding: 10px 20px max(22px, env(safe-area-inset-bottom));
       box-shadow: var(--shadow-sheet);
-      animation: sheetUp 0.2s ease;
+      transform: translateY(36px) scale(0.985);
+      opacity: 0;
+      transition: transform var(--dur-sheet-out) var(--ease-exit),
+                  opacity var(--dur-sheet-out) var(--ease-exit);
     }
 
-    @keyframes sheetUp {
-      from { opacity: 0; transform: translateY(18px); }
-      to { opacity: 1; transform: translateY(0); }
+    .sheet-backdrop.open .sheet-panel {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+      transition: transform var(--dur-sheet-in) var(--ease-out-expo),
+                  opacity 200ms var(--ease-standard);
+    }
+
+    .sheet-panel.dragging {
+      transition: none !important;
+    }
+
+    .sheet-grab-zone {
+      display: flex;
+      justify-content: center;
+      padding: 4px 0 14px;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    .sheet-grabber {
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--border-strong);
     }
 
     .sheet-head {
@@ -784,180 +797,128 @@
       margin-bottom: 14px;
     }
 
+    .sheet-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .sheet-app-icon {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      object-fit: contain;
+      background: transparent;
+      display: none;
+    }
+
+    .sheet-app-icon.visible {
+      display: block;
+    }
+
     .sheet-head h2 {
-      font-size: 1.18rem;
+      font-size: 1.15rem;
       font-weight: 700;
       color: var(--ink-primary);
       line-height: 1.25;
+      letter-spacing: -0.01em;
     }
 
     .sheet-head .sci-sub {
-      font-size: 0.84rem;
-      font-style: italic;
+      font-size: 0.82rem;
       color: var(--ink-muted);
       margin-top: 2px;
     }
 
     .close-btn {
       font-family: inherit;
-      min-width: 40px;
-      min-height: 40px;
+      min-width: 44px;
+      min-height: 44px;
       border-radius: 999px;
       border: 1px solid var(--border-subtle);
       background: var(--bg-page);
       color: var(--ink-primary);
-      font-size: 1.1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
+      transition: background-color var(--dur-fast) var(--ease-standard),
+                  transform 100ms var(--ease-out-expo);
     }
 
-    .detail-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+    @media (pointer: fine) and (hover: hover) {
+      .close-btn:hover {
+        background: var(--bg-subtle);
+      }
+    }
+
+    .close-btn:active {
+      transform: scale(0.92);
+    }
+
+    .sheet-desc {
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      margin-bottom: 16px;
+      line-height: 1.62;
+    }
+
+    .sheet-actions {
+      display: flex;
+      flex-direction: column;
       gap: 10px;
-      margin: 14px 0;
     }
 
     .detail-cell {
       background: var(--bg-page);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
-      padding: 10px 12px;
+      padding: 11px 13px;
     }
 
     .detail-cell span {
       display: block;
-      font-size: 0.72rem;
+      font-size: 0.73rem;
       color: var(--ink-muted);
     }
 
     .detail-cell strong {
       display: block;
-      font-size: 0.84rem;
-      color: var(--ink-primary);
-      margin-top: 2px;
-    }
-
-    .fact-box {
-      background: var(--bg-tint);
-      border-left: 3px solid var(--brand-primary);
-      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-      padding: 12px 14px;
       font-size: 0.85rem;
       color: var(--ink-primary);
-      line-height: 1.55;
-      margin-bottom: 16px;
+      margin-top: 3px;
+      font-weight: 600;
+      line-height: 1.5;
     }
 
     .readonly-foot {
       font-size: 0.74rem;
       color: var(--ink-muted);
       text-align: center;
-      padding-top: 8px;
+      padding-top: 10px;
       border-top: 1px solid var(--border-subtle);
-    }
-
-    /* Interactive Sample inside Hybrid Sheets */
-    .quiz-options {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin: 12px 0 14px;
-    }
-
-    .quiz-opt {
-      font-family: inherit;
-      text-align: left;
-      min-height: 44px;
-      padding: 10px 14px;
-      border-radius: var(--radius-sm);
-      border: 1.5px solid var(--border-subtle);
-      background: var(--bg-surface);
-      color: var(--ink-primary);
-      font-size: 0.88rem;
-      cursor: pointer;
-    }
-
-    .quiz-opt.correct {
-      border-color: #0F766E;
-      background: #E4F4F1;
-      color: #0C5F53;
-      font-weight: 600;
-    }
-
-    .quiz-opt.wrong {
-      border-color: #B91C1C;
-      background: #FEF2F2;
-      color: #991B1B;
-    }
-
-    .rating-row {
-      display: flex;
-      gap: 8px;
-      margin: 12px 0 14px;
-    }
-
-    .rate-btn {
-      flex: 1;
-      min-height: 46px;
-      border-radius: var(--radius-sm);
-      border: 1.5px solid var(--border-subtle);
-      background: var(--bg-surface);
-      font-family: inherit;
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--ink-primary);
-      cursor: pointer;
-    }
-
-    .rate-btn.selected {
-      background: var(--brand-primary);
-      border-color: var(--brand-primary);
-      color: #FFFFFF;
-    }
-
-    .feedback-note {
-      font-size: 0.82rem;
-      color: var(--status-teal-ink);
-      background: var(--status-teal-bg);
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      margin-bottom: 12px;
-      display: none;
-    }
-
-    .feedback-note.visible {
-      display: block;
-    }
-
-    .handoff-url {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.72rem;
-      color: var(--ink-secondary);
-      background: var(--bg-page);
-      border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      padding: 8px 10px;
-      word-break: break-all;
-      margin-bottom: 14px;
     }
 
     /* Toast Notification */
     .toast {
       position: fixed;
       left: 50%;
-      bottom: 20px;
-      transform: translateX(-50%) translateY(16px);
+      bottom: max(20px, env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(14px) scale(0.96);
       background: var(--ink-primary);
       color: #FFFFFF;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       font-weight: 500;
-      padding: 11px 16px;
-      border-radius: 12px;
-      box-shadow: 0 10px 26px rgba(11, 37, 56, 0.28);
+      padding: 11px 18px;
+      border-radius: 14px;
+      box-shadow: 0 10px 28px rgba(11, 37, 56, 0.26);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
+      transition: opacity var(--dur-normal) var(--ease-out-expo),
+                  transform var(--dur-normal) var(--ease-out-expo);
       z-index: 60;
       max-width: calc(100vw - 32px);
       text-align: center;
@@ -965,7 +926,28 @@
 
     .toast.show {
       opacity: 1;
-      transform: translateX(-50%) translateY(0);
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
+
+    /* Accessibility: Respect prefers-reduced-motion without erasing feedback */
+    @media (prefers-reduced-motion: reduce) {
+      .view.active,
+      .view.active .app-card,
+      .text-input.shake,
+      .field-error.visible {
+        animation: none !important;
+      }
+      .sheet-panel,
+      .toast,
+      .app-card-surface,
+      .app-icon-float img,
+      .cta-arrow,
+      .btn-arrow {
+        transform: none !important;
+      }
+      *, *::before, *::after {
+        transition-duration: 0.08s !important;
+      }
     }
   </style>
 <style id="waghor-no-zoom-css">*,*::before,*::after{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y;}html,body{touch-action:pan-x pan-y!important;-ms-touch-action:pan-x pan-y!important;}@supports (-webkit-touch-callout:none){input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:max(16px,1em)!important;}}</style><script id="waghor-no-zoom-js">(function(){var o={passive:false,capture:true};var p=function(e){if(e.cancelable!==false)e.preventDefault();};var t=function(e){if((e.touches&&e.touches.length>1)||(typeof e.scale==="number"&&e.scale!==1)){if(e.cancelable!==false)e.preventDefault();}};["gesturestart","gesturechange","gestureend"].forEach(function(ev){document.addEventListener(ev,p,o);window.addEventListener(ev,p,o);});document.addEventListener("touchstart",t,o);document.addEventListener("touchmove",t,o);})();</script>
@@ -973,7 +955,7 @@
 <body>
   <div class="app-shell">
     <!-- Persistent Top Bar -->
-    <header class="topbar">
+    <header class="topbar" id="topbar">
       <div class="brand-lockup">
         <div class="brand-emblem" aria-hidden="true">
           <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
@@ -988,7 +970,6 @@
         </div>
       </div>
 
-      
       <button type="button" class="ghost-btn" id="switchNickBtn" style="display:none;" onclick="goToEntry()">เปลี่ยนชื่อ</button>
     </header>
 
@@ -997,14 +978,16 @@
          ===================================================================== -->
     <main class="view active" id="viewEntry" aria-label="เริ่มต้นใช้งาน WaghorHub">
       <section class="entry-hero">
-        <span class="kicker">อุทยานวิทยาศาสตร์พระจอมเกล้า ณ หว้ากอ</span>
         <h1>คู่มือเรียนรู้โลกใต้ทะเล<br />สำหรับนักท่องเที่ยว</h1>
         <p>กรอกชื่อหรือชื่อเล่นเพื่อเข้าใช้งานได้ทันที ไม่ต้องสมัครสมาชิก ค้นหาข้อมูลสัตว์น้ำและร่วมกิจกรรมเรียนรู้ด้วยตนเอง</p>
       </section>
 
       <form class="card entry-form" id="nicknameForm" novalidate>
         <div class="field-group">
-          <label for="nicknameInput">ชื่อหรือชื่อเล่นที่จะแสดงบนเกียรติบัตร</label>
+          <div class="field-head">
+            <label for="nicknameInput">ชื่อหรือชื่อเล่นที่จะแสดงบนเกียรติบัตร</label>
+            <span class="char-counter" id="charCounter" aria-live="polite">0/50</span>
+          </div>
           <input
             id="nicknameInput"
             name="nickname"
@@ -1013,13 +996,17 @@
             maxlength="50"
             placeholder="เช่น น้องต้น, เด็กชายต้นกล้า ใจดี"
             autocomplete="off"
+            aria-describedby="nicknameHint nicknameError"
             required
           />
-          <p class="field-hint" style="font-size:0.78rem;color:var(--ink-muted);margin-top:6px;line-height:1.45;">ชื่อนี้จะนำไปแสดงบนเกียรติบัตรเมื่อร่วมกิจกรรมเรียนรู้ เช่น AquaSeeker และ AquaQuest โดยสามารถเปลี่ยนภายหลังได้</p>
+          <p class="field-hint" id="nicknameHint">ชื่อนี้จะนำไปแสดงบนเกียรติบัตรเมื่อร่วมกิจกรรมเรียนรู้ เช่น AquaSeeker และ AquaQuest โดยสามารถเปลี่ยนภายหลังได้</p>
           <p class="field-error" id="nicknameError" role="alert">กรุณากรอกชื่อหรือชื่อเล่นก่อนเริ่มใช้งาน</p>
         </div>
 
-        <button type="submit" class="btn-primary">เริ่มต้นใช้งาน</button>
+        <button type="submit" class="btn-primary">
+          <span>เริ่มต้นใช้งาน</span>
+          <span class="btn-arrow" aria-hidden="true">→</span>
+        </button>
       </form>
 
       <div class="privacy-box">
@@ -1030,15 +1017,20 @@
         <div>
           <strong style="color:var(--ink-primary);display:block;margin-bottom:3px;">การคุ้มครองข้อมูลส่วนบุคคล PDPA</strong>
           <span>ชื่อที่คุณกรอกจะเก็บไว้เฉพาะบนอุปกรณ์ของคุณเพื่อแสดงบนเกียรติบัตร ระบบกลางนับเฉพาะจำนวนครั้งการเข้าใช้งานแบบไม่ระบุตัวตน และไม่เปิดเผยแก่บุคคลภายนอก</span>
-          <button type="button" onclick="openPdpaSheet()" style="display:inline-block;margin-top:6px;padding:0;border:none;background:none;color:var(--brand-primary);font-family:inherit;font-size:0.78rem;font-weight:600;text-decoration:underline;cursor:pointer;">อ่านรายละเอียด PDPA</button>
+          <div>
+            <button type="button" class="privacy-link" onclick="openPdpaSheet(this)">อ่านรายละเอียด PDPA</button>
+          </div>
         </div>
       </div>
 
-
+      <footer class="entry-org-foot">
+        อุทยานวิทยาศาสตร์พระจอมเกล้า ณ หว้ากอ<br />
+        กลุ่มพิพิธภัณฑ์สัตว์น้ำ
+      </footer>
     </main>
 
     <!-- =====================================================================
-         VIEW 2: VISITOR 4-APP HUB (STRICTLY READ-ONLY)
+         VIEW 2: VISITOR 5-APP HUB
          ===================================================================== -->
     <section class="view" id="viewHub" aria-label="หน้าหลักนักท่องเที่ยว">
       <div class="hub-header">
@@ -1048,84 +1040,94 @@
 
       <div class="session-bar">
         <span><strong>พิพิธภัณฑ์สัตว์น้ำหว้ากอ</strong></span>
-        <span>ไม่ระบุตัวตนตาม PDPA</span>
+        <span class="session-status"><span class="session-dot" aria-hidden="true"></span>ไม่ระบุตัวตนตาม PDPA</span>
       </div>
 
       <div class="section-heading">บริการความรู้และกิจกรรมสำหรับนักท่องเที่ยว 5 ระบบ</div>
 
       <div class="app-grid">
-        <!-- 1. AquaCodex (Real App — Visitor Read-Only Mode) -->
-        <button type="button" class="app-card span-full" onclick="openHybridSheet('codex')">
-          <div class="app-icon-float" aria-hidden="true">
-            <img src="https://waghoraquarium.github.io/WaghorHub/icons/app-aquacodex.png?v=1" alt="" width="44" height="44" style="width:44px;height:44px;object-fit:contain;background:transparent;" loading="eager" />
-          </div>
-          <div class="app-card-body">
-            <h2>AquaCodex</h2>
-            <p>คลังความรู้สัตว์น้ำ ภาพจริง และข้อมูลตู้จัดแสดง</p>
-          </div>
-          <div class="app-card-foot">
-            <span class="app-mode-pill">คลังความรู้</span>
-            <span>เปิดดู →</span>
-          </div>
-        </button>
-
-        <!-- 2. AquaSeeker (Real App — AI Scavenger Hunt Game) -->
-        <button type="button" class="app-card span-full" onclick="openHybridSheet('seeker')">
-          <div class="app-icon-float" aria-hidden="true">
-            <img src="https://waghoraquarium.github.io/WaghorHub/icons/app-aqua-seeker.png?v=1" alt="" width="44" height="44" style="width:44px;height:44px;object-fit:contain;background:transparent;" loading="eager" />
-          </div>
-          <div class="app-card-body">
-            <h2>AquaSeeker</h2>
-            <p>เกม AI สแกนค้นหาสัตว์น้ำปริศนาตามคำใบ้ พร้อมรับเกียรติบัตร</p>
-          </div>
-          <div class="app-card-foot">
-            <span class="app-mode-pill">เกม AI สแกน</span>
-            <span>เริ่มล่า →</span>
+        <!-- 1. AquaCodex -->
+        <button type="button" class="app-card" data-app="codex" onclick="openHybridSheet('codex', this)">
+          <div class="app-card-surface">
+            <div class="app-icon-float" aria-hidden="true">
+              <img src="https://waghoraquarium.github.io/WaghorHub/icons/app-aquacodex.png?v=1" alt="" width="46" height="46" loading="eager" />
+            </div>
+            <div class="app-card-body">
+              <h2>AquaCodex</h2>
+              <p>คลังความรู้สัตว์น้ำ ภาพจริง และข้อมูลตู้จัดแสดง</p>
+            </div>
+            <div class="app-card-foot">
+              <span class="app-mode-pill">คลังความรู้</span>
+              <span class="cta-line">เปิดดู <span class="cta-arrow" aria-hidden="true">→</span></span>
+            </div>
           </div>
         </button>
 
-        <!-- 3. AquaQuest (Real App — Quiz Mission) -->
-        <button type="button" class="app-card span-full" onclick="openHybridSheet('quest')">
-          <div class="app-icon-float" aria-hidden="true">
-            <img src="https://waghoraquarium.github.io/WaghorHub/icons/app-aqua-quest.png?v=5" alt="" width="44" height="44" style="width:44px;height:44px;object-fit:contain;background:transparent;" loading="eager" />
-          </div>
-          <div class="app-card-body">
-            <h2>AquaQuest</h2>
-            <p>ภารกิจตอบคำถามเรียนรู้ระหว่างเดินชมพิพิธภัณฑ์</p>
-          </div>
-          <div class="app-card-foot">
-            <span class="app-mode-pill">ภารกิจ</span>
-            <span>เริ่มเลย →</span>
-          </div>
-        </button>
-
-        <!-- 4. AquaChoice (Real App — Best Tank Vote) -->
-        <button type="button" class="app-card span-full" onclick="openHybridSheet('choice')">
-          <div class="app-icon-float" aria-hidden="true">
-            <img src="https://waghoraquarium.github.io/WaghorHub/icons/app-best-tank.png?v=5" alt="" width="44" height="44" style="width:44px;height:44px;object-fit:contain;background:transparent;" loading="eager" />
-          </div>
-          <div class="app-card-body">
-            <h2>AquaChoice</h2>
-            <p>โหวตตู้จัดแสดงสัตว์น้ำที่ชื่นชอบและดูอันดับตู้ยอดนิยม</p>
-          </div>
-          <div class="app-card-foot">
-            <span class="app-mode-pill">โหวตตู้โปรด</span>
-            <span>ร่วมโหวต →</span>
+        <!-- 2. AquaSeeker -->
+        <button type="button" class="app-card" data-app="seeker" onclick="openHybridSheet('seeker', this)">
+          <div class="app-card-surface">
+            <div class="app-icon-float" aria-hidden="true">
+              <img src="https://waghoraquarium.github.io/WaghorHub/icons/app-aqua-seeker.png?v=1" alt="" width="46" height="46" loading="eager" />
+            </div>
+            <div class="app-card-body">
+              <h2>AquaSeeker</h2>
+              <p>เกม AI สแกนค้นหาสัตว์น้ำปริศนาตามคำใบ้ พร้อมรับเกียรติบัตร</p>
+            </div>
+            <div class="app-card-foot">
+              <span class="app-mode-pill">เกม AI สแกน</span>
+              <span class="cta-line">เริ่มล่า <span class="cta-arrow" aria-hidden="true">→</span></span>
+            </div>
           </div>
         </button>
 
-        <!-- 5. AquaVoice (Real App — Satisfaction Survey) -->
-        <button type="button" class="app-card span-full" onclick="openHybridSheet('voice')">
-          <div class="app-icon-float" aria-hidden="true">
-            <img src="https://waghoraquarium.github.io/WaghorHub/icons/app-aqua-voice.png?v=2" alt="" width="44" height="44" style="width:44px;height:44px;object-fit:contain;background:transparent;" loading="eager" />
+        <!-- 3. AquaQuest -->
+        <button type="button" class="app-card" data-app="quest" onclick="openHybridSheet('quest', this)">
+          <div class="app-card-surface">
+            <div class="app-icon-float" aria-hidden="true">
+              <img src="https://waghoraquarium.github.io/WaghorHub/icons/app-aqua-quest.png?v=5" alt="" width="46" height="46" loading="eager" />
+            </div>
+            <div class="app-card-body">
+              <h2>AquaQuest</h2>
+              <p>ภารกิจตอบคำถามเรียนรู้ระหว่างเดินชมพิพิธภัณฑ์</p>
+            </div>
+            <div class="app-card-foot">
+              <span class="app-mode-pill">ภารกิจ</span>
+              <span class="cta-line">เริ่มเลย <span class="cta-arrow" aria-hidden="true">→</span></span>
+            </div>
           </div>
-          <div class="app-card-body">
-            <h2>AquaVoice</h2>
-            <p>ประเมินความพึงพอใจและฝากข้อเสนอแนะหลังเข้าชม</p>
+        </button>
+
+        <!-- 4. AquaChoice -->
+        <button type="button" class="app-card" data-app="choice" onclick="openHybridSheet('choice', this)">
+          <div class="app-card-surface">
+            <div class="app-icon-float" aria-hidden="true">
+              <img src="https://waghoraquarium.github.io/WaghorHub/icons/app-best-tank.png?v=5" alt="" width="46" height="46" loading="eager" />
+            </div>
+            <div class="app-card-body">
+              <h2>AquaChoice</h2>
+              <p>โหวตตู้จัดแสดงสัตว์น้ำที่ชื่นชอบและแจ้งจุดที่ควรปรับปรุง</p>
+            </div>
+            <div class="app-card-foot">
+              <span class="app-mode-pill">โหวตตู้โปรด</span>
+              <span class="cta-line">ร่วมโหวต <span class="cta-arrow" aria-hidden="true">→</span></span>
+            </div>
           </div>
-          <div class="app-card-foot">
-            <span class="app-mode-pill">ส่งความเห็น</span>
-            <span>ประเมิน →</span>
+        </button>
+
+        <!-- 5. AquaVoice -->
+        <button type="button" class="app-card" data-app="voice" onclick="openHybridSheet('voice', this)">
+          <div class="app-card-surface">
+            <div class="app-icon-float" aria-hidden="true">
+              <img src="https://waghoraquarium.github.io/WaghorHub/icons/app-aqua-voice.png?v=2" alt="" width="46" height="46" loading="eager" />
+            </div>
+            <div class="app-card-body">
+              <h2>AquaVoice</h2>
+              <p>ประเมินความพึงพอใจและฝากข้อเสนอแนะหลังเข้าชม</p>
+            </div>
+            <div class="app-card-foot">
+              <span class="app-mode-pill">ส่งความเห็น</span>
+              <span class="cta-line">ประเมิน <span class="cta-arrow" aria-hidden="true">→</span></span>
+            </div>
           </div>
         </button>
       </div>
@@ -1135,20 +1137,30 @@
         บริการความรู้และกิจกรรมเรียนรู้สำหรับผู้เข้าชม
       </footer>
     </section>
-
   </div>
 
   <!-- =======================================================================
-       BOTTOM SHEET MODAL (SPECIES READ-ONLY DETAIL & HYBRID LAUNCH SHEETS)
+       BOTTOM SHEET MODAL (APP LAUNCH & PDPA NOTICE)
        ======================================================================= -->
   <div class="sheet-backdrop" id="sheetBackdrop" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" onclick="closeSheetOnBackdrop(event)">
     <div class="sheet-panel" id="sheetPanel">
+      <div class="sheet-grab-zone" id="sheetGrabZone" aria-hidden="true">
+        <span class="sheet-grabber"></span>
+      </div>
       <div class="sheet-head">
-        <div>
-          <h2 id="sheetTitle">รายละเอียด</h2>
-          <div class="sci-sub" id="sheetSubtitle"></div>
+        <div class="sheet-title-wrap">
+          <img class="sheet-app-icon" id="sheetAppIcon" src="" alt="" width="42" height="42" />
+          <div style="min-width:0;">
+            <h2 id="sheetTitle">รายละเอียด</h2>
+            <div class="sci-sub" id="sheetSubtitle"></div>
+          </div>
         </div>
-        <button type="button" class="close-btn" onclick="closeSheet()" aria-label="ปิดหน้าต่าง">×</button>
+        <button type="button" class="close-btn" id="sheetCloseBtn" onclick="closeSheet()" aria-label="ปิดหน้าต่าง">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
       </div>
       <div id="sheetBody"></div>
     </div>
@@ -1173,8 +1185,23 @@
       storageKeyNick: 'waghor_visitor_nick_v1'
     };
 
+    const APP_ICON_MAP = {
+      codex: 'https://waghoraquarium.github.io/WaghorHub/icons/app-aquacodex.png?v=1',
+      seeker: 'https://waghoraquarium.github.io/WaghorHub/icons/app-aqua-seeker.png?v=1',
+      quest: 'https://waghoraquarium.github.io/WaghorHub/icons/app-aqua-quest.png?v=5',
+      choice: 'https://waghoraquarium.github.io/WaghorHub/icons/app-best-tank.png?v=5',
+      voice: 'https://waghoraquarium.github.io/WaghorHub/icons/app-aqua-voice.png?v=2'
+    };
+
     let currentNickname = '';
     let toastTimer = null;
+    let lastSheetTrigger = null;
+
+    function hapticTick(ms) {
+      try {
+        if (navigator.vibrate) navigator.vibrate(ms || 8);
+      } catch {}
+    }
 
     function escapeHtml(raw) {
       return String(raw == null ? '' : raw)
@@ -1183,6 +1210,11 @@
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
+    }
+
+    function getTodayKey() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
     }
 
     function loadStats() {
@@ -1205,9 +1237,7 @@
     function saveStats(stats) {
       try {
         localStorage.setItem(WAGHOR_VISITOR_CONFIG.storageKeyStats, JSON.stringify(stats));
-      } catch {
-        /* Ignore storage quota errors in restricted private browsing */
-      }
+      } catch {}
     }
 
     async function recordAnonymousVisit() {
@@ -1215,9 +1245,8 @@
       stats.totalVisits += 1;
       stats.todayVisits += 1;
       saveStats(stats);
-      updateStatUI(stats);
 
-      // Zero-PII (ADR 0001): Never send nickname or personal identifiers to waghor-api-gateway
+      // Zero-PII: Never send nickname or personal identifiers to waghor-api-gateway
       if (WAGHOR_VISITOR_CONFIG.visitApiEndpoint) {
         try {
           const res = await fetch(WAGHOR_VISITOR_CONFIG.visitApiEndpoint, {
@@ -1232,20 +1261,19 @@
               stats.todayVisits = data.today_visits;
               stats.totalVisits = data.total_visits;
               saveStats(stats);
-              updateStatUI(stats);
             }
           }
-        } catch {
-          /* Fail silently so visitor browsing is never blocked */
-        }
+        } catch {}
       }
       return stats;
     }
 
     function trackAppOpen(appName) {
-      const stats = loadStats();
-      stats.appClicks[appName] = (stats.appClicks[appName] || 0) + 1;
-      saveStats(stats);
+      try {
+        const stats = loadStats();
+        stats.appClicks[appName] = (stats.appClicks[appName] || 0) + 1;
+        saveStats(stats);
+      } catch {}
 
       if (WAGHOR_VISITOR_CONFIG.eventApiEndpoint) {
         try {
@@ -1259,41 +1287,77 @@
       }
     }
 
-    function updateStatUI() {
-      // ซ่อนจำนวนการเข้าใช้งานจากหน้าจอนักท่องเที่ยว (นับสถิติเบื้องหลังสำหรับระบบเจ้าหน้าที่เท่านั้น)
+    /* =========================================================================
+       SCROLL-REACTIVE TOPBAR
+       ========================================================================= */
+    const topbarEl = document.getElementById('topbar');
+    function syncTopbarElevation() {
+      if (!topbarEl) return;
+      topbarEl.classList.toggle('is-scrolled', window.scrollY > 8);
     }
+    window.addEventListener('scroll', syncTopbarElevation, { passive: true });
+    syncTopbarElevation();
 
     /* =========================================================================
        NAVIGATION & ENTRY FLOW
        ========================================================================= */
     function showView(viewId) {
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-      document.getElementById(viewId).classList.add('active');
+      const target = document.getElementById(viewId);
+      if (target) target.classList.add('active');
 
       const isEntry = viewId === 'viewEntry';
-      const badge = document.getElementById('topbarBadge'); if (badge) badge.style.display = isEntry ? 'inline-block' : 'none';
       document.getElementById('switchNickBtn').style.display = isEntry ? 'none' : 'inline-flex';
       window.scrollTo({ top: 0, behavior: 'auto' });
+      syncTopbarElevation();
     }
 
     function goToEntry() {
-      document.getElementById('nicknameInput').value = currentNickname;
+      hapticTick(6);
+      const inp = document.getElementById('nicknameInput');
+      inp.value = currentNickname;
+      updateCharCounter();
       showView('viewEntry');
+      setTimeout(() => inp.focus({ preventScroll: true }), 180);
     }
+
+    const nickInput = document.getElementById('nicknameInput');
+    const nickError = document.getElementById('nicknameError');
+    const charCounter = document.getElementById('charCounter');
+
+    function updateCharCounter() {
+      const len = nickInput.value.length;
+      charCounter.textContent = `${len}/50`;
+      charCounter.classList.toggle('visible', len >= 30);
+      charCounter.classList.toggle('near-limit', len >= 45);
+    }
+
+    nickInput.addEventListener('input', () => {
+      updateCharCounter();
+      if (nickInput.value.trim()) {
+        nickError.classList.remove('visible');
+        nickInput.removeAttribute('aria-invalid');
+      }
+    });
 
     document.getElementById('nicknameForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const input = document.getElementById('nicknameInput');
-      const err = document.getElementById('nicknameError');
-      const value = input.value.trim().slice(0, 50);
+      const value = nickInput.value.trim().slice(0, 50);
 
       if (!value) {
-        err.classList.add('visible');
-        input.focus();
+        nickError.classList.add('visible');
+        nickInput.setAttribute('aria-invalid', 'true');
+        nickInput.classList.remove('shake');
+        void nickInput.offsetWidth;
+        nickInput.classList.add('shake');
+        hapticTick(20);
+        nickInput.focus();
         return;
       }
 
-      err.classList.remove('visible');
+      nickError.classList.remove('visible');
+      nickInput.removeAttribute('aria-invalid');
+      hapticTick(10);
       currentNickname = value;
       try {
         sessionStorage.setItem(WAGHOR_VISITOR_CONFIG.storageKeyNick, value);
@@ -1301,105 +1365,118 @@
 
       document.getElementById('hubNickname').textContent = value;
       showView('viewHub');
-      const stats = await recordAnonymousVisit();
+      recordAnonymousVisit();
       showToast(`ยินดีต้อนรับคุณ ${value}`);
     });
 
     /* =========================================================================
-       APP LAUNCH SHEETS — ALL 4 PRODUCTION VISITOR APPS
+       BOTTOM SHEET LAUNCHERS — ALL 5 PRODUCTION APPS
        ========================================================================= */
-    function openHybridSheet(type) {
+    function openHybridSheet(type, triggerEl) {
+      hapticTick(8);
+      lastSheetTrigger = triggerEl || document.activeElement;
       const safeNick = currentNickname || 'นักสำรวจหว้ากอ';
       const nickParam = encodeURIComponent(safeNick);
 
-      if (type === 'codex') {
-        trackAppOpen('AquaCodex');
-        const targetUrl = `${WAGHOR_VISITOR_CONFIG.aquaCodexBaseUrl}?mode=visitor`;
-        document.getElementById('sheetTitle').textContent = 'AquaCodex — คลังความรู้สัตว์น้ำ';
-        document.getElementById('sheetSubtitle').textContent = 'คลังความรู้สัตว์น้ำ พิพิธภัณฑ์สัตว์น้ำหว้ากอ';
-        document.getElementById('sheetBody').innerHTML = `
-          <p style="font-size:0.88rem;color:var(--ink-secondary);margin-bottom:14px;line-height:1.6;">
-            เปิดดูข้อมูลสายพันธุ์สัตว์น้ำ ภาพถ่ายจริง และรายละเอียดประจำตู้จัดแสดงแบบอ่านอย่างเดียว พร้อมปุ่มกลับหน้าหลักนักท่องเที่ยว
-          </p>
-          <a class="btn-primary" style="text-decoration:none;margin-bottom:10px;" href="${escapeHtml(targetUrl)}" rel="noopener noreferrer">เปิดคลังความรู้ AquaCodex →</a>
-          <button type="button" class="btn-secondary" onclick="closeSheet()">ปิดหน้าต่าง</button>
-        `;
-      } else if (type === 'seeker') {
-        trackAppOpen('AquaSeeker');
-        const targetUrl = `${WAGHOR_VISITOR_CONFIG.aquaSeekerBaseUrl}?mode=visitor&nick=${nickParam}`;
-        document.getElementById('sheetTitle').textContent = 'AquaSeeker — ปฏิบัติการนักค้นหาสัตว์น้ำปริศนา';
-        document.getElementById('sheetSubtitle').textContent = 'เกม AI สแกนค้นหาสัตว์น้ำตามคำใบ้';
-        document.getElementById('sheetBody').innerHTML = `
-          <p style="font-size:0.88rem;color:var(--ink-secondary);margin-bottom:14px;line-height:1.6;">
-            ใช้กล้องมือถือสแกนค้นหาสัตว์น้ำปริศนาตามคำใบ้ โดยระบบจะเติมชื่อ <strong>"${escapeHtml(safeNick)}"</strong> ไว้สำหรับออกเกียรติบัตรเมื่อผ่านภารกิจ
-          </p>
-          <a class="btn-primary" style="text-decoration:none;margin-bottom:10px;" href="${escapeHtml(targetUrl)}" rel="noopener noreferrer">เข้าสู่เกม AquaSeeker →</a>
-          <button type="button" class="btn-secondary" onclick="closeSheet()">ปิดหน้าต่าง</button>
-        `;
-      } else if (type === 'quest') {
-        trackAppOpen('AquaQuest');
-        const targetUrl = `${WAGHOR_VISITOR_CONFIG.aquaQuestBaseUrl}?mode=visitor&nick=${nickParam}`;
-        document.getElementById('sheetTitle').textContent = 'AquaQuest — ภารกิจพิชิตความรู้';
-        document.getElementById('sheetSubtitle').textContent = 'ภารกิจตอบคำถามเรียนรู้ระหว่างเดินชมพิพิธภัณฑ์';
-        document.getElementById('sheetBody').innerHTML = `
-          <p style="font-size:0.88rem;color:var(--ink-secondary);margin-bottom:14px;line-height:1.6;">
-            ระบบจะส่งชื่อ <strong>"${escapeHtml(safeNick)}"</strong> ไปแสดงบนเกียรติบัตรเมื่อผ่านภารกิจครบ 7 ด่าน พร้อมเข้าเล่นได้ทันที
-          </p>
-          <a class="btn-primary" style="text-decoration:none;margin-bottom:10px;" href="${escapeHtml(targetUrl)}" rel="noopener noreferrer">เริ่มภารกิจ AquaQuest →</a>
-          <button type="button" class="btn-secondary" onclick="closeSheet()">ปิดหน้าต่าง</button>
-        `;
-      } else if (type === 'choice') {
-        trackAppOpen('AquaChoice');
-        const targetUrl = `${WAGHOR_VISITOR_CONFIG.aquaChoiceBaseUrl}?mode=visitor`;
-        document.getElementById('sheetTitle').textContent = 'AquaChoice — โหวตตู้จัดแสดงขวัญใจมหาชน';
-        document.getElementById('sheetSubtitle').textContent = 'ร่วมโหวตตู้สัตว์น้ำที่ประทับใจและดูอันดับตู้ยอดนิยม';
-        document.getElementById('sheetBody').innerHTML = `
-          <p style="font-size:0.88rem;color:var(--ink-secondary);margin-bottom:14px;line-height:1.6;">
-            เลือกโหวตตู้จัดแสดงที่ชื่นชอบที่สุด แจ้งจุดที่ควรปรับปรุง และติดตามอันดับตู้ยอดนิยมได้แบบเรียลไทม์
-          </p>
-          <a class="btn-primary" style="text-decoration:none;margin-bottom:10px;" href="${escapeHtml(targetUrl)}" rel="noopener noreferrer">เปิดหน้าโหวต AquaChoice →</a>
-          <button type="button" class="btn-secondary" onclick="closeSheet()">ปิดหน้าต่าง</button>
-        `;
+      const iconEl = document.getElementById('sheetAppIcon');
+      if (APP_ICON_MAP[type]) {
+        iconEl.src = APP_ICON_MAP[type];
+        iconEl.classList.add('visible');
       } else {
-        trackAppOpen('AquaVoice');
-        const targetUrl = `${WAGHOR_VISITOR_CONFIG.aquaVoiceBaseUrl}?mode=visitor&nick=${nickParam}`;
-        document.getElementById('sheetTitle').textContent = 'AquaVoice — เสียงจากนักท่องเที่ยว';
-        document.getElementById('sheetSubtitle').textContent = 'แบบประเมินความพึงพอใจหลังเข้าชมพิพิธภัณฑ์';
-        document.getElementById('sheetBody').innerHTML = `
-          <p style="font-size:0.88rem;color:var(--ink-secondary);margin-bottom:14px;line-height:1.6;">
-            ร่วมประเมินความพึงพอใจและฝากข้อเสนอแนะเพื่อพัฒนาการให้บริการ ใช้เวลาไม่ถึง 1 นาที และไม่บันทึกชื่อลงฐานข้อมูล
-          </p>
-          <a class="btn-primary" style="text-decoration:none;margin-bottom:10px;" href="${escapeHtml(targetUrl)}" rel="noopener noreferrer">เปิดแบบประเมิน AquaVoice →</a>
-          <button type="button" class="btn-secondary" onclick="closeSheet()">ปิดหน้าต่าง</button>
-        `;
+        iconEl.classList.remove('visible');
       }
+
+      const specs = {
+        codex: {
+          track: 'AquaCodex',
+          title: 'AquaCodex — คลังความรู้สัตว์น้ำ',
+          sub: 'คลังความรู้สัตว์น้ำ พิพิธภัณฑ์สัตว์น้ำหว้ากอ',
+          desc: 'เปิดดูข้อมูลสายพันธุ์สัตว์น้ำ ภาพถ่ายจริง และรายละเอียดประจำตู้จัดแสดงแบบอ่านอย่างเดียว พร้อมปุ่มกลับหน้าหลัก',
+          url: `${WAGHOR_VISITOR_CONFIG.aquaCodexBaseUrl}?mode=visitor`,
+          cta: 'เปิดคลังความรู้ AquaCodex'
+        },
+        seeker: {
+          track: 'AquaSeeker',
+          title: 'AquaSeeker — ปฏิบัติการนักค้นหาสัตว์น้ำปริศนา',
+          sub: 'เกม AI สแกนค้นหาสัตว์น้ำตามคำใบ้',
+          desc: `ใช้กล้องมือถือสแกนค้นหาสัตว์น้ำปริศนาตามคำใบ้ โดยระบบจะเติมชื่อ <strong>"${escapeHtml(safeNick)}"</strong> ไว้สำหรับออกเกียรติบัตรเมื่อผ่านภารกิจ`,
+          url: `${WAGHOR_VISITOR_CONFIG.aquaSeekerBaseUrl}?mode=visitor&nick=${nickParam}`,
+          cta: 'เข้าสู่เกม AquaSeeker'
+        },
+        quest: {
+          track: 'AquaQuest',
+          title: 'AquaQuest — ภารกิจพิชิตความรู้',
+          sub: 'ภารกิจตอบคำถามเรียนรู้ระหว่างเดินชมพิพิธภัณฑ์',
+          desc: `ระบบจะส่งชื่อ <strong>"${escapeHtml(safeNick)}"</strong> ไปแสดงบนเกียรติบัตรเมื่อผ่านภารกิจครบ 7 ด่าน พร้อมเข้าเล่นได้ทันที`,
+          url: `${WAGHOR_VISITOR_CONFIG.aquaQuestBaseUrl}?mode=visitor&nick=${nickParam}`,
+          cta: 'เริ่มภารกิจ AquaQuest'
+        },
+        choice: {
+          track: 'AquaChoice',
+          title: 'AquaChoice — โหวตตู้จัดแสดงขวัญใจมหาชน',
+          sub: 'ร่วมโหวตตู้สัตว์น้ำที่ประทับใจ',
+          desc: 'เลือกโหวตตู้จัดแสดงที่ชื่นชอบที่สุด แจ้งจุดที่ควรปรับปรุง และฝากข้อเสนอแนะถึงพิพิธภัณฑ์',
+          url: `${WAGHOR_VISITOR_CONFIG.aquaChoiceBaseUrl}?mode=visitor`,
+          cta: 'เปิดหน้าโหวต AquaChoice'
+        },
+        voice: {
+          track: 'AquaVoice',
+          title: 'AquaVoice — เสียงจากนักท่องเที่ยว',
+          sub: 'แบบประเมินความพึงพอใจหลังเข้าชมพิพิธภัณฑ์',
+          desc: 'ร่วมประเมินความพึงพอใจและฝากข้อเสนอแนะเพื่อพัฒนาการให้บริการ ใช้เวลาไม่ถึง 1 นาที และไม่บันทึกชื่อลงฐานข้อมูล',
+          url: `${WAGHOR_VISITOR_CONFIG.aquaVoiceBaseUrl}?mode=visitor&nick=${nickParam}`,
+          cta: 'เปิดแบบประเมิน AquaVoice'
+        }
+      };
+
+      const item = specs[type] || specs.voice;
+      trackAppOpen(item.track);
+
+      document.getElementById('sheetTitle').textContent = item.title;
+      document.getElementById('sheetSubtitle').textContent = item.sub;
+      document.getElementById('sheetBody').innerHTML = `
+        <p class="sheet-desc">${item.desc}</p>
+        <div class="sheet-actions">
+          <a class="btn-primary" href="${escapeHtml(item.url)}" rel="noopener noreferrer">
+            <span>${escapeHtml(item.cta)}</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </a>
+          <button type="button" class="btn-secondary" onclick="closeSheet()">ปิดหน้าต่าง</button>
+        </div>
+      `;
 
       openSheet();
     }
 
     /* =========================================================================
-       PDPA NOTICE BOTTOM SHEET (พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562)
+       PDPA NOTICE BOTTOM SHEET
        ========================================================================= */
-    function openPdpaSheet() {
+    function openPdpaSheet(triggerEl) {
+      hapticTick(8);
+      lastSheetTrigger = triggerEl || document.activeElement;
+      document.getElementById('sheetAppIcon').classList.remove('visible');
       document.getElementById('sheetTitle').textContent = 'การคุ้มครองข้อมูลส่วนบุคคล PDPA';
       document.getElementById('sheetSubtitle').textContent = 'พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562';
       document.getElementById('sheetBody').innerHTML = `
         <div style="display:flex;flex-direction:column;gap:12px;font-size:0.86rem;color:var(--ink-secondary);line-height:1.6;">
           <div class="detail-cell">
             <span>ข้อมูลที่จัดเก็บ</span>
-            <strong style="font-weight:600;">ฐานข้อมูลกลางเก็บเฉพาะจำนวนครั้งการเข้าใช้งาน ส่วนชื่อจะเก็บไว้เฉพาะในเบราว์เซอร์บนอุปกรณ์ของคุณ</strong>
+            <strong>ฐานข้อมูลกลางเก็บเฉพาะจำนวนครั้งการเข้าใช้งาน ส่วนชื่อจะเก็บไว้เฉพาะในเบราว์เซอร์บนอุปกรณ์ของคุณ</strong>
           </div>
           <div class="detail-cell">
             <span>วัตถุประสงค์การใช้งาน</span>
-            <strong style="font-weight:600;">1. แสดงชื่อบนเกียรติบัตรการเรียนรู้ เช่น AquaQuest<br />2. สรุปสถิติผู้เข้าใช้งานเพื่อพัฒนาบริการความรู้ของพิพิธภัณฑ์</strong>
+            <strong>1. แสดงชื่อบนเกียรติบัตรการเรียนรู้ เช่น AquaQuest<br />2. สรุปสถิติผู้เข้าใช้งานเพื่อพัฒนาบริการความรู้ของพิพิธภัณฑ์</strong>
           </div>
           <div class="detail-cell">
             <span>ข้อมูลที่ระบบไม่จัดเก็บ</span>
-            <strong style="font-weight:600;">ไม่เก็บเลขประจำตัวประชาชน เบอร์โทรศัพท์ อีเมล รหัสผ่าน หรือพิกัดตำแหน่งส่วนตัว</strong>
+            <strong>ไม่เก็บเลขประจำตัวประชาชน เบอร์โทรศัพท์ อีเมล รหัสผ่าน หรือพิกัดตำแหน่งส่วนตัว</strong>
           </div>
           <p style="font-size:0.82rem;color:var(--ink-secondary);">
             การกรอกชื่อถือเป็นความยินยอมให้ใช้ชื่อดังกล่าวในการแสดงผลบนเกียรติบัตรและนับสถิติการใช้งานเท่านั้น โดยสามารถกด <strong>"เปลี่ยนชื่อ"</strong> ได้ตลอดเวลา ข้อมูลสถิติบนอุปกรณ์จะถูกเก็บไว้ในเบราว์เซอร์ของคุณและไม่นำไปเปิดเผยหรือจำหน่ายแก่บุคคลภายนอก
           </p>
+          <div class="sheet-actions" style="margin-top:4px;">
+            <button type="button" class="btn-secondary" onclick="closeSheet()">เข้าใจแล้ว</button>
+          </div>
           <p class="readonly-foot">กลุ่มพิพิธภัณฑ์สัตว์น้ำ อุทยานวิทยาศาสตร์พระจอมเกล้า ณ หว้ากอ</p>
         </div>
       `;
@@ -1407,15 +1484,34 @@
     }
 
     /* =========================================================================
-       SHEET & TOAST HELPERS
+       BOTTOM SHEET CONTROLLER — Focus Management + Swipe-to-Dismiss
        ========================================================================= */
+    const sheetBackdrop = document.getElementById('sheetBackdrop');
+    const sheetPanel = document.getElementById('sheetPanel');
+    const sheetGrabZone = document.getElementById('sheetGrabZone');
+
     function openSheet() {
       document.getElementById('toast').classList.remove('show');
-      document.getElementById('sheetBackdrop').classList.add('open');
+      sheetPanel.style.transform = '';
+      sheetBackdrop.style.backgroundColor = '';
+      sheetBackdrop.classList.add('open');
+      document.body.classList.add('sheet-open');
+      setTimeout(() => {
+        const primary = sheetPanel.querySelector('.btn-primary, .close-btn');
+        if (primary) primary.focus({ preventScroll: true });
+      }, 120);
     }
 
     function closeSheet() {
-      document.getElementById('sheetBackdrop').classList.remove('open');
+      if (!sheetBackdrop.classList.contains('open')) return;
+      sheetPanel.classList.remove('dragging');
+      sheetPanel.style.transform = '';
+      sheetBackdrop.style.backgroundColor = '';
+      sheetBackdrop.classList.remove('open');
+      document.body.classList.remove('sheet-open');
+      if (lastSheetTrigger && typeof lastSheetTrigger.focus === 'function') {
+        lastSheetTrigger.focus({ preventScroll: true });
+      }
     }
 
     function closeSheetOnBackdrop(e) {
@@ -1426,12 +1522,60 @@
       if (e.key === 'Escape') closeSheet();
     });
 
+    /* Touch swipe-to-dismiss with velocity & backdrop fade */
+    let dragStartY = 0;
+    let dragCurrentY = 0;
+    let dragStartTime = 0;
+    let isDraggingSheet = false;
+
+    function onDragStart(clientY) {
+      dragStartY = clientY;
+      dragCurrentY = 0;
+      dragStartTime = performance.now();
+      isDraggingSheet = true;
+      sheetPanel.classList.add('dragging');
+    }
+
+    function onDragMove(clientY) {
+      if (!isDraggingSheet) return;
+      const dy = Math.max(0, clientY - dragStartY);
+      dragCurrentY = dy;
+      sheetPanel.style.transform = `translateY(${dy}px)`;
+      const fade = Math.max(0.08, 0.46 - (dy / 360) * 0.38);
+      sheetBackdrop.style.backgroundColor = `rgba(11, 37, 56, ${fade.toFixed(3)})`;
+    }
+
+    function onDragEnd() {
+      if (!isDraggingSheet) return;
+      isDraggingSheet = false;
+      sheetPanel.classList.remove('dragging');
+      const elapsed = Math.max(1, performance.now() - dragStartTime);
+      const velocity = dragCurrentY / elapsed;
+      if (dragCurrentY > 96 || velocity > 0.55) {
+        hapticTick(6);
+        closeSheet();
+      } else {
+        sheetPanel.style.transform = '';
+        sheetBackdrop.style.backgroundColor = '';
+      }
+    }
+
+    sheetGrabZone.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 1) onDragStart(e.touches[0].clientY);
+    }, { passive: true });
+    sheetGrabZone.addEventListener('touchmove', (e) => {
+      if (e.touches.length === 1) onDragMove(e.touches[0].clientY);
+    }, { passive: true });
+    sheetGrabZone.addEventListener('touchend', onDragEnd);
+    sheetGrabZone.addEventListener('touchcancel', onDragEnd);
+
+    /* Toast */
     function showToast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
     }
 
     /* Initialize */
@@ -1439,8 +1583,8 @@
       const savedNick = sessionStorage.getItem(WAGHOR_VISITOR_CONFIG.storageKeyNick);
       if (savedNick) {
         currentNickname = savedNick.slice(0, 50);
-        const inp = document.getElementById('nicknameInput');
-        if (inp) inp.value = currentNickname;
+        nickInput.value = currentNickname;
+        updateCharCounter();
         const params = new URLSearchParams(window.location.search);
         if (params.get('view') === 'hub') {
           document.getElementById('hubNickname').textContent = currentNickname;
@@ -1448,7 +1592,6 @@
         }
       }
     } catch {}
-    updateStatUI(loadStats());
 
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {

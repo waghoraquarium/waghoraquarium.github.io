@@ -40,6 +40,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://script.google.com" />
   <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin />
+  <link rel="preconnect" href="https://waghor-api-gateway.waghoraquarium.workers.dev" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../shared/auth/waghor_auth.css?v=20261228" />
   <script src="../shared/auth/waghor_auth.js?v=20261228"></script>
@@ -6973,12 +6975,21 @@ html[data-theme="dark"] #aiPreviewWrap {
       } catch (err) {
         console.error('WaghorHub splash sessionStorage write failed:', err);
       }
+      var hasOptimisticSession = false;
+      try {
+        hasOptimisticSession = Boolean(localStorage.getItem('waghor_sso_session'));
+      } catch (err) {
+        console.error('WaghorHub splash session check failed:', err);
+      }
       var pctEl = document.getElementById('wgSplashPct');
       var txtEl = document.getElementById('wgSplashText');
       var dismissed = false;
       var autoTimer = null;
       var rafId = null;
-      var durationMs = 3000;
+      var durationMs = hasOptimisticSession ? 280 : 560;
+      var holdMs = hasOptimisticSession ? 40 : 80;
+      var fadeRemoveMs = hasOptimisticSession ? 180 : 220;
+      el.style.transition = 'opacity ' + fadeRemoveMs + 'ms ease, visibility ' + fadeRemoveMs + 'ms ease';
       var dismiss = function () {
         if (dismissed) return;
         dismissed = true;
@@ -6993,7 +7004,7 @@ html[data-theme="dark"] #aiPreviewWrap {
         el.classList.add('is-hidden');
         setTimeout(function () {
           if (el && el.parentNode) el.remove();
-        }, 460);
+        }, fadeRemoveMs + 20);
       };
       el.addEventListener('click', dismiss, { once: true });
       var start = performance.now();
@@ -7010,11 +7021,11 @@ html[data-theme="dark"] #aiPreviewWrap {
           rafId = requestAnimationFrame(tick);
         } else {
           rafId = null;
-          autoTimer = setTimeout(dismiss, 180);
+          autoTimer = setTimeout(dismiss, holdMs);
         }
       };
       rafId = requestAnimationFrame(tick);
-      autoTimer = setTimeout(dismiss, durationMs + 400);
+      autoTimer = setTimeout(dismiss, durationMs + holdMs + 40);
     })();
   </script>
   <a class="skip-link" href="#mainContent">ข้ามไปยังรายการแอป</a>
@@ -8308,7 +8319,7 @@ html[data-theme="dark"] #aiPreviewWrap {
       fallbackIcon: "i-check-list",
       category: "exhibit",
       audience: "เฉพาะเจ้าหน้าที่",
-      url: "../Waghor_AquaCheck/",
+      url: "https://waghoraquarium.github.io/Waghor_AquaCheck/",
       badge: "Staff Only",
       permKey: "Perm_AquaCheck",
       color: "#0EA5E9",
@@ -8322,7 +8333,7 @@ html[data-theme="dark"] #aiPreviewWrap {
       fallbackIcon: "i-droplet",
       category: "exhibit",
       audience: "เฉพาะเจ้าหน้าที่",
-      url: "../AquaCare/",
+      url: "https://waghoraquarium.github.io/AquaCare/",
       badge: "New",
       permKey: "Perm_AquaCare",
       color: "#0284C7",
@@ -8336,7 +8347,7 @@ html[data-theme="dark"] #aiPreviewWrap {
       fallbackIcon: "i-fish",
       category: "exhibit",
       audience: "เฉพาะเจ้าหน้าที่",
-      url: "../Waghor_AquaLog/",
+      url: "https://waghoraquarium.github.io/Waghor_AquaLog/",
       badge: "New",
       permKey: "Perm_AquaLog",
       color: "#1D4ED8",
@@ -8380,7 +8391,7 @@ html[data-theme="dark"] #aiPreviewWrap {
       fallbackIcon: "i-calendar",
       category: "visitor",
       audience: "เฉพาะเจ้าหน้าที่",
-      url: "../Waghor_AquaSchedule/",
+      url: "https://waghoraquarium.github.io/Waghor_AquaSchedule/",
       badge: "Live",
       color: "#059669",
       keywords: ["ตารางนำชม", "นำชม", "คณะเข้าชม", "สถิติ", "ตาราง", "google sheet", "รอบเข้าชม"]
@@ -8419,7 +8430,7 @@ html[data-theme="dark"] #aiPreviewWrap {
       fallbackIcon: "i-award",
       category: "visitor",
       audience: "เฉพาะเจ้าหน้าที่",
-      url: "../Waghor_AquaQuest_Admin/",
+      url: "https://waghoraquarium.github.io/Waghor_AquaQuest_Admin/",
       badge: "Staff Only",
       permKey: "Perm_QuestAdmin",
       color: "#0284C7",
@@ -8433,7 +8444,7 @@ html[data-theme="dark"] #aiPreviewWrap {
       fallbackIcon: "i-heart",
       category: "visitor",
       audience: "สำหรับผู้เข้าชม",
-      url: "../Waghor_AquaChoice/",
+      url: "https://waghoraquarium.github.io/Waghor_AquaChoice/",
       badge: "Live",
       color: "#0891B2",
       keywords: ["aquachoice", "choice", "vote", "โหวต", "ตู้ปลา", "ตู้ขวัญใจมหาชน", "ขวัญใจมหาชน", "แทงค์", "ปลาที่ชอบ", "best tank"]
@@ -8476,7 +8487,7 @@ html[data-theme="dark"] #aiPreviewWrap {
       fallbackIcon: "i-image",
       category: "media",
       audience: "เฉพาะเจ้าหน้าที่",
-      url: "../HEICtoJPG/",
+      url: "https://waghoraquarium.github.io/HEICtoJPG/",
       badge: "New",
       color: "#6366F1",
       keywords: ["heic", "jpg", "jpeg", "แปลงไฟล์", "รูปภาพ", "ภาพ", "convert", "iphone", "image"]
@@ -8504,7 +8515,7 @@ html[data-theme="dark"] #aiPreviewWrap {
       fallbackIcon: "i-wrench",
       category: "admin",
       audience: "เฉพาะเจ้าหน้าที่",
-      url: "../Waghor_AquaService/",
+      url: "https://waghoraquarium.github.io/Waghor_AquaService/",
       badge: "Live",
       permKey: "Perm_Repair",
       color: "#D97706",
@@ -9022,8 +9033,41 @@ html[data-theme="dark"] #aiPreviewWrap {
       }
     }
 
+    /* ---------- Shared in-memory cache/dedup for AquaCare getDailySummary (15s TTL) ---------- */
+    window.__wgFetchAquaCareDailySummary = function wgFetchAquaCareDailySummary(careUrl, token, opts) {
+      if (!careUrl || !token) return Promise.resolve(null);
+      const nocache = Boolean(opts && opts.nocache);
+      const TTL_MS = 15000;
+      const cacheKey = `${careUrl}::${token}`;
+      const store = window.__wgSharedDailySummaryCache || (window.__wgSharedDailySummaryCache = Object.create(null));
+      const now = Date.now();
+      const existing = store[cacheKey];
+      if (!nocache && existing && (now - existing.ts) < TTL_MS) {
+        return existing.promise;
+      }
+      const endpoint = careUrl + "?action=getDailySummary&token=" + encodeURIComponent(token) + (nocache ? "&nocache=1" : "");
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 15000);
+      const promise = fetch(endpoint, { cache: "no-store", signal: ctrl.signal })
+        .then(async (res) => {
+          clearTimeout(timer);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return await res.json();
+        })
+        .catch((err) => {
+          clearTimeout(timer);
+          if (store[cacheKey] && store[cacheKey].promise === promise) {
+            delete store[cacheKey];
+          }
+          throw err;
+        });
+      store[cacheKey] = { ts: now, promise };
+      window.__wgSharedDailySummaryPromise = promise;
+      return promise;
+    };
+
     /* ---------- Icon Element Builder (Real PNG with clean SVG fallback) ---------- */
-    function buildIconNode(app, sizePx, wrapperClass) {
+    function buildIconNode(app, sizePx, wrapperClass, isEager = false, fetchPriority = "auto") {
       const box = document.createElement("div");
       box.className = wrapperClass;
       box.style.setProperty("--icon-bg", app.color || "#0B1F3A");
@@ -9042,7 +9086,9 @@ html[data-theme="dark"] #aiPreviewWrap {
         img.alt = "";
         img.width = sizePx;
         img.height = sizePx;
-        img.loading = "lazy";
+        img.decoding = "async";
+        img.loading = isEager ? "eager" : "lazy";
+        img.fetchPriority = fetchPriority || "auto";
         let removed = false;
         const onImgLoad = () => {
           if (img.naturalWidth <= 0) return;
@@ -9074,7 +9120,7 @@ html[data-theme="dark"] #aiPreviewWrap {
       const favApps = getPermittedApps().filter(a => favSet.has(a.id));
       el.pinnedShelf.classList.toggle("show", favApps.length > 0);
       el.pinnedList.textContent = "";
-      favApps.forEach(app => {
+      favApps.forEach((app, idx) => {
         const a = document.createElement("a");
         a.className = "pinned-item";
         const safeUrl = resolveSafeHttpUrl(app.url) || "#";
@@ -9083,7 +9129,7 @@ html[data-theme="dark"] #aiPreviewWrap {
           a.target = "_blank";
           a.rel = "noopener noreferrer";
         }
-        a.appendChild(buildIconNode(app, 28, "pinned-mini-icon"));
+        a.appendChild(buildIconNode(app, 28, "pinned-mini-icon", true, idx < 6 ? "high" : "auto"));
         const span = document.createElement("span");
         span.textContent = app.title;
         a.appendChild(span);
@@ -9181,7 +9227,7 @@ html[data-theme="dark"] #aiPreviewWrap {
       const officeOpen = isOfficeHoursNow();
       el.grid.textContent = "";
 
-      apps.forEach(app => {
+      apps.forEach((app, idx) => {
         const badgeClass = BADGE_STYLES[app.badge] || "badge--beta";
         const isLocked = isAppLocked(app);
         const isFav = !isLocked && permittedFavSet.has(app.id);
@@ -9199,7 +9245,7 @@ html[data-theme="dark"] #aiPreviewWrap {
 
         const main = document.createElement("div");
         main.className = "app-card-main";
-        const iconNode = buildIconNode(app, 74, "app-icon");
+        const iconNode = buildIconNode(app, 74, "app-icon", idx < 9, idx < 6 ? "high" : "auto");
         if (isLocked) {
           const lockWrap = document.createElement("div");
           lockWrap.className = "app-lock-wrap";
@@ -11120,20 +11166,26 @@ html[data-theme="dark"] #aiPreviewWrap {
         actionState.inFlightControllers.push(ctrl);
         const timer = setTimeout(() => ctrl.abort(), HUB_CONFIG.actionTimeoutMs);
         try {
-          const res = await fetch(source.url, {
-            method: "POST",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            signal: ctrl.signal,
-            body: JSON.stringify({
-              action: source.action,
-              sessionToken: token,
-              sso_token: token,
-              nocache: Boolean(nocache && attempt === 0)
-            })
-          });
-          clearTimeout(timer);
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          const data = await res.json();
+          let data;
+          if (source.id === "aquacare" && source.action === "getDailySummary" && typeof window.__wgFetchAquaCareDailySummary === "function") {
+            data = await window.__wgFetchAquaCareDailySummary(source.url, token, { nocache: Boolean(nocache || attempt > 0) });
+            clearTimeout(timer);
+          } else {
+            const res = await fetch(source.url, {
+              method: "POST",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              signal: ctrl.signal,
+              body: JSON.stringify({
+                action: source.action,
+                sessionToken: token,
+                sso_token: token,
+                nocache: Boolean(nocache && attempt === 0)
+              })
+            });
+            clearTimeout(timer);
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            data = await res.json();
+          }
           return { ok: true, source, items: normalizeActionItems(source, data) };
         } catch (err) {
           clearTimeout(timer);
@@ -17580,9 +17632,31 @@ html[data-theme="dark"] #aiPreviewWrap {
         });
         return;
       }
-      nodes.forEach((el, idx) => {
+      const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+      let cardIndex = 0;
+      let deferredIdx = 0;
+      nodes.forEach((el) => {
         if (el.classList.contains("sc-anim-in")) return;
-        el.style.transitionDelay = Math.min(idx * 65, 420) + "ms";
+        const isAppCard = el.classList.contains("app-card");
+        const isPinned = el.classList.contains("pinned-shelf");
+        if (isAppCard) {
+          const currentCardIdx = cardIndex++;
+          if (currentCardIdx < 9) {
+            el.style.transitionDelay = "";
+            el.classList.remove("sc-anim-init");
+            el.classList.add("sc-anim-in");
+            return;
+          }
+        }
+        const rect = el.getBoundingClientRect();
+        if (isPinned || (rect.height > 0 && rect.top < vh)) {
+          el.style.transitionDelay = "";
+          el.classList.remove("sc-anim-init");
+          el.classList.add("sc-anim-in");
+          return;
+        }
+        el.style.transitionDelay = Math.min(deferredIdx * 40, 200) + "ms";
+        deferredIdx++;
         el.classList.add("sc-anim-init");
         io.observe(el);
       });
@@ -17698,17 +17772,11 @@ html[data-theme="dark"] #aiPreviewWrap {
       var heroTop = pick('#heroStage .hero-top-row');
       var heroStats = pick('#heroStage .hero-stat');
       var actionCards = pick('.action-pair-card');
-      var controls = pick('#pinnedShelf, .search-row, #filterBarWrap');
-      var appCards = pick('#appGrid > *', 18);
 
       tl.addLabel('hero');
-      if (heroTop.length) tl.from(heroTop, { y: 16, opacity: 0, duration: 0.42 }, 'hero');
-      if (heroStats.length) tl.from(heroStats, { y: 12, opacity: 0, duration: 0.34, stagger: 0.065 }, 'hero+=0.14');
-      if (actionCards.length) tl.from(actionCards, { y: 14, opacity: 0, duration: 0.34, stagger: 0.075 }, 'hero+=0.2');
-      tl.addLabel('controls', '-=0.18');
-      if (controls.length) tl.from(controls, { y: 12, opacity: 0, duration: 0.32, stagger: 0.06 }, 'controls');
-      tl.addLabel('cards', '-=0.16');
-      if (appCards.length) tl.from(appCards, { y: 18, opacity: 0, scale: 0.97, duration: 0.36, stagger: 0.05 }, 'cards');
+      if (heroTop.length) tl.from(heroTop, { y: 12, opacity: 0, duration: 0.28 }, 'hero');
+      if (heroStats.length) tl.from(heroStats, { y: 8, opacity: 0, duration: 0.24, stagger: 0.04 }, 'hero+=0.08');
+      if (actionCards.length) tl.from(actionCards, { y: 10, opacity: 0, duration: 0.24, stagger: 0.05 }, 'hero+=0.12');
     } catch (err) {
       if (window.console && console.error) console.error('[GSAP Stagger WaghorHub]', err);
     }
@@ -18060,11 +18128,15 @@ html[data-theme="dark"] #aiPreviewWrap {
       );
     }
 
-    // 3. AquaCare daily summary
+    // 3. AquaCare daily summary (shared in-memory dedup with Action Center)
     const careUrl = "https://waghor-api-gateway.waghoraquarium.workers.dev/api/aquacare";
     if (token) {
+      const careReq = (typeof window.__wgFetchAquaCareDailySummary === "function")
+        ? window.__wgFetchAquaCareDailySummary(careUrl, token, { nocache: Boolean(forceRefresh) })
+            .catch(err => { console.error("[WaghorHub] AquaCare daily summary error:", err); return null; })
+        : fetchJsonSafe(careUrl + "?action=getDailySummary&token=" + encodeURIComponent(token));
       tasks.push(
-        fetchJsonSafe(careUrl + "?action=getDailySummary&token=" + encodeURIComponent(token))
+        careReq
           .then(res => {
             if (res && (res.ok || res.success)) {
               const cnt = typeof res.count === "number" ? res.count : (Array.isArray(res.items) ? res.items.length : 0);

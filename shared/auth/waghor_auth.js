@@ -2037,7 +2037,8 @@
     hubImg.setAttribute('alt', 'Waghor Hub');
     hubImg.setAttribute('width', '70');
     hubImg.setAttribute('height', '70');
-    hubImg.setAttribute('decoding', 'async');
+    hubImg.loading = 'lazy';
+    hubImg.decoding = 'async';
     hubImg.addEventListener('error', function () {
       if (hubImg.parentNode === hub) hub.removeChild(hubImg);
       var fallback = createSvgShield(doc);
@@ -2050,7 +2051,7 @@
     // 6 Core Waghor App Icons orbiting evenly around the hub
     var apps = [
       { label: 'AquaLog', subpath: 'icons/app-fish-manager.png?v=1', angle: -90 },
-      { label: 'AquaCare', subpath: 'icons/app-aqua-care.png?v=1', angle: -30 },
+      { label: 'AquaCare', subpath: 'icons/app-aqua-care.png?v=2', angle: -30 },
       { label: 'AquaBreed', subpath: 'icons/app-aqua-breed.png?v=2', angle: 30 },
       { label: 'AquaCheck', subpath: 'icons/app-daily-check.png?v=5', angle: 90 },
       { label: 'AquaSchedule', subpath: 'icons/app-schedule.png?v=5', angle: 150 },
@@ -2078,7 +2079,8 @@
       img.setAttribute('alt', app.label);
       img.setAttribute('width', '36');
       img.setAttribute('height', '36');
-      img.setAttribute('decoding', 'async');
+      img.loading = 'lazy';
+      img.decoding = 'async';
       img.src = resolveHubAssetUrl(app.subpath);
       (function (n) {
         img.addEventListener('error', function () {

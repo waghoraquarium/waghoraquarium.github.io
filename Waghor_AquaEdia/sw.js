@@ -1,6 +1,5 @@
-const CACHE_NAME = 'waghor-aquaedia-v1.2.0-gh1-3776e426';
+const CACHE_NAME = 'waghor-aquaedia-v1.2.1-gh1-c1356896';
 const SHELL_ASSETS = [
-  './',
   './index.html',
   './manifest.json',
   './app-aquaedia.png'
@@ -41,6 +40,10 @@ self.addEventListener('fetch', (event) => {
         }
         return res;
       })
-      .catch(() => caches.match(event.request))
+      .catch(() =>
+        caches.match(event.request)
+          .then((hit) => hit || caches.match(event.request, { ignoreSearch: true }))
+          .then((hit) => hit || (event.request.mode === 'navigate' ? caches.match('./index.html', { ignoreSearch: true }) : undefined))
+      )
   );
 });

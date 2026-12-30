@@ -1,5 +1,5 @@
-const CACHE_NAME = 'waghor-aqualab-v1.0.3-gh1-8973334f';
-const APP_SHELL = ['./', './index.html', './manifest.json'];
+const CACHE_NAME = 'waghor-aqualab-v1.0.4-gh1-515174b2';
+const APP_SHELL = ['./index.html', './manifest.json'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -35,14 +35,19 @@ self.addEventListener('fetch', (event) => {
           caches.open(CACHE_NAME).then((c) => c.put('./index.html', copy)).catch(() => {});
           return res;
         })
-        .catch(() => caches.match('./index.html') || caches.match('./'))
+        .catch(() =>
+          caches.match('./index.html', { ignoreSearch: true })
+            .then((hit) => hit || caches.match('./', { ignoreSearch: true }))
+        )
     );
     return;
   }
 
   if (url.origin === self.location.origin) {
     event.respondWith(
-      caches.match(req).then((cached) => {
+      caches.match(req)
+        .then((hit) => hit || caches.match(req, { ignoreSearch: true }))
+        .then((cached) => {
         const net = fetch(req).then((res) => {
           if (res && res.ok) {
             const copy = res.clone();

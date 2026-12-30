@@ -1,52 +1,29 @@
 const CACHE_PREFIX = 'waghor-hub-';
-const CACHE_NAME = 'waghor-hub-v2.9.7-gh1-67507e67';
+const CACHE_NAME = 'waghor-hub-v2.9.8-gh1-b29be482';
+const ICON_CACHE_NAME = 'waghor-hub-icons-v2';
 const PUSH_GATEWAY_URL = 'https://waghor-push-gateway.waghoraquarium.workers.dev';
+
 const ASSETS_TO_CACHE = [
   './',
-  './index.html',
   './manifest.json',
+  './audio/waka/manifest.json',
+  '../shared/ui/waghor_design_tokens.css?v=20261219',
+  '../shared/auth/waghor_auth.css?v=20261228',
+  '../shared/auth/waghor_auth.js?v=20261228',
+  'https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap'
+];
+
+const ICONS_TO_CACHE = [
   './icons/waka-wave.webp',
   './icons/waka-tablet.webp',
   './icons/waka-thinking.webp',
   './icons/waka-happy.webp',
   './icons/waka-surprised.webp',
-  './audio/waka/manifest.json',
-  './audio/waka/greet_ready.mp3',
-  './audio/waka/listen_ready.mp3',
-  './audio/waka/listen_urgent.mp3',
-  './audio/waka/walkthrough_on.mp3',
-  './audio/waka/ack_checking.mp3',
-  './audio/waka/ack_working.mp3',
-  './audio/waka/draft_single.mp3',
-  './audio/waka/draft_multi.mp3',
-  './audio/waka/draft_appended.mp3',
-  './audio/waka/draft_urgent_lock.mp3',
-  './audio/waka/draft_mortality.mp3',
-  './audio/waka/walkthrough_confirm.mp3',
-  './audio/waka/ask_tank.mp3',
-  './audio/waka/ask_detail.mp3',
-  './audio/waka/intro_briefing.mp3',
-  './audio/waka/intro_data.mp3',
-  './audio/waka/data_clear.mp3',
-  './audio/waka/undo_start.mp3',
-  './audio/waka/undo_cancelled.mp3',
-  './audio/waka/save_ok.mp3',
-  './audio/waka/save_urgent_ok.mp3',
-  './audio/waka/save_partial.mp3',
-  './audio/waka/offline_saved.mp3',
-  './audio/waka/perm_blocked.mp3',
-  '../shared/ui/waghor_design_tokens.css',
-  '../shared/auth/waghor_auth.css',
-  '../shared/auth/waghor_auth.js',
-  '../shared/splash/waghor_splash.css',
-  '../shared/splash/waghor_splash.js',
   './icons/Logo.png?v=5',
   './icons/icon-192.png?v=5',
   './icons/icon-512.png?v=5',
   './icons/apple-touch-icon-v5.png',
-  './icons/splash-waghor.webp',
   './icons/splash-dolphin-emblem.webp',
-  './icons/splash-waghor.png',
   './icons/favicon.png?v=5',
   './icons/app-aqua-quest.png?v=5',
   './icons/app-daily-check.png?v=5',
@@ -62,35 +39,66 @@ const ASSETS_TO_CACHE = [
   './icons/app-aqua-seeker.png?v=1',
   './icons/app-aqua-voice.png?v=2',
   './icons/app-aqua-lab.png?v=1',
-  './icons/app-monthly-report.png?v=2',
+  './icons/app-monthly-report.png?v=3',
   './icons/app-aquaedia.png?v=2',
   './icons/app-aquacodex.png?v=1',
-  'https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap'
+  './icons/app-aquacode.png?v=2'
 ];
+
+function isIconAssetUrl(url) {
+  return url.pathname.includes('/icons/');
+}
+
+function isAudioAssetUrl(url) {
+  return url.pathname.includes('/audio/waka/') && url.pathname.endsWith('.mp3');
+}
+
+function matchWithIgnoreSearchFallback(cacheOrCaches, request) {
+  return cacheOrCaches.match(request).then((cached) => {
+    if (cached) return cached;
+    return cacheOrCaches.match(request, { ignoreSearch: true });
+  });
+}
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) =>
-      Promise.allSettled(
-        ASSETS_TO_CACHE.map((asset) =>
-          cache.add(asset).catch((err) => {
-            console.warn('SW pre-cache notice:', asset, err);
-            throw err;
-          })
+    Promise.all([
+      caches.open(CACHE_NAME).then((cache) =>
+        Promise.allSettled(
+          ASSETS_TO_CACHE.map((asset) =>
+            cache.add(asset).catch((err) => {
+              console.warn('SW pre-cache notice:', asset, err);
+              throw err;
+            })
+          )
+        )
+      ),
+      caches.open(ICON_CACHE_NAME).then((iconCache) =>
+        Promise.allSettled(
+          ICONS_TO_CACHE.map((asset) =>
+            iconCache.match(asset).then((existing) => {
+              if (existing) return existing;
+              return iconCache.add(asset).catch((err) => {
+                console.warn('SW icon pre-cache notice:', asset, err);
+                throw err;
+              });
+            })
+          )
         )
       )
-    )
+    ])
   );
 });
 
 self.addEventListener('activate', (event) => {
+  const keepCaches = new Set([CACHE_NAME, ICON_CACHE_NAME]);
   event.waitUntil(
     caches.keys()
       .then((keys) =>
         Promise.all(
           keys
-            .filter((key) => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME)
+            .filter((key) => key.startsWith(CACHE_PREFIX) && !keepCaches.has(key))
             .map((key) => {
               console.log('Deleting old cache:', key);
               return caches.delete(key);
@@ -183,7 +191,7 @@ async function handleRangeRequest_(request, cachedResponse) {
   });
 }
 
-// Network-First for HTML navigation (always get freshest content), Stale-While-Revalidate for waghor_auth.*, Cache-First for static assets
+// Network-First for HTML navigation (always get freshest content), Stale-While-Revalidate for waghor_auth.*, Cache-First for static assets & icons (dedicated bucket), runtime cache-on-demand for waka audio
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
@@ -207,7 +215,7 @@ self.addEventListener('fetch', (event) => {
   if (url.pathname.includes('waghor_auth.')) {
     event.respondWith(
       caches.open(CACHE_NAME).then((cache) =>
-        cache.match(request).then((cached) => {
+        matchWithIgnoreSearchFallback(cache, request).then((cached) => {
           const networkPromise = fetch(request)
             .then((response) => {
               if (isCacheableResponse(response, url)) {
@@ -240,8 +248,8 @@ self.addEventListener('fetch', (event) => {
         })
         .catch(() =>
           caches.match(request)
-            .then((cached) => cached || caches.match('./index.html'))
             .then((cached) => cached || caches.match('./'))
+            .then((cached) => cached || caches.match('./index.html'))
             .then((cached) => cached || offlineFallbackResponse(true))
             .catch(() => offlineFallbackResponse(true))
         )
@@ -252,25 +260,42 @@ self.addEventListener('fetch', (event) => {
   if (request.headers.has('range')) {
     event.respondWith(
       caches.match(request.url)
-        .then((cached) => (cached ? handleRangeRequest_(request, cached) : fetch(request)))
+        .then((cached) => {
+          if (cached) return handleRangeRequest_(request, cached);
+          if (isAudioAssetUrl(url)) {
+            return fetch(request.url).then((fullRes) => {
+              if (isCacheableResponse(fullRes, url)) {
+                const clone = fullRes.clone();
+                caches.open(CACHE_NAME).then((cache) => cache.put(request.url, clone)).catch(() => {});
+                return handleRangeRequest_(request, fullRes);
+              }
+              return fetch(request);
+            });
+          }
+          return fetch(request);
+        })
         .catch(() => offlineFallbackResponse(false))
     );
     return;
   }
 
+  const targetCacheName = isIconAssetUrl(url) ? ICON_CACHE_NAME : CACHE_NAME;
   event.respondWith(
-    caches.match(request)
-      .then((cached) => {
+    caches.open(targetCacheName).then((cache) =>
+      matchWithIgnoreSearchFallback(cache, request).then((cached) => {
         if (cached) return cached;
-        return fetch(request).then((networkResponse) => {
-          if (isCacheableResponse(networkResponse, url)) {
-            const clone = networkResponse.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, clone)).catch(() => {});
-          }
-          return networkResponse;
+        return matchWithIgnoreSearchFallback(caches, request).then((anyCached) => {
+          if (anyCached) return anyCached;
+          return fetch(request).then((networkResponse) => {
+            if (isCacheableResponse(networkResponse, url)) {
+              const clone = networkResponse.clone();
+              cache.put(request, clone).catch(() => {});
+            }
+            return networkResponse;
+          });
         });
       })
-      .catch(() => offlineFallbackResponse(false))
+    ).catch(() => offlineFallbackResponse(false))
   );
 });
 

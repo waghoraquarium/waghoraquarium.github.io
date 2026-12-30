@@ -1,9 +1,8 @@
 const CACHE_PREFIX = 'waghor-aquaseeker-';
-const CACHE_NAME = 'waghor-aquaseeker-v1.5.8-gh1-27d8423b';
+const CACHE_NAME = 'waghor-aquaseeker-v1.5.9-gh1-f719c61e';
 
 const ASSETS_TO_CACHE = [
   './manifest.json',
-  './',
   './index.html',
   './assets/cert-template-default.jpg?v=1',
   './assets/target-eagle-ray.jpg?v=2',
@@ -15,8 +14,8 @@ const ASSETS_TO_CACHE = [
   './assets/target-yellow-wrasse.jpg?v=2',
   './assets/sfx-cert.mp3?v=1',
   './assets/sfx-boot-grant.mp3?v=1',
-  '../shared/auth/waghor_auth.css?v=20261219',
-  '../shared/auth/waghor_auth.js?v=20261219',
+  '../shared/auth/waghor_auth.css?v=20261228',
+  '../shared/auth/waghor_auth.js?v=20261228',
   '../shared/ui/waghor_design_tokens.css?v=20261219',
   './model/model.json',
   './model/metadata.json',
@@ -71,6 +70,10 @@ function isCacheableResponse(response, url) {
   return response.ok && response.status !== 206 && response.type !== 'error' && response.type !== 'opaqueredirect';
 }
 
+function matchWithFallback(request) {
+  return caches.match(request).then((hit) => hit || caches.match(request, { ignoreSearch: true }));
+}
+
 function offlineFallbackResponse(isNavigate) {
   if (isNavigate) {
     return new Response(
@@ -98,7 +101,11 @@ self.addEventListener('fetch', (event) => {
   }
   if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
 
-  if (url.hostname === 'script.google.com' || url.hostname === 'script.googleusercontent.com') {
+  if (
+    url.hostname === 'script.google.com' ||
+    url.hostname === 'script.googleusercontent.com' ||
+    url.hostname.endsWith('.workers.dev')
+  ) {
     return;
   }
   if (url.origin !== self.location.origin && !ALLOWED_CDN_ORIGINS.has(url.origin)) {
@@ -116,9 +123,9 @@ self.addEventListener('fetch', (event) => {
           return response;
         })
         .catch(() =>
-          caches.match(request)
-            .then((cached) => cached || caches.match('./index.html'))
-            .then((cached) => cached || caches.match('./'))
+          matchWithFallback(request)
+            .then((cached) => cached || caches.match('./index.html', { ignoreSearch: true }))
+            .then((cached) => cached || caches.match('./', { ignoreSearch: true }))
             .then((cached) => cached || offlineFallbackResponse(true))
             .catch(() => offlineFallbackResponse(true))
         )
@@ -136,13 +143,13 @@ self.addEventListener('fetch', (event) => {
           }
           return response;
         })
-        .catch(() => caches.match(request).then((cached) => cached || offlineFallbackResponse(false)))
+        .catch(() => matchWithFallback(request).then((cached) => cached || offlineFallbackResponse(false)))
     );
     return;
   }
 
   event.respondWith(
-    caches.match(request)
+    matchWithFallback(request)
       .then((cached) => {
         if (cached) return cached;
         return fetch(request).then((networkResponse) => {

@@ -1,21 +1,20 @@
 const CACHE_PREFIX = 'waghor-aqualog-';
-const CACHE_NAME = 'waghor-aqualog-v1.2.11-gh1-e5fe33e4';
+const CACHE_NAME = 'waghor-aqualog-v1.2.12-gh1-b2306239';
 
 const ASSETS_TO_CACHE = [
   './manifest.json',
-  './',
   './index.html',
   './logo.webp',
   './garuda.png',
-  '../shared/auth/waghor_auth.css',
-  '../shared/auth/waghor_auth.js',
+  '../shared/auth/waghor_auth.css?v=20261228',
+  '../shared/auth/waghor_auth.js?v=20261228',
   '../shared/splash/waghor_splash.css?v=20261223',
   '../shared/splash/waghor_splash.js?v=20261221',
   '/WaghorHub/icons/splash-dolphin-emblem.webp',
-  '../shared/ui/waghor_design_tokens.css',
-  '../shared/ui/waghor_senior_ui.css',
-  '../shared/ui/waghor_senior_ui.js',
-  '../shared/export/waghor_export.js',
+  '../shared/ui/waghor_design_tokens.css?v=20261219',
+  '../shared/ui/waghor_senior_ui.css?v=20261219',
+  '../shared/ui/waghor_senior_ui.js?v=20261219',
+  '../shared/export/waghor_export.js?v=20261219',
   'https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js',
   'https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap'
 ];
@@ -66,6 +65,11 @@ function isCacheableResponse(response, url) {
   return response.ok && response.status !== 206 && response.type !== 'error' && response.type !== 'opaqueredirect';
 }
 
+function matchWithFallback(request, cache) {
+  const target = cache || caches;
+  return target.match(request).then((hit) => hit || target.match(request, { ignoreSearch: true }));
+}
+
 function offlineFallbackResponse(isNavigate) {
   if (isNavigate) {
     return new Response(
@@ -107,7 +111,7 @@ self.addEventListener('fetch', (event) => {
   if (url.pathname.includes('waghor_auth.')) {
     event.respondWith(
       caches.open(CACHE_NAME).then((cache) =>
-        cache.match(request).then((cached) => {
+        matchWithFallback(request, cache).then((cached) => {
           const networkPromise = fetch(request)
             .then((response) => {
               if (isCacheableResponse(response, url)) {
@@ -139,9 +143,9 @@ self.addEventListener('fetch', (event) => {
           return response;
         })
         .catch(() =>
-          caches.match(request)
-            .then((cached) => cached || caches.match('./index.html'))
-            .then((cached) => cached || caches.match('./'))
+          matchWithFallback(request)
+            .then((cached) => cached || caches.match('./index.html', { ignoreSearch: true }))
+            .then((cached) => cached || caches.match('./', { ignoreSearch: true }))
             .then((cached) => cached || offlineFallbackResponse(true))
             .catch(() => offlineFallbackResponse(true))
         )
@@ -150,7 +154,7 @@ self.addEventListener('fetch', (event) => {
   }
 
   event.respondWith(
-    caches.match(request)
+    matchWithFallback(request)
       .then((cached) => {
         if (cached) return cached;
         return fetch(request).then((networkResponse) => {
