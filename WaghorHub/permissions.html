@@ -12,41 +12,71 @@
   <link rel="stylesheet" href="../shared/auth/waghor_auth.css?v=20261231" />
   <style>
     :root {
+      /* Light Oceanic Design Tokens (WaghorHub Admin Bay) */
       --font-sans: 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       --bg-page: #F4F8FA;
       --bg-surface: #FFFFFF;
       --bg-subtle: #EAF2F6;
       --bg-tint: #E3F0F7;
+      --bg-row-hover: #F5FAFD;
       --ink-primary: #0B2538;
-      --ink-secondary: #435E72;
-      --ink-muted: #5C7689;
+      --ink-secondary: #3D576B;
+      --ink-muted: #516B7E;
       --brand-primary: #0B557A;
       --brand-primary-hover: #08415E;
+      --brand-focus: rgba(11, 85, 122, 0.28);
       --border-subtle: #D8E4EC;
-      --border-strong: #B8CDD9;
+      --border-strong: #B6CCD8;
+
+      /* Semantic Permission Levels (WCAG AA >= 4.5:1) */
       --ok-bg: #E6F6EF;
-      --ok-ink: #0F6B4A;
+      --ok-ink: #0C6244;
       --view-bg: #E7F3FC;
       --view-ink: #0B557A;
       --edit-bg: #FEF4E2;
-      --edit-ink: #9A5B06;
+      --edit-ink: #8E5204;
       --admin-bg: #FBE9ED;
       --admin-ink: #9F1239;
       --special-bg: #EEF0FF;
       --special-ink: #3730A3;
       --none-bg: #F1F5F9;
-      --none-ink: #64748B;
+      --none-ink: #475569;
+
       --dirty-ring: #D97706;
+      --dirty-glow: rgba(217, 119, 6, 0.22);
       --danger: #BE123C;
       --danger-bg: #FFF1F2;
+      --danger-border: #FECDD3;
+
+      /* Shape & Elevation */
       --radius-sm: 10px;
       --radius-md: 14px;
       --radius-lg: 18px;
       --shadow-card: 0 2px 10px rgba(11, 37, 56, 0.05);
-      --shadow-float: 0 12px 32px rgba(11, 37, 56, 0.18);
+      --shadow-float: 0 14px 36px rgba(11, 37, 56, 0.2);
+
+      /* Motion Tokens (Compositor-Only 60fps) */
+      --dur-instant: 90ms;
+      --dur-fast: 150ms;
+      --dur-normal: 220ms;
+      --dur-slow: 320ms;
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-exit: cubic-bezier(0.4, 0, 1, 1);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    ::selection {
+      background: rgba(11, 85, 122, 0.16);
+      color: var(--ink-primary);
+    }
+
+    html {
+      color-scheme: light;
+      scrollbar-color: #B8CDD9 #EDF4F8;
+      scrollbar-width: thin;
+    }
 
     body {
       font-family: var(--font-sans);
@@ -54,20 +84,40 @@
       color: var(--ink-primary);
       line-height: 1.5;
       min-height: 100dvh;
-      padding-bottom: 92px;
+      padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
       -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
     }
 
-    /* Topbar (matches WaghorHub/visitor-stats.html) */
+    /* Screen-reader only */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Consistent Focus Ring */
+    :focus-visible {
+      outline: 2px solid var(--brand-primary);
+      outline-offset: 2px;
+    }
+
+    /* Topbar */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(244, 248, 250, 0.94);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: rgba(244, 248, 250, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-subtle);
-      padding: 12px 20px;
+      padding: 12px max(20px, env(safe-area-inset-left, 20px));
     }
     .topbar-inner {
       max-width: 1440px;
@@ -78,14 +128,15 @@
       gap: 12px;
       flex-wrap: wrap;
     }
-    .brand-lockup { display: flex; align-items: center; gap: 10px; }
+    .brand-lockup { display: flex; align-items: center; gap: 11px; min-width: 0; }
     .brand-icon {
-      width: 36px; height: 36px; border-radius: 10px;
+      width: 38px; height: 38px; border-radius: 11px;
       background: var(--brand-primary); color: #fff;
       display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(11, 85, 122, 0.22);
     }
-    .brand-title { font-size: 1rem; font-weight: 700; line-height: 1.2; }
-    .brand-sub { font-size: 0.76rem; color: var(--ink-secondary); }
+    .brand-title { font-size: 1.02rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
+    .brand-sub { font-size: 0.77rem; color: var(--ink-secondary); margin-top: 1px; }
     .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .demo-banner {
@@ -94,7 +145,7 @@
       color: #78350F;
       font-size: 0.82rem;
       font-weight: 600;
-      padding: 8px 20px;
+      padding: 9px 20px;
       text-align: center;
       display: none;
     }
@@ -103,7 +154,7 @@
     .page-shell {
       max-width: 1440px;
       margin: 0 auto;
-      padding: 20px 20px 36px;
+      padding: 20px max(20px, env(safe-area-inset-left, 20px)) 36px;
     }
 
     /* Buttons */
@@ -120,23 +171,63 @@
       cursor: pointer;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
       text-decoration: none;
-      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+      white-space: nowrap;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition:
+        background-color var(--dur-fast) ease,
+        border-color var(--dur-fast) ease,
+        color var(--dur-fast) ease,
+        transform var(--dur-instant) var(--ease-out-expo);
     }
-    .btn:hover:not(:disabled) { background: var(--bg-subtle); border-color: var(--border-strong); }
-    .btn:active:not(:disabled) { transform: scale(0.98); }
-    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .btn-primary { background: var(--brand-primary); border-color: var(--brand-primary); color: #fff; }
-    .btn-primary:hover:not(:disabled) { background: var(--brand-primary-hover); border-color: var(--brand-primary-hover); }
-    .btn-danger { background: var(--danger-bg); border-color: #FECDD3; color: var(--danger); }
-    .btn-danger:hover:not(:disabled) { background: #FFE4E6; border-color: #FDA4AF; }
-    .btn-sm { min-height: 30px; padding: 0 10px; font-size: 0.76rem; border-radius: 8px; }
+    .btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.52; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--brand-primary);
+      border-color: var(--brand-primary);
+      color: #fff;
+    }
+    .btn-danger {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+    .btn-ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--ink-secondary);
+    }
+    .btn-success-flash {
+      background: var(--ok-bg) !important;
+      border-color: #A7F3D0 !important;
+      color: var(--ok-ink) !important;
+    }
+    .btn-sm { min-height: 32px; padding: 0 10px; font-size: 0.76rem; border-radius: 8px; }
+    .btn-icon { width: 34px; height: 34px; min-height: 34px; padding: 0; border-radius: 9px; }
+
+    @media (hover: hover) and (pointer: fine) {
+      .btn:hover:not(:disabled) { background: var(--bg-subtle); border-color: var(--border-strong); }
+      .btn-primary:hover:not(:disabled) { background: var(--brand-primary-hover); border-color: var(--brand-primary-hover); }
+      .btn-danger:hover:not(:disabled) { background: #FFE4E6; border-color: #FDA4AF; }
+      .btn-ghost:hover:not(:disabled) { background: var(--bg-subtle); color: var(--ink-primary); }
+    }
+
+    /* Spinning icon while busy */
+    .btn[aria-busy="true"] .icon-spin {
+      animation: spin360 0.72s linear infinite;
+    }
+    @keyframes spin360 {
+      to { transform: rotate(360deg); }
+    }
 
     /* KPI Grid */
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
       gap: 14px;
       margin-bottom: 18px;
     }
@@ -147,9 +238,29 @@
       padding: 16px 18px;
       box-shadow: var(--shadow-card);
     }
+    .kpi-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
     .kpi-label { font-size: 0.8rem; font-weight: 600; color: var(--ink-secondary); }
-    .kpi-value { font-size: 1.7rem; font-weight: 700; color: var(--brand-primary); margin-top: 4px; line-height: 1.15; }
-    .kpi-sub { font-size: 0.75rem; color: var(--ink-muted); margin-top: 4px; }
+    .kpi-icon {
+      width: 28px; height: 28px; border-radius: 8px;
+      background: var(--bg-subtle); color: var(--brand-primary);
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .kpi-icon.is-warn { background: var(--danger-bg); color: var(--danger); }
+    .kpi-value {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--brand-primary);
+      margin-top: 6px;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+    .kpi-sub { font-size: 0.76rem; color: var(--ink-muted); margin-top: 5px; font-variant-numeric: tabular-nums; }
     .kpi-warn { color: var(--danger); font-weight: 600; }
 
     /* Filter Toolbar */
@@ -159,9 +270,27 @@
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .toolbar-left, .toolbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      min-width: 240px;
+    }
+    .search-wrap svg {
+      position: absolute;
+      left: 11px;
+      width: 15px;
+      height: 15px;
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+    .search-wrap .input {
+      padding-left: 34px;
+      width: 100%;
+    }
     .input, .select {
       font-family: inherit;
       font-size: 0.84rem;
@@ -171,8 +300,18 @@
       border: 1px solid var(--border-subtle);
       background: var(--bg-surface);
       color: var(--ink-primary);
+      transition: border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
     }
-    .input:focus, .select:focus { outline: 2px solid rgba(11, 85, 122, 0.25); border-color: var(--brand-primary); }
+    .input:focus, .select:focus {
+      outline: none;
+      border-color: var(--brand-primary);
+      box-shadow: 0 0 0 3px var(--brand-focus);
+    }
+    .input.is-invalid {
+      border-color: var(--danger);
+      box-shadow: 0 0 0 3px rgba(190, 18, 60, 0.16);
+    }
+
     .pill-tabs {
       display: inline-flex;
       background: var(--bg-subtle);
@@ -191,16 +330,66 @@
       padding: 6px 12px;
       border-radius: 8px;
       cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition:
+        background-color var(--dur-fast) ease,
+        color var(--dur-fast) ease,
+        box-shadow var(--dur-fast) ease,
+        transform var(--dur-instant) var(--ease-out-expo);
     }
+    .pill-tab:active { transform: scale(0.96); }
     .pill-tab.active {
       background: var(--bg-surface);
       color: var(--brand-primary);
-      box-shadow: 0 1px 4px rgba(11, 37, 56, 0.08);
+      box-shadow: 0 1px 4px rgba(11, 37, 56, 0.1);
     }
+    @media (hover: hover) and (pointer: fine) {
+      .pill-tab:not(.active):hover { color: var(--ink-primary); background: rgba(255, 255, 255, 0.55); }
+    }
+
+    /* Legend strip above matrix */
+    .matrix-legend {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: #FAFCFD;
+      font-size: 0.75rem;
+      color: var(--ink-secondary);
+    }
+    .legend-items { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .legend-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.72rem;
+    }
+    .legend-hint { color: var(--ink-muted); font-size: 0.74rem; }
 
     /* Matrix Table */
     .matrix-card { padding: 0; overflow: hidden; }
-    .matrix-scroll { overflow-x: auto; max-height: 68vh; }
+    .matrix-scroll {
+      overflow-x: auto;
+      max-height: 68vh;
+      scrollbar-width: thin;
+      scrollbar-color: #B8CDD9 #EDF4F8;
+    }
+    .matrix-scroll::-webkit-scrollbar { height: 9px; width: 9px; }
+    .matrix-scroll::-webkit-scrollbar-track { background: #EDF4F8; }
+    .matrix-scroll::-webkit-scrollbar-thumb {
+      background: #B8CDD9;
+      border-radius: 999px;
+      border: 2px solid #EDF4F8;
+    }
+    .matrix-scroll::-webkit-scrollbar-thumb:hover { background: #93B2C4; }
+
     table.matrix {
       width: 100%;
       border-collapse: separate;
@@ -225,9 +414,9 @@
       left: 0;
       z-index: 15;
       text-align: left;
-      min-width: 265px;
+      min-width: 270px;
       padding-left: 16px;
-      box-shadow: 2px 0 8px rgba(11, 37, 56, 0.06);
+      transition: box-shadow var(--dur-fast) ease;
     }
     .th-cat {
       display: block;
@@ -244,8 +433,9 @@
       text-align: center;
       background: var(--bg-surface);
       vertical-align: middle;
+      transition: background-color var(--dur-instant) ease;
     }
-    table.matrix tbody tr.row-inactive td { background: #F8FAFC; opacity: 0.68; }
+    table.matrix tbody tr.row-inactive td { background: #F8FAFC; opacity: 0.72; }
     table.matrix tbody td.col-staff {
       position: sticky;
       left: 0;
@@ -253,23 +443,53 @@
       text-align: left;
       padding: 10px 12px 10px 16px;
       background: var(--bg-surface);
-      box-shadow: 2px 0 8px rgba(11, 37, 56, 0.05);
+      transition: box-shadow var(--dur-fast) ease, background-color var(--dur-instant) ease;
     }
     table.matrix tbody tr.row-inactive td.col-staff { background: #F8FAFC; }
 
+    /* Sticky column shadow appears ONLY when scrolled horizontally */
+    .matrix-scroll.is-scrolled-x table.matrix thead th.col-staff,
+    .matrix-scroll.is-scrolled-x table.matrix tbody td.col-staff {
+      box-shadow: 6px 0 12px -4px rgba(11, 37, 56, 0.12);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      table.matrix tbody tr:not(.row-empty):not(.row-skeleton):hover td {
+        background: var(--bg-row-hover);
+      }
+      table.matrix tbody tr:not(.row-empty):not(.row-skeleton):hover td.col-staff {
+        background: var(--bg-row-hover);
+      }
+    }
+
     .staff-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
     .staff-name { font-weight: 700; color: var(--ink-primary); font-size: 0.86rem; }
-    .staff-meta { font-size: 0.74rem; color: var(--ink-secondary); margin-top: 2px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .staff-meta {
+      font-size: 0.74rem;
+      color: var(--ink-secondary);
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .staff-id-code {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
     .badge {
       display: inline-flex; align-items: center;
       padding: 1px 7px; border-radius: 999px;
       font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.01em;
     }
     .badge-role { background: var(--bg-subtle); color: var(--brand-primary); }
     .badge-admin { background: var(--admin-bg); color: var(--admin-ink); }
-    .badge-off { background: #E2E8F0; color: #475569; }
-    .badge-push { background: #EEF2FF; color: #3730A3; font-weight: 600; }
-    .staff-actions { display: flex; gap: 4px; margin-top: 6px; }
+    .badge-off { background: #E2E8F0; color: #334155; }
+    .badge-push { background: var(--special-bg); color: var(--special-ink); font-weight: 600; }
+    .badge-me { background: var(--ok-bg); color: var(--ok-ink); }
+    .staff-actions { display: flex; gap: 5px; margin-top: 7px; }
 
     /* Perm Select Pill */
     .perm-select {
@@ -282,7 +502,12 @@
       border: 1.5px solid transparent;
       cursor: pointer;
       text-align: center;
-      transition: box-shadow 0.15s ease, border-color 0.15s ease;
+      transition:
+        background-color var(--dur-fast) ease,
+        color var(--dur-fast) ease,
+        border-color var(--dur-fast) ease,
+        box-shadow var(--dur-fast) ease,
+        transform var(--dur-instant) var(--ease-out-expo);
     }
     .perm-select.lvl-NONE { background: var(--none-bg); color: var(--none-ink); }
     .perm-select.lvl-VIEW { background: var(--view-bg); color: var(--view-ink); }
@@ -291,65 +516,186 @@
     .perm-select.lvl-SPECIAL { background: var(--special-bg); color: var(--special-ink); }
     .perm-select.is-dirty {
       border-color: var(--dirty-ring);
-      box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.22);
+      box-shadow: 0 0 0 2px var(--dirty-glow);
     }
+    @media (hover: hover) and (pointer: fine) {
+      .perm-select:hover { border-color: rgba(11, 85, 122, 0.35); }
+      .perm-select.is-dirty:hover { border-color: var(--dirty-ring); }
+    }
+
+    /* Cell Pop & Shake Micro-Animations */
+    .anim-pop { animation: cellPop 220ms var(--ease-spring); }
+    @keyframes cellPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.07); }
+      100% { transform: scale(1); }
+    }
+    .anim-shake { animation: shakeX 280ms ease-in-out; }
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-4px); }
+      40%, 80% { transform: translateX(4px); }
+    }
+
+    /* Skeleton Loading Rows */
+    .skeleton-bar {
+      display: inline-block;
+      height: 14px;
+      border-radius: 6px;
+      background: linear-gradient(90deg, #E8F0F5 25%, #F4F9FC 50%, #E8F0F5 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.2s ease-in-out infinite;
+    }
+    .skeleton-pill {
+      display: inline-block;
+      width: 84px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(90deg, #E8F0F5 25%, #F4F9FC 50%, #E8F0F5 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.2s ease-in-out infinite;
+    }
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* Empty State inside Matrix */
+    .empty-state {
+      padding: 44px 20px;
+      text-align: center;
+      color: var(--ink-secondary);
+    }
+    .empty-state-icon {
+      width: 44px; height: 44px;
+      margin: 0 auto 10px;
+      border-radius: 12px;
+      background: var(--bg-subtle);
+      color: var(--brand-primary);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .empty-state-title { font-size: 0.94rem; font-weight: 700; color: var(--ink-primary); }
+    .empty-state-desc { font-size: 0.82rem; color: var(--ink-muted); margin: 4px 0 14px; }
 
     /* Floating Batch Save Bar */
     .save-bar {
       position: fixed;
       left: 50%;
-      bottom: 18px;
-      transform: translateX(-50%) translateY(120px);
+      bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%) translateY(130px);
+      opacity: 0;
+      pointer-events: none;
       z-index: 40;
       background: var(--ink-primary);
       color: #fff;
-      padding: 12px 18px;
+      padding: 11px 16px;
       border-radius: 16px;
       box-shadow: var(--shadow-float);
       display: flex;
       align-items: center;
       gap: 14px;
       flex-wrap: wrap;
-      transition: transform 0.24s cubic-bezier(.22, 1, .36, 1);
       max-width: calc(100vw - 24px);
+      transition:
+        transform var(--dur-fast) var(--ease-exit),
+        opacity var(--dur-fast) ease;
     }
-    .save-bar.visible { transform: translateX(-50%) translateY(0); }
-    .save-bar-count { font-size: 0.88rem; font-weight: 700; }
+    .save-bar.visible {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+      transition:
+        transform var(--dur-normal) var(--ease-spring),
+        opacity var(--dur-fast) ease;
+    }
+    .save-bar-status {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .save-dot {
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      background: #F59E0B;
+      flex-shrink: 0;
+      animation: pulseDot 1.8s ease-in-out infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.25); opacity: 0.65; }
+    }
+    .save-bar-count { font-size: 0.86rem; font-weight: 700; font-variant-numeric: tabular-nums; }
     .save-bar-actions { display: flex; gap: 8px; }
+    .save-bar .btn-discard {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.22);
+      color: #fff;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .save-bar .btn-discard:hover { background: rgba(255, 255, 255, 0.2); border-color: rgba(255, 255, 255, 0.34); }
+    }
 
-    /* Modal Backdrop */
+    /* Modals with smooth entrance & faster exit */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 50;
-      background: rgba(11, 37, 56, 0.56);
+      background: rgba(11, 37, 56, 0.54);
       backdrop-filter: blur(4px);
-      display: none;
+      -webkit-backdrop-filter: blur(4px);
+      display: flex;
       align-items: center;
       justify-content: center;
       padding: 16px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition:
+        opacity var(--dur-fast) ease,
+        visibility 0s linear var(--dur-fast);
     }
-    .modal-backdrop.open { display: flex; }
+    .modal-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition: opacity var(--dur-normal) ease, visibility 0s linear 0s;
+    }
     .modal-box {
       width: 100%;
       max-width: 560px;
-      max-height: 88vh;
+      max-height: 88dvh;
       overflow-y: auto;
       background: var(--bg-surface);
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-float);
       padding: 20px 22px;
+      transform: translateY(10px) scale(0.97);
+      opacity: 0;
+      transition:
+        transform var(--dur-fast) var(--ease-exit),
+        opacity var(--dur-fast) ease;
+    }
+    .modal-backdrop.open .modal-box {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+      transition:
+        transform var(--dur-normal) var(--ease-out-expo),
+        opacity var(--dur-fast) ease;
     }
     .modal-head {
-      display: flex; align-items: center; justify-content: space-between;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
       margin-bottom: 14px; padding-bottom: 10px;
       border-bottom: 1px solid var(--border-subtle);
     }
-    .modal-head h2 { font-size: 1.05rem; font-weight: 700; }
+    .modal-head h2 { font-size: 1.05rem; font-weight: 700; text-wrap: balance; }
+    .modal-desc { font-size: 0.83rem; color: var(--ink-secondary); margin-bottom: 14px; line-height: 1.5; }
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .form-field { display: flex; flex-direction: column; gap: 4px; }
+    .form-field { display: flex; flex-direction: column; gap: 5px; }
     .form-field.full { grid-column: 1 / -1; }
     .form-field label { font-size: 0.78rem; font-weight: 600; color: var(--ink-secondary); }
+    .field-hint { font-size: 0.74rem; color: var(--ink-muted); }
+    .field-error { font-size: 0.76rem; color: var(--danger); font-weight: 600; display: none; margin-top: 2px; }
+    .field-error.visible { display: block; }
     .modal-foot {
       display: flex; justify-content: flex-end; gap: 8px;
       margin-top: 18px; padding-top: 12px;
@@ -357,51 +703,132 @@
     }
 
     /* Diff List */
-    .diff-list { display: flex; flex-direction: column; gap: 8px; max-height: 46vh; overflow-y: auto; }
+    .diff-list { display: flex; flex-direction: column; gap: 8px; max-height: 46vh; overflow-y: auto; padding-right: 2px; }
     .diff-item {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 9px 12px; border-radius: 10px; background: var(--bg-page);
+      padding: 10px 12px; border-radius: 10px; background: var(--bg-page);
       border: 1px solid var(--border-subtle); font-size: 0.82rem;
     }
-    .diff-arrow { font-weight: 700; white-space: nowrap; }
+    .diff-meta { min-width: 0; }
+    .diff-who { font-weight: 700; color: var(--ink-primary); }
+    .diff-app { font-size: 0.76rem; color: var(--ink-secondary); }
+    .diff-arrow {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-weight: 700; white-space: nowrap; flex-shrink: 0;
+    }
+    .diff-pill {
+      padding: 2px 7px; border-radius: 6px; font-size: 0.72rem; font-weight: 700;
+    }
 
     /* Push Tag Chips */
     .chip-group { display: flex; gap: 6px; flex-wrap: wrap; }
     .chip-toggle {
       font-family: inherit; font-size: 0.76rem; font-weight: 600;
-      padding: 5px 10px; border-radius: 999px;
+      padding: 6px 11px; border-radius: 999px;
       border: 1px solid var(--border-strong); background: var(--bg-surface);
       color: var(--ink-secondary); cursor: pointer;
+      user-select: none;
+      transition:
+        background-color var(--dur-fast) ease,
+        border-color var(--dur-fast) ease,
+        color var(--dur-fast) ease,
+        transform var(--dur-instant) var(--ease-out-expo);
     }
+    .chip-toggle:active { transform: scale(0.95); }
     .chip-toggle.selected {
       background: var(--special-bg); border-color: #818CF8; color: var(--special-ink);
     }
 
-    /* Passkey list */
+    /* Security Panel & Passkey list */
+    .security-panel {
+      display: none;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle);
+    }
+    .security-panel h3 { font-size: 0.92rem; font-weight: 700; margin-bottom: 10px; }
+    .reset-pin-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .reset-pin-row .input { flex: 1; min-width: 170px; }
     .pk-item {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       padding: 10px 12px; border: 1px solid var(--border-subtle); border-radius: 10px;
-      margin-bottom: 8px; font-size: 0.82rem;
+      margin-bottom: 8px; font-size: 0.82rem; background: #FAFCFD;
+    }
+    .pk-status-on { color: var(--ok-ink); font-weight: 600; }
+    .pk-status-off { color: var(--ink-muted); }
+
+    /* Template Option Button */
+    .tpl-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      padding: 12px 14px;
+      height: auto;
+      text-align: left;
+      white-space: normal;
+    }
+    .tpl-title { font-weight: 700; color: var(--ink-primary); font-size: 0.86rem; }
+    .tpl-desc { font-size: 0.76rem; color: var(--ink-muted); font-weight: 400; margin-top: 2px; }
+    .tpl-cta {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 0.78rem; font-weight: 700; color: var(--brand-primary); flex-shrink: 0;
     }
 
     /* Toast */
     .toast {
       position: fixed;
-      top: 72px; right: 20px; z-index: 60;
-      background: var(--ink-primary); color: #fff;
-      padding: 10px 16px; border-radius: 12px;
-      font-size: 0.84rem; font-weight: 600;
+      top: 74px;
+      right: max(20px, env(safe-area-inset-right, 20px));
+      z-index: 60;
+      background: var(--ink-primary);
+      color: #fff;
+      padding: 10px 15px;
+      border-radius: 12px;
+      font-size: 0.83rem;
+      font-weight: 600;
       box-shadow: var(--shadow-float);
-      opacity: 0; pointer-events: none;
-      transform: translateY(-10px);
-      transition: opacity 0.2s ease, transform 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      max-width: min(420px, calc(100vw - 32px));
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-10px) scale(0.98);
+      transition:
+        opacity var(--dur-fast) ease,
+        transform var(--dur-normal) var(--ease-out-expo);
     }
-    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast.show { opacity: 1; transform: translateY(0) scale(1); }
     .toast.error { background: var(--danger); }
+    .toast svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+    /* Coarse Pointer (Mobile / iPad Touch Targets >= 44px) */
+    @media (pointer: coarse) {
+      .btn, .input, .select { min-height: 44px; }
+      .btn-sm { min-height: 38px; padding: 0 12px; }
+      .pill-tab { min-height: 38px; padding: 8px 13px; }
+      .chip-toggle { min-height: 38px; padding: 8px 13px; }
+      .perm-select { min-height: 38px; padding: 6px; }
+    }
 
     @media (max-width: 640px) {
       .form-grid { grid-template-columns: 1fr; }
-      table.matrix thead th.col-staff { min-width: 210px; }
+      .search-wrap { min-width: 100%; }
+      table.matrix thead th.col-staff { min-width: 204px; max-width: 224px; }
+      .save-bar { width: calc(100vw - 24px); justify-content: space-between; }
+    }
+
+    /* Strict Reduced Motion Fallback */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .save-dot { animation: none; }
     }
   </style>
 <style id="waghor-no-zoom-css">*,*::before,*::after{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y;}html,body{touch-action:pan-x pan-y!important;-ms-touch-action:pan-x pan-y!important;}@supports (-webkit-touch-callout:none){input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:max(16px,1em)!important;}}</style><script id="waghor-no-zoom-js">(function(){var o={passive:false,capture:true};var p=function(e){if(e.cancelable!==false)e.preventDefault();};var t=function(e){if((e.touches&&e.touches.length>1)||(typeof e.scale==="number"&&e.scale!==1)){if(e.cancelable!==false)e.preventDefault();}};["gesturestart","gesturechange","gestureend"].forEach(function(ev){document.addEventListener(ev,p,o);window.addEventListener(ev,p,o);});document.addEventListener("touchstart",t,o);document.addEventListener("touchmove",t,o);})();</script>
@@ -418,49 +845,95 @@
         </div>
         <div>
           <div class="brand-title">Staff &amp; Permissions</div>
-          <div class="brand-sub">WaghorHub Admin Bay · จัดการบัญชีและสิทธิ์รายแอป (Cloudflare D1)</div>
+          <div class="brand-sub">WaghorHub Admin Bay · จัดการบัญชีและสิทธิ์รายแอป</div>
         </div>
       </div>
       <div class="topbar-actions">
-        <a class="btn" href="./">← กลับ WaghorHub</a>
+        <a class="btn" href="./">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>
+          </svg>
+          <span>กลับ WaghorHub</span>
+        </a>
         <div id="ssoBadgeMount"></div>
       </div>
     </div>
   </header>
 
-  <div class="demo-banner" id="demoBanner">
-    โหมดตัวอย่าง (Demo Mode) — ยังไม่เชื่อมต่อ API จริง การเปลี่ยนแปลงจะจำลองอยู่ในหน้าเว็บนี้เพื่อให้ทดสอบ UX, Batch Save Diff และ Break-Glass Guardrail
+  <div class="demo-banner" id="demoBanner" role="status">
+    โหมดทดลองใช้งาน — ยังไม่ได้เชื่อมต่อเซิร์ฟเวอร์ การแก้ไขทั้งหมดจะจำลองอยู่เฉพาะในหน้านี้
   </div>
 
   <main class="page-shell">
     <!-- KPI Summary -->
     <section class="kpi-grid" aria-label="สรุปภาพรวมสิทธิ์">
       <div class="card">
-        <div class="kpi-label">เจ้าหน้าที่ทั้งหมด</div>
+        <div class="kpi-head">
+          <div class="kpi-label">เจ้าหน้าที่ทั้งหมด</div>
+          <span class="kpi-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </span>
+        </div>
         <div class="kpi-value" id="kpiUsers">0</div>
-        <div class="kpi-sub" id="kpiUsersSub">ใช้งานอยู่ 0 · ระงับ 0</div>
+        <div class="kpi-sub" id="kpiUsersSub">ใช้งานอยู่ 0 · ปิดใช้งาน 0</div>
       </div>
+
       <div class="card">
-        <div class="kpi-label">ผู้ดูแลสิทธิ์ (Perm_UserAdmin)</div>
+        <div class="kpi-head">
+          <div class="kpi-label">ผู้ดูแลสิทธิ์ (Perm_UserAdmin)</div>
+          <span class="kpi-icon" id="kpiAdminIcon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </span>
+        </div>
         <div class="kpi-value" id="kpiAdmins">0</div>
-        <div class="kpi-sub" id="kpiAdminsSub">กฎ Break-Glass: ขั้นต่ำ 2 บัญชี</div>
+        <div class="kpi-sub" id="kpiAdminsSub">กฎ Break-Glass: ต้องมีอย่างน้อย 2 บัญชี</div>
       </div>
+
       <div class="card">
-        <div class="kpi-label">แอปในทะเบียนสิทธิ์</div>
+        <div class="kpi-head">
+          <div class="kpi-label">แอปในทะเบียนสิทธิ์</div>
+          <span class="kpi-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/>
+              <rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/>
+            </svg>
+          </span>
+        </div>
         <div class="kpi-value" id="kpiApps">0</div>
         <div class="kpi-sub">จัดแสดง · ผู้ชม · สื่อ · บริหาร</div>
       </div>
+
       <div class="card">
-        <div class="kpi-label">Passkey (Face ID / Touch ID)</div>
+        <div class="kpi-head">
+          <div class="kpi-label">Passkey (Face ID / Touch ID)</div>
+          <span class="kpi-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 18v3c0 .6.4 1 1 1h4v-3h3v-3h2l1.4-1.4a6.5 6.5 0 1 0-4-4Z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/>
+            </svg>
+          </span>
+        </div>
         <div class="kpi-value" id="kpiPasskeys">0</div>
-        <div class="kpi-sub">อุปกรณ์ที่ผูกใช้งานอยู่</div>
+        <div class="kpi-sub">อุปกรณ์ที่ลงทะเบียนไว้</div>
       </div>
     </section>
 
     <!-- Controls Toolbar -->
-    <section class="toolbar">
+    <section class="toolbar" aria-label="ตัวกรองและคำสั่งหลัก">
       <div class="toolbar-left">
-        <input class="input" id="searchInput" type="search" placeholder="ค้นหารหัส ชื่อ หรือสังกัด..." style="min-width: 220px;" />
+        <div class="search-wrap">
+          <label for="searchInput" class="sr-only">ค้นหาเจ้าหน้าที่ด้วยรหัส ชื่อ หรือสังกัด</label>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input class="input" id="searchInput" type="search" placeholder="ค้นหารหัส ชื่อ หรือสังกัด... (กด /)" />
+        </div>
+
+        <label for="roleFilter" class="sr-only">กรองตามบทบาท</label>
         <select class="select" id="roleFilter">
           <option value="">ทุกบทบาท (Role)</option>
           <option value="ADMIN">ADMIN</option>
@@ -470,24 +943,58 @@
           <option value="TECHNICIAN">TECHNICIAN</option>
           <option value="SUPPORT">SUPPORT</option>
         </select>
-        <div class="pill-tabs" id="catTabs" role="tablist">
-          <button type="button" class="pill-tab active" data-cat="all">ทุกหมวด</button>
-          <button type="button" class="pill-tab" data-cat="exhibit">จัดแสดง</button>
-          <button type="button" class="pill-tab" data-cat="visitor">ผู้ชม</button>
-          <button type="button" class="pill-tab" data-cat="media">สื่อ</button>
-          <button type="button" class="pill-tab" data-cat="admin">บริหาร</button>
+
+        <div class="pill-tabs" id="catTabs" role="tablist" aria-label="หมวดหมู่แอป">
+          <button type="button" class="pill-tab active" role="tab" aria-selected="true" data-cat="all">ทุกหมวด</button>
+          <button type="button" class="pill-tab" role="tab" aria-selected="false" data-cat="exhibit">จัดแสดง</button>
+          <button type="button" class="pill-tab" role="tab" aria-selected="false" data-cat="visitor">ผู้ชม</button>
+          <button type="button" class="pill-tab" role="tab" aria-selected="false" data-cat="media">สื่อ</button>
+          <button type="button" class="pill-tab" role="tab" aria-selected="false" data-cat="admin">บริหาร</button>
         </div>
+
+        <button type="button" class="btn btn-ghost btn-sm" id="btnClearFilters" style="display:none;">
+          ล้างตัวกรอง
+        </button>
       </div>
+
       <div class="toolbar-right">
-        <button type="button" class="btn" id="btnExportSnapshot">ส่งออก Snapshot (CSV)</button>
-        <button type="button" class="btn" id="btnReload">รีเฟรช</button>
-        <button type="button" class="btn btn-primary" id="btnAddUser">+ เพิ่มเจ้าหน้าที่</button>
+        <button type="button" class="btn" id="btnExportSnapshot" title="ดาวน์โหลดไฟล์ Read-only Snapshot (.csv)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span id="btnExportText">ส่งออก CSV</span>
+        </button>
+
+        <button type="button" class="btn" id="btnReload" aria-busy="false">
+          <svg class="icon-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>
+          </svg>
+          <span>รีเฟรช</span>
+        </button>
+
+        <button type="button" class="btn btn-primary" id="btnAddUser">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14"/><path d="M5 12h14"/>
+          </svg>
+          <span>เพิ่มเจ้าหน้าที่</span>
+        </button>
       </div>
     </section>
 
     <!-- Permission Matrix -->
-    <section class="card matrix-card">
-      <div class="matrix-scroll">
+    <section class="card matrix-card" aria-label="ตารางสิทธิ์รายแอป">
+      <div class="matrix-legend">
+        <div class="legend-items" aria-label="คำอธิบายระดับสิทธิ์">
+          <span class="legend-pill" style="background:var(--none-bg);color:var(--none-ink);">— ไม่มีสิทธิ์</span>
+          <span class="legend-pill" style="background:var(--view-bg);color:var(--view-ink);">VIEW ดูอย่างเดียว</span>
+          <span class="legend-pill" style="background:var(--edit-bg);color:var(--edit-ink);">EDIT แก้ไขได้</span>
+          <span class="legend-pill" style="background:var(--admin-bg);color:var(--admin-ink);">ADMIN ดูแลแอป</span>
+          <span class="legend-pill" style="background:var(--special-bg);color:var(--special-ink);">ระดับเฉพาะทาง</span>
+        </div>
+        <div class="legend-hint">ปรับสิทธิ์ได้หลายช่องแล้วกดบันทึกพร้อมกัน</div>
+      </div>
+
+      <div class="matrix-scroll" id="matrixScroll">
         <table class="matrix" id="matrixTable">
           <thead id="matrixHead"></thead>
           <tbody id="matrixBody"></tbody>
@@ -498,10 +1005,18 @@
 
   <!-- Floating Batch Save Bar -->
   <div class="save-bar" id="saveBar" role="status" aria-live="polite">
-    <div class="save-bar-count" id="saveBarText">มีการแก้ไข 0 รายการ</div>
+    <div class="save-bar-status">
+      <span class="save-dot" aria-hidden="true"></span>
+      <div class="save-bar-count" id="saveBarText">รอการบันทึก 0 รายการ</div>
+    </div>
     <div class="save-bar-actions">
-      <button type="button" class="btn btn-sm" id="btnDiscardDraft">ยกเลิกทั้งหมด</button>
-      <button type="button" class="btn btn-primary btn-sm" id="btnOpenDiff">ตรวจสอบและบันทึก →</button>
+      <button type="button" class="btn btn-sm btn-discard" id="btnDiscardDraft">ล้างที่แก้</button>
+      <button type="button" class="btn btn-primary btn-sm" id="btnOpenDiff">
+        <span>ตรวจสอบก่อนบันทึก</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+        </svg>
+      </button>
     </div>
   </div>
 
@@ -509,15 +1024,19 @@
   <div class="modal-backdrop" id="diffModal" aria-hidden="true">
     <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="diffModalTitle">
       <div class="modal-head">
-        <h2 id="diffModalTitle">ยืนยันการบันทึกสิทธิ์ (Batch Save)</h2>
-        <button type="button" class="btn btn-sm" data-close="diffModal">ปิด</button>
+        <h2 id="diffModalTitle">ตรวจสอบสิทธิ์ก่อนบันทึก</h2>
+        <button type="button" class="btn btn-ghost btn-icon" data-close="diffModal" aria-label="ปิดหน้าต่าง">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+          </svg>
+        </button>
       </div>
-      <p style="font-size:0.82rem;color:var(--ink-secondary);margin-bottom:12px;">
-        ระบบจะบันทึกการเปลี่ยนแปลงทั้งหมดพร้อมกันลง Cloudflare D1 และเก็บประวัติใน Audit Logs (app = sso)
+      <p class="modal-desc">
+        การเปลี่ยนแปลงทั้งหมดจะถูกบันทึกพร้อมกันลง Cloudflare D1 และเก็บประวัติไว้ใน Audit Logs (app = sso)
       </p>
       <div class="diff-list" id="diffList"></div>
       <div class="modal-foot">
-        <button type="button" class="btn" data-close="diffModal">กลับไปแก้ไข</button>
+        <button type="button" class="btn" data-close="diffModal">กลับไปแก้ต่อ</button>
         <button type="button" class="btn btn-primary" id="btnConfirmBatchSave">ยืนยันบันทึกทั้งหมด</button>
       </div>
     </div>
@@ -528,7 +1047,11 @@
     <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="userModalTitle">
       <div class="modal-head">
         <h2 id="userModalTitle">จัดการบัญชีเจ้าหน้าที่</h2>
-        <button type="button" class="btn btn-sm" data-close="userModal">ปิด</button>
+        <button type="button" class="btn btn-ghost btn-icon" data-close="userModal" aria-label="ปิดหน้าต่าง">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+          </svg>
+        </button>
       </div>
       <form id="userForm" autocomplete="off">
         <div class="form-grid">
@@ -556,7 +1079,8 @@
             <input class="input" id="fDepartment" placeholder="เช่น นักวิชาการศึกษา" />
           </div>
           <div class="form-field full">
-            <label>กลุ่มรับการแจ้งเตือน (Push Groups — แยกจากสิทธิ์แอป)</label>
+            <label>กลุ่มรับการแจ้งเตือน (Push Groups)</label>
+            <div class="field-hint" style="margin-bottom:4px;">ใช้สำหรับรับการแจ้งเตือนแยกต่างหาก ไม่กระทบสิทธิ์การเข้าใช้งานแอป</div>
             <div class="chip-group" id="pushChips"></div>
           </div>
           <div class="form-field" id="pinCreateWrap">
@@ -564,13 +1088,13 @@
             <input class="input" id="fPin" type="password" inputmode="numeric" minlength="4" maxlength="32" placeholder="ตั้ง PIN เริ่มต้น" />
           </div>
           <div class="form-field" id="templateCreateWrap">
-            <label for="fTemplate">Role Template ตั้งต้น (ไม่บังคับ)</label>
+            <label for="fTemplate">ชุดสิทธิ์ตั้งต้น (ไม่บังคับ)</label>
             <select class="select" id="fTemplate"></select>
           </div>
           <div class="form-field full" id="activeToggleWrap" style="display:none;">
-            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
-              <input type="checkbox" id="fIsActive" checked />
-              <span>เปิดใช้งานบัญชีนี้ (หากปิด ระบบจะเตะเซสชันที่ค้างอยู่ทันที)</span>
+            <label style="display:flex;align-items:center;gap:9px;cursor:pointer;padding:8px 10px;border-radius:10px;background:var(--bg-page);border:1px solid var(--border-subtle);">
+              <input type="checkbox" id="fIsActive" checked style="width:16px;height:16px;accent-color:var(--brand-primary);" />
+              <span style="font-size:0.82rem;color:var(--ink-primary);">เปิดใช้งานบัญชีนี้ (ถ้าปิด ระบบจะออกจากระบบทุกเครื่องทันที)</span>
             </label>
           </div>
         </div>
@@ -581,13 +1105,17 @@
       </form>
 
       <!-- Security Tools (Edit Mode Only): Reset PIN + Passkeys -->
-      <div id="userSecurityPanel" style="display:none;margin-top:18px;padding-top:16px;border-top:1px solid var(--border-subtle);">
-        <h3 style="font-size:0.92rem;margin-bottom:10px;">ความปลอดภัยบัญชี: รีเซ็ต PIN &amp; Passkey</h3>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
-          <input class="input" id="fResetPin" type="password" inputmode="numeric" placeholder="กรอก PIN ใหม่ (4–8 หลัก)" style="flex:1;min-width:160px;" />
-          <button type="button" class="btn btn-danger" id="btnResetPin">รีเซ็ต PIN + เตะเซสชัน</button>
+      <div id="userSecurityPanel" class="security-panel">
+        <h3>รีเซ็ต PIN และจัดการ Passkey</h3>
+        <div class="reset-pin-row">
+          <label for="fResetPin" class="sr-only">กรอก PIN ใหม่ 4 ถึง 8 หลัก</label>
+          <input class="input" id="fResetPin" type="password" inputmode="numeric" placeholder="กรอก PIN ใหม่ (4–8 หลัก)" />
+          <button type="button" class="btn btn-danger" id="btnResetPin">รีเซ็ต PIN</button>
         </div>
-        <div style="font-size:0.8rem;font-weight:600;color:var(--ink-secondary);margin-bottom:8px;">อุปกรณ์ Face ID / Touch ID (Passkeys)</div>
+        <div class="field-hint" style="margin-top:5px;">เมื่อรีเซ็ตแล้ว ระบบจะออกจากระบบทุกเครื่องที่ล็อกอินค้างอยู่ทันที</div>
+        <div class="field-error" id="resetPinError" role="alert"></div>
+
+        <div style="font-size:0.8rem;font-weight:600;color:var(--ink-secondary);margin:16px 0 8px;">อุปกรณ์ Face ID / Touch ID (Passkeys)</div>
         <div id="passkeyList"></div>
       </div>
     </div>
@@ -597,10 +1125,14 @@
   <div class="modal-backdrop" id="templateModal" aria-hidden="true">
     <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="templateModalTitle">
       <div class="modal-head">
-        <h2 id="templateModalTitle">ใช้ Role Template</h2>
-        <button type="button" class="btn btn-sm" data-close="templateModal">ปิด</button>
+        <h2 id="templateModalTitle">เลือกชุดสิทธิ์ (Role Template)</h2>
+        <button type="button" class="btn btn-ghost btn-icon" data-close="templateModal" aria-label="ปิดหน้าต่าง">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+          </svg>
+        </button>
       </div>
-      <p id="templateTargetText" style="font-size:0.84rem;color:var(--ink-secondary);margin-bottom:12px;"></p>
+      <p id="templateTargetText" class="modal-desc"></p>
       <div id="templateOptions" style="display:flex;flex-direction:column;gap:8px;"></div>
     </div>
   </div>
@@ -615,9 +1147,12 @@
       const API_BASE = 'https://waghor-api-gateway.waghoraquarium.workers.dev';
       const PUSH_GROUP_OPTIONS = ['admin', 'support_head', 'technician', 'building', 'aquarist'];
       const MIN_USER_ADMINS = 2;
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       const state = {
         demoMode: false,
+        loading: true,
+        hasLoadedOnce: false,
         token: '',
         currentActorId: 'STF002',
         apps: [],
@@ -629,6 +1164,7 @@
         dirty: new Map(), // key: "STAFF_ID::Perm_Col" -> { staff_id, full_name, perm_column, app_name, prev_level, perm_level }
         editingStaffId: null,
         templateTargetStaffId: null,
+        lastFocusedEl: null,
         demoPasskeys: {
           STF002: [{ credential_id: 'pk-iphone-16pro-01', device_label: 'iPhone 16 Pro (Safari)', created_at: '2026-12-20T09:10:00Z', last_used: '2026-12-31T08:05:00Z', is_active: 1 }],
           STF009: [{ credential_id: 'pk-ipad-air-02', device_label: 'iPad Air (Safari)', created_at: '2026-12-22T03:00:00Z', last_used: '2026-12-30T11:20:00Z', is_active: 1 }],
@@ -676,14 +1212,71 @@
         return { apps, users, templates };
       }
 
-      /* ---------- Helpers ---------- */
+      /* ---------- Tactile & Micro-Interaction Helpers ---------- */
+      function triggerHaptic(pattern) {
+        if (navigator.vibrate) {
+          try { navigator.vibrate(pattern); } catch (_) {}
+        }
+      }
+
+      function pulseClass(el, className) {
+        if (!el || prefersReducedMotion) return;
+        el.classList.remove(className);
+        void el.offsetWidth;
+        el.classList.add(className);
+        el.addEventListener('animationend', () => el.classList.remove(className), { once: true });
+      }
+
+      function animateCount(el, target) {
+        const end = Number(target) || 0;
+        if (prefersReducedMotion || state.hasLoadedOnce) {
+          el.textContent = String(end);
+          return;
+        }
+        const duration = 320;
+        const startTime = performance.now();
+        function step(now) {
+          const t = Math.min(1, (now - startTime) / duration);
+          const eased = 1 - Math.pow(1 - t, 3);
+          el.textContent = String(Math.round(end * eased));
+          if (t < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+
+      function makeSvgIcon(type) {
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('fill', 'none');
+        svg.setAttribute('stroke', 'currentColor');
+        svg.setAttribute('stroke-width', '2.2');
+        svg.setAttribute('stroke-linecap', 'round');
+        svg.setAttribute('stroke-linejoin', 'round');
+        svg.setAttribute('aria-hidden', 'true');
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        if (type === 'error') {
+          path.setAttribute('d', 'M12 9v4m0 4h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z');
+        } else if (type === 'arrow') {
+          path.setAttribute('d', 'M5 12h14m-7-7 7 7-7 7');
+        } else {
+          path.setAttribute('d', 'M20 6 9 17l-5-5');
+        }
+        svg.appendChild(path);
+        return svg;
+      }
+
       let toastTimer = 0;
       function showToast(msg, isError = false) {
         const el = document.getElementById('toast');
-        el.textContent = msg;
+        el.textContent = '';
+        el.appendChild(makeSvgIcon(isError ? 'error' : 'check'));
+        const span = document.createElement('span');
+        span.textContent = msg;
+        el.appendChild(span);
+        el.setAttribute('role', isError ? 'alert' : 'status');
         el.className = 'toast show' + (isError ? ' error' : '');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => { el.className = 'toast'; }, 3200);
+        toastTimer = setTimeout(() => { el.className = 'toast'; }, isError ? 4200 : 3200);
       }
 
       function levelClass(lvl) {
@@ -701,6 +1294,7 @@
         return state.users.filter((u) => u.is_active && getEffectiveLevel(u, 'Perm_UserAdmin') === 'ADMIN').length;
       }
 
+      /* ---------- Live API Fetch (Preserves Agy's Dual Token Headers) ---------- */
       async function apiFetch(path, opts = {}) {
         const tok = state.token || (window.WaghorAuth && typeof window.WaghorAuth.getToken === 'function'
           ? String(window.WaghorAuth.getToken() || '').trim()
@@ -726,16 +1320,21 @@
         const activeAdmins = countSimulatedActiveAdmins();
         const totalPasskeys = state.users.reduce((s, u) => s + Number(u.active_passkeys || 0), 0);
 
-        document.getElementById('kpiUsers').textContent = String(state.users.length);
-        document.getElementById('kpiUsersSub').textContent = `ใช้งานอยู่ ${activeUsers} · ระงับ ${inactiveUsers}`;
-        document.getElementById('kpiAdmins').textContent = String(activeAdmins);
+        animateCount(document.getElementById('kpiUsers'), state.users.length);
+        document.getElementById('kpiUsersSub').textContent = `ใช้งานอยู่ ${activeUsers} · ปิดใช้งาน ${inactiveUsers}`;
+
+        animateCount(document.getElementById('kpiAdmins'), activeAdmins);
+        const isAtFloor = activeAdmins <= MIN_USER_ADMINS;
         const adminSub = document.getElementById('kpiAdminsSub');
-        adminSub.textContent = activeAdmins <= MIN_USER_ADMINS
+        adminSub.textContent = isAtFloor
           ? `ถึงเกณฑ์ขั้นต่ำ Break-Glass (${MIN_USER_ADMINS} บัญชี)`
-          : `กฎ Break-Glass: ขั้นต่ำ ${MIN_USER_ADMINS} บัญชี`;
-        adminSub.className = 'kpi-sub' + (activeAdmins <= MIN_USER_ADMINS ? ' kpi-warn' : '');
-        document.getElementById('kpiApps').textContent = String(state.apps.length);
-        document.getElementById('kpiPasskeys').textContent = String(totalPasskeys);
+          : `กฎ Break-Glass: ต้องมีอย่างน้อย ${MIN_USER_ADMINS} บัญชี`;
+        adminSub.className = 'kpi-sub' + (isAtFloor ? ' kpi-warn' : '');
+        document.getElementById('kpiAdminIcon').className = 'kpi-icon' + (isAtFloor ? ' is-warn' : '');
+
+        animateCount(document.getElementById('kpiApps'), state.apps.length);
+        animateCount(document.getElementById('kpiPasskeys'), totalPasskeys);
+        state.hasLoadedOnce = true;
       }
 
       function getVisibleApps() {
@@ -756,7 +1355,59 @@
         });
       }
 
+      function updateFilterResetButton() {
+        const hasFilter = Boolean(state.filterText.trim() || state.filterRole || state.filterCat !== 'all');
+        document.getElementById('btnClearFilters').style.display = hasFilter ? 'inline-flex' : 'none';
+      }
+
+      function renderSkeletonMatrix() {
+        const thead = document.getElementById('matrixHead');
+        const tbody = document.getElementById('matrixBody');
+        thead.textContent = '';
+        tbody.textContent = '';
+
+        const trHead = document.createElement('tr');
+        const thStaff = document.createElement('th');
+        thStaff.className = 'col-staff';
+        thStaff.textContent = 'กำลังโหลดรายชื่อเจ้าหน้าที่...';
+        trHead.appendChild(thStaff);
+        for (let c = 0; c < 6; c++) {
+          const th = document.createElement('th');
+          const bar = document.createElement('span');
+          bar.className = 'skeleton-bar';
+          bar.style.width = '72px';
+          th.appendChild(bar);
+          trHead.appendChild(th);
+        }
+        thead.appendChild(trHead);
+
+        for (let r = 0; r < 5; r++) {
+          const tr = document.createElement('tr');
+          tr.className = 'row-skeleton';
+          const tdStaff = document.createElement('td');
+          tdStaff.className = 'col-staff';
+          const b1 = document.createElement('div');
+          b1.className = 'skeleton-bar';
+          b1.style.width = '150px';
+          const b2 = document.createElement('div');
+          b2.className = 'skeleton-bar';
+          b2.style.cssText = 'width:110px;height:11px;margin-top:6px;display:block;';
+          tdStaff.appendChild(b1);
+          tdStaff.appendChild(b2);
+          tr.appendChild(tdStaff);
+          for (let c = 0; c < 6; c++) {
+            const td = document.createElement('td');
+            const pill = document.createElement('span');
+            pill.className = 'skeleton-pill';
+            td.appendChild(pill);
+            tr.appendChild(td);
+          }
+          tbody.appendChild(tr);
+        }
+      }
+
       function renderMatrix() {
+        updateFilterResetButton();
         const apps = getVisibleApps();
         const users = getVisibleUsers();
         const thead = document.getElementById('matrixHead');
@@ -784,6 +1435,44 @@
         }
         thead.appendChild(trHead);
 
+        if (users.length === 0) {
+          const trEmpty = document.createElement('tr');
+          trEmpty.className = 'row-empty';
+          const tdEmpty = document.createElement('td');
+          tdEmpty.colSpan = Math.max(1, apps.length + 1);
+
+          const wrap = document.createElement('div');
+          wrap.className = 'empty-state';
+          const iconBox = document.createElement('div');
+          iconBox.className = 'empty-state-icon';
+          iconBox.setAttribute('aria-hidden', 'true');
+          iconBox.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>';
+
+          const title = document.createElement('div');
+          title.className = 'empty-state-title';
+          title.textContent = 'ไม่พบเจ้าหน้าที่ที่ตรงกับเงื่อนไข';
+          const desc = document.createElement('div');
+          desc.className = 'empty-state-desc';
+          desc.textContent = 'ลองค้นหาด้วยรหัสพนักงาน ชื่อ หรือสังกัดอื่น หรือล้างตัวกรองเพื่อดูรายชื่อทั้งหมด';
+          const resetBtn = document.createElement('button');
+          resetBtn.type = 'button';
+          resetBtn.className = 'btn btn-sm';
+          resetBtn.textContent = 'ล้างตัวกรองทั้งหมด';
+          resetBtn.addEventListener('click', clearAllFilters);
+
+          wrap.appendChild(iconBox);
+          wrap.appendChild(title);
+          wrap.appendChild(desc);
+          wrap.appendChild(resetBtn);
+          tdEmpty.appendChild(wrap);
+          trEmpty.appendChild(tdEmpty);
+          tbody.appendChild(trEmpty);
+
+          renderSaveBar();
+          renderKpis();
+          return;
+        }
+
         for (const user of users) {
           const tr = document.createElement('tr');
           if (!user.is_active) tr.className = 'row-inactive';
@@ -807,12 +1496,24 @@
           const metaDiv = document.createElement('div');
           metaDiv.className = 'staff-meta';
           const idSpan = document.createElement('span');
-          idSpan.textContent = `${user.staff_id} · ${user.department || 'ไม่ระบุสังกัด'}`;
+          idSpan.className = 'staff-id-code';
+          idSpan.textContent = user.staff_id;
           metaDiv.appendChild(idSpan);
+
+          const deptSpan = document.createElement('span');
+          deptSpan.textContent = `· ${user.department || 'ไม่ระบุสังกัด'}`;
+          metaDiv.appendChild(deptSpan);
+
+          if (user.staff_id === state.currentActorId) {
+            const meBadge = document.createElement('span');
+            meBadge.className = 'badge badge-me';
+            meBadge.textContent = 'คุณ';
+            metaDiv.appendChild(meBadge);
+          }
           if (!user.is_active) {
             const offBadge = document.createElement('span');
             offBadge.className = 'badge badge-off';
-            offBadge.textContent = 'ระงับ';
+            offBadge.textContent = 'ปิดใช้งาน';
             metaDiv.appendChild(offBadge);
           }
           for (const pg of user.push_groups || []) {
@@ -828,14 +1529,14 @@
           const btnEdit = document.createElement('button');
           btnEdit.type = 'button';
           btnEdit.className = 'btn btn-sm';
-          btnEdit.textContent = 'บัญชี / PIN';
-          btnEdit.addEventListener('click', () => openUserModal(user.staff_id));
+          btnEdit.textContent = 'จัดการบัญชี';
+          btnEdit.addEventListener('click', () => openUserModal(user.staff_id, btnEdit));
 
           const btnTpl = document.createElement('button');
           btnTpl.type = 'button';
           btnTpl.className = 'btn btn-sm';
-          btnTpl.textContent = 'Template';
-          btnTpl.addEventListener('click', () => openTemplateModal(user.staff_id));
+          btnTpl.textContent = 'ใช้ชุดสิทธิ์';
+          btnTpl.addEventListener('click', () => openTemplateModal(user.staff_id, btnTpl));
 
           actDiv.appendChild(btnEdit);
           actDiv.appendChild(btnTpl);
@@ -876,15 +1577,19 @@
         // Client-side Break-Glass Guardrail check
         if (app.perm_column === 'Perm_UserAdmin' && nextLevel !== 'ADMIN') {
           if (user.staff_id === state.currentActorId) {
-            showToast('ไม่สามารถถอดสิทธิ์ Perm_UserAdmin ของบัญชีตัวเองได้', true);
+            showToast('ถอดสิทธิ์ Perm_UserAdmin ของบัญชีตัวเองไม่ได้ เพื่อป้องกันการล็อกตัวเองออกจากระบบ', true);
             selectEl.value = getEffectiveLevel(user, app.perm_column);
+            pulseClass(selectEl, 'anim-shake');
+            triggerHaptic([15, 40, 15]);
             return;
           }
           const currentAdmins = countSimulatedActiveAdmins();
           const wasAdmin = getEffectiveLevel(user, 'Perm_UserAdmin') === 'ADMIN';
           if (user.is_active && wasAdmin && currentAdmins - 1 < MIN_USER_ADMINS) {
-            showToast(`กฎ Break-Glass: ต้องมี Perm_UserAdmin ที่ใช้งานอยู่อย่างน้อย ${MIN_USER_ADMINS} บัญชี`, true);
+            showToast(`ต้องมีผู้ดูแล Perm_UserAdmin ที่ใช้งานอยู่อย่างน้อย ${MIN_USER_ADMINS} บัญชีตามกฎ Break-Glass`, true);
             selectEl.value = getEffectiveLevel(user, app.perm_column);
+            pulseClass(selectEl, 'anim-shake');
+            triggerHaptic([15, 40, 15]);
             return;
           }
         }
@@ -903,27 +1608,112 @@
         }
 
         selectEl.className = `perm-select ${levelClass(nextLevel)}` + (state.dirty.has(key) ? ' is-dirty' : '');
+        pulseClass(selectEl, 'anim-pop');
+        triggerHaptic(8);
         renderSaveBar();
         renderKpis();
       }
 
       function renderSaveBar() {
         const bar = document.getElementById('saveBar');
+        const textEl = document.getElementById('saveBarText');
         const cnt = state.dirty.size;
-        document.getElementById('saveBarText').textContent = `มีการแก้ไข ${cnt} รายการ (ยังไม่บันทึก)`;
+        textEl.textContent = `รอการบันทึก ${cnt} รายการ`;
         bar.classList.toggle('visible', cnt > 0);
+        if (cnt > 0) pulseClass(textEl, 'anim-pop');
       }
 
-      /* ---------- Modals ---------- */
-      function openModal(id) {
+      function clearAllFilters() {
+        state.filterText = '';
+        state.filterRole = '';
+        state.filterCat = 'all';
+        document.getElementById('searchInput').value = '';
+        document.getElementById('roleFilter').value = '';
+        document.querySelectorAll('#catTabs .pill-tab').forEach((b) => {
+          const isAll = b.dataset.cat === 'all';
+          b.classList.toggle('active', isAll);
+          b.setAttribute('aria-selected', isAll ? 'true' : 'false');
+        });
+        renderMatrix();
+      }
+
+      /* ---------- Accessible Modals (Focus Trap + Escape + Focus Return) ---------- */
+      function getFocusable(container) {
+        return Array.from(container.querySelectorAll(
+          'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
+        )).filter((el) => el.offsetParent !== null);
+      }
+
+      function openModal(id, triggerEl = null) {
+        state.lastFocusedEl = triggerEl || document.activeElement;
         const m = document.getElementById(id);
         m.classList.add('open');
         m.setAttribute('aria-hidden', 'false');
+        const focusables = getFocusable(m);
+        if (focusables.length > 0) {
+          requestAnimationFrame(() => focusables[0].focus());
+        }
       }
+
       function closeModal(id) {
         const m = document.getElementById(id);
+        if (!m || !m.classList.contains('open')) return;
         m.classList.remove('open');
         m.setAttribute('aria-hidden', 'true');
+        if (state.lastFocusedEl && typeof state.lastFocusedEl.focus === 'function') {
+          state.lastFocusedEl.focus();
+          state.lastFocusedEl = null;
+        }
+      }
+
+      function getOpenModal() {
+        return document.querySelector('.modal-backdrop.open');
+      }
+
+      document.addEventListener('keydown', (e) => {
+        const activeModal = getOpenModal();
+        if (activeModal) {
+          if (e.key === 'Escape') {
+            e.preventDefault();
+            closeModal(activeModal.id);
+            return;
+          }
+          if (e.key === 'Tab') {
+            const focusables = getFocusable(activeModal);
+            if (focusables.length === 0) return;
+            const first = focusables[0];
+            const last = focusables[focusables.length - 1];
+            if (e.shiftKey && document.activeElement === first) {
+              e.preventDefault();
+              last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+              e.preventDefault();
+              first.focus();
+            }
+          }
+          return;
+        }
+
+        // Quick "/" shortcut to focus search when not typing in a field
+        if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement && document.activeElement.tagName) || '')) {
+          e.preventDefault();
+          document.getElementById('searchInput').focus();
+        }
+      });
+
+      /* ---------- Diff & Batch Save ---------- */
+      function makeLevelBadge(lvl) {
+        const span = document.createElement('span');
+        span.className = `diff-pill ${levelClass(lvl)}`;
+        const styleMap = {
+          NONE: 'background:var(--none-bg);color:var(--none-ink);',
+          VIEW: 'background:var(--view-bg);color:var(--view-ink);',
+          EDIT: 'background:var(--edit-bg);color:var(--edit-ink);',
+          ADMIN: 'background:var(--admin-bg);color:var(--admin-ink);',
+        };
+        span.style.cssText = styleMap[lvl] || 'background:var(--special-bg);color:var(--special-ink);';
+        span.textContent = lvl === 'NONE' ? '—' : lvl;
+        return span;
       }
 
       function openDiffModal() {
@@ -932,16 +1722,31 @@
         for (const item of state.dirty.values()) {
           const row = document.createElement('div');
           row.className = 'diff-item';
-          const left = document.createElement('div');
-          left.textContent = `${item.staff_id} (${item.full_name}) · ${item.app_name}`;
+
+          const meta = document.createElement('div');
+          meta.className = 'diff-meta';
+          const who = document.createElement('div');
+          who.className = 'diff-who';
+          who.textContent = `${item.staff_id} · ${item.full_name}`;
+          const app = document.createElement('div');
+          app.className = 'diff-app';
+          app.textContent = item.app_name;
+          meta.appendChild(who);
+          meta.appendChild(app);
+
           const right = document.createElement('div');
           right.className = 'diff-arrow';
-          right.textContent = `${item.prev_level} → ${item.perm_level}`;
-          row.appendChild(left);
+          right.appendChild(makeLevelBadge(item.prev_level));
+          const arrowSvg = makeSvgIcon('arrow');
+          arrowSvg.style.cssText = 'width:14px;height:14px;color:var(--ink-muted);';
+          right.appendChild(arrowSvg);
+          right.appendChild(makeLevelBadge(item.perm_level));
+
+          row.appendChild(meta);
           row.appendChild(right);
           list.appendChild(row);
         }
-        openModal('diffModal');
+        openModal('diffModal', document.getElementById('btnOpenDiff'));
       }
 
       async function confirmBatchSave() {
@@ -949,7 +1754,9 @@
         if (changes.length === 0) return;
 
         const btn = document.getElementById('btnConfirmBatchSave');
+        const origText = btn.textContent;
         btn.disabled = true;
+        btn.textContent = 'กำลังบันทึก...';
         try {
           if (state.demoMode) {
             for (const c of changes) {
@@ -969,25 +1776,35 @@
           state.dirty.clear();
           closeModal('diffModal');
           renderMatrix();
-          showToast(`บันทึกสิทธิ์สำเร็จ ${changes.length} รายการ (ลง Audit Logs แล้ว)`);
+          triggerHaptic(14);
+          showToast(`บันทึกสิทธิ์เรียบร้อยแล้ว ${changes.length} รายการ`);
         } catch (err) {
+          triggerHaptic([15, 40, 15]);
           showToast(err.message, true);
         } finally {
           btn.disabled = false;
+          btn.textContent = origText;
         }
       }
 
+      /* ---------- User Modal (Create / Edit / Reset PIN / Passkeys) ---------- */
       function renderPushChips(selectedGroups) {
         const wrap = document.getElementById('pushChips');
         wrap.textContent = '';
         const selected = new Set(selectedGroups || []);
         for (const g of PUSH_GROUP_OPTIONS) {
+          const isSelected = selected.has(g);
           const b = document.createElement('button');
           b.type = 'button';
-          b.className = 'chip-toggle' + (selected.has(g) ? ' selected' : '');
+          b.className = 'chip-toggle' + (isSelected ? ' selected' : '');
           b.dataset.group = g;
+          b.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
           b.textContent = '#' + g;
-          b.addEventListener('click', () => b.classList.toggle('selected'));
+          b.addEventListener('click', () => {
+            const next = b.classList.toggle('selected');
+            b.setAttribute('aria-pressed', next ? 'true' : 'false');
+            triggerHaptic(6);
+          });
           wrap.appendChild(b);
         }
       }
@@ -996,12 +1813,20 @@
         return Array.from(document.querySelectorAll('#pushChips .chip-toggle.selected')).map((b) => b.dataset.group);
       }
 
-      async function openUserModal(staffId = null) {
+      function clearResetPinError() {
+        const errEl = document.getElementById('resetPinError');
+        const inputEl = document.getElementById('fResetPin');
+        errEl.textContent = '';
+        errEl.classList.remove('visible');
+        inputEl.classList.remove('is-invalid');
+      }
+
+      async function openUserModal(staffId = null, triggerEl = null) {
         state.editingStaffId = staffId;
         const isEdit = Boolean(staffId);
         const user = isEdit ? state.users.find((u) => u.staff_id === staffId) : null;
 
-        document.getElementById('userModalTitle').textContent = isEdit ? `แก้ไขบัญชี ${user.staff_id}` : 'เพิ่มเจ้าหน้าที่ใหม่';
+        document.getElementById('userModalTitle').textContent = isEdit ? `จัดการบัญชี ${user.staff_id}` : 'เพิ่มเจ้าหน้าที่ใหม่';
         const fStaffId = document.getElementById('fStaffId');
         fStaffId.value = isEdit ? user.staff_id : '';
         fStaffId.disabled = isEdit;
@@ -1011,6 +1836,7 @@
         document.getElementById('fPin').value = '';
         document.getElementById('fPin').required = !isEdit;
         document.getElementById('fResetPin').value = '';
+        clearResetPinError();
 
         document.getElementById('pinCreateWrap').style.display = isEdit ? 'none' : 'flex';
         document.getElementById('templateCreateWrap').style.display = isEdit ? 'none' : 'flex';
@@ -1036,12 +1862,12 @@
         }
 
         renderPushChips(isEdit ? user.push_groups : []);
-        openModal('userModal');
+        openModal('userModal', triggerEl);
       }
 
       async function loadUserPasskeys(staffId) {
         const listEl = document.getElementById('passkeyList');
-        listEl.textContent = 'กำลังโหลด...';
+        listEl.textContent = 'กำลังโหลดรายการอุปกรณ์...';
         let passkeys = [];
         try {
           if (state.demoMode) {
@@ -1059,31 +1885,45 @@
         if (passkeys.length === 0) {
           const empty = document.createElement('div');
           empty.style.cssText = 'font-size:0.8rem;color:var(--ink-muted);';
-          empty.textContent = 'ยังไม่มีอุปกรณ์ Passkey ที่ผูกไว้';
+          empty.textContent = 'ยังไม่ได้ผูก Face ID หรือ Touch ID ไว้กับบัญชีนี้';
           listEl.appendChild(empty);
           return;
         }
 
         for (const pk of passkeys) {
+          const active = Number(pk.is_active) === 1;
           const row = document.createElement('div');
           row.className = 'pk-item';
           const info = document.createElement('div');
-          info.textContent = `${pk.device_label || 'อุปกรณ์'} · ${Number(pk.is_active) === 1 ? 'ใช้งานอยู่' : 'เพิกถอนแล้ว'}`;
+          const devName = document.createElement('span');
+          devName.style.fontWeight = '600';
+          devName.textContent = pk.device_label || 'อุปกรณ์';
+          const sep = document.createTextNode(' · ');
+          const statusSpan = document.createElement('span');
+          statusSpan.className = active ? 'pk-status-on' : 'pk-status-off';
+          statusSpan.textContent = active ? 'ใช้งานอยู่' : 'เพิกถอนแล้ว';
+          info.appendChild(devName);
+          info.appendChild(sep);
+          info.appendChild(statusSpan);
           row.appendChild(info);
 
-          if (Number(pk.is_active) === 1) {
+          if (active) {
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'btn btn-danger btn-sm';
             btn.textContent = 'เพิกถอนอุปกรณ์';
-            btn.addEventListener('click', () => revokePasskey(staffId, pk.credential_id));
+            btn.addEventListener('click', () => revokePasskey(staffId, pk.credential_id, btn));
             row.appendChild(btn);
           }
           listEl.appendChild(row);
         }
       }
 
-      async function revokePasskey(staffId, credentialId) {
+      async function revokePasskey(staffId, credentialId, btnEl) {
+        if (btnEl) {
+          btnEl.disabled = true;
+          btnEl.textContent = 'กำลังเพิกถอน...';
+        }
         try {
           if (state.demoMode) {
             const arr = state.demoPasskeys[staffId] || [];
@@ -1097,8 +1937,14 @@
           }
           await loadUserPasskeys(staffId);
           renderKpis();
-          showToast('เพิกถอน Passkey และเตะเซสชันเรียบร้อยแล้ว');
+          triggerHaptic(12);
+          showToast('เพิกถอน Passkey และออกจากระบบของอุปกรณ์นั้นแล้ว');
         } catch (err) {
+          if (btnEl) {
+            btnEl.disabled = false;
+            btnEl.textContent = 'เพิกถอนอุปกรณ์';
+          }
+          triggerHaptic([15, 40, 15]);
           showToast(err.message, true);
         }
       }
@@ -1106,6 +1952,8 @@
       async function onSubmitUserForm(e) {
         e.preventDefault();
         const isEdit = Boolean(state.editingStaffId);
+        const btn = document.getElementById('btnSaveUser');
+        const origText = btn.textContent;
         const payload = {
           staff_id: document.getElementById('fStaffId').value.trim().toUpperCase(),
           full_name: document.getElementById('fFullName').value.trim(),
@@ -1114,16 +1962,18 @@
           push_groups: getSelectedPushGroups(),
         };
 
+        btn.disabled = true;
+        btn.textContent = 'กำลังบันทึก...';
         try {
           if (isEdit) {
             payload.is_active = document.getElementById('fIsActive').checked;
             if (state.demoMode) {
               const u = state.users.find((x) => x.staff_id === state.editingStaffId);
               if (!payload.is_active && u.staff_id === state.currentActorId) {
-                throw new Error('ไม่สามารถปิดการใช้งานบัญชีของตัวเองได้');
+                throw new Error('ปิดการใช้งานบัญชีของตัวเองไม่ได้');
               }
               if (!payload.is_active && u.is_active && getEffectiveLevel(u, 'Perm_UserAdmin') === 'ADMIN' && countSimulatedActiveAdmins() - 1 < MIN_USER_ADMINS) {
-                throw new Error(`กฎ Break-Glass: ต้องมี Perm_UserAdmin อย่างน้อย ${MIN_USER_ADMINS} บัญชี`);
+                throw new Error(`ต้องมีผู้ดูแล Perm_UserAdmin อย่างน้อย ${MIN_USER_ADMINS} บัญชีตามกฎ Break-Glass`);
               }
               Object.assign(u, payload);
             } else {
@@ -1138,7 +1988,7 @@
             payload.pin = document.getElementById('fPin').value.trim();
             payload.template_key = document.getElementById('fTemplate').value;
             if (state.demoMode) {
-              if (state.users.some((x) => x.staff_id === payload.staff_id)) throw new Error('รหัสพนักงานซ้ำ');
+              if (state.users.some((x) => x.staff_id === payload.staff_id)) throw new Error('รหัสพนักงานนี้มีอยู่ในระบบแล้ว');
               const tpl = state.templates.find((t) => t.template_key === payload.template_key);
               state.users.push({
                 ...payload,
@@ -1152,20 +2002,39 @@
             }
             showToast(`เพิ่มเจ้าหน้าที่ ${payload.staff_id} เรียบร้อยแล้ว`);
           }
+          triggerHaptic(12);
           closeModal('userModal');
           renderMatrix();
         } catch (err) {
+          triggerHaptic([15, 40, 15]);
           showToast(err.message, true);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = origText;
         }
       }
 
       async function onResetPin() {
         const staffId = state.editingStaffId;
-        const newPin = document.getElementById('fResetPin').value.trim();
+        const inputEl = document.getElementById('fResetPin');
+        const errEl = document.getElementById('resetPinError');
+        const btn = document.getElementById('btnResetPin');
+        const newPin = inputEl.value.trim();
+        clearResetPinError();
+
         if (newPin.length < 4) {
-          showToast('กรุณากรอก PIN ใหม่อย่างน้อย 4 หลัก', true);
+          errEl.textContent = 'กรุณากรอก PIN ใหม่อย่างน้อย 4 หลัก';
+          errEl.classList.add('visible');
+          inputEl.classList.add('is-invalid');
+          pulseClass(inputEl, 'anim-shake');
+          triggerHaptic([15, 40, 15]);
+          inputEl.focus();
           return;
         }
+
+        const origText = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = 'กำลังรีเซ็ต...';
         try {
           if (!state.demoMode) {
             await apiFetch(`/api/admin/users/${encodeURIComponent(staffId)}/reset-pin`, {
@@ -1173,46 +2042,59 @@
               body: JSON.stringify({ new_pin: newPin }),
             });
           }
-          document.getElementById('fResetPin').value = '';
-          showToast(`รีเซ็ต PIN ของ ${staffId} และเตะเซสชันเก่าทั้งหมดแล้ว`);
+          inputEl.value = '';
+          triggerHaptic(14);
+          showToast(`รีเซ็ต PIN ของ ${staffId} และออกจากระบบทุกเครื่องแล้ว`);
         } catch (err) {
+          triggerHaptic([15, 40, 15]);
           showToast(err.message, true);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = origText;
         }
       }
 
-      function openTemplateModal(staffId) {
+      /* ---------- Role Templates ---------- */
+      function openTemplateModal(staffId, triggerEl = null) {
         state.templateTargetStaffId = staffId;
         const user = state.users.find((u) => u.staff_id === staffId);
         document.getElementById('templateTargetText').textContent =
-          `เลือก Role Template เพื่อเติมค่าสิทธิ์ลง Draft ให้ ${user.staff_id} (${user.full_name}) แล้วค่อยตรวจ Diff ก่อนบันทึก`;
+          `เลือกชุดสิทธิ์สำหรับ ${user.staff_id} (${user.full_name}) ระบบจะเติมลง Draft ให้ก่อน แล้วคุณค่อยตรวจอีกครั้งก่อนบันทึกจริง`;
         const wrap = document.getElementById('templateOptions');
         wrap.textContent = '';
 
         for (const tpl of state.templates) {
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'btn';
-          btn.style.cssText = 'justify-content:space-between;width:100%;padding:10px 14px;height:auto;text-align:left;';
+          btn.className = 'btn tpl-option';
+
           const left = document.createElement('div');
           const title = document.createElement('div');
+          title.className = 'tpl-title';
           title.textContent = tpl.display_name;
           const desc = document.createElement('div');
-          desc.style.cssText = 'font-size:0.75rem;color:var(--ink-muted);font-weight:400;';
+          desc.className = 'tpl-desc';
           desc.textContent = tpl.description || '';
           left.appendChild(title);
           left.appendChild(desc);
+
           const right = document.createElement('span');
-          right.textContent = 'ใช้ชุดนี้ →';
+          right.className = 'tpl-cta';
+          const label = document.createElement('span');
+          label.textContent = 'เลือกชุดนี้';
+          right.appendChild(label);
+          right.appendChild(makeSvgIcon('arrow'));
+
           btn.appendChild(left);
           btn.appendChild(right);
-
           btn.addEventListener('click', () => applyTemplateToDraft(user, tpl));
           wrap.appendChild(btn);
         }
-        openModal('templateModal');
+        openModal('templateModal', triggerEl);
       }
 
       function applyTemplateToDraft(user, tpl) {
+        let changedCount = 0;
         for (const app of state.apps) {
           if (app.perm_column === 'Perm_UserAdmin') continue; // Never silently alter UserAdmin via template
           const targetLvl = tpl.perms[app.perm_column] || 'NONE';
@@ -1221,6 +2103,7 @@
           if (targetLvl === origLvl) {
             state.dirty.delete(key);
           } else {
+            changedCount++;
             state.dirty.set(key, {
               staff_id: user.staff_id,
               full_name: user.full_name,
@@ -1233,9 +2116,16 @@
         }
         closeModal('templateModal');
         renderMatrix();
-        showToast(`นำชุด "${tpl.display_name}" ใส่ Draft แล้ว — กด "ตรวจสอบและบันทึก" เพื่อยืนยัน`);
+        triggerHaptic(10);
+        showToast(
+          changedCount > 0
+            ? `เติมชุด "${tpl.display_name}" ลง Draft แล้ว (${changedCount} แอป) — กดตรวจสอบก่อนบันทึก`
+            : `สิทธิ์ของ ${user.staff_id} ตรงกับชุด "${tpl.display_name}" อยู่แล้ว`
+        );
       }
 
+      /* ---------- Read-Only CSV Snapshot with Tactile Morph ---------- */
+      let exportMorphTimer = 0;
       function exportSnapshotCsv() {
         const permCols = state.apps.map((a) => a.perm_column);
         const headers = ['Staff_ID', 'Full_Name', 'Role', 'Department', 'Is_Active', 'Push_Groups', ...permCols];
@@ -1261,28 +2151,48 @@
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
-        showToast('ส่งออก Read-only Snapshot (CSV) เรียบร้อยแล้ว');
+
+        const btn = document.getElementById('btnExportSnapshot');
+        const txt = document.getElementById('btnExportText');
+        btn.classList.add('btn-success-flash');
+        txt.textContent = 'ส่งออกแล้ว';
+        clearTimeout(exportMorphTimer);
+        exportMorphTimer = setTimeout(() => {
+          btn.classList.remove('btn-success-flash');
+          txt.textContent = 'ส่งออก CSV';
+        }, 1800);
+
+        triggerHaptic(10);
+        showToast('ดาวน์โหลดไฟล์ Read-only Snapshot (CSV) เรียบร้อยแล้ว');
       }
 
       /* ---------- Data Loading & Boot ---------- */
       async function loadMatrix() {
-        if (state.demoMode) {
-          const demo = buildDemoPayload();
-          state.apps = demo.apps;
-          state.users = demo.users;
-          state.templates = demo.templates;
-          renderMatrix();
-          return;
-        }
+        const reloadBtn = document.getElementById('btnReload');
+        reloadBtn.setAttribute('aria-busy', 'true');
+        reloadBtn.disabled = true;
+        if (!state.hasLoadedOnce) renderSkeletonMatrix();
+
         try {
+          if (state.demoMode) {
+            const demo = buildDemoPayload();
+            state.apps = demo.apps;
+            state.users = demo.users;
+            state.templates = demo.templates;
+            renderMatrix();
+            return;
+          }
           const data = await apiFetch('/api/admin/perms/matrix');
           state.apps = data.apps || [];
           state.users = data.users || [];
           state.templates = data.templates || [];
           renderMatrix();
         } catch (err) {
-          showToast('เชื่อมต่อ API ไม่สำเร็จ สลับเข้าโหมดตัวอย่าง: ' + err.message, true);
+          showToast('ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้ สลับเป็นโหมดทดลองใช้งาน: ' + err.message, true);
           activateDemoMode();
+        } finally {
+          reloadBtn.setAttribute('aria-busy', 'false');
+          reloadBtn.disabled = false;
         }
       }
 
@@ -1293,6 +2203,11 @@
       }
 
       /* ---------- Event Bindings ---------- */
+      const matrixScroll = document.getElementById('matrixScroll');
+      matrixScroll.addEventListener('scroll', () => {
+        matrixScroll.classList.toggle('is-scrolled-x', matrixScroll.scrollLeft > 4);
+      }, { passive: true });
+
       document.getElementById('searchInput').addEventListener('input', (e) => {
         state.filterText = e.target.value;
         renderMatrix();
@@ -1304,31 +2219,46 @@
       document.querySelectorAll('#catTabs .pill-tab').forEach((btn) => {
         btn.addEventListener('click', () => {
           state.filterCat = btn.dataset.cat;
-          document.querySelectorAll('#catTabs .pill-tab').forEach((b) => b.classList.toggle('active', b === btn));
+          document.querySelectorAll('#catTabs .pill-tab').forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          triggerHaptic(6);
           renderMatrix();
         });
       });
+      document.getElementById('btnClearFilters').addEventListener('click', clearAllFilters);
       document.getElementById('btnReload').addEventListener('click', () => {
         state.dirty.clear();
         loadMatrix();
       });
-      document.getElementById('btnAddUser').addEventListener('click', () => openUserModal(null));
+      document.getElementById('btnAddUser').addEventListener('click', (e) => openUserModal(null, e.currentTarget));
       document.getElementById('btnExportSnapshot').addEventListener('click', exportSnapshotCsv);
       document.getElementById('btnDiscardDraft').addEventListener('click', () => {
         state.dirty.clear();
         renderMatrix();
-        showToast('ยกเลิกการแก้ไขชั่วคราวทั้งหมดแล้ว');
+        triggerHaptic(8);
+        showToast('ล้างรายการที่แก้ไว้ทั้งหมดแล้ว');
       });
       document.getElementById('btnOpenDiff').addEventListener('click', openDiffModal);
       document.getElementById('btnConfirmBatchSave').addEventListener('click', confirmBatchSave);
       document.getElementById('userForm').addEventListener('submit', onSubmitUserForm);
       document.getElementById('btnResetPin').addEventListener('click', onResetPin);
+      document.getElementById('fResetPin').addEventListener('input', clearResetPinError);
 
       document.querySelectorAll('[data-close]').forEach((btn) => {
         btn.addEventListener('click', () => closeModal(btn.dataset.close));
       });
       document.querySelectorAll('.modal-backdrop').forEach((m) => {
         m.addEventListener('click', (e) => { if (e.target === m) closeModal(m.id); });
+      });
+
+      window.addEventListener('beforeunload', (e) => {
+        if (state.dirty.size > 0) {
+          e.preventDefault();
+          e.returnValue = '';
+        }
       });
 
       // Boot with WaghorAuth when hosted inside WaghorHub; otherwise Demo Mode

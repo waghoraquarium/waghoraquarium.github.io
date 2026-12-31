@@ -710,7 +710,15 @@
       }
 
       async function fetchStats(noCache) {
-        if (!currentToken) return;
+        const tok = currentToken || (window.WaghorAuth && typeof window.WaghorAuth.getToken === 'function'
+          ? String(window.WaghorAuth.getToken() || '').trim()
+          : '');
+        if (tok && !currentToken) currentToken = tok;
+        if (!tok) {
+          showError('ไม่พบเซสชัน SSO กรุณาเข้าสู่ระบบใหม่อีกครั้ง');
+          document.getElementById('lastUpdatedMeta').textContent = 'ไม่พบเซสชัน';
+          return;
+        }
         showError('');
         document.getElementById('lastUpdatedMeta').textContent = 'กำลังดึงข้อมูลจากเซิร์ฟเวอร์...';
         try {
@@ -718,8 +726,8 @@
           const res = await fetch(API_BASE + '/api/visitor/stats' + qs, {
             method: 'GET',
             headers: {
-              'Authorization': 'Bearer ' + currentToken,
-              'X-Session-Token': currentToken,
+              'Authorization': 'Bearer ' + tok,
+              'X-Session-Token': tok,
             },
           });
           let data = null;
@@ -812,10 +820,15 @@
           authUrl: API_BASE + '/api/sso',
           appKey: 'Perm_VisitorStats',
           requireLogin: true,
+          optimisticSession: false,
           hubUrl: './',
           badgeContainer: document.getElementById('ssoBadgeMount'),
-          onAuthenticated: function (session) {
-            currentToken = (session && session.token) || '';
+          onAuthenticated: function (profileOrSession) {
+            currentToken =
+              (profileOrSession && profileOrSession.token) ||
+              (window.WaghorAuth && typeof window.WaghorAuth.getToken === 'function'
+                ? String(window.WaghorAuth.getToken() || '').trim()
+                : '');
             document.getElementById('dashboardRoot').classList.add('ready');
             fetchStats(false);
           },
