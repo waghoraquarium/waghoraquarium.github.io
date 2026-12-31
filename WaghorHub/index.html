@@ -7483,6 +7483,9 @@ html[data-theme="dark"] #aiPreviewWrap {
             <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
             <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
           </button>
+          <button class="icon-btn" id="openSyncModalBtn" aria-label="ซิงก์เว็บขึ้น GitHub" data-tip="ซิงก์เว็บขึ้น GitHub (Admin)" hidden>
+            <svg><use href="#i-refresh"/></svg>
+          </button>
           <button class="icon-btn inbox-bell-btn" id="openInboxBtn" aria-label="การแจ้งเตือน" data-tip="กล่องแจ้งเตือน 3 วัน" hidden>
             <svg><use href="#i-bell"/></svg>
             <span class="inbox-badge" id="inboxBadge" hidden></span>
@@ -7530,13 +7533,6 @@ html[data-theme="dark"] #aiPreviewWrap {
                     <span class="hr-pop-item-sub">ศูนย์ควบคุมผู้ดูแลระบบ · Audit Log</span>
                   </span>
                   <span class="hr-pop-badge">ADMIN</span>
-                </button>
-                <button type="button" class="hr-pop-item" id="hrPopSyncBtn" role="menuitem" hidden>
-                  <span class="hr-pop-item-text">
-                    <span class="hr-pop-item-title">ซิงก์เว็บขึ้น GitHub</span>
-                    <span class="hr-pop-item-sub">อัปเดตหน้าเว็บจาก Google Drive</span>
-                  </span>
-                  <span class="hr-pop-badge">SYNC</span>
                 </button>
               </div>
               <div class="hr-pop-divider" id="hrPopLogoutDivider" role="separator"></div>
@@ -12330,7 +12326,7 @@ html[data-theme="dark"] #aiPreviewWrap {
     }
 
     function initAdminSyncPanel() {
-      const openBtn = $("#hrPopSyncBtn");
+      const openBtn = $("#openSyncModalBtn");
       const modal = $("#syncModal");
       const closeBtn = $("#closeSyncModal");
       const urlInput = $("#syncWebAppUrlInput");
@@ -12792,7 +12788,7 @@ html[data-theme="dark"] #aiPreviewWrap {
       const logoutBtn = $("#heroLogoutBtn");
       const pairEl = $("#hubActionPair");
       const statUnreadWrap = $("#statUnreadWrap");
-      const syncPopBtn = $("#hrPopSyncBtn");
+      const syncBtn = $("#openSyncModalBtn");
       const auditPopBtn = $("#hrPopAuditLogsBtn");
       const adminSection = $("#hrPopAdminSection");
       const timeGreet = getTimeGreetingPrefix();
@@ -12820,11 +12816,10 @@ html[data-theme="dark"] #aiPreviewWrap {
         if (logoutBtn) logoutBtn.hidden = false;
         if (pairEl) pairEl.hidden = false;
         if (statUnreadWrap) statUnreadWrap.hidden = false;
-        const canSync = isSyncAdminUser(currentUser);
+        if (syncBtn) syncBtn.hidden = !isSyncAdminUser(currentUser);
         const canViewAudit = isAuditAdminUser(currentUser);
-        if (syncPopBtn) syncPopBtn.hidden = !canSync;
         if (auditPopBtn) auditPopBtn.hidden = !canViewAudit;
-        if (adminSection) adminSection.hidden = !(canSync || canViewAudit);
+        if (adminSection) adminSection.hidden = !canViewAudit;
       } else {
         if (metaEl) metaEl.hidden = true;
         if (greetEl) greetEl.textContent = `${timeGreet} ทีมพิพิธภัณฑ์สัตว์น้ำหว้ากอ`;
@@ -12833,7 +12828,7 @@ html[data-theme="dark"] #aiPreviewWrap {
         if (logoutBtn) logoutBtn.hidden = true;
         if (pairEl) pairEl.hidden = true;
         if (statUnreadWrap) statUnreadWrap.hidden = true;
-        if (syncPopBtn) syncPopBtn.hidden = true;
+        if (syncBtn) syncBtn.hidden = true;
         if (auditPopBtn) auditPopBtn.hidden = true;
         if (adminSection) adminSection.hidden = true;
         const auditModalEl = $("#auditLogsModal");
@@ -18893,14 +18888,12 @@ html[data-theme="dark"] #aiPreviewWrap {
       const popPushBtn = document.getElementById("hrPopPushBtn");
       const popBioBtn = document.getElementById("hrPopBioBtn");
       const popAuditBtn = document.getElementById("hrPopAuditLogsBtn");
-      const popSyncBtn = document.getElementById("hrPopSyncBtn");
       const popInstallBtn = document.getElementById("openInstallGuide");
       const popLogoutBtn = document.getElementById("hrPopLogoutBtn");
 
       if (popPushBtn) popPushBtn.addEventListener("click", () => { if (nativePush) nativePush.click(); });
       if (popBioBtn) popBioBtn.addEventListener("click", () => { if (nativeBio) nativeBio.click(); });
       if (popAuditBtn) popAuditBtn.addEventListener("click", () => { setPopover(false); });
-      if (popSyncBtn) popSyncBtn.addEventListener("click", () => { setPopover(false); });
       if (popInstallBtn) popInstallBtn.addEventListener("click", () => { setPopover(false); });
       if (popLogoutBtn) popLogoutBtn.addEventListener("click", () => {
         setPopover(false);
