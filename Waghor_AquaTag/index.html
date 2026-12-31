@@ -3916,6 +3916,7 @@
           const codexPhotoCredit = String(sp.photo_credit || '').trim();
 
           // Preserve staff-uploaded/local dirty photo_data if present
+          const codexDriveId = codexPhotoUrl ? extractGoogleDriveFileId(codexPhotoUrl) : '';
           let photoData = '';
           let photoSource = 'empty';
           if (localPrev && localPrev._photoDirty && localPrev.photo_data) {
@@ -3925,7 +3926,11 @@
             photoData = state.imageCache[photoFileId] || (localPrev && localPrev.photo_file_id === photoFileId ? localPrev.photo_data : '') || '';
             photoSource = 'custom';
           } else if (codexPhotoUrl) {
-            photoData = state.imageCache[codexPhotoUrl] || '';
+            photoData =
+              state.imageCache[codexPhotoUrl] ||
+              (codexDriveId ? state.imageCache[codexDriveId] : '') ||
+              (localPrev && !localPrev.photo_file_id && localPrev.codex_photo_url === codexPhotoUrl ? localPrev.photo_data : '') ||
+              '';
             photoSource = 'codex';
           }
 
@@ -4015,13 +4020,12 @@
           renderAll();
           const active = getActiveSign();
           if (active) {
-            ensureSignImageLoaded(active).then(loaded => {
-              if (loaded && getActiveSign() && getActiveSign().sign_id === active.sign_id) {
-                renderPreview();
-                renderEditor();
-                renderSpeciesList();
-              }
-            });
+            const loaded = await ensureSignImageLoaded(active, { showErrorToast: !silent });
+            if (loaded && getActiveSign() && getActiveSign().sign_id === active.sign_id) {
+              renderPreview();
+              renderEditor();
+              renderSpeciesList();
+            }
           }
         }
         if (!silent) {
@@ -4135,7 +4139,7 @@
 
         const active = getActiveSign();
         if (active) {
-          ensureSignImageLoaded(active).then(loaded => {
+          ensureSignImageLoaded(active, { showErrorToast: true }).then(loaded => {
             if (loaded && getActiveSign() && getActiveSign().sign_id === active.sign_id) {
               renderPreview();
               renderEditor();
@@ -4195,10 +4199,52 @@
       return '';
     }
 
-    async function ensureSignImageLoaded(sign) {
+    async function ensureSignImageLoaded(sign, options = {}) {
       if (!sign || !state.gasUrl) return false;
+      const showErrorToast = Boolean(options && options.showErrorToast);
       const tasks = [];
       let loadedAny = false;
+      sign._photoError = '';
+
+      const loadCodexPhoto = async (allowWhenCustomFailed = false) => {
+        const url = sign.codex_photo_url;
+        if (!url || sign._photoCleared) return false;
+        const codexDriveId = extractGoogleDriveFileId(url);
+        const cachedUri = state.imageCache[url] || (codexDriveId ? state.imageCache[codexDriveId] : '');
+        if (cachedUri) {
+          sign.photo_data = cachedUri;
+          sign.photo_source = 'codex';
+          if (!sign.photo_credit && sign.codex_photo_credit) sign.photo_credit = sign.codex_photo_credit;
+          loadedAny = true;
+          return true;
+        }
+        try {
+          const res = codexDriveId
+            ? await callGas('getImageBase64', { fileId: codexDriveId }).catch(() => callGas('fetchExternalImageBase64', { url }))
+            : await callGas('fetchExternalImageBase64', { url });
+          const uri = res && (res.dataUri || res.dataUrl);
+          if (uri) {
+            state.imageCache[url] = uri;
+            if (codexDriveId) state.imageCache[codexDriveId] = uri;
+            if ((allowWhenCustomFailed || !sign.photo_file_id) && !sign._photoCleared && sign.codex_photo_url === url) {
+              sign.photo_data = uri;
+              sign.photo_source = 'codex';
+              if (!sign.photo_credit && sign.codex_photo_credit) sign.photo_credit = sign.codex_photo_credit;
+              loadedAny = true;
+              return true;
+            }
+          }
+          throw new Error('ไม่ได้รับข้อมูลรูปภาพจากเซิร์ฟเวอร์');
+        } catch (err) {
+          const msg = (err && err.message) ? err.message : 'โหลดรูปไม่สำเร็จ';
+          sign._photoError = msg;
+          console.warn('AquaCodex photo proxy failed:', err);
+          if (showErrorToast) {
+            showToast('โหลดรูปจาก AquaCodex ไม่สำเร็จ: ' + msg, 'error');
+          }
+          return false;
+        }
+      };
 
       if (sign.photo_file_id && !sign.photo_data) {
         if (state.imageCache[sign.photo_file_id]) {
@@ -4218,43 +4264,28 @@
                     sign.photo_source = 'custom';
                     loadedAny = true;
                   }
+                } else {
+                  throw new Error('ไม่ได้รับข้อมูลรูปภาพจาก Drive');
                 }
               })
-              .catch((err) => { console.warn('getImageBase64 failed:', err); })
+              .catch(async (err) => {
+                const msg = (err && err.message) ? err.message : 'โหลดรูปจาก Drive ไม่สำเร็จ';
+                sign._photoError = msg;
+                console.warn('getImageBase64 failed:', err);
+                // Fallback to AquaCodex photo if Drive photo cannot be loaded
+                if (sign.codex_photo_url && !sign._photoCleared) {
+                  const okCodex = await loadCodexPhoto(true);
+                  if (okCodex) return;
+                }
+                if (showErrorToast) {
+                  showToast('โหลดรูปจาก Drive ไม่สำเร็จ: ' + msg, 'error');
+                }
+              })
           );
         }
       } else if (!sign.photo_file_id && !sign.photo_data && !sign._photoCleared && sign.codex_photo_url) {
         // Auto-load AquaCodex photo via CORS-free backend proxy so Canvas export never taints
-        const url = sign.codex_photo_url;
-        const codexDriveId = extractGoogleDriveFileId(url);
-        const cachedUri = state.imageCache[url] || (codexDriveId ? state.imageCache[codexDriveId] : '');
-        if (cachedUri) {
-          sign.photo_data = cachedUri;
-          sign.photo_source = 'codex';
-          if (!sign.photo_credit && sign.codex_photo_credit) sign.photo_credit = sign.codex_photo_credit;
-          loadedAny = true;
-        } else {
-          const fetchPromise = codexDriveId
-            ? callGas('getImageBase64', { fileId: codexDriveId }).catch(() => callGas('fetchExternalImageBase64', { url }))
-            : callGas('fetchExternalImageBase64', { url });
-          tasks.push(
-            fetchPromise
-              .then(res => {
-                const uri = res && (res.dataUri || res.dataUrl);
-                if (uri) {
-                  state.imageCache[url] = uri;
-                  if (codexDriveId) state.imageCache[codexDriveId] = uri;
-                  if (!sign.photo_file_id && !sign._photoCleared && sign.codex_photo_url === url) {
-                    sign.photo_data = uri;
-                    sign.photo_source = 'codex';
-                    if (!sign.photo_credit && sign.codex_photo_credit) sign.photo_credit = sign.codex_photo_credit;
-                    loadedAny = true;
-                  }
-                }
-              })
-              .catch((err) => { console.warn('AquaCodex photo proxy failed:', err); })
-          );
-        }
+        tasks.push(loadCodexPhoto(false));
       }
 
       if (sign.custom_bg_file_id && !sign.custom_bg_data) {
@@ -5459,7 +5490,7 @@
           renderSpeciesList();
           renderEditor();
           renderPreview();
-          const loaded = await ensureSignImageLoaded(s);
+          const loaded = await ensureSignImageLoaded(s, { showErrorToast: true });
           if (loaded && getActiveSign() && getActiveSign().sign_id === s.sign_id) {
             renderSpeciesList();
             renderEditor();
@@ -6139,7 +6170,7 @@
         }
         ensureActiveSignInTank();
         const s = getActiveSign();
-        if (s) await ensureSignImageLoaded(s);
+        if (s) await ensureSignImageLoaded(s, { showErrorToast: true });
         renderAll();
       });
 
@@ -6414,14 +6445,14 @@
         renderEditor();
         renderPreview();
         showToast('กำลังโหลดรูปต้นฉบับจาก AquaCodex...');
-        const loaded = await ensureSignImageLoaded(sign);
+        const loaded = await ensureSignImageLoaded(sign, { showErrorToast: false });
         if (loaded) {
           renderSpeciesList();
           renderEditor();
           renderPreview();
           showToast('เปลี่ยนกลับไปใช้รูปจาก AquaCodex แล้ว', 'success');
         } else {
-          showToast('ไม่สามารถโหลดรูปจาก AquaCodex ได้ชั่วคราว', 'error');
+          showToast('ไม่สามารถโหลดรูปจาก AquaCodex ได้: ' + (sign._photoError || 'ลองใหม่อีกครั้ง'), 'error');
         }
       });
 
@@ -7116,11 +7147,13 @@
           if (sign.photo_file_id !== m.fileId) {
             sign.photo_file_id = m.fileId;
             sign.photo_data = state.imageCache[m.fileId] || '';
+            sign.photo_source = 'custom';
+            sign._photoCleared = false;
             if (!sign.photo_credit) sign.photo_credit = 'Photo: พิพิธภัณฑ์สัตว์น้ำหว้ากอ';
           }
         });
         const active = getActiveSign();
-        if (active) await ensureSignImageLoaded(active);
+        if (active) await ensureSignImageLoaded(active, { showErrorToast: true });
         saveLocalState();
         renderAll();
         showToast(`จับคู่รูปจาก Google Drive สำเร็จ ${matched.length} ชนิด (จากทั้งหมด ${res.totalFiles} รูป)`, 'success');
