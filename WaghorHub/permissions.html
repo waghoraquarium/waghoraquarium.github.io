@@ -702,8 +702,15 @@
       }
 
       async function apiFetch(path, opts = {}) {
+        const tok = state.token || (window.WaghorAuth && typeof window.WaghorAuth.getToken === 'function'
+          ? String(window.WaghorAuth.getToken() || '').trim()
+          : '');
+        if (tok && !state.token) state.token = tok;
         const headers = { 'Content-Type': 'application/json', ...(opts.headers || {}) };
-        if (state.token) headers.Authorization = 'Bearer ' + state.token;
+        if (tok) {
+          headers.Authorization = 'Bearer ' + tok;
+          headers['X-Session-Token'] = tok;
+        }
         const res = await fetch(API_BASE + path, { ...opts, headers });
         const data = await res.json().catch(() => ({ ok: false, message: 'เซิร์ฟเวอร์ตอบกลับผิดพลาด' }));
         if (!res.ok || data.ok === false) {
@@ -1330,11 +1337,20 @@
           authUrl: API_BASE + '/api/sso',
           appKey: 'Perm_UserAdmin',
           requireLogin: true,
+          optimisticSession: false,
           hubUrl: './',
           badgeContainer: document.getElementById('ssoBadgeMount'),
-          onAuthenticated: function (session) {
-            state.token = (session && session.token) || '';
-            state.currentActorId = (session && session.profile && session.profile.staffId) || '';
+          onAuthenticated: function (profileOrSession) {
+            const liveToken =
+              (profileOrSession && profileOrSession.token) ||
+              (window.WaghorAuth && typeof window.WaghorAuth.getToken === 'function'
+                ? String(window.WaghorAuth.getToken() || '').trim()
+                : '');
+            const prof = (profileOrSession && profileOrSession.profile) || profileOrSession || {};
+            state.token = liveToken;
+            state.currentActorId = String(prof.staffId || prof.staff_id || '').trim().toUpperCase();
+            state.demoMode = false;
+            document.getElementById('demoBanner').classList.remove('visible');
             loadMatrix();
           },
         });
