@@ -1321,8 +1321,11 @@
       var parsedBio = (typeof DOMParser !== 'undefined') ? new DOMParser().parseFromString(bioMarkup, 'text/html') : null;
       var bioRoot = parsedBio && parsedBio.body;
       if (bioRoot) {
-        while (bioRoot.firstChild) {
-          doc.body.appendChild(doc.importNode(bioRoot.firstChild, true));
+        var bioNode = bioRoot.firstChild;
+        while (bioNode) {
+          var nextBioNode = bioNode.nextSibling;
+          doc.body.appendChild(doc.importNode(bioNode, true));
+          bioNode = nextBioNode;
         }
       }
       var dolphinImg = doc.querySelector('#wgBioTransStage .wg-bio-splash-dolphin');
