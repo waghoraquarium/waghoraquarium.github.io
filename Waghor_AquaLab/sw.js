@@ -1,5 +1,11 @@
-const CACHE_NAME = 'waghor-aqualab-v1.0.4-gh1-515174b2';
-const APP_SHELL = ['./index.html', './manifest.json'];
+const CACHE_PREFIX = 'waghor-aqualab-';
+const CACHE_NAME = 'waghor-aqualab-v1.0.6-gh1-ce93f3c8';
+const APP_SHELL = [
+  './index.html',
+  './manifest.json',
+  '../shared/data/aqualab_seed.js?v=20261231',
+  '../shared/data/aqualab_icon.webp?v=20261231'
+];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -10,7 +16,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith(CACHE_PREFIX) && k !== CACHE_NAME).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -31,8 +37,10 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(req)
         .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((c) => c.put('./index.html', copy)).catch(() => {});
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put('./index.html', copy)).catch((err) => console.warn('[AquaLab SW] cache put failed:', err));
+          }
           return res;
         })
         .catch(() =>

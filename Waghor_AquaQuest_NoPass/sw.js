@@ -1,11 +1,13 @@
 const CACHE_PREFIX = 'waghor-aquaquest-nopass-';
-const CACHE_NAME = 'waghor-aquaquest-nopass-v1.1.1-gh1-269b219e';
+const CACHE_NAME = 'waghor-aquaquest-nopass-v1.2.0-gh1-22ee63ea';
 
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './WAGHOR_AQUA_QUEST_NoPass.html',
   './manifest.json',
+  '../shared/aquaquest/aquaquest_core.css?v=20261231',
+  '../shared/aquaquest/aquaquest_core.js?v=20261231',
   'https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js',
   '../shared/aquaquest/wg-splash.webp?v=1',
   '../shared/aquaquest/logo.webp?v=1',

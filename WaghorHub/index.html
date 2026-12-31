@@ -6912,6 +6912,396 @@ html[data-theme="dark"] #aiPreviewWrap {
 
 </style>
 
+  <style id="waghor-micro-interactions-v2">
+    /* =========================================================================
+       WAGHORHUB MICRO-INTERACTIONS v2 (Newly Added Sections & Tactile Polish)
+       Compositor-only (transform/opacity) · Touch/Mouse Adapted · Reduced-Motion Safe
+       ========================================================================= */
+    :root {
+      --wmi-dur-press: 80ms;
+      --wmi-dur-fast: 150ms;
+      --wmi-dur-normal: 220ms;
+      --wmi-dur-enter: 240ms;
+      --wmi-dur-exit: 150ms;
+      --wmi-dur-spring: 300ms;
+      --wmi-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+      --wmi-ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+      --wmi-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+      --wmi-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @media (max-width: 767px) {
+      :root {
+        --wmi-dur-fast: 120ms;
+        --wmi-dur-normal: 180ms;
+        --wmi-dur-enter: 190ms;
+        --wmi-dur-exit: 120ms;
+        --wmi-dur-spring: 230ms;
+      }
+    }
+
+    /* 1) PROFILE POPOVER MENU (#hrProfileBtn, #hrProfilePopover, .hr-pop-item) */
+    #hrProfileBtn {
+      transition: transform var(--wmi-dur-press) var(--wmi-ease-standard),
+                  border-color var(--wmi-dur-fast) var(--wmi-ease-standard),
+                  background-color var(--wmi-dur-fast) var(--wmi-ease-standard),
+                  box-shadow var(--wmi-dur-fast) var(--wmi-ease-standard);
+      -webkit-tap-highlight-color: transparent;
+    }
+    #hrProfileBtn:active {
+      transform: scale(0.96);
+    }
+    #hrProfileBtn .hr-prof-chevron,
+    #hrProfileBtn svg:last-child {
+      transition: transform var(--wmi-dur-normal) var(--wmi-ease-enter);
+    }
+    #hrProfileBtn[aria-expanded="true"] .hr-prof-chevron,
+    #hrProfileBtn[aria-expanded="true"] svg:last-child {
+      transform: rotate(180deg);
+    }
+
+    #hrProfilePopover {
+      display: block !important;
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transform-origin: top right;
+      transform: translateY(-6px) scale(0.95);
+      transition: opacity var(--wmi-dur-exit) var(--wmi-ease-exit),
+                  transform var(--wmi-dur-exit) var(--wmi-ease-exit),
+                  visibility 0s linear var(--wmi-dur-exit);
+    }
+    #hrProfilePopover.is-open {
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+      transition: opacity var(--wmi-dur-enter) var(--wmi-ease-enter),
+                  transform var(--wmi-dur-spring) var(--wmi-ease-spring),
+                  visibility 0s linear 0s;
+    }
+    #hrProfilePopover .hr-pop-item {
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity var(--wmi-dur-fast) var(--wmi-ease-enter),
+                  transform var(--wmi-dur-fast) var(--wmi-ease-enter),
+                  background-color var(--wmi-dur-fast) var(--wmi-ease-standard);
+      -webkit-tap-highlight-color: transparent;
+    }
+    #hrProfilePopover.is-open .hr-pop-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    #hrProfilePopover.is-open .hr-pop-item:nth-of-type(1) { transition-delay: 25ms; }
+    #hrProfilePopover.is-open .hr-pop-item:nth-of-type(2) { transition-delay: 50ms; }
+    #hrProfilePopover.is-open .hr-pop-item:nth-of-type(3) { transition-delay: 75ms; }
+    #hrProfilePopover.is-open .hr-pop-item:nth-of-type(4) { transition-delay: 100ms; }
+    #hrProfilePopover.is-open .hr-pop-item:active {
+      transform: scale(0.98);
+      transition-delay: 0ms;
+      transition-duration: var(--wmi-dur-press);
+    }
+    .hr-pop-badge {
+      transition: transform var(--wmi-dur-normal) var(--wmi-ease-spring),
+                  background-color var(--wmi-dur-fast) var(--wmi-ease-standard),
+                  color var(--wmi-dur-fast) var(--wmi-ease-standard),
+                  border-color var(--wmi-dur-fast) var(--wmi-ease-standard);
+    }
+    .hr-pop-badge.wmi-badge-pop {
+      animation: wmiBadgePop 280ms var(--wmi-ease-spring);
+    }
+    @keyframes wmiBadgePop {
+      0% { transform: scale(0.88); }
+      55% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+    /* 2) 2-CARD AUTO-SLIDING LIVE DATA CAROUSEL (#wgDepthStrip) */
+    .ds-live-dot {
+      position: relative;
+    }
+    .ds-live-dot::after {
+      content: "";
+      position: absolute;
+      inset: -3px;
+      border-radius: 999px;
+      background: currentColor;
+      opacity: 0.28;
+      transform: scale(0.8);
+      animation: wmiLivePulse 2.4s var(--wmi-ease-standard) infinite;
+      pointer-events: none;
+    }
+    @keyframes wmiLivePulse {
+      0%, 100% { transform: scale(0.8); opacity: 0.28; }
+      50% { transform: scale(1.55); opacity: 0; }
+    }
+    .ds-dot-btn {
+      width: 18px !important;
+      transform: scaleX(0.44);
+      transform-origin: center;
+      transition: transform var(--wmi-dur-normal) var(--wmi-ease-spring),
+                  opacity var(--wmi-dur-fast) var(--wmi-ease-standard),
+                  background-color var(--wmi-dur-fast) var(--wmi-ease-standard) !important;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .ds-dot-btn.is-active {
+      width: 18px !important;
+      transform: scaleX(1);
+    }
+    .ds-dot-btn:active {
+      transform: scaleX(0.82) scaleY(0.9);
+    }
+    .ds-toggle-btn {
+      transition: transform var(--wmi-dur-press) var(--wmi-ease-standard),
+                  border-color var(--wmi-dur-fast) var(--wmi-ease-standard),
+                  color var(--wmi-dur-fast) var(--wmi-ease-standard),
+                  opacity var(--wmi-dur-fast) var(--wmi-ease-standard);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .ds-toggle-btn:active {
+      transform: scale(0.94);
+    }
+    .ds-toggle-btn.is-refreshing {
+      opacity: 0.72;
+      pointer-events: none;
+    }
+    .ds-slide-cta {
+      transition: transform var(--wmi-dur-fast) var(--wmi-ease-enter),
+                  filter var(--wmi-dur-fast) var(--wmi-ease-standard),
+                  box-shadow var(--wmi-dur-fast) var(--wmi-ease-standard);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .ds-slide-cta:active {
+      transform: scale(0.95);
+    }
+    .ds-lab-points > div {
+      transition: transform var(--wmi-dur-fast) var(--wmi-ease-enter),
+                  border-color var(--wmi-dur-fast) var(--wmi-ease-standard),
+                  box-shadow var(--wmi-dur-fast) var(--wmi-ease-standard);
+    }
+    .wmi-data-flash {
+      animation: wmiDataFlash 360ms var(--wmi-ease-enter);
+    }
+    @keyframes wmiDataFlash {
+      0% { opacity: 0.55; transform: translateY(3px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 3) CENTRALIZED ADMIN BAY & AUDIT LOGS MODAL (#auditLogsModal) */
+    .admin-bay-tile {
+      transition: transform var(--wmi-dur-normal) var(--wmi-ease-enter),
+                  border-color var(--wmi-dur-fast) var(--wmi-ease-standard),
+                  box-shadow var(--wmi-dur-normal) var(--wmi-ease-enter),
+                  background-color var(--wmi-dur-fast) var(--wmi-ease-standard) !important;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .admin-bay-tile:active {
+      transform: scale(0.975) !important;
+      transition-duration: var(--wmi-dur-press) !important;
+    }
+    .admin-bay-tile-icon,
+    .admin-bay-tile-foot {
+      transition: transform var(--wmi-dur-normal) var(--wmi-ease-spring);
+    }
+    .admin-bay-back {
+      transition: transform var(--wmi-dur-fast) var(--wmi-ease-enter),
+                  background-color var(--wmi-dur-fast) var(--wmi-ease-standard),
+                  color var(--wmi-dur-fast) var(--wmi-ease-standard),
+                  border-color var(--wmi-dur-fast) var(--wmi-ease-standard) !important;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .admin-bay-back:active {
+      transform: scale(0.95);
+    }
+    .wmi-bay-view-enter {
+      animation: wmiBayViewIn var(--wmi-dur-enter) var(--wmi-ease-enter) both;
+    }
+    @keyframes wmiBayViewIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.99); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .audit-card {
+      animation: wmiAuditCardIn 240ms var(--wmi-ease-enter) both;
+      animation-delay: calc(min(var(--wmi-idx, 0), 8) * 28ms);
+      transition: transform var(--wmi-dur-fast) var(--wmi-ease-enter),
+                  border-color var(--wmi-dur-fast) var(--wmi-ease-standard),
+                  box-shadow var(--wmi-dur-fast) var(--wmi-ease-standard);
+    }
+    @keyframes wmiAuditCardIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .audit-details[open] .audit-json-grid {
+      animation: wmiDetailsReveal 190ms var(--wmi-ease-enter);
+    }
+    @keyframes wmiDetailsReveal {
+      from { opacity: 0; transform: translateY(-4px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 4) 4-CATEGORY FILTER BAR, SOFT-TINT APP CARDS & PIN/QR ACTIONS */
+    #filterBar .chip,
+    #filterBar button {
+      transition: transform var(--wmi-dur-fast) var(--wmi-ease-spring),
+                  background-color var(--wmi-dur-fast) var(--wmi-ease-standard),
+                  color var(--wmi-dur-fast) var(--wmi-ease-standard),
+                  border-color var(--wmi-dur-fast) var(--wmi-ease-standard),
+                  box-shadow var(--wmi-dur-fast) var(--wmi-ease-standard);
+      -webkit-tap-highlight-color: transparent;
+    }
+    #filterBar .chip:active,
+    #filterBar button:active {
+      transform: scale(0.94);
+    }
+    .app-card .app-icon,
+    .app-card .app-icon img {
+      transition: transform var(--wmi-dur-normal) var(--wmi-ease-spring);
+    }
+    .app-card .btn-launch,
+    .app-card .btn-card-action,
+    .pinned-pill {
+      transition: transform var(--wmi-dur-press) var(--wmi-ease-standard),
+                  background-color var(--wmi-dur-fast) var(--wmi-ease-standard),
+                  border-color var(--wmi-dur-fast) var(--wmi-ease-standard),
+                  box-shadow var(--wmi-dur-fast) var(--wmi-ease-standard);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .app-card .btn-launch:active,
+    .app-card .btn-card-action:active,
+    .pinned-pill:active {
+      transform: scale(0.94);
+    }
+    .btn-card-action.wmi-fav-burst {
+      animation: wmiFavBurst 340ms var(--wmi-ease-spring);
+    }
+    @keyframes wmiFavBurst {
+      0%   { transform: scale(1); }
+      40%  { transform: scale(1.24); }
+      72%  { transform: scale(0.94); }
+      100% { transform: scale(1); }
+    }
+
+    /* 5) WAKA AGENT v5 (OMNIBAR, SMART FAB, QUICK CHIPS, CHAT STREAM, UNDO PILL) */
+    #openAiWorklogBtn {
+      transition: transform var(--wmi-dur-press) var(--wmi-ease-standard),
+                  background-color var(--wmi-dur-fast) var(--wmi-ease-standard),
+                  box-shadow var(--wmi-dur-fast) var(--wmi-ease-standard);
+      -webkit-tap-highlight-color: transparent;
+    }
+    #openAiWorklogBtn:active {
+      transform: scale(0.95);
+    }
+    #openAiWorklogBtn .ai-omni-mic-ic {
+      transition: transform var(--wmi-dur-normal) var(--wmi-ease-spring);
+    }
+    #aiWorklogFab {
+      transition: transform var(--wmi-dur-spring) var(--wmi-ease-spring),
+                  opacity var(--wmi-dur-normal) var(--wmi-ease-enter),
+                  box-shadow var(--wmi-dur-normal) var(--wmi-ease-standard);
+      -webkit-tap-highlight-color: transparent;
+    }
+    #aiWorklogFab.is-hidden {
+      transition: transform var(--wmi-dur-exit) var(--wmi-ease-exit),
+                  opacity var(--wmi-dur-exit) var(--wmi-ease-exit);
+    }
+    #aiWorklogFab:active:not(.is-hidden) {
+      transform: scale(0.92);
+      transition-duration: var(--wmi-dur-press);
+    }
+    #wakaQuickChipsBar button {
+      transition: transform var(--wmi-dur-press) var(--wmi-ease-standard),
+                  background-color var(--wmi-dur-fast) var(--wmi-ease-standard),
+                  border-color var(--wmi-dur-fast) var(--wmi-ease-standard);
+      -webkit-tap-highlight-color: transparent;
+    }
+    #wakaQuickChipsBar button:active {
+      transform: scale(0.95);
+    }
+    #wakaChatStream > * {
+      animation: wmiChatMsgIn 220ms var(--wmi-ease-enter) both;
+    }
+    @keyframes wmiChatMsgIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.985); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    #aiUndoToastBar:not([hidden]) {
+      animation: wmiUndoSlideIn 260ms var(--wmi-ease-spring) both;
+    }
+    @keyframes wmiUndoSlideIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.96); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* 6) INPUT-METHOD ADAPTATION (Fine Pointer Hover vs Coarse Touch Active) */
+    @media (hover: hover) and (pointer: fine) {
+      .ds-slide-cta:hover {
+        transform: translateY(-1px);
+      }
+      .ds-lab-points > div:hover {
+        transform: translateY(-2px);
+      }
+      .admin-bay-tile:hover {
+        transform: translateY(-3px) !important;
+      }
+      .admin-bay-tile:hover .admin-bay-tile-icon {
+        transform: scale(1.07);
+      }
+      .admin-bay-tile:hover .admin-bay-tile-foot {
+        transform: translateX(3px);
+      }
+      .admin-bay-back:hover {
+        transform: translateX(-2px);
+      }
+      .audit-card:hover {
+        transform: translateY(-1px);
+      }
+      .app-card[data-cat]:not(.is-locked):hover .app-icon {
+        transform: translateY(-2px) scale(1.06);
+      }
+      #openAiWorklogBtn:hover .ai-omni-mic-ic {
+        transform: scale(1.1);
+      }
+      .pinned-pill:hover {
+        transform: translateY(-2px);
+      }
+    }
+
+    @media (pointer: coarse) and (hover: none) {
+      .app-card[data-cat]:not(.is-locked):active {
+        transform: scale(0.98) !important;
+        transition-duration: var(--wmi-dur-press) !important;
+      }
+      .ds-lab-points > div:active {
+        transform: scale(0.97);
+      }
+    }
+
+    /* 7) ACCESSIBILITY — PREFERS-REDUCED-MOTION (NON-NEGOTIABLE) */
+    @media (prefers-reduced-motion: reduce) {
+      .ds-live-dot::after,
+      .wmi-data-flash,
+      .wmi-bay-view-enter,
+      .audit-card,
+      .audit-details[open] .audit-json-grid,
+      .btn-card-action.wmi-fav-burst,
+      .hr-pop-badge.wmi-badge-pop,
+      #wakaChatStream > *,
+      #aiUndoToastBar:not([hidden]) {
+        animation: none !important;
+      }
+      #hrProfilePopover,
+      #hrProfilePopover.is-open,
+      #hrProfilePopover .hr-pop-item,
+      .ds-dot-btn,
+      .admin-bay-tile,
+      .admin-bay-tile-icon,
+      .admin-bay-tile-foot,
+      #aiWorklogFab {
+        transition-duration: 0.01ms !important;
+        transition-delay: 0ms !important;
+      }
+    }
+  </style>
 <style id="waghor-no-zoom-css">*,*::before,*::after{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y;}html,body{touch-action:pan-x pan-y!important;-ms-touch-action:pan-x pan-y!important;}@supports (-webkit-touch-callout:none){input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:max(16px,1em)!important;}}</style><script id="waghor-no-zoom-js">(function(){var o={passive:false,capture:true};var p=function(e){if(e.cancelable!==false)e.preventDefault();};var t=function(e){if((e.touches&&e.touches.length>1)||(typeof e.scale==="number"&&e.scale!==1)){if(e.cancelable!==false)e.preventDefault();}};["gesturestart","gesturechange","gestureend"].forEach(function(ev){document.addEventListener(ev,p,o);window.addEventListener(ev,p,o);});document.addEventListener("touchstart",t,o);document.addEventListener("touchmove",t,o);})();</script>
 </head>
 
@@ -18719,5 +19109,108 @@ html[data-theme="dark"] #aiPreviewWrap {
   })();
   </script>
 
+  <script id="waghor-micro-interactions-v2-js">
+  (function () {
+    "use strict";
+    const prefersReduced = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const haptic = (ms) => {
+      try { if (typeof navigator.vibrate === "function") navigator.vibrate(ms || 10); } catch (_) {}
+    };
+
+    // 1) Carousel Refresh Busy & Data-Update Flash Micro-Feedback
+    const dsRefreshBtn = document.getElementById("dsRefreshBtn");
+    const dsLabPoints = document.getElementById("dsLabPoints");
+    const dsSchedBox = document.querySelector("#dsSlideSchedule .ds-sched-box");
+    const flashEl = (el) => {
+      if (!el || prefersReduced()) return;
+      el.classList.remove("wmi-data-flash");
+      void el.offsetWidth;
+      el.classList.add("wmi-data-flash");
+    };
+    if (dsRefreshBtn) {
+      dsRefreshBtn.addEventListener("click", () => {
+        haptic(12);
+        dsRefreshBtn.classList.add("is-refreshing");
+        dsRefreshBtn.setAttribute("aria-busy", "true");
+        setTimeout(() => {
+          dsRefreshBtn.classList.remove("is-refreshing");
+          dsRefreshBtn.removeAttribute("aria-busy");
+          flashEl(dsLabPoints);
+          flashEl(dsSchedBox);
+        }, 620);
+      });
+    }
+
+    // 2) Admin Bay View Transition & Focus Handoff + Staggered Audit Cards
+    const bayLauncher = document.getElementById("adminBayLauncher");
+    const bayLogsView = document.getElementById("adminBayLogsView");
+    const auditWrap = document.getElementById("auditResultsWrap");
+    const animateBayView = (el) => {
+      if (!el || el.hidden || prefersReduced()) return;
+      el.classList.remove("wmi-bay-view-enter");
+      void el.offsetWidth;
+      el.classList.add("wmi-bay-view-enter");
+    };
+    const observeHiddenToggle = (el, focusSelector) => {
+      if (!el) return;
+      new MutationObserver(() => {
+        if (!el.hidden) {
+          animateBayView(el);
+          if (focusSelector) {
+            const target = el.querySelector(focusSelector);
+            if (target && typeof target.focus === "function") {
+              setTimeout(() => target.focus({ preventScroll: true }), 40);
+            }
+          }
+        }
+      }).observe(el, { attributes: true, attributeFilter: ["hidden"] });
+    };
+    observeHiddenToggle(bayLauncher, ".admin-bay-tile");
+    observeHiddenToggle(bayLogsView, "#auditFilterApp");
+
+    if (auditWrap) {
+      new MutationObserver(() => {
+        const cards = auditWrap.querySelectorAll(".audit-card");
+        cards.forEach((card, i) => card.style.setProperty("--wmi-idx", String(i)));
+      }).observe(auditWrap, { childList: true });
+    }
+
+    // 3) Profile Popover Badge Pop on State Change + Focus Return on Escape
+    const profBtn = document.getElementById("hrProfileBtn");
+    const profPop = document.getElementById("hrProfilePopover");
+    if (profPop) {
+      ["hrPopPushBadge", "hrPopBioBadge"].forEach((id) => {
+        const b = document.getElementById(id);
+        if (!b) return;
+        new MutationObserver(() => {
+          if (prefersReduced()) return;
+          b.classList.remove("wmi-badge-pop");
+          void b.offsetWidth;
+          b.classList.add("wmi-badge-pop");
+        }).observe(b, { attributes: true, attributeFilter: ["class"], characterData: true, childList: true });
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && profPop.classList.contains("is-open") && profBtn) {
+          profBtn.focus({ preventScroll: true });
+        }
+      });
+    }
+
+    // 4) Favorite Pin Spring Burst + Haptics on Newly Added Controls
+    document.addEventListener("click", (e) => {
+      const target = e.target && e.target.closest ? e.target : null;
+      if (!target) return;
+      const favBtn = target.closest(".btn-card-action[data-action='fav']");
+      if (favBtn && !prefersReduced()) {
+        favBtn.classList.remove("wmi-fav-burst");
+        void favBtn.offsetWidth;
+        favBtn.classList.add("wmi-fav-burst");
+      }
+      if (target.closest(".admin-bay-tile, .admin-bay-back, .ds-dot-btn, .ds-slide-cta, #openAiWorklogBtn, #aiWorklogFab, #wakaQuickChipsBar button")) {
+        haptic(10);
+      }
+    }, { passive: true });
+  })();
+  </script>
 </body>
 </html>

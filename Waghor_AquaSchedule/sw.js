@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'waghor-aquaschedule-';
-const CACHE_NAME = 'waghor-aquaschedule-v1.2.10-gh1-3f220a99';
+const CACHE_NAME = 'waghor-aquaschedule-v1.2.11-gh1-f897b78d';
 const FETCH_TIMEOUT_MS = 4000;
 
 const ASSETS_TO_CACHE = [
@@ -16,6 +16,7 @@ const ASSETS_TO_CACHE = [
   '../shared/ui/waghor_design_tokens.css?v=20261219',
   '../shared/ui/waghor_senior_ui.css',
   '../shared/ui/waghor_senior_ui.js',
+  '../shared/ui/waghor_micro_ux_v2.js?v=20261231',
   'https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js',
   'https://fonts.googleapis.com/css2?family=Anuphan:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap'
 ];

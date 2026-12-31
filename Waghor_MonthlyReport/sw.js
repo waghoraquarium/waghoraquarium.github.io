@@ -1,4 +1,5 @@
-const CACHE_NAME = 'waghor-monthlyreport-v1.0.3-gh1-4fbdc85e';
+const CACHE_PREFIX = 'waghor-monthlyreport-';
+const CACHE_NAME = 'waghor-monthlyreport-v1.0.4-gh1-4fbdc85e';
 const APP_SHELL = ['./index.html', './manifest.json'];
 
 self.addEventListener('install', (event) => {
@@ -10,7 +11,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith(CACHE_PREFIX) && k !== CACHE_NAME).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -31,8 +32,10 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(req)
         .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((c) => c.put('./index.html', copy)).catch(() => {});
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put('./index.html', copy)).catch((err) => console.warn('[MonthlyReport SW] cache put failed:', err));
+          }
           return res;
         })
         .catch(() =>

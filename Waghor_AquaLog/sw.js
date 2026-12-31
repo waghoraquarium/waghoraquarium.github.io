@@ -1,11 +1,12 @@
 const CACHE_PREFIX = 'waghor-aqualog-';
-const CACHE_NAME = 'waghor-aqualog-v1.2.12-gh1-b2306239';
+const CACHE_NAME = 'waghor-aqualog-v1.2.13-gh1-ec2a07c7';
 
 const ASSETS_TO_CACHE = [
   './manifest.json',
   './index.html',
   './logo.webp',
   './garuda.png',
+  '../shared/data/aqualog_seed.js?v=20261231',
   '../shared/auth/waghor_auth.css?v=20261228',
   '../shared/auth/waghor_auth.js?v=20261228',
   '../shared/splash/waghor_splash.css?v=20261223',

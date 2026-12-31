@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'waghor-aquacare-';
-const CACHE_NAME = 'waghor-aquacare-v1.1.10-gh1-d68f5844';
+const CACHE_NAME = 'waghor-aquacare-v1.1.11-gh1-d32c9817';
 
 const ASSETS_TO_CACHE = [
   './manifest.json',
@@ -14,6 +14,7 @@ const ASSETS_TO_CACHE = [
   '../shared/ui/waghor_design_tokens.css?v=20261219',
   '../shared/ui/waghor_senior_ui.css?v=20261219',
   '../shared/ui/waghor_senior_ui.js?v=20261219',
+  '../shared/ui/waghor_micro_ux.js?v=20261231',
   'https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js',
   'https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap'
 ];

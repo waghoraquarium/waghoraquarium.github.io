@@ -4,7 +4,7 @@
  * NEVER caches POST requests, SSO endpoints, or staff stats endpoints.
  */
 const CACHE_PREFIX = 'waghor-visitor-';
-const CACHE_NAME = 'waghor-visitor-v1.1.1-gh1-29e9b35b';
+const CACHE_NAME = 'waghor-visitor-v1.1.1-gh1-d94869e7';
 
 const ASSETS_TO_CACHE = [
   './',

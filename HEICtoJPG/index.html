@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#2563eb" />
   <meta name="description" content="แปลงไฟล์รูปภาพ HEIC/HEIF จาก iPhone/iPad เป็น JPG, WebP หรือ PNG ทีละหลายไฟล์รวดเร็วในเครื่อง 100% ไม่อัปโหลดไฟล์" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://accounts.google.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src https://waghor-api-gateway.waghoraquarium.workers.dev 'self' blob: data: https://cdn.jsdelivr.net https://www.googleapis.com https://accounts.google.com https://apis.google.com; worker-src 'self' blob:; frame-src https://docs.google.com https://accounts.google.com https://drive.google.com; object-src 'none'; base-uri 'self';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net https://accounts.google.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src https://waghor-api-gateway.waghoraquarium.workers.dev 'self' blob: data: https://cdn.jsdelivr.net https://www.googleapis.com https://accounts.google.com https://apis.google.com; worker-src 'self' blob:; frame-src https://docs.google.com https://accounts.google.com https://drive.google.com; object-src 'none'; base-uri 'self';" />
   <title>HEIC to JPG | แปลงไฟล์ HEIC เป็น JPG ทีละหลายไฟล์</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="../WaghorHub/icons/app-heic-jpg.png?v=1" />
@@ -309,8 +309,8 @@
             <div>
               <label for="concurrencySelect" class="block text-xs font-semibold text-slate-600 mb-1.5">ความเร็ว (แปลงพร้อมกัน)</label>
               <select id="concurrencySelect" class="touch-target w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-800 focus:bg-white focus:border-blue-500 focus:outline-none">
-                <option value="2">2 ไฟล์พร้อมกัน</option>
-                <option value="3" selected>3 ไฟล์พร้อมกัน (แนะนำ)</option>
+                <option value="2" selected>2 ไฟล์พร้อมกัน (แนะนำ)</option>
+                <option value="3">3 ไฟล์พร้อมกัน</option>
                 <option value="4">4 ไฟล์พร้อมกัน (เร็วสุด)</option>
                 <option value="1">1 ไฟล์ (ประหยัดแรม)</option>
               </select>
@@ -638,1914 +638,1799 @@
     (function () {
       'use strict';
 
-      // --- State ---
-      const state = {
-        items: [], // { id, file, name, originalSize, status: 'pending'|'converting'|'done'|'error', outputBlob, outputUrl, outputName, outputSize, width, height, durationMs, errorMsg, engineUsed }
-        filter: 'all',
-        viewMode: 'grid', // 'grid' | 'list'
-        isRunning: false,
-        cancelRequested: false,
-        isZipping: false,
-        isSavingFolder: false,
-        previewItemId: null,
-        activeFileName: '',
-        workerMode: 'auto', // 'auto' | 'active' | 'fallback'
-        nextId: 1
+      // =========================================================================
+      // 1. CONFIGURATION & CONSTANTS
+      // =========================================================================
+      const CONFIG = {
+        LIB_URLS: {
+          heicToCsp: 'https://cdn.jsdelivr.net/npm/heic-to@1.6.7/dist/csp/heic-to.min.js',
+          heicToCspFallback: 'https://cdn.jsdelivr.net/npm/heic-to@1.6.7/dist/csp/heic-to.js',
+          jszip: 'https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js',
+          gsiClient: 'https://accounts.google.com/gsi/client',
+          gapiClient: 'https://apis.google.com/js/api.js'
+        },
+        CONVERSION_TIMEOUT_MS: 45_000,
+        LIB_LOAD_TIMEOUT_MS: 25_000,
+        DRIVE_API_TIMEOUT_MS: 20_000,
+        DRIVE_DOWNLOAD_TIMEOUT_MS: 60_000,
+        DRIVE_STORAGE_KEY: 'heic_batch_gdrive_cfg_v1',
+        HEIF_BRANDS: new Set(['heic', 'heix', 'hevc', 'hevx', 'heim', 'heis', 'hevm', 'hevs', 'mif1', 'msf1']),
+        IMAGE_EXT_RE: /\.(jpe?g|png|webp|bmp|gif|avif)$/i,
+        SVG_NS: 'http://www.w3.org/2000/svg'
       };
 
       const SUPPORTS_FS_ACCESS = typeof window.showDirectoryPicker === 'function';
 
-      // --- DOM Refs ---
-      const els = {
-        dropZone: document.getElementById('dropZone'),
-        globalDropOverlay: document.getElementById('globalDropOverlay'),
-        fileInput: document.getElementById('fileInput'),
-        folderInput: document.getElementById('folderInput'),
-        selectFilesBtn: document.getElementById('selectFilesBtn'),
-        selectFolderBtn: document.getElementById('selectFolderBtn'),
-        autoConvertToggle: document.getElementById('autoConvertToggle'),
-        formatSelect: document.getElementById('formatSelect'),
-        concurrencySelect: document.getElementById('concurrencySelect'),
-        qualityGroup: document.getElementById('qualityGroup'),
-        qualitySlider: document.getElementById('qualitySlider'),
-        qualityValue: document.getElementById('qualityValue'),
-        resizeSelect: document.getElementById('resizeSelect'),
-        prefixInput: document.getElementById('prefixInput'),
-        convertAllBtn: document.getElementById('convertAllBtn'),
-        cancelBatchBtn: document.getElementById('cancelBatchBtn'),
-        downloadZipBtn: document.getElementById('downloadZipBtn'),
-        saveFolderBtn: document.getElementById('saveFolderBtn'),
-        retryFailedBtn: document.getElementById('retryFailedBtn'),
-        downloadIndivBtn: document.getElementById('downloadIndivBtn'),
-        reconvertBtn: document.getElementById('reconvertBtn'),
-        clearAllBtn: document.getElementById('clearAllBtn'),
-        statsBar: document.getElementById('statsBar'),
-        statTotal: document.getElementById('statTotal'),
-        statDone: document.getElementById('statDone'),
-        statProcessing: document.getElementById('statProcessing'),
-        statErrorWrap: document.getElementById('statErrorWrap'),
-        statError: document.getElementById('statError'),
-        statSizeSummary: document.getElementById('statSizeSummary'),
-        headerKpiPill: document.getElementById('headerKpiPill'),
-        overallProgressTrack: document.getElementById('overallProgressTrack'),
-        overallProgressBar: document.getElementById('overallProgressBar'),
-        progressStatusText: document.getElementById('progressStatusText'),
-        progressPercentText: document.getElementById('progressPercentText'),
-        fileListSection: document.getElementById('fileListSection'),
-        fileGrid: document.getElementById('fileGrid'),
-        emptyFilterState: document.getElementById('emptyFilterState'),
-        viewGridBtn: document.getElementById('viewGridBtn'),
-        viewListBtn: document.getElementById('viewListBtn'),
-        previewModal: document.getElementById('previewModal'),
-        previewImg: document.getElementById('previewImg'),
-        previewTitle: document.getElementById('previewTitle'),
-        previewMeta: document.getElementById('previewMeta'),
-        previewDownloadBtn: document.getElementById('previewDownloadBtn'),
-        closePreviewBtn: document.getElementById('closePreviewBtn'),
-        toastContainer: document.getElementById('toastContainer'),
-        engineBadge: document.getElementById('engineBadge'),
-        openDriveModalBtn: document.getElementById('openDriveModalBtn'),
-        driveModal: document.getElementById('driveModal'),
-        closeDriveModalBtn: document.getElementById('closeDriveModalBtn'),
-        driveTabLinksBtn: document.getElementById('driveTabLinksBtn'),
-        driveTabPickerBtn: document.getElementById('driveTabPickerBtn'),
-        driveTabLinks: document.getElementById('driveTabLinks'),
-        driveTabPicker: document.getElementById('driveTabPicker'),
-        driveLinksInput: document.getElementById('driveLinksInput'),
-        driveApiKeyInput: document.getElementById('driveApiKeyInput'),
-        driveFetchLinksBtn: document.getElementById('driveFetchLinksBtn'),
-        driveClientIdInput: document.getElementById('driveClientIdInput'),
-        drivePickerApiKeyInput: document.getElementById('drivePickerApiKeyInput'),
-        driveOpenPickerBtn: document.getElementById('driveOpenPickerBtn'),
-        driveStatusBox: document.getElementById('driveStatusBox'),
-        driveStatusText: document.getElementById('driveStatusText'),
-        driveStatusCount: document.getElementById('driveStatusCount'),
-        driveProgressWrap: document.getElementById('driveProgressWrap'),
-        driveProgressBar: document.getElementById('driveProgressBar'),
-        driveRetryWrap: document.getElementById('driveRetryWrap'),
-        driveRetryBtn: document.getElementById('driveRetryBtn'),
-        driveRetryLabel: document.getElementById('driveRetryLabel')
+      // =========================================================================
+      // 2. APPLICATION STATE & DOM REFERENCES
+      // =========================================================================
+      const state = {
+        items: [], // { id, file, name, originalSize, status, outputBlob, outputUrl, outputName, outputSize, width, height, durationMs, errorMsg, engineUsed }
+        filter: 'all',
+        viewMode: 'grid',
+        isRunning: false,
+        batchController: null,
+        isZipping: false,
+        isSavingFolder: false,
+        previewItemId: null,
+        activeFileName: '',
+        engineStatus: 'idle', // 'idle' | 'loading' | 'libheif-csp' | 'native-only'
+        nextId: 1
       };
 
-      // --- Safe SVG & DOM Helpers ---
-      const SVG_NS = 'http://www.w3.org/2000/svg';
+      const $ = (id) => document.getElementById(id);
 
-      function createSvgIcon(iconName, className = 'w-4 h-4') {
-        const svg = document.createElementNS(SVG_NS, 'svg');
-        svg.setAttribute('class', `icon ${className}`);
-        svg.setAttribute('aria-hidden', 'true');
-        const use = document.createElementNS(SVG_NS, 'use');
-        use.setAttribute('href', `#ic-${iconName}`);
-        svg.appendChild(use);
-        return svg;
-      }
+      const els = {
+        offlineBanner: $('offlineBanner'),
+        dropZone: $('dropZone'),
+        globalDropOverlay: $('globalDropOverlay'),
+        fileInput: $('fileInput'),
+        folderInput: $('folderInput'),
+        selectFilesBtn: $('selectFilesBtn'),
+        selectFolderBtn: $('selectFolderBtn'),
+        autoConvertToggle: $('autoConvertToggle'),
+        formatSelect: $('formatSelect'),
+        concurrencySelect: $('concurrencySelect'),
+        qualityGroup: $('qualityGroup'),
+        qualitySlider: $('qualitySlider'),
+        qualityValue: $('qualityValue'),
+        resizeSelect: $('resizeSelect'),
+        prefixInput: $('prefixInput'),
+        convertAllBtn: $('convertAllBtn'),
+        cancelBatchBtn: $('cancelBatchBtn'),
+        downloadZipBtn: $('downloadZipBtn'),
+        saveFolderBtn: $('saveFolderBtn'),
+        retryFailedBtn: $('retryFailedBtn'),
+        downloadIndivBtn: $('downloadIndivBtn'),
+        reconvertBtn: $('reconvertBtn'),
+        clearAllBtn: $('clearAllBtn'),
+        statsBar: $('statsBar'),
+        statTotal: $('statTotal'),
+        statDone: $('statDone'),
+        statProcessing: $('statProcessing'),
+        statErrorWrap: $('statErrorWrap'),
+        statError: $('statError'),
+        statSizeSummary: $('statSizeSummary'),
+        headerKpiPill: $('headerKpiPill'),
+        overallProgressTrack: $('overallProgressTrack'),
+        overallProgressBar: $('overallProgressBar'),
+        progressStatusText: $('progressStatusText'),
+        progressPercentText: $('progressPercentText'),
+        fileListSection: $('fileListSection'),
+        fileGrid: $('fileGrid'),
+        emptyFilterState: $('emptyFilterState'),
+        viewGridBtn: $('viewGridBtn'),
+        viewListBtn: $('viewListBtn'),
+        previewModal: $('previewModal'),
+        previewImg: $('previewImg'),
+        previewTitle: $('previewTitle'),
+        previewMeta: $('previewMeta'),
+        previewDownloadBtn: $('previewDownloadBtn'),
+        closePreviewBtn: $('closePreviewBtn'),
+        toastContainer: $('toastContainer'),
+        engineBadge: $('engineBadge'),
+        openDriveModalBtn: $('openDriveModalBtn'),
+        driveModal: $('driveModal'),
+        closeDriveModalBtn: $('closeDriveModalBtn'),
+        driveTabLinksBtn: $('driveTabLinksBtn'),
+        driveTabPickerBtn: $('driveTabPickerBtn'),
+        driveTabLinks: $('driveTabLinks'),
+        driveTabPicker: $('driveTabPicker'),
+        driveLinksInput: $('driveLinksInput'),
+        driveApiKeyInput: $('driveApiKeyInput'),
+        driveFetchLinksBtn: $('driveFetchLinksBtn'),
+        driveClientIdInput: $('driveClientIdInput'),
+        drivePickerApiKeyInput: $('drivePickerApiKeyInput'),
+        driveOpenPickerBtn: $('driveOpenPickerBtn'),
+        driveStatusBox: $('driveStatusBox'),
+        driveStatusText: $('driveStatusText'),
+        driveStatusCount: $('driveStatusCount'),
+        driveProgressWrap: $('driveProgressWrap'),
+        driveProgressBar: $('driveProgressBar'),
+        driveRetryWrap: $('driveRetryWrap'),
+        driveRetryBtn: $('driveRetryBtn'),
+        driveRetryLabel: $('driveRetryLabel')
+      };
 
-      function svgMarkup(iconName, className = 'w-4 h-4') {
-        return `<svg class="icon ${className}" aria-hidden="true"><use href="#ic-${iconName}"/></svg>`;
-      }
+      // =========================================================================
+      // 3. PURE UTILITIES
+      // =========================================================================
+      const Utils = {
+        createSvgIcon(iconName, className = 'w-4 h-4') {
+          const svg = document.createElementNS(CONFIG.SVG_NS, 'svg');
+          svg.setAttribute('class', `icon ${className}`);
+          svg.setAttribute('aria-hidden', 'true');
+          const use = document.createElementNS(CONFIG.SVG_NS, 'use');
+          use.setAttribute('href', `#ic-${iconName}`);
+          svg.appendChild(use);
+          return svg;
+        },
 
-      function setButtonContent(button, iconName, labelText, iconClass = 'w-4 h-4') {
-        button.textContent = '';
-        button.appendChild(createSvgIcon(iconName, iconClass));
-        const span = document.createElement('span');
-        span.textContent = labelText;
-        button.appendChild(span);
-      }
+        svgMarkup(iconName, className = 'w-4 h-4') {
+          return `<svg class="icon ${className}" aria-hidden="true"><use href="#ic-${iconName}"/></svg>`;
+        },
 
-      function yieldToMain() {
-        return new Promise((resolve) => setTimeout(resolve, 0));
-      }
+        setButtonContent(button, iconName, labelText, iconClass = 'w-4 h-4') {
+          if (!button) return;
+          button.textContent = '';
+          button.appendChild(Utils.createSvgIcon(iconName, iconClass));
+          const span = document.createElement('span');
+          span.textContent = labelText;
+          button.appendChild(span);
+        },
 
-      // --- Utilities ---
-      function formatBytes(bytes) {
-        if (!bytes || bytes <= 0 || Number.isNaN(bytes)) return '0 B';
-        const units = ['B', 'KB', 'MB', 'GB'];
-        const i = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), units.length - 1);
-        const val = bytes / Math.pow(1024, i);
-        return `${val >= 100 || i === 0 ? val.toFixed(0) : val.toFixed(1)} ${units[i]}`;
-      }
+        yieldToMain() {
+          return new Promise((resolve) => setTimeout(resolve, 0));
+        },
 
-      function formatDuration(ms) {
-        if (!ms || ms < 0) return '';
-        if (ms < 1000) return `${Math.round(ms)} ms`;
-        return `${(ms / 1000).toFixed(1)} วิ`;
-      }
+        withTimeout(promise, ms, timeoutMessage, signal) {
+          return new Promise((resolve, reject) => {
+            if (signal && signal.aborted) {
+              reject(new DOMException('ถูกยกเลิกโดยผู้ใช้', 'AbortError'));
+              return;
+            }
+            let settled = false;
+            const cleanup = () => {
+              clearTimeout(timer);
+              if (signal) signal.removeEventListener('abort', onAbort);
+            };
+            const onAbort = () => {
+              if (settled) return;
+              settled = true;
+              cleanup();
+              reject(new DOMException('ถูกยกเลิกโดยผู้ใช้', 'AbortError'));
+            };
+            const timer = setTimeout(() => {
+              if (settled) return;
+              settled = true;
+              cleanup();
+              reject(new Error(timeoutMessage));
+            }, ms);
 
-      function getExtensionForMime(mime) {
-        if (mime === 'image/png') return 'png';
-        if (mime === 'image/webp') return 'webp';
-        return 'jpg';
-      }
+            if (signal) signal.addEventListener('abort', onAbort, { once: true });
 
-      function buildOutputName(originalName, mime, prefix) {
-        const cleanPrefix = (prefix || '').replace(/[\\/:*?"<>|]/g, '').trim();
-        const base = originalName.replace(/\.[^/.]+$/, '');
-        const ext = getExtensionForMime(mime);
-        return `${cleanPrefix}${base}.${ext}`;
-      }
+            Promise.resolve(promise).then(
+              (val) => {
+                if (settled) return;
+                settled = true;
+                cleanup();
+                resolve(val);
+              },
+              (err) => {
+                if (settled) return;
+                settled = true;
+                cleanup();
+                reject(err);
+              }
+            );
+          });
+        },
 
-      function dedupeFilename(fname, usedNames) {
-        const lower = fname.toLowerCase();
-        if (usedNames.has(lower)) {
+        async fetchWithTimeout(url, options = {}, timeoutMs = CONFIG.DRIVE_API_TIMEOUT_MS) {
+          const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+          const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+          try {
+            return await fetch(url, controller ? { ...options, signal: controller.signal } : options);
+          } catch (err) {
+            if (err && err.name === 'AbortError') {
+              throw new Error('หมดเวลาเชื่อมต่อ Google Drive กรุณาลองใหม่อีกครั้ง');
+            }
+            throw err;
+          } finally {
+            if (timer) clearTimeout(timer);
+          }
+        },
+
+        formatBytes(bytes) {
+          if (!bytes || bytes <= 0 || Number.isNaN(bytes)) return '0 B';
+          const units = ['B', 'KB', 'MB', 'GB'];
+          const i = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), units.length - 1);
+          const val = bytes / Math.pow(1024, i);
+          return `${val >= 100 || i === 0 ? val.toFixed(0) : val.toFixed(1)} ${units[i]}`;
+        },
+
+        formatDuration(ms) {
+          if (!ms || ms < 0) return '';
+          return ms < 1000 ? `${Math.round(ms)} ms` : `${(ms / 1000).toFixed(1)} วิ`;
+        },
+
+        getExtensionForMime(mime) {
+          if (mime === 'image/png') return 'png';
+          if (mime === 'image/webp') return 'webp';
+          return 'jpg';
+        },
+
+        buildOutputName(originalName, mime, prefix) {
+          const cleanPrefix = (prefix || '').replace(/[\\/:*?"<>|]/g, '').trim();
+          const base = (originalName || 'image').replace(/\.[^/.]+$/, '');
+          return `${cleanPrefix}${base}.${Utils.getExtensionForMime(mime)}`;
+        },
+
+        dedupeFilename(fname, usedNames) {
+          const lower = fname.toLowerCase();
+          if (!usedNames.has(lower)) {
+            usedNames.set(lower, 1);
+            return fname;
+          }
           const count = usedNames.get(lower) + 1;
           usedNames.set(lower, count);
           const dotIdx = fname.lastIndexOf('.');
           return dotIdx > 0
             ? `${fname.slice(0, dotIdx)}_${count}${fname.slice(dotIdx)}`
             : `${fname}_${count}`;
+        },
+
+        escapeHtml(str) {
+          return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
         }
-        usedNames.set(lower, 1);
-        return fname;
-      }
-
-      function isHeicLikeFile(file) {
-        const name = (file.name || '').toLowerCase();
-        const type = (file.type || '').toLowerCase();
-        return name.endsWith('.heic') || name.endsWith('.heif') || type.includes('heic') || type.includes('heif');
-      }
-
-      function isSupportedImageFile(file) {
-        if (isHeicLikeFile(file)) return true;
-        const type = (file.type || '').toLowerCase();
-        const name = (file.name || '').toLowerCase();
-        return type.startsWith('image/') || /\.(jpe?g|png|webp|bmp|gif|avif)$/i.test(name);
-      }
-
-      function escapeHtml(str) {
-        return String(str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
-      }
-
-      function showToast(message, type = 'info') {
-        const colors = {
-          info: 'bg-slate-900 text-white border-slate-800',
-          success: 'bg-emerald-600 text-white border-emerald-500',
-          error: 'bg-rose-600 text-white border-rose-500',
-          warning: 'bg-amber-600 text-white border-amber-500'
-        };
-        const toast = document.createElement('div');
-        toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg border text-sm font-medium flex items-center justify-between gap-3 fade-in ${colors[type] || colors.info}`;
-        const span = document.createElement('span');
-        span.textContent = String(message);
-        toast.appendChild(span);
-        els.toastContainer.appendChild(toast);
-        setTimeout(() => {
-          toast.style.opacity = '0';
-          toast.style.transition = 'opacity 0.25s ease';
-          setTimeout(() => toast.remove(), 260);
-        }, 3200);
-      }
-
-      function triggerDownload(blob, filename) {
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 1500);
-      }
-
-      // --- Lazy Script Loader & Fetch Timeout Helpers ---
-      const _scriptPromises = new Map();
-      const LIB_URLS = {
-        heicTo: 'https://cdn.jsdelivr.net/npm/heic-to@1.6.7/dist/iife/heic-to.js',
-        heic2any: 'https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js',
-        jszip: 'https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js'
       };
 
-      function loadScriptOnce(src) {
-        if (_scriptPromises.has(src)) return _scriptPromises.get(src);
-        const promise = new Promise((resolve, reject) => {
-          const s = document.createElement('script');
-          s.src = src;
-          s.async = true;
-          s.crossOrigin = 'anonymous';
-          s.onload = () => resolve();
-          s.onerror = () => {
-            _scriptPromises.delete(src);
-            reject(new Error(`โหลดไลบรารีไม่สำเร็จ: ${src}`));
-          };
-          document.head.appendChild(s);
-        });
-        _scriptPromises.set(src, promise);
-        return promise;
-      }
+      // =========================================================================
+      // 4. FILE DETECTION & FOLDER DROP EXTRACTION
+      // =========================================================================
+      const FileDetect = {
+        hasHeicExtensionOrMime(file) {
+          const name = (file.name || '').toLowerCase();
+          const type = (file.type || '').toLowerCase();
+          return name.endsWith('.heic') || name.endsWith('.heif') || type.includes('heic') || type.includes('heif');
+        },
 
-      async function ensureHeicTo() {
-        if (typeof window.HeicTo === 'function') return true;
-        try {
-          await loadScriptOnce(LIB_URLS.heicTo);
-          updateEngineBadge();
-          return typeof window.HeicTo === 'function';
-        } catch (err) {
-          console.error('[HEICtoJPG] Failed to load heic-to:', err);
-          return false;
-        }
-      }
+        isSupportedImageFile(file) {
+          if (FileDetect.hasHeicExtensionOrMime(file)) return true;
+          const type = (file.type || '').toLowerCase();
+          const name = (file.name || '').toLowerCase();
+          return type.startsWith('image/') || CONFIG.IMAGE_EXT_RE.test(name);
+        },
 
-      async function ensureHeic2Any() {
-        if (typeof window.heic2any === 'function') return true;
-        try {
-          await loadScriptOnce(LIB_URLS.heic2any);
-          updateEngineBadge();
-          return typeof window.heic2any === 'function';
-        } catch (err) {
-          console.error('[HEICtoJPG] Failed to load heic2any:', err);
-          return false;
-        }
-      }
-
-      async function ensureJSZip() {
-        if (typeof window.JSZip === 'function') return true;
-        try {
-          await loadScriptOnce(LIB_URLS.jszip);
-          return typeof window.JSZip === 'function';
-        } catch (err) {
-          console.error('[HEICtoJPG] Failed to load JSZip:', err);
-          return false;
-        }
-      }
-
-      async function fetchWithTimeout(url, options = {}, timeoutMs = 20000) {
-        const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-        const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
-        try {
-          return await fetch(url, controller ? { ...options, signal: controller.signal } : options);
-        } catch (err) {
-          if (err && err.name === 'AbortError') {
-            throw new Error('หมดเวลาเชื่อมต่อ Google Drive กรุณาลองใหม่อีกครั้ง');
-          }
-          throw err;
-        } finally {
-          if (timer) clearTimeout(timer);
-        }
-      }
-
-      // --- Engine Badge (Safe DOM) ---
-      function updateEngineBadge() {
-        const hasHeicTo = typeof window.HeicTo === 'function';
-        const hasHeic2Any = typeof window.heic2any === 'function';
-        let label = 'libheif พร้อมโหลด';
-        if (state.workerMode === 'active') {
-          label = 'Worker Pool พร้อมใช้';
-        } else if (hasHeicTo) {
-          label = 'libheif พร้อมใช้';
-        } else if (hasHeic2Any) {
-          label = 'heic2any พร้อมใช้';
-        }
-        els.engineBadge.textContent = '';
-        const dot = document.createElement('span');
-        dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
-        dot.setAttribute('aria-hidden', 'true');
-        const text = document.createElement('span');
-        text.textContent = label;
-        els.engineBadge.appendChild(dot);
-        els.engineBadge.appendChild(text);
-      }
-
-      // --- Overdrive: Web Worker Batch Pool (1-2 Workers + Main Thread Fallback) ---
-      const WORKER_SOURCE = `
-        'use strict';
-        self.window = self;
-        let libLoaded = false;
-        let libFailed = false;
-
-        function ensureCanvasShim() {
-          if (typeof self.document === 'undefined' && typeof OffscreenCanvas !== 'undefined') {
-            self.document = {
-              createElement: function (tag) {
-                if (tag === 'canvas') {
-                  const c = new OffscreenCanvas(1, 1);
-                  c.toBlob = function (cb, type, q) {
-                    c.convertToBlob({ type: type || 'image/jpeg', quality: q }).then(cb).catch(() => cb(null));
-                  };
-                  return c;
-                }
-                return {};
-              }
-            };
-          }
-        }
-
-        function loadHeicLib(heicToUrl) {
-          if (libLoaded) return true;
-          if (libFailed) return false;
+        async hasHeicMagicBytes(file) {
           try {
-            ensureCanvasShim();
-            importScripts(heicToUrl);
-            if (typeof self.HeicTo === 'function') {
-              libLoaded = true;
-              return true;
-            }
-          } catch (e) {
-            // Fall through to main thread fallback
+            const header = new Uint8Array(await file.slice(0, 16).arrayBuffer());
+            if (header.length < 12) return false;
+            // ISO BMFF container: bytes 4..7 === 'ftyp', bytes 8..11 === major brand
+            const box = String.fromCharCode(header[4], header[5], header[6], header[7]);
+            if (box !== 'ftyp') return false;
+            const brand = String.fromCharCode(header[8], header[9], header[10], header[11]).toLowerCase();
+            return CONFIG.HEIF_BRANDS.has(brand);
+          } catch {
+            return false;
           }
-          libFailed = true;
-          return false;
-        }
+        },
 
-        async function resizeInWorker(blob, targetMime, quality, maxDim) {
-          if (typeof createImageBitmap !== 'function' || typeof OffscreenCanvas === 'undefined') {
-            return null;
-          }
-          const bitmap = await createImageBitmap(blob);
+        async isHeicFile(file) {
+          // Check actual file header first so misnamed .HEIC (actually JPEG) or .JPG (actually HEIC) work reliably
+          const magicIsHeic = await FileDetect.hasHeicMagicBytes(file);
+          if (magicIsHeic) return true;
+          // If header starts with JPEG (FF D8 FF) or PNG (89 50 4E 47), it is NOT HEIC even if named .heic
           try {
-            const origW = bitmap.width;
-            const origH = bitmap.height;
-            let targetW = origW;
-            let targetH = origH;
-            if (maxDim > 0 && Math.max(origW, origH) > maxDim) {
-              if (origW >= origH) {
-                targetW = maxDim;
-                targetH = Math.max(1, Math.round((origH * maxDim) / origW));
+            const head = new Uint8Array(await file.slice(0, 4).arrayBuffer());
+            const isJpeg = head[0] === 0xff && head[1] === 0xd8 && head[2] === 0xff;
+            const isPng = head[0] === 0x89 && head[1] === 0x50 && head[2] === 0x4e && head[3] === 0x47;
+            if (isJpeg || isPng) return false;
+          } catch {
+            // Ignore slice error and fall back to extension/MIME
+          }
+          return FileDetect.hasHeicExtensionOrMime(file);
+        },
+
+        async extractFromDataTransfer(dataTransfer) {
+          const items = dataTransfer && dataTransfer.items ? Array.from(dataTransfer.items) : [];
+          const hasEntries = items.length > 0 && typeof items[0].webkitGetAsEntry === 'function';
+          if (!hasEntries) {
+            return Array.from((dataTransfer && dataTransfer.files) || []);
+          }
+
+          const collected = [];
+          const readEntry = (entry) =>
+            new Promise((resolve) => {
+              if (!entry) return resolve();
+              if (entry.isFile) {
+                entry.file(
+                  (f) => {
+                    if (f) collected.push(f);
+                    resolve();
+                  },
+                  () => resolve()
+                );
+              } else if (entry.isDirectory) {
+                const reader = entry.createReader();
+                const readBatch = () => {
+                  reader.readEntries(
+                    async (entries) => {
+                      if (!entries.length) return resolve();
+                      for (const child of entries) {
+                        await readEntry(child);
+                      }
+                      readBatch();
+                    },
+                    () => resolve()
+                  );
+                };
+                readBatch();
               } else {
-                targetH = maxDim;
-                targetW = Math.max(1, Math.round((origW * maxDim) / origH));
+                resolve();
+              }
+            });
+
+          for (const item of items) {
+            if (item.kind !== 'file') continue;
+            const entry = item.webkitGetAsEntry();
+            if (entry) {
+              await readEntry(entry);
+            } else {
+              const fallbackFile = item.getAsFile();
+              if (fallbackFile) collected.push(fallbackFile);
+            }
+          }
+          return collected;
+        }
+      };
+
+      // =========================================================================
+      // 5. UNIFIED LAZY SCRIPT & CSP-SAFE HEIC ENGINE LOADER
+      // =========================================================================
+      const Loader = {
+        scriptPromises: new Map(),
+        heicFn: null,
+        heicLoadPromise: null,
+
+        loadScriptOnce(src, crossOrigin = '') {
+          if (Loader.scriptPromises.has(src)) return Loader.scriptPromises.get(src);
+          const existing = document.querySelector(`script[src="${src}"]`);
+          if (existing && existing.dataset.loaded === '1') {
+            return Promise.resolve();
+          }
+          const promise = new Promise((resolve, reject) => {
+            const s = document.createElement('script');
+            s.src = src;
+            s.async = true;
+            if (crossOrigin) s.crossOrigin = crossOrigin;
+            s.onload = () => {
+              s.dataset.loaded = '1';
+              resolve();
+            };
+            s.onerror = () => {
+              Loader.scriptPromises.delete(src);
+              s.remove();
+              reject(new Error(`โหลดไลบรารีไม่สำเร็จ: ${src}`));
+            };
+            document.head.appendChild(s);
+          });
+          Loader.scriptPromises.set(src, promise);
+          return promise;
+        },
+
+        async ensureJSZip() {
+          if (typeof window.JSZip === 'function') return true;
+          try {
+            await Utils.withTimeout(
+              Loader.loadScriptOnce(CONFIG.LIB_URLS.jszip, 'anonymous'),
+              CONFIG.LIB_LOAD_TIMEOUT_MS,
+              'หมดเวลาโหลดไลบรารี ZIP'
+            );
+            return typeof window.JSZip === 'function';
+          } catch (err) {
+            console.error('[HEICtoJPG] Failed to load JSZip:', err);
+            return false;
+          }
+        },
+
+        async ensureHeicEngine() {
+          if (typeof Loader.heicFn === 'function') return Loader.heicFn;
+          if (Loader.heicLoadPromise) return Loader.heicLoadPromise;
+
+          state.engineStatus = 'loading';
+          UI.updateEngineBadge();
+
+          Loader.heicLoadPromise = (async () => {
+            const candidates = [CONFIG.LIB_URLS.heicToCsp, CONFIG.LIB_URLS.heicToCspFallback];
+            for (const url of candidates) {
+              try {
+                const mod = await Utils.withTimeout(
+                  import(url),
+                  CONFIG.LIB_LOAD_TIMEOUT_MS,
+                  'หมดเวลาโหลดเอนจินแปลง HEIC กรุณาตรวจสอบอินเทอร์เน็ต'
+                );
+                const fn = typeof mod.heicTo === 'function'
+                  ? mod.heicTo
+                  : typeof mod.default === 'function'
+                    ? mod.default
+                    : null;
+                if (fn) {
+                  Loader.heicFn = fn;
+                  state.engineStatus = 'libheif-csp';
+                  UI.updateEngineBadge();
+                  return fn;
+                }
+              } catch (err) {
+                console.warn('[HEICtoJPG] Failed to import CSP HEIC engine from', url, err);
               }
             }
-            if (targetW === origW && targetH === origH && blob.type === targetMime) {
-              return { blob, width: origW, height: origH };
+            state.engineStatus = 'native-only';
+            UI.updateEngineBadge();
+            return null;
+          })();
+
+          try {
+            return await Loader.heicLoadPromise;
+          } finally {
+            if (!Loader.heicFn) {
+              Loader.heicLoadPromise = null;
             }
-            const canvas = new OffscreenCanvas(targetW, targetH);
+          }
+        }
+      };
+
+      // =========================================================================
+      // 6. IMAGE CONVERSION PIPELINE (CSP-SAFE, TIMEOUT-GUARDED, ZERO HANGS)
+      // =========================================================================
+      const ImagePipeline = {
+        computeTargetSize(origW, origH, maxDim) {
+          if (!maxDim || Math.max(origW, origH) <= maxDim) {
+            return { width: origW, height: origH };
+          }
+          if (origW >= origH) {
+            return { width: maxDim, height: Math.max(1, Math.round((origH * maxDim) / origW)) };
+          }
+          return { width: Math.max(1, Math.round((origW * maxDim) / origH)), height: maxDim };
+        },
+
+        async decodeDrawable(blob) {
+          if (typeof createImageBitmap === 'function') {
+            try {
+              const bitmap = await createImageBitmap(blob, { imageOrientation: 'from-image' });
+              return {
+                source: bitmap,
+                width: bitmap.width,
+                height: bitmap.height,
+                dispose: () => bitmap.close()
+              };
+            } catch {
+              // Fall through to HTMLImageElement
+            }
+          }
+          const url = URL.createObjectURL(blob);
+          try {
+            const img = await new Promise((resolve, reject) => {
+              const image = new Image();
+              image.onload = () => resolve(image);
+              image.onerror = () => reject(new Error('เบราว์เซอร์ไม่สามารถอ่านข้อมูลภาพไฟล์นี้ได้'));
+              image.src = url;
+            });
+            return {
+              source: img,
+              width: img.naturalWidth || img.width,
+              height: img.naturalHeight || img.height,
+              dispose: () => URL.revokeObjectURL(url)
+            };
+          } catch (err) {
+            URL.revokeObjectURL(url);
+            throw err;
+          }
+        },
+
+        async resizeAndEncode(blob, targetMime, quality, maxDim) {
+          const decoded = await ImagePipeline.decodeDrawable(blob);
+          try {
+            const { width, height } = ImagePipeline.computeTargetSize(decoded.width, decoded.height, maxDim);
+            if (width === decoded.width && height === decoded.height && blob.type === targetMime) {
+              return { blob, width, height };
+            }
+
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
             const ctx = canvas.getContext('2d');
             if (targetMime === 'image/jpeg') {
               ctx.fillStyle = '#ffffff';
-              ctx.fillRect(0, 0, targetW, targetH);
+              ctx.fillRect(0, 0, width, height);
             }
-            ctx.drawImage(bitmap, 0, 0, targetW, targetH);
-            const outBlob = await canvas.convertToBlob({
-              type: targetMime,
-              quality: targetMime === 'image/png' ? undefined : quality
+            ctx.drawImage(decoded.source, 0, 0, width, height);
+
+            const outBlob = await new Promise((resolve, reject) => {
+              canvas.toBlob(
+                (b) => (b ? resolve(b) : reject(new Error('สร้างไฟล์ภาพปลายทางไม่สำเร็จ'))),
+                targetMime,
+                targetMime === 'image/png' ? undefined : quality
+              );
             });
-            return { blob: outBlob, width: targetW, height: targetH };
+            return { blob: outBlob, width, height };
           } finally {
-            bitmap.close();
+            decoded.dispose();
           }
-        }
+        },
 
-        self.onmessage = async function (ev) {
-          const msg = ev.data || {};
-          const { jobId, file, looksHeic, options, heicToUrl } = msg;
-          try {
-            let decodedBlob = file;
-            let engineUsed = 'worker-native';
+        async convertSingleFile(file, options, signal) {
+          const { targetMime, quality, maxDim } = options;
+          const isHeic = await FileDetect.isHeicFile(file);
 
-            if (looksHeic) {
-              if (!loadHeicLib(heicToUrl)) {
-                self.postMessage({ jobId, ok: false, fallbackMain: true });
-                return;
+          let decodedBlob = file;
+          let engineUsed = 'native';
+
+          if (isHeic) {
+            const heicToFn = await Loader.ensureHeicEngine();
+            const needsCanvasPass = maxDim > 0 || targetMime === 'image/webp';
+            const heicType = targetMime === 'image/png' ? 'image/png' : 'image/jpeg';
+            const heicQuality = needsCanvasPass ? Math.max(quality, 0.94) : quality;
+
+            if (heicToFn) {
+              try {
+                // heic-to/csp runs libheif inside its own CSP-safe Web Worker (no main-thread freeze, no unsafe-eval)
+                decodedBlob = await Utils.withTimeout(
+                  heicToFn({ blob: file, type: heicType, quality: heicQuality }),
+                  CONFIG.CONVERSION_TIMEOUT_MS,
+                  'หมดเวลาแปลงไฟล์ HEIC (เกิน 45 วินาที) กรุณากดลองใหม่',
+                  signal
+                );
+                engineUsed = 'libheif-csp';
+              } catch (err) {
+                if (err && err.name === 'AbortError') throw err;
+                console.warn('[HEICtoJPG] libheif-csp failed, trying native decode:', err);
+                decodedBlob = file;
+                engineUsed = 'native';
               }
-              const convertMime = options.maxDim > 0 ? 'image/jpeg' : options.targetMime;
-              const convertQuality = options.maxDim > 0 ? Math.max(options.quality, 0.92) : options.quality;
-              const heicToType = convertMime === 'image/png' ? 'image/png' : 'image/jpeg';
-              decodedBlob = await self.HeicTo({
-                blob: file,
-                type: heicToType,
-                quality: convertQuality
-              });
-              engineUsed = 'worker-libheif';
             }
-
-            const resized = await resizeInWorker(decodedBlob, options.targetMime, options.quality, options.maxDim);
-            if (!resized) {
-              self.postMessage({ jobId, ok: false, fallbackMain: true });
-              return;
-            }
-            const buffer = await resized.blob.arrayBuffer();
-            self.postMessage({
-              jobId,
-              ok: true,
-              buffer,
-              mime: resized.blob.type || options.targetMime,
-              width: resized.width,
-              height: resized.height,
-              engineUsed
-            }, [buffer]);
-          } catch (err) {
-            self.postMessage({
-              jobId,
-              ok: false,
-              fallbackMain: true,
-              error: err && err.message ? err.message : 'Worker error'
-            });
           }
-        };
-      `;
 
-      const workerPool = {
-        workers: [],
-        blobUrl: null,
-        jobSeq: 1,
-        pending: new Map(),
-
-        canUse() {
-          return (
-            state.workerMode !== 'fallback' &&
-            typeof Worker !== 'undefined' &&
-            typeof OffscreenCanvas !== 'undefined' &&
-            typeof createImageBitmap === 'function'
+          const finalResult = await Utils.withTimeout(
+            ImagePipeline.resizeAndEncode(decodedBlob, targetMime, quality, maxDim),
+            CONFIG.CONVERSION_TIMEOUT_MS,
+            'หมดเวลาประมวลผลภาพบนแคนวาส',
+            signal
           );
-        },
 
-        ensurePool(desiredCount) {
-          if (!this.canUse()) return false;
-          const cap = Math.max(1, Math.min(2, desiredCount || 2));
-          if (!this.blobUrl) {
-            try {
-              const blob = new Blob([WORKER_SOURCE], { type: 'application/javascript' });
-              this.blobUrl = URL.createObjectURL(blob);
-            } catch (err) {
-              console.error('[HEICtoJPG] Cannot create worker blob URL:', err);
-              state.workerMode = 'fallback';
-              return false;
-            }
-          }
-          while (this.workers.length < cap) {
-            try {
-              const w = new Worker(this.blobUrl);
-              const entry = { worker: w, busy: false };
-              w.onmessage = (ev) => {
-                entry.busy = false;
-                const data = ev.data || {};
-                const req = this.pending.get(data.jobId);
-                if (req) {
-                  this.pending.delete(data.jobId);
-                  req.resolve(data);
-                }
-              };
-              w.onerror = (err) => {
-                console.error('[HEICtoJPG] Worker runtime error, switching to main thread:', err);
-                entry.busy = false;
-                state.workerMode = 'fallback';
-                updateEngineBadge();
-                for (const [jid, req] of this.pending.entries()) {
-                  if (req.entry === entry) {
-                    this.pending.delete(jid);
-                    req.resolve({ ok: false, fallbackMain: true });
-                  }
-                }
-              };
-              this.workers.push(entry);
-            } catch (err) {
-              console.error('[HEICtoJPG] Worker spawn failed, falling back to main thread:', err);
-              state.workerMode = 'fallback';
-              updateEngineBadge();
-              return false;
-            }
-          }
-          return this.workers.length > 0;
-        },
-
-        runJob(file, looksHeic, options, desiredCount) {
-          if (!this.ensurePool(desiredCount)) {
-            return Promise.resolve({ ok: false, fallbackMain: true });
-          }
-          const freeEntry = this.workers.find((e) => !e.busy) || this.workers[0];
-          freeEntry.busy = true;
-          const jobId = this.jobSeq++;
-          return new Promise((resolve) => {
-            this.pending.set(jobId, { resolve, entry: freeEntry });
-            freeEntry.worker.postMessage({
-              jobId,
-              file,
-              looksHeic,
-              options,
-              heicToUrl: LIB_URLS.heicTo
-            });
-          });
-        },
-
-        destroy() {
-          for (const entry of this.workers) {
-            try { entry.worker.terminate(); } catch {}
-          }
-          this.workers = [];
-          for (const [, req] of this.pending.entries()) {
-            req.resolve({ ok: false, fallbackMain: true });
-          }
-          this.pending.clear();
-          if (this.blobUrl) {
-            URL.revokeObjectURL(this.blobUrl);
-            this.blobUrl = null;
-          }
+          return {
+            blob: finalResult.blob,
+            width: finalResult.width,
+            height: finalResult.height,
+            engineUsed
+          };
         }
       };
 
-      // --- Image Decode + Optional Resize via Canvas (Main Thread) ---
-      async function decodeAndResizeBlob(blob, targetMime, quality, maxDim) {
-        const url = URL.createObjectURL(blob);
-        try {
-          const img = await new Promise((resolve, reject) => {
-            const image = new Image();
-            image.onload = () => resolve(image);
-            image.onerror = () => reject(new Error('ไม่สามารถอ่านข้อมูลภาพได้'));
-            image.src = url;
-          });
+      // =========================================================================
+      // 7. BATCH QUEUE CONTROLLER
+      // =========================================================================
+      const BatchQueue = {
+        getOptions() {
+          return {
+            targetMime: els.formatSelect.value,
+            quality: Math.max(0.5, Math.min(1, parseInt(els.qualitySlider.value, 10) / 100)),
+            maxDim: parseInt(els.resizeSelect.value, 10) || 0,
+            prefix: els.prefixInput.value
+          };
+        },
 
-          const origW = img.naturalWidth || img.width;
-          const origH = img.naturalHeight || img.height;
-          let targetW = origW;
-          let targetH = origH;
+        addFiles(fileList) {
+          const files = Array.from(fileList || []);
+          if (!files.length) return;
 
-          if (maxDim > 0 && Math.max(origW, origH) > maxDim) {
-            if (origW >= origH) {
-              targetW = maxDim;
-              targetH = Math.max(1, Math.round((origH * maxDim) / origW));
-            } else {
-              targetH = maxDim;
-              targetW = Math.max(1, Math.round((origW * maxDim) / origH));
+          let addedCount = 0;
+          let skippedCount = 0;
+          const mime = els.formatSelect.value;
+          const prefix = els.prefixInput.value;
+
+          for (const file of files) {
+            if (!FileDetect.isSupportedImageFile(file)) {
+              skippedCount++;
+              continue;
             }
-          }
-
-          if (targetW === origW && targetH === origH && blob.type === targetMime) {
-            return { blob, width: origW, height: origH };
-          }
-
-          const canvas = document.createElement('canvas');
-          canvas.width = targetW;
-          canvas.height = targetH;
-          const ctx = canvas.getContext('2d');
-          if (targetMime === 'image/jpeg') {
-            ctx.fillStyle = '#ffffff';
-            ctx.fillRect(0, 0, targetW, targetH);
-          }
-          ctx.drawImage(img, 0, 0, targetW, targetH);
-
-          const outBlob = await new Promise((resolve, reject) => {
-            canvas.toBlob(
-              (b) => (b ? resolve(b) : reject(new Error('สร้างไฟล์ภาพปลายทางไม่สำเร็จ'))),
-              targetMime,
-              targetMime === 'image/png' ? undefined : quality
+            const isDup = state.items.some(
+              (it) => it.file.name === file.name && it.file.size === file.size && it.file.lastModified === file.lastModified
             );
-          });
+            if (isDup) continue;
 
-          return { blob: outBlob, width: targetW, height: targetH };
-        } finally {
-          URL.revokeObjectURL(url);
-        }
-      }
-
-      async function convertSingleFileMainThread(file, options) {
-        const { targetMime, quality, maxDim } = options;
-        let decodedBlob = null;
-        let engineUsed = 'native';
-
-        const looksHeic = isHeicLikeFile(file);
-        const convertMime = maxDim > 0 ? 'image/jpeg' : targetMime;
-        const convertQuality = maxDim > 0 ? Math.max(quality, 0.92) : quality;
-
-        if (looksHeic) {
-          if (typeof window.HeicTo !== 'function') {
-            await ensureHeicTo();
+            state.items.push({
+              id: state.nextId++,
+              file,
+              name: file.name,
+              originalSize: file.size,
+              status: 'pending',
+              outputBlob: null,
+              outputUrl: null,
+              outputName: Utils.buildOutputName(file.name, mime, prefix),
+              outputSize: 0,
+              width: 0,
+              height: 0,
+              durationMs: 0,
+              errorMsg: '',
+              engineUsed: ''
+            });
+            addedCount++;
           }
-          if (typeof window.HeicTo === 'function') {
-            try {
-              const heicToType = convertMime === 'image/png' ? 'image/png' : 'image/jpeg';
-              decodedBlob = await window.HeicTo({
-                blob: file,
-                type: heicToType,
-                quality: convertQuality
-              });
-              engineUsed = 'libheif';
-            } catch (errPrimary) {
-              console.warn('[HEICtoJPG] HeicTo failed, trying fallback:', errPrimary);
-              decodedBlob = null;
+
+          if (addedCount > 0) {
+            UI.showToast(
+              `เพิ่มแล้ว ${addedCount} ไฟล์${skippedCount > 0 ? ` (ข้ามไฟล์ที่ไม่ใช่รูป ${skippedCount} ไฟล์)` : ''}`,
+              'info'
+            );
+            UI.render();
+            if (els.autoConvertToggle.checked) {
+              BatchQueue.start();
             }
+          } else if (skippedCount > 0) {
+            UI.showToast('ไม่พบไฟล์รูปภาพหรือไฟล์ HEIC ที่รองรับ', 'warning');
+          }
+        },
+
+        cancel() {
+          if (!state.isRunning) return;
+          if (state.batchController) {
+            state.batchController.abort();
+          }
+          els.cancelBatchBtn.disabled = true;
+          Utils.setButtonContent(els.cancelBatchBtn, 'loader-2', 'กำลังยกเลิก...', 'w-4 h-4 animate-spin');
+          UI.showToast('กำลังหยุดคิวที่เหลือ (ไฟล์ที่แปลงเสร็จแล้วจะยังคงอยู่)', 'warning');
+        },
+
+        async start() {
+          if (state.isRunning) return;
+          if (!state.items.some((it) => it.status === 'pending')) return;
+
+          const controller = new AbortController();
+          const { signal } = controller;
+          state.batchController = controller;
+          state.isRunning = true;
+          state.activeFileName = '';
+          UI.render();
+
+          const concurrency = Math.max(1, Math.min(4, parseInt(els.concurrencySelect.value, 10) || 2));
+          const options = BatchQueue.getOptions();
+          const batchStart = performance.now();
+          let processedCount = 0;
+
+          // Pre-warm HEIC CSP engine once before fanning out slots so concurrent slots share the same loaded module
+          const hasHeicPending = state.items.some((it) => it.status === 'pending' && FileDetect.hasHeicExtensionOrMime(it.file));
+          if (hasHeicPending) {
+            await Loader.ensureHeicEngine();
           }
 
-          if (!decodedBlob && typeof window.heic2any !== 'function') {
-            await ensureHeic2Any();
-          }
-          if (!decodedBlob && typeof window.heic2any === 'function') {
-            try {
-              const res = await window.heic2any({
-                blob: file,
-                toType: convertMime === 'image/png' ? 'image/png' : 'image/jpeg',
-                quality: convertQuality
-              });
-              decodedBlob = Array.isArray(res) ? res[0] : res;
-              engineUsed = 'heic2any';
-            } catch (errFallback) {
-              console.warn('[HEICtoJPG] heic2any failed, trying native decode:', errFallback);
-              decodedBlob = null;
-            }
-          }
+          const runSlot = async () => {
+            while (!signal.aborted) {
+              const item = state.items.find((it) => it.status === 'pending');
+              if (!item) break;
 
-          if (!decodedBlob) {
-            decodedBlob = file;
-            engineUsed = 'native';
-          }
-        } else {
-          decodedBlob = file;
-          engineUsed = 'native';
-        }
+              item.status = 'converting';
+              item.errorMsg = '';
+              item.outputName = Utils.buildOutputName(item.name, options.targetMime, options.prefix);
+              state.activeFileName = item.name;
+              UI.render();
 
-        const finalResult = await decodeAndResizeBlob(decodedBlob, targetMime, quality, maxDim);
-        return {
-          blob: finalResult.blob,
-          width: finalResult.width,
-          height: finalResult.height,
-          engineUsed
-        };
-      }
-
-      async function convertSingleFile(file, options, concurrency) {
-        const looksHeic = isHeicLikeFile(file);
-        if (workerPool.canUse()) {
-          const workerRes = await workerPool.runJob(file, looksHeic, options, concurrency);
-          if (workerRes && workerRes.ok && workerRes.buffer) {
-            if (state.workerMode !== 'active') {
-              state.workerMode = 'active';
-              updateEngineBadge();
-            }
-            return {
-              blob: new Blob([workerRes.buffer], { type: workerRes.mime || options.targetMime }),
-              width: workerRes.width,
-              height: workerRes.height,
-              engineUsed: workerRes.engineUsed || 'worker'
-            };
-          }
-          // If Worker couldn't load library or decode in this browser, fall back gracefully
-          if (workerRes && workerRes.fallbackMain && looksHeic && state.workerMode === 'auto') {
-            state.workerMode = 'fallback';
-            updateEngineBadge();
-          }
-        }
-        return convertSingleFileMainThread(file, options);
-      }
-
-      // --- Queue & Batch Runner ---
-      function addFiles(fileList) {
-        const files = Array.from(fileList || []);
-        if (!files.length) return;
-
-        let addedCount = 0;
-        let skippedCount = 0;
-
-        for (const file of files) {
-          if (!isSupportedImageFile(file)) {
-            skippedCount++;
-            continue;
-          }
-          const isDup = state.items.some(
-            (it) => it.file.name === file.name && it.file.size === file.size && it.file.lastModified === file.lastModified
-          );
-          if (isDup) continue;
-
-          state.items.push({
-            id: state.nextId++,
-            file,
-            name: file.name,
-            originalSize: file.size,
-            status: 'pending',
-            outputBlob: null,
-            outputUrl: null,
-            outputName: buildOutputName(file.name, els.formatSelect.value, els.prefixInput.value),
-            outputSize: 0,
-            width: 0,
-            height: 0,
-            durationMs: 0,
-            errorMsg: '',
-            engineUsed: ''
-          });
-          addedCount++;
-        }
-
-        if (addedCount > 0) {
-          showToast(`เพิ่มแล้ว ${addedCount} ไฟล์${skippedCount > 0 ? ` (ข้ามไฟล์ที่ไม่ใช่รูป ${skippedCount} ไฟล์)` : ''}`, 'info');
-          render();
-          if (els.autoConvertToggle.checked) {
-            startBatchConversion();
-          }
-        } else if (skippedCount > 0) {
-          showToast('ไม่พบไฟล์รูปภาพหรือไฟล์ HEIC ที่รองรับ', 'warning');
-        }
-      }
-
-      function cancelBatchConversion() {
-        if (!state.isRunning) return;
-        state.cancelRequested = true;
-        els.cancelBatchBtn.disabled = true;
-        setButtonContent(els.cancelBatchBtn, 'loader-2', 'กำลังยกเลิก...', 'w-4 h-4 animate-spin');
-        showToast('กำลังหยุดคิวที่เหลือ (ไฟล์ที่แปลงเสร็จแล้วจะยังคงอยู่)', 'warning');
-      }
-
-      async function startBatchConversion() {
-        const pendingItems = state.items.filter((it) => it.status === 'pending');
-        if (!pendingItems.length) return;
-        if (state.isRunning) return;
-
-        state.isRunning = true;
-        state.cancelRequested = false;
-        state.activeFileName = '';
-        render();
-
-        const requestedConcurrency = Math.max(1, Math.min(4, parseInt(els.concurrencySelect.value, 10) || 3));
-        const options = {
-          targetMime: els.formatSelect.value,
-          quality: Math.max(0.5, Math.min(1, parseInt(els.qualitySlider.value, 10) / 100)),
-          maxDim: parseInt(els.resizeSelect.value, 10) || 0,
-          prefix: els.prefixInput.value
-        };
-
-        let cursor = 0;
-        const batchStart = performance.now();
-
-        async function runWorkerSlot() {
-          while (!state.cancelRequested) {
-            const nextItem = state.items.find((it) => it.status === 'pending');
-            if (!nextItem) break;
-
-            nextItem.status = 'converting';
-            nextItem.errorMsg = '';
-            nextItem.outputName = buildOutputName(nextItem.name, options.targetMime, options.prefix);
-            state.activeFileName = nextItem.name;
-            render();
-
-            // Yield to main thread between files to keep UI responsive (INP)
-            await yieldToMain();
-            if (state.cancelRequested) {
-              nextItem.status = 'pending';
-              break;
-            }
-
-            const t0 = performance.now();
-            try {
-              const result = await convertSingleFile(nextItem.file, options, requestedConcurrency);
-              // Verify item still exists in queue (user might have cleared/removed during await)
-              const stillExists = state.items.includes(nextItem);
-              if (!stillExists) continue;
-
-              if (nextItem.outputUrl) {
-                URL.revokeObjectURL(nextItem.outputUrl);
+              await Utils.yieldToMain();
+              if (signal.aborted) {
+                item.status = 'pending';
+                break;
               }
-              nextItem.outputBlob = result.blob;
-              nextItem.outputUrl = URL.createObjectURL(result.blob);
-              nextItem.outputSize = result.blob.size;
-              nextItem.width = result.width;
-              nextItem.height = result.height;
-              nextItem.durationMs = performance.now() - t0;
-              nextItem.engineUsed = result.engineUsed;
-              nextItem.status = 'done';
-            } catch (err) {
-              console.error('[HEICtoJPG] Convert error for', nextItem.name, err);
-              nextItem.status = 'error';
-              nextItem.errorMsg = err && err.message ? err.message : 'ไม่สามารถแปลงไฟล์นี้ได้';
-              nextItem.durationMs = performance.now() - t0;
-            }
-            cursor++;
-            render();
-            await yieldToMain();
-          }
-        }
 
-        const workers = Array.from({ length: requestedConcurrency }, () => runWorkerSlot());
-        await Promise.all(workers);
-
-        const wasCancelled = state.cancelRequested;
-        state.isRunning = false;
-        state.cancelRequested = false;
-        state.activeFileName = '';
-        els.cancelBatchBtn.disabled = false;
-        setButtonContent(els.cancelBatchBtn, 'square', 'ยกเลิกคิว', 'w-4 h-4');
-        render();
-
-        const totalElapsed = performance.now() - batchStart;
-        const doneNow = state.items.filter((it) => it.status === 'done').length;
-        const errNow = state.items.filter((it) => it.status === 'error').length;
-        const pendingLeft = state.items.filter((it) => it.status === 'pending').length;
-
-        if (wasCancelled) {
-          showToast(`หยุดคิวแล้ว: สำเร็จ ${doneNow} ไฟล์, ค้างรอ ${pendingLeft} ไฟล์`, 'info');
-        } else if (cursor > 0) {
-          if (errNow === 0) {
-            showToast(`แปลงสำเร็จครบ ${doneNow} ไฟล์ ใน ${formatDuration(totalElapsed)}`, 'success');
-          } else {
-            showToast(`เสร็จสิ้น: สำเร็จ ${doneNow} ไฟล์, ผิดพลาด ${errNow} ไฟล์`, 'warning');
-          }
-        }
-      }
-
-      async function retryItem(id) {
-        const item = state.items.find((it) => it.id === id);
-        if (!item) return;
-        item.status = 'pending';
-        item.errorMsg = '';
-        render();
-        startBatchConversion();
-      }
-
-      function retryAllFailed() {
-        const failed = state.items.filter((it) => it.status === 'error');
-        if (!failed.length || state.isRunning) return;
-        for (const item of failed) {
-          item.status = 'pending';
-          item.errorMsg = '';
-        }
-        render();
-        startBatchConversion();
-      }
-
-      function removeItem(id) {
-        const idx = state.items.findIndex((it) => it.id === id);
-        if (idx === -1) return;
-        const [removed] = state.items.splice(idx, 1);
-        if (removed.outputUrl) {
-          URL.revokeObjectURL(removed.outputUrl);
-          removed.outputUrl = null;
-        }
-        removed.outputBlob = null;
-        if (state.previewItemId === id) {
-          closePreviewModal();
-        }
-        render();
-      }
-
-      function revokeAllObjectUrls() {
-        for (const item of state.items) {
-          if (item.outputUrl) {
-            URL.revokeObjectURL(item.outputUrl);
-            item.outputUrl = null;
-          }
-          item.outputBlob = null;
-        }
-      }
-
-      function clearAllItems() {
-        state.cancelRequested = true;
-        revokeAllObjectUrls();
-        state.items = [];
-        state.isRunning = false;
-        state.activeFileName = '';
-        closePreviewModal();
-        render();
-        showToast('ล้างรายการทั้งหมดและคืนหน่วยความจำแล้ว', 'info');
-      }
-
-      function reconvertAll() {
-        if (!state.items.length || state.isRunning) return;
-        for (const item of state.items) {
-          if (item.outputUrl) {
-            URL.revokeObjectURL(item.outputUrl);
-            item.outputUrl = null;
-          }
-          item.outputBlob = null;
-          item.outputSize = 0;
-          item.status = 'pending';
-          item.errorMsg = '';
-        }
-        render();
-        startBatchConversion();
-      }
-
-      // --- Overdrive: File System Access API (Direct Folder Save + ZIP Fallback) ---
-      async function saveAllToFolder() {
-        const doneItems = state.items.filter((it) => it.status === 'done' && it.outputBlob);
-        if (!doneItems.length || state.isSavingFolder) return;
-
-        if (!SUPPORTS_FS_ACCESS) {
-          showToast('เบราว์เซอร์นี้ยังไม่รองรับการบันทึกเข้าโฟลเดอร์โดยตรง กำลังสร้างไฟล์ .ZIP แทน', 'info');
-          downloadAllAsZip();
-          return;
-        }
-
-        let dirHandle;
-        try {
-          dirHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
-        } catch (err) {
-          if (err && err.name === 'AbortError') return; // User cancelled picker
-          console.error('[HEICtoJPG] showDirectoryPicker error:', err);
-          showToast('ไม่สามารถเปิดโฟลเดอร์ได้ กำลังสร้างไฟล์ .ZIP แทน', 'warning');
-          downloadAllAsZip();
-          return;
-        }
-
-        state.isSavingFolder = true;
-        els.saveFolderBtn.disabled = true;
-
-        try {
-          const usedNames = new Map();
-          let savedCount = 0;
-          for (let i = 0; i < doneItems.length; i++) {
-            const item = doneItems[i];
-            const fname = dedupeFilename(item.outputName, usedNames);
-            setButtonContent(els.saveFolderBtn, 'loader-2', `บันทึก ${i + 1}/${doneItems.length}...`, 'w-4 h-4 animate-spin');
-            const fileHandle = await dirHandle.getFileHandle(fname, { create: true });
-            const writable = await fileHandle.createWritable();
-            await writable.write(item.outputBlob);
-            await writable.close();
-            savedCount++;
-            if (i % 5 === 4) await yieldToMain();
-          }
-          showToast(`บันทึก ${savedCount} ไฟล์ลงโฟลเดอร์ "${dirHandle.name}" เรียบร้อย`, 'success');
-        } catch (err) {
-          console.error('[HEICtoJPG] Save to folder failed:', err);
-          showToast('บันทึกลงโฟลเดอร์ไม่สำเร็จ กรุณาลองโหลดเป็นไฟล์ .ZIP แทน', 'error');
-        } finally {
-          state.isSavingFolder = false;
-          setButtonContent(els.saveFolderBtn, 'folder-down', 'เซฟลงโฟลเดอร์', 'w-4 h-4');
-          render();
-        }
-      }
-
-      async function downloadAllAsZip() {
-        const doneItems = state.items.filter((it) => it.status === 'done' && it.outputBlob);
-        if (!doneItems.length || state.isZipping) return;
-
-        state.isZipping = true;
-        els.downloadZipBtn.disabled = true;
-        setButtonContent(els.downloadZipBtn, 'loader-2', 'กำลังรวมไฟล์ ZIP...', 'w-4 h-4 animate-spin');
-
-        if (typeof window.JSZip !== 'function') {
-          await ensureJSZip();
-        }
-        if (typeof window.JSZip !== 'function') {
-          state.isZipping = false;
-          render();
-          showToast('ไม่พบไลบรารี ZIP กำลังโหลดแยกทีละไฟล์แทน', 'warning');
-          downloadAllIndividually();
-          return;
-        }
-
-        try {
-          const zip = new window.JSZip();
-          const usedNames = new Map();
-
-          for (const item of doneItems) {
-            const fname = dedupeFilename(item.outputName, usedNames);
-            zip.file(fname, item.outputBlob);
-          }
-
-          const zipBlob = await zip.generateAsync({ type: 'blob', compression: 'STORE' });
-          const now = new Date();
-          const pad = (n) => String(n).padStart(2, '0');
-          const stamp = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}_${pad(now.getHours())}${pad(now.getMinutes())}`;
-          triggerDownload(zipBlob, `converted_images_${stamp}.zip`);
-          showToast(`ดาวน์โหลด ZIP (${doneItems.length} ไฟล์ • ${formatBytes(zipBlob.size)}) เรียบร้อย`, 'success');
-        } catch (err) {
-          console.error('[HEICtoJPG] ZIP generation failed:', err);
-          showToast('สร้างไฟล์ ZIP ไม่สำเร็จ กรุณาลองโหลดแยกทีละไฟล์', 'error');
-        } finally {
-          state.isZipping = false;
-          render();
-        }
-      }
-
-      async function downloadAllIndividually() {
-        const doneItems = state.items.filter((it) => it.status === 'done' && it.outputBlob);
-        if (!doneItems.length) return;
-        showToast(`กำลังเริ่มดาวน์โหลด ${doneItems.length} ไฟล์...`, 'info');
-        for (let i = 0; i < doneItems.length; i++) {
-          triggerDownload(doneItems[i].outputBlob, doneItems[i].outputName);
-          if (i < doneItems.length - 1) {
-            await new Promise((r) => setTimeout(r, 180));
-          }
-        }
-      }
-
-      // --- Preview Modal ---
-      function openPreviewModal(id) {
-        const item = state.items.find((it) => it.id === id && it.status === 'done' && it.outputUrl);
-        if (!item) return;
-        state.previewItemId = id;
-        els.previewImg.src = item.outputUrl;
-        els.previewTitle.textContent = item.outputName;
-        els.previewMeta.textContent = `${item.width} × ${item.height} px • ${formatBytes(item.originalSize)} → ${formatBytes(item.outputSize)} (${formatDuration(item.durationMs)})`;
-        els.previewModal.classList.remove('hidden');
-        els.previewModal.classList.add('flex');
-        els.closePreviewBtn.focus();
-      }
-
-      function closePreviewModal() {
-        state.previewItemId = null;
-        els.previewModal.classList.add('hidden');
-        els.previewModal.classList.remove('flex');
-        els.previewImg.src = '';
-      }
-
-      // --- Render ---
-      function render() {
-        const total = state.items.length;
-        const done = state.items.filter((it) => it.status === 'done').length;
-        const converting = state.items.filter((it) => it.status === 'converting').length;
-        const pending = state.items.filter((it) => it.status === 'pending').length;
-        const errors = state.items.filter((it) => it.status === 'error').length;
-
-        const hasItems = total > 0;
-        els.statsBar.classList.toggle('hidden', !hasItems);
-        els.fileListSection.classList.toggle('hidden', !hasItems);
-
-        // Stats & KPI Strip
-        els.statTotal.textContent = String(total);
-        els.statDone.textContent = String(done);
-        els.statProcessing.textContent = String(converting + pending);
-        els.statError.textContent = String(errors);
-        els.statErrorWrap.classList.toggle('hidden', errors === 0);
-        els.statErrorWrap.classList.toggle('flex', errors > 0);
-
-        const totalOrigBytes = state.items.reduce((acc, it) => acc + (it.originalSize || 0), 0);
-        const totalOutBytes = state.items.reduce((acc, it) => acc + (it.outputSize || 0), 0);
-        els.statSizeSummary.textContent = done > 0
-          ? `${formatBytes(totalOrigBytes)} → ${formatBytes(totalOutBytes)}`
-          : formatBytes(totalOrigBytes);
-
-        // Header KPI Pill
-        if (hasItems) {
-          els.headerKpiPill.classList.remove('hidden');
-          els.headerKpiPill.classList.add('inline-flex');
-          els.headerKpiPill.textContent = `แปลงแล้ว ${done}/${total} • ${formatBytes(done > 0 ? totalOutBytes : totalOrigBytes)}`;
-        } else {
-          els.headerKpiPill.classList.add('hidden');
-          els.headerKpiPill.classList.remove('inline-flex');
-        }
-
-        // Progress
-        const finished = done + errors;
-        const pct = total > 0 ? Math.round((finished / total) * 100) : 0;
-        els.overallProgressBar.style.width = `${pct}%`;
-        els.overallProgressTrack.setAttribute('aria-valuenow', String(pct));
-        els.progressPercentText.textContent = `${pct}%`;
-        if (converting > 0) {
-          const activeLabel = state.activeFileName ? ` "${state.activeFileName}"` : '';
-          els.progressStatusText.textContent = `กำลังแปลง${activeLabel} (${finished + 1 > total ? total : finished + 1} / ${total} ไฟล์)`;
-        } else if (pending > 0) {
-          els.progressStatusText.textContent = `รอเริ่มแปลง ${pending} ไฟล์`;
-        } else if (total > 0 && errors === 0) {
-          els.progressStatusText.textContent = `แปลงครบทุกไฟล์เรียบร้อยแล้ว (${done} ไฟล์)`;
-        } else if (total > 0) {
-          els.progressStatusText.textContent = `เสร็จสิ้น: สำเร็จ ${done} ไฟล์, ผิดพลาด ${errors} ไฟล์`;
-        }
-
-        // Primary & Batch Buttons
-        els.convertAllBtn.disabled = pending === 0 || state.isRunning;
-        els.cancelBatchBtn.classList.toggle('hidden', !state.isRunning);
-        els.cancelBatchBtn.classList.toggle('inline-flex', state.isRunning);
-
-        els.downloadZipBtn.disabled = done === 0 || state.isZipping;
-        if (!state.isZipping) {
-          const zipLabel = done > 0
-            ? `โหลดทั้งหมด (.ZIP • ${done} ไฟล์ • ${formatBytes(totalOutBytes)})`
-            : 'โหลดทั้งหมด (.ZIP)';
-          setButtonContent(els.downloadZipBtn, 'archive', zipLabel, 'w-4 h-4');
-        }
-
-        els.saveFolderBtn.disabled = done === 0 || state.isSavingFolder;
-        els.retryFailedBtn.classList.toggle('hidden', errors === 0 || state.isRunning);
-        els.retryFailedBtn.classList.toggle('inline-flex', errors > 0 && !state.isRunning);
-        els.downloadIndivBtn.disabled = done === 0;
-        els.reconvertBtn.disabled = !hasItems || state.isRunning;
-
-        // Filter tabs active styling + aria-selected
-        document.querySelectorAll('.filter-tab').forEach((btn) => {
-          const active = btn.dataset.filter === state.filter;
-          btn.setAttribute('aria-selected', String(active));
-          btn.className = active
-            ? 'filter-tab touch-target px-3 py-1 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition'
-            : 'filter-tab touch-target px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
-        });
-
-        // View mode buttons + aria-pressed
-        const isGrid = state.viewMode === 'grid';
-        els.viewGridBtn.setAttribute('aria-pressed', String(isGrid));
-        els.viewListBtn.setAttribute('aria-pressed', String(!isGrid));
-        els.viewGridBtn.className = isGrid
-          ? 'touch-icon flex items-center justify-center rounded-lg bg-white text-blue-600 shadow-sm transition'
-          : 'touch-icon flex items-center justify-center rounded-lg text-slate-500 hover:text-slate-800 transition';
-        els.viewListBtn.className = !isGrid
-          ? 'touch-icon flex items-center justify-center rounded-lg bg-white text-blue-600 shadow-sm transition'
-          : 'touch-icon flex items-center justify-center rounded-lg text-slate-500 hover:text-slate-800 transition';
-
-        // Filtered items
-        const filtered = state.items.filter((it) => {
-          if (state.filter === 'done') return it.status === 'done';
-          if (state.filter === 'pending') return it.status === 'pending' || it.status === 'converting';
-          if (state.filter === 'error') return it.status === 'error';
-          return true;
-        });
-
-        els.emptyFilterState.classList.toggle('hidden', !hasItems || filtered.length > 0);
-        els.fileGrid.className = isGrid
-          ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5'
-          : 'flex flex-col gap-2.5';
-
-        els.fileGrid.innerHTML = filtered.map((item) => renderItemCard(item, state.viewMode)).join('');
-      }
-
-      function renderStatusBadge(item) {
-        if (item.status === 'done') {
-          return `<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
-            ${svgMarkup('check-circle-2', 'w-3 h-3')} สำเร็จ
-          </span>`;
-        }
-        if (item.status === 'converting') {
-          return `<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-full">
-            ${svgMarkup('loader-2', 'w-3 h-3 animate-spin')} กำลังแปลง
-          </span>`;
-        }
-        if (item.status === 'error') {
-          return `<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-rose-700 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded-full">
-            ${svgMarkup('alert-circle', 'w-3 h-3')} ผิดพลาด
-          </span>`;
-        }
-        return `<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-600 bg-slate-100 px-2 py-0.5 rounded-full">
-          ${svgMarkup('clock', 'w-3 h-3')} รอคิว
-        </span>`;
-      }
-
-      function renderItemCard(item, viewMode) {
-        const safeName = escapeHtml(item.status === 'done' ? item.outputName : item.name);
-        const origMeta = formatBytes(item.originalSize);
-        const outMeta = item.status === 'done'
-          ? `${origMeta} → <span class="font-semibold text-slate-800">${formatBytes(item.outputSize)}</span>`
-          : origMeta;
-        const dimMeta = item.width > 0 ? `${item.width}×${item.height}` : '';
-        const timeMeta = item.durationMs > 0 ? formatDuration(item.durationMs) : '';
-
-        if (viewMode === 'list') {
-          return `
-            <div class="bg-white rounded-xl border border-slate-200/90 p-3 flex items-center gap-3 shadow-sm hover:border-slate-300 transition" data-item-id="${item.id}">
-              <div class="w-12 h-12 rounded-lg bg-slate-100 overflow-hidden flex items-center justify-center shrink-0 ${item.status === 'done' ? 'cursor-pointer' : ''}" data-action="${item.status === 'done' ? 'preview' : ''}">
-                ${item.outputUrl
-                  ? `<img src="${item.outputUrl}" alt="${safeName}" loading="lazy" class="w-full h-full object-cover" />`
-                  : svgMarkup(item.status === 'converting' ? 'loader-2' : 'image', `w-5 h-5 ${item.status === 'converting' ? 'animate-spin text-blue-500' : 'text-slate-400'}`)}
-              </div>
-              <div class="min-w-0 flex-1">
-                <div class="flex items-center gap-2">
-                  <p class="text-sm font-semibold text-slate-900 truncate" title="${safeName}">${safeName}</p>
-                  ${renderStatusBadge(item)}
-                </div>
-                <p class="text-xs text-slate-500 mt-0.5 truncate tabular-nums">
-                  ${item.status === 'error'
-                    ? `<span class="text-rose-600">${escapeHtml(item.errorMsg)}</span>`
-                    : `${outMeta}${dimMeta ? ` • ${dimMeta}` : ''}${timeMeta ? ` • ${timeMeta}` : ''}`}
-                </p>
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                ${item.status === 'done' ? `
-                  <button type="button" data-action="preview" aria-label="ดูภาพขนาดเต็ม ${safeName}" class="touch-icon flex items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition" title="ดูภาพขนาดเต็ม">
-                    ${svgMarkup('eye', 'w-4 h-4')}
-                  </button>
-                  <button type="button" data-action="download" aria-label="ดาวน์โหลด ${safeName}" class="touch-target inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition">
-                    ${svgMarkup('download', 'w-3.5 h-3.5')} โหลด
-                  </button>
-                ` : ''}
-                ${item.status === 'error' ? `
-                  <button type="button" data-action="retry" aria-label="ลองแปลงใหม่ ${safeName}" class="touch-target inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 text-xs font-semibold transition">
-                    ${svgMarkup('rotate-cw', 'w-3.5 h-3.5')} ลองใหม่
-                  </button>
-                  <button type="button" data-action="remove" aria-label="ข้ามไฟล์ ${safeName}" class="touch-target inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 text-xs font-semibold transition">
-                    ${svgMarkup('skip-forward', 'w-3.5 h-3.5')} ข้าม
-                  </button>
-                ` : `
-                  <button type="button" data-action="remove" aria-label="ลบไฟล์ ${safeName}" class="touch-icon flex items-center justify-center rounded-lg text-slate-400 hover:bg-rose-50 hover:text-rose-600 transition" title="ลบออกจากรายการ">
-                    ${svgMarkup('x', 'w-4 h-4')}
-                  </button>
-                `}
-              </div>
-            </div>
-          `;
-        }
-
-        // Grid card view
-        return `
-          <div class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-sm hover:shadow-md hover:border-slate-300 transition flex flex-col" data-item-id="${item.id}">
-            <div class="relative aspect-[16/10] bg-slate-100 flex items-center justify-center overflow-hidden ${item.status === 'done' ? 'cursor-pointer group' : ''}" data-action="${item.status === 'done' ? 'preview' : ''}">
-              ${item.outputUrl
-                ? `<img src="${item.outputUrl}" alt="${safeName}" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-300" />
-                   <div class="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/20 transition flex items-center justify-center">
-                     <span class="opacity-0 group-hover:opacity-100 transition bg-white/95 text-slate-900 text-xs font-semibold px-2.5 py-1 rounded-full shadow flex items-center gap-1">
-                       ${svgMarkup('zoom-in', 'w-3.5 h-3.5')} ดูภาพใหญ่
-                     </span>
-                   </div>`
-                : `<div class="text-center p-4">
-                     ${svgMarkup(item.status === 'converting' ? 'loader-2' : item.status === 'error' ? 'alert-triangle' : 'file-image', `w-8 h-8 mx-auto ${item.status === 'converting' ? 'text-blue-500 animate-spin' : item.status === 'error' ? 'text-rose-400' : 'text-slate-300'}`)}
-                     <p class="text-xs text-slate-500 mt-1.5">${item.status === 'converting' ? 'กำลังแปลงไฟล์...' : item.status === 'error' ? 'แปลงไม่สำเร็จ' : 'รอแปลงไฟล์'}</p>
-                   </div>`}
-              <div class="absolute top-2.5 left-2.5">
-                ${renderStatusBadge(item)}
-              </div>
-              <button type="button" data-action="remove" aria-label="ลบไฟล์ ${safeName}"
-                      class="absolute top-2 right-2 w-9 h-9 rounded-full bg-white/90 hover:bg-rose-500 text-slate-600 hover:text-white shadow-sm flex items-center justify-center transition">
-                ${svgMarkup('x', 'w-4 h-4')}
-              </button>
-            </div>
-            <div class="p-3.5 flex-1 flex flex-col justify-between gap-2.5">
-              <div class="min-w-0">
-                <p class="text-sm font-bold text-slate-900 truncate" title="${safeName}">${safeName}</p>
-                <p class="text-xs text-slate-500 mt-0.5 truncate tabular-nums">
-                  ${item.status === 'error'
-                    ? `<span class="text-rose-600">${escapeHtml(item.errorMsg)}</span>`
-                    : `${outMeta}${dimMeta ? ` • ${dimMeta}` : ''}`}
-                </p>
-              </div>
-              <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
-                <span class="text-[11px] text-slate-500 tabular-nums">${timeMeta ? `ใช้เวลา ${timeMeta}` : 'HEIC/HEIF'}</span>
-                ${item.status === 'done' ? `
-                  <button type="button" data-action="download" aria-label="ดาวน์โหลด ${safeName}"
-                          class="touch-target inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition">
-                    ${svgMarkup('download', 'w-3.5 h-3.5')} ดาวน์โหลด
-                  </button>
-                ` : item.status === 'error' ? `
-                  <div class="flex items-center gap-1.5">
-                    <button type="button" data-action="retry" aria-label="ลองแปลงใหม่ ${safeName}"
-                            class="touch-target inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 text-xs font-semibold transition">
-                      ${svgMarkup('rotate-cw', 'w-3.5 h-3.5')} ลองใหม่
-                    </button>
-                    <button type="button" data-action="remove" aria-label="ข้ามไฟล์ ${safeName}"
-                            class="touch-target inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 text-xs font-semibold transition">
-                      ${svgMarkup('skip-forward', 'w-3.5 h-3.5')} ข้าม
-                    </button>
-                  </div>
-                ` : `<span class="text-[11px] font-medium text-slate-500">${item.status === 'converting' ? 'กำลังทำงาน...' : 'อยู่ในคิว'}</span>`}
-              </div>
-            </div>
-          </div>
-        `;
-      }
-
-      // --- Event Listeners ---
-      els.selectFilesBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        els.fileInput.value = '';
-        els.fileInput.click();
-      });
-
-      els.selectFolderBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        els.folderInput.value = '';
-        els.folderInput.click();
-      });
-
-      els.dropZone.addEventListener('click', () => {
-        els.fileInput.value = '';
-        els.fileInput.click();
-      });
-
-      els.dropZone.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          els.fileInput.value = '';
-          els.fileInput.click();
-        }
-      });
-
-      els.fileInput.addEventListener('change', (e) => addFiles(e.target.files));
-      els.folderInput.addEventListener('change', (e) => addFiles(e.target.files));
-
-      // Drag and drop on dropzone + entire window
-      let dragCounter = 0;
-      window.addEventListener('dragenter', (e) => {
-        e.preventDefault();
-        dragCounter++;
-        els.globalDropOverlay.classList.remove('hidden');
-        els.globalDropOverlay.classList.add('flex');
-        els.dropZone.classList.add('drop-active');
-      });
-
-      window.addEventListener('dragover', (e) => {
-        e.preventDefault();
-      });
-
-      window.addEventListener('dragleave', (e) => {
-        e.preventDefault();
-        dragCounter = Math.max(0, dragCounter - 1);
-        if (dragCounter === 0) {
-          els.globalDropOverlay.classList.add('hidden');
-          els.globalDropOverlay.classList.remove('flex');
-          els.dropZone.classList.remove('drop-active');
-        }
-      });
-
-      window.addEventListener('drop', (e) => {
-        e.preventDefault();
-        dragCounter = 0;
-        els.globalDropOverlay.classList.add('hidden');
-        els.globalDropOverlay.classList.remove('flex');
-        els.dropZone.classList.remove('drop-active');
-        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
-          addFiles(e.dataTransfer.files);
-        }
-      });
-
-      // Settings interactions
-      function syncQualityUI(val) {
-        els.qualitySlider.value = String(val);
-        els.qualitySlider.setAttribute('aria-valuenow', String(val));
-        els.qualityValue.textContent = `${val}%`;
-        document.querySelectorAll('.quality-preset').forEach((btn) => {
-          const isMatch = parseInt(btn.dataset.quality, 10) === parseInt(val, 10);
-          btn.setAttribute('aria-pressed', String(isMatch));
-          btn.className = isMatch
-            ? 'quality-preset touch-target flex-1 text-xs py-1 rounded-lg border border-blue-500 bg-blue-50 text-blue-700 font-semibold transition'
-            : 'quality-preset touch-target flex-1 text-xs py-1 rounded-lg border border-slate-200 hover:border-blue-400 hover:text-blue-600 text-slate-600 font-medium transition';
-        });
-      }
-
-      els.qualitySlider.addEventListener('input', (e) => syncQualityUI(e.target.value));
-      document.querySelectorAll('.quality-preset').forEach((btn) => {
-        btn.addEventListener('click', () => syncQualityUI(btn.dataset.quality));
-      });
-
-      els.formatSelect.addEventListener('change', () => {
-        const isPng = els.formatSelect.value === 'image/png';
-        els.qualityGroup.classList.toggle('opacity-45', isPng);
-        els.qualityGroup.classList.toggle('pointer-events-none', isPng);
-        els.qualityGroup.setAttribute('aria-disabled', String(isPng));
-      });
-
-      // Main action buttons
-      els.convertAllBtn.addEventListener('click', () => startBatchConversion());
-      els.cancelBatchBtn.addEventListener('click', () => cancelBatchConversion());
-      els.downloadZipBtn.addEventListener('click', () => downloadAllAsZip());
-      els.saveFolderBtn.addEventListener('click', () => saveAllToFolder());
-      els.retryFailedBtn.addEventListener('click', () => retryAllFailed());
-      els.downloadIndivBtn.addEventListener('click', () => downloadAllIndividually());
-      els.reconvertBtn.addEventListener('click', () => reconvertAll());
-      els.clearAllBtn.addEventListener('click', () => clearAllItems());
-
-      // Filter tabs & View switch
-      document.querySelectorAll('.filter-tab').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state.filter = btn.dataset.filter;
-          render();
-        });
-      });
-
-      els.viewGridBtn.addEventListener('click', () => {
-        state.viewMode = 'grid';
-        render();
-      });
-
-      els.viewListBtn.addEventListener('click', () => {
-        state.viewMode = 'list';
-        render();
-      });
-
-      // Delegated events on file list
-      els.fileGrid.addEventListener('click', (e) => {
-        const actionEl = e.target.closest('[data-action]');
-        if (!actionEl) return;
-        const action = actionEl.dataset.action;
-        if (!action) return;
-        const card = actionEl.closest('[data-item-id]');
-        if (!card) return;
-        const id = parseInt(card.dataset.itemId, 10);
-
-        if (action === 'remove') {
-          e.stopPropagation();
-          removeItem(id);
-        } else if (action === 'download') {
-          e.stopPropagation();
-          const item = state.items.find((it) => it.id === id);
-          if (item && item.outputBlob) {
-            triggerDownload(item.outputBlob, item.outputName);
-          }
-        } else if (action === 'retry') {
-          e.stopPropagation();
-          retryItem(id);
-        } else if (action === 'preview') {
-          openPreviewModal(id);
-        }
-      });
-
-      // Preview modal listeners
-      els.closePreviewBtn.addEventListener('click', closePreviewModal);
-      els.previewModal.addEventListener('click', (e) => {
-        if (e.target === els.previewModal) closePreviewModal();
-      });
-      els.previewDownloadBtn.addEventListener('click', () => {
-        const item = state.items.find((it) => it.id === state.previewItemId);
-        if (item && item.outputBlob) {
-          triggerDownload(item.outputBlob, item.outputName);
-        }
-      });
-      window.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && state.previewItemId !== null) {
-          closePreviewModal();
-        }
-      });
-
-      // --- Google Drive Integration ---
-      const DRIVE_STORAGE_KEY = 'heic_batch_gdrive_cfg_v1';
-      const driveState = {
-        activeTab: 'links',
-        isFetching: false,
-        accessToken: null,
-        lastRetryFn: null
-      };
-
-      function loadDriveConfig() {
-        try {
-          const raw = localStorage.getItem(DRIVE_STORAGE_KEY);
-          if (!raw) return;
-          const cfg = JSON.parse(raw);
-          if (cfg.apiKey) {
-            els.driveApiKeyInput.value = cfg.apiKey;
-            els.drivePickerApiKeyInput.value = cfg.apiKey;
-          }
-          if (cfg.clientId) {
-            els.driveClientIdInput.value = cfg.clientId;
-          }
-        } catch (err) {
-          console.warn('[HEICtoJPG] Could not read saved Drive config:', err);
-        }
-      }
-
-      function saveDriveConfig(apiKey, clientId) {
-        try {
-          localStorage.setItem(DRIVE_STORAGE_KEY, JSON.stringify({
-            apiKey: apiKey || '',
-            clientId: clientId || ''
-          }));
-        } catch (err) {
-          console.warn('[HEICtoJPG] Could not save Drive config:', err);
-        }
-      }
-
-      function setDriveStatus(type, text, countText = '', progressPct = null, retryLabel = '') {
-        const styles = {
-          info: 'bg-blue-50 border-blue-200 text-blue-800',
-          success: 'bg-emerald-50 border-emerald-200 text-emerald-800',
-          error: 'bg-rose-50 border-rose-200 text-rose-700',
-          warning: 'bg-amber-50 border-amber-200 text-amber-800'
-        };
-        els.driveStatusBox.className = `rounded-xl border p-3 text-xs space-y-1.5 ${styles[type] || styles.info}`;
-        els.driveStatusText.textContent = text;
-        els.driveStatusCount.textContent = countText;
-        if (progressPct !== null) {
-          els.driveProgressWrap.classList.remove('hidden');
-          els.driveProgressBar.style.width = `${Math.max(0, Math.min(100, progressPct))}%`;
-        } else {
-          els.driveProgressWrap.classList.add('hidden');
-        }
-        const canRetry = Boolean(retryLabel && typeof driveState.lastRetryFn === 'function');
-        if (els.driveRetryWrap) {
-          els.driveRetryWrap.classList.toggle('hidden', !canRetry);
-        }
-        if (canRetry && els.driveRetryLabel) {
-          els.driveRetryLabel.textContent = retryLabel;
-        }
-      }
-
-      function clearDriveStatus() {
-        driveState.lastRetryFn = null;
-        if (els.driveRetryWrap) els.driveRetryWrap.classList.add('hidden');
-        els.driveStatusBox.classList.add('hidden');
-      }
-
-      function openDriveModal() {
-        clearDriveStatus();
-        els.driveModal.classList.remove('hidden');
-        els.driveModal.classList.add('flex');
-        els.closeDriveModalBtn.focus();
-      }
-
-      function closeDriveModal() {
-        els.driveModal.classList.add('hidden');
-        els.driveModal.classList.remove('flex');
-      }
-
-      function switchDriveTab(tab) {
-        driveState.activeTab = tab;
-        const isLinks = tab === 'links';
-        els.driveTabLinks.classList.toggle('hidden', !isLinks);
-        els.driveTabPicker.classList.toggle('hidden', isLinks);
-        els.driveTabLinksBtn.setAttribute('aria-selected', String(isLinks));
-        els.driveTabPickerBtn.setAttribute('aria-selected', String(!isLinks));
-        els.driveTabLinksBtn.className = isLinks
-          ? 'drive-tab-btn touch-target py-2 px-3 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition flex items-center justify-center gap-1.5'
-          : 'drive-tab-btn touch-target py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-1.5';
-        els.driveTabPickerBtn.className = !isLinks
-          ? 'drive-tab-btn touch-target py-2 px-3 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition flex items-center justify-center gap-1.5'
-          : 'drive-tab-btn touch-target py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-1.5';
-        clearDriveStatus();
-      }
-
-      function parseDriveUrlEntry(rawLine) {
-        const line = rawLine.trim();
-        if (!line) return null;
-        const folderMatch = line.match(/\/folders\/([a-zA-Z0-9_-]{10,})/);
-        if (folderMatch) return { type: 'folder', id: folderMatch[1] };
-
-        const fileMatch = line.match(/\/file\/d\/([a-zA-Z0-9_-]{10,})/)
-          || line.match(/[?&]id=([a-zA-Z0-9_-]{10,})/)
-          || line.match(/\/d\/([a-zA-Z0-9_-]{10,})/);
-        if (fileMatch) return { type: 'file', id: fileMatch[1] };
-
-        if (/^[a-zA-Z0-9_-]{20,}$/.test(line)) {
-          return { type: 'file', id: line };
-        }
-        return null;
-      }
-
-      async function fetchDriveFolderFiles(folderId, authHeaders, apiKey) {
-        const files = [];
-        let pageToken = '';
-        do {
-          const q = encodeURIComponent(`'${folderId}' in parents and trashed = false`);
-          const fields = encodeURIComponent('nextPageToken,files(id,name,mimeType,size)');
-          const keyParam = apiKey ? `&key=${encodeURIComponent(apiKey)}` : '';
-          const tokenParam = pageToken ? `&pageToken=${encodeURIComponent(pageToken)}` : '';
-          const url = `https://www.googleapis.com/drive/v3/files?q=${q}&fields=${fields}&pageSize=100${keyParam}${tokenParam}`;
-          const res = await fetchWithTimeout(url, { headers: authHeaders }, 20000);
-          if (!res.ok) {
-            const errData = await res.json().catch(() => ({}));
-            throw new Error((errData.error && errData.error.message) || `ไม่สามารถอ่านโฟลเดอร์ได้ (HTTP ${res.status})`);
-          }
-          const data = await res.json();
-          if (Array.isArray(data.files)) {
-            for (const f of data.files) {
-              const nameLower = (f.name || '').toLowerCase();
-              const mimeLower = (f.mimeType || '').toLowerCase();
-              if (nameLower.endsWith('.heic') || nameLower.endsWith('.heif') || mimeLower.startsWith('image/')) {
-                files.push(f);
+              const t0 = performance.now();
+              try {
+                const result = await ImagePipeline.convertSingleFile(item.file, options, signal);
+                if (!state.items.includes(item)) continue;
+
+                if (item.outputUrl) URL.revokeObjectURL(item.outputUrl);
+                item.outputBlob = result.blob;
+                item.outputUrl = URL.createObjectURL(result.blob);
+                item.outputSize = result.blob.size;
+                item.width = result.width;
+                item.height = result.height;
+                item.durationMs = performance.now() - t0;
+                item.engineUsed = result.engineUsed;
+                item.status = 'done';
+                processedCount++;
+              } catch (err) {
+                if (!state.items.includes(item)) continue;
+                if (err && err.name === 'AbortError') {
+                  item.status = 'pending';
+                  break;
+                }
+                console.error('[HEICtoJPG] Convert error for', item.name, err);
+                item.status = 'error';
+                item.errorMsg = err && err.message ? err.message : 'ไม่สามารถแปลงไฟล์นี้ได้';
+                item.durationMs = performance.now() - t0;
+                processedCount++;
               }
-            }
-          }
-          pageToken = data.nextPageToken || '';
-        } while (pageToken);
-        return files;
-      }
-
-      async function fetchDriveFileMetadata(fileId, authHeaders, apiKey) {
-        const keyParam = apiKey ? `&key=${encodeURIComponent(apiKey)}` : '';
-        const url = `https://www.googleapis.com/drive/v3/files/${encodeURIComponent(fileId)}?fields=id,name,mimeType,size${keyParam}`;
-        const res = await fetchWithTimeout(url, { headers: authHeaders }, 20000);
-        if (!res.ok) {
-          const errData = await res.json().catch(() => ({}));
-          throw new Error((errData.error && errData.error.message) || `ไม่สามารถเข้าถึงไฟล์ได้ (HTTP ${res.status})`);
-        }
-        return res.json();
-      }
-
-      async function downloadDriveFileAsFileObject(meta, authHeaders, apiKey) {
-        const keyParam = apiKey ? `&key=${encodeURIComponent(apiKey)}` : '';
-        const url = `https://www.googleapis.com/drive/v3/files/${encodeURIComponent(meta.id)}?alt=media${keyParam}`;
-        const res = await fetchWithTimeout(url, { headers: authHeaders }, 60000);
-        if (!res.ok) {
-          throw new Error(`ดาวน์โหลด ${meta.name || meta.id} ไม่สำเร็จ (HTTP ${res.status})`);
-        }
-        const blob = await res.blob();
-        const filename = meta.name || `drive_${meta.id}.heic`;
-        const mime = meta.mimeType || blob.type || 'image/heic';
-        return new File([blob], filename, { type: mime, lastModified: Date.now() });
-      }
-
-      async function importDriveFileMetas(metas, authHeaders, apiKey) {
-        if (!metas.length) {
-          driveState.lastRetryFn = null;
-          setDriveStatus('warning', 'ไม่พบไฟล์ HEIC หรือไฟล์รูปภาพในลิงก์ที่ระบุ');
-          return;
-        }
-        const downloadedFiles = [];
-        const failedMetas = [];
-        let lastErrMsg = '';
-
-        for (let i = 0; i < metas.length; i++) {
-          const meta = metas[i];
-          const pct = Math.round(((i + 1) / metas.length) * 100);
-          setDriveStatus('info', `กำลังดาวน์โหลด: ${meta.name || meta.id}`, `${i + 1}/${metas.length}`, pct);
-          try {
-            const fileObj = await downloadDriveFileAsFileObject(meta, authHeaders, apiKey);
-            downloadedFiles.push(fileObj);
-          } catch (err) {
-            console.error('[HEICtoJPG] Drive file download error:', err);
-            failedMetas.push(meta);
-            lastErrMsg = (err && err.message) ? err.message : '';
-          }
-        }
-
-        if (failedMetas.length > 0) {
-          driveState.lastRetryFn = async () => {
-            if (driveState.isFetching) return;
-            driveState.isFetching = true;
-            els.driveFetchLinksBtn.disabled = true;
-            els.driveOpenPickerBtn.disabled = true;
-            try {
-              await importDriveFileMetas(failedMetas, authHeaders, apiKey);
-            } finally {
-              driveState.isFetching = false;
-              els.driveFetchLinksBtn.disabled = false;
-              els.driveOpenPickerBtn.disabled = false;
+              UI.render();
+              await Utils.yieldToMain();
             }
           };
-        } else {
-          driveState.lastRetryFn = null;
-        }
 
-        if (downloadedFiles.length > 0) {
-          addFiles(downloadedFiles);
-          setDriveStatus(
-            failedMetas.length > 0 ? 'warning' : 'success',
-            `นำเข้าสำเร็จ ${downloadedFiles.length} ไฟล์${failedMetas.length > 0 ? ` (โหลดไม่ได้ ${failedMetas.length} ไฟล์)` : ''}`,
-            'เสร็จสิ้น',
-            100,
-            failedMetas.length > 0 ? `ลองโหลดที่พลาดใหม่ (${failedMetas.length})` : ''
-          );
-          if (failedMetas.length === 0) {
-            setTimeout(() => closeDriveModal(), 900);
+          await Promise.all(Array.from({ length: concurrency }, runSlot));
+
+          const wasCancelled = signal.aborted;
+          state.isRunning = false;
+          state.batchController = null;
+          state.activeFileName = '';
+          els.cancelBatchBtn.disabled = false;
+          Utils.setButtonContent(els.cancelBatchBtn, 'square', 'ยกเลิกคิว', 'w-4 h-4');
+          UI.render();
+
+          const totalElapsed = performance.now() - batchStart;
+          const doneNow = state.items.filter((it) => it.status === 'done').length;
+          const errNow = state.items.filter((it) => it.status === 'error').length;
+          const pendingLeft = state.items.filter((it) => it.status === 'pending').length;
+
+          if (wasCancelled) {
+            UI.showToast(`หยุดคิวแล้ว: สำเร็จ ${doneNow} ไฟล์, ค้างรอ ${pendingLeft} ไฟล์`, 'info');
+          } else if (processedCount > 0) {
+            if (errNow === 0) {
+              UI.showToast(`แปลงสำเร็จครบ ${doneNow} ไฟล์ ใน ${Utils.formatDuration(totalElapsed)}`, 'success');
+            } else {
+              UI.showToast(`เสร็จสิ้น: สำเร็จ ${doneNow} ไฟล์, ผิดพลาด ${errNow} ไฟล์`, 'warning');
+            }
           }
-        } else {
-          setDriveStatus(
-            'error',
-            lastErrMsg || 'ไม่สามารถดาวน์โหลดไฟล์จาก Google Drive ได้ กรุณาตรวจสอบสิทธิ์การแชร์หรือ API Key',
-            '',
-            null,
-            'ลองใหม่อีกครั้ง'
-          );
+        },
+
+        retryItem(id) {
+          const item = state.items.find((it) => it.id === id);
+          if (!item) return;
+          item.status = 'pending';
+          item.errorMsg = '';
+          UI.render();
+          BatchQueue.start();
+        },
+
+        retryAllFailed() {
+          const failed = state.items.filter((it) => it.status === 'error');
+          if (!failed.length || state.isRunning) return;
+          for (const item of failed) {
+            item.status = 'pending';
+            item.errorMsg = '';
+          }
+          UI.render();
+          BatchQueue.start();
+        },
+
+        removeItem(id) {
+          const idx = state.items.findIndex((it) => it.id === id);
+          if (idx === -1) return;
+          const [removed] = state.items.splice(idx, 1);
+          if (removed.outputUrl) {
+            URL.revokeObjectURL(removed.outputUrl);
+            removed.outputUrl = null;
+          }
+          removed.outputBlob = null;
+          if (state.previewItemId === id) UI.closePreviewModal();
+          UI.render();
+        },
+
+        revokeAllObjectUrls() {
+          for (const item of state.items) {
+            if (item.outputUrl) {
+              URL.revokeObjectURL(item.outputUrl);
+              item.outputUrl = null;
+            }
+            item.outputBlob = null;
+          }
+        },
+
+        clearAll() {
+          if (state.batchController) state.batchController.abort();
+          BatchQueue.revokeAllObjectUrls();
+          state.items = [];
+          state.isRunning = false;
+          state.activeFileName = '';
+          UI.closePreviewModal();
+          UI.render();
+          UI.showToast('ล้างรายการทั้งหมดและคืนหน่วยความจำแล้ว', 'info');
+        },
+
+        reconvertAll() {
+          if (!state.items.length || state.isRunning) return;
+          for (const item of state.items) {
+            if (item.outputUrl) {
+              URL.revokeObjectURL(item.outputUrl);
+              item.outputUrl = null;
+            }
+            item.outputBlob = null;
+            item.outputSize = 0;
+            item.status = 'pending';
+            item.errorMsg = '';
+          }
+          UI.render();
+          BatchQueue.start();
         }
-      }
+      };
 
-      async function handleFetchDriveLinks() {
-        if (driveState.isFetching) return;
-        const rawText = els.driveLinksInput.value.trim();
-        const apiKey = els.driveApiKeyInput.value.trim();
+      // =========================================================================
+      // 8. EXPORTER (DOWNLOAD / ZIP / DIRECT FOLDER SAVE)
+      // =========================================================================
+      const Exporter = {
+        triggerDownload(blob, filename) {
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1500);
+        },
 
-        if (!rawText) {
-          setDriveStatus('warning', 'กรุณาวางลิงก์ไฟล์หรือโฟลเดอร์ Google Drive อย่างน้อย 1 ลิงก์');
-          return;
+        async saveAllToFolder() {
+          const doneItems = state.items.filter((it) => it.status === 'done' && it.outputBlob);
+          if (!doneItems.length || state.isSavingFolder) return;
+
+          if (!SUPPORTS_FS_ACCESS) {
+            UI.showToast('เบราว์เซอร์นี้ยังไม่รองรับการบันทึกเข้าโฟลเดอร์โดยตรง กำลังสร้างไฟล์ .ZIP แทน', 'info');
+            Exporter.downloadAllAsZip();
+            return;
+          }
+
+          let dirHandle;
+          try {
+            dirHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+            console.error('[HEICtoJPG] showDirectoryPicker error:', err);
+            UI.showToast('ไม่สามารถเปิดโฟลเดอร์ได้ กำลังสร้างไฟล์ .ZIP แทน', 'warning');
+            Exporter.downloadAllAsZip();
+            return;
+          }
+
+          state.isSavingFolder = true;
+          els.saveFolderBtn.disabled = true;
+
+          try {
+            const usedNames = new Map();
+            for (let i = 0; i < doneItems.length; i++) {
+              const item = doneItems[i];
+              const fname = Utils.dedupeFilename(item.outputName, usedNames);
+              Utils.setButtonContent(els.saveFolderBtn, 'loader-2', `บันทึก ${i + 1}/${doneItems.length}...`, 'w-4 h-4 animate-spin');
+              const fileHandle = await dirHandle.getFileHandle(fname, { create: true });
+              const writable = await fileHandle.createWritable();
+              await writable.write(item.outputBlob);
+              await writable.close();
+              if (i % 5 === 4) await Utils.yieldToMain();
+            }
+            UI.showToast(`บันทึก ${doneItems.length} ไฟล์ลงโฟลเดอร์ "${dirHandle.name}" เรียบร้อย`, 'success');
+          } catch (err) {
+            console.error('[HEICtoJPG] Save to folder failed:', err);
+            UI.showToast('บันทึกลงโฟลเดอร์ไม่สำเร็จ กรุณาลองโหลดเป็นไฟล์ .ZIP แทน', 'error');
+          } finally {
+            state.isSavingFolder = false;
+            Utils.setButtonContent(els.saveFolderBtn, 'folder-down', 'เซฟลงโฟลเดอร์', 'w-4 h-4');
+            UI.render();
+          }
+        },
+
+        async downloadAllAsZip() {
+          const doneItems = state.items.filter((it) => it.status === 'done' && it.outputBlob);
+          if (!doneItems.length || state.isZipping) return;
+
+          state.isZipping = true;
+          els.downloadZipBtn.disabled = true;
+          Utils.setButtonContent(els.downloadZipBtn, 'loader-2', 'กำลังรวมไฟล์ ZIP...', 'w-4 h-4 animate-spin');
+
+          const hasZip = await Loader.ensureJSZip();
+          if (!hasZip) {
+            state.isZipping = false;
+            UI.render();
+            UI.showToast('ไม่พบไลบรารี ZIP กำลังโหลดแยกทีละไฟล์แทน', 'warning');
+            Exporter.downloadAllIndividually();
+            return;
+          }
+
+          try {
+            const zip = new window.JSZip();
+            const usedNames = new Map();
+            for (const item of doneItems) {
+              zip.file(Utils.dedupeFilename(item.outputName, usedNames), item.outputBlob);
+            }
+            const zipBlob = await zip.generateAsync({ type: 'blob', compression: 'STORE' });
+            const now = new Date();
+            const pad = (n) => String(n).padStart(2, '0');
+            const stamp = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}_${pad(now.getHours())}${pad(now.getMinutes())}`;
+            Exporter.triggerDownload(zipBlob, `converted_images_${stamp}.zip`);
+            UI.showToast(`ดาวน์โหลด ZIP (${doneItems.length} ไฟล์ • ${Utils.formatBytes(zipBlob.size)}) เรียบร้อย`, 'success');
+          } catch (err) {
+            console.error('[HEICtoJPG] ZIP generation failed:', err);
+            UI.showToast('สร้างไฟล์ ZIP ไม่สำเร็จ กรุณาลองโหลดแยกทีละไฟล์', 'error');
+          } finally {
+            state.isZipping = false;
+            UI.render();
+          }
+        },
+
+        async downloadAllIndividually() {
+          const doneItems = state.items.filter((it) => it.status === 'done' && it.outputBlob);
+          if (!doneItems.length) return;
+          UI.showToast(`กำลังเริ่มดาวน์โหลด ${doneItems.length} ไฟล์...`, 'info');
+          for (let i = 0; i < doneItems.length; i++) {
+            Exporter.triggerDownload(doneItems[i].outputBlob, doneItems[i].outputName);
+            if (i < doneItems.length - 1) {
+              await new Promise((r) => setTimeout(r, 180));
+            }
+          }
         }
-        if (!apiKey) {
-          setDriveStatus('warning', 'กรุณากรอก Google Drive API Key เพื่อดึงไฟล์จากลิงก์แชร์');
-          return;
+      };
+
+      // =========================================================================
+      // 9. UI RENDERER, TOASTS, MODALS & OFFLINE STATUS
+      // =========================================================================
+      const UI = {
+        showToast(message, type = 'info') {
+          const colors = {
+            info: 'bg-slate-900 text-white border-slate-800',
+            success: 'bg-emerald-600 text-white border-emerald-500',
+            error: 'bg-rose-600 text-white border-rose-500',
+            warning: 'bg-amber-600 text-white border-amber-500'
+          };
+          const toast = document.createElement('div');
+          toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg border text-sm font-medium flex items-center justify-between gap-3 fade-in ${colors[type] || colors.info}`;
+          const span = document.createElement('span');
+          span.textContent = String(message);
+          toast.appendChild(span);
+          els.toastContainer.appendChild(toast);
+          setTimeout(() => {
+            toast.style.opacity = '0';
+            toast.style.transition = 'opacity 0.25s ease';
+            setTimeout(() => toast.remove(), 260);
+          }, 3200);
+        },
+
+        updateEngineBadge() {
+          const configMap = {
+            loading: { label: 'กำลังโหลด libheif...', dot: 'bg-amber-500' },
+            'libheif-csp': { label: 'libheif Worker พร้อมใช้', dot: 'bg-emerald-500' },
+            'native-only': { label: 'โหมดเนทีฟเบราว์เซอร์', dot: 'bg-blue-500' },
+            idle: { label: 'libheif พร้อมโหลด', dot: 'bg-emerald-500' }
+          };
+          const cfg = configMap[state.engineStatus] || configMap.idle;
+          els.engineBadge.textContent = '';
+          const dot = document.createElement('span');
+          dot.className = `w-2 h-2 rounded-full ${cfg.dot}`;
+          dot.setAttribute('aria-hidden', 'true');
+          const text = document.createElement('span');
+          text.textContent = cfg.label;
+          els.engineBadge.appendChild(dot);
+          els.engineBadge.appendChild(text);
+        },
+
+        syncQualityUI(val) {
+          els.qualitySlider.value = String(val);
+          els.qualitySlider.setAttribute('aria-valuenow', String(val));
+          els.qualityValue.textContent = `${val}%`;
+          document.querySelectorAll('.quality-preset').forEach((btn) => {
+            const isMatch = parseInt(btn.dataset.quality, 10) === parseInt(val, 10);
+            btn.setAttribute('aria-pressed', String(isMatch));
+            btn.className = isMatch
+              ? 'quality-preset touch-target flex-1 text-xs py-1 rounded-lg border border-blue-500 bg-blue-50 text-blue-700 font-semibold transition'
+              : 'quality-preset touch-target flex-1 text-xs py-1 rounded-lg border border-slate-200 hover:border-blue-400 hover:text-blue-600 text-slate-600 font-medium transition';
+          });
+        },
+
+        openPreviewModal(id) {
+          const item = state.items.find((it) => it.id === id && it.status === 'done' && it.outputUrl);
+          if (!item) return;
+          state.previewItemId = id;
+          els.previewImg.src = item.outputUrl;
+          els.previewTitle.textContent = item.outputName;
+          els.previewMeta.textContent = `${item.width} × ${item.height} px • ${Utils.formatBytes(item.originalSize)} → ${Utils.formatBytes(item.outputSize)} (${Utils.formatDuration(item.durationMs)})`;
+          els.previewModal.classList.remove('hidden');
+          els.previewModal.classList.add('flex');
+          els.closePreviewBtn.focus();
+        },
+
+        closePreviewModal() {
+          state.previewItemId = null;
+          els.previewModal.classList.add('hidden');
+          els.previewModal.classList.remove('flex');
+          els.previewImg.src = '';
+        },
+
+        renderStatusBadge(item) {
+          if (item.status === 'done') {
+            return `<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">${Utils.svgMarkup('check-circle-2', 'w-3 h-3')} สำเร็จ</span>`;
+          }
+          if (item.status === 'converting') {
+            return `<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-full">${Utils.svgMarkup('loader-2', 'w-3 h-3 animate-spin')} กำลังแปลง</span>`;
+          }
+          if (item.status === 'error') {
+            return `<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-rose-700 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded-full">${Utils.svgMarkup('alert-circle', 'w-3 h-3')} ผิดพลาด</span>`;
+          }
+          return `<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-600 bg-slate-100 px-2 py-0.5 rounded-full">${Utils.svgMarkup('clock', 'w-3 h-3')} รอคิว</span>`;
+        },
+
+        renderItemCard(item, viewMode) {
+          const safeName = Utils.escapeHtml(item.status === 'done' ? item.outputName : item.name);
+          const origMeta = Utils.formatBytes(item.originalSize);
+          const outMeta = item.status === 'done'
+            ? `${origMeta} → <span class="font-semibold text-slate-800">${Utils.formatBytes(item.outputSize)}</span>`
+            : origMeta;
+          const dimMeta = item.width > 0 ? `${item.width}×${item.height}` : '';
+          const timeMeta = item.durationMs > 0 ? Utils.formatDuration(item.durationMs) : '';
+
+          if (viewMode === 'list') {
+            return `
+              <div class="bg-white rounded-xl border border-slate-200/90 p-3 flex items-center gap-3 shadow-sm hover:border-slate-300 transition" data-item-id="${item.id}">
+                <div class="w-12 h-12 rounded-lg bg-slate-100 overflow-hidden flex items-center justify-center shrink-0 ${item.status === 'done' ? 'cursor-pointer' : ''}" data-action="${item.status === 'done' ? 'preview' : ''}">
+                  ${item.outputUrl
+                    ? `<img src="${item.outputUrl}" alt="${safeName}" loading="lazy" class="w-full h-full object-cover" />`
+                    : Utils.svgMarkup(item.status === 'converting' ? 'loader-2' : 'image', `w-5 h-5 ${item.status === 'converting' ? 'animate-spin text-blue-500' : 'text-slate-400'}`)}
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-2">
+                    <p class="text-sm font-semibold text-slate-900 truncate" title="${safeName}">${safeName}</p>
+                    ${UI.renderStatusBadge(item)}
+                  </div>
+                  <p class="text-xs text-slate-500 mt-0.5 truncate tabular-nums">
+                    ${item.status === 'error'
+                      ? `<span class="text-rose-600">${Utils.escapeHtml(item.errorMsg)}</span>`
+                      : `${outMeta}${dimMeta ? ` • ${dimMeta}` : ''}${timeMeta ? ` • ${timeMeta}` : ''}`}
+                  </p>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  ${item.status === 'done' ? `
+                    <button type="button" data-action="preview" aria-label="ดูภาพขนาดเต็ม ${safeName}" class="touch-icon flex items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition" title="ดูภาพขนาดเต็ม">
+                      ${Utils.svgMarkup('eye', 'w-4 h-4')}
+                    </button>
+                    <button type="button" data-action="download" aria-label="ดาวน์โหลด ${safeName}" class="touch-target inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition">
+                      ${Utils.svgMarkup('download', 'w-3.5 h-3.5')} โหลด
+                    </button>
+                  ` : ''}
+                  ${item.status === 'error' ? `
+                    <button type="button" data-action="retry" aria-label="ลองแปลงใหม่ ${safeName}" class="touch-target inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 text-xs font-semibold transition">
+                      ${Utils.svgMarkup('rotate-cw', 'w-3.5 h-3.5')} ลองใหม่
+                    </button>
+                    <button type="button" data-action="remove" aria-label="ข้ามไฟล์ ${safeName}" class="touch-target inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 text-xs font-semibold transition">
+                      ${Utils.svgMarkup('skip-forward', 'w-3.5 h-3.5')} ข้าม
+                    </button>
+                  ` : `
+                    <button type="button" data-action="remove" aria-label="ลบไฟล์ ${safeName}" class="touch-icon flex items-center justify-center rounded-lg text-slate-400 hover:bg-rose-50 hover:text-rose-600 transition" title="ลบออกจากรายการ">
+                      ${Utils.svgMarkup('x', 'w-4 h-4')}
+                    </button>
+                  `}
+                </div>
+              </div>`;
+          }
+
+          return `
+            <div class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-sm hover:shadow-md hover:border-slate-300 transition flex flex-col" data-item-id="${item.id}">
+              <div class="relative aspect-[16/10] bg-slate-100 flex items-center justify-center overflow-hidden ${item.status === 'done' ? 'cursor-pointer group' : ''}" data-action="${item.status === 'done' ? 'preview' : ''}">
+                ${item.outputUrl
+                  ? `<img src="${item.outputUrl}" alt="${safeName}" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-300" />
+                     <div class="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/20 transition flex items-center justify-center">
+                       <span class="opacity-0 group-hover:opacity-100 transition bg-white/95 text-slate-900 text-xs font-semibold px-2.5 py-1 rounded-full shadow flex items-center gap-1">
+                         ${Utils.svgMarkup('zoom-in', 'w-3.5 h-3.5')} ดูภาพใหญ่
+                       </span>
+                     </div>`
+                  : `<div class="text-center p-4">
+                       ${Utils.svgMarkup(item.status === 'converting' ? 'loader-2' : item.status === 'error' ? 'alert-triangle' : 'file-image', `w-8 h-8 mx-auto ${item.status === 'converting' ? 'text-blue-500 animate-spin' : item.status === 'error' ? 'text-rose-400' : 'text-slate-300'}`)}
+                       <p class="text-xs text-slate-500 mt-1.5">${item.status === 'converting' ? 'กำลังแปลงไฟล์...' : item.status === 'error' ? 'แปลงไม่สำเร็จ' : 'รอแปลงไฟล์'}</p>
+                     </div>`}
+                <div class="absolute top-2.5 left-2.5">${UI.renderStatusBadge(item)}</div>
+                <button type="button" data-action="remove" aria-label="ลบไฟล์ ${safeName}"
+                        class="absolute top-2 right-2 w-9 h-9 rounded-full bg-white/90 hover:bg-rose-500 text-slate-600 hover:text-white shadow-sm flex items-center justify-center transition">
+                  ${Utils.svgMarkup('x', 'w-4 h-4')}
+                </button>
+              </div>
+              <div class="p-3.5 flex-1 flex flex-col justify-between gap-2.5">
+                <div class="min-w-0">
+                  <p class="text-sm font-bold text-slate-900 truncate" title="${safeName}">${safeName}</p>
+                  <p class="text-xs text-slate-500 mt-0.5 truncate tabular-nums">
+                    ${item.status === 'error'
+                      ? `<span class="text-rose-600">${Utils.escapeHtml(item.errorMsg)}</span>`
+                      : `${outMeta}${dimMeta ? ` • ${dimMeta}` : ''}`}
+                  </p>
+                </div>
+                <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
+                  <span class="text-[11px] text-slate-500 tabular-nums">${timeMeta ? `ใช้เวลา ${timeMeta}` : 'HEIC/HEIF'}</span>
+                  ${item.status === 'done' ? `
+                    <button type="button" data-action="download" aria-label="ดาวน์โหลด ${safeName}"
+                            class="touch-target inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition">
+                      ${Utils.svgMarkup('download', 'w-3.5 h-3.5')} ดาวน์โหลด
+                    </button>
+                  ` : item.status === 'error' ? `
+                    <div class="flex items-center gap-1.5">
+                      <button type="button" data-action="retry" aria-label="ลองแปลงใหม่ ${safeName}"
+                              class="touch-target inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 text-xs font-semibold transition">
+                        ${Utils.svgMarkup('rotate-cw', 'w-3.5 h-3.5')} ลองใหม่
+                      </button>
+                      <button type="button" data-action="remove" aria-label="ข้ามไฟล์ ${safeName}"
+                              class="touch-target inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 text-xs font-semibold transition">
+                        ${Utils.svgMarkup('skip-forward', 'w-3.5 h-3.5')} ข้าม
+                      </button>
+                    </div>
+                  ` : `<span class="text-[11px] font-medium text-slate-500">${item.status === 'converting' ? 'กำลังทำงาน...' : 'อยู่ในคิว'}</span>`}
+                </div>
+              </div>
+            </div>`;
+        },
+
+        render() {
+          let done = 0;
+          let converting = 0;
+          let pending = 0;
+          let errors = 0;
+          let totalOrigBytes = 0;
+          let totalOutBytes = 0;
+
+          for (const it of state.items) {
+            totalOrigBytes += it.originalSize || 0;
+            totalOutBytes += it.outputSize || 0;
+            if (it.status === 'done') done++;
+            else if (it.status === 'converting') converting++;
+            else if (it.status === 'pending') pending++;
+            else if (it.status === 'error') errors++;
+          }
+
+          const total = state.items.length;
+          const hasItems = total > 0;
+          els.statsBar.classList.toggle('hidden', !hasItems);
+          els.fileListSection.classList.toggle('hidden', !hasItems);
+
+          els.statTotal.textContent = String(total);
+          els.statDone.textContent = String(done);
+          els.statProcessing.textContent = String(converting + pending);
+          els.statError.textContent = String(errors);
+          els.statErrorWrap.classList.toggle('hidden', errors === 0);
+          els.statErrorWrap.classList.toggle('flex', errors > 0);
+          els.statSizeSummary.textContent = done > 0
+            ? `${Utils.formatBytes(totalOrigBytes)} → ${Utils.formatBytes(totalOutBytes)}`
+            : Utils.formatBytes(totalOrigBytes);
+
+          els.headerKpiPill.classList.toggle('hidden', !hasItems);
+          els.headerKpiPill.classList.toggle('inline-flex', hasItems);
+          if (hasItems) {
+            els.headerKpiPill.textContent = `แปลงแล้ว ${done}/${total} • ${Utils.formatBytes(done > 0 ? totalOutBytes : totalOrigBytes)}`;
+          }
+
+          const finished = done + errors;
+          const pct = total > 0 ? Math.round((finished / total) * 100) : 0;
+          els.overallProgressBar.style.width = `${pct}%`;
+          els.overallProgressTrack.setAttribute('aria-valuenow', String(pct));
+          els.progressPercentText.textContent = `${pct}%`;
+
+          if (converting > 0) {
+            const activeLabel = state.activeFileName ? ` "${state.activeFileName}"` : '';
+            els.progressStatusText.textContent = `กำลังแปลง${activeLabel} (${Math.min(total, finished + 1)} / ${total} ไฟล์)`;
+          } else if (pending > 0) {
+            els.progressStatusText.textContent = `รอเริ่มแปลง ${pending} ไฟล์`;
+          } else if (total > 0 && errors === 0) {
+            els.progressStatusText.textContent = `แปลงครบทุกไฟล์เรียบร้อยแล้ว (${done} ไฟล์)`;
+          } else if (total > 0) {
+            els.progressStatusText.textContent = `เสร็จสิ้น: สำเร็จ ${done} ไฟล์, ผิดพลาด ${errors} ไฟล์`;
+          }
+
+          els.convertAllBtn.disabled = pending === 0 || state.isRunning;
+          els.cancelBatchBtn.classList.toggle('hidden', !state.isRunning);
+          els.cancelBatchBtn.classList.toggle('inline-flex', state.isRunning);
+
+          els.downloadZipBtn.disabled = done === 0 || state.isZipping;
+          if (!state.isZipping) {
+            const zipLabel = done > 0
+              ? `โหลดทั้งหมด (.ZIP • ${done} ไฟล์ • ${Utils.formatBytes(totalOutBytes)})`
+              : 'โหลดทั้งหมด (.ZIP)';
+            Utils.setButtonContent(els.downloadZipBtn, 'archive', zipLabel, 'w-4 h-4');
+          }
+
+          els.saveFolderBtn.disabled = done === 0 || state.isSavingFolder;
+          els.retryFailedBtn.classList.toggle('hidden', errors === 0 || state.isRunning);
+          els.retryFailedBtn.classList.toggle('inline-flex', errors > 0 && !state.isRunning);
+          els.downloadIndivBtn.disabled = done === 0;
+          els.reconvertBtn.disabled = !hasItems || state.isRunning;
+
+          document.querySelectorAll('.filter-tab').forEach((btn) => {
+            const active = btn.dataset.filter === state.filter;
+            btn.setAttribute('aria-selected', String(active));
+            btn.className = active
+              ? 'filter-tab touch-target px-3 py-1 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition'
+              : 'filter-tab touch-target px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+          });
+
+          const isGrid = state.viewMode === 'grid';
+          els.viewGridBtn.setAttribute('aria-pressed', String(isGrid));
+          els.viewListBtn.setAttribute('aria-pressed', String(!isGrid));
+          els.viewGridBtn.className = isGrid
+            ? 'touch-icon flex items-center justify-center rounded-lg bg-white text-blue-600 shadow-sm transition'
+            : 'touch-icon flex items-center justify-center rounded-lg text-slate-500 hover:text-slate-800 transition';
+          els.viewListBtn.className = !isGrid
+            ? 'touch-icon flex items-center justify-center rounded-lg bg-white text-blue-600 shadow-sm transition'
+            : 'touch-icon flex items-center justify-center rounded-lg text-slate-500 hover:text-slate-800 transition';
+
+          const filtered = state.items.filter((it) => {
+            if (state.filter === 'done') return it.status === 'done';
+            if (state.filter === 'pending') return it.status === 'pending' || it.status === 'converting';
+            if (state.filter === 'error') return it.status === 'error';
+            return true;
+          });
+
+          els.emptyFilterState.classList.toggle('hidden', !hasItems || filtered.length > 0);
+          els.fileGrid.className = isGrid
+            ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5'
+            : 'flex flex-col gap-2.5';
+          els.fileGrid.innerHTML = filtered.map((item) => UI.renderItemCard(item, state.viewMode)).join('');
+        },
+
+        async syncOfflineBanner() {
+          if (!els.offlineBanner) return;
+          const isOffline = !navigator.onLine;
+          els.offlineBanner.classList.toggle('show', isOffline);
+          if (!isOffline) return;
+
+          let engineReady = typeof Loader.heicFn === 'function';
+          if (!engineReady && 'caches' in window) {
+            try {
+              const cached = await caches.match(CONFIG.LIB_URLS.heicToCsp);
+              engineReady = Boolean(cached);
+            } catch {
+              engineReady = false;
+            }
+          }
+          els.offlineBanner.textContent = engineReady
+            ? 'ออฟไลน์ — แคชเอนจินพร้อมใช้งาน แปลงไฟล์ HEIC ในเครื่องได้ตามปกติ (Google Drive ต้องใช้อินเทอร์เน็ต)'
+            : 'ออฟไลน์ — ยังไม่ได้แคชเอนจินแปลง HEIC กรุณาเชื่อมต่ออินเทอร์เน็ต 1 ครั้งก่อนแปลงไฟล์ .HEIC (JPG/PNG/WebP แปลงได้ปกติ)';
         }
+      };
 
-        const lines = rawText.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
-        const entries = lines.map(parseDriveUrlEntry).filter(Boolean);
-        if (!entries.length) {
-          setDriveStatus('error', 'ไม่พบรูปแบบลิงก์ Google Drive ที่ถูกต้อง กรุณาตรวจสอบลิงก์อีกครั้ง');
-          return;
-        }
+      // =========================================================================
+      // 10. GOOGLE DRIVE IMPORTER
+      // =========================================================================
+      const DriveImporter = {
+        state: {
+          activeTab: 'links',
+          isFetching: false,
+          accessToken: null,
+          lastRetryFn: null
+        },
 
-        saveDriveConfig(apiKey, els.driveClientIdInput.value.trim());
-        els.drivePickerApiKeyInput.value = apiKey;
+        loadConfig() {
+          try {
+            const raw = localStorage.getItem(CONFIG.DRIVE_STORAGE_KEY);
+            if (!raw) return;
+            const cfg = JSON.parse(raw);
+            if (cfg.apiKey) {
+              els.driveApiKeyInput.value = cfg.apiKey;
+              els.drivePickerApiKeyInput.value = cfg.apiKey;
+            }
+            if (cfg.clientId) els.driveClientIdInput.value = cfg.clientId;
+          } catch (err) {
+            console.warn('[HEICtoJPG] Could not read saved Drive config:', err);
+          }
+        },
 
-        driveState.isFetching = true;
-        els.driveFetchLinksBtn.disabled = true;
-        setDriveStatus('info', 'กำลังตรวจสอบรายชื่อไฟล์จาก Google Drive...', `0/${entries.length}`, 5);
+        saveConfig(apiKey, clientId) {
+          try {
+            localStorage.setItem(CONFIG.DRIVE_STORAGE_KEY, JSON.stringify({
+              apiKey: apiKey || '',
+              clientId: clientId || ''
+            }));
+          } catch (err) {
+            console.warn('[HEICtoJPG] Could not save Drive config:', err);
+          }
+        },
 
-        try {
-          const allMetas = [];
-          const seenIds = new Set();
+        setStatus(type, text, countText = '', progressPct = null, retryLabel = '') {
+          const styles = {
+            info: 'bg-blue-50 border-blue-200 text-blue-800',
+            success: 'bg-emerald-50 border-emerald-200 text-emerald-800',
+            error: 'bg-rose-50 border-rose-200 text-rose-700',
+            warning: 'bg-amber-50 border-amber-200 text-amber-800'
+          };
+          els.driveStatusBox.className = `rounded-xl border p-3 text-xs space-y-1.5 ${styles[type] || styles.info}`;
+          els.driveStatusText.textContent = text;
+          els.driveStatusCount.textContent = countText;
+          if (progressPct !== null) {
+            els.driveProgressWrap.classList.remove('hidden');
+            els.driveProgressBar.style.width = `${Math.max(0, Math.min(100, progressPct))}%`;
+          } else {
+            els.driveProgressWrap.classList.add('hidden');
+          }
+          const canRetry = Boolean(retryLabel && typeof DriveImporter.state.lastRetryFn === 'function');
+          if (els.driveRetryWrap) els.driveRetryWrap.classList.toggle('hidden', !canRetry);
+          if (canRetry && els.driveRetryLabel) els.driveRetryLabel.textContent = retryLabel;
+        },
 
-          for (const entry of entries) {
-            if (entry.type === 'folder') {
-              const folderFiles = await fetchDriveFolderFiles(entry.id, {}, apiKey);
-              for (const f of folderFiles) {
-                if (!seenIds.has(f.id)) {
-                  seenIds.add(f.id);
-                  allMetas.push(f);
+        clearStatus() {
+          DriveImporter.state.lastRetryFn = null;
+          if (els.driveRetryWrap) els.driveRetryWrap.classList.add('hidden');
+          els.driveStatusBox.classList.add('hidden');
+        },
+
+        openModal() {
+          DriveImporter.clearStatus();
+          els.driveModal.classList.remove('hidden');
+          els.driveModal.classList.add('flex');
+          els.closeDriveModalBtn.focus();
+        },
+
+        closeModal() {
+          els.driveModal.classList.add('hidden');
+          els.driveModal.classList.remove('flex');
+        },
+
+        switchTab(tab) {
+          DriveImporter.state.activeTab = tab;
+          const isLinks = tab === 'links';
+          els.driveTabLinks.classList.toggle('hidden', !isLinks);
+          els.driveTabPicker.classList.toggle('hidden', isLinks);
+          els.driveTabLinksBtn.setAttribute('aria-selected', String(isLinks));
+          els.driveTabPickerBtn.setAttribute('aria-selected', String(!isLinks));
+          const activeCls = 'drive-tab-btn touch-target py-2 px-3 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition flex items-center justify-center gap-1.5';
+          const inactiveCls = 'drive-tab-btn touch-target py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-1.5';
+          els.driveTabLinksBtn.className = isLinks ? activeCls : inactiveCls;
+          els.driveTabPickerBtn.className = !isLinks ? activeCls : inactiveCls;
+          DriveImporter.clearStatus();
+        },
+
+        parseUrlEntry(rawLine) {
+          const line = rawLine.trim();
+          if (!line) return null;
+          const folderMatch = line.match(/\/folders\/([a-zA-Z0-9_-]{10,})/);
+          if (folderMatch) return { type: 'folder', id: folderMatch[1] };
+
+          const fileMatch = line.match(/\/file\/d\/([a-zA-Z0-9_-]{10,})/)
+            || line.match(/[?&]id=([a-zA-Z0-9_-]{10,})/)
+            || line.match(/\/d\/([a-zA-Z0-9_-]{10,})/);
+          if (fileMatch) return { type: 'file', id: fileMatch[1] };
+
+          return /^[a-zA-Z0-9_-]{20,}$/.test(line) ? { type: 'file', id: line } : null;
+        },
+
+        async fetchFolderFiles(folderId, authHeaders, apiKey) {
+          const files = [];
+          let pageToken = '';
+          do {
+            const q = encodeURIComponent(`'${folderId}' in parents and trashed = false`);
+            const fields = encodeURIComponent('nextPageToken,files(id,name,mimeType,size)');
+            const keyParam = apiKey ? `&key=${encodeURIComponent(apiKey)}` : '';
+            const tokenParam = pageToken ? `&pageToken=${encodeURIComponent(pageToken)}` : '';
+            const url = `https://www.googleapis.com/drive/v3/files?q=${q}&fields=${fields}&pageSize=100${keyParam}${tokenParam}`;
+            const res = await Utils.fetchWithTimeout(url, { headers: authHeaders }, CONFIG.DRIVE_API_TIMEOUT_MS);
+            if (!res.ok) {
+              const errData = await res.json().catch(() => ({}));
+              throw new Error((errData.error && errData.error.message) || `ไม่สามารถอ่านโฟลเดอร์ได้ (HTTP ${res.status})`);
+            }
+            const data = await res.json();
+            if (Array.isArray(data.files)) {
+              for (const f of data.files) {
+                const nameLower = (f.name || '').toLowerCase();
+                const mimeLower = (f.mimeType || '').toLowerCase();
+                if (nameLower.endsWith('.heic') || nameLower.endsWith('.heif') || mimeLower.startsWith('image/')) {
+                  files.push(f);
                 }
               }
-            } else {
-              if (!seenIds.has(entry.id)) {
-                const meta = await fetchDriveFileMetadata(entry.id, {}, apiKey);
+            }
+            pageToken = data.nextPageToken || '';
+          } while (pageToken);
+          return files;
+        },
+
+        async fetchFileMetadata(fileId, authHeaders, apiKey) {
+          const keyParam = apiKey ? `&key=${encodeURIComponent(apiKey)}` : '';
+          const url = `https://www.googleapis.com/drive/v3/files/${encodeURIComponent(fileId)}?fields=id,name,mimeType,size${keyParam}`;
+          const res = await Utils.fetchWithTimeout(url, { headers: authHeaders }, CONFIG.DRIVE_API_TIMEOUT_MS);
+          if (!res.ok) {
+            const errData = await res.json().catch(() => ({}));
+            throw new Error((errData.error && errData.error.message) || `ไม่สามารถเข้าถึงไฟล์ได้ (HTTP ${res.status})`);
+          }
+          return res.json();
+        },
+
+        async downloadFileAsObject(meta, authHeaders, apiKey) {
+          const keyParam = apiKey ? `&key=${encodeURIComponent(apiKey)}` : '';
+          const url = `https://www.googleapis.com/drive/v3/files/${encodeURIComponent(meta.id)}?alt=media${keyParam}`;
+          const res = await Utils.fetchWithTimeout(url, { headers: authHeaders }, CONFIG.DRIVE_DOWNLOAD_TIMEOUT_MS);
+          if (!res.ok) {
+            throw new Error(`ดาวน์โหลด ${meta.name || meta.id} ไม่สำเร็จ (HTTP ${res.status})`);
+          }
+          const blob = await res.blob();
+          const filename = meta.name || `drive_${meta.id}.heic`;
+          const mime = meta.mimeType || blob.type || 'image/heic';
+          return new File([blob], filename, { type: mime, lastModified: Date.now() });
+        },
+
+        async importMetas(metas, authHeaders, apiKey) {
+          if (!metas.length) {
+            DriveImporter.state.lastRetryFn = null;
+            DriveImporter.setStatus('warning', 'ไม่พบไฟล์ HEIC หรือไฟล์รูปภาพในลิงก์ที่ระบุ');
+            return;
+          }
+
+          const downloadedFiles = [];
+          const failedMetas = [];
+          let lastErrMsg = '';
+
+          for (let i = 0; i < metas.length; i++) {
+            const meta = metas[i];
+            const pct = Math.round(((i + 1) / metas.length) * 100);
+            DriveImporter.setStatus('info', `กำลังดาวน์โหลด: ${meta.name || meta.id}`, `${i + 1}/${metas.length}`, pct);
+            try {
+              downloadedFiles.push(await DriveImporter.downloadFileAsObject(meta, authHeaders, apiKey));
+            } catch (err) {
+              console.error('[HEICtoJPG] Drive file download error:', err);
+              failedMetas.push(meta);
+              lastErrMsg = (err && err.message) ? err.message : '';
+            }
+          }
+
+          DriveImporter.state.lastRetryFn = failedMetas.length > 0
+            ? async () => {
+                if (DriveImporter.state.isFetching) return;
+                DriveImporter.state.isFetching = true;
+                els.driveFetchLinksBtn.disabled = true;
+                els.driveOpenPickerBtn.disabled = true;
+                try {
+                  await DriveImporter.importMetas(failedMetas, authHeaders, apiKey);
+                } finally {
+                  DriveImporter.state.isFetching = false;
+                  els.driveFetchLinksBtn.disabled = false;
+                  els.driveOpenPickerBtn.disabled = false;
+                }
+              }
+            : null;
+
+          if (downloadedFiles.length > 0) {
+            BatchQueue.addFiles(downloadedFiles);
+            DriveImporter.setStatus(
+              failedMetas.length > 0 ? 'warning' : 'success',
+              `นำเข้าสำเร็จ ${downloadedFiles.length} ไฟล์${failedMetas.length > 0 ? ` (โหลดไม่ได้ ${failedMetas.length} ไฟล์)` : ''}`,
+              'เสร็จสิ้น',
+              100,
+              failedMetas.length > 0 ? `ลองโหลดที่พลาดใหม่ (${failedMetas.length})` : ''
+            );
+            if (failedMetas.length === 0) setTimeout(() => DriveImporter.closeModal(), 900);
+          } else {
+            DriveImporter.setStatus(
+              'error',
+              lastErrMsg || 'ไม่สามารถดาวน์โหลดไฟล์จาก Google Drive ได้ กรุณาตรวจสอบสิทธิ์การแชร์หรือ API Key',
+              '',
+              null,
+              'ลองใหม่อีกครั้ง'
+            );
+          }
+        },
+
+        async handleFetchLinks() {
+          if (DriveImporter.state.isFetching) return;
+          const rawText = els.driveLinksInput.value.trim();
+          const apiKey = els.driveApiKeyInput.value.trim();
+
+          if (!rawText) {
+            DriveImporter.setStatus('warning', 'กรุณาวางลิงก์ไฟล์หรือโฟลเดอร์ Google Drive อย่างน้อย 1 ลิงก์');
+            return;
+          }
+          if (!apiKey) {
+            DriveImporter.setStatus('warning', 'กรุณากรอก Google Drive API Key เพื่อดึงไฟล์จากลิงก์แชร์');
+            return;
+          }
+
+          const entries = rawText.split(/\r?\n/).map(DriveImporter.parseUrlEntry).filter(Boolean);
+          if (!entries.length) {
+            DriveImporter.setStatus('error', 'ไม่พบรูปแบบลิงก์ Google Drive ที่ถูกต้อง กรุณาตรวจสอบลิงก์อีกครั้ง');
+            return;
+          }
+
+          DriveImporter.saveConfig(apiKey, els.driveClientIdInput.value.trim());
+          els.drivePickerApiKeyInput.value = apiKey;
+
+          DriveImporter.state.isFetching = true;
+          els.driveFetchLinksBtn.disabled = true;
+          DriveImporter.setStatus('info', 'กำลังตรวจสอบรายชื่อไฟล์จาก Google Drive...', `0/${entries.length}`, 5);
+
+          try {
+            const allMetas = [];
+            const seenIds = new Set();
+
+            for (const entry of entries) {
+              if (entry.type === 'folder') {
+                const folderFiles = await DriveImporter.fetchFolderFiles(entry.id, {}, apiKey);
+                for (const f of folderFiles) {
+                  if (!seenIds.has(f.id)) {
+                    seenIds.add(f.id);
+                    allMetas.push(f);
+                  }
+                }
+              } else if (!seenIds.has(entry.id)) {
+                const meta = await DriveImporter.fetchFileMetadata(entry.id, {}, apiKey);
                 seenIds.add(entry.id);
                 allMetas.push(meta);
               }
             }
+            await DriveImporter.importMetas(allMetas, {}, apiKey);
+          } catch (err) {
+            console.error('[HEICtoJPG] Drive fetch links error:', err);
+            DriveImporter.state.lastRetryFn = () => DriveImporter.handleFetchLinks();
+            DriveImporter.setStatus('error', err && err.message ? err.message : 'เกิดข้อผิดพลาดในการเชื่อมต่อ Google Drive', '', null, 'ลองใหม่อีกครั้ง');
+          } finally {
+            DriveImporter.state.isFetching = false;
+            els.driveFetchLinksBtn.disabled = false;
           }
+        },
 
-          await importDriveFileMetas(allMetas, {}, apiKey);
-        } catch (err) {
-          console.error('[HEICtoJPG] Drive fetch links error:', err);
-          driveState.lastRetryFn = () => handleFetchDriveLinks();
-          setDriveStatus('error', err && err.message ? err.message : 'เกิดข้อผิดพลาดในการเชื่อมต่อ Google Drive', '', null, 'ลองใหม่อีกครั้ง');
-        } finally {
-          driveState.isFetching = false;
-          els.driveFetchLinksBtn.disabled = false;
-        }
-      }
+        async handleOpenPicker() {
+          if (DriveImporter.state.isFetching) return;
+          const clientId = els.driveClientIdInput.value.trim();
+          const apiKey = els.drivePickerApiKeyInput.value.trim();
 
-      function loadExternalScript(src) {
-        return new Promise((resolve, reject) => {
-          const existing = document.querySelector(`script[src="${src}"]`);
-          if (existing) {
-            resolve();
+          if (!clientId || !apiKey) {
+            DriveImporter.setStatus('warning', 'กรุณากรอกทั้ง OAuth Client ID และ Google API Key');
             return;
           }
-          const s = document.createElement('script');
-          s.src = src;
-          s.async = true;
-          s.onload = () => resolve();
-          s.onerror = () => reject(new Error(`ไม่สามารถโหลดสคริปต์ ${src} ได้`));
-          document.head.appendChild(s);
-        });
-      }
 
-      async function handleOpenGooglePicker() {
-        if (driveState.isFetching) return;
-        const clientId = els.driveClientIdInput.value.trim();
-        const apiKey = els.drivePickerApiKeyInput.value.trim();
+          DriveImporter.saveConfig(apiKey, clientId);
+          els.driveApiKeyInput.value = apiKey;
 
-        if (!clientId || !apiKey) {
-          setDriveStatus('warning', 'กรุณากรอกทั้ง OAuth Client ID และ Google API Key');
-          return;
-        }
+          DriveImporter.state.isFetching = true;
+          els.driveOpenPickerBtn.disabled = true;
+          DriveImporter.setStatus('info', 'กำลังโหลดหน้าต่างเชื่อมต่อ Google Drive...');
 
-        saveDriveConfig(apiKey, clientId);
-        els.driveApiKeyInput.value = apiKey;
-
-        driveState.isFetching = true;
-        els.driveOpenPickerBtn.disabled = true;
-        setDriveStatus('info', 'กำลังโหลดหน้าต่างเชื่อมต่อ Google Drive...');
-
-        try {
-          await Promise.all([
-            loadExternalScript('https://accounts.google.com/gsi/client'),
-            loadExternalScript('https://apis.google.com/js/api.js')
-          ]);
-
-          await new Promise((resolve, reject) => {
-            if (!window.gapi) {
-              reject(new Error('ไม่พบ Google API Client'));
-              return;
-            }
-            window.gapi.load('picker', { callback: resolve, onerror: () => reject(new Error('โหลด Google Picker ไม่สำเร็จ')) });
-          });
-
-          const token = await new Promise((resolve, reject) => {
-            if (!window.google || !window.google.accounts || !window.google.accounts.oauth2) {
-              reject(new Error('ไม่สามารถเปิดหน้าต่างลงชื่อเข้าใช้ Google ได้ในสภาพแวดล้อมนี้'));
-              return;
-            }
-            const tokenClient = window.google.accounts.oauth2.initTokenClient({
-              client_id: clientId,
-              scope: 'https://www.googleapis.com/auth/drive.readonly',
-              callback: (resp) => {
-                if (resp && resp.access_token) {
-                  resolve(resp.access_token);
-                } else {
-                  reject(new Error('ไม่ได้รับสิทธิ์เข้าถึง Google Drive หรือถูกยกเลิก'));
-                }
-              },
-              error_callback: () => reject(new Error('หน้าต่างลงชื่อเข้าใช้ถูกบล็อกหรือปิดก่อนเสร็จสิ้น'))
-            });
-            tokenClient.requestAccessToken({ prompt: driveState.accessToken ? '' : 'consent' });
-          });
-
-          driveState.accessToken = token;
-          setDriveStatus('info', 'กรุณาเลือกไฟล์ HEIC/รูปภาพในหน้าต่าง Google Drive...');
-
-          const docsView = new window.google.picker.DocsView(window.google.picker.ViewId.DOCS)
-            .setIncludeFolders(true)
-            .setSelectFolderEnabled(false)
-            .setMimeTypes('image/heic,image/heif,image/jpeg,image/png,image/webp,application/octet-stream');
-
-          const picker = new window.google.picker.PickerBuilder()
-            .enableFeature(window.google.picker.Feature.MULTISELECT_ENABLED)
-            .setOAuthToken(token)
-            .setDeveloperKey(apiKey)
-            .addView(docsView)
-            .setTitle('เลือกไฟล์ HEIC หรือรูปภาพ (เลือกได้หลายไฟล์)')
-            .setCallback(async (data) => {
-              if (data.action === window.google.picker.Action.PICKED && Array.isArray(data.docs)) {
-                const metas = data.docs.map((d) => ({
-                  id: d.id,
-                  name: d.name,
-                  mimeType: d.mimeType
-                }));
-                await importDriveFileMetas(metas, { Authorization: `Bearer ${token}` }, '');
-                driveState.isFetching = false;
-                els.driveOpenPickerBtn.disabled = false;
-              } else if (data.action === window.google.picker.Action.CANCEL) {
-                clearDriveStatus();
-                driveState.isFetching = false;
-                els.driveOpenPickerBtn.disabled = false;
-              }
-            })
-            .build();
-
-          picker.setVisible(true);
-        } catch (err) {
-          console.error('[HEICtoJPG] Google Picker error:', err);
-          driveState.lastRetryFn = () => handleOpenGooglePicker();
-          setDriveStatus('error', err && err.message ? err.message : 'ไม่สามารถเปิด Google Picker ได้', '', null, 'ลองใหม่อีกครั้ง');
-          driveState.isFetching = false;
-          els.driveOpenPickerBtn.disabled = false;
-        }
-      }
-
-      // Drive Modal Events
-      els.openDriveModalBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        openDriveModal();
-      });
-      els.closeDriveModalBtn.addEventListener('click', closeDriveModal);
-      els.driveModal.addEventListener('click', (e) => {
-        if (e.target === els.driveModal) closeDriveModal();
-      });
-      els.driveTabLinksBtn.addEventListener('click', () => switchDriveTab('links'));
-      els.driveTabPickerBtn.addEventListener('click', () => switchDriveTab('picker'));
-      els.driveFetchLinksBtn.addEventListener('click', handleFetchDriveLinks);
-      els.driveOpenPickerBtn.addEventListener('click', handleOpenGooglePicker);
-      if (els.driveRetryBtn) {
-        els.driveRetryBtn.addEventListener('click', () => {
-          if (driveState.isFetching) return;
-          const retryFn = driveState.lastRetryFn;
-          driveState.lastRetryFn = null;
-          if (typeof retryFn === 'function') retryFn();
-        });
-      }
-      window.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && !els.driveModal.classList.contains('hidden')) {
-          closeDriveModal();
-        }
-      });
-
-      // --- Truthful Offline Banner ---
-      const offlineBanner = document.getElementById('offlineBanner');
-      async function syncOfflineBanner() {
-        if (!offlineBanner) return;
-        const isOffline = !navigator.onLine;
-        offlineBanner.classList.toggle('show', isOffline);
-        if (!isOffline) return;
-
-        let engineReady = typeof window.HeicTo === 'function' || typeof window.heic2any === 'function';
-        if (!engineReady && 'caches' in window) {
           try {
-            const [c1, c2] = await Promise.all([
-              caches.match(LIB_URLS.heicTo),
-              caches.match(LIB_URLS.heic2any)
+            await Promise.all([
+              Loader.loadScriptOnce(CONFIG.LIB_URLS.gsiClient),
+              Loader.loadScriptOnce(CONFIG.LIB_URLS.gapiClient)
             ]);
-            engineReady = Boolean(c1 || c2);
-          } catch {
-            engineReady = false;
+
+            await new Promise((resolve, reject) => {
+              if (!window.gapi) return reject(new Error('ไม่พบ Google API Client'));
+              window.gapi.load('picker', { callback: resolve, onerror: () => reject(new Error('โหลด Google Picker ไม่สำเร็จ')) });
+            });
+
+            const token = await new Promise((resolve, reject) => {
+              if (!window.google || !window.google.accounts || !window.google.accounts.oauth2) {
+                return reject(new Error('ไม่สามารถเปิดหน้าต่างลงชื่อเข้าใช้ Google ได้ในสภาพแวดล้อมนี้'));
+              }
+              const tokenClient = window.google.accounts.oauth2.initTokenClient({
+                client_id: clientId,
+                scope: 'https://www.googleapis.com/auth/drive.readonly',
+                callback: (resp) => {
+                  if (resp && resp.access_token) resolve(resp.access_token);
+                  else reject(new Error('ไม่ได้รับสิทธิ์เข้าถึง Google Drive หรือถูกยกเลิก'));
+                },
+                error_callback: () => reject(new Error('หน้าต่างลงชื่อเข้าใช้ถูกบล็อกหรือปิดก่อนเสร็จสิ้น'))
+              });
+              tokenClient.requestAccessToken({ prompt: DriveImporter.state.accessToken ? '' : 'consent' });
+            });
+
+            DriveImporter.state.accessToken = token;
+            DriveImporter.setStatus('info', 'กรุณาเลือกไฟล์ HEIC/รูปภาพในหน้าต่าง Google Drive...');
+
+            const docsView = new window.google.picker.DocsView(window.google.picker.ViewId.DOCS)
+              .setIncludeFolders(true)
+              .setSelectFolderEnabled(false)
+              .setMimeTypes('image/heic,image/heif,image/jpeg,image/png,image/webp,application/octet-stream');
+
+            const picker = new window.google.picker.PickerBuilder()
+              .enableFeature(window.google.picker.Feature.MULTISELECT_ENABLED)
+              .setOAuthToken(token)
+              .setDeveloperKey(apiKey)
+              .addView(docsView)
+              .setTitle('เลือกไฟล์ HEIC หรือรูปภาพ (เลือกได้หลายไฟล์)')
+              .setCallback(async (data) => {
+                if (data.action === window.google.picker.Action.PICKED && Array.isArray(data.docs)) {
+                  const metas = data.docs.map((d) => ({ id: d.id, name: d.name, mimeType: d.mimeType }));
+                  await DriveImporter.importMetas(metas, { Authorization: `Bearer ${token}` }, '');
+                  DriveImporter.state.isFetching = false;
+                  els.driveOpenPickerBtn.disabled = false;
+                } else if (data.action === window.google.picker.Action.CANCEL) {
+                  DriveImporter.clearStatus();
+                  DriveImporter.state.isFetching = false;
+                  els.driveOpenPickerBtn.disabled = false;
+                }
+              })
+              .build();
+
+            picker.setVisible(true);
+          } catch (err) {
+            console.error('[HEICtoJPG] Google Picker error:', err);
+            DriveImporter.state.lastRetryFn = () => DriveImporter.handleOpenPicker();
+            DriveImporter.setStatus('error', err && err.message ? err.message : 'ไม่สามารถเปิด Google Picker ได้', '', null, 'ลองใหม่อีกครั้ง');
+            DriveImporter.state.isFetching = false;
+            els.driveOpenPickerBtn.disabled = false;
           }
         }
-        offlineBanner.textContent = engineReady
-          ? 'ออฟไลน์ — แคชเอนจินพร้อมใช้งาน แปลงไฟล์ HEIC ในเครื่องได้ตามปกติ (Google Drive ต้องใช้อินเทอร์เน็ต)'
-          : 'ออฟไลน์ — ยังไม่ได้แคชเอนจินแปลง HEIC กรุณาเชื่อมต่ออินเทอร์เน็ต 1 ครั้งก่อนแปลงไฟล์ .HEIC (JPG/PNG/WebP แปลงได้ปกติ)';
-      }
+      };
 
-      window.addEventListener('online', syncOfflineBanner);
-      window.addEventListener('offline', syncOfflineBanner);
+      // =========================================================================
+      // 11. EVENT WIRING & INITIALIZATION
+      // =========================================================================
+      function bindEvents() {
+        // File pickers & dropzone
+        els.selectFilesBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          els.fileInput.value = '';
+          els.fileInput.click();
+        });
+        els.selectFolderBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          els.folderInput.value = '';
+          els.folderInput.click();
+        });
+        els.dropZone.addEventListener('click', () => {
+          els.fileInput.value = '';
+          els.fileInput.click();
+        });
+        els.dropZone.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            els.fileInput.value = '';
+            els.fileInput.click();
+          }
+        });
+        els.fileInput.addEventListener('change', (e) => BatchQueue.addFiles(e.target.files));
+        els.folderInput.addEventListener('change', (e) => BatchQueue.addFiles(e.target.files));
 
-      // Cleanup Object URLs & Workers on page exit
-      window.addEventListener('pagehide', () => {
-        revokeAllObjectUrls();
-        workerPool.destroy();
-      });
+        // Global drag & drop (files + nested folders)
+        let dragCounter = 0;
+        const hideDropOverlay = () => {
+          els.globalDropOverlay.classList.add('hidden');
+          els.globalDropOverlay.classList.remove('flex');
+          els.dropZone.classList.remove('drop-active');
+        };
+        window.addEventListener('dragenter', (e) => {
+          e.preventDefault();
+          dragCounter++;
+          els.globalDropOverlay.classList.remove('hidden');
+          els.globalDropOverlay.classList.add('flex');
+          els.dropZone.classList.add('drop-active');
+        });
+        window.addEventListener('dragover', (e) => e.preventDefault());
+        window.addEventListener('dragleave', (e) => {
+          e.preventDefault();
+          dragCounter = Math.max(0, dragCounter - 1);
+          if (dragCounter === 0) hideDropOverlay();
+        });
+        window.addEventListener('drop', async (e) => {
+          e.preventDefault();
+          dragCounter = 0;
+          hideDropOverlay();
+          if (e.dataTransfer) {
+            const files = await FileDetect.extractFromDataTransfer(e.dataTransfer);
+            if (files.length) BatchQueue.addFiles(files);
+          }
+        });
 
-      // --- Init ---
-      loadDriveConfig();
-      updateEngineBadge();
-      render();
-      syncOfflineBanner();
+        // Settings
+        els.qualitySlider.addEventListener('input', (e) => UI.syncQualityUI(e.target.value));
+        document.querySelectorAll('.quality-preset').forEach((btn) => {
+          btn.addEventListener('click', () => UI.syncQualityUI(btn.dataset.quality));
+        });
+        els.formatSelect.addEventListener('change', () => {
+          const isPng = els.formatSelect.value === 'image/png';
+          els.qualityGroup.classList.toggle('opacity-45', isPng);
+          els.qualityGroup.classList.toggle('pointer-events-none', isPng);
+          els.qualityGroup.setAttribute('aria-disabled', String(isPng));
+        });
 
-      if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
-        window.addEventListener('load', () => {
-          navigator.serviceWorker.register('./sw.js', { scope: './' }).catch((err) => {
-            console.warn('[HEICtoJPG SW] register failed:', err);
+        // Primary actions
+        els.convertAllBtn.addEventListener('click', () => BatchQueue.start());
+        els.cancelBatchBtn.addEventListener('click', () => BatchQueue.cancel());
+        els.downloadZipBtn.addEventListener('click', () => Exporter.downloadAllAsZip());
+        els.saveFolderBtn.addEventListener('click', () => Exporter.saveAllToFolder());
+        els.retryFailedBtn.addEventListener('click', () => BatchQueue.retryAllFailed());
+        els.downloadIndivBtn.addEventListener('click', () => Exporter.downloadAllIndividually());
+        els.reconvertBtn.addEventListener('click', () => BatchQueue.reconvertAll());
+        els.clearAllBtn.addEventListener('click', () => BatchQueue.clearAll());
+
+        // Filter tabs & view mode
+        document.querySelectorAll('.filter-tab').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.filter = btn.dataset.filter;
+            UI.render();
           });
         });
+        els.viewGridBtn.addEventListener('click', () => {
+          state.viewMode = 'grid';
+          UI.render();
+        });
+        els.viewListBtn.addEventListener('click', () => {
+          state.viewMode = 'list';
+          UI.render();
+        });
+
+        // Delegated card actions
+        els.fileGrid.addEventListener('click', (e) => {
+          const actionEl = e.target.closest('[data-action]');
+          if (!actionEl || !actionEl.dataset.action) return;
+          const card = actionEl.closest('[data-item-id]');
+          if (!card) return;
+          const id = parseInt(card.dataset.itemId, 10);
+          const action = actionEl.dataset.action;
+
+          if (action === 'remove') {
+            e.stopPropagation();
+            BatchQueue.removeItem(id);
+          } else if (action === 'download') {
+            e.stopPropagation();
+            const item = state.items.find((it) => it.id === id);
+            if (item && item.outputBlob) Exporter.triggerDownload(item.outputBlob, item.outputName);
+          } else if (action === 'retry') {
+            e.stopPropagation();
+            BatchQueue.retryItem(id);
+          } else if (action === 'preview') {
+            UI.openPreviewModal(id);
+          }
+        });
+
+        // Preview modal
+        els.closePreviewBtn.addEventListener('click', UI.closePreviewModal);
+        els.previewModal.addEventListener('click', (e) => {
+          if (e.target === els.previewModal) UI.closePreviewModal();
+        });
+        els.previewDownloadBtn.addEventListener('click', () => {
+          const item = state.items.find((it) => it.id === state.previewItemId);
+          if (item && item.outputBlob) Exporter.triggerDownload(item.outputBlob, item.outputName);
+        });
+
+        // Drive modal
+        els.openDriveModalBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          DriveImporter.openModal();
+        });
+        els.closeDriveModalBtn.addEventListener('click', DriveImporter.closeModal);
+        els.driveModal.addEventListener('click', (e) => {
+          if (e.target === els.driveModal) DriveImporter.closeModal();
+        });
+        els.driveTabLinksBtn.addEventListener('click', () => DriveImporter.switchTab('links'));
+        els.driveTabPickerBtn.addEventListener('click', () => DriveImporter.switchTab('picker'));
+        els.driveFetchLinksBtn.addEventListener('click', DriveImporter.handleFetchLinks);
+        els.driveOpenPickerBtn.addEventListener('click', DriveImporter.handleOpenPicker);
+        if (els.driveRetryBtn) {
+          els.driveRetryBtn.addEventListener('click', () => {
+            if (DriveImporter.state.isFetching) return;
+            const retryFn = DriveImporter.state.lastRetryFn;
+            DriveImporter.state.lastRetryFn = null;
+            if (typeof retryFn === 'function') retryFn();
+          });
+        }
+
+        // Unified Escape handler for modals
+        window.addEventListener('keydown', (e) => {
+          if (e.key !== 'Escape') return;
+          if (state.previewItemId !== null) UI.closePreviewModal();
+          else if (!els.driveModal.classList.contains('hidden')) DriveImporter.closeModal();
+        });
+
+        // Network status & cleanup
+        window.addEventListener('online', UI.syncOfflineBanner);
+        window.addEventListener('offline', UI.syncOfflineBanner);
+        window.addEventListener('pagehide', () => {
+          if (state.batchController) state.batchController.abort();
+          BatchQueue.revokeAllObjectUrls();
+        });
       }
+
+      function init() {
+        DriveImporter.loadConfig();
+        bindEvents();
+        UI.updateEngineBadge();
+        UI.render();
+        UI.syncOfflineBanner();
+
+        if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+          window.addEventListener('load', () => {
+            navigator.serviceWorker.register('./sw.js', { scope: './' }).catch((err) => {
+              console.warn('[HEICtoJPG SW] register failed:', err);
+            });
+          });
+        }
+      }
+
+      init();
     })();
   </script>
 

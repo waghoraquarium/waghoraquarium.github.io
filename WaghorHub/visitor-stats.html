@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#F4F8FA" />
   <title>สถิติโหมดนักท่องเที่ยว — WaghorHub</title>
-  <link rel="stylesheet" href="../shared/auth/waghor_auth.css" />
+  <link rel="stylesheet" href="../shared/auth/waghor_auth.css?v=20261228" />
   <style>
     :root {
       --font-sans: 'IBM Plex Sans Thai', 'Plus Jakarta Sans', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -332,6 +332,128 @@
     }
 
     .status-banner.visible { display: block; }
+
+    /* === Micro-Interactions v1 (Motion Tokens, Tactile Feedback, Stagger, Reduced-Motion) === */
+    :root {
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+      --dur-press: 80ms;
+      --dur-fast: 150ms;
+      --dur-normal: 240ms;
+    }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 2px solid var(--brand-primary); outline-offset: 2px; }
+    .kpi-value, td { font-variant-numeric: tabular-nums; }
+
+    .btn {
+      transition: transform var(--dur-press) var(--ease-standard),
+                  background-color var(--dur-fast) var(--ease-standard),
+                  border-color var(--dur-fast) var(--ease-standard),
+                  box-shadow var(--dur-fast) var(--ease-standard),
+                  opacity var(--dur-fast) var(--ease-standard);
+    }
+    .btn:active:not(:disabled) { transform: scale(0.96); }
+    .btn.is-busy { opacity: 0.75; pointer-events: none; }
+    .btn.is-busy::after {
+      content: "";
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      margin-left: 4px;
+      border: 2px solid currentColor;
+      border-right-color: transparent;
+      border-radius: 999px;
+      animation: vsSpin 680ms linear infinite;
+    }
+    .btn.is-success {
+      background: #047857 !important;
+      border-color: #047857 !important;
+      color: #FFFFFF !important;
+    }
+    @keyframes vsSpin { to { transform: rotate(360deg); } }
+
+    .kpi-grid .card {
+      transition: transform var(--dur-normal) var(--ease-out-expo),
+                  box-shadow var(--dur-normal) var(--ease-out-expo),
+                  border-color var(--dur-fast) var(--ease-standard);
+    }
+    .page-shell.ready .kpi-grid .card {
+      animation: vsCardEnter 320ms var(--ease-out-expo) both;
+    }
+    .page-shell.ready .kpi-grid .card:nth-child(1) { animation-delay: 0ms; }
+    .page-shell.ready .kpi-grid .card:nth-child(2) { animation-delay: 45ms; }
+    .page-shell.ready .kpi-grid .card:nth-child(3) { animation-delay: 90ms; }
+    .page-shell.ready .kpi-grid .card:nth-child(4) { animation-delay: 135ms; }
+    @keyframes vsCardEnter {
+      from { opacity: 0; transform: translateY(10px) scale(0.985); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .pill-tab {
+      transition: transform var(--dur-press) var(--ease-standard),
+                  background-color var(--dur-fast) var(--ease-standard),
+                  color var(--dur-fast) var(--ease-standard),
+                  box-shadow var(--dur-fast) var(--ease-standard);
+    }
+    .pill-tab:active { transform: scale(0.95); }
+
+    .app-bar-item {
+      animation: vsFadeSlide 220ms var(--ease-out-expo) both;
+      animation-delay: calc(var(--bar-idx, 0) * 40ms);
+    }
+    .app-bar-fill {
+      width: 100%;
+      transform-origin: left center;
+      transform: scaleX(var(--bar-scale, 0));
+      transition: transform 420ms var(--ease-out-expo);
+      will-change: transform;
+    }
+
+    #statsTableBody tr {
+      animation: vsFadeSlide 180ms var(--ease-out-expo) both;
+      animation-delay: calc(min(var(--row-idx, 0), 10) * 18ms);
+      transition: background-color var(--dur-fast) var(--ease-standard);
+    }
+    @keyframes vsFadeSlide {
+      from { opacity: 0; transform: translateY(5px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .status-banner.visible {
+      animation: vsErrorShake 360ms var(--ease-standard);
+    }
+    @keyframes vsErrorShake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-4px); }
+      40%, 80% { transform: translateX(4px); }
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .kpi-grid .card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 22px rgba(11, 37, 56, 0.09);
+        border-color: var(--border-strong);
+      }
+      .btn:hover:not(:disabled) { transform: translateY(-1px); }
+      #statsTableBody tr:hover { background: var(--bg-page); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .page-shell.ready .kpi-grid .card,
+      .app-bar-item,
+      #statsTableBody tr,
+      .status-banner.visible,
+      .btn.is-busy::after {
+        animation: none !important;
+      }
+      .app-bar-fill,
+      .btn,
+      .pill-tab,
+      .kpi-grid .card {
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
 <style id="waghor-no-zoom-css">*,*::before,*::after{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y;}html,body{touch-action:pan-x pan-y!important;-ms-touch-action:pan-x pan-y!important;}@supports (-webkit-touch-callout:none){input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:max(16px,1em)!important;}}</style><script id="waghor-no-zoom-js">(function(){var o={passive:false,capture:true};var p=function(e){if(e.cancelable!==false)e.preventDefault();};var t=function(e){if((e.touches&&e.touches.length>1)||(typeof e.scale==="number"&&e.scale!==1)){if(e.cancelable!==false)e.preventDefault();}};["gesturestart","gesturechange","gestureend"].forEach(function(ev){document.addEventListener(ev,p,o);window.addEventListener(ev,p,o);});document.addEventListener("touchstart",t,o);document.addEventListener("touchmove",t,o);})();</script>
 </head>
@@ -440,7 +562,7 @@
     </div>
   </main>
 
-  <script src="../shared/auth/waghor_auth.js"></script>
+  <script src="../shared/auth/waghor_auth.js?v=20261228"></script>
   <script>
     (function () {
       'use strict';
@@ -503,9 +625,21 @@
           const track = document.createElement('div');
           track.className = 'app-bar-track';
 
+          item.style.setProperty('--bar-idx', String(idx));
           const fill = document.createElement('div');
           fill.className = 'app-bar-fill';
-          fill.style.width = pct + '%';
+          const targetScale = Math.max(0, Math.min(1, pct / 100));
+          const isReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (isReduced) {
+            fill.style.setProperty('--bar-scale', String(targetScale));
+          } else {
+            fill.style.setProperty('--bar-scale', '0');
+            requestAnimationFrame(() => {
+              requestAnimationFrame(() => {
+                fill.style.setProperty('--bar-scale', String(targetScale));
+              });
+            });
+          }
 
           track.appendChild(fill);
           item.appendChild(top);
@@ -539,8 +673,9 @@
           return;
         }
 
-        rows.forEach((r) => {
+        rows.forEach((r, rIdx) => {
           const tr = document.createElement('tr');
+          tr.style.setProperty('--row-idx', String(rIdx));
           const cells = [
             isDaily ? r.date : r.month,
             fmtNum(r.visits),
@@ -587,8 +722,13 @@
               'X-Session-Token': currentToken,
             },
           });
-          const data = await res.json();
-          if (!res.ok || !data.ok) {
+          let data = null;
+          try {
+            data = await res.json();
+          } catch (_) {
+            throw new Error(`เซิร์ฟเวอร์ตอบกลับผิดรูปแบบ (HTTP ${res.status})`);
+          }
+          if (!res.ok || !data || !data.ok) {
             showError(data.error || 'ไม่สามารถโหลดข้อมูลสถิติได้');
             document.getElementById('lastUpdatedMeta').textContent = 'โหลดข้อมูลไม่สำเร็จ';
             return;
@@ -684,6 +824,75 @@
         showError('ไม่พบระบบยืนยันตัวตน WaghorAuth');
         document.getElementById('dashboardRoot').classList.add('ready');
       }
+    })();
+  </script>
+  <script id="visitor-stats-micro-js">
+    (function () {
+      const reduced = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const haptic = (ms) => { try { if (navigator.vibrate) navigator.vibrate(ms || 10); } catch (_) {} };
+
+      // Tactile haptics on tabs & buttons
+      document.addEventListener('click', (e) => {
+        const el = e.target && e.target.closest ? e.target.closest('.pill-tab, .btn') : null;
+        if (el) haptic(10);
+      }, { passive: true });
+
+      // Refresh button busy state synced with lastUpdatedMeta
+      const btnRefresh = document.getElementById('btnRefresh');
+      const metaEl = document.getElementById('lastUpdatedMeta');
+      if (btnRefresh && metaEl) {
+        btnRefresh.addEventListener('click', () => {
+          btnRefresh.classList.add('is-busy');
+          btnRefresh.setAttribute('aria-busy', 'true');
+        });
+        new MutationObserver(() => {
+          if (!/กำลังดึงข้อมูล/.test(metaEl.textContent || '')) {
+            btnRefresh.classList.remove('is-busy');
+            btnRefresh.removeAttribute('aria-busy');
+          }
+        }).observe(metaEl, { childList: true, characterData: true, subtree: true });
+      }
+
+      // Export CSV tactile confirmation morph
+      const btnCsv = document.getElementById('btnExportCsv');
+      if (btnCsv) {
+        let csvTimer = 0;
+        const origText = btnCsv.textContent;
+        btnCsv.addEventListener('click', () => {
+          clearTimeout(csvTimer);
+          btnCsv.classList.add('is-success');
+          btnCsv.textContent = 'ส่งออก CSV แล้ว ✓';
+          haptic(16);
+          csvTimer = setTimeout(() => {
+            btnCsv.classList.remove('is-success');
+            btnCsv.textContent = origText;
+          }, 1600);
+        });
+      }
+
+      // Smooth KPI count-up on value updates
+      function animateKpi(el) {
+        if (!el || reduced()) return;
+        const raw = (el.textContent || '').replace(/,/g, '').trim();
+        const target = Number(raw);
+        if (!Number.isFinite(target) || target <= 0 || el.dataset.wmiLast === String(target)) return;
+        el.dataset.wmiLast = String(target);
+        const start = performance.now();
+        const dur = 420;
+        const step = (now) => {
+          const p = Math.min(1, (now - start) / dur);
+          const eased = 1 - Math.pow(1 - p, 4);
+          el.textContent = Math.round(target * eased).toLocaleString('th-TH');
+          if (p < 1) requestAnimationFrame(step);
+          else el.textContent = target.toLocaleString('th-TH');
+        };
+        requestAnimationFrame(step);
+      }
+      ['kpiTodayVisits', 'kpiMonthVisits', 'kpiTotalVisits', 'kpiTodayEvents'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        new MutationObserver(() => animateKpi(el)).observe(el, { childList: true, characterData: true, subtree: true });
+      });
     })();
   </script>
 

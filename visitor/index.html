@@ -1225,73 +1225,32 @@
       return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
     }
 
-    function loadStats() {
-      const today = getTodayKey();
-      const fallback = { totalVisits: 0, todayDate: today, todayVisits: 0, appClicks: {} };
-      try {
-        const raw = localStorage.getItem(WAGHOR_VISITOR_CONFIG.storageKeyStats);
-        if (!raw) return fallback;
-        const parsed = JSON.parse(raw);
-        if (parsed.todayDate !== today) {
-          parsed.todayDate = today;
-          parsed.todayVisits = 0;
-        }
-        return { ...fallback, ...parsed };
-      } catch {
-        return fallback;
-      }
-    }
-
-    function saveStats(stats) {
-      try {
-        localStorage.setItem(WAGHOR_VISITOR_CONFIG.storageKeyStats, JSON.stringify(stats));
-      } catch {}
-    }
-
     async function recordAnonymousVisit() {
-      const stats = loadStats();
-      stats.totalVisits += 1;
-      stats.todayVisits += 1;
-      saveStats(stats);
-
-      // Zero-PII: Never send nickname or personal identifiers to waghor-api-gateway
-      if (WAGHOR_VISITOR_CONFIG.visitApiEndpoint) {
-        try {
-          const res = await fetch(WAGHOR_VISITOR_CONFIG.visitApiEndpoint, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ mode: 'visitor_readonly' }),
-            keepalive: true
-          });
-          if (res.ok) {
-            const data = await res.json();
-            if (data && data.ok && typeof data.total_visits === 'number') {
-              stats.todayVisits = data.today_visits;
-              stats.totalVisits = data.total_visits;
-              saveStats(stats);
-            }
-          }
-        } catch {}
+      // Zero-PII (ADR 0001): Never send nickname or personal identifiers to waghor-api-gateway
+      if (!WAGHOR_VISITOR_CONFIG.visitApiEndpoint) return;
+      try {
+        await fetch(WAGHOR_VISITOR_CONFIG.visitApiEndpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ mode: 'visitor_readonly' }),
+          keepalive: true
+        });
+      } catch (err) {
+        console.warn('[VisitorPortal] visit telemetry skipped:', err);
       }
-      return stats;
     }
 
     function trackAppOpen(appName) {
+      if (!WAGHOR_VISITOR_CONFIG.eventApiEndpoint) return;
       try {
-        const stats = loadStats();
-        stats.appClicks[appName] = (stats.appClicks[appName] || 0) + 1;
-        saveStats(stats);
-      } catch {}
-
-      if (WAGHOR_VISITOR_CONFIG.eventApiEndpoint) {
-        try {
-          fetch(WAGHOR_VISITOR_CONFIG.eventApiEndpoint, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ app_name: appName }),
-            keepalive: true
-          }).catch(() => {});
-        } catch {}
+        fetch(WAGHOR_VISITOR_CONFIG.eventApiEndpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ app_name: appName }),
+          keepalive: true
+        }).catch(() => {});
+      } catch (err) {
+        console.warn('[VisitorPortal] app telemetry skipped:', err);
       }
     }
 
@@ -1432,7 +1391,7 @@
           title: 'AquaVoice — เสียงจากนักท่องเที่ยว',
           sub: 'แบบประเมินความพึงพอใจหลังเข้าชมพิพิธภัณฑ์',
           desc: 'ร่วมประเมินความพึงพอใจและฝากข้อเสนอแนะเพื่อพัฒนาการให้บริการ ใช้เวลาไม่ถึง 1 นาที และไม่บันทึกชื่อลงฐานข้อมูล',
-          url: `${WAGHOR_VISITOR_CONFIG.aquaVoiceBaseUrl}?mode=visitor&nick=${nickParam}`,
+          url: `${WAGHOR_VISITOR_CONFIG.aquaVoiceBaseUrl}?mode=visitor`,
           cta: 'เปิดแบบประเมิน AquaVoice'
         }
       };

@@ -1,9 +1,10 @@
-﻿const CACHE_NAME = 'waghor-aquacodex-v1.1.10-gh1-d33de548';
+﻿const CACHE_NAME = 'waghor-aquacodex-v1.1.10-gh1-3def9bb7';
 const APP_SHELL = [
   './index.html',
   './manifest.json',
   './icons/app-aquacodex-192.png',
-  './icons/app-aquacodex.png'
+  './icons/app-aquacodex.png',
+  '../shared/data/aquacodex_fallback.js?v=20261231'
 ];
 
 self.addEventListener('install', (event) => {
