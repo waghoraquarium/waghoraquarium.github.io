@@ -4260,7 +4260,7 @@ html.vt-transitioning .tab-enter { animation: none !important; }
   </main>
 
   <!-- Sticky Record Action Bar (always reachable above bottom nav on Record tab) -->
-  <div id="record-sticky-bar" class="fixed bottom-[84px] md:bottom-0 inset-x-0 z-20 bg-white/95 backdrop-blur border-t border-slate-200 shadow-[0_-4px_16px_rgba(11,31,58,0.08)] px-3 py-2 no-print">
+  <div id="record-sticky-bar" class="hidden fixed bottom-[84px] md:bottom-0 inset-x-0 z-20 bg-white/95 backdrop-blur border-t border-slate-200 shadow-[0_-4px_16px_rgba(11,31,58,0.08)] px-3 py-2 no-print">
     <div class="max-w-5xl mx-auto flex items-center justify-between gap-2.5">
       <div class="min-w-0 flex-1">
         <div id="sticky-summary-main" class="text-xs font-bold text-navy-900 truncate">เลือกตู้และชนิดสัตว์น้ำ</div>
@@ -6836,7 +6836,11 @@ html.vt-transitioning .tab-enter { animation: none !important; }
       const kpiStrip = document.getElementById('kpi-strip');
       if (kpiStrip) kpiStrip.classList.toggle('kpi-compact', ui.activeTab === 'record');
       const stickyBar = document.getElementById('record-sticky-bar');
-      if (stickyBar) stickyBar.classList.toggle('hidden', ui.activeTab !== 'record');
+      if (stickyBar) {
+        const spIdNow = (document.getElementById('rec-species') || {}).value || '';
+        const hasStickySel = Boolean(ui.activeTab === 'record' && ui.selectedTankId && spIdNow && getSpecies(spIdNow));
+        stickyBar.classList.toggle('hidden', !hasStickySel);
+      }
       document.querySelectorAll('.nav-btn').forEach(b => {
         const active = b.dataset.tab === ui.activeTab;
         b.className = `nav-btn px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2 transition ${active ? 'bg-sky-500 text-white shadow-xs' : 'text-slate-300 hover:text-white hover:bg-white/10'}`;
@@ -7089,6 +7093,10 @@ html.vt-transitioning .tab-enter { animation: none !important; }
           opt.textContent = '-- ไม่พบชนิดสัตว์น้ำที่ค้นหา --';
           optionNodes.push(opt);
         } else {
+          const blankOpt = document.createElement('option');
+          blankOpt.value = '';
+          blankOpt.textContent = '-- กรุณาเลือกชนิดสัตว์น้ำ --';
+          optionNodes.push(blankOpt);
           list.forEach(s => {
             const opt = document.createElement('option');
             opt.value = s.species_id;
@@ -7109,12 +7117,12 @@ html.vt-transitioning .tab-enter { animation: none !important; }
           opt.textContent = q ? `-- ไม่พบชนิดที่ค้นหาในตู้ ${ui.selectedTankId || '-'} --` : `-- ไม่มีสัตว์น้ำคงเหลือในตู้ ${ui.selectedTankId || '-'} --`;
           optionNodes.push(opt);
         } else {
-          if (leaveBlankForManualPick) {
-            const blankOpt = document.createElement('option');
-            blankOpt.value = '';
-            blankOpt.textContent = '-- กรุณาเลือกชนิดปลาที่พบ (ผู้ตรวจแจ้งไม่ทราบชนิด) --';
-            optionNodes.push(blankOpt);
-          }
+          const blankOpt = document.createElement('option');
+          blankOpt.value = '';
+          blankOpt.textContent = leaveBlankForManualPick
+            ? '-- กรุณาเลือกชนิดปลาที่พบ (ผู้ตรวจแจ้งไม่ทราบชนิด) --'
+            : '-- กรุณาเลือกชนิดสัตว์น้ำ --';
+          optionNodes.push(blankOpt);
           summary.forEach(x => {
             const opt = document.createElement('option');
             opt.value = x.species_id;
@@ -7131,8 +7139,7 @@ html.vt-transitioning .tab-enter { animation: none !important; }
       } else if (!resetSelection && prev && optionNodes.some(o => o.value === prev)) {
         sel.value = prev;
       } else {
-        sel.selectedIndex = 0;
-        sel.value = sel.options[0] ? sel.options[0].value : '';
+        sel.value = '';
       }
       sel.classList.toggle('ring-2', leaveBlankForManualPick && !sel.value);
       sel.classList.toggle('ring-amber-400', leaveBlankForManualPick && !sel.value);
@@ -7286,25 +7293,25 @@ html.vt-transitioning .tab-enter { animation: none !important; }
         if (!spId) {
           listEl.innerHTML = `<p class="text-slate-600">เลือกตู้และชนิดสัตว์น้ำเพื่อดูลำดับการตัดล็อต</p>`;
           costEl.textContent = '0 บาท';
-          return;
-        }
-        const weightG = document.getElementById('death-weight').value;
-        const targetLotId = lotSel ? lotSel.value : 'AUTO_FIFO';
-        const evDate = document.getElementById('rec-date').value;
-        const sim = simulateFifo(ui.selectedTankId, spId, qty, weightG, targetLotId, evDate);
-        if (!sim.ok) {
-          listEl.innerHTML = `<p class="text-rose-600 font-semibold">จำนวนเกินสต็อกคงเหลือในตู้ (ขาดอีก ${sim.shortage} ตัว)</p>`;
-          costEl.textContent = '-';
         } else {
-          listEl.innerHTML = sim.breakdown.map(b =>
-            `<div class="flex items-center justify-between gap-2">
-              <span>• ${escapeHtml(b.lot_id)} (เข้า ${fmtThaiDate(b.received_date)} • ${escapeHtml(b.source_type)}) ตัด <b>${b.qty_deducted}</b> ตัว${b.under_warranty ? ' <span class="px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 font-bold text-xs">ในประกัน•เคลมร้าน</span>' : ''}</span>
-              <span class="tabular-nums font-medium">${b.under_warranty ? '0 บ. (เคลมประกัน)' : (b.pricing_unit === 'PER_KG' ? `${fmtNum(b.unit_cost)} บ./กก.` : `${fmtNum(b.unit_cost)} บ./ตัว`) + ` → ${fmtMoney(b.cost)} บ.`}</span>
-            </div>`
-          ).join('');
-          costEl.textContent = ui.recordMode === 'transfer'
-            ? 'ย้ายต้นทุนตามล็อต'
-            : (sim.hasWarranty && sim.totalCost === 0 ? '0 บาท (ตายในประกัน)' : `มูลค่าซาก ${fmtMoney(sim.totalCost)} บาท`);
+          const weightG = document.getElementById('death-weight').value;
+          const targetLotId = lotSel ? lotSel.value : 'AUTO_FIFO';
+          const evDate = document.getElementById('rec-date').value;
+          const sim = simulateFifo(ui.selectedTankId, spId, qty, weightG, targetLotId, evDate);
+          if (!sim.ok) {
+            listEl.innerHTML = `<p class="text-rose-600 font-semibold">จำนวนเกินสต็อกคงเหลือในตู้ (ขาดอีก ${sim.shortage} ตัว)</p>`;
+            costEl.textContent = '-';
+          } else {
+            listEl.innerHTML = sim.breakdown.map(b =>
+              `<div class="flex items-center justify-between gap-2">
+                <span>• ${escapeHtml(b.lot_id)} (เข้า ${fmtThaiDate(b.received_date)} • ${escapeHtml(b.source_type)}) ตัด <b>${b.qty_deducted}</b> ตัว${b.under_warranty ? ' <span class="px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 font-bold text-xs">ในประกัน•เคลมร้าน</span>' : ''}</span>
+                <span class="tabular-nums font-medium">${b.under_warranty ? '0 บ. (เคลมประกัน)' : (b.pricing_unit === 'PER_KG' ? `${fmtNum(b.unit_cost)} บ./กก.` : `${fmtNum(b.unit_cost)} บ./ตัว`) + ` → ${fmtMoney(b.cost)} บ.`}</span>
+              </div>`
+            ).join('');
+            costEl.textContent = ui.recordMode === 'transfer'
+              ? 'ย้ายต้นทุนตามล็อต'
+              : (sim.hasWarranty && sim.totalCost === 0 ? '0 บาท (ตายในประกัน)' : `มูลค่าซาก ${fmtMoney(sim.totalCost)} บาท`);
+          }
         }
       }
       const extraPill = document.getElementById('extra-cost-pill');
@@ -7321,12 +7328,15 @@ html.vt-transitioning .tab-enter { animation: none !important; }
     }
 
     function updateStickyRecordSummary() {
+      const stickyBar = document.getElementById('record-sticky-bar');
       const mainEl = document.getElementById('sticky-summary-main');
       const subEl = document.getElementById('sticky-summary-sub');
       if (!mainEl || !subEl) return;
       const tankId = ui.selectedTankId || '-';
       const spId = (document.getElementById('rec-species') || {}).value || '';
       const sp = getSpecies(spId);
+      const hasSelection = Boolean(ui.activeTab === 'record' && ui.selectedTankId && spId && sp);
+      if (stickyBar) stickyBar.classList.toggle('hidden', !hasSelection);
       const qty = Math.max(1, parseInt((document.getElementById('rec-qty') || {}).value, 10) || 1);
       if (!sp) {
         mainEl.textContent = `ตู้ ${tankId} • ยังไม่ได้เลือกชนิดสัตว์น้ำ`;
@@ -7462,6 +7472,7 @@ html.vt-transitioning .tab-enter { animation: none !important; }
         document.getElementById('death-weight').value = '';
         document.getElementById('death-size').value = '';
         document.getElementById('rec-note').value = '';
+        document.getElementById('rec-species').value = '';
         document.getElementById('rec-species-search').value = '';
         document.getElementById('death-symptom-custom').value = '';
         ui.selectedSymptom = '';
@@ -7531,6 +7542,7 @@ html.vt-transitioning .tab-enter { animation: none !important; }
           saveState();
           document.getElementById('rec-qty').value = 1;
           document.getElementById('rec-note').value = '';
+          document.getElementById('rec-species').value = '';
           document.getElementById('rec-species-search').value = '';
           pushSessionLog(`รับเข้า ${tankId} ${sp.species_name_th} ${qty} ตัว`);
           renderAll();
@@ -7567,6 +7579,7 @@ html.vt-transitioning .tab-enter { animation: none !important; }
           saveState();
           document.getElementById('rec-qty').value = 1;
           document.getElementById('rec-note').value = '';
+          document.getElementById('rec-species').value = '';
           document.getElementById('rec-species-search').value = '';
           pushSessionLog(`ย้ายออก ${tankId} ${sp.species_name_th} ${qty} ตัว`);
           renderAll();
@@ -7613,6 +7626,7 @@ html.vt-transitioning .tab-enter { animation: none !important; }
         saveState();
         document.getElementById('rec-qty').value = 1;
         document.getElementById('rec-note').value = '';
+        document.getElementById('rec-species').value = '';
         document.getElementById('rec-species-search').value = '';
         renderAll();
         pulseSpeciesHint_();
@@ -11086,6 +11100,7 @@ const THAI_SHORT_MONTHS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','�
         btn.addEventListener('click', () => {
           ui.recordMode = btn.dataset.mode;
           clearErrors();
+          document.getElementById('rec-species').value = '';
           document.getElementById('rec-species-search').value = '';
           renderRecordTab();
           if (window.lucide) lucide.createIcons();
@@ -11095,6 +11110,7 @@ const THAI_SHORT_MONTHS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','�
       // Date & Direction
       document.getElementById('rec-date').addEventListener('change', () => renderRecordTab());
       document.getElementById('mov-direction').addEventListener('change', () => {
+        document.getElementById('rec-species').value = '';
         document.getElementById('rec-species-search').value = '';
         renderRecordTab();
       });
@@ -11206,9 +11222,10 @@ const THAI_SHORT_MONTHS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','�
           const spId = chip.dataset.spchip;
           const sel = document.getElementById('rec-species');
           if (sel && spId) {
-            ui.requireManualSpeciesPick = false;
-            sel.value = spId;
-            renderSpeciesDropdown();
+            const isDeselect = sel.value === spId;
+            if (!isDeselect) ui.requireManualSpeciesPick = false;
+            sel.value = isDeselect ? '' : spId;
+            renderSpeciesDropdown({ resetSelection: isDeselect });
             renderActiveAlertStrip_();
             updateDynamicRulesAndFifo();
           }
