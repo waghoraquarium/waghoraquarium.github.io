@@ -1,7 +1,7 @@
 'use strict';
 
 const CACHE_PREFIX = 'waghor-aquaservice-';
-const CACHE_NAME = 'waghor-aquaservice-v1.2.10-gh1-06d6bb97';
+const CACHE_NAME = 'waghor-aquaservice-v1.2.9-gh1-ddba4b9a';
 const FETCH_TIMEOUT_MS = 4000;
 
 const ASSETS_TO_CACHE = [

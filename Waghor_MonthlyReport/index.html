@@ -1157,60 +1157,6 @@
       }
     }
   </style>
-<style id="waghor-mobile-topbar-collapse">
-.wmt-toggle-btn { display: none; }
-@media (max-width: 960px) {
-  #presenter-top-bar {
-    flex-wrap: wrap !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    gap: 8px !important;
-  }
-  #presenter-top-bar .wmt-toggle-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    pointer-events: auto !important;
-    min-height: 36px;
-    padding: 0 12px;
-    border-radius: 9999px;
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 700;
-    white-space: nowrap;
-    flex-shrink: 0;
-    background: rgba(250, 252, 255, 0.94);
-    color: var(--ink, #0B1F3A);
-    border: 1px solid var(--slate-line, #CBD5E1);
-    cursor: pointer;
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-  }
-  #presenter-top-bar > div:nth-of-type(2) {
-    display: none !important;
-    width: 100% !important;
-    pointer-events: auto !important;
-    flex-wrap: wrap !important;
-    justify-content: flex-start !important;
-    gap: 6px !important;
-    padding: 8px !important;
-    border-radius: 16px;
-    background: rgba(250, 252, 255, 0.96);
-    border: 1px solid var(--slate-line, #CBD5E1);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    box-shadow: 0 10px 26px -10px rgba(11, 31, 58, 0.22);
-    order: 3 !important;
-  }
-  #presenter-top-bar.wmt-open > div:nth-of-type(2) {
-    display: flex !important;
-  }
-  #presenter-top-bar.wmt-open .sso-profile-popover {
-    left: 0 !important;
-    right: auto !important;
-  }
-}
-</style>
 <style id="waghor-no-zoom-css">*,*::before,*::after{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y;}html,body{touch-action:pan-x pan-y!important;-ms-touch-action:pan-x pan-y!important;}@supports (-webkit-touch-callout:none){input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:max(16px,1em)!important;}}</style><script id="waghor-no-zoom-js">(function(){var o={passive:false,capture:true};var p=function(e){if(e.cancelable!==false)e.preventDefault();};var t=function(e){if((e.touches&&e.touches.length>1)||(typeof e.scale==="number"&&e.scale!==1)){if(e.cancelable!==false)e.preventDefault();}};["gesturestart","gesturechange","gestureend"].forEach(function(ev){document.addEventListener(ev,p,o);window.addEventListener(ev,p,o);});document.addEventListener("touchstart",t,o);document.addEventListener("touchmove",t,o);})();</script>
 </head>
 <body>
@@ -4034,38 +3980,6 @@
   <h2>6. รายการแจ้งซ่อมค้างดำเนินการ (AquaService)</h2>
   <p><b>ยอดค้างรวม:</b> ${escHtml(rep.headline)} (งานอาคารสถานที่ ${fmtNum(rep.buildingPending)} รายการ · งานเทคนิค ${fmtNum(rep.techPending)} รายการ · ค้างเกิน 30 วัน ${fmtNum(rep.overdueCount)} รายการ)</p>
   ${repairTable}
-<script id="waghor-mobile-topbar-collapse-js">
-(function () {
-  var bar = document.getElementById('presenter-top-bar');
-  if (!bar || document.getElementById('wmt-toggle-monthlyreport')) return;
-  var divs = bar.querySelectorAll(':scope > div');
-  var rightGroup = divs.length >= 2 ? divs[1] : null;
-  if (!rightGroup) return;
-  var btn = document.createElement('button');
-  btn.id = 'wmt-toggle-monthlyreport';
-  btn.type = 'button';
-  btn.className = 'wmt-toggle-btn';
-  btn.setAttribute('aria-expanded', 'false');
-  btn.setAttribute('aria-label', 'เปิดหรือย่อเมนูควบคุมสไลด์');
-  btn.textContent = 'เมนู ▾';
-  bar.insertBefore(btn, rightGroup);
-  function setOpen(open) {
-    bar.classList.toggle('wmt-open', open);
-    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    btn.textContent = open ? 'เมนู ▴' : 'เมนู ▾';
-  }
-  btn.addEventListener('click', function (e) {
-    e.stopPropagation();
-    setOpen(!bar.classList.contains('wmt-open'));
-  });
-  document.addEventListener('click', function (e) {
-    if (bar.classList.contains('wmt-open') && !bar.contains(e.target)) setOpen(false);
-  });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && bar.classList.contains('wmt-open')) setOpen(false);
-  });
-})();
-</script>
 </body>
 </html>`;
 

@@ -3089,61 +3089,6 @@ html.vt-transitioning .tab-enter { animation: none !important; }
 }
 </style>
 
-<style id="waghor-mobile-topbar-collapse">
-html, body { overflow-x: clip; max-width: 100%; }
-.wmt-toggle-btn { display: none; }
-@media (max-width: 960px) {
-  .al-header-inner {
-    flex-wrap: wrap !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    gap: 0.45rem !important;
-  }
-  .al-header-brand { flex: 1 1 auto !important; min-width: 0 !important; }
-  .al-header-inner .wmt-toggle-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    min-height: 36px;
-    padding: 0 12px;
-    border-radius: 9999px;
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 700;
-    white-space: nowrap;
-    flex-shrink: 0;
-    background: rgba(255, 255, 255, 0.14);
-    color: #FFFFFF;
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    cursor: pointer;
-  }
-  .al-header-icons,
-  .al-header-utility {
-    display: none !important;
-    width: 100% !important;
-    flex-wrap: wrap !important;
-    justify-content: flex-start !important;
-    gap: 0.45rem !important;
-    padding-top: 0.45rem !important;
-    border-top: 1px solid rgba(255, 255, 255, 0.14);
-  }
-  header.wmt-open .al-header-icons,
-  header.wmt-open .al-header-utility {
-    display: flex !important;
-  }
-  header.wmt-open .al-header-icons { order: 3 !important; }
-  header.wmt-open .al-header-utility { order: 4 !important; }
-  #desktop-nav {
-    display: flex !important;
-    flex-wrap: nowrap !important;
-    overflow-x: auto !important;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-  }
-  #desktop-nav::-webkit-scrollbar { display: none; }
-  #desktop-nav .nav-btn { flex: 0 0 auto; white-space: nowrap; }
-}
-</style>
 <style id="waghor-no-zoom-css">*,*::before,*::after{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y;}html,body{touch-action:pan-x pan-y!important;-ms-touch-action:pan-x pan-y!important;}@supports (-webkit-touch-callout:none){input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:max(16px,1em)!important;}}</style><script id="waghor-no-zoom-js">(function(){var o={passive:false,capture:true};var p=function(e){if(e.cancelable!==false)e.preventDefault();};var t=function(e){if((e.touches&&e.touches.length>1)||(typeof e.scale==="number"&&e.scale!==1)){if(e.cancelable!==false)e.preventDefault();}};["gesturestart","gesturechange","gestureend"].forEach(function(ev){document.addEventListener(ev,p,o);window.addEventListener(ev,p,o);});document.addEventListener("touchstart",t,o);document.addEventListener("touchmove",t,o);})();</script>
 </head>
 <body class="min-h-screen pb-36 md:pb-24">
@@ -9036,38 +8981,6 @@ html, body { overflow-x: clip; max-width: 100%; }
     <tr><td colspan="5">${escapeHtml(dFmt('3.'))} ไม่เก็บซาก</td><td style="text-align:right;font-weight:bold;">${escapeHtml(dFmt(fmtNum(data.totals.unkept)))}</td><td colspan="${totalCols - 6}">ตัว</td></tr>
     <tr><td colspan="3">${escapeHtml(dFmt('4.'))} รวมมูลค่าซากสัตว์น้ำ</td><td colspan="3" style="text-align:right;font-weight:bold;">${escapeHtml(dFmt(fmtMoney(data.totals.value)))}</td><td colspan="${totalCols - 6}">บาท</td></tr>
   </table>
-<script id="waghor-mobile-topbar-collapse-js">
-(function () {
-  var inner = document.querySelector('.al-header-inner');
-  if (!inner || document.getElementById('wmt-toggle-aqualog')) return;
-  var hdr = inner.closest('header');
-  var icons = inner.querySelector('.al-header-icons');
-  if (!hdr || !icons) return;
-  var btn = document.createElement('button');
-  btn.id = 'wmt-toggle-aqualog';
-  btn.type = 'button';
-  btn.className = 'wmt-toggle-btn';
-  btn.setAttribute('aria-expanded', 'false');
-  btn.setAttribute('aria-label', 'เปิดหรือย่อแถบเครื่องมือด้านบน');
-  btn.textContent = 'เครื่องมือ ▾';
-  inner.insertBefore(btn, icons);
-  function setOpen(open) {
-    hdr.classList.toggle('wmt-open', open);
-    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    btn.textContent = open ? 'เครื่องมือ ▴' : 'เครื่องมือ ▾';
-  }
-  btn.addEventListener('click', function (e) {
-    e.stopPropagation();
-    setOpen(!hdr.classList.contains('wmt-open'));
-  });
-  document.addEventListener('click', function (e) {
-    if (hdr.classList.contains('wmt-open') && !hdr.contains(e.target)) setOpen(false);
-  });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && hdr.classList.contains('wmt-open')) setOpen(false);
-  });
-})();
-</script>
 </body></html>`;
       downloadFile(`รายการซากสัตว์น้ำ_${data.ym}.xls`, '\uFEFF' + xlsDoc, 'application/vnd.ms-excel;charset=utf-8');
       showToast(`ส่งออกไฟล์ Excel รายการซากสัตว์น้ำ ${toThaiMonthLabel(data.ym)} แล้ว`);
