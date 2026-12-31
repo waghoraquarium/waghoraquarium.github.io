@@ -3865,9 +3865,6 @@ header.app-header .header-actions {
 @media (max-width: 420px) {
   header.app-header .header-actions { gap: 4px !important; }
 }
-@media (max-width: 768px) {
-  html.is-standalone header.app-header #openInboxBtn { display: none !important; }
-}
 #hrProfilePopover .hr-pop-item[hidden],
 #hrPopAdminSection[hidden],
 #hrPopLogoutDivider[hidden] {
@@ -7482,9 +7479,10 @@ html[data-theme="dark"] #aiPreviewWrap {
           </div>
         </div>
         <div class="header-actions">
-          <span class="status-chip" id="netStatus" role="status" aria-live="polite">
-            <span class="status-dot"></span><span class="status-label">ออนไลน์</span>
-          </span>
+          <button type="button" class="icon-btn" id="themeToggleBtn" role="switch" aria-checked="false" aria-label="สลับโหมดสว่างและมืด" data-tip="โหมดมืด / สว่าง" data-waghor-theme-toggle>
+            <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
           <button class="icon-btn inbox-bell-btn" id="openInboxBtn" aria-label="การแจ้งเตือน" data-tip="กล่องแจ้งเตือน 3 วัน" hidden>
             <svg><use href="#i-bell"/></svg>
             <span class="inbox-badge" id="inboxBadge" hidden></span>
@@ -7502,13 +7500,6 @@ html[data-theme="dark"] #aiPreviewWrap {
                 <div class="hr-pop-role" id="hrPopRole">ระบบปฏิบัติการเจ้าหน้าที่</div>
               </div>
               <div class="hr-pop-section-label">ตั้งค่าอุปกรณ์นี้</div>
-              <button type="button" class="hr-pop-item" id="themeToggleBtn" role="switch" aria-checked="false" aria-label="สลับโหมดสว่างและมืด" data-waghor-theme-toggle>
-                <span class="hr-pop-item-text">
-                  <span class="hr-pop-item-title">โหมดมืด / สว่าง</span>
-                  <span class="hr-pop-item-sub" id="hrPopThemeSub">โหมดสว่าง — แตะเพื่อสลับธีม</span>
-                </span>
-                <span class="hr-pop-badge" id="hrPopThemeBadge">สว่าง</span>
-              </button>
               <button type="button" class="hr-pop-item" id="hrPopPushBtn" role="menuitem">
                 <span class="hr-pop-item-text">
                   <span class="hr-pop-item-title">แจ้งเตือนมือถือ</span>
@@ -10196,11 +10187,11 @@ html[data-theme="dark"] #aiPreviewWrap {
 
     /* ---------- Network Status ---------- */
     function initNetworkStatus() {
-      const chip = $("#netStatus"), label = $(".status-label", chip);
+      const chip = $("#netStatus"), label = chip ? $(".status-label", chip) : null;
       const update = () => {
         const online = navigator.onLine;
-        chip.classList.toggle("offline", !online);
-        label.textContent = online ? "ออนไลน์" : "ออฟไลน์";
+        if (chip) chip.classList.toggle("offline", !online);
+        if (label) label.textContent = online ? "ออนไลน์" : "ออฟไลน์";
       };
       window.addEventListener("online", () => {
         update();
@@ -18917,17 +18908,6 @@ html[data-theme="dark"] #aiPreviewWrap {
         else if (window.WaghorAuth && typeof window.WaghorAuth.logout === "function") window.WaghorAuth.logout();
       });
 
-      function syncThemePopoverState() {
-        const isDark = document.documentElement.dataset.theme === "dark";
-        const tb = document.getElementById("hrPopThemeBadge");
-        const ts = document.getElementById("hrPopThemeSub");
-        const tBtn = document.getElementById("themeToggleBtn");
-        if (tb) { tb.textContent = isDark ? "มืด" : "สว่าง"; tb.classList.toggle("is-on", isDark); }
-        if (ts) ts.textContent = isDark ? "โหมดมืด — แตะเพื่อสลับเป็นโหมดสว่าง" : "โหมดสว่าง — แตะเพื่อสลับเป็นโหมดมืด";
-        if (tBtn) tBtn.setAttribute("aria-checked", String(isDark));
-      }
-      new MutationObserver(syncThemePopoverState).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-      syncThemePopoverState();
 
       function syncPopoverStates() {
         const pushTxt = pushState ? pushState.textContent.trim() : "ปิดอยู่";
