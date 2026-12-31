@@ -44,7 +44,7 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../shared/auth/waghor_auth.css?v=20261228" />
-  <script src="../shared/auth/waghor_auth.js?v=20261228"></script>
+  <script src="../shared/auth/waghor_auth.js?v=20261231"></script>
 
   <style>
     /* =========================================================================
@@ -19182,12 +19182,16 @@ html[data-theme="dark"] #aiPreviewWrap {
       ["hrPopPushBadge", "hrPopBioBadge"].forEach((id) => {
         const b = document.getElementById(id);
         if (!b) return;
+        let lastBadgeText = b.textContent;
         new MutationObserver(() => {
+          const curText = b.textContent;
+          if (curText === lastBadgeText) return;
+          lastBadgeText = curText;
           if (prefersReduced()) return;
           b.classList.remove("wmi-badge-pop");
           void b.offsetWidth;
           b.classList.add("wmi-badge-pop");
-        }).observe(b, { attributes: true, attributeFilter: ["class"], characterData: true, childList: true });
+        }).observe(b, { characterData: true, childList: true, subtree: true });
       });
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape" && profPop.classList.contains("is-open") && profBtn) {
