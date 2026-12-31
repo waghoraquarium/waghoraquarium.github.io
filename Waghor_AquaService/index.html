@@ -4040,6 +4040,64 @@ html[data-theme="dark"] #wakaPillNav .waka-pill-btn[aria-current="page"]::before
 }
 
 </style>
+<style id="waghor-mobile-topbar-collapse">
+html, body { overflow-x: clip; max-width: 100%; }
+.wmt-toggle-btn { display: none; }
+@media (max-width: 960px) {
+  header.header {
+    padding: 12px 14px 14px !important;
+  }
+  header.header .header-title-row {
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+  header.header .header-title-block {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+  }
+  header.header #headerSubtitle {
+    display: none !important;
+  }
+  header.header.wmt-open #headerSubtitle {
+    display: block !important;
+  }
+  header.header .wmt-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: 9999px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
+    background: rgba(20, 21, 24, 0.88);
+    color: #FACC15;
+    border: 1px solid rgba(20, 21, 24, 0.25);
+    cursor: pointer;
+  }
+  header.header .header-meta-bar,
+  header.header .header-actions-cluster {
+    display: none !important;
+    width: 100% !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+  header.header.wmt-open .header-meta-bar {
+    display: flex !important;
+    margin-bottom: 10px !important;
+  }
+  header.header.wmt-open .header-actions-cluster {
+    display: flex !important;
+    padding-top: 8px !important;
+    border-top: 1px solid rgba(20, 21, 24, 0.16);
+    order: 3 !important;
+  }
+}
+</style>
 <style id="waghor-no-zoom-css">*,*::before,*::after{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y;}html,body{touch-action:pan-x pan-y!important;-ms-touch-action:pan-x pan-y!important;}@supports (-webkit-touch-callout:none){input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:max(16px,1em)!important;}}</style><script id="waghor-no-zoom-js">(function(){var o={passive:false,capture:true};var p=function(e){if(e.cancelable!==false)e.preventDefault();};var t=function(e){if((e.touches&&e.touches.length>1)||(typeof e.scale==="number"&&e.scale!==1)){if(e.cancelable!==false)e.preventDefault();}};["gesturestart","gesturechange","gestureend"].forEach(function(ev){document.addEventListener(ev,p,o);window.addEventListener(ev,p,o);});document.addEventListener("touchstart",t,o);document.addEventListener("touchmove",t,o);})();</script>
 </head>
 <body>
@@ -10259,6 +10317,38 @@ html[data-theme="dark"] #wakaPillNav .waka-pill-btn[aria-current="page"]::before
     };
     setTimeout(apply, 700);
   } catch (_) {}
+})();
+</script>
+<script id="waghor-mobile-topbar-collapse-js">
+(function () {
+  var hdr = document.querySelector('header.header');
+  if (!hdr || document.getElementById('wmt-toggle-aquaservice')) return;
+  var titleRow = hdr.querySelector('.header-title-row');
+  var actions = hdr.querySelector('.header-actions-cluster');
+  if (!titleRow || !actions) return;
+  var btn = document.createElement('button');
+  btn.id = 'wmt-toggle-aquaservice';
+  btn.type = 'button';
+  btn.className = 'wmt-toggle-btn';
+  btn.setAttribute('aria-expanded', 'false');
+  btn.setAttribute('aria-label', 'เปิดหรือย่อแถบเครื่องมือด้านบน');
+  btn.textContent = 'เครื่องมือ ▾';
+  titleRow.insertBefore(btn, actions);
+  function setOpen(open) {
+    hdr.classList.toggle('wmt-open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.textContent = open ? 'เครื่องมือ ▴' : 'เครื่องมือ ▾';
+  }
+  btn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    setOpen(!hdr.classList.contains('wmt-open'));
+  });
+  document.addEventListener('click', function (e) {
+    if (hdr.classList.contains('wmt-open') && !hdr.contains(e.target)) setOpen(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && hdr.classList.contains('wmt-open')) setOpen(false);
+  });
 })();
 </script>
 

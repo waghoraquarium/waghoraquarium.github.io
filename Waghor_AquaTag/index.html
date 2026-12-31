@@ -2485,32 +2485,301 @@
   color: var(--wg-text-secondary, #475569);
 }
 </style>
+<style id="waghor-mobile-layout-fix">
+/* Prevent horizontal blowout & guarantee smooth vertical scrolling */
+html, body {
+  overflow-x: clip;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+.workspace,
+.editor-column,
+.preview-column,
+.card,
+.card-body,
+.sign-stage-wrap,
+.quick-crop-bar,
+.quick-crop-top,
+.preview-toolbar,
+.export-bar {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Collapsible Topbar structure (Desktop keeps clean single-row layout) */
+.topbar-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+.brand-text {
+  min-width: 0;
+}
+.topbar-menu-toggle {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  min-height: 36px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+.topbar-menu-toggle:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+.topbar-toggle-chevron {
+  display: inline-block;
+  font-size: 0.78rem;
+  transition: transform 0.2s ease;
+}
+.topbar.is-menu-open .topbar-toggle-chevron {
+  transform: rotate(180deg);
+}
+.topbar-status-row,
+.topbar-btn-group {
+  display: contents;
+}
+
+/* Collapse Topbar into a compact bar + expandable panel on tablet/mobile */
+@media (max-width: 960px) {
+  .topbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 10px max(12px, env(safe-area-inset-left));
+    width: 100%;
+  }
+  .topbar-main {
+    width: 100%;
+  }
+  .brand {
+    min-width: 0;
+    gap: 9px;
+  }
+  .brand-icon {
+    width: 32px;
+    height: 32px;
+  }
+  .brand-title {
+    font-size: 1rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .brand-sub {
+    display: none;
+  }
+  .topbar-menu-toggle {
+    display: inline-flex;
+  }
+  .topbar-actions {
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    width: 100%;
+  }
+  .topbar.is-menu-open .topbar-actions {
+    display: flex;
+  }
+  .topbar-status-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+  .topbar-status-row .status-pill {
+    font-size: 0.75rem;
+    padding: 5px 10px;
+  }
+  .topbar-btn-group {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+  }
+  .topbar-btn-group .btn {
+    width: 100%;
+    min-height: 40px;
+    padding: 8px 10px !important;
+    font-size: 0.8rem;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.25;
+  }
+  #waghor-user-badge {
+    width: 100%;
+    max-width: 100%;
+    display: flex;
+    justify-content: flex-start;
+  }
+  #waghor-user-badge > * {
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+}
+
+/* Fix mobile/tablet stuck scroll: never sticky-lock preview-column in single-column mode */
+@media (max-width: 1080px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .preview-column {
+    position: static !important;
+    top: auto !important;
+    z-index: auto !important;
+  }
+  .preview-column .sign-stage-wrap {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+}
+
+/* Clean mobile spacing, sliders & export buttons */
+@media (max-width: 720px) {
+  .workspace {
+    padding: 10px max(10px, env(safe-area-inset-right)) 24px max(10px, env(safe-area-inset-left));
+    gap: 12px;
+  }
+  .card {
+    border-radius: 14px;
+  }
+  .card-body {
+    padding: 12px;
+  }
+  .preview-toolbar {
+    gap: 8px;
+    margin-bottom: 10px !important;
+  }
+  .segmented {
+    max-width: 100%;
+  }
+  .segmented button {
+    padding: 6px 10px;
+    font-size: 0.76rem;
+  }
+  .dim-badge {
+    font-size: 0.72rem;
+    padding: 4px 10px;
+    white-space: normal;
+  }
+  .sign-stage-wrap {
+    padding: 8px;
+    border-radius: 12px;
+  }
+  .quick-crop-bar {
+    padding: 10px;
+    gap: 10px;
+  }
+  .quick-crop-top {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+  .quick-crop-top > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    width: 100%;
+  }
+  .quick-crop-top .btn.btn-sm {
+    min-height: 36px;
+    padding: 6px 10px !important;
+    font-size: 0.76rem;
+    flex: 1 1 auto;
+  }
+  .quick-crop-bar .hint {
+    font-size: 0.72rem;
+    line-height: 1.45;
+    white-space: normal;
+    word-break: break-word;
+  }
+  .quick-crop-sliders {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .qc-item {
+    grid-template-columns: 74px minmax(0, 1fr) 44px;
+    gap: 6px;
+    font-size: 0.75rem;
+  }
+  .export-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .export-bar .export-group {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .export-bar .export-group:last-child {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .export-bar .btn {
+    width: 100%;
+    min-height: 40px;
+    padding: 8px 6px !important;
+    font-size: 0.78rem;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.25;
+  }
+}
+</style>
 <style id="waghor-no-zoom-css">*,*::before,*::after{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y;}html,body{touch-action:pan-x pan-y!important;-ms-touch-action:pan-x pan-y!important;}@supports (-webkit-touch-callout:none){input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:max(16px,1em)!important;}}</style><script id="waghor-no-zoom-js">(function(){var o={passive:false,capture:true};var p=function(e){if(e.cancelable!==false)e.preventDefault();};var t=function(e){if((e.touches&&e.touches.length>1)||(typeof e.scale==="number"&&e.scale!==1)){if(e.cancelable!==false)e.preventDefault();}};["gesturestart","gesturechange","gestureend"].forEach(function(ev){document.addEventListener(ev,p,o);window.addEventListener(ev,p,o);});document.addEventListener("touchstart",t,o);document.addEventListener("touchmove",t,o);})();</script>
 </head>
 <body>
   <div id="offlineBanner" role="status" aria-live="polite">ไม่มีการเชื่อมต่ออินเทอร์เน็ต กำลังแสดงข้อมูลที่บันทึกไว้ในเครื่อง</div>
-  <header class="topbar">
-    <div class="brand">
-      <div class="brand-icon" aria-hidden="true">
-        <img src="../WaghorHub/icons/app-aqua-tag.png?v=1" alt="AquaTag" width="40" height="40" style="width:100%;height:100%;object-fit:contain;display:block;" />
+  <header class="topbar" id="appTopbar">
+    <div class="topbar-main">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <img src="../WaghorHub/icons/app-aqua-tag.png?v=1" alt="AquaTag" width="40" height="40" style="width:100%;height:100%;object-fit:contain;display:block;" />
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">Waghor AquaTag</div>
+          <div class="brand-sub">ระบบสร้างป้ายชื่อสัตว์น้ำ พิพิธภัณฑ์สัตว์น้ำหว้ากอ</div>
+        </div>
       </div>
-      <div>
-        <div class="brand-title">Waghor AquaTag</div>
-        <div class="brand-sub">ระบบสร้างป้ายชื่อสัตว์น้ำ พิพิธภัณฑ์สัตว์น้ำหว้ากอ</div>
-      </div>
+      <button class="topbar-menu-toggle" id="btnToggleTopbarMenu" type="button" aria-expanded="false" aria-controls="topbarActionsPanel" aria-label="เปิดหรือย่อแถบเครื่องมือด้านบน">
+        <span class="status-dot" id="topbarMiniDot" aria-hidden="true"></span>
+        <span class="topbar-toggle-label">เครื่องมือ</span>
+        <span class="topbar-toggle-chevron" aria-hidden="true">▾</span>
+      </button>
     </div>
 
-    <div class="topbar-actions">
-      <div class="status-pill" id="cloudStatusPill">
-        <span class="status-dot" id="cloudStatusDot"></span>
-        <span id="cloudStatusText">โหมดออฟไลน์ / ตัวอย่าง</span>
+    <div class="topbar-actions" id="topbarActionsPanel">
+      <div class="topbar-status-row">
+        <div class="status-pill" id="cloudStatusPill">
+          <span class="status-dot" id="cloudStatusDot"></span>
+          <span id="cloudStatusText">โหมดออฟไลน์ / ตัวอย่าง</span>
+        </div>
+        <button class="waghor-sync-pill-btn hidden" id="btnCloudRetry" type="button">ลองซิงค์ใหม่</button>
+        <button class="waghor-sync-pill-btn outbox hidden" id="outboxSyncBtn" type="button" aria-label="ซิงก์คิวค้าง"></button>
       </div>
-      <button class="waghor-sync-pill-btn hidden" id="btnCloudRetry" type="button">ลองซิงค์ใหม่</button>
-      <button class="waghor-sync-pill-btn outbox hidden" id="outboxSyncBtn" type="button" aria-label="ซิงก์คิวค้าง"></button>
-      <button class="btn btn-ghost-light" id="btnSyncAquaLog" type="button">ซิงค์ AquaCodex</button>
-      <button class="btn btn-ghost-light" id="btnAutoMatchDriveTop" type="button">ดึงรูปจาก Drive</button>
-      <button class="btn btn-amber" id="btnOpenBatch" type="button">Batch Export (.ZIP)</button>
-      <button class="btn btn-ghost-light" id="btnOpenSettings" type="button">ตั้งค่า Cloud</button>
+      <div class="topbar-btn-group">
+        <button class="btn btn-ghost-light" id="btnSyncAquaLog" type="button">ซิงค์ AquaCodex</button>
+        <button class="btn btn-ghost-light" id="btnAutoMatchDriveTop" type="button">ดึงรูปจาก Drive</button>
+        <button class="btn btn-amber" id="btnOpenBatch" type="button">Batch Export (.ZIP)</button>
+        <button class="btn btn-ghost-light" id="btnOpenSettings" type="button">ตั้งค่า Cloud</button>
+      </div>
       <div id="waghor-user-badge"></div>
     </div>
   </header>
@@ -7469,6 +7738,59 @@
     cleanup();
     if (activeTl) { try { activeTl.kill(); } catch (_) {} activeTl = null; }
   });
+})();
+</script>
+<script id="waghor-topbar-collapse-js">
+(function () {
+  var topbar = document.getElementById('appTopbar');
+  var toggleBtn = document.getElementById('btnToggleTopbarMenu');
+  var panel = document.getElementById('topbarActionsPanel');
+  var mainDot = document.getElementById('cloudStatusDot');
+  var miniDot = document.getElementById('topbarMiniDot');
+
+  function setMenuOpen(open) {
+    if (!topbar || !toggleBtn) return;
+    topbar.classList.toggle('is-menu-open', open);
+    toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  if (toggleBtn && topbar) {
+    toggleBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      setMenuOpen(!topbar.classList.contains('is-menu-open'));
+    });
+
+    if (panel) {
+      panel.addEventListener('click', function (e) {
+        var btn = e.target && e.target.closest ? e.target.closest('.topbar-btn-group button') : null;
+        if (btn && window.innerWidth <= 960) {
+          setMenuOpen(false);
+        }
+      });
+    }
+
+    document.addEventListener('click', function (e) {
+      if (topbar.classList.contains('is-menu-open') && !topbar.contains(e.target)) {
+        setMenuOpen(false);
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && topbar.classList.contains('is-menu-open')) {
+        setMenuOpen(false);
+      }
+    });
+  }
+
+  function syncDot() {
+    if (mainDot && miniDot) {
+      miniDot.className = mainDot.className;
+    }
+  }
+  syncDot();
+  if (mainDot && miniDot && window.MutationObserver) {
+    new MutationObserver(syncDot).observe(mainDot, { attributes: true, attributeFilter: ['class'] });
+  }
 })();
 </script>
 
