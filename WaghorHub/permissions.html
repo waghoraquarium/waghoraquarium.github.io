@@ -491,6 +491,53 @@
     .badge-me { background: var(--ok-bg); color: var(--ok-ink); }
     .staff-actions { display: flex; gap: 5px; margin-top: 7px; }
 
+    /* Dedicated Push Groups Column (First Data Column) */
+    table.matrix thead th.col-push {
+      min-width: 158px;
+      background: #E8F1F7;
+      border-right: 1px solid var(--border-strong);
+    }
+    table.matrix tbody td.col-push {
+      min-width: 158px;
+      max-width: 210px;
+      padding: 8px 10px;
+      text-align: left;
+      border-right: 1px solid var(--border-subtle);
+      background: #FBFDFF;
+    }
+    table.matrix tbody tr.row-inactive td.col-push { background: #F8FAFC; }
+    .push-cell-btn {
+      width: 100%;
+      min-height: 34px;
+      padding: 5px 8px;
+      border-radius: 9px;
+      border: 1px dashed transparent;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      transition:
+        background-color var(--dur-fast) ease,
+        border-color var(--dur-fast) ease,
+        transform var(--dur-instant) var(--ease-out-expo);
+    }
+    .push-cell-btn:active { transform: scale(0.98); }
+    @media (hover: hover) and (pointer: fine) {
+      .push-cell-btn:hover {
+        background: var(--special-bg);
+        border-color: #A5B4FC;
+      }
+    }
+    .push-empty {
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
     /* Perm Select Pill */
     .perm-select {
       font-family: inherit;
@@ -1137,6 +1184,26 @@
     </div>
   </div>
 
+  <!-- Quick Push Groups Modal -->
+  <div class="modal-backdrop" id="pushModal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="pushModalTitle" style="max-width:440px;">
+      <div class="modal-head">
+        <h2 id="pushModalTitle">กลุ่มรับการแจ้งเตือน (Push Groups)</h2>
+        <button type="button" class="btn btn-ghost btn-icon" data-close="pushModal" aria-label="ปิดหน้าต่าง">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
+      <p id="pushModalTargetText" class="modal-desc"></p>
+      <div class="chip-group" id="quickPushChips"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close="pushModal">ยกเลิก</button>
+        <button type="button" class="btn btn-primary" id="btnSaveQuickPush">บันทึกกลุ่มแจ้งเตือน</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="../shared/auth/waghor_auth.js?v=20261231" onerror="window.__WAGHOR_DEMO_FALLBACK__=true"></script>
@@ -1164,6 +1231,7 @@
         dirty: new Map(), // key: "STAFF_ID::Perm_Col" -> { staff_id, full_name, perm_column, app_name, prev_level, perm_level }
         editingStaffId: null,
         templateTargetStaffId: null,
+        pushModalStaffId: null,
         lastFocusedEl: null,
         demoPasskeys: {
           STF002: [{ credential_id: 'pk-iphone-16pro-01', device_label: 'iPhone 16 Pro (Safari)', created_at: '2026-12-20T09:10:00Z', last_used: '2026-12-31T08:05:00Z', is_active: 1 }],
@@ -1420,6 +1488,16 @@
         thStaff.className = 'col-staff';
         thStaff.textContent = `เจ้าหน้าที่ (${users.length})`;
         trHead.appendChild(thStaff);
+        const thPush = document.createElement('th');
+        thPush.className = 'col-push';
+        const pushCat = document.createElement('span');
+        pushCat.className = 'th-cat';
+        pushCat.textContent = 'แจ้งเตือน';
+        const pushName = document.createElement('span');
+        pushName.textContent = 'Push Groups';
+        thPush.appendChild(pushCat);
+        thPush.appendChild(pushName);
+        trHead.appendChild(thPush);
 
         const catLabel = { exhibit: 'จัดแสดง', visitor: 'ผู้ชม', media: 'สื่อ', admin: 'บริหาร' };
         for (const app of apps) {
@@ -1439,7 +1517,7 @@
           const trEmpty = document.createElement('tr');
           trEmpty.className = 'row-empty';
           const tdEmpty = document.createElement('td');
-          tdEmpty.colSpan = Math.max(1, apps.length + 1);
+          tdEmpty.colSpan = Math.max(2, apps.length + 2);
 
           const wrap = document.createElement('div');
           wrap.className = 'empty-state';
@@ -1516,12 +1594,7 @@
             offBadge.textContent = 'ปิดใช้งาน';
             metaDiv.appendChild(offBadge);
           }
-          for (const pg of user.push_groups || []) {
-            const pgBadge = document.createElement('span');
-            pgBadge.className = 'badge badge-push';
-            pgBadge.textContent = '#' + pg;
-            metaDiv.appendChild(pgBadge);
-          }
+
           tdStaff.appendChild(metaDiv);
 
           const actDiv = document.createElement('div');
@@ -1542,6 +1615,31 @@
           actDiv.appendChild(btnTpl);
           tdStaff.appendChild(actDiv);
           tr.appendChild(tdStaff);
+
+          const tdPush = document.createElement('td');
+          tdPush.className = 'col-push';
+          const pushBtn = document.createElement('button');
+          pushBtn.type = 'button';
+          pushBtn.className = 'push-cell-btn';
+          pushBtn.title = 'คลิกเพื่อแก้ไขกลุ่มรับการแจ้งเตือน (Push Groups)';
+          pushBtn.setAttribute('aria-label', `แก้ไข Push Groups ของ ${user.full_name}`);
+          const groups = user.push_groups || [];
+          if (groups.length === 0) {
+            const emptySpan = document.createElement('span');
+            emptySpan.className = 'push-empty';
+            emptySpan.textContent = '— เพิ่มกลุ่ม';
+            pushBtn.appendChild(emptySpan);
+          } else {
+            for (const pg of groups) {
+              const pgBadge = document.createElement('span');
+              pgBadge.className = 'badge badge-push';
+              pgBadge.textContent = '#' + pg;
+              pushBtn.appendChild(pgBadge);
+            }
+          }
+          pushBtn.addEventListener('click', () => openPushModal(user.staff_id, pushBtn));
+          tdPush.appendChild(pushBtn);
+          tr.appendChild(tdPush);
 
           for (const app of apps) {
             const td = document.createElement('td');
@@ -1811,6 +1909,73 @@
 
       function getSelectedPushGroups() {
         return Array.from(document.querySelectorAll('#pushChips .chip-toggle.selected')).map((b) => b.dataset.group);
+      }
+
+      function openPushModal(staffId, triggerEl = null) {
+        state.pushModalStaffId = staffId;
+        const user = state.users.find((u) => u.staff_id === staffId);
+        if (!user) return;
+        document.getElementById('pushModalTargetText').textContent =
+          `เลือกกลุ่มรับการแจ้งเตือนให้ ${user.staff_id} (${user.full_name}) — ไม่กระทบสิทธิ์เข้าใช้งานแอป`;
+        const wrap = document.getElementById('quickPushChips');
+        wrap.textContent = '';
+        const selected = new Set(user.push_groups || []);
+        for (const g of PUSH_GROUP_OPTIONS) {
+          const isSelected = selected.has(g);
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'chip-toggle' + (isSelected ? ' selected' : '');
+          b.dataset.group = g;
+          b.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+          b.textContent = '#' + g;
+          b.addEventListener('click', () => {
+            const next = b.classList.toggle('selected');
+            b.setAttribute('aria-pressed', next ? 'true' : 'false');
+            triggerHaptic(6);
+          });
+          wrap.appendChild(b);
+        }
+        openModal('pushModal', triggerEl);
+      }
+
+      async function saveQuickPush() {
+        const staffId = state.pushModalStaffId;
+        const user = state.users.find((u) => u.staff_id === staffId);
+        if (!user) return;
+        const nextGroups = Array.from(document.querySelectorAll('#quickPushChips .chip-toggle.selected')).map((b) => b.dataset.group);
+        const btn = document.getElementById('btnSaveQuickPush');
+        const origText = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = 'กำลังบันทึก...';
+        try {
+          const payload = {
+            staff_id: user.staff_id,
+            full_name: user.full_name,
+            role: user.role,
+            department: user.department || '',
+            is_active: Boolean(user.is_active),
+            push_groups: nextGroups,
+          };
+          if (state.demoMode) {
+            user.push_groups = nextGroups;
+          } else {
+            await apiFetch(`/api/admin/users/${encodeURIComponent(staffId)}`, {
+              method: 'PATCH',
+              body: JSON.stringify(payload),
+            });
+            await loadMatrix();
+          }
+          closeModal('pushModal');
+          renderMatrix();
+          triggerHaptic(12);
+          showToast(`อัปเดต Push Groups ของ ${staffId} เรียบร้อยแล้ว`);
+        } catch (err) {
+          triggerHaptic([15, 40, 15]);
+          showToast(err.message, true);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = origText;
+        }
       }
 
       function clearResetPinError() {
@@ -2245,6 +2410,7 @@
       document.getElementById('btnConfirmBatchSave').addEventListener('click', confirmBatchSave);
       document.getElementById('userForm').addEventListener('submit', onSubmitUserForm);
       document.getElementById('btnResetPin').addEventListener('click', onResetPin);
+      document.getElementById('btnSaveQuickPush').addEventListener('click', saveQuickPush);
       document.getElementById('fResetPin').addEventListener('input', clearResetPinError);
 
       document.querySelectorAll('[data-close]').forEach((btn) => {
