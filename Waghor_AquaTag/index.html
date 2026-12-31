@@ -4183,6 +4183,18 @@
       `).join('');
     }
 
+    function extractGoogleDriveFileId(url) {
+      const s = String(url || '').trim();
+      if (!s) return '';
+      let m = s.match(/^https:\/\/lh3\.googleusercontent\.com\/d\/([a-zA-Z0-9_-]{10,})/i);
+      if (m) return m[1];
+      m = s.match(/^https:\/\/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]{10,})/i);
+      if (m) return m[1];
+      m = s.match(/^https:\/\/drive\.google\.com\/(?:uc|thumbnail|open)\?[^#]*\bid=([a-zA-Z0-9_-]{10,})/i);
+      if (m) return m[1];
+      return '';
+    }
+
     async function ensureSignImageLoaded(sign) {
       if (!sign || !state.gasUrl) return false;
       const tasks = [];
@@ -4214,18 +4226,24 @@
       } else if (!sign.photo_file_id && !sign.photo_data && !sign._photoCleared && sign.codex_photo_url) {
         // Auto-load AquaCodex photo via CORS-free backend proxy so Canvas export never taints
         const url = sign.codex_photo_url;
-        if (state.imageCache[url]) {
-          sign.photo_data = state.imageCache[url];
+        const codexDriveId = extractGoogleDriveFileId(url);
+        const cachedUri = state.imageCache[url] || (codexDriveId ? state.imageCache[codexDriveId] : '');
+        if (cachedUri) {
+          sign.photo_data = cachedUri;
           sign.photo_source = 'codex';
           if (!sign.photo_credit && sign.codex_photo_credit) sign.photo_credit = sign.codex_photo_credit;
           loadedAny = true;
         } else {
+          const fetchPromise = codexDriveId
+            ? callGas('getImageBase64', { fileId: codexDriveId }).catch(() => callGas('fetchExternalImageBase64', { url }))
+            : callGas('fetchExternalImageBase64', { url });
           tasks.push(
-            callGas('fetchExternalImageBase64', { url })
+            fetchPromise
               .then(res => {
-                const uri = res && res.dataUri;
+                const uri = res && (res.dataUri || res.dataUrl);
                 if (uri) {
                   state.imageCache[url] = uri;
+                  if (codexDriveId) state.imageCache[codexDriveId] = uri;
                   if (!sign.photo_file_id && !sign._photoCleared && sign.codex_photo_url === url) {
                     sign.photo_data = uri;
                     sign.photo_source = 'codex';

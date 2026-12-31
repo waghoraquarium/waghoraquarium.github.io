@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'waghor-aquacodex-';
-const CACHE_NAME = `${CACHE_PREFIX}v1.1.11`;
+const CACHE_NAME = `${CACHE_PREFIX}v1.1.13`;
 const APP_SHELL = [
   './index.html',
   './manifest.json',

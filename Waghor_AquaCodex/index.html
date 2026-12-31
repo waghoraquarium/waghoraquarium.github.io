@@ -15,7 +15,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../shared/auth/waghor_auth.css?v=20261228">
+  <link rel="stylesheet" href="../shared/auth/waghor_auth.css?v=20261231">
+  <script>
+    (function () {
+      try {
+        if (new URLSearchParams(window.location.search).get('mode') === 'visitor') {
+          document.documentElement.classList.add('is-visitor-mode');
+        }
+      } catch (e) {}
+    })();
+  </script>
   <style id="waghor-aquacodex-static">
     :root {
       --navy-900: #0B2545;
@@ -38,6 +47,11 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html.is-visitor-mode #btnAdminLogin,
+    html.is-visitor-mode #adminBar,
+    html.is-visitor-mode #statMissingWrap,
+    html.is-visitor-mode #editModal { display: none !important; }
     html, body {
       margin: 0; padding: 0;
       background: var(--surface);
@@ -807,7 +821,7 @@
   <div class="toast" id="toastEl" role="status" aria-live="polite"></div>
 
   <script src="../shared/data/aquacodex_fallback.js?v=20261231"></script>
-  <script src="../shared/auth/waghor_auth.js?v=20261228" defer></script>
+  <script src="../shared/auth/waghor_auth.js?v=20261231" defer></script>
   <script>
 (function () {
   'use strict';
@@ -979,8 +993,11 @@
     if (!profile) return false;
     const role = String(profile.role || '').trim().toUpperCase();
     if (role === 'ADMIN') return true;
-    if (profile.permissions && profile.permissions[APP_CONFIG.APP_PERM] === true) return true;
-    return false;
+    const perms = profile.permissions || {};
+    const val = perms[APP_CONFIG.APP_PERM];
+    if (val === true) return true;
+    const norm = String(val === null || val === undefined ? '' : val).trim().toUpperCase();
+    return norm === 'TRUE' || norm === 'EDIT';
   }
 
   function normalizeAuthSession(sessionOrProfile) {
@@ -1029,13 +1046,20 @@
   })();
 
   function applyVisitorReadOnlyMode() {
+    document.documentElement.classList.add('is-visitor-mode');
     state.isAdmin = false;
     state.profile = null;
     state.sessionToken = '';
     state.onlyMissing = false;
     document.body.classList.remove('is-admin');
-    if (els.adminBar) els.adminBar.hidden = true;
-    if (els.btnAdminLogin) els.btnAdminLogin.hidden = true;
+    if (els.adminBar) {
+      els.adminBar.hidden = true;
+      els.adminBar.remove();
+    }
+    if (els.btnAdminLogin) {
+      els.btnAdminLogin.hidden = true;
+      els.btnAdminLogin.remove();
+    }
     if (els.statMissingWrap) els.statMissingWrap.hidden = true;
     const backBtn = document.getElementById('btnBackVisitor');
     if (backBtn) backBtn.hidden = false;
@@ -1092,6 +1116,7 @@
   }
 
   function triggerAdminLogin() {
+    if (IS_VISITOR_MODE) return;
     if (window.WaghorAuth && typeof window.WaghorAuth.forceRelogin === 'function') {
       Promise.resolve(window.WaghorAuth.forceRelogin('')).catch(function () {});
     } else if (window.WaghorAuth && typeof window.WaghorAuth.openLogin === 'function') {

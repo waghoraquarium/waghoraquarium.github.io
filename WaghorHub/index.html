@@ -43,7 +43,7 @@
   <link rel="preconnect" href="https://waghor-api-gateway.waghoraquarium.workers.dev" crossorigin />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../shared/auth/waghor_auth.css?v=20261228" />
+  <link rel="stylesheet" href="../shared/auth/waghor_auth.css?v=20261231" />
   <script src="../shared/auth/waghor_auth.js?v=20261231"></script>
 
   <style>
@@ -3863,8 +3863,15 @@ header.app-header .header-actions {
   header.app-header #netStatus { padding: 0 8px !important; min-width: 34px !important; justify-content: center !important; }
 }
 @media (max-width: 420px) {
-  header.app-header #netStatus { display: none !important; }
   header.app-header .header-actions { gap: 4px !important; }
+}
+@media (max-width: 768px) {
+  html.is-standalone header.app-header #openInboxBtn { display: none !important; }
+}
+#hrProfilePopover .hr-pop-item[hidden],
+#hrPopAdminSection[hidden],
+#hrPopLogoutDivider[hidden] {
+  display: none !important;
 }
 
 /* ===== OPTION 4: PROFILE POPOVER MENU (Push + Face ID + Theme + Logout) ===== */
@@ -7478,19 +7485,6 @@ html[data-theme="dark"] #aiPreviewWrap {
           <span class="status-chip" id="netStatus" role="status" aria-live="polite">
             <span class="status-dot"></span><span class="status-label">ออนไลน์</span>
           </span>
-          <button type="button" class="icon-btn" id="themeToggleBtn" role="switch" aria-checked="false" aria-label="สลับโหมดสว่างและมืด" data-tip="โหมดมืด / สว่าง" data-waghor-theme-toggle>
-            <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-            <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-          </button>
-          <button class="icon-btn hide-in-standalone" id="openInstallGuide" aria-label="วิธีติดตั้งแอป" data-tip="วิธีติดตั้งลงมือถือ">
-            <svg><use href="#i-download"/></svg>
-          </button>
-          <button class="icon-btn" id="openSyncModalBtn" aria-label="ซิงก์เว็บขึ้น GitHub" data-tip="ซิงก์เว็บขึ้น GitHub (Admin)" hidden>
-            <svg><use href="#i-refresh"/></svg>
-          </button>
-          <button type="button" class="icon-btn" id="openAuditLogsBtn" aria-label="Admin Bay ศูนย์ควบคุมผู้ดูแลระบบ" data-tip="Admin Bay (ผู้ดูแลระบบ)" hidden>
-            <svg><use href="#i-check-list"/></svg>
-          </button>
           <button class="icon-btn inbox-bell-btn" id="openInboxBtn" aria-label="การแจ้งเตือน" data-tip="กล่องแจ้งเตือน 3 วัน" hidden>
             <svg><use href="#i-bell"/></svg>
             <span class="inbox-badge" id="inboxBadge" hidden></span>
@@ -7508,6 +7502,13 @@ html[data-theme="dark"] #aiPreviewWrap {
                 <div class="hr-pop-role" id="hrPopRole">ระบบปฏิบัติการเจ้าหน้าที่</div>
               </div>
               <div class="hr-pop-section-label">ตั้งค่าอุปกรณ์นี้</div>
+              <button type="button" class="hr-pop-item" id="themeToggleBtn" role="switch" aria-checked="false" aria-label="สลับโหมดสว่างและมืด" data-waghor-theme-toggle>
+                <span class="hr-pop-item-text">
+                  <span class="hr-pop-item-title">โหมดมืด / สว่าง</span>
+                  <span class="hr-pop-item-sub" id="hrPopThemeSub">โหมดสว่าง — แตะเพื่อสลับธีม</span>
+                </span>
+                <span class="hr-pop-badge" id="hrPopThemeBadge">สว่าง</span>
+              </button>
               <button type="button" class="hr-pop-item" id="hrPopPushBtn" role="menuitem">
                 <span class="hr-pop-item-text">
                   <span class="hr-pop-item-title">แจ้งเตือนมือถือ</span>
@@ -7522,14 +7523,32 @@ html[data-theme="dark"] #aiPreviewWrap {
                 </span>
                 <span class="hr-pop-badge" id="hrPopBioBadge">ตั้งค่า</span>
               </button>
-              <button type="button" class="hr-pop-item" id="hrPopAuditLogsBtn" role="menuitem" hidden>
+              <button type="button" class="hr-pop-item hide-in-standalone" id="openInstallGuide" role="menuitem">
                 <span class="hr-pop-item-text">
-                  <span class="hr-pop-item-title">Admin Bay</span>
-                  <span class="hr-pop-item-sub">ศูนย์ควบคุมผู้ดูแลระบบ</span>
+                  <span class="hr-pop-item-title">วิธีติดตั้งแอป</span>
+                  <span class="hr-pop-item-sub">เพิ่มลงหน้าจอหลักมือถือ</span>
                 </span>
-                <span class="hr-pop-badge">ADMIN</span>
+                <span class="hr-pop-badge">ติดตั้ง</span>
               </button>
-              <div class="hr-pop-divider" role="separator"></div>
+              <div id="hrPopAdminSection" hidden>
+                <div class="hr-pop-divider" role="separator"></div>
+                <div class="hr-pop-section-label">ผู้ดูแลระบบ (ADMIN)</div>
+                <button type="button" class="hr-pop-item" id="hrPopAuditLogsBtn" role="menuitem" hidden>
+                  <span class="hr-pop-item-text">
+                    <span class="hr-pop-item-title">Admin Bay</span>
+                    <span class="hr-pop-item-sub">ศูนย์ควบคุมผู้ดูแลระบบ · Audit Log</span>
+                  </span>
+                  <span class="hr-pop-badge">ADMIN</span>
+                </button>
+                <button type="button" class="hr-pop-item" id="hrPopSyncBtn" role="menuitem" hidden>
+                  <span class="hr-pop-item-text">
+                    <span class="hr-pop-item-title">ซิงก์เว็บขึ้น GitHub</span>
+                    <span class="hr-pop-item-sub">อัปเดตหน้าเว็บจาก Google Drive</span>
+                  </span>
+                  <span class="hr-pop-badge">SYNC</span>
+                </button>
+              </div>
+              <div class="hr-pop-divider" id="hrPopLogoutDivider" role="separator"></div>
               <button type="button" class="hr-pop-item is-danger" id="hrPopLogoutBtn" role="menuitem">
                 <span class="hr-pop-item-text"><span class="hr-pop-item-title">ออกจากระบบ</span></span>
               </button>
@@ -9119,10 +9138,7 @@ html[data-theme="dark"] #aiPreviewWrap {
       if (!HUB_CONFIG.openLinksInNewTab) return false;
       try {
         const parsed = new URL(url, location.href);
-        const isSameOrigin = parsed.origin === location.origin;
-        const isStandalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches)
-          || window.navigator.standalone === true;
-        if (isSameOrigin && isStandalone) return false;
+        if (parsed.origin === location.origin) return false;
       } catch {}
       return true;
     }
@@ -11975,7 +11991,7 @@ html[data-theme="dark"] #aiPreviewWrap {
     }
 
     function initAdminAuditLogsPanel() {
-      const openBtn = $("#openAuditLogsBtn");
+      const openBtn = $("#hrPopAuditLogsBtn");
       const modal = $("#auditLogsModal");
       const closeBtn = $("#closeAuditLogsModal");
       const form = $("#auditFilterForm");
@@ -12323,7 +12339,7 @@ html[data-theme="dark"] #aiPreviewWrap {
     }
 
     function initAdminSyncPanel() {
-      const openBtn = $("#openSyncModalBtn");
+      const openBtn = $("#hrPopSyncBtn");
       const modal = $("#syncModal");
       const closeBtn = $("#closeSyncModal");
       const urlInput = $("#syncWebAppUrlInput");
@@ -12785,9 +12801,9 @@ html[data-theme="dark"] #aiPreviewWrap {
       const logoutBtn = $("#heroLogoutBtn");
       const pairEl = $("#hubActionPair");
       const statUnreadWrap = $("#statUnreadWrap");
-      const syncBtn = $("#openSyncModalBtn");
-      const auditBtn = $("#openAuditLogsBtn");
+      const syncPopBtn = $("#hrPopSyncBtn");
       const auditPopBtn = $("#hrPopAuditLogsBtn");
+      const adminSection = $("#hrPopAdminSection");
       const timeGreet = getTimeGreetingPrefix();
 
       if (currentUser) {
@@ -12813,10 +12829,11 @@ html[data-theme="dark"] #aiPreviewWrap {
         if (logoutBtn) logoutBtn.hidden = false;
         if (pairEl) pairEl.hidden = false;
         if (statUnreadWrap) statUnreadWrap.hidden = false;
-        if (syncBtn) syncBtn.hidden = !isSyncAdminUser(currentUser);
+        const canSync = isSyncAdminUser(currentUser);
         const canViewAudit = isAuditAdminUser(currentUser);
-        if (auditBtn) auditBtn.hidden = !canViewAudit;
+        if (syncPopBtn) syncPopBtn.hidden = !canSync;
         if (auditPopBtn) auditPopBtn.hidden = !canViewAudit;
+        if (adminSection) adminSection.hidden = !(canSync || canViewAudit);
       } else {
         if (metaEl) metaEl.hidden = true;
         if (greetEl) greetEl.textContent = `${timeGreet} ทีมพิพิธภัณฑ์สัตว์น้ำหว้ากอ`;
@@ -12825,9 +12842,9 @@ html[data-theme="dark"] #aiPreviewWrap {
         if (logoutBtn) logoutBtn.hidden = true;
         if (pairEl) pairEl.hidden = true;
         if (statUnreadWrap) statUnreadWrap.hidden = true;
-        if (syncBtn) syncBtn.hidden = true;
-        if (auditBtn) auditBtn.hidden = true;
+        if (syncPopBtn) syncPopBtn.hidden = true;
         if (auditPopBtn) auditPopBtn.hidden = true;
+        if (adminSection) adminSection.hidden = true;
         const auditModalEl = $("#auditLogsModal");
         if (auditModalEl && auditModalEl.classList.contains("open")) closeModalEl(auditModalEl);
       }
@@ -16343,16 +16360,28 @@ html[data-theme="dark"] #aiPreviewWrap {
 
     function buildLogCardModel(raw) {
       const s = raw && typeof raw === "object" ? raw : {};
+      let tankId = s.tank_id || "";
+      let tankName = s.tank_name || "";
+      if (!tankId && Array.isArray(aiWorklogState.allowedTanks)) {
+        const owned = aiWorklogState.allowedTanks.filter(t => t && t.is_mine === true);
+        if (owned.length === 1) {
+          tankId = owned[0].tank_id || "";
+          tankName = owned[0].tank_name || tankId;
+        }
+      }
       return {
         uid: "log_" + (aiWorklogState.cardSeq++),
         enabled: true,
         saved: false,
         found_date: s.found_date || new Date().toISOString().slice(0, 10),
-        tank_id: s.tank_id || "",
-        tank_name: s.tank_name || "",
+        tank_id: tankId,
+        tank_name: tankName,
+        species_id: s.species_id || "",
         species_name: s.species_name || "",
         qty: Math.max(1, parseInt(s.qty, 10) || 1),
-        note: s.note || ""
+        note: s.note || "",
+        is_colleague_tank: Boolean(s.is_colleague_tank),
+        tank_owner_staff_id: s.tank_owner_staff_id || ""
       };
     }
 
@@ -16470,12 +16499,34 @@ html[data-theme="dark"] #aiPreviewWrap {
 
     function createAquaLogCardDom(card) {
       const wrap = createSimpleAppCardFrame(card, "AquaLog", "bg-blue-100 text-blue-900", `แจ้งเตือนสัตว์น้ำตาย (รอตัดล็อต)`, "border-blue-200");
+      const colleagueBanner = makeEl("div", "mb-2 px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-medium leading-snug");
+      const updateColleagueBanner = () => {
+        const tid = String(card.tank_id || "").trim().toUpperCase();
+        const myOwnedIds = (Array.isArray(aiWorklogState.allowedTanks) ? aiWorklogState.allowedTanks : [])
+          .filter(t => t && t.is_mine === true)
+          .map(t => String(t.tank_id || "").trim().toUpperCase());
+        const isOtherTank = Boolean(card.is_colleague_tank) || (tid && myOwnedIds.length > 0 && !myOwnedIds.includes(tid));
+        if (isOtherTank && tid) {
+          const ownerSuffix = card.tank_owner_staff_id ? ` (${card.tank_owner_staff_id})` : "";
+          colleagueBanner.textContent = `แจ้งเตือนแทนเพื่อนร่วมงาน ตู้ ${tid}${ownerSuffix} — ระบบจะส่งเข้าคิวรอตัดล็อตให้เจ้าของตู้ตัวจริง (ยังไม่ตัดสต็อก)`;
+          colleagueBanner.hidden = false;
+        } else {
+          colleagueBanner.hidden = true;
+        }
+      };
+      updateColleagueBanner();
+
       const grid = makeEl("div", "grid grid-cols-1 sm:grid-cols-3 gap-2");
       const tInp = document.createElement("input");
       tInp.type = "text"; tInp.placeholder = "รหัสตู้ (เช่น B4)";
       tInp.className = "ai-wl-input min-h-[44px] px-3 rounded-xl text-base";
       tInp.value = card.tank_id;
-      tInp.addEventListener("input", () => { card.tank_id = tInp.value.trim(); });
+      tInp.addEventListener("input", () => {
+        card.tank_id = tInp.value.trim();
+        card.is_colleague_tank = false;
+        card.tank_owner_staff_id = "";
+        updateColleagueBanner();
+      });
 
       const spInp = document.createElement("input");
       spInp.type = "text"; spInp.placeholder = "ชื่อชนิดสัตว์น้ำ";
@@ -16490,6 +16541,7 @@ html[data-theme="dark"] #aiPreviewWrap {
       qInp.addEventListener("input", () => { card.qty = Math.max(1, parseInt(qInp.value, 10) || 1); });
 
       grid.appendChild(tInp); grid.appendChild(spInp); grid.appendChild(qInp);
+      wrap.appendChild(colleagueBanner);
       wrap.appendChild(grid);
       return wrap;
     }
@@ -18850,20 +18902,32 @@ html[data-theme="dark"] #aiPreviewWrap {
       const popPushBtn = document.getElementById("hrPopPushBtn");
       const popBioBtn = document.getElementById("hrPopBioBtn");
       const popAuditBtn = document.getElementById("hrPopAuditLogsBtn");
+      const popSyncBtn = document.getElementById("hrPopSyncBtn");
+      const popInstallBtn = document.getElementById("openInstallGuide");
       const popLogoutBtn = document.getElementById("hrPopLogoutBtn");
 
       if (popPushBtn) popPushBtn.addEventListener("click", () => { if (nativePush) nativePush.click(); });
       if (popBioBtn) popBioBtn.addEventListener("click", () => { if (nativeBio) nativeBio.click(); });
-      if (popAuditBtn) popAuditBtn.addEventListener("click", () => {
-        setPopover(false);
-        const openAudit = document.getElementById("openAuditLogsBtn");
-        if (openAudit && !openAudit.hidden) openAudit.click();
-      });
+      if (popAuditBtn) popAuditBtn.addEventListener("click", () => { setPopover(false); });
+      if (popSyncBtn) popSyncBtn.addEventListener("click", () => { setPopover(false); });
+      if (popInstallBtn) popInstallBtn.addEventListener("click", () => { setPopover(false); });
       if (popLogoutBtn) popLogoutBtn.addEventListener("click", () => {
         setPopover(false);
         if (nativeLogout) nativeLogout.click();
         else if (window.WaghorAuth && typeof window.WaghorAuth.logout === "function") window.WaghorAuth.logout();
       });
+
+      function syncThemePopoverState() {
+        const isDark = document.documentElement.dataset.theme === "dark";
+        const tb = document.getElementById("hrPopThemeBadge");
+        const ts = document.getElementById("hrPopThemeSub");
+        const tBtn = document.getElementById("themeToggleBtn");
+        if (tb) { tb.textContent = isDark ? "มืด" : "สว่าง"; tb.classList.toggle("is-on", isDark); }
+        if (ts) ts.textContent = isDark ? "โหมดมืด — แตะเพื่อสลับเป็นโหมดสว่าง" : "โหมดสว่าง — แตะเพื่อสลับเป็นโหมดมืด";
+        if (tBtn) tBtn.setAttribute("aria-checked", String(isDark));
+      }
+      new MutationObserver(syncThemePopoverState).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+      syncThemePopoverState();
 
       function syncPopoverStates() {
         const pushTxt = pushState ? pushState.textContent.trim() : "ปิดอยู่";
