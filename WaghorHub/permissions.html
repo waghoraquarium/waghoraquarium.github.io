@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#F4F8FA" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Staff &amp; Permissions — WaghorHub Admin Bay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/auth/waghor_auth.css?v=20261231" />
+  <style>
+    :root {
+      --font-sans: 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --bg-page: #F4F8FA;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #EAF2F6;
+      --bg-tint: #E3F0F7;
+      --ink-primary: #0B2538;
+      --ink-secondary: #435E72;
+      --ink-muted: #5C7689;
+      --brand-primary: #0B557A;
+      --brand-primary-hover: #08415E;
+      --border-subtle: #D8E4EC;
+      --border-strong: #B8CDD9;
+      --ok-bg: #E6F6EF;
+      --ok-ink: #0F6B4A;
+      --view-bg: #E7F3FC;
+      --view-ink: #0B557A;
+      --edit-bg: #FEF4E2;
+      --edit-ink: #9A5B06;
+      --admin-bg: #FBE9ED;
+      --admin-ink: #9F1239;
+      --special-bg: #EEF0FF;
+      --special-ink: #3730A3;
+      --none-bg: #F1F5F9;
+      --none-ink: #64748B;
+      --dirty-ring: #D97706;
+      --danger: #BE123C;
+      --danger-bg: #FFF1F2;
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --shadow-card: 0 2px 10px rgba(11, 37, 56, 0.05);
+      --shadow-float: 0 12px 32px rgba(11, 37, 56, 0.18);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg-page);
+      color: var(--ink-primary);
+      line-height: 1.5;
+      min-height: 100dvh;
+      padding-bottom: 92px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Topbar (matches WaghorHub/visitor-stats.html) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(244, 248, 250, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 12px 20px;
+    }
+    .topbar-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand-lockup { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: var(--brand-primary); color: #fff;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .brand-title { font-size: 1rem; font-weight: 700; line-height: 1.2; }
+    .brand-sub { font-size: 0.76rem; color: var(--ink-secondary); }
+    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .demo-banner {
+      background: #FEF3C7;
+      border-bottom: 1px solid #FDE68A;
+      color: #78350F;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 8px 20px;
+      text-align: center;
+      display: none;
+    }
+    .demo-banner.visible { display: block; }
+
+    .page-shell {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 20px 20px 36px;
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+    .btn:hover:not(:disabled) { background: var(--bg-subtle); border-color: var(--border-strong); }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: var(--brand-primary); border-color: var(--brand-primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--brand-primary-hover); border-color: var(--brand-primary-hover); }
+    .btn-danger { background: var(--danger-bg); border-color: #FECDD3; color: var(--danger); }
+    .btn-danger:hover:not(:disabled) { background: #FFE4E6; border-color: #FDA4AF; }
+    .btn-sm { min-height: 30px; padding: 0 10px; font-size: 0.76rem; border-radius: 8px; }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-card);
+    }
+    .kpi-label { font-size: 0.8rem; font-weight: 600; color: var(--ink-secondary); }
+    .kpi-value { font-size: 1.7rem; font-weight: 700; color: var(--brand-primary); margin-top: 4px; line-height: 1.15; }
+    .kpi-sub { font-size: 0.75rem; color: var(--ink-muted); margin-top: 4px; }
+    .kpi-warn { color: var(--danger); font-weight: 600; }
+
+    /* Filter Toolbar */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .toolbar-left, .toolbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .input, .select {
+      font-family: inherit;
+      font-size: 0.84rem;
+      min-height: 38px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+    }
+    .input:focus, .select:focus { outline: 2px solid rgba(11, 85, 122, 0.25); border-color: var(--brand-primary); }
+    .pill-tabs {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      padding: 3px;
+      border-radius: 11px;
+      gap: 3px;
+      flex-wrap: wrap;
+    }
+    .pill-tab {
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .pill-tab.active {
+      background: var(--bg-surface);
+      color: var(--brand-primary);
+      box-shadow: 0 1px 4px rgba(11, 37, 56, 0.08);
+    }
+
+    /* Matrix Table */
+    .matrix-card { padding: 0; overflow: hidden; }
+    .matrix-scroll { overflow-x: auto; max-height: 68vh; }
+    table.matrix {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.82rem;
+    }
+    table.matrix thead th {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: #EDF4F8;
+      color: var(--ink-primary);
+      font-weight: 700;
+      text-align: center;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border-strong);
+      border-right: 1px solid var(--border-subtle);
+      white-space: nowrap;
+      min-width: 108px;
+    }
+    table.matrix thead th.col-staff {
+      left: 0;
+      z-index: 15;
+      text-align: left;
+      min-width: 265px;
+      padding-left: 16px;
+      box-shadow: 2px 0 8px rgba(11, 37, 56, 0.06);
+    }
+    .th-cat {
+      display: block;
+      font-size: 0.66rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    table.matrix tbody td {
+      padding: 8px 6px;
+      border-bottom: 1px solid var(--border-subtle);
+      border-right: 1px solid #EEF3F7;
+      text-align: center;
+      background: var(--bg-surface);
+      vertical-align: middle;
+    }
+    table.matrix tbody tr.row-inactive td { background: #F8FAFC; opacity: 0.68; }
+    table.matrix tbody td.col-staff {
+      position: sticky;
+      left: 0;
+      z-index: 5;
+      text-align: left;
+      padding: 10px 12px 10px 16px;
+      background: var(--bg-surface);
+      box-shadow: 2px 0 8px rgba(11, 37, 56, 0.05);
+    }
+    table.matrix tbody tr.row-inactive td.col-staff { background: #F8FAFC; }
+
+    .staff-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .staff-name { font-weight: 700; color: var(--ink-primary); font-size: 0.86rem; }
+    .staff-meta { font-size: 0.74rem; color: var(--ink-secondary); margin-top: 2px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .badge {
+      display: inline-flex; align-items: center;
+      padding: 1px 7px; border-radius: 999px;
+      font-size: 0.68rem; font-weight: 700;
+    }
+    .badge-role { background: var(--bg-subtle); color: var(--brand-primary); }
+    .badge-admin { background: var(--admin-bg); color: var(--admin-ink); }
+    .badge-off { background: #E2E8F0; color: #475569; }
+    .badge-push { background: #EEF2FF; color: #3730A3; font-weight: 600; }
+    .staff-actions { display: flex; gap: 4px; margin-top: 6px; }
+
+    /* Perm Select Pill */
+    .perm-select {
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      width: 96px;
+      padding: 5px 6px;
+      border-radius: 8px;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      text-align: center;
+      transition: box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .perm-select.lvl-NONE { background: var(--none-bg); color: var(--none-ink); }
+    .perm-select.lvl-VIEW { background: var(--view-bg); color: var(--view-ink); }
+    .perm-select.lvl-EDIT { background: var(--edit-bg); color: var(--edit-ink); }
+    .perm-select.lvl-ADMIN { background: var(--admin-bg); color: var(--admin-ink); }
+    .perm-select.lvl-SPECIAL { background: var(--special-bg); color: var(--special-ink); }
+    .perm-select.is-dirty {
+      border-color: var(--dirty-ring);
+      box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.22);
+    }
+
+    /* Floating Batch Save Bar */
+    .save-bar {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%) translateY(120px);
+      z-index: 40;
+      background: var(--ink-primary);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 16px;
+      box-shadow: var(--shadow-float);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      transition: transform 0.24s cubic-bezier(.22, 1, .36, 1);
+      max-width: calc(100vw - 24px);
+    }
+    .save-bar.visible { transform: translateX(-50%) translateY(0); }
+    .save-bar-count { font-size: 0.88rem; font-weight: 700; }
+    .save-bar-actions { display: flex; gap: 8px; }
+
+    /* Modal Backdrop */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(11, 37, 56, 0.56);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 560px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-float);
+      padding: 20px 22px;
+    }
+    .modal-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 14px; padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .modal-head h2 { font-size: 1.05rem; font-weight: 700; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-field { display: flex; flex-direction: column; gap: 4px; }
+    .form-field.full { grid-column: 1 / -1; }
+    .form-field label { font-size: 0.78rem; font-weight: 600; color: var(--ink-secondary); }
+    .modal-foot {
+      display: flex; justify-content: flex-end; gap: 8px;
+      margin-top: 18px; padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    /* Diff List */
+    .diff-list { display: flex; flex-direction: column; gap: 8px; max-height: 46vh; overflow-y: auto; }
+    .diff-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 9px 12px; border-radius: 10px; background: var(--bg-page);
+      border: 1px solid var(--border-subtle); font-size: 0.82rem;
+    }
+    .diff-arrow { font-weight: 700; white-space: nowrap; }
+
+    /* Push Tag Chips */
+    .chip-group { display: flex; gap: 6px; flex-wrap: wrap; }
+    .chip-toggle {
+      font-family: inherit; font-size: 0.76rem; font-weight: 600;
+      padding: 5px 10px; border-radius: 999px;
+      border: 1px solid var(--border-strong); background: var(--bg-surface);
+      color: var(--ink-secondary); cursor: pointer;
+    }
+    .chip-toggle.selected {
+      background: var(--special-bg); border-color: #818CF8; color: var(--special-ink);
+    }
+
+    /* Passkey list */
+    .pk-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; border: 1px solid var(--border-subtle); border-radius: 10px;
+      margin-bottom: 8px; font-size: 0.82rem;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 72px; right: 20px; z-index: 60;
+      background: var(--ink-primary); color: #fff;
+      padding: 10px 16px; border-radius: 12px;
+      font-size: 0.84rem; font-weight: 600;
+      box-shadow: var(--shadow-float);
+      opacity: 0; pointer-events: none;
+      transform: translateY(-10px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast.error { background: var(--danger); }
+
+    @media (max-width: 640px) {
+      .form-grid { grid-template-columns: 1fr; }
+      table.matrix thead th.col-staff { min-width: 210px; }
+    }
+  </style>
+<style id="waghor-no-zoom-css">*,*::before,*::after{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y;}html,body{touch-action:pan-x pan-y!important;-ms-touch-action:pan-x pan-y!important;}@supports (-webkit-touch-callout:none){input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:max(16px,1em)!important;}}</style><script id="waghor-no-zoom-js">(function(){var o={passive:false,capture:true};var p=function(e){if(e.cancelable!==false)e.preventDefault();};var t=function(e){if((e.touches&&e.touches.length>1)||(typeof e.scale==="number"&&e.scale!==1)){if(e.cancelable!==false)e.preventDefault();}};["gesturestart","gesturechange","gestureend"].forEach(function(ev){document.addEventListener(ev,p,o);window.addEventListener(ev,p,o);});document.addEventListener("touchstart",t,o);document.addEventListener("touchmove",t,o);})();</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-lockup">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Staff &amp; Permissions</div>
+          <div class="brand-sub">WaghorHub Admin Bay · จัดการบัญชีและสิทธิ์รายแอป (Cloudflare D1)</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <a class="btn" href="./">← กลับ WaghorHub</a>
+        <div id="ssoBadgeMount"></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="demo-banner" id="demoBanner">
+    โหมดตัวอย่าง (Demo Mode) — ยังไม่เชื่อมต่อ API จริง การเปลี่ยนแปลงจะจำลองอยู่ในหน้าเว็บนี้เพื่อให้ทดสอบ UX, Batch Save Diff และ Break-Glass Guardrail
+  </div>
+
+  <main class="page-shell">
+    <!-- KPI Summary -->
+    <section class="kpi-grid" aria-label="สรุปภาพรวมสิทธิ์">
+      <div class="card">
+        <div class="kpi-label">เจ้าหน้าที่ทั้งหมด</div>
+        <div class="kpi-value" id="kpiUsers">0</div>
+        <div class="kpi-sub" id="kpiUsersSub">ใช้งานอยู่ 0 · ระงับ 0</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">ผู้ดูแลสิทธิ์ (Perm_UserAdmin)</div>
+        <div class="kpi-value" id="kpiAdmins">0</div>
+        <div class="kpi-sub" id="kpiAdminsSub">กฎ Break-Glass: ขั้นต่ำ 2 บัญชี</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">แอปในทะเบียนสิทธิ์</div>
+        <div class="kpi-value" id="kpiApps">0</div>
+        <div class="kpi-sub">จัดแสดง · ผู้ชม · สื่อ · บริหาร</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Passkey (Face ID / Touch ID)</div>
+        <div class="kpi-value" id="kpiPasskeys">0</div>
+        <div class="kpi-sub">อุปกรณ์ที่ผูกใช้งานอยู่</div>
+      </div>
+    </section>
+
+    <!-- Controls Toolbar -->
+    <section class="toolbar">
+      <div class="toolbar-left">
+        <input class="input" id="searchInput" type="search" placeholder="ค้นหารหัส ชื่อ หรือสังกัด..." style="min-width: 220px;" />
+        <select class="select" id="roleFilter">
+          <option value="">ทุกบทบาท (Role)</option>
+          <option value="ADMIN">ADMIN</option>
+          <option value="STAFF">STAFF</option>
+          <option value="VIEWER">VIEWER</option>
+          <option value="SUPPORT_HEAD">SUPPORT_HEAD</option>
+          <option value="TECHNICIAN">TECHNICIAN</option>
+          <option value="SUPPORT">SUPPORT</option>
+        </select>
+        <div class="pill-tabs" id="catTabs" role="tablist">
+          <button type="button" class="pill-tab active" data-cat="all">ทุกหมวด</button>
+          <button type="button" class="pill-tab" data-cat="exhibit">จัดแสดง</button>
+          <button type="button" class="pill-tab" data-cat="visitor">ผู้ชม</button>
+          <button type="button" class="pill-tab" data-cat="media">สื่อ</button>
+          <button type="button" class="pill-tab" data-cat="admin">บริหาร</button>
+        </div>
+      </div>
+      <div class="toolbar-right">
+        <button type="button" class="btn" id="btnExportSnapshot">ส่งออก Snapshot (CSV)</button>
+        <button type="button" class="btn" id="btnReload">รีเฟรช</button>
+        <button type="button" class="btn btn-primary" id="btnAddUser">+ เพิ่มเจ้าหน้าที่</button>
+      </div>
+    </section>
+
+    <!-- Permission Matrix -->
+    <section class="card matrix-card">
+      <div class="matrix-scroll">
+        <table class="matrix" id="matrixTable">
+          <thead id="matrixHead"></thead>
+          <tbody id="matrixBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Batch Save Bar -->
+  <div class="save-bar" id="saveBar" role="status" aria-live="polite">
+    <div class="save-bar-count" id="saveBarText">มีการแก้ไข 0 รายการ</div>
+    <div class="save-bar-actions">
+      <button type="button" class="btn btn-sm" id="btnDiscardDraft">ยกเลิกทั้งหมด</button>
+      <button type="button" class="btn btn-primary btn-sm" id="btnOpenDiff">ตรวจสอบและบันทึก →</button>
+    </div>
+  </div>
+
+  <!-- Diff Confirmation Modal -->
+  <div class="modal-backdrop" id="diffModal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="diffModalTitle">
+      <div class="modal-head">
+        <h2 id="diffModalTitle">ยืนยันการบันทึกสิทธิ์ (Batch Save)</h2>
+        <button type="button" class="btn btn-sm" data-close="diffModal">ปิด</button>
+      </div>
+      <p style="font-size:0.82rem;color:var(--ink-secondary);margin-bottom:12px;">
+        ระบบจะบันทึกการเปลี่ยนแปลงทั้งหมดพร้อมกันลง Cloudflare D1 และเก็บประวัติใน Audit Logs (app = sso)
+      </p>
+      <div class="diff-list" id="diffList"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close="diffModal">กลับไปแก้ไข</button>
+        <button type="button" class="btn btn-primary" id="btnConfirmBatchSave">ยืนยันบันทึกทั้งหมด</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add / Edit User Modal -->
+  <div class="modal-backdrop" id="userModal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="userModalTitle">
+      <div class="modal-head">
+        <h2 id="userModalTitle">จัดการบัญชีเจ้าหน้าที่</h2>
+        <button type="button" class="btn btn-sm" data-close="userModal">ปิด</button>
+      </div>
+      <form id="userForm" autocomplete="off">
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="fStaffId">รหัสพนักงาน (Staff ID)</label>
+            <input class="input" id="fStaffId" required placeholder="เช่น STF014" />
+          </div>
+          <div class="form-field">
+            <label for="fRole">บทบาทหลัก (Role)</label>
+            <select class="select" id="fRole">
+              <option value="STAFF">STAFF</option>
+              <option value="ADMIN">ADMIN</option>
+              <option value="VIEWER">VIEWER</option>
+              <option value="SUPPORT_HEAD">SUPPORT_HEAD</option>
+              <option value="TECHNICIAN">TECHNICIAN</option>
+              <option value="SUPPORT">SUPPORT</option>
+            </select>
+          </div>
+          <div class="form-field full">
+            <label for="fFullName">ชื่อ-นามสกุล</label>
+            <input class="input" id="fFullName" required placeholder="เช่น นายสมชาย ใจดี" />
+          </div>
+          <div class="form-field full">
+            <label for="fDepartment">ตำแหน่ง / สังกัด</label>
+            <input class="input" id="fDepartment" placeholder="เช่น นักวิชาการศึกษา" />
+          </div>
+          <div class="form-field full">
+            <label>กลุ่มรับการแจ้งเตือน (Push Groups — แยกจากสิทธิ์แอป)</label>
+            <div class="chip-group" id="pushChips"></div>
+          </div>
+          <div class="form-field" id="pinCreateWrap">
+            <label for="fPin">รหัส PIN เริ่มต้น (4–8 หลัก)</label>
+            <input class="input" id="fPin" type="password" inputmode="numeric" minlength="4" maxlength="32" placeholder="ตั้ง PIN เริ่มต้น" />
+          </div>
+          <div class="form-field" id="templateCreateWrap">
+            <label for="fTemplate">Role Template ตั้งต้น (ไม่บังคับ)</label>
+            <select class="select" id="fTemplate"></select>
+          </div>
+          <div class="form-field full" id="activeToggleWrap" style="display:none;">
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+              <input type="checkbox" id="fIsActive" checked />
+              <span>เปิดใช้งานบัญชีนี้ (หากปิด ระบบจะเตะเซสชันที่ค้างอยู่ทันที)</span>
+            </label>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn" data-close="userModal">ยกเลิก</button>
+          <button type="submit" class="btn btn-primary" id="btnSaveUser">บันทึกข้อมูล</button>
+        </div>
+      </form>
+
+      <!-- Security Tools (Edit Mode Only): Reset PIN + Passkeys -->
+      <div id="userSecurityPanel" style="display:none;margin-top:18px;padding-top:16px;border-top:1px solid var(--border-subtle);">
+        <h3 style="font-size:0.92rem;margin-bottom:10px;">ความปลอดภัยบัญชี: รีเซ็ต PIN &amp; Passkey</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+          <input class="input" id="fResetPin" type="password" inputmode="numeric" placeholder="กรอก PIN ใหม่ (4–8 หลัก)" style="flex:1;min-width:160px;" />
+          <button type="button" class="btn btn-danger" id="btnResetPin">รีเซ็ต PIN + เตะเซสชัน</button>
+        </div>
+        <div style="font-size:0.8rem;font-weight:600;color:var(--ink-secondary);margin-bottom:8px;">อุปกรณ์ Face ID / Touch ID (Passkeys)</div>
+        <div id="passkeyList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Apply Role Template Modal -->
+  <div class="modal-backdrop" id="templateModal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="templateModalTitle">
+      <div class="modal-head">
+        <h2 id="templateModalTitle">ใช้ Role Template</h2>
+        <button type="button" class="btn btn-sm" data-close="templateModal">ปิด</button>
+      </div>
+      <p id="templateTargetText" style="font-size:0.84rem;color:var(--ink-secondary);margin-bottom:12px;"></p>
+      <div id="templateOptions" style="display:flex;flex-direction:column;gap:8px;"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../shared/auth/waghor_auth.js?v=20261231" onerror="window.__WAGHOR_DEMO_FALLBACK__=true"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const API_BASE = 'https://waghor-api-gateway.waghoraquarium.workers.dev';
+      const PUSH_GROUP_OPTIONS = ['admin', 'support_head', 'technician', 'building', 'aquarist'];
+      const MIN_USER_ADMINS = 2;
+
+      const state = {
+        demoMode: false,
+        token: '',
+        currentActorId: 'STF002',
+        apps: [],
+        users: [],
+        templates: [],
+        filterText: '',
+        filterRole: '',
+        filterCat: 'all',
+        dirty: new Map(), // key: "STAFF_ID::Perm_Col" -> { staff_id, full_name, perm_column, app_name, prev_level, perm_level }
+        editingStaffId: null,
+        templateTargetStaffId: null,
+        demoPasskeys: {
+          STF002: [{ credential_id: 'pk-iphone-16pro-01', device_label: 'iPhone 16 Pro (Safari)', created_at: '2026-12-20T09:10:00Z', last_used: '2026-12-31T08:05:00Z', is_active: 1 }],
+          STF009: [{ credential_id: 'pk-ipad-air-02', device_label: 'iPad Air (Safari)', created_at: '2026-12-22T03:00:00Z', last_used: '2026-12-30T11:20:00Z', is_active: 1 }],
+        },
+      };
+
+      /* ---------- Demo Seed Data (used only when API/SSO is unavailable locally) ---------- */
+      function buildDemoPayload() {
+        const std = ['NONE', 'VIEW', 'EDIT', 'ADMIN'];
+        const apps = [
+          { app_key: 'aquacheck', perm_column: 'Perm_AquaCheck', display_name: 'AquaCheck', category: 'exhibit', allowed_levels: std },
+          { app_key: 'aquacare', perm_column: 'Perm_AquaCare', display_name: 'AquaCare', category: 'exhibit', allowed_levels: std },
+          { app_key: 'aqualog', perm_column: 'Perm_AquaLog', display_name: 'AquaLog', category: 'exhibit', allowed_levels: std },
+          { app_key: 'breeding', perm_column: 'Perm_Breeding', display_name: 'AquaBreed', category: 'exhibit', allowed_levels: std },
+          { app_key: 'aqualab', perm_column: 'Perm_AquaLab', display_name: 'AquaLab', category: 'exhibit', allowed_levels: std },
+          { app_key: 'aquaschedule', perm_column: 'Perm_AquaSchedule', display_name: 'AquaSchedule', category: 'visitor', allowed_levels: std },
+          { app_key: 'aquacodex', perm_column: 'Perm_AquaCodex', display_name: 'AquaCodex', category: 'visitor', allowed_levels: std },
+          { app_key: 'questadmin', perm_column: 'Perm_QuestAdmin', display_name: 'AquaQuest', category: 'visitor', allowed_levels: std },
+          { app_key: 'aquavoice', perm_column: 'Perm_AquaVoice', display_name: 'AquaVoice', category: 'visitor', allowed_levels: std },
+          { app_key: 'visitorstats', perm_column: 'Perm_VisitorStats', display_name: 'Visitor Stats', category: 'visitor', allowed_levels: std },
+          { app_key: 'aquatag', perm_column: 'Perm_AquaTag', display_name: 'AquaTag', category: 'media', allowed_levels: std },
+          { app_key: 'aquacode', perm_column: 'Perm_AquaCode', display_name: 'AquaCode (QR)', category: 'media', allowed_levels: std },
+          { app_key: 'aquaedia', perm_column: 'Perm_AquaEdia', display_name: 'AquaEduLog', category: 'media', allowed_levels: std },
+          { app_key: 'repair', perm_column: 'Perm_Repair', display_name: 'AquaService', category: 'admin', allowed_levels: ['NONE', 'VIEW', 'STAFF', 'technician', 'building', 'support_head', 'ADMIN'] },
+          { app_key: 'aquareport', perm_column: 'Perm_AquaReport', display_name: 'AquaReport', category: 'admin', allowed_levels: std },
+          { app_key: 'useradmin', perm_column: 'Perm_UserAdmin', display_name: 'UserAdmin', category: 'admin', allowed_levels: ['NONE', 'ADMIN'] },
+        ];
+        const allAdmin = Object.fromEntries(apps.map((a) => [a.perm_column, 'ADMIN']));
+        const allView = Object.fromEntries(apps.filter((a) => a.perm_column !== 'Perm_UserAdmin').map((a) => [a.perm_column, 'VIEW']));
+        const users = [
+          { staff_id: 'STF002', full_name: 'นายนราธิป ลีธีระ', role: 'ADMIN', department: 'นักวิชาการศึกษา', is_active: true, push_groups: ['admin'], active_passkeys: 1, permissions: { ...allAdmin } },
+          { staff_id: 'STF009', full_name: 'นางสาวลัคนา ชำนาญกุล', role: 'ADMIN', department: 'ครู (หัวหน้ากลุ่มพิพิธภัณฑ์สัตว์น้ำ)', is_active: true, push_groups: ['admin'], active_passkeys: 1, permissions: { ...allAdmin } },
+          { staff_id: 'STF001', full_name: 'นายยุทธพงษ์ พรหมน้อย', role: 'STAFF', department: 'นักวิชาการศึกษา', is_active: true, push_groups: [], active_passkeys: 0, permissions: { Perm_AquaCheck: 'EDIT', Perm_AquaCodex: 'VIEW', Perm_AquaSchedule: 'EDIT', Perm_Repair: 'STAFF' } },
+          { staff_id: 'STF004', full_name: 'นางสาวบุษยา เครือแตง', role: 'STAFF', department: 'นักวิชาการประมง', is_active: true, push_groups: [], active_passkeys: 0, permissions: { Perm_AquaCare: 'EDIT', Perm_AquaLog: 'EDIT', Perm_Breeding: 'EDIT', Perm_AquaLab: 'EDIT', Perm_Repair: 'STAFF' } },
+          { staff_id: 'SUP001', full_name: 'ณัฐนันท์พร จารุพัฒน์', role: 'SUPPORT_HEAD', department: 'งานอาคารสถานที่', is_active: true, push_groups: ['support_head', 'technician', 'building'], active_passkeys: 0, permissions: { Perm_Repair: 'support_head' } },
+          { staff_id: 'SUP003', full_name: 'ภัทวุฒิ ภิญโญ', role: 'TECHNICIAN', department: 'ช่างเทคนิค', is_active: true, push_groups: ['technician'], active_passkeys: 0, permissions: { Perm_Repair: 'technician' } },
+          { staff_id: 'DIR001', full_name: 'นายวราวุธ พยัคฆพงษ์', role: 'VIEWER', department: 'ผู้อำนวยการอุทยานฯ', is_active: true, push_groups: [], active_passkeys: 0, permissions: { ...allView } },
+        ];
+        const templates = [
+          { template_key: 'aquarium_educator', display_name: 'นักวิชาการศึกษา', description: 'ดูแลสื่อ นิทรรศการ ตารางนำชม และแจ้งซ่อม', default_role: 'STAFF', perms: { Perm_AquaCheck: 'EDIT', Perm_AquaCare: 'VIEW', Perm_AquaLog: 'VIEW', Perm_AquaSchedule: 'EDIT', Perm_AquaCodex: 'EDIT', Perm_AquaTag: 'EDIT', Perm_AquaCode: 'EDIT', Perm_Repair: 'STAFF' } },
+          { template_key: 'fisheries_biologist', display_name: 'นักวิชาการประมง', description: 'ดูแลสัตว์น้ำ คุณภาพน้ำ การเพาะเลี้ยง และทะเบียนสัตว์น้ำ', default_role: 'STAFF', perms: { Perm_AquaCheck: 'EDIT', Perm_AquaCare: 'EDIT', Perm_AquaLog: 'EDIT', Perm_Breeding: 'EDIT', Perm_AquaLab: 'EDIT', Perm_Repair: 'STAFF' } },
+          { template_key: 'technician', display_name: 'ช่างเทคนิค (AquaService)', description: 'รับงานและปิดงานซ่อมบำรุง', default_role: 'TECHNICIAN', perms: { Perm_Repair: 'technician' } },
+          { template_key: 'executive_viewer', display_name: 'ผู้บริหาร (ดูอย่างเดียว)', description: 'ดูรายงานและสถิติทุกแอปโดยไม่แก้ไข', default_role: 'VIEWER', perms: allView },
+        ];
+        return { apps, users, templates };
+      }
+
+      /* ---------- Helpers ---------- */
+      let toastTimer = 0;
+      function showToast(msg, isError = false) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.className = 'toast show' + (isError ? ' error' : '');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { el.className = 'toast'; }, 3200);
+      }
+
+      function levelClass(lvl) {
+        if (lvl === 'NONE' || lvl === 'VIEW' || lvl === 'EDIT' || lvl === 'ADMIN') return 'lvl-' + lvl;
+        return 'lvl-SPECIAL';
+      }
+
+      function getEffectiveLevel(user, permCol) {
+        const key = `${user.staff_id}::${permCol}`;
+        if (state.dirty.has(key)) return state.dirty.get(key).perm_level;
+        return (user.permissions && user.permissions[permCol]) || 'NONE';
+      }
+
+      function countSimulatedActiveAdmins() {
+        return state.users.filter((u) => u.is_active && getEffectiveLevel(u, 'Perm_UserAdmin') === 'ADMIN').length;
+      }
+
+      async function apiFetch(path, opts = {}) {
+        const headers = { 'Content-Type': 'application/json', ...(opts.headers || {}) };
+        if (state.token) headers.Authorization = 'Bearer ' + state.token;
+        const res = await fetch(API_BASE + path, { ...opts, headers });
+        const data = await res.json().catch(() => ({ ok: false, message: 'เซิร์ฟเวอร์ตอบกลับผิดพลาด' }));
+        if (!res.ok || data.ok === false) {
+          throw new Error(data.message || `HTTP ${res.status}`);
+        }
+        return data;
+      }
+
+      /* ---------- Render KPIs & Matrix ---------- */
+      function renderKpis() {
+        const activeUsers = state.users.filter((u) => u.is_active).length;
+        const inactiveUsers = state.users.length - activeUsers;
+        const activeAdmins = countSimulatedActiveAdmins();
+        const totalPasskeys = state.users.reduce((s, u) => s + Number(u.active_passkeys || 0), 0);
+
+        document.getElementById('kpiUsers').textContent = String(state.users.length);
+        document.getElementById('kpiUsersSub').textContent = `ใช้งานอยู่ ${activeUsers} · ระงับ ${inactiveUsers}`;
+        document.getElementById('kpiAdmins').textContent = String(activeAdmins);
+        const adminSub = document.getElementById('kpiAdminsSub');
+        adminSub.textContent = activeAdmins <= MIN_USER_ADMINS
+          ? `ถึงเกณฑ์ขั้นต่ำ Break-Glass (${MIN_USER_ADMINS} บัญชี)`
+          : `กฎ Break-Glass: ขั้นต่ำ ${MIN_USER_ADMINS} บัญชี`;
+        adminSub.className = 'kpi-sub' + (activeAdmins <= MIN_USER_ADMINS ? ' kpi-warn' : '');
+        document.getElementById('kpiApps').textContent = String(state.apps.length);
+        document.getElementById('kpiPasskeys').textContent = String(totalPasskeys);
+      }
+
+      function getVisibleApps() {
+        if (state.filterCat === 'all') return state.apps;
+        return state.apps.filter((a) => a.category === state.filterCat);
+      }
+
+      function getVisibleUsers() {
+        const q = state.filterText.trim().toLowerCase();
+        return state.users.filter((u) => {
+          if (state.filterRole && u.role !== state.filterRole) return false;
+          if (!q) return true;
+          return (
+            u.staff_id.toLowerCase().includes(q) ||
+            u.full_name.toLowerCase().includes(q) ||
+            (u.department || '').toLowerCase().includes(q)
+          );
+        });
+      }
+
+      function renderMatrix() {
+        const apps = getVisibleApps();
+        const users = getVisibleUsers();
+        const thead = document.getElementById('matrixHead');
+        const tbody = document.getElementById('matrixBody');
+        thead.textContent = '';
+        tbody.textContent = '';
+
+        const trHead = document.createElement('tr');
+        const thStaff = document.createElement('th');
+        thStaff.className = 'col-staff';
+        thStaff.textContent = `เจ้าหน้าที่ (${users.length})`;
+        trHead.appendChild(thStaff);
+
+        const catLabel = { exhibit: 'จัดแสดง', visitor: 'ผู้ชม', media: 'สื่อ', admin: 'บริหาร' };
+        for (const app of apps) {
+          const th = document.createElement('th');
+          const catSpan = document.createElement('span');
+          catSpan.className = 'th-cat';
+          catSpan.textContent = catLabel[app.category] || app.category;
+          const nameSpan = document.createElement('span');
+          nameSpan.textContent = app.display_name;
+          th.appendChild(catSpan);
+          th.appendChild(nameSpan);
+          trHead.appendChild(th);
+        }
+        thead.appendChild(trHead);
+
+        for (const user of users) {
+          const tr = document.createElement('tr');
+          if (!user.is_active) tr.className = 'row-inactive';
+
+          const tdStaff = document.createElement('td');
+          tdStaff.className = 'col-staff';
+
+          const headDiv = document.createElement('div');
+          headDiv.className = 'staff-head';
+          const nameEl = document.createElement('div');
+          nameEl.className = 'staff-name';
+          nameEl.textContent = user.full_name;
+          headDiv.appendChild(nameEl);
+
+          const roleBadge = document.createElement('span');
+          roleBadge.className = 'badge ' + (user.role === 'ADMIN' ? 'badge-admin' : 'badge-role');
+          roleBadge.textContent = user.role;
+          headDiv.appendChild(roleBadge);
+          tdStaff.appendChild(headDiv);
+
+          const metaDiv = document.createElement('div');
+          metaDiv.className = 'staff-meta';
+          const idSpan = document.createElement('span');
+          idSpan.textContent = `${user.staff_id} · ${user.department || 'ไม่ระบุสังกัด'}`;
+          metaDiv.appendChild(idSpan);
+          if (!user.is_active) {
+            const offBadge = document.createElement('span');
+            offBadge.className = 'badge badge-off';
+            offBadge.textContent = 'ระงับ';
+            metaDiv.appendChild(offBadge);
+          }
+          for (const pg of user.push_groups || []) {
+            const pgBadge = document.createElement('span');
+            pgBadge.className = 'badge badge-push';
+            pgBadge.textContent = '#' + pg;
+            metaDiv.appendChild(pgBadge);
+          }
+          tdStaff.appendChild(metaDiv);
+
+          const actDiv = document.createElement('div');
+          actDiv.className = 'staff-actions';
+          const btnEdit = document.createElement('button');
+          btnEdit.type = 'button';
+          btnEdit.className = 'btn btn-sm';
+          btnEdit.textContent = 'บัญชี / PIN';
+          btnEdit.addEventListener('click', () => openUserModal(user.staff_id));
+
+          const btnTpl = document.createElement('button');
+          btnTpl.type = 'button';
+          btnTpl.className = 'btn btn-sm';
+          btnTpl.textContent = 'Template';
+          btnTpl.addEventListener('click', () => openTemplateModal(user.staff_id));
+
+          actDiv.appendChild(btnEdit);
+          actDiv.appendChild(btnTpl);
+          tdStaff.appendChild(actDiv);
+          tr.appendChild(tdStaff);
+
+          for (const app of apps) {
+            const td = document.createElement('td');
+            const sel = document.createElement('select');
+            const curVal = getEffectiveLevel(user, app.perm_column);
+            const key = `${user.staff_id}::${app.perm_column}`;
+            sel.className = `perm-select ${levelClass(curVal)}` + (state.dirty.has(key) ? ' is-dirty' : '');
+            sel.setAttribute('aria-label', `${user.full_name} - ${app.display_name}`);
+
+            for (const lvl of app.allowed_levels) {
+              const opt = document.createElement('option');
+              opt.value = lvl;
+              opt.textContent = lvl === 'NONE' ? '—' : lvl;
+              if (lvl === curVal) opt.selected = true;
+              sel.appendChild(opt);
+            }
+
+            sel.addEventListener('change', () => onPermChange(user, app, sel.value, sel));
+            td.appendChild(sel);
+            tr.appendChild(td);
+          }
+          tbody.appendChild(tr);
+        }
+
+        renderSaveBar();
+        renderKpis();
+      }
+
+      function onPermChange(user, app, nextLevel, selectEl) {
+        const origLevel = (user.permissions && user.permissions[app.perm_column]) || 'NONE';
+        const key = `${user.staff_id}::${app.perm_column}`;
+
+        // Client-side Break-Glass Guardrail check
+        if (app.perm_column === 'Perm_UserAdmin' && nextLevel !== 'ADMIN') {
+          if (user.staff_id === state.currentActorId) {
+            showToast('ไม่สามารถถอดสิทธิ์ Perm_UserAdmin ของบัญชีตัวเองได้', true);
+            selectEl.value = getEffectiveLevel(user, app.perm_column);
+            return;
+          }
+          const currentAdmins = countSimulatedActiveAdmins();
+          const wasAdmin = getEffectiveLevel(user, 'Perm_UserAdmin') === 'ADMIN';
+          if (user.is_active && wasAdmin && currentAdmins - 1 < MIN_USER_ADMINS) {
+            showToast(`กฎ Break-Glass: ต้องมี Perm_UserAdmin ที่ใช้งานอยู่อย่างน้อย ${MIN_USER_ADMINS} บัญชี`, true);
+            selectEl.value = getEffectiveLevel(user, app.perm_column);
+            return;
+          }
+        }
+
+        if (nextLevel === origLevel) {
+          state.dirty.delete(key);
+        } else {
+          state.dirty.set(key, {
+            staff_id: user.staff_id,
+            full_name: user.full_name,
+            perm_column: app.perm_column,
+            app_name: app.display_name,
+            prev_level: origLevel,
+            perm_level: nextLevel,
+          });
+        }
+
+        selectEl.className = `perm-select ${levelClass(nextLevel)}` + (state.dirty.has(key) ? ' is-dirty' : '');
+        renderSaveBar();
+        renderKpis();
+      }
+
+      function renderSaveBar() {
+        const bar = document.getElementById('saveBar');
+        const cnt = state.dirty.size;
+        document.getElementById('saveBarText').textContent = `มีการแก้ไข ${cnt} รายการ (ยังไม่บันทึก)`;
+        bar.classList.toggle('visible', cnt > 0);
+      }
+
+      /* ---------- Modals ---------- */
+      function openModal(id) {
+        const m = document.getElementById(id);
+        m.classList.add('open');
+        m.setAttribute('aria-hidden', 'false');
+      }
+      function closeModal(id) {
+        const m = document.getElementById(id);
+        m.classList.remove('open');
+        m.setAttribute('aria-hidden', 'true');
+      }
+
+      function openDiffModal() {
+        const list = document.getElementById('diffList');
+        list.textContent = '';
+        for (const item of state.dirty.values()) {
+          const row = document.createElement('div');
+          row.className = 'diff-item';
+          const left = document.createElement('div');
+          left.textContent = `${item.staff_id} (${item.full_name}) · ${item.app_name}`;
+          const right = document.createElement('div');
+          right.className = 'diff-arrow';
+          right.textContent = `${item.prev_level} → ${item.perm_level}`;
+          row.appendChild(left);
+          row.appendChild(right);
+          list.appendChild(row);
+        }
+        openModal('diffModal');
+      }
+
+      async function confirmBatchSave() {
+        const changes = Array.from(state.dirty.values());
+        if (changes.length === 0) return;
+
+        const btn = document.getElementById('btnConfirmBatchSave');
+        btn.disabled = true;
+        try {
+          if (state.demoMode) {
+            for (const c of changes) {
+              const u = state.users.find((x) => x.staff_id === c.staff_id);
+              if (u) {
+                if (!u.permissions) u.permissions = {};
+                u.permissions[c.perm_column] = c.perm_level;
+              }
+            }
+          } else {
+            await apiFetch('/api/admin/perms/batch', {
+              method: 'PATCH',
+              body: JSON.stringify({ changes }),
+            });
+            await loadMatrix();
+          }
+          state.dirty.clear();
+          closeModal('diffModal');
+          renderMatrix();
+          showToast(`บันทึกสิทธิ์สำเร็จ ${changes.length} รายการ (ลง Audit Logs แล้ว)`);
+        } catch (err) {
+          showToast(err.message, true);
+        } finally {
+          btn.disabled = false;
+        }
+      }
+
+      function renderPushChips(selectedGroups) {
+        const wrap = document.getElementById('pushChips');
+        wrap.textContent = '';
+        const selected = new Set(selectedGroups || []);
+        for (const g of PUSH_GROUP_OPTIONS) {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'chip-toggle' + (selected.has(g) ? ' selected' : '');
+          b.dataset.group = g;
+          b.textContent = '#' + g;
+          b.addEventListener('click', () => b.classList.toggle('selected'));
+          wrap.appendChild(b);
+        }
+      }
+
+      function getSelectedPushGroups() {
+        return Array.from(document.querySelectorAll('#pushChips .chip-toggle.selected')).map((b) => b.dataset.group);
+      }
+
+      async function openUserModal(staffId = null) {
+        state.editingStaffId = staffId;
+        const isEdit = Boolean(staffId);
+        const user = isEdit ? state.users.find((u) => u.staff_id === staffId) : null;
+
+        document.getElementById('userModalTitle').textContent = isEdit ? `แก้ไขบัญชี ${user.staff_id}` : 'เพิ่มเจ้าหน้าที่ใหม่';
+        const fStaffId = document.getElementById('fStaffId');
+        fStaffId.value = isEdit ? user.staff_id : '';
+        fStaffId.disabled = isEdit;
+        document.getElementById('fRole').value = isEdit ? user.role : 'STAFF';
+        document.getElementById('fFullName').value = isEdit ? user.full_name : '';
+        document.getElementById('fDepartment').value = isEdit ? user.department : '';
+        document.getElementById('fPin').value = '';
+        document.getElementById('fPin').required = !isEdit;
+        document.getElementById('fResetPin').value = '';
+
+        document.getElementById('pinCreateWrap').style.display = isEdit ? 'none' : 'flex';
+        document.getElementById('templateCreateWrap').style.display = isEdit ? 'none' : 'flex';
+        document.getElementById('activeToggleWrap').style.display = isEdit ? 'flex' : 'none';
+        document.getElementById('userSecurityPanel').style.display = isEdit ? 'block' : 'none';
+
+        if (!isEdit) {
+          const selTpl = document.getElementById('fTemplate');
+          selTpl.textContent = '';
+          const noneOpt = document.createElement('option');
+          noneOpt.value = '';
+          noneOpt.textContent = '— กำหนดเองภายหลัง —';
+          selTpl.appendChild(noneOpt);
+          for (const t of state.templates) {
+            const opt = document.createElement('option');
+            opt.value = t.template_key;
+            opt.textContent = t.display_name;
+            selTpl.appendChild(opt);
+          }
+        } else {
+          document.getElementById('fIsActive').checked = Boolean(user.is_active);
+          await loadUserPasskeys(user.staff_id);
+        }
+
+        renderPushChips(isEdit ? user.push_groups : []);
+        openModal('userModal');
+      }
+
+      async function loadUserPasskeys(staffId) {
+        const listEl = document.getElementById('passkeyList');
+        listEl.textContent = 'กำลังโหลด...';
+        let passkeys = [];
+        try {
+          if (state.demoMode) {
+            passkeys = state.demoPasskeys[staffId] || [];
+          } else {
+            const data = await apiFetch(`/api/admin/users/${encodeURIComponent(staffId)}/passkeys`);
+            passkeys = data.passkeys || [];
+          }
+        } catch (err) {
+          listEl.textContent = 'โหลดรายการ Passkey ไม่สำเร็จ: ' + err.message;
+          return;
+        }
+
+        listEl.textContent = '';
+        if (passkeys.length === 0) {
+          const empty = document.createElement('div');
+          empty.style.cssText = 'font-size:0.8rem;color:var(--ink-muted);';
+          empty.textContent = 'ยังไม่มีอุปกรณ์ Passkey ที่ผูกไว้';
+          listEl.appendChild(empty);
+          return;
+        }
+
+        for (const pk of passkeys) {
+          const row = document.createElement('div');
+          row.className = 'pk-item';
+          const info = document.createElement('div');
+          info.textContent = `${pk.device_label || 'อุปกรณ์'} · ${Number(pk.is_active) === 1 ? 'ใช้งานอยู่' : 'เพิกถอนแล้ว'}`;
+          row.appendChild(info);
+
+          if (Number(pk.is_active) === 1) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'btn btn-danger btn-sm';
+            btn.textContent = 'เพิกถอนอุปกรณ์';
+            btn.addEventListener('click', () => revokePasskey(staffId, pk.credential_id));
+            row.appendChild(btn);
+          }
+          listEl.appendChild(row);
+        }
+      }
+
+      async function revokePasskey(staffId, credentialId) {
+        try {
+          if (state.demoMode) {
+            const arr = state.demoPasskeys[staffId] || [];
+            const item = arr.find((p) => p.credential_id === credentialId);
+            if (item) item.is_active = 0;
+            const u = state.users.find((x) => x.staff_id === staffId);
+            if (u) u.active_passkeys = arr.filter((p) => Number(p.is_active) === 1).length;
+          } else {
+            await apiFetch(`/api/admin/users/${encodeURIComponent(staffId)}/passkeys/${encodeURIComponent(credentialId)}`, { method: 'DELETE' });
+            await loadMatrix();
+          }
+          await loadUserPasskeys(staffId);
+          renderKpis();
+          showToast('เพิกถอน Passkey และเตะเซสชันเรียบร้อยแล้ว');
+        } catch (err) {
+          showToast(err.message, true);
+        }
+      }
+
+      async function onSubmitUserForm(e) {
+        e.preventDefault();
+        const isEdit = Boolean(state.editingStaffId);
+        const payload = {
+          staff_id: document.getElementById('fStaffId').value.trim().toUpperCase(),
+          full_name: document.getElementById('fFullName').value.trim(),
+          role: document.getElementById('fRole').value,
+          department: document.getElementById('fDepartment').value.trim(),
+          push_groups: getSelectedPushGroups(),
+        };
+
+        try {
+          if (isEdit) {
+            payload.is_active = document.getElementById('fIsActive').checked;
+            if (state.demoMode) {
+              const u = state.users.find((x) => x.staff_id === state.editingStaffId);
+              if (!payload.is_active && u.staff_id === state.currentActorId) {
+                throw new Error('ไม่สามารถปิดการใช้งานบัญชีของตัวเองได้');
+              }
+              if (!payload.is_active && u.is_active && getEffectiveLevel(u, 'Perm_UserAdmin') === 'ADMIN' && countSimulatedActiveAdmins() - 1 < MIN_USER_ADMINS) {
+                throw new Error(`กฎ Break-Glass: ต้องมี Perm_UserAdmin อย่างน้อย ${MIN_USER_ADMINS} บัญชี`);
+              }
+              Object.assign(u, payload);
+            } else {
+              await apiFetch(`/api/admin/users/${encodeURIComponent(state.editingStaffId)}`, {
+                method: 'PATCH',
+                body: JSON.stringify(payload),
+              });
+              await loadMatrix();
+            }
+            showToast(`อัปเดตบัญชี ${state.editingStaffId} เรียบร้อยแล้ว`);
+          } else {
+            payload.pin = document.getElementById('fPin').value.trim();
+            payload.template_key = document.getElementById('fTemplate').value;
+            if (state.demoMode) {
+              if (state.users.some((x) => x.staff_id === payload.staff_id)) throw new Error('รหัสพนักงานซ้ำ');
+              const tpl = state.templates.find((t) => t.template_key === payload.template_key);
+              state.users.push({
+                ...payload,
+                is_active: true,
+                active_passkeys: 0,
+                permissions: tpl ? { ...tpl.perms } : {},
+              });
+            } else {
+              await apiFetch('/api/admin/users', { method: 'POST', body: JSON.stringify(payload) });
+              await loadMatrix();
+            }
+            showToast(`เพิ่มเจ้าหน้าที่ ${payload.staff_id} เรียบร้อยแล้ว`);
+          }
+          closeModal('userModal');
+          renderMatrix();
+        } catch (err) {
+          showToast(err.message, true);
+        }
+      }
+
+      async function onResetPin() {
+        const staffId = state.editingStaffId;
+        const newPin = document.getElementById('fResetPin').value.trim();
+        if (newPin.length < 4) {
+          showToast('กรุณากรอก PIN ใหม่อย่างน้อย 4 หลัก', true);
+          return;
+        }
+        try {
+          if (!state.demoMode) {
+            await apiFetch(`/api/admin/users/${encodeURIComponent(staffId)}/reset-pin`, {
+              method: 'POST',
+              body: JSON.stringify({ new_pin: newPin }),
+            });
+          }
+          document.getElementById('fResetPin').value = '';
+          showToast(`รีเซ็ต PIN ของ ${staffId} และเตะเซสชันเก่าทั้งหมดแล้ว`);
+        } catch (err) {
+          showToast(err.message, true);
+        }
+      }
+
+      function openTemplateModal(staffId) {
+        state.templateTargetStaffId = staffId;
+        const user = state.users.find((u) => u.staff_id === staffId);
+        document.getElementById('templateTargetText').textContent =
+          `เลือก Role Template เพื่อเติมค่าสิทธิ์ลง Draft ให้ ${user.staff_id} (${user.full_name}) แล้วค่อยตรวจ Diff ก่อนบันทึก`;
+        const wrap = document.getElementById('templateOptions');
+        wrap.textContent = '';
+
+        for (const tpl of state.templates) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn';
+          btn.style.cssText = 'justify-content:space-between;width:100%;padding:10px 14px;height:auto;text-align:left;';
+          const left = document.createElement('div');
+          const title = document.createElement('div');
+          title.textContent = tpl.display_name;
+          const desc = document.createElement('div');
+          desc.style.cssText = 'font-size:0.75rem;color:var(--ink-muted);font-weight:400;';
+          desc.textContent = tpl.description || '';
+          left.appendChild(title);
+          left.appendChild(desc);
+          const right = document.createElement('span');
+          right.textContent = 'ใช้ชุดนี้ →';
+          btn.appendChild(left);
+          btn.appendChild(right);
+
+          btn.addEventListener('click', () => applyTemplateToDraft(user, tpl));
+          wrap.appendChild(btn);
+        }
+        openModal('templateModal');
+      }
+
+      function applyTemplateToDraft(user, tpl) {
+        for (const app of state.apps) {
+          if (app.perm_column === 'Perm_UserAdmin') continue; // Never silently alter UserAdmin via template
+          const targetLvl = tpl.perms[app.perm_column] || 'NONE';
+          const origLvl = (user.permissions && user.permissions[app.perm_column]) || 'NONE';
+          const key = `${user.staff_id}::${app.perm_column}`;
+          if (targetLvl === origLvl) {
+            state.dirty.delete(key);
+          } else {
+            state.dirty.set(key, {
+              staff_id: user.staff_id,
+              full_name: user.full_name,
+              perm_column: app.perm_column,
+              app_name: app.display_name,
+              prev_level: origLvl,
+              perm_level: targetLvl,
+            });
+          }
+        }
+        closeModal('templateModal');
+        renderMatrix();
+        showToast(`นำชุด "${tpl.display_name}" ใส่ Draft แล้ว — กด "ตรวจสอบและบันทึก" เพื่อยืนยัน`);
+      }
+
+      function exportSnapshotCsv() {
+        const permCols = state.apps.map((a) => a.perm_column);
+        const headers = ['Staff_ID', 'Full_Name', 'Role', 'Department', 'Is_Active', 'Push_Groups', ...permCols];
+        const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+        const lines = [headers.map(esc).join(',')];
+        for (const u of state.users) {
+          lines.push([
+            u.staff_id,
+            u.full_name,
+            u.role,
+            u.department,
+            u.is_active ? 'TRUE' : 'FALSE',
+            (u.push_groups || []).join(','),
+            ...permCols.map((c) => (u.permissions && u.permissions[c]) || 'NONE'),
+          ].map(esc).join(','));
+        }
+        const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Waghor_Permissions_ReadOnly_Snapshot_${new Date().toISOString().slice(0, 10)}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('ส่งออก Read-only Snapshot (CSV) เรียบร้อยแล้ว');
+      }
+
+      /* ---------- Data Loading & Boot ---------- */
+      async function loadMatrix() {
+        if (state.demoMode) {
+          const demo = buildDemoPayload();
+          state.apps = demo.apps;
+          state.users = demo.users;
+          state.templates = demo.templates;
+          renderMatrix();
+          return;
+        }
+        try {
+          const data = await apiFetch('/api/admin/perms/matrix');
+          state.apps = data.apps || [];
+          state.users = data.users || [];
+          state.templates = data.templates || [];
+          renderMatrix();
+        } catch (err) {
+          showToast('เชื่อมต่อ API ไม่สำเร็จ สลับเข้าโหมดตัวอย่าง: ' + err.message, true);
+          activateDemoMode();
+        }
+      }
+
+      function activateDemoMode() {
+        state.demoMode = true;
+        document.getElementById('demoBanner').classList.add('visible');
+        loadMatrix();
+      }
+
+      /* ---------- Event Bindings ---------- */
+      document.getElementById('searchInput').addEventListener('input', (e) => {
+        state.filterText = e.target.value;
+        renderMatrix();
+      });
+      document.getElementById('roleFilter').addEventListener('change', (e) => {
+        state.filterRole = e.target.value;
+        renderMatrix();
+      });
+      document.querySelectorAll('#catTabs .pill-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.filterCat = btn.dataset.cat;
+          document.querySelectorAll('#catTabs .pill-tab').forEach((b) => b.classList.toggle('active', b === btn));
+          renderMatrix();
+        });
+      });
+      document.getElementById('btnReload').addEventListener('click', () => {
+        state.dirty.clear();
+        loadMatrix();
+      });
+      document.getElementById('btnAddUser').addEventListener('click', () => openUserModal(null));
+      document.getElementById('btnExportSnapshot').addEventListener('click', exportSnapshotCsv);
+      document.getElementById('btnDiscardDraft').addEventListener('click', () => {
+        state.dirty.clear();
+        renderMatrix();
+        showToast('ยกเลิกการแก้ไขชั่วคราวทั้งหมดแล้ว');
+      });
+      document.getElementById('btnOpenDiff').addEventListener('click', openDiffModal);
+      document.getElementById('btnConfirmBatchSave').addEventListener('click', confirmBatchSave);
+      document.getElementById('userForm').addEventListener('submit', onSubmitUserForm);
+      document.getElementById('btnResetPin').addEventListener('click', onResetPin);
+
+      document.querySelectorAll('[data-close]').forEach((btn) => {
+        btn.addEventListener('click', () => closeModal(btn.dataset.close));
+      });
+      document.querySelectorAll('.modal-backdrop').forEach((m) => {
+        m.addEventListener('click', (e) => { if (e.target === m) closeModal(m.id); });
+      });
+
+      // Boot with WaghorAuth when hosted inside WaghorHub; otherwise Demo Mode
+      if (window.WaghorAuth && !window.__WAGHOR_DEMO_FALLBACK__) {
+        window.WaghorAuth.init({
+          authUrl: API_BASE + '/api/sso',
+          appKey: 'Perm_UserAdmin',
+          requireLogin: true,
+          hubUrl: './',
+          badgeContainer: document.getElementById('ssoBadgeMount'),
+          onAuthenticated: function (session) {
+            state.token = (session && session.token) || '';
+            state.currentActorId = (session && session.profile && session.profile.staffId) || '';
+            loadMatrix();
+          },
+        });
+      } else {
+        activateDemoMode();
+      }
+    })();
+  </script>
+
+<style id="waghor-edge-back-css">#wg-eb-wrap{position:fixed;left:0;top:64%;transform:translateY(-50%);z-index:2147483000;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}#wg-eb-hit{padding:18px 22px 18px 0;display:flex;align-items:center;cursor:ew-resize}#wg-eb-bar{width:8px;height:55px;border-radius:0 999px 999px 0;opacity:0.05;transition:width .24s cubic-bezier(.22,1,.36,1),opacity .42s ease,box-shadow .28s ease}#wg-eb-bar.wg-awake{width:9px;opacity:0.88}#wg-eb-pill{position:fixed;left:12px;top:64%;transform:translateY(-50%);z-index:2147483001;display:none;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;font:700 13px/1 system-ui,-apple-system,"Noto Sans Thai",sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.32);-webkit-tap-highlight-color:transparent}#wg-eb-pill.wg-show{display:inline-flex}#wg-eb-svg{position:fixed;inset:0;width:100vw;height:100vh;z-index:2147482999;pointer-events:none;display:none}#wg-eb-badge{position:fixed;z-index:2147483002;pointer-events:none;display:none;align-items:center;gap:3px;font:700 12px/1 system-ui,-apple-system,"Noto Sans Thai",sans-serif}@media (hover:hover) and (pointer:fine){#wg-eb-hit:hover #wg-eb-bar{width:9px;opacity:0.88}}@media print{#wg-eb-wrap,#wg-eb-pill,#wg-eb-svg,#wg-eb-badge{display:none!important}}</style><script id="waghor-edge-back-js">(function(){try{var isStandalone=(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||window.navigator.standalone===true;if(!isStandalone||document.getElementById("wg-eb-wrap"))return;var CFG={sleepOp:0.05,sleepW:8,awakeOp:0.88,awakeW:9,h:55,topPct:64,threshold:48,delay:1500,glow:true,key:"waghor_edge_back_top"};var isLightBg=function(){try{var bg=window.getComputedStyle(document.body).backgroundColor;if(!bg||bg==="transparent"||bg==="rgba(0, 0, 0, 0)")bg=window.getComputedStyle(document.documentElement).backgroundColor;var m=String(bg||"").match(/\d+/g);if(!m||m.length<3)return false;return((+m[0]*299+ +m[1]*587+ +m[2]*114)/1000)>165;}catch(e){return false;}};var mount=function(){if(document.getElementById("wg-eb-wrap")||!document.body)return;try{var sv=Number(localStorage.getItem(CFG.key));if(sv>=20&&sv<=82)CFG.topPct=sv;}catch(e){}var light=isLightBg();var barCol=light?"#0f172a":"#38bdf8";var txtCol=light?"#ffffff":"#082f49";var glowCss=light?"0 0 10px rgba(15,23,42,.38)":"0 0 12px rgba(56,189,248,.68)";var wrap=document.createElement("div");wrap.id="wg-eb-wrap";wrap.style.top=CFG.topPct+"%";var hit=document.createElement("div");hit.id="wg-eb-hit";var bar=document.createElement("div");bar.id="wg-eb-bar";bar.style.backgroundColor=barCol;bar.style.height=CFG.h+"px";hit.appendChild(bar);wrap.appendChild(hit);var pill=document.createElement("a");pill.id="wg-eb-pill";pill.href="../WaghorHub/";pill.style.top=CFG.topPct+"%";pill.style.backgroundColor=barCol;pill.style.color=txtCol;pill.setAttribute("aria-label","กลับหน้าหลัก Waghor Hub");pill.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 19l-7-7 7-7"/></svg><span>Waghor Hub</span>';var ns="http://www.w3.org/2000/svg";var svg=document.createElementNS(ns,"svg");svg.id="wg-eb-svg";var path=document.createElementNS(ns,"path");svg.appendChild(path);var badge=document.createElement("div");badge.id="wg-eb-badge";badge.style.color=txtCol;badge.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 19l-7-7 7-7"/></svg><span id="wg-eb-lbl" style="display:none">Hub</span>';document.body.appendChild(svg);document.body.appendChild(wrap);document.body.appendChild(pill);document.body.appendChild(badge);var lbl=document.getElementById("wg-eb-lbl");var timer=null;var awake=false;var tapOpen=false;var hovering=false;var hidePill=function(){tapOpen=false;pill.classList.remove("wg-show");};var sleep=function(){awake=false;clearTimeout(timer);bar.classList.remove("wg-awake");bar.style.width=CFG.sleepW+"px";bar.style.opacity=String(CFG.sleepOp);bar.style.boxShadow="none";};var wake=function(hold){awake=true;bar.classList.add("wg-awake");bar.style.width=CFG.awakeW+"px";bar.style.opacity=String(CFG.awakeOp);bar.style.boxShadow=CFG.glow?glowCss:"none";clearTimeout(timer);if(!hold)timer=setTimeout(sleep,CFG.delay);};var clearCurve=function(){svg.style.display="none";badge.style.display="none";path.setAttribute("d","");};var drawCurve=function(dist,cy){var vh=window.innerHeight||700;var vw=window.innerWidth||390;svg.setAttribute("viewBox","0 0 "+vw+" "+vh);var d=Math.max(0,Math.min(dist,128));var w=Math.min(d*0.78,86);var hh=62+d*0.36;var ty=Math.max(40,cy-hh);var by=Math.min(vh-40,cy+hh);path.setAttribute("d","M 0 "+ty+" C 0 "+(cy-hh*0.45)+", "+w+" "+(cy-hh*0.32)+", "+w+" "+cy+" C "+w+" "+(cy+hh*0.32)+", 0 "+(cy+hh*0.45)+", 0 "+by+" Z");path.setAttribute("fill",barCol);path.setAttribute("fill-opacity",d>=CFG.threshold?"0.96":"0.78");svg.style.display="block";badge.style.display="flex";badge.style.left=Math.max(6,w-46)+"px";badge.style.top=(cy-9)+"px";badge.style.opacity=d>12?"1":"0";if(lbl)lbl.style.display=d>=CFG.threshold?"inline":"none";};var st={on:false,mode:null,sx:0,sy:0,sTop:CFG.topPct,dx:0,cy:0};hit.addEventListener("pointerdown",function(e){e.preventDefault();st={on:true,mode:null,sx:e.clientX,sy:e.clientY,sTop:CFG.topPct,dx:0,cy:e.clientY};try{hit.setPointerCapture(e.pointerId);}catch(err){}});hit.addEventListener("pointermove",function(e){if(!st.on)return;var dx=e.clientX-st.sx;var dy=e.clientY-st.sy;if(!st.mode&&(Math.abs(dx)>7||Math.abs(dy)>7)){if(dx>7&&Math.abs(dx)>=Math.abs(dy)){st.mode="pull";hidePill();clearTimeout(timer);bar.style.opacity="0";}else if(Math.abs(dy)>Math.abs(dx)){st.mode="move";hidePill();clearTimeout(timer);wake();}}if(st.mode==="pull"){st.dx=Math.max(0,dx);drawCurve(st.dx,st.cy);}else if(st.mode==="move"){var vh=window.innerHeight||700;CFG.topPct=Math.round(Math.max(20,Math.min(82,st.sTop+(dy/vh)*100)));wrap.style.top=CFG.topPct+"%";pill.style.top=CFG.topPct+"%";}});var endDrag=function(){if(!st.on)return;var m=st.mode;var d=st.dx;st.on=false;clearCurve();if(m==="pull"){if(d>=CFG.threshold){window.location.href="../WaghorHub/";return;}wake();}else if(m==="move"){try{localStorage.setItem(CFG.key,String(CFG.topPct));}catch(e){}wake();}else{tapOpen=!tapOpen;pill.classList.toggle("wg-show",tapOpen);if(tapOpen)wake();else sleep();}};hit.addEventListener("pointerup",endDrag);hit.addEventListener("pointercancel",endDrag);var canHover=window.matchMedia&&window.matchMedia("(hover: hover) and (pointer: fine)").matches;if(canHover){var lastEdgeTs=0;hit.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse"){hovering=true;wake(true);}});hit.addEventListener("pointerleave",function(e){if(e.pointerType==="mouse"){hovering=false;if(!st.on&&!tapOpen){clearTimeout(timer);timer=setTimeout(sleep,CFG.delay);}}});document.addEventListener("pointermove",function(e){if(e.pointerType!=="mouse"||st.on||hovering)return;if(e.clientX<=18){var now=Date.now();if(!awake||now-lastEdgeTs>400){lastEdgeTs=now;wake(false);}}},{passive:true});}document.addEventListener("pointerdown",function(e){if(tapOpen&&!pill.contains(e.target)&&!wrap.contains(e.target))hidePill();},true);var lastWinY=window.scrollY||0;var scMap=typeof WeakMap==="function"?new WeakMap():null;var onScroll=function(ev){var t=ev&&ev.target;var y=0;var prev=0;if(!t||t===document||t===window){y=window.scrollY||document.documentElement.scrollTop||0;prev=lastWinY;lastWinY=Math.max(0,y);}else if(typeof t.scrollTop==="number"){y=t.scrollTop;prev=scMap?(scMap.get(t)||0):0;if(scMap)scMap.set(t,Math.max(0,y));}else return;if(y>prev+8){if(tapOpen)hidePill();if(awake&&!hovering)sleep();}else if(y<prev-8){wake(false);}};window.addEventListener("scroll",onScroll,{passive:true});document.addEventListener("scroll",onScroll,{passive:true,capture:true});sleep();};if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",mount);}else{mount();}}catch(e){}})();</script>
+</body>
+</html>
