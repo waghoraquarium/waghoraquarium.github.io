@@ -186,7 +186,7 @@
       transform: translate(0, -50%);
     }
 
-    /* ===== Command Header ===== */
+    /* ===== Unified Compact Command Header ===== */
     .dash-header {
       position: sticky;
       top: 0;
@@ -194,7 +194,7 @@
       background: linear-gradient(135deg, var(--ocean-abyss) 0%, var(--ocean-deep) 58%, var(--ocean-mid) 100%);
       color: var(--ink-on-dark);
       border-bottom: 1px solid rgba(56, 189, 248, 0.18);
-      padding: 12px max(16px, env(safe-area-inset-right)) 12px max(16px, env(safe-area-inset-left));
+      padding: calc(8px + env(safe-area-inset-top, 0px)) max(14px, env(safe-area-inset-right)) 8px max(14px, env(safe-area-inset-left));
       box-shadow: 0 6px 24px rgba(5, 17, 32, 0.22);
     }
 
@@ -205,19 +205,24 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px 16px;
+      gap: 8px 12px;
+    }
+
+    .dash-header-top {
+      display: contents;
     }
 
     .dash-brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       min-width: 0;
+      flex: 0 1 auto;
     }
 
     .dash-brand-icon {
-      width: 46px;
-      height: 46px;
+      width: 38px;
+      height: 38px;
       object-fit: contain;
       flex-shrink: 0;
       display: block;
@@ -228,58 +233,147 @@
       min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 1px;
     }
 
     .dash-brand-title {
       margin: 0;
       font-family: var(--font-display);
-      font-size: 1.12rem;
+      font-size: 1.04rem;
       font-weight: 700;
-      line-height: 1.25;
+      line-height: 1.2;
       color: #FFFFFF;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .dash-brand-sub {
       margin: 0;
-      font-size: 0.84rem;
+      font-size: 0.78rem;
+      line-height: 1.2;
       color: var(--ink-on-dark-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dash-header-quick {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .dash-header-drawer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-left: auto;
     }
 
     .dash-header-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
+    }
+
+    .dash-auth-slot {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .dash-auth-slot:empty {
+      display: none;
+    }
+
+    /* Blend Waghor Central SSO badge seamlessly into the dark command header */
+    .dash-header .waghor-auth-badge {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(186, 230, 253, 0.22);
+      color: #F8FAFC;
+      box-shadow: none;
+      padding: 3px 4px 3px 10px;
+      gap: 8px;
+      min-height: 36px;
+    }
+
+    .dash-header .waghor-auth-badge-name {
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      max-width: 140px;
+    }
+
+    .dash-header .waghor-auth-badge-role {
+      color: var(--ink-on-dark-soft);
+      font-size: 0.68rem;
+      max-width: 140px;
+    }
+
+    .dash-header .waghor-auth-badge-bio {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.24);
+      color: #E0F2FE;
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      min-height: 28px;
+    }
+
+    .dash-header .waghor-auth-badge-bio-active {
+      background: rgba(16, 185, 129, 0.20);
+      border-color: rgba(110, 231, 183, 0.45);
+      color: #6EE7B7;
+    }
+
+    .dash-header .waghor-auth-badge-logout {
+      min-height: 30px;
+      padding: 4px 10px;
+      font-size: 0.74rem;
+      background: rgba(239, 68, 68, 0.18);
+      border-color: rgba(252, 165, 165, 0.36);
+      color: #FECACA;
+    }
+
+    .dash-header .waghor-auth-badge-logout:hover {
+      background: #DC2626;
+      border-color: #DC2626;
+      color: #FFFFFF;
     }
 
     .admin-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 12px;
+      padding: 5px 11px;
       border-radius: var(--radius-pill);
       background: rgba(56, 189, 248, 0.16);
       border: 1px solid rgba(56, 189, 248, 0.32);
       font-family: var(--font-display);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       color: #BAE6FD;
+    }
+
+    .admin-pill[hidden] {
+      display: none;
     }
 
     .btn-header {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      min-height: 40px;
-      padding: 7px 14px;
+      gap: 5px;
+      min-height: 36px;
+      padding: 6px 12px;
       border-radius: var(--radius-pill);
-      border: 1px solid rgba(255, 255, 255, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       background: rgba(255, 255, 255, 0.08);
       color: #FFFFFF;
       font-family: var(--font-display);
-      font-size: 0.84rem;
+      font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
       touch-action: pan-x pan-y;
@@ -299,6 +393,24 @@
 
     .btn-header[hidden] {
       display: none;
+    }
+
+    .btn-header-menu {
+      display: none;
+      background: rgba(56, 189, 248, 0.18);
+      border-color: rgba(56, 189, 248, 0.42);
+      color: #E0F2FE;
+    }
+
+    .btn-menu-chevron {
+      display: inline-block;
+      font-size: 0.72rem;
+      line-height: 1;
+      transition: transform 180ms var(--ease-out);
+    }
+
+    .btn-header-menu[aria-expanded="true"] .btn-menu-chevron {
+      transform: rotate(180deg);
     }
 
     /* ===== Main Shell ===== */
@@ -1157,24 +1269,95 @@
       }
     }
 
-    @media (max-width: 720px) {
-      .dash-brand-icon {
-        width: 38px;
-        height: 38px;
+    @media (max-width: 960px) {
+      .dash-header-inner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
       }
 
-      .dash-brand-title {
-        font-size: 1rem;
+      .dash-header-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        width: 100%;
       }
 
-      .dash-brand-sub {
+      .dash-brand {
+        flex: 1 1 auto;
+        min-width: 0;
+        gap: 8px;
+      }
+
+      .btn-header-menu {
+        display: inline-flex;
+      }
+
+      .dash-header-drawer {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        margin-left: 0;
+        margin-top: 8px;
+        padding-top: 8px;
+        border-top: 1px solid rgba(56, 189, 248, 0.18);
+      }
+
+      .dash-header-drawer.is-open {
+        display: flex;
+      }
+
+      .dash-header-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+      }
+
+      .dash-header-actions .btn-header {
+        width: 100%;
+        min-height: 38px;
+        padding: 6px 10px;
         font-size: 0.78rem;
       }
 
-      .btn-header {
-        min-height: 44px;
-        padding: 8px 12px;
-        font-size: 0.82rem;
+      .dash-header-actions > a[href*="WaghorHub"] {
+        grid-column: 1 / -1;
+      }
+
+      .dash-auth-slot {
+        width: 100%;
+      }
+
+      .dash-header .waghor-auth-badge {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .dash-header .waghor-auth-badge-info {
+        flex: 1 1 auto;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .dash-brand-icon {
+        width: 32px;
+        height: 32px;
+      }
+
+      .dash-brand-title {
+        font-size: 0.94rem;
+      }
+
+      .dash-brand-sub {
+        font-size: 0.72rem;
+      }
+
+      .dash-header-quick .btn-header {
+        min-height: 34px;
+        padding: 5px 9px;
+        font-size: 0.75rem;
       }
 
       .toolbar-card,
@@ -1321,22 +1504,32 @@
   </button>
 
   <header class="dash-header">
-    <div id="waghor-auth-slot"></div>
     <div class="dash-header-inner">
-      <div class="dash-brand">
-        <img src="../WaghorHub/icons/app-aqua-voice.png?v=2" alt="AquaVoice" width="46" height="46" class="dash-brand-icon" />
-        <div class="dash-brand-text">
-          <h1 class="dash-brand-title">AquaVoice — สรุปผลความพึงพอใจ</h1>
-          <p class="dash-brand-sub">พิพิธภัณฑ์สัตว์น้ำหว้ากอ • ผู้ดูแลระบบ (ADMIN)</p>
+      <div class="dash-header-top">
+        <div class="dash-brand">
+          <img src="../WaghorHub/icons/app-aqua-voice.png?v=2" alt="AquaVoice" width="38" height="38" class="dash-brand-icon" />
+          <div class="dash-brand-text">
+            <h1 class="dash-brand-title">AquaVoice</h1>
+            <p class="dash-brand-sub">สรุปผลความพึงพอใจ • พิพิธภัณฑ์สัตว์น้ำหว้ากอ</p>
+          </div>
+        </div>
+        <div class="dash-header-quick">
+          <button type="button" id="btn-theme-toggle" class="btn-header btn-theme-toggle" aria-pressed="false" aria-label="สลับโหมดสีมืด">โหมดมืด</button>
+          <button type="button" id="btn-refresh" class="btn-header" hidden>รีเฟรช</button>
+          <button type="button" id="btn-header-menu" class="btn-header btn-header-menu" aria-expanded="false" aria-controls="dash-header-drawer" aria-label="เปิดเมนูเครื่องมือและบัญชี">
+            <span>เมนู</span>
+            <span class="btn-menu-chevron" aria-hidden="true">▾</span>
+          </button>
         </div>
       </div>
-      <div class="dash-header-actions">
-        <span id="admin-user-pill" class="admin-pill" hidden></span>
-        <button type="button" id="btn-theme-toggle" class="btn-header btn-theme-toggle" aria-pressed="false" aria-label="สลับโหมดสีมืด">โหมดมืด</button>
-        <button type="button" id="btn-copy-survey-link" class="btn-header">คัดลอกลิงก์แบบสอบถาม</button>
-        <a href="./index.html" target="_blank" rel="noopener noreferrer" class="btn-header">เปิดแบบสอบถาม</a>
-        <button type="button" id="btn-refresh" class="btn-header" hidden>รีเฟรชข้อมูล</button>
-        <a href="../WaghorHub/" class="btn-header">กลับ Waghor Hub</a>
+      <div id="dash-header-drawer" class="dash-header-drawer">
+        <div class="dash-header-actions">
+          <span id="admin-user-pill" class="admin-pill" hidden></span>
+          <button type="button" id="btn-copy-survey-link" class="btn-header">คัดลอกลิงก์แบบสอบถาม</button>
+          <a href="./index.html" target="_blank" rel="noopener noreferrer" class="btn-header">เปิดแบบสอบถาม</a>
+          <a href="../WaghorHub/" class="btn-header">กลับ Waghor Hub</a>
+        </div>
+        <div id="waghor-auth-slot" class="dash-auth-slot"></div>
       </div>
     </div>
   </header>
@@ -2852,6 +3045,31 @@
 
         document.getElementById('btn-export-raw').addEventListener('click', exportRawCsv);
         document.getElementById('btn-export-summary').addEventListener('click', exportSummaryCsv);
+        const headerMenuBtn = document.getElementById('btn-header-menu');
+        const headerDrawer = document.getElementById('dash-header-drawer');
+        if (headerMenuBtn && headerDrawer) {
+          function setHeaderDrawer(open) {
+            headerDrawer.classList.toggle('is-open', open);
+            headerMenuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          }
+          headerMenuBtn.addEventListener('click', function () {
+            setHeaderDrawer(!headerDrawer.classList.contains('is-open'));
+          });
+          document.addEventListener('keydown', function (ev) {
+            if (ev.key === 'Escape' && headerDrawer.classList.contains('is-open')) {
+              setHeaderDrawer(false);
+              headerMenuBtn.focus();
+            }
+          });
+          document.addEventListener('click', function (ev) {
+            if (!headerDrawer.classList.contains('is-open')) return;
+            const headerEl = headerMenuBtn.closest('.dash-header');
+            if (headerEl && !headerEl.contains(ev.target)) {
+              setHeaderDrawer(false);
+            }
+          });
+        }
+
         document.getElementById('btn-refresh').addEventListener('click', loadOnlineData);
         const copyLinkBtn = document.getElementById('btn-copy-survey-link');
         if (copyLinkBtn) {

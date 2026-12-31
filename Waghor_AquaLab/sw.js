@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'waghor-aqualab-';
-const CACHE_NAME = 'waghor-aqualab-v1.0.6-gh1-fdfb71f1';
+const CACHE_NAME = 'waghor-aqualab-v1.0.7-gh1-4c3ace5f';
 const APP_SHELL = [
   './index.html',
   './manifest.json',

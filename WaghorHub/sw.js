@@ -1,6 +1,6 @@
 const CACHE_PREFIX = 'waghor-hub-';
-const CACHE_NAME = 'waghor-hub-v2.9.16-gh1-be4d60d4';
-const ICON_CACHE_NAME = 'waghor-hub-icons-v2';
+const CACHE_NAME = 'waghor-hub-v2.9.17-gh1-be4d60d4';
+const ICON_CACHE_NAME = 'waghor-hub-icons-v3';
 const PUSH_GATEWAY_URL = 'https://waghor-push-gateway.waghoraquarium.workers.dev';
 
 const ASSETS_TO_CACHE = [
@@ -42,7 +42,7 @@ const ICONS_TO_CACHE = [
   './icons/app-monthly-report.png?v=3',
   './icons/app-aquaedia.png?v=2',
   './icons/app-aquacodex.png?v=1',
-  './icons/app-aquacode.png?v=2'
+  './icons/app-aquacode.png?v=3'
 ];
 
 function isIconAssetUrl(url) {

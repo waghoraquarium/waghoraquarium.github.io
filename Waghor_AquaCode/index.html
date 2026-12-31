@@ -10,7 +10,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://waghor-api-gateway.waghoraquarium.workers.dev http://localhost:8787 http://127.0.0.1:8787; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
 
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/png" href="../shared/data/aquacode_brand_icon.png?v=20261231" />
+  <link rel="icon" type="image/png" href="../shared/data/aquacode_brand_icon.png?v=20261231b" />
   <link rel="apple-touch-icon" href="../WaghorHub/icons/app-aquacode-homescreen.png?v=2" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -182,38 +182,70 @@
     .glass-interactive:active:not(:disabled) { transform: scale(0.96); }
 
     /* =========================================================================
-       Floating Liquid Glass Topbar (GlassEffectContainer)
+       Unified Liquid Glass Topbar (Merged Single Bar + Mobile Collapsible Tray)
        ========================================================================= */
+    html, body { overflow-x: clip; }
     .floating-nav {
       max-width: 1380px; margin: 0 auto 12px;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 6px 10px 6px 12px;
+      border-radius: 22px;
+      flex-wrap: nowrap;
+    }
+    .nav-head-row {
+      display: inline-flex; align-items: center; justify-content: space-between; gap: 8px;
+      flex-shrink: 0;
     }
     .brand-capsule {
       display: inline-flex; align-items: center; gap: 9px;
-      padding: 5px 14px 5px 8px;
+      padding: 2px 4px 2px 0;
+      min-width: 0;
     }
-    .brand-logo { width: 32px; height: 32px; object-fit: contain; background: transparent; filter: drop-shadow(0 2px 6px rgba(194,65,12,0.22)); }
-    .brand-name { font-family: var(--font-head); font-size: 16px; font-weight: 700; letter-spacing: -0.015em; }
+    .brand-logo { width: 30px; height: 30px; object-fit: contain; background: transparent; flex-shrink: 0; filter: drop-shadow(0 2px 6px rgba(194,65,12,0.22)); }
+    .brand-name { font-family: var(--font-head); font-size: 15.5px; font-weight: 700; letter-spacing: -0.015em; white-space: nowrap; }
+
+    .nav-mobile-quick { display: none; align-items: center; gap: 4px; flex-shrink: 0; }
+    .nav-toggle-btn {
+      height: 32px; padding: 0 11px; border-radius: 999px;
+      border: 1px solid var(--content-border);
+      background: rgba(255, 255, 255, 0.45); color: var(--ink);
+      font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+    }
+    [data-theme="dark"] .nav-toggle-btn { background: rgba(255, 200, 160, 0.12); }
+    .nav-toggle-btn .chev { transition: transform 180ms var(--ease); display: inline-block; font-size: 10px; }
+    .floating-nav.is-open .nav-toggle-btn .chev { transform: rotate(180deg); }
+
+    .nav-collapsible {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      flex: 1 1 auto; min-width: 0;
+    }
 
     .kpi-capsule {
-      display: inline-flex; align-items: center; gap: 12px;
-      padding: 6px 15px; font-size: 12px; font-weight: 600; color: var(--ink-2);
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 4px 12px; font-size: 12px; font-weight: 600; color: var(--ink-2);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.36);
+      border: 1px solid var(--content-border);
+      margin-left: auto;
     }
-    .kpi-item { display: inline-flex; align-items: center; gap: 5px; }
+    [data-theme="dark"] .kpi-capsule { background: rgba(255, 200, 160, 0.08); }
+    .kpi-item { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
     .kpi-item strong { color: var(--ink); font-family: var(--font-head); font-size: 13px; }
-    .kpi-sep { width: 1px; height: 14px; background: var(--content-border); }
+    .kpi-sep { width: 1px; height: 13px; background: var(--content-border); }
     .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
 
     .toolbar-group {
-      display: inline-flex; align-items: center; gap: 3px; padding: 4px; flex-wrap: wrap;
+      display: inline-flex; align-items: center; gap: 2px; padding: 0; flex-wrap: nowrap;
+      margin-left: auto;
     }
     .glass-tool-btn {
-      height: 30px; padding: 0 11px; border: 0; border-radius: 999px;
+      height: 30px; padding: 0 10px; border: 0; border-radius: 999px;
       background: transparent; color: var(--ink); text-decoration: none;
       font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
       display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
     }
-    .glass-tool-btn:hover { background: rgba(255, 255, 255, 0.34); }
+    .glass-tool-btn:hover { background: rgba(255, 255, 255, 0.38); }
     [data-theme="dark"] .glass-tool-btn:hover { background: rgba(255, 200, 160, 0.14); }
 
     /* =========================================================================
@@ -732,10 +764,43 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     }
+    @media (max-width: 1180px) {
+      .kpi-capsule { display: none; }
+    }
     @media (max-width: 1120px) {
       .command-grid { grid-template-columns: 1fr; min-height: auto; }
       .list-col { max-height: 300px; }
-      .kpi-capsule { display: none; }
+    }
+    @media (max-width: 960px) {
+      .floating-nav {
+        flex-direction: column; align-items: stretch; gap: 0;
+        padding: 7px 10px; border-radius: 20px;
+      }
+      .nav-head-row { width: 100%; }
+      .nav-mobile-quick { display: inline-flex; }
+      .nav-collapsible {
+        display: none; flex-direction: column; align-items: stretch; gap: 8px;
+        margin-top: 8px; padding-top: 8px;
+        border-top: 1px solid var(--content-border);
+      }
+      .floating-nav.is-open .nav-collapsible { display: flex; }
+      .floating-nav.is-open .kpi-capsule {
+        display: flex; justify-content: space-around; width: 100%; margin-left: 0;
+        padding: 6px 10px; font-size: 11.5px;
+      }
+      .toolbar-group {
+        display: flex; flex-wrap: wrap; gap: 4px; width: 100%; margin-left: 0;
+      }
+      .toolbar-group .nav-hub-link-desktop { display: none; }
+      .toolbar-group .glass-tool-btn {
+        background: rgba(255, 255, 255, 0.36);
+        border: 1px solid var(--content-border);
+        height: 32px; padding: 0 11px;
+      }
+      [data-theme="dark"] .toolbar-group .glass-tool-btn {
+        background: rgba(255, 200, 160, 0.08);
+      }
+      #sso-badge-slot { width: 100%; display: flex; align-items: center; padding-top: 2px; }
     }
     @media (max-width: 640px) {
       .field-row, .color-grid, .spec-row { grid-template-columns: 1fr; }
@@ -746,44 +811,57 @@
 <style id="waghor-no-zoom-css">*,*::before,*::after{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y;}html,body{touch-action:pan-x pan-y!important;-ms-touch-action:pan-x pan-y!important;}@supports (-webkit-touch-callout:none){input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:max(16px,1em)!important;}}</style><script id="waghor-no-zoom-js">(function(){var o={passive:false,capture:true};var p=function(e){if(e.cancelable!==false)e.preventDefault();};var t=function(e){if((e.touches&&e.touches.length>1)||(typeof e.scale==="number"&&e.scale!==1)){if(e.cancelable!==false)e.preventDefault();}};["gesturestart","gesturechange","gestureend"].forEach(function(ev){document.addEventListener(ev,p,o);window.addEventListener(ev,p,o);});document.addEventListener("touchstart",t,o);document.addEventListener("touchmove",t,o);})();</script>
 </head>
 <body>
-  <!-- Floating Liquid Glass Topbar -->
-  <header class="floating-nav">
-    <div class="glass-capsule brand-capsule">
-      <img class="brand-logo" src="../shared/data/aquacode_brand_icon.png?v=20261231" alt="Waghor AquaCode" width="32" height="32" />
-      <span class="brand-name">Waghor AquaCode</span>
+  <!-- Unified Liquid Glass Topbar -->
+  <header id="topNavBar" class="floating-nav glass-capsule">
+    <div class="nav-head-row">
+      <div class="brand-capsule">
+        <img class="brand-logo" src="../shared/data/aquacode_brand_icon.png?v=20261231b" alt="Waghor AquaCode" width="30" height="30" />
+        <span class="brand-name">Waghor AquaCode</span>
+      </div>
+      <div class="nav-mobile-quick">
+        <a class="glass-tool-btn glass-interactive" href="../WaghorHub/" aria-label="กลับ Waghor Hub" style="padding:0 9px;">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          <span>Hub</span>
+        </a>
+        <button id="btnNavToggle" class="nav-toggle-btn glass-interactive" type="button" aria-expanded="false" aria-controls="navDrawer">
+          <span>เครื่องมือ</span><span class="chev" aria-hidden="true">▾</span>
+        </button>
+      </div>
     </div>
 
-    <div class="glass-capsule kpi-capsule tabular">
-      <span class="kpi-item">ทั้งหมด <strong id="kpiTotal">0</strong></span>
-      <span class="kpi-sep"></span>
-      <span class="kpi-item"><span class="dot" style="background:var(--ok-dot);"></span>ใช้งาน <strong id="kpiActive">0</strong></span>
-      <span class="kpi-sep"></span>
-      <span class="kpi-item"><span class="dot" style="background:var(--accent);"></span>สแกนรวม <strong id="kpiScans">0</strong></span>
-    </div>
+    <div id="navDrawer" class="nav-collapsible">
+      <div class="kpi-capsule tabular">
+        <span class="kpi-item">ทั้งหมด <strong id="kpiTotal">0</strong></span>
+        <span class="kpi-sep"></span>
+        <span class="kpi-item"><span class="dot" style="background:var(--ok-dot);"></span>ใช้งาน <strong id="kpiActive">0</strong></span>
+        <span class="kpi-sep"></span>
+        <span class="kpi-item"><span class="dot" style="background:var(--accent);"></span>สแกนรวม <strong id="kpiScans">0</strong></span>
+      </div>
 
-    <div class="glass-capsule toolbar-group" role="toolbar" aria-label="เครื่องมือหลัก">
-      <a class="glass-tool-btn glass-interactive" href="../WaghorHub/">
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-        <span>Waghor Hub</span>
-      </a>
-      <button id="btnAuditGlobal" class="glass-tool-btn glass-interactive" type="button">
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-        <span>ประวัติ</span>
-      </button>
-      <button id="btnExportCsv" class="glass-tool-btn glass-interactive" type="button">
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
-        <span>CSV</span>
-      </button>
-      <button id="btnExportJson" class="glass-tool-btn glass-interactive" type="button"><span>JSON</span></button>
-      <button id="btnRefresh" class="glass-tool-btn glass-interactive" type="button" aria-label="รีเฟรชรายการ">
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
-        <span>รีเฟรช</span>
-      </button>
-      <button id="btnTheme" class="glass-tool-btn glass-interactive" type="button" aria-label="สลับโหมดสี" title="สลับโหมดสี">
-        <span id="themeIco" class="theme-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2"/></svg></span>
-        <span id="themeLabel">โหมดมืด</span>
-      </button>
-      <div id="sso-badge-slot"></div>
+      <div class="toolbar-group" role="toolbar" aria-label="เครื่องมือหลัก">
+        <a class="glass-tool-btn glass-interactive nav-hub-link-desktop" href="../WaghorHub/">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          <span>Waghor Hub</span>
+        </a>
+        <button id="btnAuditGlobal" class="glass-tool-btn glass-interactive" type="button">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <span>ประวัติ</span>
+        </button>
+        <button id="btnExportCsv" class="glass-tool-btn glass-interactive" type="button">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+          <span>CSV</span>
+        </button>
+        <button id="btnExportJson" class="glass-tool-btn glass-interactive" type="button"><span>JSON</span></button>
+        <button id="btnRefresh" class="glass-tool-btn glass-interactive" type="button" aria-label="รีเฟรชรายการ">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+          <span>รีเฟรช</span>
+        </button>
+        <button id="btnTheme" class="glass-tool-btn glass-interactive" type="button" aria-label="สลับโหมดสี" title="สลับโหมดสี">
+          <span id="themeIco" class="theme-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2"/></svg></span>
+          <span id="themeLabel">โหมดมืด</span>
+        </button>
+        <div id="sso-badge-slot"></div>
+      </div>
     </div>
   </header>
 
@@ -1890,6 +1968,27 @@
           onReady: loadList, onAuthenticated: loadList
         });
       }
+    })();
+  </script>
+  <script>
+    (function () {
+      var nav = document.getElementById('topNavBar');
+      var btn = document.getElementById('btnNavToggle');
+      if (!nav || !btn) return;
+      function setOpen(open) {
+        nav.classList.toggle('is-open', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        setOpen(!nav.classList.contains('is-open'));
+      });
+      document.addEventListener('click', function (e) {
+        if (nav.classList.contains('is-open') && !nav.contains(e.target)) setOpen(false);
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && nav.classList.contains('is-open')) setOpen(false);
+      });
     })();
   </script>
 

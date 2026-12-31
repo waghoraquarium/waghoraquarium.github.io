@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="theme-color" content="#0E7490">
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/webp" href="../shared/data/aqualab_icon.webp?v=20261231">
@@ -469,6 +469,7 @@
     .brand-header {
       background: linear-gradient(135deg, #083344 0%, #155E75 55%, #0E7490 100%);
       border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: calc(0.625rem + env(safe-area-inset-top, 0px));
     }
     .al-header-top {
       display: flex;
