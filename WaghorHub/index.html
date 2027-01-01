@@ -9053,10 +9053,22 @@ html[data-theme="dark"] #aiPreviewWrap {
 
     function hasAppPerm(perms, permKey) {
       if (!permKey) return true;
+      if (currentUser && String(currentUser.role || "").trim().toUpperCase() === "ADMIN") return true;
       const v = perms ? perms[permKey] : false;
       if (v === true) return true;
       const s = String(v === null || v === undefined ? "" : v).trim().toUpperCase();
-      return s === "TRUE" || s === "VIEW" || s === "EDIT";
+      return (
+        s === "TRUE" ||
+        s === "1" ||
+        s === "YES" ||
+        s === "VIEW" ||
+        s === "EDIT" ||
+        s === "ADMIN" ||
+        s === "STAFF" ||
+        s === "TECHNICIAN" ||
+        s === "BUILDING" ||
+        s === "SUPPORT_HEAD"
+      );
     }
 
     function isViewerAccount(user) {
@@ -11241,9 +11253,9 @@ html[data-theme="dark"] #aiPreviewWrap {
         ? profile.permissions
         : {};
       if (isSupportOnlyAccount(profile)) {
-        return (HUB_CONFIG.actionSources || []).filter(src => src.id === "aquaservice" && (!src.permKey || perms[src.permKey] === true));
+        return (HUB_CONFIG.actionSources || []).filter(src => src.id === "aquaservice" && (!src.permKey || hasAppPerm(perms, src.permKey)));
       }
-      return (HUB_CONFIG.actionSources || []).filter(src => !src.permKey || perms[src.permKey] === true);
+      return (HUB_CONFIG.actionSources || []).filter(src => !src.permKey || hasAppPerm(perms, src.permKey));
     }
 
     function normalizeActionItems(source, data) {
