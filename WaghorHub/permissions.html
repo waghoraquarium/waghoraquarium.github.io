@@ -1078,10 +1078,37 @@
       }
       .save-dot { animation: none; }
     }
+
+    /* iOS 26/27 Standalone PWA Top-Edge Blur Fix (solid fixed opaque band >= 12px at top: 0) */
+    .ios-edge-bar {
+      display: none;
+    }
+    @media (display-mode: standalone) {
+      .ios-edge-bar {
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: max(12px, env(safe-area-inset-top, 0px));
+        background: var(--bg-page);
+        z-index: 40;
+        pointer-events: none;
+      }
+      .topbar {
+        padding-top: calc(max(12px, env(safe-area-inset-top, 0px)) + 8px);
+      }
+    }
+    @media (max-width: 640px) and (display-mode: standalone) {
+      .topbar {
+        padding-top: calc(max(12px, env(safe-area-inset-top, 0px)) + 6px);
+      }
+    }
   </style>
 <style id="waghor-no-zoom-css">*,*::before,*::after{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y;}html,body{touch-action:pan-x pan-y!important;-ms-touch-action:pan-x pan-y!important;}@supports (-webkit-touch-callout:none){input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:max(16px,1em)!important;}}</style><script id="waghor-no-zoom-js">(function(){var o={passive:false,capture:true};var p=function(e){if(e.cancelable!==false)e.preventDefault();};var t=function(e){if((e.touches&&e.touches.length>1)||(typeof e.scale==="number"&&e.scale!==1)){if(e.cancelable!==false)e.preventDefault();}};["gesturestart","gesturechange","gestureend"].forEach(function(ev){document.addEventListener(ev,p,o);window.addEventListener(ev,p,o);});document.addEventListener("touchstart",t,o);document.addEventListener("touchmove",t,o);})();</script>
 </head>
 <body>
+  <div class="ios-edge-bar" aria-hidden="true"></div>
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand-lockup">
