@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'waghor-aquaseeker-';
-const CACHE_NAME = 'waghor-aquaseeker-v1.5.9-gh1-f719c61e';
+const CACHE_NAME = 'waghor-aquaseeker-v1.5.10-gh1-7b32cff4';
 
 const ASSETS_TO_CACHE = [
   './manifest.json',
@@ -14,8 +14,8 @@ const ASSETS_TO_CACHE = [
   './assets/target-yellow-wrasse.jpg?v=2',
   './assets/sfx-cert.mp3?v=1',
   './assets/sfx-boot-grant.mp3?v=1',
-  '../shared/auth/waghor_auth.css?v=20261228',
-  '../shared/auth/waghor_auth.js?v=20261228',
+  '../shared/auth/waghor_auth.css?v=20270101',
+  '../shared/auth/waghor_auth.js?v=20270101',
   '../shared/ui/waghor_design_tokens.css?v=20261219',
   './model/model.json',
   './model/metadata.json',

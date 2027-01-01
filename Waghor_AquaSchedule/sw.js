@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'waghor-aquaschedule-';
-const CACHE_NAME = 'waghor-aquaschedule-v1.2.11-gh1-f897b78d';
+const CACHE_NAME = 'waghor-aquaschedule-v1.2.12-gh1-e7320d54';
 const FETCH_TIMEOUT_MS = 4000;
 
 const ASSETS_TO_CACHE = [
@@ -11,8 +11,8 @@ const ASSETS_TO_CACHE = [
   '../shared/splash/waghor_splash.css?v=20261223',
   '../shared/splash/waghor_splash.js?v=20261221',
   '/WaghorHub/icons/splash-dolphin-emblem.webp',
-  '../shared/auth/waghor_auth.css?v=20261228',
-  '../shared/auth/waghor_auth.js?v=20261228',
+  '../shared/auth/waghor_auth.css?v=20270101',
+  '../shared/auth/waghor_auth.js?v=20270101',
   '../shared/ui/waghor_design_tokens.css?v=20261219',
   '../shared/ui/waghor_senior_ui.css',
   '../shared/ui/waghor_senior_ui.js',

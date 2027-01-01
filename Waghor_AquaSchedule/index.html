@@ -25,8 +25,8 @@
   <link rel="stylesheet" href="../shared/splash/waghor_splash.css?v=20261223" />
   <script>window.WAGHOR_SPLASH_AUTO_BOOT = false;</script>
   <script src="../shared/splash/waghor_splash.js?v=20261221"></script>
-  <link rel="stylesheet" href="../shared/auth/waghor_auth.css?v=20261228" />
-  <script src="../shared/auth/waghor_auth.js?v=20261228"></script>
+  <link rel="stylesheet" href="../shared/auth/waghor_auth.css?v=20270101" />
+  <script src="../shared/auth/waghor_auth.js?v=20270101"></script>
   <style>
     :root {
       /* Waghor Ocean Palette (60-30-10, WCAG AA) */
@@ -4203,7 +4203,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
  * พัฒนาโดย นราธิป ลีธีระ • กลุ่มพิพิธภัณฑ์สัตว์น้ำ อุทยานวิทยาศาสตร์พระจอมเกล้า ณ หว้ากอ
  * ============================================================================
  * การปรับปรุงความปลอดภัยและประสิทธิภาพ (v2.2):
- * - ยืนยันตัวตนเจ้าหน้าที่ 100% ผ่าน Waghor Central SSO (Waghor_Central_Auth) เท่านั้น
+ * - [DEPRECATED — Migrated to D1 /api/sso] ยืนยันตัวตนเจ้าหน้าที่ 100% ผ่าน Waghor Central SSO เดิม
  *   (ยกเลิกระบบรหัส PIN เดิมทั้งหมด)
  * - แคชผลการตรวจ SSO Session Token ด้วยคีย์ SHA-256 (TTL 180 วินาที)
  * - Compressed Chunked ScriptCache (Utilities.gzip + Base64, 85 KB chunks, putAll/getAll)
@@ -4219,7 +4219,7 @@ html[data-theme="dark"] .waka-pill-btn:hover,
  * ============================================================================
  */
 const TOUR_SPREADSHEET_ID = '14ADP9vp_OcTGnNszw8bNUptOQ6w1_EwaZMprUguqLYA';
-const TOUR_DEFAULT_AUTH_SHEET_ID = '1zZ_OXHSa6FAh-2jedLX7xQmq5D5-B6b0qJWMGfA6lMQ';
+// [DEPRECATED — Migrated to D1 /api/sso] const TOUR_DEFAULT_AUTH_SHEET_ID = '';
 const TOUR_THAI_MONTHS = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
 
 // Cache configuration (shared ScriptCache — NEVER stores per-user session data)
@@ -4453,7 +4453,7 @@ function readTourSheetPayloadCached_(sheetName, noCache) {
 }
 
 /**
- * ตรวจสอบ SSO Session Token จาก Waghor_Central_Auth (แคชผลตรวจสอบด้วย SHA-256 นาน 180 วินาที)
+ * [DEPRECATED — Migrated to D1 /api/sso] ตรวจสอบ SSO Session Token เดิม (แคชผลตรวจสอบด้วย SHA-256 นาน 180 วินาที)
  */
 function tourValidateSsoSession_(rawToken) {
   const token = String(rawToken || '').trim();

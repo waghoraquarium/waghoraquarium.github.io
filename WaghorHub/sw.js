@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'waghor-hub-';
-const CACHE_NAME = 'waghor-hub-v2.9.18-gh1-47847133';
+const CACHE_NAME = 'waghor-hub-v2.9.19-gh1-475935a1';
 const ICON_CACHE_NAME = 'waghor-hub-icons-v3';
 const PUSH_GATEWAY_URL = 'https://waghor-push-gateway.waghoraquarium.workers.dev';
 
@@ -8,8 +8,8 @@ const ASSETS_TO_CACHE = [
   './manifest.json',
   './audio/waka/manifest.json',
   '../shared/ui/waghor_design_tokens.css?v=20261219',
-  '../shared/auth/waghor_auth.css?v=20261231',
-  '../shared/auth/waghor_auth.js?v=20261231',
+  '../shared/auth/waghor_auth.css?v=20270101',
+  '../shared/auth/waghor_auth.js?v=20270101',
   'https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap'
 ];
 

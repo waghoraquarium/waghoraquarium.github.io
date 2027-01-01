@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://waghor-api-gateway.waghoraquarium.workers.dev" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../shared/auth/waghor_auth.css?v=20261228" onerror="this.remove()" />
+  <link rel="stylesheet" href="../shared/auth/waghor_auth.css?v=20270101" onerror="this.remove()" />
   <style id="aquaedia-static-css">
     /* =========================================================================
      * AquaEduLog — Liquid Glass Marine Design System (Style 2)
@@ -1811,7 +1811,7 @@
   </div>
   <div class="sr-only" id="liveAnnouncer" aria-live="polite"></div>
 
-  <script src="../shared/auth/waghor_auth.js?v=20261228" onerror="window.__WAGHOR_AUTH_OFFLINE=true"></script>
+  <script src="../shared/auth/waghor_auth.js?v=20270101" onerror="window.__WAGHOR_AUTH_OFFLINE=true"></script>
   <script>
   (function () {
     'use strict';
@@ -4045,6 +4045,7 @@
           loadMonth(currentYearCE, currentMonthIdx);
         };
         window.WaghorAuth.init({
+        authUrl: 'https://waghor-api-gateway.waghoraquarium.workers.dev/api/sso',
           appKey: 'Perm_AquaEdia',
           requireLogin: true,
           badgeContainer: '#ssoBadgeSlot',

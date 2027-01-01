@@ -2379,8 +2379,8 @@
   };
 })();
 </script>
-  <link rel="stylesheet" href="../shared/auth/waghor_auth.css?v=20261228">
-  <script src="../shared/auth/waghor_auth.js?v=20261228"></script>
+  <link rel="stylesheet" href="../shared/auth/waghor_auth.css?v=20270101">
+  <script src="../shared/auth/waghor_auth.js?v=20270101"></script>
   <link rel="stylesheet" href="../shared/ui/waghor_design_tokens.css?v=20261219">
 
 <style id="waghor-figma-design-upgrade">
@@ -4768,9 +4768,9 @@ button {
       // =====================================================================
       const WAGHOR_CENTRAL_AUTH_URL = (function () {
         try {
-          return localStorage.getItem('waghor_sso_auth_url') || 'https://script.google.com/macros/s/AKfycbwd1QzNACiolz6p1VJc_4_TYtrsXojE5TjwmqTf5ju6eKAUrJ-LBO4uaYgx81K9Ow/exec';
+          return localStorage.getItem('waghor_sso_auth_url') || 'https://waghor-api-gateway.waghoraquarium.workers.dev/api/sso';
         } catch (_) {
-          return 'https://script.google.com/macros/s/AKfycbwd1QzNACiolz6p1VJc_4_TYtrsXojE5TjwmqTf5ju6eKAUrJ-LBO4uaYgx81K9Ow/exec';
+          return 'https://waghor-api-gateway.waghoraquarium.workers.dev/api/sso';
         }
       })();
       const STAFF_GATE_SESSION_KEY = 'waghor_aquaseeker_staff_unlocked';

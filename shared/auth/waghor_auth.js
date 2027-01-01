@@ -22,7 +22,12 @@
     INVALID_CREDENTIALS: 'รหัสพนักงานหรือรหัส PIN ไม่ถูกต้อง',
     BAD_REQUEST: 'กรุณากรอกรหัสพนักงานและรหัส PIN ให้ครบถ้วน',
     NETWORK_ERROR: 'ไม่สามารถเชื่อมต่อระบบยืนยันตัวตนได้ กรุณาลองใหม่อีกครั้ง',
-    UNAUTHORIZED_TITLE: 'ไม่มีสิทธิ์เข้าถึงแอปนี้'
+    UNAUTHORIZED_TITLE: 'ไม่มีสิทธิ์เข้าถึงแอปนี้',
+    INVALID_CURRENT_PIN: 'PIN เดิมไม่ถูกต้อง',
+    INVALID_PIN_FORMAT: 'PIN ใหม่ต้องเป็นตัวเลข 4–8 หลักเท่านั้น',
+    PIN_SAME_AS_OLD: 'PIN ใหม่ต้องไม่ซ้ำกับ PIN เดิม',
+    PIN_MISMATCH: 'ยืนยัน PIN ใหม่ไม่ตรงกัน',
+    RATE_LIMITED: 'กรอก PIN เดิมผิดหลายครั้ง กรุณารอ 5 นาทีแล้วลองใหม่อีกครั้ง'
   };
 
   var state = {
@@ -42,6 +47,8 @@
     lastUnauthProfile: null,
     skipNextAutoBiometric: false,
     badgeEl: null,
+    changePinFocusTrapRelease: null,
+    toastTimer: null,
     keydownHandler: null,
     keydownDoc: null,
     liquidCleanup: null,
@@ -1117,6 +1124,16 @@
       });
       badge.appendChild(bioBtn);
     }
+    var pinBtn = doc.createElement('button');
+    pinBtn.type = 'button';
+    pinBtn.id = 'waghor-auth-change-pin-btn';
+    pinBtn.className = 'waghor-auth-badge-pin';
+    pinBtn.textContent = 'เปลี่ยน PIN';
+    pinBtn.setAttribute('title', 'เปลี่ยนรหัส PIN ของคุณ');
+    pinBtn.addEventListener('click', function () {
+      WaghorAuth.openChangePinModal();
+    });
+    badge.appendChild(pinBtn);
     badge.appendChild(logoutBtn);
 
     if (isFloating) {
@@ -3398,6 +3415,103 @@
     }
   }
 
+  function resolveChangePinUrl() {
+    var base = state.config && state.config.authUrl ? String(state.config.authUrl).trim().replace(/\/+$/, '') : '';
+    if (!base) return '';
+    if (/\/api\/sso$/i.test(base)) return base + '/change-pin';
+    return base;
+  }
+
+  function removeChangePinModal() {
+    var doc = getDoc();
+    if (state.changePinFocusTrapRelease) {
+      try { state.changePinFocusTrapRelease(); } catch (_) {}
+      state.changePinFocusTrapRelease = null;
+    }
+    if (doc) {
+      removeElementNode(doc.getElementById('waghor-auth-changepin-backdrop'));
+    }
+  }
+
+  function removeAuthToast() {
+    if (state.toastTimer) {
+      clearTimeout(state.toastTimer);
+      state.toastTimer = null;
+    }
+    var doc = getDoc();
+    if (doc) {
+      removeElementNode(doc.getElementById('waghor-auth-toast'));
+    }
+  }
+
+  function showAuthToast(message, type) {
+    var doc = getDoc();
+    if (!doc || !doc.body || !message) return;
+    removeAuthToast();
+    var toast = doc.createElement('div');
+    toast.id = 'waghor-auth-toast';
+    toast.className = 'waghor-auth-toast ' + (type === 'error' ? 'waghor-auth-toast--error' : 'waghor-auth-toast--success');
+    toast.setAttribute('role', 'status');
+    toast.setAttribute('aria-live', 'polite');
+    toast.textContent = String(message);
+    doc.body.appendChild(toast);
+    setTimeout(function () {
+      setClassFlag(toast, 'is-visible', true);
+    }, 16);
+    state.toastTimer = setTimeout(function () {
+      setClassFlag(toast, 'is-visible', false);
+      setTimeout(function () { removeElementNode(toast); }, 260);
+      state.toastTimer = null;
+    }, 3400);
+  }
+
+  function postChangePinRequest(currentPin, newPin) {
+    var url = resolveChangePinUrl();
+    var token = WaghorAuth.getToken();
+    var fetchImpl = getFetch();
+    if (!url || !fetchImpl) {
+      return Promise.resolve({ ok: false, code: 'NETWORK_ERROR', error: THAI_MESSAGES.NETWORK_ERROR });
+    }
+    if (!token) {
+      return Promise.resolve({ ok: false, code: 'AUTH_MISSING', error: THAI_MESSAGES.AUTH_MISSING });
+    }
+    return fetchImpl(url, {
+      method: 'POST',
+      credentials: 'omit',
+      cache: 'no-store',
+      headers: {
+        'Content-Type': 'application/json;charset=utf-8',
+        'Authorization': 'Bearer ' + token
+      },
+      body: JSON.stringify({
+        action: 'changePin',
+        current_pin: currentPin,
+        new_pin: newPin,
+        token: token
+      })
+    }).then(function (res) {
+      return res.text().then(function (raw) {
+        var data = null;
+        try { data = raw ? JSON.parse(raw) : null; } catch (_) { data = null; }
+        if (data && typeof data === 'object') {
+          if (res.ok && data.ok !== false) return data;
+          return {
+            ok: false,
+            code: data.code || ('HTTP_' + res.status),
+            error: data.error || getThaiMessage(data.code)
+          };
+        }
+        return {
+          ok: false,
+          code: 'HTTP_' + res.status,
+          error: THAI_MESSAGES.NETWORK_ERROR
+        };
+      });
+    }).catch(function () {
+      return { ok: false, code: 'NETWORK_ERROR', error: THAI_MESSAGES.NETWORK_ERROR };
+    });
+  }
+
   var WaghorAuth = {
     STORAGE_KEY: STORAGE_KEY,
 
@@ -3586,6 +3700,7 @@
         }
       }
       removeLogoutConfirmDialog();
+      removeChangePinModal();
       if (state.inFlightLogoutPromise) {
         return state.inFlightLogoutPromise;
       }
@@ -3798,6 +3913,182 @@
       });
     },
 
+    changePin: function (currentPin, newPin) {
+      return postChangePinRequest(String(currentPin || '').trim(), String(newPin || '').trim());
+    },
+
+    openChangePinModal: function () {
+      var doc = getDoc();
+      if (!doc || !doc.body) return Promise.resolve(false);
+      removeChangePinModal();
+
+      return new Promise(function (resolve) {
+        var isBusy = false;
+
+        var backdrop = doc.createElement('div');
+        backdrop.id = 'waghor-auth-changepin-backdrop';
+        backdrop.className = 'waghor-auth-confirm-backdrop';
+        backdrop.setAttribute('data-waghor-auth-changepin', 'true');
+        backdrop.setAttribute('role', 'dialog');
+        backdrop.setAttribute('aria-modal', 'true');
+        backdrop.setAttribute('aria-labelledby', 'waghor-auth-changepin-title');
+
+        var card = doc.createElement('div');
+        card.className = 'waghor-auth-confirm-card waghor-auth-pin-modal';
+
+        var title = doc.createElement('h3');
+        title.id = 'waghor-auth-changepin-title';
+        title.className = 'waghor-auth-confirm-title';
+        title.textContent = 'เปลี่ยนรหัส PIN';
+
+        var desc = doc.createElement('p');
+        desc.className = 'waghor-auth-confirm-desc';
+        desc.textContent = 'กำหนดรหัส PIN ใหม่เป็นตัวเลข 4–8 หลัก ระบบจะออกจากระบบบนอุปกรณ์อื่นให้อัตโนมัติ';
+
+        var form = doc.createElement('form');
+        form.setAttribute('novalidate', 'novalidate');
+
+        function buildPinField(id, labelText, autoComplete) {
+          var wrap = doc.createElement('div');
+          wrap.className = 'waghor-auth-pin-field';
+          var lbl = doc.createElement('label');
+          lbl.className = 'waghor-auth-pin-label';
+          lbl.setAttribute('for', id);
+          lbl.textContent = labelText;
+          var inp = doc.createElement('input');
+          inp.id = id;
+          inp.type = 'password';
+          inp.className = 'waghor-auth-pin-input';
+          inp.setAttribute('inputmode', 'numeric');
+          inp.setAttribute('pattern', '[0-9]*');
+          inp.setAttribute('maxlength', '8');
+          inp.setAttribute('autocomplete', autoComplete);
+          inp.setAttribute('placeholder', 'ตัวเลข 4–8 หลัก');
+          wrap.appendChild(lbl);
+          wrap.appendChild(inp);
+          form.appendChild(wrap);
+          return inp;
+        }
+
+        var currentInp = buildPinField('waghor-pin-current', 'PIN เดิม', 'current-password');
+        var newInp = buildPinField('waghor-pin-new', 'PIN ใหม่', 'new-password');
+        var confirmInp = buildPinField('waghor-pin-confirm', 'ยืนยัน PIN ใหม่', 'new-password');
+
+        var errorBox = doc.createElement('div');
+        errorBox.className = 'waghor-auth-pin-error';
+        errorBox.setAttribute('role', 'alert');
+        errorBox.style.display = 'none';
+        form.appendChild(errorBox);
+
+        var actions = doc.createElement('div');
+        actions.className = 'waghor-auth-confirm-actions';
+
+        var cancelBtn = doc.createElement('button');
+        cancelBtn.type = 'button';
+        cancelBtn.className = 'waghor-auth-btn waghor-auth-btn--secondary';
+        cancelBtn.textContent = 'ยกเลิก';
+
+        var submitBtn = doc.createElement('button');
+        submitBtn.type = 'submit';
+        submitBtn.className = 'waghor-auth-btn waghor-auth-btn--primary';
+        submitBtn.textContent = 'บันทึก PIN ใหม่';
+
+        actions.appendChild(cancelBtn);
+        actions.appendChild(submitBtn);
+        form.appendChild(actions);
+
+        function clearInputs() {
+          currentInp.value = '';
+          newInp.value = '';
+          confirmInp.value = '';
+        }
+
+        function showModalError(msg) {
+          errorBox.textContent = msg || THAI_MESSAGES.NETWORK_ERROR;
+          errorBox.style.display = 'block';
+        }
+
+        function hideModalError() {
+          errorBox.textContent = '';
+          errorBox.style.display = 'none';
+        }
+
+        function closeDialog(result) {
+          if (isBusy) return;
+          clearInputs();
+          removeChangePinModal();
+          resolve(Boolean(result));
+        }
+
+        cancelBtn.addEventListener('click', function () { closeDialog(false); });
+        backdrop.addEventListener('click', function (e) {
+          if (e && e.target === backdrop) closeDialog(false);
+        });
+
+        form.addEventListener('submit', function (e) {
+          if (e && typeof e.preventDefault === 'function') e.preventDefault();
+          if (isBusy) return;
+          hideModalError();
+
+          var cur = String(currentInp.value || '').trim();
+          var nxt = String(newInp.value || '').trim();
+          var cfm = String(confirmInp.value || '').trim();
+
+          if (!cur || !nxt || !cfm) {
+            showModalError('กรุณากรอกข้อมูลให้ครบทั้ง 3 ช่อง');
+            return;
+          }
+          if (!/^\d{4,8}$/.test(nxt)) {
+            showModalError(THAI_MESSAGES.INVALID_PIN_FORMAT);
+            return;
+          }
+          if (nxt !== cfm) {
+            showModalError(THAI_MESSAGES.PIN_MISMATCH);
+            return;
+          }
+          if (nxt === cur) {
+            showModalError(THAI_MESSAGES.PIN_SAME_AS_OLD);
+            return;
+          }
+
+          isBusy = true;
+          submitBtn.disabled = true;
+          cancelBtn.disabled = true;
+          submitBtn.textContent = 'กำลังบันทึก...';
+
+          postChangePinRequest(cur, nxt).then(function (res) {
+            isBusy = false;
+            submitBtn.disabled = false;
+            cancelBtn.disabled = false;
+            submitBtn.textContent = 'บันทึก PIN ใหม่';
+
+            if (res && res.ok) {
+              clearInputs();
+              removeChangePinModal();
+              showAuthToast(res.message || 'เปลี่ยนรหัส PIN เรียบร้อยแล้ว', 'success');
+              resolve(true);
+              return;
+            }
+            currentInp.value = '';
+            showModalError((res && res.error) || getThaiMessage(res && res.code));
+          });
+        });
+
+        card.appendChild(title);
+        card.appendChild(desc);
+        card.appendChild(form);
+        backdrop.appendChild(card);
+        doc.body.appendChild(backdrop);
+
+        state.changePinFocusTrapRelease = WaghorUI.trapFocus(backdrop, function () {
+          closeDialog(false);
+        });
+        if (typeof currentInp.focus === 'function') {
+          try { currentInp.focus(); } catch (_) {}
+        }
+      });
+    },
+
         _resetForTesting: function () {
       state.authEpoch += 1;
       state.resetGeneration += 1;
@@ -3807,6 +4098,8 @@
       state.lastUnauthProfile = null;
       state.skipNextAutoBiometric = false;
       removeLogoutConfirmDialog();
+      removeChangePinModal();
+      removeAuthToast();
       removeLoginModal();
       removeUnauthOverlay();
       removeBadge();

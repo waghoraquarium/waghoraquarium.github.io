@@ -1,14 +1,14 @@
 'use strict';
 
 const CACHE_PREFIX = 'waghor-aquaservice-';
-const CACHE_NAME = 'waghor-aquaservice-v1.2.13-gh1-3e0019e6';
+const CACHE_NAME = 'waghor-aquaservice-v1.2.14-gh1-22946ff8';
 const FETCH_TIMEOUT_MS = 4000;
 
 const ASSETS_TO_CACHE = [
   './manifest.json',
   './index.html',
-  '../shared/auth/waghor_auth.css?v=20261228',
-  '../shared/auth/waghor_auth.js?v=20261228',
+  '../shared/auth/waghor_auth.css?v=20270101',
+  '../shared/auth/waghor_auth.js?v=20270101',
   '../shared/splash/waghor_splash.css?v=20261223',
   '../shared/splash/waghor_splash.js?v=20261221',
   '/WaghorHub/icons/splash-dolphin-emblem.webp',

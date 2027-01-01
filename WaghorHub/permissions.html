@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../shared/auth/waghor_auth.css?v=20261231" />
+  <link rel="stylesheet" href="../shared/auth/waghor_auth.css?v=20270101" />
   <style>
     :root {
       /* Light Oceanic Design Tokens (WaghorHub Admin Bay) */
@@ -489,6 +489,42 @@
     .badge-off { background: #E2E8F0; color: #334155; }
     .badge-push { background: var(--special-bg); color: var(--special-ink); font-weight: 600; }
     .badge-me { background: var(--ok-bg); color: var(--ok-ink); }
+    .staff-status-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 0.66rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.45;
+    }
+    .status-chip svg { width: 10px; height: 10px; flex-shrink: 0; }
+    .status-chip.is-on {
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+      border-color: #B7EBD6;
+    }
+    .status-chip.is-off {
+      background: #F1F5F9;
+      color: var(--ink-muted);
+      border-color: #E2E8F0;
+    }
+    .status-chip-btn {
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform var(--dur-instant) ease, filter var(--dur-fast) ease;
+    }
+    .status-chip-btn:active { transform: scale(0.95); }
     .staff-actions { display: flex; gap: 5px; margin-top: 7px; }
 
     /* Dedicated Push Groups Column (First Data Column) */
@@ -861,10 +897,175 @@
     }
 
     @media (max-width: 640px) {
+      /* Ultra-compact non-sticky topbar (~68px total) */
+      .topbar {
+        position: static;
+        padding: 6px 10px;
+      }
+      .topbar-inner {
+        gap: 5px;
+      }
+      .brand-lockup {
+        flex: 1 1 auto;
+        gap: 7px;
+      }
+      .brand-icon {
+        width: 26px;
+        height: 26px;
+        border-radius: 7px;
+      }
+      .brand-icon svg { width: 14px; height: 14px; }
+      .brand-title { font-size: 0.86rem; }
+      .brand-sub { display: none; }
+      .topbar-actions {
+        display: contents;
+      }
+      .btn-back {
+        order: 2;
+        min-height: 28px !important;
+        padding: 0 9px;
+        font-size: 0.72rem;
+        border-radius: 8px;
+      }
+      .btn-back svg { width: 13px; height: 13px; }
+      .btn-back .back-hub-label { display: none; }
+      #ssoBadgeMount {
+        order: 3;
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+      }
+      #ssoBadgeMount > div,
+      #ssoBadgeMount .waghor-sso-badge {
+        padding: 3px 8px !important;
+        gap: 6px !important;
+        font-size: 0.7rem !important;
+        min-height: 0 !important;
+      }
+      #ssoBadgeMount button,
+      #ssoBadgeMount a {
+        padding: 3px 8px !important;
+        font-size: 0.68rem !important;
+        min-height: 24px !important;
+        line-height: 1.2 !important;
+      }
+
+      .page-shell {
+        padding: 8px 10px 24px;
+      }
+
+      /* Ultra-compact 4-column single-row KPI strip (~48px total) */
+      .kpi-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 5px;
+        margin-bottom: 8px;
+      }
+      .kpi-grid .card {
+        padding: 6px 5px;
+        border-radius: 10px;
+        text-align: center;
+      }
+      .kpi-head { justify-content: center; }
+      .kpi-icon, .kpi-sub { display: none; }
+      .kpi-label {
+        font-size: 0.62rem;
+        line-height: 1.2;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .kpi-value {
+        font-size: 1.08rem;
+        margin-top: 2px;
+      }
+      .kpi-grid .card.is-warn-card {
+        border-color: var(--danger-border);
+        background: var(--danger-bg);
+      }
+      .kpi-grid .card.is-warn-card .kpi-value {
+        color: var(--danger);
+      }
+
+      /* Ultra-compact Toolbar: Search + Role on 1 row, Tabs on 1 row, Actions on 1 row */
+      .toolbar { gap: 6px; margin-bottom: 8px; }
+      .toolbar-left { width: 100%; gap: 5px; }
+      .toolbar-right { width: 100%; gap: 5px; }
+      .search-wrap {
+        flex: 1.4 1 160px;
+        min-width: 0;
+      }
+      .search-wrap svg { left: 9px; width: 13px; height: 13px; }
+      .search-wrap .input {
+        min-height: 34px !important;
+        padding-left: 28px;
+        padding-right: 8px;
+        font-size: 0.78rem;
+      }
+      #roleFilter, #statusFilter {
+        flex: 1 1 110px;
+        min-width: 0;
+        min-height: 34px !important;
+        padding: 0 8px;
+        font-size: 0.74rem;
+      }
+      .pill-tabs {
+        width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding: 2px;
+        border-radius: 9px;
+        scrollbar-width: none;
+      }
+      .pill-tabs::-webkit-scrollbar { display: none; }
+      .pill-tab {
+        flex: 1 0 auto;
+        min-height: 30px !important;
+        padding: 4px 9px;
+        font-size: 0.72rem;
+      }
+      .toolbar-right .btn {
+        flex: 1 1 auto;
+        min-height: 32px !important;
+        padding: 0 8px;
+        font-size: 0.73rem;
+        gap: 4px;
+      }
+      .toolbar-right .btn svg { width: 13px; height: 13px; }
+
+      /* Hide legend strip on small mobile; pills are self-labeled */
+      .matrix-legend { display: none; }
+      .matrix-scroll { max-height: 74dvh; }
+
       .form-grid { grid-template-columns: 1fr; }
-      .search-wrap { min-width: 100%; }
-      table.matrix thead th.col-staff { min-width: 204px; max-width: 224px; }
-      .save-bar { width: calc(100vw - 24px); justify-content: space-between; }
+      table.matrix { font-size: 0.75rem; }
+      table.matrix thead th { padding: 7px 5px; min-width: 84px; }
+      table.matrix thead th.col-staff { min-width: 158px; max-width: 174px; padding-left: 10px; }
+      table.matrix tbody td { padding: 6px 4px; }
+      table.matrix tbody td.col-staff { padding: 7px 8px 7px 10px; }
+      table.matrix thead th.col-push,
+      table.matrix tbody td.col-push { min-width: 118px; max-width: 148px; padding: 6px; }
+      .staff-name { font-size: 0.78rem; }
+      .staff-meta { font-size: 0.67rem; gap: 4px; }
+      .badge { font-size: 0.62rem; padding: 1px 5px; }
+      .staff-actions { gap: 4px; margin-top: 5px; }
+      .staff-actions .btn-sm {
+        min-height: 26px !important;
+        padding: 0 7px;
+        font-size: 0.68rem;
+      }
+      .perm-select {
+        width: 78px;
+        min-height: 30px !important;
+        padding: 3px 4px;
+        font-size: 0.71rem;
+      }
+      .save-bar {
+        width: calc(100vw - 20px);
+        padding: 8px 12px;
+        gap: 8px;
+        justify-content: space-between;
+      }
+      .save-bar-count { font-size: 0.78rem; }
     }
 
     /* Strict Reduced Motion Fallback */
@@ -896,11 +1097,11 @@
         </div>
       </div>
       <div class="topbar-actions">
-        <a class="btn" href="./">
+        <a class="btn btn-back" href="./">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>
           </svg>
-          <span>กลับ WaghorHub</span>
+          <span>กลับ<span class="back-hub-label"> WaghorHub</span></span>
         </a>
         <div id="ssoBadgeMount"></div>
       </div>
@@ -977,7 +1178,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
           </svg>
-          <input class="input" id="searchInput" type="search" placeholder="ค้นหารหัส ชื่อ หรือสังกัด... (กด /)" />
+          <input class="input" id="searchInput" type="search" placeholder="ค้นหารหัส ชื่อ หรือสังกัด..." />
         </div>
 
         <label for="roleFilter" class="sr-only">กรองตามบทบาท</label>
@@ -989,6 +1190,16 @@
           <option value="SUPPORT_HEAD">SUPPORT_HEAD</option>
           <option value="TECHNICIAN">TECHNICIAN</option>
           <option value="SUPPORT">SUPPORT</option>
+        </select>
+
+        <label for="statusFilter" class="sr-only">กรองตามสถานะ Passkey และการแจ้งเตือน</label>
+        <select class="select" id="statusFilter">
+          <option value="">ทุกสถานะ</option>
+          <option value="has_passkey">ผูก Passkey แล้ว</option>
+          <option value="no_passkey">ยังไม่ผูก Passkey</option>
+          <option value="has_push_group">มีกลุ่มแจ้งเตือน</option>
+          <option value="push_on">เปิดแจ้งเตือนบนเครื่อง</option>
+          <option value="push_off">ยังไม่เปิดแจ้งเตือน</option>
         </select>
 
         <div class="pill-tabs" id="catTabs" role="tablist" aria-label="หมวดหมู่แอป">
@@ -1206,7 +1417,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="../shared/auth/waghor_auth.js?v=20261231" onerror="window.__WAGHOR_DEMO_FALLBACK__=true"></script>
+  <script src="../shared/auth/waghor_auth.js?v=20270101" onerror="window.__WAGHOR_DEMO_FALLBACK__=true"></script>
   <script>
     (function () {
       'use strict';
@@ -1227,6 +1438,7 @@
         templates: [],
         filterText: '',
         filterRole: '',
+        filterStatus: '',
         filterCat: 'all',
         dirty: new Map(), // key: "STAFF_ID::Perm_Col" -> { staff_id, full_name, perm_column, app_name, prev_level, perm_level }
         editingStaffId: null,
@@ -1263,13 +1475,13 @@
         const allAdmin = Object.fromEntries(apps.map((a) => [a.perm_column, 'ADMIN']));
         const allView = Object.fromEntries(apps.filter((a) => a.perm_column !== 'Perm_UserAdmin').map((a) => [a.perm_column, 'VIEW']));
         const users = [
-          { staff_id: 'STF002', full_name: 'นายนราธิป ลีธีระ', role: 'ADMIN', department: 'นักวิชาการศึกษา', is_active: true, push_groups: ['admin'], active_passkeys: 1, permissions: { ...allAdmin } },
-          { staff_id: 'STF009', full_name: 'นางสาวลัคนา ชำนาญกุล', role: 'ADMIN', department: 'ครู (หัวหน้ากลุ่มพิพิธภัณฑ์สัตว์น้ำ)', is_active: true, push_groups: ['admin'], active_passkeys: 1, permissions: { ...allAdmin } },
-          { staff_id: 'STF001', full_name: 'นายยุทธพงษ์ พรหมน้อย', role: 'STAFF', department: 'นักวิชาการศึกษา', is_active: true, push_groups: [], active_passkeys: 0, permissions: { Perm_AquaCheck: 'EDIT', Perm_AquaCodex: 'VIEW', Perm_AquaSchedule: 'EDIT', Perm_Repair: 'STAFF' } },
-          { staff_id: 'STF004', full_name: 'นางสาวบุษยา เครือแตง', role: 'STAFF', department: 'นักวิชาการประมง', is_active: true, push_groups: [], active_passkeys: 0, permissions: { Perm_AquaCare: 'EDIT', Perm_AquaLog: 'EDIT', Perm_Breeding: 'EDIT', Perm_AquaLab: 'EDIT', Perm_Repair: 'STAFF' } },
-          { staff_id: 'SUP001', full_name: 'ณัฐนันท์พร จารุพัฒน์', role: 'SUPPORT_HEAD', department: 'งานอาคารสถานที่', is_active: true, push_groups: ['support_head', 'technician', 'building'], active_passkeys: 0, permissions: { Perm_Repair: 'support_head' } },
-          { staff_id: 'SUP003', full_name: 'ภัทวุฒิ ภิญโญ', role: 'TECHNICIAN', department: 'ช่างเทคนิค', is_active: true, push_groups: ['technician'], active_passkeys: 0, permissions: { Perm_Repair: 'technician' } },
-          { staff_id: 'DIR001', full_name: 'นายวราวุธ พยัคฆพงษ์', role: 'VIEWER', department: 'ผู้อำนวยการอุทยานฯ', is_active: true, push_groups: [], active_passkeys: 0, permissions: { ...allView } },
+          { staff_id: 'STF002', full_name: 'นายนราธิป ลีธีระ', role: 'ADMIN', department: 'นักวิชาการศึกษา', is_active: true, push_groups: ['admin'], active_passkeys: 1, active_push_devices: 2, permissions: { ...allAdmin } },
+          { staff_id: 'STF009', full_name: 'นางสาวลัคนา ชำนาญกุล', role: 'ADMIN', department: 'ครู (หัวหน้ากลุ่มพิพิธภัณฑ์สัตว์น้ำ)', is_active: true, push_groups: ['admin'], active_passkeys: 1, active_push_devices: 2, permissions: { ...allAdmin } },
+          { staff_id: 'STF001', full_name: 'นายยุทธพงษ์ พรหมน้อย', role: 'STAFF', department: 'นักวิชาการศึกษา', is_active: true, push_groups: [], active_passkeys: 0, active_push_devices: 1, permissions: { Perm_AquaCheck: 'EDIT', Perm_AquaCodex: 'VIEW', Perm_AquaSchedule: 'EDIT', Perm_Repair: 'STAFF' } },
+          { staff_id: 'STF004', full_name: 'นางสาวบุษยา เครือแตง', role: 'STAFF', department: 'นักวิชาการประมง', is_active: true, push_groups: [], active_passkeys: 0, active_push_devices: 0, permissions: { Perm_AquaCare: 'EDIT', Perm_AquaLog: 'EDIT', Perm_Breeding: 'EDIT', Perm_AquaLab: 'EDIT', Perm_Repair: 'STAFF' } },
+          { staff_id: 'SUP001', full_name: 'ณัฐนันท์พร จารุพัฒน์', role: 'SUPPORT_HEAD', department: 'งานอาคารสถานที่', is_active: true, push_groups: ['support_head', 'technician', 'building'], active_passkeys: 0, active_push_devices: 1, permissions: { Perm_Repair: 'support_head' } },
+          { staff_id: 'SUP003', full_name: 'ภัทวุฒิ ภิญโญ', role: 'TECHNICIAN', department: 'ช่างเทคนิค', is_active: true, push_groups: ['technician'], active_passkeys: 0, active_push_devices: 1, permissions: { Perm_Repair: 'technician' } },
+          { staff_id: 'DIR001', full_name: 'นายวราวุธ พยัคฆพงษ์', role: 'VIEWER', department: 'ผู้อำนวยการอุทยานฯ', is_active: true, push_groups: [], active_passkeys: 0, active_push_devices: 0, permissions: { ...allView } },
         ];
         const templates = [
           { template_key: 'aquarium_educator', display_name: 'นักวิชาการศึกษา', description: 'ดูแลสื่อ นิทรรศการ ตารางนำชม และแจ้งซ่อม', default_role: 'STAFF', perms: { Perm_AquaCheck: 'EDIT', Perm_AquaCare: 'VIEW', Perm_AquaLog: 'VIEW', Perm_AquaSchedule: 'EDIT', Perm_AquaCodex: 'EDIT', Perm_AquaTag: 'EDIT', Perm_AquaCode: 'EDIT', Perm_Repair: 'STAFF' } },
@@ -1326,6 +1538,10 @@
           path.setAttribute('d', 'M12 9v4m0 4h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z');
         } else if (type === 'arrow') {
           path.setAttribute('d', 'M5 12h14m-7-7 7 7-7 7');
+        } else if (type === 'key') {
+          path.setAttribute('d', 'M2 18v3c0 .6.4 1 1 1h4v-3h3v-3h2l1.4-1.4a6.5 6.5 0 1 0-4-4Z');
+        } else if (type === 'bell') {
+          path.setAttribute('d', 'M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9m4.3 13a1.94 1.94 0 0 0 3.4 0');
         } else {
           path.setAttribute('d', 'M20 6 9 17l-5-5');
         }
@@ -1399,6 +1615,8 @@
           : `กฎ Break-Glass: ต้องมีอย่างน้อย ${MIN_USER_ADMINS} บัญชี`;
         adminSub.className = 'kpi-sub' + (isAtFloor ? ' kpi-warn' : '');
         document.getElementById('kpiAdminIcon').className = 'kpi-icon' + (isAtFloor ? ' is-warn' : '');
+        const adminCard = document.getElementById('kpiAdmins').closest('.card');
+        if (adminCard) adminCard.classList.toggle('is-warn-card', isAtFloor);
 
         animateCount(document.getElementById('kpiApps'), state.apps.length);
         animateCount(document.getElementById('kpiPasskeys'), totalPasskeys);
@@ -1410,10 +1628,27 @@
         return state.apps.filter((a) => a.category === state.filterCat);
       }
 
+      function getPushDeviceCount(u) {
+        if (typeof u.active_push_devices === 'number') return u.active_push_devices;
+        if (typeof u.push_devices === 'number') return u.push_devices;
+        if (typeof u.push_subscribed === 'boolean') return u.push_subscribed ? 1 : 0;
+        return null;
+      }
+
       function getVisibleUsers() {
         const q = state.filterText.trim().toLowerCase();
         return state.users.filter((u) => {
           if (state.filterRole && u.role !== state.filterRole) return false;
+          if (state.filterStatus) {
+            const pk = Number(u.active_passkeys || 0);
+            const pushDev = getPushDeviceCount(u);
+            const hasGroup = (u.push_groups || []).length > 0;
+            if (state.filterStatus === 'has_passkey' && pk <= 0) return false;
+            if (state.filterStatus === 'no_passkey' && pk > 0) return false;
+            if (state.filterStatus === 'has_push_group' && !hasGroup) return false;
+            if (state.filterStatus === 'push_on' && !(pushDev !== null && pushDev > 0)) return false;
+            if (state.filterStatus === 'push_off' && !(pushDev === 0)) return false;
+          }
           if (!q) return true;
           return (
             u.staff_id.toLowerCase().includes(q) ||
@@ -1424,7 +1659,7 @@
       }
 
       function updateFilterResetButton() {
-        const hasFilter = Boolean(state.filterText.trim() || state.filterRole || state.filterCat !== 'all');
+        const hasFilter = Boolean(state.filterText.trim() || state.filterRole || state.filterStatus || state.filterCat !== 'all');
         document.getElementById('btnClearFilters').style.display = hasFilter ? 'inline-flex' : 'none';
       }
 
@@ -1597,6 +1832,34 @@
 
           tdStaff.appendChild(metaDiv);
 
+          const statusRow = document.createElement('div');
+          statusRow.className = 'staff-status-row';
+
+          const pkCount = Number(user.active_passkeys || 0);
+          const pkChip = document.createElement('button');
+          pkChip.type = 'button';
+          pkChip.className = 'status-chip status-chip-btn ' + (pkCount > 0 ? 'is-on' : 'is-off');
+          pkChip.title = pkCount > 0 ? `ผูก Passkey แล้ว ${pkCount} เครื่อง (คลิกเพื่อจัดการ)` : 'ยังไม่ได้ผูก Passkey';
+          pkChip.appendChild(makeSvgIcon('key'));
+          const pkTxt = document.createElement('span');
+          pkTxt.textContent = pkCount > 0 ? `Passkey ${pkCount}` : 'ไม่มี Passkey';
+          pkChip.appendChild(pkTxt);
+          pkChip.addEventListener('click', () => openUserModal(user.staff_id, pkChip));
+          statusRow.appendChild(pkChip);
+
+          const pushDevCount = getPushDeviceCount(user);
+          if (pushDevCount !== null) {
+            const bellChip = document.createElement('span');
+            bellChip.className = 'status-chip ' + (pushDevCount > 0 ? 'is-on' : 'is-off');
+            bellChip.title = pushDevCount > 0 ? `เปิดแจ้งเตือน Web Push แล้ว ${pushDevCount} เครื่อง` : 'ยังไม่ได้เปิดรับแจ้งเตือนบนอุปกรณ์';
+            bellChip.appendChild(makeSvgIcon('bell'));
+            const bellTxt = document.createElement('span');
+            bellTxt.textContent = pushDevCount > 0 ? `แจ้งเตือน ${pushDevCount}` : 'ปิดแจ้งเตือน';
+            bellChip.appendChild(bellTxt);
+            statusRow.appendChild(bellChip);
+          }
+          tdStaff.appendChild(statusRow);
+
           const actDiv = document.createElement('div');
           actDiv.className = 'staff-actions';
           const btnEdit = document.createElement('button');
@@ -1724,9 +1987,11 @@
       function clearAllFilters() {
         state.filterText = '';
         state.filterRole = '';
+        state.filterStatus = '';
         state.filterCat = 'all';
         document.getElementById('searchInput').value = '';
         document.getElementById('roleFilter').value = '';
+        document.getElementById('statusFilter').value = '';
         document.querySelectorAll('#catTabs .pill-tab').forEach((b) => {
           const isAll = b.dataset.cat === 'all';
           b.classList.toggle('active', isAll);
@@ -2379,6 +2644,10 @@
       });
       document.getElementById('roleFilter').addEventListener('change', (e) => {
         state.filterRole = e.target.value;
+        renderMatrix();
+      });
+      document.getElementById('statusFilter').addEventListener('change', (e) => {
+        state.filterStatus = e.target.value;
         renderMatrix();
       });
       document.querySelectorAll('#catTabs .pill-tab').forEach((btn) => {

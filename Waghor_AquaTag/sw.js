@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'waghor-aquatag-';
-const CACHE_NAME = 'waghor-aquatag-v2.0.5-gh1-0fb5faed';
+const CACHE_NAME = 'waghor-aquatag-v2.0.5-gh1-88cf7fbd';
 
 const ASSETS_TO_CACHE = [
   './manifest.json',

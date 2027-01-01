@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'waghor-aqualog-';
-const CACHE_NAME = 'waghor-aqualog-v1.2.15-gh1-f8c4bcc8';
+const CACHE_NAME = 'waghor-aqualog-v1.2.16-gh1-7b0dbd21';
 
 const ASSETS_TO_CACHE = [
   './manifest.json',
@@ -7,8 +7,8 @@ const ASSETS_TO_CACHE = [
   './logo.webp',
   './garuda.png',
   '../shared/data/aqualog_seed.js?v=20261231',
-  '../shared/auth/waghor_auth.css?v=20261228',
-  '../shared/auth/waghor_auth.js?v=20261228',
+  '../shared/auth/waghor_auth.css?v=20270101',
+  '../shared/auth/waghor_auth.js?v=20270101',
   '../shared/splash/waghor_splash.css?v=20261223',
   '../shared/splash/waghor_splash.js?v=20261221',
   '/WaghorHub/icons/splash-dolphin-emblem.webp',

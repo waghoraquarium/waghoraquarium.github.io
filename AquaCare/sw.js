@@ -1,13 +1,13 @@
 const CACHE_PREFIX = 'waghor-aquacare-';
-const CACHE_NAME = 'waghor-aquacare-v1.1.11-gh1-d32c9817';
+const CACHE_NAME = 'waghor-aquacare-v1.1.12-gh1-2b6490a3';
 
 const ASSETS_TO_CACHE = [
   './manifest.json',
   './index.html',
   './waka-mascot.webp',
   './apple-touch-icon.png',
-  '../shared/auth/waghor_auth.css?v=20261228',
-  '../shared/auth/waghor_auth.js?v=20261228',
+  '../shared/auth/waghor_auth.css?v=20270101',
+  '../shared/auth/waghor_auth.js?v=20270101',
   '../shared/splash/waghor_splash.css?v=20261223',
   '../shared/splash/waghor_splash.js?v=20261221',
   '/WaghorHub/icons/splash-dolphin-emblem.webp',
