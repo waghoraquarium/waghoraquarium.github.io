@@ -3468,14 +3468,16 @@
   function postChangePinRequest(currentPin, newPin) {
     var url = resolveChangePinUrl();
     var token = WaghorAuth.getToken();
-    var fetchImpl = getFetch();
+    var fetchImpl = resolveFetch(state.config.fetchFn);
     if (!url || !fetchImpl) {
       return Promise.resolve({ ok: false, code: 'NETWORK_ERROR', error: THAI_MESSAGES.NETWORK_ERROR });
     }
     if (!token) {
       return Promise.resolve({ ok: false, code: 'AUTH_MISSING', error: THAI_MESSAGES.AUTH_MISSING });
     }
-    return fetchImpl(url, {
+    var controller = typeof AbortController === 'function' ? new AbortController() : null;
+    var timeoutId = null;
+    var fetchOpts = {
       method: 'POST',
       credentials: 'omit',
       cache: 'no-store',
@@ -3489,6 +3491,12 @@
         new_pin: newPin,
         token: token
       })
+    };
+    if (controller) {
+      fetchOpts.signal = controller.signal;
+    }
+    var reqPromise = Promise.resolve().then(function () {
+      return fetchImpl(url, fetchOpts);
     }).then(function (res) {
       return res.text().then(function (raw) {
         var data = null;
@@ -3498,7 +3506,7 @@
           return {
             ok: false,
             code: data.code || ('HTTP_' + res.status),
-            error: data.error || getThaiMessage(data.code)
+            error: mapErrorMessage(data.code, data.error)
           };
         }
         return {
@@ -3509,6 +3517,23 @@
       });
     }).catch(function () {
       return { ok: false, code: 'NETWORK_ERROR', error: THAI_MESSAGES.NETWORK_ERROR };
+    });
+
+    var timeoutPromise = new Promise(function (resolveTimeout) {
+      timeoutId = setTimeout(function () {
+        if (controller) {
+          try { controller.abort(); } catch (_) {}
+        }
+        resolveTimeout({ ok: false, code: 'NETWORK_ERROR', error: 'หมดเวลาเชื่อมต่อเซิร์ฟเวอร์ กรุณาลองใหม่อีกครั้ง' });
+      }, 15000);
+    });
+
+    return Promise.race([reqPromise, timeoutPromise]).then(function (result) {
+      if (timeoutId) {
+        clearTimeout(timeoutId);
+        timeoutId = null;
+      }
+      return result;
     });
   }
 
@@ -4056,7 +4081,11 @@
           cancelBtn.disabled = true;
           submitBtn.textContent = 'กำลังบันทึก...';
 
-          postChangePinRequest(cur, nxt).then(function (res) {
+          Promise.resolve().then(function () {
+            return postChangePinRequest(cur, nxt);
+          }).catch(function () {
+            return { ok: false, code: 'NETWORK_ERROR', error: THAI_MESSAGES.NETWORK_ERROR };
+          }).then(function (res) {
             isBusy = false;
             submitBtn.disabled = false;
             cancelBtn.disabled = false;
@@ -4070,7 +4099,7 @@
               return;
             }
             currentInp.value = '';
-            showModalError((res && res.error) || getThaiMessage(res && res.code));
+            showModalError(mapErrorMessage(res && res.code, res && res.error));
           });
         });
 
