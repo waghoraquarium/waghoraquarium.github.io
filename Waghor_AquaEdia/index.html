@@ -1909,9 +1909,17 @@
       }
       if (Array.isArray(children)) {
         children.forEach((c) => {
-          if (c == null) return;
-          node.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+          if (c == null || c === false) return;
+          node.appendChild(
+            typeof c === 'string' || typeof c === 'number'
+              ? document.createTextNode(String(c))
+              : c
+          );
         });
+      } else if (typeof children === 'string' || typeof children === 'number') {
+        node.appendChild(document.createTextNode(String(children)));
+      } else if (children instanceof Node) {
+        node.appendChild(children);
       }
       return node;
     }
