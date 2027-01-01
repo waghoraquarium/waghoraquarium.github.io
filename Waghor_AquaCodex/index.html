@@ -51,7 +51,8 @@
     html.is-visitor-mode #btnAdminLogin,
     html.is-visitor-mode #adminBar,
     html.is-visitor-mode #statMissingWrap,
-    html.is-visitor-mode #editModal { display: none !important; }
+    html.is-visitor-mode #editModal,
+    html.is-visitor-mode .ai-draft-box { display: none !important; }
     html, body {
       margin: 0; padding: 0;
       background: var(--surface);
@@ -346,6 +347,40 @@
     .upload-status { font-size: 13px; color: var(--muted); }
     .upload-status.ok { color: #047857; font-weight: 600; }
     .upload-status.error { color: var(--danger-600); font-weight: 600; }
+    .ai-draft-box {
+      padding: 12px 14px; border-radius: 12px;
+      border: 1px solid #BAE6FD; background: linear-gradient(135deg, #F0F9FF 0%, #EEF2FF 100%);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .ai-draft-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      font-size: 13px; font-weight: 700; color: #0C4A6E;
+    }
+    .ai-draft-hint { font-size: 12px; font-weight: 500; color: #475569; }
+    .ai-draft-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .ai-draft-row input[type="text"] {
+      flex: 1 1 200px; min-height: 40px; padding: 8px 12px; border-radius: 8px;
+      border: 1px solid #93C5FD; background: #FFFFFF; font-family: inherit; font-size: 14px; color: var(--text);
+    }
+    .btn-ai-draft {
+      min-height: 40px; padding: 8px 14px; border-radius: 9px; border: none;
+      background: linear-gradient(135deg, #0284C7 0%, #4F46E5 100%); color: #FFFFFF;
+      font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+    }
+    .btn-ai-draft:hover { filter: brightness(1.06); }
+    .btn-ai-draft:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-ai-photo {
+      min-height: 40px; padding: 8px 12px; border-radius: 9px;
+      border: 1px solid #818CF8; background: #FFFFFF; color: #3730A3;
+      font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+    }
+    .btn-ai-photo:hover { background: #EEF2FF; }
+    .btn-ai-photo:disabled { opacity: 0.6; cursor: not-allowed; }
+    .ai-draft-status { font-size: 12.5px; color: #475569; min-height: 18px; }
+    .ai-draft-status.ok { color: #047857; font-weight: 600; }
+    .ai-draft-status.error { color: var(--danger-600); font-weight: 600; }
     .photo-preview-box {
       width: 100%; max-width: 280px; aspect-ratio: 4 / 3; height: auto;
       border-radius: 10px; border: 1.5px solid #94A3B8;
@@ -673,6 +708,19 @@
       </div>
       <form id="editForm" class="modal-body">
         <input type="hidden" id="edSpeciesId">
+        <div class="ai-draft-box" id="aiDraftBox">
+          <div class="ai-draft-header">
+            <span>✨ AI ช่วยร่างข้อมูลวิชาการ (AquaCodex → AquaTag)</span>
+            <span class="ai-draft-hint">ร่างแล้วตรวจสอบก่อนกดบันทึก</span>
+          </div>
+          <div class="ai-draft-row">
+            <input type="text" id="edAiQuery" placeholder="พิมพ์ชื่อไทย / ชื่อวิทย์ เช่น ปลาการ์ตูนส้มขาว หรือ Amphiprion ocellaris">
+            <input type="file" id="edAiPhotoFile" accept="image/*" hidden>
+            <button type="button" class="btn-ai-draft" id="btnAiDraft">✨ ร่างจากชื่อ</button>
+            <button type="button" class="btn-ai-photo" id="btnAiDraftPhoto">📷 วิเคราะห์จากรูป</button>
+          </div>
+          <div class="ai-draft-status" id="edAiStatus" aria-live="polite"></div>
+        </div>
         <div class="form-grid">
           <div class="form-field">
             <label for="edThaiName">ชื่อภาษาไทย *</label>
@@ -849,6 +897,7 @@
     editingSpecies: null,
     isSaving: false,
     isUploading: false,
+    isAiDrafting: false,
     isSyncing: false
   };
 
@@ -864,6 +913,7 @@
       'btnPrintPdf', 'btnForceSync', 'btnToggleMissing', 'btnApiSettings',
       'codexContent', 'emptyState', 'toastEl',
       'editModal', 'editForm', 'editModalTitle', 'btnCloseEdit', 'btnCancelEdit', 'btnSaveEdit',
+      'aiDraftBox', 'edAiQuery', 'edAiPhotoFile', 'btnAiDraft', 'btnAiDraftPhoto', 'edAiStatus',
       'edSpeciesId', 'edThaiName', 'edEngName', 'edSciName', 'edIucn',
       'edHabitat', 'edDiet', 'edSize', 'edDescription',
       'edPhotoFile', 'btnUploadPhoto', 'edUploadStatus', 'btnCropExisting', 'cropModal', 'cropCanvas', 'cropPresetGroup', 'cropCanvasShell', 'cropAngleBadge', 'cropRotateHandle', 'btnCropFitToggle', 'btnCropDownload', 'btnCloseCrop', 'btnCancelCrop', 'btnApplyCrop', 'btnCropRotLeft', 'btnCropRotRight', 'btnCropReset', 'edPhotoUrl', 'edPhotoCredit', 'edPhotoSourceUrl', 'edLicense', 'edPhotoPreview',
@@ -1579,6 +1629,11 @@
     els.edPhotoCredit.value = sp.photo_credit || '';
     els.edPhotoSourceUrl.value = sp.photo_source_url || '';
     els.edLicense.value = sp.license || '';
+    if (els.edAiQuery) {
+      els.edAiQuery.value = [sp.thai_name, sp.sci_name].filter(Boolean).join(' / ');
+    }
+    if (els.edAiPhotoFile) els.edAiPhotoFile.value = '';
+    setAiDraftStatus('', '');
     if (els.edUploadStatus) {
       els.edUploadStatus.textContent = '';
       els.edUploadStatus.className = 'upload-status';
@@ -2038,9 +2093,143 @@
     }
   }
 
+  function setAiDraftStatus(msg, tone) {
+    if (!els.edAiStatus) return;
+    els.edAiStatus.textContent = msg || '';
+    els.edAiStatus.className = 'ai-draft-status' + (tone ? ' ' + tone : '');
+  }
+
+  function normalizeIucnOption(raw) {
+    const s = String(raw || '').trim();
+    if (!s || !els.edIucn) return '';
+    const opts = Array.from(els.edIucn.options).map((o) => o.value);
+    if (opts.includes(s)) return s;
+    const upper = s.toUpperCase();
+    const codeMap = {
+      LC: 'ความเสี่ยงต่ำ (LC)',
+      NT: 'เกือบอยู่ในข่ายเสี่ยงต่อการสูญพันธุ์ (NT)',
+      VU: 'มีแนวโน้มใกล้สูญพันธุ์ (VU)',
+      EN: 'ใกล้สูญพันธุ์ (EN)',
+      CR: 'ใกล้สูญพันธุ์อย่างยิ่ง (CR)'
+    };
+    for (const [code, label] of Object.entries(codeMap)) {
+      if (upper === code || upper.includes('(' + code + ')') || upper.startsWith(code + ' ')) {
+        return label;
+      }
+    }
+    if (s.includes('คุ้มครอง')) return 'สัตว์ป่าคุ้มครอง';
+    if (s.includes('ต่างถิ่น') || s.includes('เพาะพันธุ์')) return 'สายพันธุ์ต่างถิ่น / เพาะพันธุ์';
+    return '';
+  }
+
+  async function handleAiDraftSpecies(imageBase64) {
+    if (!state.isAdmin || state.isAiDrafting || state.isSaving || state.isUploading) return;
+    const apiUrl = getApiUrl();
+    if (!apiUrl) {
+      setAiDraftStatus('กรุณาตั้งค่า Web App URL ก่อนใช้งาน AI', 'error');
+      return;
+    }
+    const query = ((els.edAiQuery && els.edAiQuery.value) || (els.edThaiName && els.edThaiName.value) || (els.edSciName && els.edSciName.value) || '').trim();
+    const imgData = String(imageBase64 || '').trim();
+    if (!query && !imgData) {
+      setAiDraftStatus('กรุณาพิมพ์ชื่อสัตว์น้ำหรือเลือกภาพถ่ายก่อนกดร่างข้อมูล', 'error');
+      if (els.edAiQuery) els.edAiQuery.focus();
+      return;
+    }
+
+    state.isAiDrafting = true;
+    if (els.btnAiDraft) {
+      els.btnAiDraft.disabled = true;
+      els.btnAiDraft.textContent = 'กำลังร่างข้อมูล...';
+    }
+    if (els.btnAiDraftPhoto) els.btnAiDraftPhoto.disabled = true;
+    if (els.btnSaveEdit) els.btnSaveEdit.disabled = true;
+    setAiDraftStatus(imgData ? 'กำลังวิเคราะห์ภาพและร่างข้อมูลด้วย Gemini AI...' : 'กำลังค้นคว้าและร่างข้อมูลด้วย Gemini AI...', '');
+
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 45000);
+      let json = null;
+      try {
+        const res = await fetch(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'aiDraftSpecies',
+            sessionToken: state.sessionToken,
+            data: {
+              species_id: (els.edSpeciesId && els.edSpeciesId.value) || '',
+              query,
+              imageBase64: imgData
+            }
+          }),
+          signal: controller.signal
+        });
+        json = await res.json();
+      } finally {
+        clearTimeout(timer);
+      }
+
+      if (!json || !json.ok || !json.draft) {
+        throw new Error((json && json.error) || 'ไม่สามารถร่างข้อมูลจาก AI ได้');
+      }
+      const d = json.draft;
+      if (d.thai_name && els.edThaiName) els.edThaiName.value = d.thai_name;
+      if (d.eng_name && els.edEngName) els.edEngName.value = d.eng_name;
+      if (d.sci_name && els.edSciName) els.edSciName.value = d.sci_name;
+      if (d.iucn && els.edIucn) {
+        const matchedIucn = normalizeIucnOption(d.iucn);
+        if (matchedIucn) els.edIucn.value = matchedIucn;
+      }
+      if (d.habitat && els.edHabitat) els.edHabitat.value = d.habitat;
+      if (d.diet && els.edDiet) els.edDiet.value = d.diet;
+      if (d.size && els.edSize) els.edSize.value = d.size;
+      if (d.description && els.edDescription) els.edDescription.value = d.description;
+
+      const modelLabel = json.model ? ` (${json.model})` : '';
+      const noteSuffix = d.notes ? ` • หมายเหตุ: ${d.notes}` : '';
+      setAiDraftStatus(`ร่างข้อมูลเรียบร้อย${modelLabel} กรุณาตรวจสอบความถูกต้องก่อนกดบันทึก${noteSuffix}`, 'ok');
+      showToast('AI ร่างข้อมูลสัตว์น้ำเรียบร้อยแล้ว', 'success');
+    } catch (err) {
+      console.error('AI draft species failed:', err);
+      const msg = (err && err.name === 'AbortError')
+        ? 'AI ใช้เวลาประมวลผลนานเกินกำหนด กรุณาลองใหม่อีกครั้ง'
+        : ((err && err.message) || 'เกิดข้อผิดพลาดในการเรียก AI');
+      setAiDraftStatus(msg, 'error');
+      showToast(msg, 'error');
+    } finally {
+      state.isAiDrafting = false;
+      if (els.btnAiDraft) {
+        els.btnAiDraft.disabled = false;
+        els.btnAiDraft.textContent = '✨ ร่างจากชื่อ';
+      }
+      if (els.btnAiDraftPhoto) els.btnAiDraftPhoto.disabled = false;
+      if (els.btnSaveEdit) els.btnSaveEdit.disabled = false;
+      if (els.edAiPhotoFile) els.edAiPhotoFile.value = '';
+    }
+  }
+
+  async function handleAiDraftPhotoSelected(evt) {
+    const file = evt.target && evt.target.files && evt.target.files[0];
+    if (!file || !state.isAdmin || state.isAiDrafting) return;
+    if (!file.type || !file.type.startsWith('image/')) {
+      setAiDraftStatus('กรุณาเลือกไฟล์รูปภาพเท่านั้น (JPG, PNG, WebP)', 'error');
+      els.edAiPhotoFile.value = '';
+      return;
+    }
+    setAiDraftStatus('กำลังย่อขนาดภาพเพื่อส่งให้ AI วิเคราะห์...', '');
+    try {
+      const compressed = await compressImageToJpeg(file, 1200, 0.85);
+      await handleAiDraftSpecies(compressed.dataUrl);
+    } catch (err) {
+      setAiDraftStatus((err && err.message) || 'ไม่สามารถอ่านไฟล์ภาพได้', 'error');
+      if (els.edAiPhotoFile) els.edAiPhotoFile.value = '';
+    }
+  }
+
   async function handleSaveSpecies(evt) {
     evt.preventDefault();
-    if (!state.isAdmin || state.isSaving || state.isUploading) return;
+    if (!state.isAdmin || state.isSaving || state.isUploading || state.isAiDrafting) return;
 
     const apiUrl = getApiUrl();
     if (!apiUrl) {
@@ -2174,6 +2363,19 @@
     if (els.btnCloseEdit) els.btnCloseEdit.addEventListener('click', closeEditModal);
     if (els.btnCancelEdit) els.btnCancelEdit.addEventListener('click', closeEditModal);
     if (els.editForm) els.editForm.addEventListener('submit', handleSaveSpecies);
+    if (els.btnAiDraft) els.btnAiDraft.addEventListener('click', () => handleAiDraftSpecies(''));
+    if (els.btnAiDraftPhoto && els.edAiPhotoFile) {
+      els.btnAiDraftPhoto.addEventListener('click', () => els.edAiPhotoFile.click());
+      els.edAiPhotoFile.addEventListener('change', handleAiDraftPhotoSelected);
+    }
+    if (els.edAiQuery) {
+      els.edAiQuery.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          handleAiDraftSpecies('');
+        }
+      });
+    }
     if (els.edPhotoUrl) els.edPhotoUrl.addEventListener('input', updateEditPhotoPreview);
     if (els.btnUploadPhoto && els.edPhotoFile) {
       els.btnUploadPhoto.addEventListener('click', () => els.edPhotoFile.click());
