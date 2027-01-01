@@ -7517,6 +7517,13 @@ html[data-theme="dark"] #aiPreviewWrap {
                 </span>
                 <span class="hr-pop-badge" id="hrPopBioBadge">ตั้งค่า</span>
               </button>
+              <button type="button" class="hr-pop-item" id="hrPopChangePinBtn" role="menuitem">
+                <span class="hr-pop-item-text">
+                  <span class="hr-pop-item-title">เปลี่ยนรหัส PIN</span>
+                  <span class="hr-pop-item-sub">เปลี่ยนรหัสผ่านเข้าใช้งานระบบ</span>
+                </span>
+                <span class="hr-pop-badge">เปลี่ยน</span>
+              </button>
               <button type="button" class="hr-pop-item hide-in-standalone" id="openInstallGuide" role="menuitem">
                 <span class="hr-pop-item-text">
                   <span class="hr-pop-item-title">วิธีติดตั้งแอป</span>
@@ -18896,12 +18903,19 @@ html[data-theme="dark"] #aiPreviewWrap {
 
       const popPushBtn = document.getElementById("hrPopPushBtn");
       const popBioBtn = document.getElementById("hrPopBioBtn");
+      const popChangePinBtn = document.getElementById("hrPopChangePinBtn");
       const popAuditBtn = document.getElementById("hrPopAuditLogsBtn");
       const popInstallBtn = document.getElementById("openInstallGuide");
       const popLogoutBtn = document.getElementById("hrPopLogoutBtn");
 
       if (popPushBtn) popPushBtn.addEventListener("click", () => { if (nativePush) nativePush.click(); });
       if (popBioBtn) popBioBtn.addEventListener("click", () => { if (nativeBio) nativeBio.click(); });
+      if (popChangePinBtn) popChangePinBtn.addEventListener("click", () => {
+        setPopover(false);
+        if (window.WaghorAuth && typeof window.WaghorAuth.openChangePinModal === "function") {
+          window.WaghorAuth.openChangePinModal();
+        }
+      });
       if (popAuditBtn) popAuditBtn.addEventListener("click", () => { setPopover(false); });
       if (popInstallBtn) popInstallBtn.addEventListener("click", () => { setPopover(false); });
       if (popLogoutBtn) popLogoutBtn.addEventListener("click", () => {
