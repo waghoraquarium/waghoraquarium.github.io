@@ -44,7 +44,7 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../shared/auth/waghor_auth.css?v=20270101" />
-  <script src="../shared/auth/waghor_auth.js?v=20270101c"></script>
+  <script src="../shared/auth/waghor_auth.js?v=20270101-perm"></script>
 
   <style>
     /* =========================================================================
@@ -13186,7 +13186,7 @@ html[data-theme="dark"] #aiPreviewWrap {
       const labRaw = String(perms.Perm_AquaLab || "").trim().toUpperCase();
       const canCare = hasAppPerm(perms, "Perm_AquaCare");
       const canRepair = hasAppPerm(perms, "Perm_Repair");
-      const canLabWrite = labRaw === "EDIT" || perms.Perm_AquaLab === true;
+      const canLabWrite = labRaw === "EDIT" || labRaw === "ADMIN" || perms.Perm_AquaLab === true;
       const canLabRead = canLabWrite || labRaw === "VIEW";
       const canCheck = hasAppPerm(perms, "Perm_AquaCheck");
       const canLog = hasAppPerm(perms, "Perm_AquaLog");

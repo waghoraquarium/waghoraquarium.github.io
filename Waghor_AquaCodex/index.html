@@ -821,7 +821,7 @@
   <div class="toast" id="toastEl" role="status" aria-live="polite"></div>
 
   <script src="../shared/data/aquacodex_fallback.js?v=20261231"></script>
-  <script src="../shared/auth/waghor_auth.js?v=20270101c" defer></script>
+  <script src="../shared/auth/waghor_auth.js?v=20270101-perm" defer></script>
   <script>
 (function () {
   'use strict';
@@ -997,7 +997,7 @@
     const val = perms[APP_CONFIG.APP_PERM];
     if (val === true) return true;
     const norm = String(val === null || val === undefined ? '' : val).trim().toUpperCase();
-    return norm === 'TRUE' || norm === 'EDIT';
+    return norm === 'TRUE' || norm === 'EDIT' || norm === 'ADMIN';
   }
 
   function normalizeAuthSession(sessionOrProfile) {

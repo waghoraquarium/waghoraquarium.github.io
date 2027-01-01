@@ -1,5 +1,4 @@
-const CACHE_PREFIX = 'waghor-aquacodex-';
-const CACHE_NAME = `${CACHE_PREFIX}v1.1.14`;
+﻿const CACHE_NAME = 'waghor-aquacodex-v1.1.12-gh1-316b2d58';
 const APP_SHELL = [
   './index.html',
   './manifest.json',
@@ -20,9 +19,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(
-        keys
-          .filter((k) => k.startsWith(CACHE_PREFIX) && k !== CACHE_NAME)
-          .map((k) => caches.delete(k))
+        keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))
       ))
       .then(() => self.clients.claim())
   );
@@ -43,10 +40,8 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(req)
         .then((res) => {
-          if (res && res.ok) {
-            const clone = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
-          }
+          const clone = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
           return res;
         })
         .catch(() =>
@@ -63,14 +58,14 @@ self.addEventListener('fetch', (event) => {
     caches.match(req)
       .then((hit) => hit || caches.match(req, { ignoreSearch: true }))
       .then((cached) => {
-        const netFetch = fetch(req).then((res) => {
-          if (res && res.ok && res.status === 200) {
-            const clone = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
-          }
-          return res;
-        }).catch(() => cached);
-        return cached || netFetch;
-      })
+      const netFetch = fetch(req).then((res) => {
+        if (res && res.status === 200) {
+          const clone = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
+        }
+        return res;
+      }).catch(() => cached);
+      return cached || netFetch;
+    })
   );
 });

@@ -1704,7 +1704,7 @@
   <div id="dash-toast" class="dash-toast" role="status" aria-live="polite"></div>
 
   <!-- Waghor Central SSO SDK -->
-  <script src="../shared/auth/waghor_auth.js?v=20270101c"></script>
+  <script src="../shared/auth/waghor_auth.js?v=20270101-perm"></script>
   <script>
     (function () {
       'use strict';
@@ -2794,7 +2794,7 @@
           const data = await response.json();
           if (!data || data.ok !== true) {
             if (data && data.code === 'FORBIDDEN') {
-              showGate('ไม่มีสิทธิ์เข้าถึงหน้านี้', 'หน้านี้เปิดให้เฉพาะผู้ดูแลระบบ (ADMIN) เท่านั้น', true);
+              showGate('ไม่มีสิทธิ์เข้าถึงหน้านี้', 'บัญชีของคุณไม่มีสิทธิ์เข้าดูแดชบอร์ด AquaVoice (Perm_AquaVoice)', true);
               return;
             }
             throw new Error((data && data.error) || 'โหลดข้อมูลไม่สำเร็จ');
@@ -2835,16 +2835,18 @@
 
         window.WaghorAuth.init({
           authUrl: CENTRAL_AUTH_URL,
+          appKey: 'Perm_AquaVoice',
           requireLogin: true,
           badgeContainer: '#waghor-auth-slot',
           hubUrl: HUB_URL,
           onAuthenticated: function (profileArg) {
             const profile = (profileArg && profileArg.profile) || (profileArg && profileArg.staffId ? profileArg : null) || window.WaghorAuth.getUser() || {};
             const role = String(profile.role || '').trim().toUpperCase();
-            if (role !== 'ADMIN') {
+            const canAccess = role === 'ADMIN' || (window.WaghorAuth && typeof window.WaghorAuth.hasAppPermission === 'function' && window.WaghorAuth.hasAppPermission(profile, 'Perm_AquaVoice'));
+            if (!canAccess) {
               showGate(
-                'เฉพาะผู้ดูแลระบบ (ADMIN)',
-                'บัญชีของคุณ (' + (profile.fullName || profile.staffId || 'เจ้าหน้าที่') + ') ไม่มีสิทธิ์เข้าดูแดชบอร์ดนี้',
+                'ไม่มีสิทธิ์เข้าถึงหน้านี้',
+                'บัญชีของคุณ (' + (profile.fullName || profile.staffId || 'เจ้าหน้าที่') + ') ไม่มีสิทธิ์เข้าดูแดชบอร์ด AquaVoice (Perm_AquaVoice)',
                 true
               );
               return;
@@ -2854,7 +2856,7 @@
             const pill = document.getElementById('admin-user-pill');
             const refreshBtn = document.getElementById('btn-refresh');
             if (pill) {
-              pill.textContent = (profile.fullName || profile.staffId || 'ADMIN') + ' • ADMIN';
+              pill.textContent = (profile.fullName || profile.staffId || 'STAFF') + ' • ' + (role || 'STAFF');
               pill.hidden = Boolean(document.getElementById('waghor-auth-slot'));
             }
             if (refreshBtn) refreshBtn.hidden = false;
@@ -2863,7 +2865,7 @@
           onLogout: function () {
             state.sessionToken = '';
             state.onlineRows = [];
-            showGate('ออกจากระบบแล้ว', 'กรุณาเข้าสู่ระบบด้วยบัญชี ADMIN เพื่อดูข้อมูล', true);
+            showGate('ออกจากระบบแล้ว', 'กรุณาเข้าสู่ระบบผ่าน WaghorHub เพื่อดูแดชบอร์ด AquaVoice', true);
           }
         });
       }

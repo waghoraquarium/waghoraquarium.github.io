@@ -10,7 +10,7 @@
   <link rel="icon" type="image/webp" href="../shared/data/aqualab_icon.webp?v=20261231">
   <link rel="apple-touch-icon" href="../shared/data/aqualab_icon.webp?v=20261231">
   <link rel="stylesheet" href="../shared/auth/waghor_auth.css?v=20270101">
-  <script src="../shared/auth/waghor_auth.js?v=20270101c"></script>
+  <script src="../shared/auth/waghor_auth.js?v=20270101-perm"></script>
   <link rel="stylesheet" href="../shared/splash/waghor_splash.css?v=20261223">
   <script src="../shared/splash/waghor_splash.js?v=20261221"></script>
   <link rel="stylesheet" href="../shared/ui/waghor_senior_ui.css?v=20261219">
@@ -2045,7 +2045,7 @@ html.dark #mobileBottomNav .nav-tab.active, html[data-theme="dark"] #mobileBotto
             const perms = (profile && profile.permissions && typeof profile.permissions === 'object') ? profile.permissions : {};
             const permLab = perms.Perm_AquaLab !== undefined ? perms.Perm_AquaLab : (profile && profile.permAquaLab);
             const permLabStr = String(permLab === null || permLab === undefined ? '' : permLab).trim().toUpperCase();
-            const canWrite = isAdmin || permLabStr === 'EDIT' || ['STF002', 'STF009', 'STF012', 'STF003'].includes(staffId);
+            const canWrite = isAdmin || permLabStr === 'EDIT' || permLabStr === 'ADMIN' || ['STF002', 'STF009', 'STF012', 'STF003'].includes(staffId);
             state.user = {
               staffId: staffId,
               fullName: String((profile && profile.fullName) || staffId),
@@ -3923,7 +3923,7 @@ function generateSmartMonthlySummary(openForm = true) {
       const perms = (profile && profile.permissions && typeof profile.permissions === 'object') ? profile.permissions : {};
       const permLab = perms.Perm_AquaLab !== undefined ? perms.Perm_AquaLab : (profile && profile.permAquaLab);
       const permLabStr = String(permLab === null || permLab === undefined ? '' : permLab).trim().toUpperCase();
-      const canWrite = isAdmin || permLabStr === 'EDIT' || ['STF002', 'STF009', 'STF012', 'STF003'].includes(staffId);
+      const canWrite = isAdmin || permLabStr === 'EDIT' || permLabStr === 'ADMIN' || ['STF002', 'STF009', 'STF012', 'STF003'].includes(staffId);
       state.user = {
         staffId: staffId,
         fullName: String((profile && profile.fullName) || staffId),

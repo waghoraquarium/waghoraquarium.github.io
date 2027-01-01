@@ -142,14 +142,33 @@
     if (!profile || typeof profile !== 'object') return null;
     var permsCopy = {};
     if (profile.permissions && typeof profile.permissions === 'object') {
+      var REPAIR_CANONICAL = {
+        staff: 'STAFF',
+        technician: 'technician',
+        building: 'building',
+        support_head: 'support_head'
+      };
       var keys = Object.keys(profile.permissions);
       for (var i = 0; i < keys.length; i++) {
-        var rawPerm = profile.permissions[keys[i]];
+        var k = keys[i];
+        var rawPerm = profile.permissions[k];
         if (typeof rawPerm === 'string') {
-          var upPerm = rawPerm.trim().toUpperCase();
-          permsCopy[keys[i]] = (upPerm === 'VIEW' || upPerm === 'EDIT') ? upPerm : Boolean(rawPerm);
+          var trimmedPerm = rawPerm.trim();
+          var upPerm = trimmedPerm.toUpperCase();
+          var lowPerm = trimmedPerm.toLowerCase();
+          if (!trimmedPerm || upPerm === 'NONE' || upPerm === 'FALSE' || upPerm === '0' || upPerm === 'NO') {
+            permsCopy[k] = false;
+          } else if (upPerm === 'VIEW' || upPerm === 'EDIT' || upPerm === 'ADMIN') {
+            permsCopy[k] = upPerm;
+          } else if (k === 'Perm_Repair' && Object.prototype.hasOwnProperty.call(REPAIR_CANONICAL, lowPerm)) {
+            permsCopy[k] = REPAIR_CANONICAL[lowPerm];
+          } else if (upPerm === 'TRUE' || upPerm === '1' || upPerm === 'YES') {
+            permsCopy[k] = true;
+          } else {
+            permsCopy[k] = false;
+          }
         } else {
-          permsCopy[keys[i]] = Boolean(rawPerm);
+          permsCopy[k] = Boolean(rawPerm);
         }
       }
     }
@@ -376,11 +395,24 @@
 
   function hasAppPermission(profile, appKey) {
     if (!appKey) return true;
-    if (!profile || !profile.permissions) return false;
+    if (!profile) return false;
+    if (String(profile.role || '').trim().toUpperCase() === 'ADMIN') return true;
+    if (!profile.permissions) return false;
     var val = profile.permissions[appKey];
     if (val === true) return true;
     var norm = String(val === null || val === undefined ? '' : val).trim().toUpperCase();
-    return norm === 'TRUE' || norm === 'VIEW' || norm === 'EDIT';
+    return (
+      norm === 'TRUE' ||
+      norm === '1' ||
+      norm === 'YES' ||
+      norm === 'VIEW' ||
+      norm === 'EDIT' ||
+      norm === 'ADMIN' ||
+      norm === 'STAFF' ||
+      norm === 'TECHNICIAN' ||
+      norm === 'BUILDING' ||
+      norm === 'SUPPORT_HEAD'
+    );
   }
 
   function sanitizeHubUrl(url) {
@@ -4156,6 +4188,7 @@
     }
   };
 
+  WaghorAuth.hasAppPermission = hasAppPermission;
   WaghorAuth.UI = WaghorUI;
 
   var g = getGlobal();
