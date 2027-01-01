@@ -402,170 +402,37 @@
     }
     .topbar-inner {
       width: 100%;
-      padding: 8px 18px;
+      padding: 9px 22px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      flex-wrap: nowrap;
-    }
-    .topbar-mobile-row {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      width: 100%;
-      min-height: 44px;
-    }
-    .topbar-mobile-brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-      flex: 1 1 auto;
-    }
-    .topbar-mobile-brand img {
-      width: 28px;
-      height: 28px;
-      object-fit: contain;
-      flex-shrink: 0;
-      background: transparent;
-      border: none;
-    }
-    .topbar-mobile-title {
-      font-size: 0.96rem;
-      font-weight: 700;
-      color: var(--text);
-      line-height: 1.15;
-      white-space: nowrap;
-    }
-    .mobile-month-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      border: 1px solid var(--navy-border);
-      background: var(--navy-soft);
-      color: var(--ocean-text);
-      font-size: 0.72rem;
-      font-weight: 700;
-      white-space: nowrap;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    .topbar-mobile-quick {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      flex-shrink: 0;
-    }
-    .topbar-icon-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 34px;
-      height: 34px;
-      padding: 0;
-      border-radius: 999px;
-      border: 1px solid var(--border-control);
-      background: var(--surface-solid);
-      color: var(--text);
-      cursor: pointer;
-      transition: background 0.14s ease, border-color 0.14s ease;
-    }
-    .topbar-icon-btn:hover { background: var(--surface-hover); border-color: var(--navy); }
-    .topbar-quick-save {
-      min-height: 34px;
-      padding: 4px 10px;
-      font-size: 0.76rem;
-      gap: 4px;
-    }
-    .topbar-menu-btn {
-      min-height: 34px;
-      padding: 4px 10px;
-      font-size: 0.76rem;
-      gap: 4px;
-      background: var(--surface-solid);
-      color: var(--text);
-      border: 1px solid var(--border-control);
-    }
-    .topbar-menu-btn .ic-chev {
-      width: 14px;
-      height: 14px;
-      transition: transform 0.2s var(--ease-out);
-    }
-    .topbar.drawer-open .topbar-menu-btn {
-      background: var(--navy-soft);
-      border-color: var(--navy-border);
-      color: var(--ocean-text);
-    }
-    .topbar.drawer-open .topbar-menu-btn .ic-chev {
-      transform: rotate(180deg);
-    }
-    .topbar-drawer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      width: 100%;
-      min-width: 0;
+      gap: 10px;
+      flex-wrap: wrap;
     }
     .cmd-left {
       display: flex;
       align-items: center;
       gap: 8px;
-      flex-wrap: nowrap;
+      flex-wrap: wrap;
       min-width: 0;
-      flex-shrink: 0;
     }
     .cmd-right {
       display: flex;
       align-items: center;
       gap: 6px;
-      flex-wrap: nowrap;
-      margin-left: auto;
-      min-width: 0;
-    }
-    .cmd-actions-group {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: nowrap;
-    }
-    .cmd-utility {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-    .drawer-status-pill,
-    .drawer-hub-btn {
-      display: none;
+      flex-wrap: wrap;
     }
     .cmd-divider {
       width: 1px;
-      height: 20px;
+      height: 22px;
       background: var(--border-subtle);
-      margin: 0 1px;
+      margin: 0 2px;
       flex-shrink: 0;
-    }
-    #ssoBadgeSlot {
-      display: inline-flex;
-      align-items: center;
-      min-width: 0;
     }
     #ssoBadgeSlot > * {
       color: var(--text-muted) !important;
       background: var(--surface-solid) !important;
       border-color: var(--border-control) !important;
-      box-shadow: none !important;
-    }
-    @media (min-width: 1024px) and (max-width: 1380px) {
-      .topbar-inner { padding: 7px 12px; gap: 6px; }
-      .cmd-right .btn-sm { padding: 5px 8px; font-size: 0.74rem; gap: 4px; }
-      .month-picker-wrap { padding: 1px 7px; }
-      .month-picker-wrap select { font-size: 0.8rem; padding: 2px 3px; }
     }
 
     /* Month/Year Selector */
@@ -1203,123 +1070,30 @@
     /* =========================================================================
      * RESPONSIVE: Tablet & Mobile (< 1024px)
      * ======================================================================= */
-    .readiness-toggle-ic {
-      display: none;
-      width: 14px;
-      height: 14px;
-      color: var(--text-soft);
-      transition: transform 0.2s var(--ease-out);
-      flex-shrink: 0;
-    }
-
     @media (max-width: 1023px) {
       .app-shell { display: flex; flex-direction: column; }
-      .app-main-col { order: 1; }
       .app-sidebar {
-        order: 2;
         position: static;
         height: auto;
         overflow: visible;
         border-right: none;
         border-bottom: 1px solid var(--border);
-        padding: 8px 14px;
-        gap: 0;
-        background: transparent;
-        backdrop-filter: none;
-        -webkit-backdrop-filter: none;
-        box-shadow: none;
-      }
-      .sidebar-brand-row,
-      .sidebar-nav-block { display: none; }
-      .readiness-bar {
-        margin-top: 0;
-        padding: 8px 12px;
-        gap: 6px;
-        cursor: pointer;
-      }
-      .readiness-toggle-ic { display: inline-flex; }
-      .readiness-bar:not(.expanded) .readiness-chips { display: none; }
-      .readiness-bar.expanded .readiness-toggle-ic { transform: rotate(180deg); }
-
-      /* Merged Compact Sticky Topbar + Collapsible Drawer */
-      .topbar-inner {
-        flex-direction: column;
-        align-items: stretch;
-        padding: 6px 12px;
-        gap: 0;
-      }
-      .topbar-mobile-row { display: flex; }
-      .topbar-drawer {
-        display: none;
-        flex-direction: column;
-        align-items: stretch;
+        padding: 12px 16px;
         gap: 10px;
-        padding-top: 10px;
-        margin-top: 6px;
-        border-top: 1px solid var(--border-subtle);
       }
-      .topbar.drawer-open .topbar-drawer { display: flex; }
-      .cmd-left {
-        display: flex;
+      .sidebar-brand-row {
+        flex-direction: row;
         align-items: center;
         justify-content: space-between;
         flex-wrap: wrap;
-        gap: 8px;
-        width: 100%;
+        padding: 0;
+        border-bottom: none;
       }
-      .drawer-status-pill {
-        display: inline-flex;
-        max-width: 100%;
-      }
-      .cmd-right {
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 8px;
-        width: 100%;
-        margin-left: 0;
-      }
-      .cmd-actions-group {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 6px;
-        width: 100%;
-      }
-      .cmd-actions-group .btn {
-        width: 100%;
-        min-height: 38px;
-        padding: 7px 10px;
-        font-size: 0.8rem;
-        white-space: normal;
-        text-align: center;
-      }
+      .sidebar-nav-block { display: none; }
+      .readiness-bar { margin-top: 0; padding: 10px 12px; gap: 7px; }
+      .topbar-inner { padding: 10px 16px; }
       .cmd-divider { display: none; }
-      .cmd-utility {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 8px;
-        padding-top: 8px;
-        border-top: 1px solid var(--border-subtle);
-        width: 100%;
-      }
-      .cmd-utility .switch-btn { display: none; }
-      #ssoBadgeSlot {
-        flex: 1 1 auto;
-        flex-wrap: wrap;
-      }
-      #ssoBadgeSlot > * {
-        flex-wrap: wrap !important;
-        max-width: 100% !important;
-      }
-      .drawer-hub-btn {
-        display: inline-flex;
-        min-height: 34px;
-        padding: 5px 11px;
-        font-size: 0.78rem;
-      }
-      .container { padding: 14px 14px 28px; }
+      .container { padding: 18px 16px 28px; }
       .mobile-glass-bar { display: block; }
       .app-footer { padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
       .toast { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); border-radius: 16px; }
@@ -1330,18 +1104,25 @@
       .kpi-val { font-size: 1.38rem; }
       .card { padding: 16px; }
       .input, .select, .textarea { min-height: 44px; font-size: 16px; }
-      .btn { min-height: 40px; }
+      .btn { min-height: 42px; }
+      .topbar-inner { flex-direction: column; align-items: stretch; gap: 8px; }
+      .cmd-left { justify-content: space-between; width: 100%; }
+      .cmd-right { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; width: 100%; }
+      .cmd-right .btn { width: 100%; padding: 8px 10px; font-size: 0.8rem; white-space: normal; text-align: center; }
+      .cmd-utility {
+        grid-column: 1 / -1;
+        display: flex; align-items: center; justify-content: space-between;
+        padding-top: 4px; border-top: 1px solid var(--border-subtle);
+      }
       .status-pill { max-width: 100%; }
     }
 
-    @media (max-width: 400px) {
+    @media (max-width: 380px) {
       .kpi-grid { grid-template-columns: 1fr; }
-      .cmd-actions-group { grid-template-columns: 1fr; }
-      .topbar-inner { padding: 6px 10px; }
-      .topbar-quick-save .btn-label { display: none; }
-      .topbar-quick-save { width: 34px; padding: 0; }
-      .app-sidebar { padding: 6px 10px; }
-      .container { padding: 12px 10px 24px; }
+      .cmd-right { grid-template-columns: 1fr; }
+      .app-sidebar { padding: 10px 12px; }
+      .topbar-inner { padding: 8px 12px; }
+      .container { padding: 14px 12px 24px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1389,13 +1170,10 @@
       </div>
 
       <!-- Report Readiness Checklist (Always visible in Sidebar on Desktop, Compact Strip on Mobile) -->
-      <div class="readiness-bar" id="readinessBar" aria-label="ความพร้อมของรายงานก่อนส่งออก">
+      <div class="readiness-bar" aria-label="ความพร้อมของรายงานก่อนส่งออก">
         <div class="readiness-meta tabular-nums">
           <span id="readinessFraction">0/6 ส่วนพร้อมส่งออก</span>
-          <span style="display:inline-flex;align-items:center;gap:4px;">
-            <span id="readinessPct" style="color:var(--text-soft);font-weight:600;">(0%)</span>
-            <span class="readiness-toggle-ic" id="readinessToggleIc" aria-hidden="true"></span>
-          </span>
+          <span id="readinessPct" style="color:var(--text-soft);font-weight:600;">(0%)</span>
         </div>
         <div class="readiness-track" id="readinessTrack" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" aria-valuetext="0 จาก 6 ส่วนพร้อมส่งออก">
           <div class="readiness-fill" id="readinessFill"></div>
@@ -1406,51 +1184,27 @@
 
     <!-- Main Workspace Column -->
     <div class="app-main-col">
-      <header class="topbar" id="appTopbar">
+      <header class="topbar">
         <div class="topbar-inner">
-          <!-- Compact Single-Row Mobile Bar (< 1024px) -->
-          <div class="topbar-mobile-row">
-            <div class="topbar-mobile-brand">
-              <img src="../WaghorHub/icons/app-aquaedia.png?v=2" onerror="this.onerror=null;this.src='./app-aquaedia.png';" alt="โลโก้แอป AquaEduLog" width="28" height="28" />
-              <span class="topbar-mobile-title font-display">AquaEduLog</span>
-              <button type="button" class="mobile-month-pill tabular-nums" id="mobileMonthPill" aria-label="เปลี่ยนเดือนรายงาน">...</button>
-            </div>
-            <div class="topbar-mobile-quick">
-              <button type="button" class="btn btn-green topbar-quick-save" id="btnQuickSave" aria-label="บันทึกข้อมูล"></button>
-              <button type="button" class="topbar-icon-btn" id="btnQuickTheme" aria-label="สลับโหมดมืด"></button>
-              <button type="button" class="btn topbar-menu-btn" id="btnTopbarMenu" aria-expanded="false" aria-controls="topbarDrawer">
-                <span>เมนู</span>
-                <span id="topbarMenuChev" aria-hidden="true"></span>
-              </button>
+          <div class="cmd-left">
+            <div class="month-picker-wrap" aria-label="เลือกเดือนและปี พ.ศ.">
+              <select id="selMonth" aria-label="เดือน"></select>
+              <select id="selYearBE" aria-label="ปี พ.ศ."></select>
             </div>
           </div>
 
-          <!-- Unified Command Bar (Inline on Desktop >= 1024px, Collapsible Drawer on Mobile < 1024px) -->
-          <div class="topbar-drawer" id="topbarDrawer">
-            <div class="cmd-left">
-              <div class="month-picker-wrap" aria-label="เลือกเดือนและปี พ.ศ.">
-                <select id="selMonth" aria-label="เดือน"></select>
-                <select id="selYearBE" aria-label="ปี พ.ศ."></select>
-              </div>
-              <span class="status-pill drawer-status-pill" id="drawerSyncStatus" role="status" aria-live="polite">พร้อมใช้งาน (ข้อมูลในเครื่อง)</span>
-            </div>
-
-            <div class="cmd-right">
-              <div class="cmd-actions-group">
-                <button type="button" class="btn btn-outline btn-sm" id="btnSync"></button>
-                <button type="button" class="btn btn-green btn-sm" id="btnSave"></button>
-                <span class="cmd-divider" aria-hidden="true"></span>
-                <button type="button" class="btn btn-navy btn-sm" id="btnExportHead"></button>
-                <button type="button" class="btn btn-gold btn-sm" id="btnExportDirector"></button>
-              </div>
-              <span class="cmd-divider" aria-hidden="true"></span>
-              <div class="cmd-utility">
-                <button type="button" class="switch-btn" id="themeSwitch" role="switch" aria-checked="false" aria-label="สลับโหมดมืด">
-                  <span class="switch-track"><span class="switch-thumb" id="themeThumbIcon"></span></span>
-                </button>
-                <div id="ssoBadgeSlot"></div>
-                <button type="button" class="btn btn-outline drawer-hub-btn" id="btnBackHubDrawer"></button>
-              </div>
+          <div class="cmd-right">
+            <button type="button" class="btn btn-outline btn-sm" id="btnSync"></button>
+            <button type="button" class="btn btn-green btn-sm" id="btnSave"></button>
+            <span class="cmd-divider" aria-hidden="true"></span>
+            <button type="button" class="btn btn-navy btn-sm" id="btnExportHead"></button>
+            <button type="button" class="btn btn-gold btn-sm" id="btnExportDirector"></button>
+            <span class="cmd-divider" aria-hidden="true"></span>
+            <div class="cmd-utility" style="display:flex;align-items:center;gap:8px;">
+              <button type="button" class="switch-btn" id="themeSwitch" role="switch" aria-checked="false" aria-label="สลับโหมดมืด">
+                <span class="switch-track"><span class="switch-thumb" id="themeThumbIcon"></span></span>
+              </button>
+              <div id="ssoBadgeSlot"></div>
             </div>
           </div>
         </div>
@@ -1811,7 +1565,7 @@
   </div>
   <div class="sr-only" id="liveAnnouncer" aria-live="polite"></div>
 
-  <script src="../shared/auth/waghor_auth.js?v=20270101c" onerror="window.__WAGHOR_AUTH_OFFLINE=true"></script>
+  <script src="../shared/auth/waghor_auth.js?v=20270101-auth401" onerror="window.__WAGHOR_AUTH_OFFLINE=true"></script>
   <script>
   (function () {
     'use strict';
@@ -1872,11 +1626,8 @@
       'moon': [['path', 'M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z']],
       'sun': [['circle', '12,12,4'], ['line', '12,2,12,4'], ['line', '12,20,12,22'], ['line', '4.93,4.93,6.34,6.34'], ['line', '17.66,17.66,19.07,19.07'], ['line', '2,12,4,12'], ['line', '20,12,22,12'], ['line', '6.34,17.66,4.93,19.07'], ['line', '19.07,4.93,17.66,6.34']],
       'loader': [['path', 'M21 12a9 9 0 1 1-6.219-8.56']],
-      'wifi': [['path', 'M5 12.55a11 11 0 0 1 14.08 0'], ['path', 'M1.42 9a16 16 0 0 1 21.16 0'], ['path', 'M8.53 16.11a6 6 0 0 1 6.95 0'], ['line', '12,20,12.01,20']],
-      'chevron-down': [['polyline', '6 9 12 15 18 9']],
-      'home': [['path', 'm3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'], ['polyline', '9 22 9 12 15 12 15 22']]
+      'wifi': [['path', 'M5 12.55a11 11 0 0 1 14.08 0'], ['path', 'M1.42 9a16 16 0 0 1 21.16 0'], ['path', 'M8.53 16.11a6 6 0 0 1 6.95 0'], ['line', '12,20,12.01,20']]
     };
-    const THAI_MONTHS_SHORT = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
 
     function svgIcon(name, cls) {
       const svg = document.createElementNS(SVG_NS, 'svg');
@@ -3718,17 +3469,6 @@
       setBtnContent($('btnSave'), 'save', 'บันทึกข้อมูล', 'ic-sm');
       setBtnContent($('btnExportHead'), 'file-text', 'ส่งออก Word (หัวหน้ากลุ่มฯ)', 'ic-sm');
       setBtnContent($('btnExportDirector'), 'landmark', 'ส่งออก Word (ฉบับ ผอ.)', 'ic-sm');
-      const qs = $('btnQuickSave');
-      if (qs) {
-        qs.textContent = '';
-        qs.appendChild(svgIcon('save', 'ic-sm'));
-        qs.appendChild(el('span', { className: 'btn-label', textContent: 'บันทึก' }));
-      }
-      const chevSlot = $('topbarMenuChev');
-      if (chevSlot) { chevSlot.textContent = ''; chevSlot.appendChild(svgIcon('chevron-down', 'ic-chev')); }
-      const rChev = $('readinessToggleIc');
-      if (rChev) { rChev.textContent = ''; rChev.appendChild(svgIcon('chevron-down', 'ic-sm')); }
-      if ($('btnBackHubDrawer')) setBtnContent($('btnBackHubDrawer'), 'home', 'กลับ Waghor Hub', 'ic-sm');
       setBtnContent($('btnLoadSample'), 'sparkles', 'โหลดข้อมูลตัวอย่าง (พ.ย. 69)', 'ic-sm');
       setBtnContent($('btnGenExec'), 'zap', 'สร้างร่างบทสรุปอัตโนมัติ', 'ic-sm');
       setBtnContent($('btnCopyExec'), 'copy', 'คัดลอกบทสรุป', 'ic-sm');
@@ -3769,18 +3509,7 @@
         if (y === baseBE) opt.selected = true;
         selY.appendChild(opt);
       }
-      const updateMobileMonthPill = () => {
-        const pill = $('mobileMonthPill');
-        if (!pill) return;
-        const mIdx = parseInt(selM.value, 10);
-        const yShort = String(parseInt(selY.value, 10)).slice(-2);
-        pill.textContent = (THAI_MONTHS_SHORT[mIdx] || '') + ' ' + yShort;
-      };
-      updateMobileMonthPill();
-      const onMonthChange = () => {
-        updateMobileMonthPill();
-        loadMonth(parseInt(selY.value, 10) - 543, parseInt(selM.value, 10));
-      };
+      const onMonthChange = () => loadMonth(parseInt(selY.value, 10) - 543, parseInt(selM.value, 10));
       selM.addEventListener('change', onMonthChange);
       selY.addEventListener('change', onMonthChange);
     }
@@ -3792,12 +3521,6 @@
       const thumb = $('themeThumbIcon');
       thumb.textContent = '';
       thumb.appendChild(svgIcon(isDark ? 'moon' : 'sun', 'ic-sm'));
-      const qTheme = $('btnQuickTheme');
-      if (qTheme) {
-        qTheme.textContent = '';
-        qTheme.appendChild(svgIcon(isDark ? 'sun' : 'moon', 'ic-sm'));
-        qTheme.setAttribute('aria-label', isDark ? 'สลับเป็นโหมดสว่าง' : 'สลับเป็นโหมดมืด');
-      }
     }
 
     function initTheme() {
@@ -3812,68 +3535,10 @@
 
     function initBindings() {
       $('hubPullTab').addEventListener('click', () => { window.location.href = '../WaghorHub/index.html'; });
-      if ($('btnBackHubDrawer')) {
-        $('btnBackHubDrawer').addEventListener('click', () => { window.location.href = '../WaghorHub/index.html'; });
-      }
-      const setTopbarDrawer = (open) => {
-        const tb = $('appTopbar');
-        const btn = $('btnTopbarMenu');
-        if (!tb || !btn) return;
-        tb.classList.toggle('drawer-open', open);
-        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      };
-      if ($('btnTopbarMenu')) {
-        $('btnTopbarMenu').addEventListener('click', () => {
-          setTopbarDrawer(!$('appTopbar').classList.contains('drawer-open'));
-        });
-      }
-      if ($('mobileMonthPill')) {
-        $('mobileMonthPill').addEventListener('click', () => {
-          setTopbarDrawer(!$('appTopbar').classList.contains('drawer-open'));
-        });
-      }
-      if ($('btnQuickSave')) {
-        $('btnQuickSave').addEventListener('click', () => $('btnSave').click());
-      }
-      if ($('btnQuickTheme')) {
-        $('btnQuickTheme').addEventListener('click', () => $('themeSwitch').click());
-      }
-      if ($('readinessBar')) {
-        $('readinessBar').addEventListener('click', (e) => {
-          if (e.target.closest('.ready-chip')) return;
-          if (window.innerWidth < 1024) {
-            $('readinessBar').classList.toggle('expanded');
-          }
-        });
-      }
-      document.addEventListener('click', (e) => {
-        const tb = $('appTopbar');
-        if (tb && tb.classList.contains('drawer-open') && !tb.contains(e.target)) {
-          setTopbarDrawer(false);
-        }
-      });
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && $('appTopbar') && $('appTopbar').classList.contains('drawer-open')) {
-          setTopbarDrawer(false);
-        }
-      });
-      const syncPill = $('syncStatusPill');
-      const drawerPill = $('drawerSyncStatus');
-      if (syncPill && drawerPill && typeof MutationObserver !== 'undefined') {
-        const mirrorSyncStatus = () => {
-          drawerPill.textContent = syncPill.textContent;
-          drawerPill.className = 'status-pill drawer-status-pill' +
-            (syncPill.classList.contains('ok') ? ' ok' : '') +
-            (syncPill.classList.contains('warn') ? ' warn' : '') +
-            (syncPill.classList.contains('err') ? ' err' : '');
-        };
-        mirrorSyncStatus();
-        new MutationObserver(mirrorSyncStatus).observe(syncPill, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['class'] });
-      }
-      $('btnSync').addEventListener('click', () => { setTopbarDrawer(false); handleSyncSources(); });
-      $('btnSave').addEventListener('click', () => { setTopbarDrawer(false); handleSaveReport(); });
-      $('btnExportHead').addEventListener('click', () => { setTopbarDrawer(false); exportWord('head'); });
-      $('btnExportDirector').addEventListener('click', () => { setTopbarDrawer(false); exportWord('director'); });
+      $('btnSync').addEventListener('click', handleSyncSources);
+      $('btnSave').addEventListener('click', handleSaveReport);
+      $('btnExportHead').addEventListener('click', () => exportWord('head'));
+      $('btnExportDirector').addEventListener('click', () => exportWord('director'));
       $('btnLoadSample').addEventListener('click', loadSampleNov2569);
       $('btnGenExec').addEventListener('click', generateExecutiveSummaryLines);
       $('btnAddExecLine').addEventListener('click', () => { state.execSummary.push(''); saveLocalDraft(); renderExecSummary(); renderReadiness(); });
@@ -4045,7 +3710,7 @@
           loadMonth(currentYearCE, currentMonthIdx);
         };
         window.WaghorAuth.init({
-        authUrl: 'https://waghor-api-gateway.waghoraquarium.workers.dev/api/sso',
+          authUrl: 'https://waghor-api-gateway.waghoraquarium.workers.dev/api/sso',
           appKey: 'Perm_AquaEdia',
           requireLogin: true,
           badgeContainer: '#ssoBadgeSlot',

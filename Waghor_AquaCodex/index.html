@@ -821,7 +821,7 @@
   <div class="toast" id="toastEl" role="status" aria-live="polite"></div>
 
   <script src="../shared/data/aquacodex_fallback.js?v=20261231"></script>
-  <script src="../shared/auth/waghor_auth.js?v=20270101-perm" defer></script>
+  <script src="../shared/auth/waghor_auth.js?v=20270101-auth401" defer></script>
   <script>
 (function () {
   'use strict';
@@ -1088,7 +1088,7 @@
         appKey: null,
         requireLogin: false, // Public read-only by default!
         hubUrl: APP_CONFIG.HUB_URL,
-        optimisticSession: true,
+        optimisticSession: false,
         onReady: function (sessionOrProfile) {
           const { profile } = normalizeAuthSession(sessionOrProfile);
           if (profile) {

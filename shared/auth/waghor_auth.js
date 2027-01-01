@@ -16,8 +16,9 @@
 
   var THAI_MESSAGES = {
     AUTH_MISSING: 'ไม่พบเซสชัน กรุณาเข้าสู่ระบบ',
-    AUTH_INVALID: 'เซสชันไม่ถูกต้องหรือถูกยกเลิกแล้ว กรุณาเข้าสู่ระบบใหม่',
-    AUTH_EXPIRED: 'เซสชันหมดอายุแล้ว กรุณาเข้าสู่ระบบใหม่',
+    AUTH_INVALID: 'เซสชันหมดอายุหรือมีการเปลี่ยน PIN กรุณาเข้าสู่ระบบใหม่',
+    AUTH_EXPIRED: 'เซสชันหมดอายุหรือมีการเปลี่ยน PIN กรุณาเข้าสู่ระบบใหม่',
+    SESSION_REVOKED: 'เซสชันหมดอายุหรือมีการเปลี่ยน PIN กรุณาเข้าสู่ระบบใหม่',
     ACCOUNT_INACTIVE: 'บัญชีผู้ใช้งานนี้ถูกระงับการใช้งาน',
     INVALID_CREDENTIALS: 'รหัสพนักงานหรือรหัส PIN ไม่ถูกต้อง',
     BAD_REQUEST: 'กรุณากรอกรหัสพนักงานและรหัส PIN ให้ครบถ้วน',
@@ -68,8 +69,8 @@
       onAuthenticated: null,
       onLogout: null,
       fetchFn: null,
-      optimisticSession: true,
-      revalidateIntervalMs: 5 * 60 * 1000,
+      optimisticSession: false,
+      revalidateIntervalMs: 0,
       confirmLogout: true,
       showChangePin: false
     };
@@ -459,6 +460,16 @@
     return THAI_MESSAGES.NETWORK_ERROR;
   }
 
+  function resolveSessionInvalidReason(code, serverError) {
+    if (code === 'ACCOUNT_INACTIVE') {
+      return mapErrorMessage(code, serverError);
+    }
+    if (code === 'AUTH_INVALID' || code === 'AUTH_EXPIRED' || code === 'AUTH_MISSING' || code === 'SESSION_REVOKED') {
+      return THAI_MESSAGES.SESSION_REVOKED;
+    }
+    return mapErrorMessage(code || 'SESSION_REVOKED', serverError);
+  }
+
   function authPost(payload) {
     var authUrl = state.config && state.config.authUrl ? String(state.config.authUrl).trim() : '';
     if (!authUrl) {
@@ -479,11 +490,25 @@
           },
           redirect: 'follow',
           cache: 'no-store',
-          body: JSON.stringify(payload)
+          body: JSON.stringify(payload),
+          __waghorAuthInternal: true
         })
       ).then(function (res) {
-        if (!res || !res.ok) {
-          var status = res && typeof res.status !== 'undefined' ? res.status : 'unknown';
+        if (!res) {
+          throw new Error('HTTP unknown');
+        }
+        if (res.status === 401) {
+          return Promise.resolve().then(function () { return res.json(); }).catch(function () { return null; }).then(function (data) {
+            return {
+              ok: false,
+              status: 401,
+              code: (data && data.code) ? data.code : 'AUTH_INVALID',
+              error: (data && data.error) ? data.error : THAI_MESSAGES.SESSION_REVOKED
+            };
+          });
+        }
+        if (!res.ok) {
+          var status = typeof res.status !== 'undefined' ? res.status : 'unknown';
           throw new Error('HTTP ' + status);
         }
         return res.json();
@@ -3235,8 +3260,8 @@
         safeStorage.clear();
         reason = THAI_MESSAGES.AUTH_EXPIRED;
         sessionCheckPromise = Promise.resolve(null);
-      } else if (state.config.authUrl && state.config.optimisticSession !== false) {
-        // Stale-While-Revalidate: unlock app immediately (0 ms) and revalidate silently in background
+      } else if (state.config.authUrl && state.config.optimisticSession === true) {
+        // Opt-in Stale-While-Revalidate: unlock app immediately and revalidate in background
         state.activeSession = stored;
         sessionCheckPromise = Promise.resolve(stored);
 
@@ -3258,19 +3283,7 @@
                 savedAt: new Date().toISOString()
               });
               if (!refreshedCandidate || isSessionExpired(refreshedCandidate)) {
-                safeStorage.clear();
-                state.authEpoch += 1;
-                removeBadge();
-                if (typeof state.config.onLogout === 'function') {
-                  try {
-                    state.config.onLogout();
-                  } catch (_) {
-                    // Ignore consumer errors
-                  }
-                }
-                if (state.config.requireLogin !== false) {
-                  renderLoginModal(THAI_MESSAGES.AUTH_EXPIRED);
-                }
+                handleSessionExpiredOrRevoked(THAI_MESSAGES.SESSION_REVOKED);
                 return;
               }
               var prevProfileJson = '';
@@ -3296,20 +3309,8 @@
               }
               return;
             }
-            if (res && res.ok === false) {
-              safeStorage.clear();
-              state.authEpoch += 1;
-              removeBadge();
-              if (typeof state.config.onLogout === 'function') {
-                try {
-                  state.config.onLogout();
-                } catch (_) {
-                  // Ignore consumer errors
-                }
-              }
-              if (state.config.requireLogin !== false) {
-                renderLoginModal(mapErrorMessage(res.code, res.error));
-              }
+            if (res && (res.status === 401 || res.ok === false)) {
+              handleSessionExpiredOrRevoked(resolveSessionInvalidReason(res.code, res.error));
             }
           }).catch(function (err) {
             if (typeof console !== 'undefined' && console.warn) {
@@ -3336,14 +3337,14 @@
             });
             if (!refreshedCandidate || isSessionExpired(refreshedCandidate)) {
               safeStorage.clear();
-              reason = THAI_MESSAGES.AUTH_EXPIRED;
+              reason = THAI_MESSAGES.SESSION_REVOKED;
               return null;
             }
             return safeStorage.write(refreshedCandidate);
           }
-          if (res && res.ok === false) {
+          if (res && (res.status === 401 || res.ok === false)) {
             safeStorage.clear();
-            reason = mapErrorMessage(res.code, res.error);
+            reason = resolveSessionInvalidReason(res.code, res.error);
             return null;
           }
           state.activeSession = stored;
@@ -3440,7 +3441,7 @@
       state.config.fetchFn = opts.fetchFn;
     }
     if (opts.optimisticSession !== undefined) {
-      state.config.optimisticSession = opts.optimisticSession !== false;
+      state.config.optimisticSession = opts.optimisticSession === true;
     }
     if (typeof opts.revalidateIntervalMs === 'number' && opts.revalidateIntervalMs >= 0) {
       state.config.revalidateIntervalMs = opts.revalidateIntervalMs;
@@ -3575,6 +3576,120 @@
     });
   }
 
+  function handleSessionExpiredOrRevoked(reason) {
+    var reasonText = (typeof reason === 'string' && reason.trim() !== '')
+      ? reason.trim()
+      : THAI_MESSAGES.SESSION_REVOKED;
+    var hadSession = Boolean(state.activeSession || safeStorage.read());
+    if (!hadSession && state.awaitingUiMode === 'login') {
+      return;
+    }
+    state.authEpoch += 1;
+    state.inFlightLogoutPromise = null;
+    safeStorage.clear();
+    removeLogoutConfirmDialog();
+    removeChangePinModal();
+    removeBadge();
+    removeUnauthOverlay();
+
+    if (typeof state.config.onLogout === 'function') {
+      try {
+        state.config.onLogout();
+      } catch (_) {
+        // Ignore consumer errors
+      }
+    }
+
+    if (state.config.requireLogin !== false) {
+      state.skipNextAutoBiometric = true;
+      renderLoginModal(reasonText, { skipAutoPrompt: true });
+    } else {
+      state.awaitingUiMode = null;
+      state.lastLoginReason = '';
+      state.lastUnauthProfile = null;
+      removeLoginModal();
+      unlockBodyScrollIfClear();
+      showAuthToast(reasonText, 'error');
+    }
+  }
+
+  function extractFetchUrl(input) {
+    if (typeof input === 'string') return input;
+    if (input && typeof input.url === 'string') return input.url;
+    return '';
+  }
+
+  function isWaghorGatewayApiUrl(urlStr) {
+    if (!urlStr || typeof urlStr !== 'string') return false;
+    try {
+      var g = getGlobal();
+      var baseOrigin = (g.location && g.location.origin) ? g.location.origin : 'https://waghor-api-gateway.waghoraquarium.workers.dev';
+      var parsed = new URL(urlStr, baseOrigin);
+      var authOrigin = '';
+      if (state.config && state.config.authUrl) {
+        try {
+          authOrigin = new URL(state.config.authUrl, baseOrigin).origin;
+        } catch (_) {}
+      }
+      var isGatewayHost = parsed.hostname === 'waghor-api-gateway.waghoraquarium.workers.dev' || (authOrigin && parsed.origin === authOrigin);
+      if (!isGatewayHost) return false;
+      return /^\/api(\/|$)/i.test(parsed.pathname || '');
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function shouldSkip401AutoLogout(urlStr, init) {
+    if (init && init.__waghorAuthInternal) return true;
+    if (/\/api\/sso\/?(\?.*)?$/i.test(urlStr)) {
+      try {
+        var rawBody = init && typeof init.body === 'string' ? init.body : '';
+        if (rawBody) {
+          var parsedBody = JSON.parse(rawBody);
+          var act = parsedBody && parsedBody.action ? String(parsedBody.action).trim() : '';
+          if (act === 'login' || act === 'passkeyLogin' || act === 'logout' || act === 'ping') {
+            return true;
+          }
+        }
+      } catch (_) {
+        // Proceed with 401 check
+      }
+    }
+    return false;
+  }
+
+  function installGlobal401Interceptor() {
+    var g = getGlobal();
+    var target = (g.window && typeof g.window.fetch === 'function') ? g.window : g;
+    if (!target || typeof target.fetch !== 'function') return;
+    if (target.fetch.__waghor401Wrapped) return;
+
+    var nativeFetch = target.fetch;
+    var wrappedFetch = function (input, init) {
+      var reqUrl = extractFetchUrl(input);
+      var promise = nativeFetch.apply(this, arguments);
+      if (!promise || typeof promise.then !== 'function') return promise;
+      if (!isWaghorGatewayApiUrl(reqUrl) || shouldSkip401AutoLogout(reqUrl, init)) {
+        return promise;
+      }
+      return promise.then(function (res) {
+        if (res && res.status === 401) {
+          if (state.activeSession || safeStorage.read()) {
+            handleSessionExpiredOrRevoked(THAI_MESSAGES.SESSION_REVOKED);
+          }
+        }
+        return res;
+      });
+    };
+    wrappedFetch.__waghor401Wrapped = true;
+    wrappedFetch.__waghorOriginalFetch = nativeFetch;
+    try {
+      target.fetch = wrappedFetch;
+    } catch (_) {
+      // Ignore read-only fetch environments
+    }
+  }
+
   var WaghorAuth = {
     STORAGE_KEY: STORAGE_KEY,
 
@@ -3621,13 +3736,14 @@
         onAuthenticated: typeof opts.onAuthenticated === 'function' ? opts.onAuthenticated : null,
         onLogout: typeof opts.onLogout === 'function' ? opts.onLogout : null,
         fetchFn: typeof opts.fetchFn === 'function' ? opts.fetchFn : null,
-        optimisticSession: opts.optimisticSession !== false,
+        optimisticSession: opts.optimisticSession === true,
         revalidateIntervalMs: (typeof opts.revalidateIntervalMs === 'number' && opts.revalidateIntervalMs >= 0)
           ? opts.revalidateIntervalMs
-          : 5 * 60 * 1000,
+          : 0,
         confirmLogout: opts.confirmLogout !== false,
         showChangePin: opts.showChangePin === true
       };
+      installGlobal401Interceptor();
       state.initReadyFired = false;
       state.awaitingUiMode = null;
       state.lastLoginReason = '';
@@ -3688,6 +3804,32 @@
         : '';
       renderLoginModal(reasonText);
       return queueAuthWaiter();
+    },
+
+    handleUnauthorized: function (reason) {
+      handleSessionExpiredOrRevoked(reason || THAI_MESSAGES.SESSION_REVOKED);
+    },
+
+    apiFetch: function (url, options) {
+      var fetchImpl = resolveFetch(state.config.fetchFn);
+      if (!fetchImpl) {
+        return Promise.reject(new Error('fetch API is unavailable'));
+      }
+      var opts = options && typeof options === 'object' ? Object.assign({}, options) : {};
+      var token = WaghorAuth.getToken();
+      if (token) {
+        var headers = Object.assign({}, opts.headers || {});
+        if (!headers.Authorization && !headers.authorization) {
+          headers.Authorization = 'Bearer ' + token;
+        }
+        opts.headers = headers;
+      }
+      return Promise.resolve(fetchImpl(url, opts)).then(function (res) {
+        if (res && res.status === 401 && (state.activeSession || safeStorage.read())) {
+          handleSessionExpiredOrRevoked(THAI_MESSAGES.SESSION_REVOKED);
+        }
+        return res;
+      });
     },
 
     logout: function (options) {
@@ -4190,6 +4332,8 @@
 
   WaghorAuth.hasAppPermission = hasAppPermission;
   WaghorAuth.UI = WaghorUI;
+
+  installGlobal401Interceptor();
 
   var g = getGlobal();
   if (g.window && typeof g.window === 'object') {

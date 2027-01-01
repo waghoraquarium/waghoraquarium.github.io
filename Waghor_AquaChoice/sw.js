@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'waghor-aquachoice-';
-const CACHE_NAME = 'waghor-aquachoice-v1.1.14-gh1-df39ece8';
+const CACHE_NAME = 'waghor-aquachoice-v1.1.13-auth401-gh1-d51306dc';
 
 const ASSETS_TO_CACHE = [
   './manifest.json',
@@ -14,7 +14,7 @@ const ASSETS_TO_CACHE = [
   '../shared/splash/waghor_splash.js?v=20261221',
   '/WaghorHub/icons/splash-dolphin-emblem.webp',
   '../shared/auth/waghor_auth.css?v=20270101',
-  '../shared/auth/waghor_auth.js?v=20270101c',
+  '../shared/auth/waghor_auth.js?v=20270101-auth401',
   '../shared/ui/waghor_design_tokens.css?v=20261219',
   'https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap'
 ];

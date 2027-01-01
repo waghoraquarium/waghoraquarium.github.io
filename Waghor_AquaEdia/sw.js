@@ -1,4 +1,4 @@
-const CACHE_NAME = 'waghor-aquaedia-v1.2.3-gh1-ccb79831';
+const CACHE_NAME = 'waghor-aquaedia-v1.2.3-gh1-b118ab74';
 const SHELL_ASSETS = [
   './index.html',
   './manifest.json',

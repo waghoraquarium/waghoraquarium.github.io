@@ -44,7 +44,7 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../shared/auth/waghor_auth.css?v=20270101" />
-  <script src="../shared/auth/waghor_auth.js?v=20270101-perm"></script>
+  <script src="../shared/auth/waghor_auth.js?v=20270101-auth401"></script>
 
   <style>
     /* =========================================================================
@@ -9053,22 +9053,10 @@ html[data-theme="dark"] #aiPreviewWrap {
 
     function hasAppPerm(perms, permKey) {
       if (!permKey) return true;
-      if (currentUser && String(currentUser.role || "").trim().toUpperCase() === "ADMIN") return true;
       const v = perms ? perms[permKey] : false;
       if (v === true) return true;
       const s = String(v === null || v === undefined ? "" : v).trim().toUpperCase();
-      return (
-        s === "TRUE" ||
-        s === "1" ||
-        s === "YES" ||
-        s === "VIEW" ||
-        s === "EDIT" ||
-        s === "ADMIN" ||
-        s === "STAFF" ||
-        s === "TECHNICIAN" ||
-        s === "BUILDING" ||
-        s === "SUPPORT_HEAD"
-      );
+      return s === "TRUE" || s === "VIEW" || s === "EDIT";
     }
 
     function isViewerAccount(user) {
@@ -11253,9 +11241,9 @@ html[data-theme="dark"] #aiPreviewWrap {
         ? profile.permissions
         : {};
       if (isSupportOnlyAccount(profile)) {
-        return (HUB_CONFIG.actionSources || []).filter(src => src.id === "aquaservice" && (!src.permKey || hasAppPerm(perms, src.permKey)));
+        return (HUB_CONFIG.actionSources || []).filter(src => src.id === "aquaservice" && (!src.permKey || perms[src.permKey] === true));
       }
-      return (HUB_CONFIG.actionSources || []).filter(src => !src.permKey || hasAppPerm(perms, src.permKey));
+      return (HUB_CONFIG.actionSources || []).filter(src => !src.permKey || perms[src.permKey] === true);
     }
 
     function normalizeActionItems(source, data) {
