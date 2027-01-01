@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'waghor-aquaquest-admin-';
-const CACHE_NAME = 'waghor-aquaquest-admin-v1.2.1-gh1-afe43343';
+const CACHE_NAME = 'waghor-aquaquest-admin-v1.2.2-gh1-6149c2bf';
 
 const ASSETS_TO_CACHE = [
   './',
@@ -9,8 +9,8 @@ const ASSETS_TO_CACHE = [
   '../shared/aquaquest/aquaquest_core.css?v=20261231',
   '../shared/aquaquest/aquaquest_core.js?v=20261231',
   '../shared/aquaquest/aquaquest_admin.js?v=20261231',
-  '../shared/auth/waghor_auth.css?v=20261231',
-  '../shared/auth/waghor_auth.js?v=20261231',
+  '../shared/auth/waghor_auth.css?v=20270101',
+  '../shared/auth/waghor_auth.js?v=20270101c',
   'https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js',
   '../shared/aquaquest/wg-splash.webp?v=1',
   '../shared/aquaquest/logo.webp?v=1',

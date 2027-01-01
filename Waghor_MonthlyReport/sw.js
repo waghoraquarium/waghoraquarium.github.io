@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'waghor-monthlyreport-';
-const CACHE_NAME = 'waghor-monthlyreport-v1.0.5-gh1-535c3ad2';
+const CACHE_NAME = 'waghor-monthlyreport-v1.0.6-gh1-9c3513da';
 const APP_SHELL = ['./index.html', './manifest.json'];
 
 self.addEventListener('install', (event) => {

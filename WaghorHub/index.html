@@ -44,7 +44,7 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../shared/auth/waghor_auth.css?v=20270101" />
-  <script src="../shared/auth/waghor_auth.js?v=20270101b"></script>
+  <script src="../shared/auth/waghor_auth.js?v=20270101c"></script>
 
   <style>
     /* =========================================================================
@@ -17950,6 +17950,7 @@ html[data-theme="dark"] #aiPreviewWrap {
       requireLogin: true,
       hubUrl: "./",
       badgeContainer: "#waghorAuthBadge",
+      showChangePin: true,
       onAuthenticated: (profile) => {
         currentUser = profile;
         renderAuthorizedHub();

@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'waghor-aquacheck-';
-const CACHE_NAME = 'waghor-aquacheck-v1.4.5-gh1-395b41f1';
+const CACHE_NAME = 'waghor-aquacheck-v1.4.6-gh1-38f987e4';
 const NAV_NETWORK_TIMEOUT_MS = 4000;
 
 const GOOGLE_FONTS_URL =
@@ -13,7 +13,7 @@ const ASSETS_TO_CACHE = [
   '../shared/splash/waghor_splash.js?v=20261221',
   '/WaghorHub/icons/splash-dolphin-emblem.webp',
   '../shared/auth/waghor_auth.css?v=20270101',
-  '../shared/auth/waghor_auth.js?v=20270101',
+  '../shared/auth/waghor_auth.js?v=20270101c',
   '../shared/ui/waghor_design_tokens.css?v=20261219',
   '../shared/ui/waghor_senior_ui.css?v=20261219',
   '../shared/ui/waghor_senior_ui.js?v=20261219',

@@ -70,7 +70,8 @@
       fetchFn: null,
       optimisticSession: true,
       revalidateIntervalMs: 5 * 60 * 1000,
-      confirmLogout: true
+      confirmLogout: true,
+      showChangePin: false
     };
   }
 
@@ -1124,16 +1125,18 @@
       });
       badge.appendChild(bioBtn);
     }
-    var pinBtn = doc.createElement('button');
-    pinBtn.type = 'button';
-    pinBtn.id = 'waghor-auth-change-pin-btn';
-    pinBtn.className = 'waghor-auth-badge-pin';
-    pinBtn.textContent = 'เปลี่ยน PIN';
-    pinBtn.setAttribute('title', 'เปลี่ยนรหัส PIN ของคุณ');
-    pinBtn.addEventListener('click', function () {
-      WaghorAuth.openChangePinModal();
-    });
-    badge.appendChild(pinBtn);
+    if (state.config && state.config.showChangePin === true) {
+      var pinBtn = doc.createElement('button');
+      pinBtn.type = 'button';
+      pinBtn.id = 'waghor-auth-change-pin-btn';
+      pinBtn.className = 'waghor-auth-badge-pin';
+      pinBtn.textContent = 'เปลี่ยน PIN';
+      pinBtn.setAttribute('title', 'เปลี่ยนรหัส PIN ของคุณ');
+      pinBtn.addEventListener('click', function () {
+        WaghorAuth.openChangePinModal();
+      });
+      badge.appendChild(pinBtn);
+    }
     badge.appendChild(logoutBtn);
 
     if (isFloating) {
@@ -3413,6 +3416,9 @@
     if (opts.confirmLogout !== undefined) {
       state.config.confirmLogout = opts.confirmLogout !== false;
     }
+    if (opts.showChangePin !== undefined) {
+      state.config.showChangePin = opts.showChangePin === true;
+    }
   }
 
   function resolveChangePinUrl() {
@@ -3587,7 +3593,8 @@
         revalidateIntervalMs: (typeof opts.revalidateIntervalMs === 'number' && opts.revalidateIntervalMs >= 0)
           ? opts.revalidateIntervalMs
           : 5 * 60 * 1000,
-        confirmLogout: opts.confirmLogout !== false
+        confirmLogout: opts.confirmLogout !== false,
+        showChangePin: opts.showChangePin === true
       };
       state.initReadyFired = false;
       state.awaitingUiMode = null;
@@ -3968,7 +3975,7 @@
 
         var desc = doc.createElement('p');
         desc.className = 'waghor-auth-confirm-desc';
-        desc.textContent = 'กำหนดรหัส PIN ใหม่เป็นตัวเลข 4–8 หลัก ระบบจะออกจากระบบบนอุปกรณ์อื่นให้อัตโนมัติ';
+        desc.textContent = 'PIN นี้ใช้เข้าสู่ระบบร่วมกันทุกแอปในเครือ WaghorHub เมื่อเปลี่ยนแล้วอุปกรณ์อื่นที่ล็อกอินอยู่จะถูกออกจากระบบทันที';
 
         var form = doc.createElement('form');
         form.setAttribute('novalidate', 'novalidate');

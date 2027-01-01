@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#F4F8FA" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Staff &amp; Permissions — WaghorHub Admin Bay</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -113,11 +115,9 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(244, 248, 250, 0.92);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: var(--bg-page);
       border-bottom: 1px solid var(--border-subtle);
-      padding: 12px max(20px, env(safe-area-inset-left, 20px));
+      padding: calc(12px + env(safe-area-inset-top, 0px)) max(20px, env(safe-area-inset-right, 20px)) 12px max(20px, env(safe-area-inset-left, 20px));
     }
     .topbar-inner {
       max-width: 1440px;
@@ -900,7 +900,7 @@
       /* Ultra-compact non-sticky topbar (~68px total) */
       .topbar {
         position: static;
-        padding: 6px 10px;
+        padding: calc(8px + env(safe-area-inset-top, 0px)) max(10px, env(safe-area-inset-right, 10px)) 8px max(10px, env(safe-area-inset-left, 10px));
       }
       .topbar-inner {
         gap: 5px;
@@ -1417,7 +1417,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="../shared/auth/waghor_auth.js?v=20270101" onerror="window.__WAGHOR_DEMO_FALLBACK__=true"></script>
+  <script src="../shared/auth/waghor_auth.js?v=20270101c" onerror="window.__WAGHOR_DEMO_FALLBACK__=true"></script>
   <script>
     (function () {
       'use strict';
