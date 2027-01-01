@@ -2669,6 +2669,30 @@ button {
               ล้างข้อมูลเพื่อเล่นภารกิจใหม่อีกครั้ง
             </button>
           </div>
+
+          <div class="card" id="seekerFeedbackCard" style="display:none;">
+            <div class="card-head">
+              <span>FEEDBACK // ประเมินความสนุกและข้อเสนอแนะ</span>
+              <span class="tel-tag" id="seekerFbBadge">5/5 ดาว</span>
+            </div>
+            <div id="seekerFbFormWrap">
+              <div style="display:flex;gap:8px;justify-content:center;margin:6px 0 10px;" role="radiogroup" aria-label="ให้คะแนนความพึงพอใจ AquaSeeker" id="seekerStarRow">
+                <button type="button" class="btn-secondary seeker-star-btn" data-star="1" aria-pressed="false" style="min-width:44px;min-height:44px;padding:6px;font-size:18px;">★</button>
+                <button type="button" class="btn-secondary seeker-star-btn" data-star="2" aria-pressed="false" style="min-width:44px;min-height:44px;padding:6px;font-size:18px;">★</button>
+                <button type="button" class="btn-secondary seeker-star-btn" data-star="3" aria-pressed="false" style="min-width:44px;min-height:44px;padding:6px;font-size:18px;">★</button>
+                <button type="button" class="btn-secondary seeker-star-btn" data-star="4" aria-pressed="false" style="min-width:44px;min-height:44px;padding:6px;font-size:18px;">★</button>
+                <button type="button" class="btn-secondary seeker-star-btn" data-star="5" aria-pressed="true" style="min-width:44px;min-height:44px;padding:6px;font-size:18px;">★</button>
+              </div>
+              <label for="seekerFbComment" class="field-label">ข้อเสนอแนะเพิ่มเติม ไม่บังคับ</label>
+              <textarea id="seekerFbComment" class="text-input" rows="2" maxlength="500" placeholder="แชร์ความประทับใจหรือข้อเสนอแนะเพื่อพัฒนาเกมให้ดียิ่งขึ้น…" style="resize:vertical;min-height:64px;"></textarea>
+              <button type="button" class="btn-primary full" id="btnSubmitSeekerFeedback" style="margin-top:8px;">
+                ส่งคะแนนและข้อเสนอแนะ
+              </button>
+            </div>
+            <div id="seekerFbDoneBox" style="display:none;text-align:center;padding:8px 4px;color:#5eead4;font-size:13px;">
+              ขอบคุณสำหรับคะแนนและข้อเสนอแนะของคุณ
+            </div>
+          </div>
         </section>
 
         <!-- ================= TAB 4: SETUP (SHEET + TM + A4 TEMPLATE) ================= -->
@@ -2961,6 +2985,11 @@ button {
         startedAt: Date.now(),
         completedAt: null,
         certCode: '',
+        sessionId: '',
+        sessionStartedSent: false,
+        sessionPassedSent: false,
+        feedbackSubmitted: false,
+        feedbackRating: 5,
         demoChoice: 'pacu_red',
         cameraActive: false,
         cameraStream: null,
@@ -3387,7 +3416,11 @@ button {
             hintedIds: [...state.hintedIds],
             startedAt: state.startedAt,
             completedAt: state.completedAt,
-            certCode: state.certCode
+            certCode: state.certCode,
+            sessionId: state.sessionId,
+            sessionStartedSent: state.sessionStartedSent,
+            sessionPassedSent: state.sessionPassedSent,
+            feedbackSubmitted: state.feedbackSubmitted
           }));
         } catch (err) {
           debugLog.error('Save state failed:', err);
@@ -3422,6 +3455,10 @@ button {
             if (raw.startedAt) state.startedAt = raw.startedAt;
             if (raw.completedAt) state.completedAt = raw.completedAt;
             if (raw.certCode) state.certCode = raw.certCode;
+            if (raw.sessionId) state.sessionId = raw.sessionId;
+            state.sessionStartedSent = Boolean(raw.sessionStartedSent);
+            state.sessionPassedSent = Boolean(raw.sessionPassedSent);
+            state.feedbackSubmitted = Boolean(raw.feedbackSubmitted);
           }
           const cfg = JSON.parse(localStorage.getItem(STORAGE_CFG_KEY) || 'null');
           if (cfg) {
@@ -3942,6 +3979,8 @@ button {
 
         if (justCompleted) {
           SFX.play('cert');
+          sendSeekerSessionPass();
+          syncSeekerFeedbackUI();
         } else {
           SFX.play('lock');
         }
@@ -4726,12 +4765,128 @@ button {
 
       window.addEventListener('online', () => { flushLogQueue(); });
 
+      function isAquaSeekerTestMode() {
+        try {
+          const sp = new URLSearchParams(window.location.search || '');
+          if (sp.get('test') === '1' || sp.get('mode') === 'staff') return true;
+        } catch (_) {}
+        return isStaffSetupUnlocked();
+      }
+
+      function ensureSeekerSessionId() {
+        if (!state.sessionId) {
+          const rnd = Math.random().toString(36).slice(2, 10);
+          state.sessionId = `SKR-${Date.now().toString(36)}-${rnd}`;
+          saveLocalState();
+        }
+        return state.sessionId;
+      }
+
+      async function postSeekerTelemetry(payload) {
+        if (!isValidHttpsUrl(state.appsScriptUrl)) return false;
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 10000);
+        try {
+          const res = await fetch(state.appsScriptUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            signal: controller.signal,
+            body: JSON.stringify(payload)
+          });
+          return res.ok;
+        } catch (err) {
+          debugLog.error('Seeker telemetry post failed, queued offline:', err);
+          const q = readLogQueue();
+          q.push(payload);
+          writeLogQueue(q);
+          return false;
+        } finally {
+          clearTimeout(timeout);
+        }
+      }
+
+      async function sendSeekerSessionStart() {
+        if (state.sessionStartedSent) return;
+        const sid = ensureSeekerSessionId();
+        state.sessionStartedSent = true;
+        saveLocalState();
+        await postSeekerTelemetry({
+          action: 'session_start',
+          sessionId: sid,
+          targetCount: state.targets.length,
+          isTest: isAquaSeekerTestMode()
+        });
+      }
+
+      async function sendSeekerSessionPass() {
+        if (state.sessionPassedSent) return;
+        const sid = ensureSeekerSessionId();
+        const rk = computeRank();
+        state.sessionPassedSent = true;
+        saveLocalState();
+        await postSeekerTelemetry({
+          action: 'session_pass',
+          sessionId: sid,
+          rank: `${rk.code} // ${rk.title}`,
+          durationSec: getDurationSec(),
+          hintsUsed: state.hintedIds.size,
+          targetCount: state.targets.length,
+          isTest: isAquaSeekerTestMode()
+        });
+      }
+
+      function syncSeekerFeedbackUI() {
+        const card = document.getElementById('seekerFeedbackCard');
+        const formWrap = document.getElementById('seekerFbFormWrap');
+        const doneBox = document.getElementById('seekerFbDoneBox');
+        const badge = document.getElementById('seekerFbBadge');
+        if (!card) return;
+        const show = isMissionComplete();
+        card.style.display = show ? '' : 'none';
+        if (formWrap) formWrap.style.display = state.feedbackSubmitted ? 'none' : '';
+        if (doneBox) doneBox.style.display = state.feedbackSubmitted ? '' : 'none';
+        if (badge) badge.textContent = state.feedbackSubmitted ? 'ส่งแล้ว' : `${state.feedbackRating}/5 ดาว`;
+        document.querySelectorAll('.seeker-star-btn').forEach((btn) => {
+          const v = Number(btn.getAttribute('data-star') || 0);
+          const active = v <= state.feedbackRating;
+          btn.style.color = active ? '#fbbf24' : 'rgba(255,255,255,0.28)';
+          btn.style.borderColor = active ? 'rgba(251,191,36,0.55)' : '';
+          btn.setAttribute('aria-pressed', String(v === state.feedbackRating));
+        });
+      }
+
+      async function submitSeekerFeedback() {
+        if (state.feedbackSubmitted) return;
+        const btn = document.getElementById('btnSubmitSeekerFeedback');
+        const commentEl = document.getElementById('seekerFbComment');
+        const comment = commentEl ? String(commentEl.value || '').trim().slice(0, 500) : '';
+        if (btn) btn.disabled = true;
+        try {
+          await postSeekerTelemetry({
+            action: 'submit_feedback',
+            sessionId: ensureSeekerSessionId(),
+            rating: state.feedbackRating || 5,
+            comment,
+            isTest: isAquaSeekerTestMode()
+          });
+          state.feedbackSubmitted = true;
+          saveLocalState();
+          syncSeekerFeedbackUI();
+          SFX.play('lock');
+          showToast('ขอบคุณสำหรับคะแนนและข้อเสนอแนะ');
+        } finally {
+          if (btn) btn.disabled = false;
+        }
+      }
+
       async function submitLogToSheet(playerName, certCode) {
         if (!isValidHttpsUrl(state.appsScriptUrl)) return;
         if (certCode && state.loggedCertCode === certCode) return;
         const rk = computeRank();
         const payload = {
           action: 'log_completion',
+          sessionId: ensureSeekerSessionId(),
+          isTest: isAquaSeekerTestMode(),
           playerName: playerName,
           rank: `${rk.code} // ${rk.title}`,
           durationSec: getDurationSec(),
@@ -4750,6 +4905,7 @@ button {
           });
           if (!res.ok) throw new Error('HTTP ' + res.status);
           state.loggedCertCode = certCode;
+          state.sessionPassedSent = true;
           saveLocalState();
         } catch (err) {
           debugLog.error('Background log submit failed, queued offline:', err);
@@ -5158,6 +5314,7 @@ button {
           renderA4Certificate(name, state.certCode);
           SFX.play('cert');
           showToast('สร้างเกียรติบัตร A4 สำเร็จแล้ว');
+          syncSeekerFeedbackUI();
           await submitLogToSheet(name, state.certCode);
         } finally {
           el.btnGenerateCert.disabled = false;
@@ -5320,6 +5477,13 @@ button {
         state.completedAt = null;
         state.certCode = '';
         state.loggedCertCode = '';
+        state.sessionId = '';
+        state.sessionStartedSent = false;
+        state.sessionPassedSent = false;
+        state.feedbackSubmitted = false;
+        state.feedbackRating = 5;
+        const fbCommentEl = document.getElementById('seekerFbComment');
+        if (fbCommentEl) fbCommentEl.value = '';
         staticPhotoActive = false;
         if (el.vfDemoImg) {
           el.vfDemoImg.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 3'%3E%3C/svg%3E";
@@ -5334,8 +5498,10 @@ button {
         closeModal(el.resetModal);
         renderMissions();
         updateHeaderCounters();
+        syncSeekerFeedbackUI();
         startMissionTimer();
         switchTab('missions');
+        sendSeekerSessionStart();
         showToast('ล้างข้อมูลเรียบร้อย พร้อมเริ่มเล่นใหม่แล้ว');
       });
 
@@ -5346,13 +5512,24 @@ button {
 
       // Init
       loadLocalState();
+      document.querySelectorAll('.seeker-star-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          SFX.play('tap');
+          state.feedbackRating = Number(btn.getAttribute('data-star') || 5);
+          syncSeekerFeedbackUI();
+        });
+      });
+      const btnSubmitSeekerFb = document.getElementById('btnSubmitSeekerFeedback');
+      if (btnSubmitSeekerFb) btnSubmitSeekerFb.addEventListener('click', submitSeekerFeedback);
       syncTabFromHash();
       renderMissions();
       renderDemoStrip();
       updateHeaderCounters();
+      syncSeekerFeedbackUI();
       if (state.appsScriptUrl) {
         syncFromSheet();
         flushLogQueue();
+        sendSeekerSessionStart();
       }
       if (state.tmModelUrl) loadTMModel(state.tmModelUrl);
       if (el.btnQuickPhotoRecovery && el.btnPhotoFallback) {

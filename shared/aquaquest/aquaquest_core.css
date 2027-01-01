@@ -1611,7 +1611,25 @@ body:not(.in-stage) .snd,
 body:not(.in-stage) .lang-btn,
 body.in-stage.is-paused .snd,
 body.in-stage.is-paused .lang-btn{
-  top:calc(env(safe-area-inset-top,0px) + 56px)!important;
+  top:calc(env(safe-area-inset-top,0px) + 62px)!important;
+}
+
+/* Modal Layering & Safe-Area Clearance: above Auth Top Bar (15000) & floating controls (60), below SSO dialogs (20000+) */
+.modal{
+  z-index:15500!important;
+  padding:calc(env(safe-area-inset-top,0px) + 16px) max(14px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 16px) max(14px,env(safe-area-inset-left,0px))!important;
+  box-sizing:border-box;
+}
+#inAppBrowserModal{
+  z-index:15600!important;
+}
+.modal .card{
+  max-height:calc(100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 32px)!important;
+  max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 32px)!important;
+  box-sizing:border-box;
+}
+.toast{
+  z-index:16500!important;
 }
 .lang-btn,.pause-lang-box .lang-btn{
   height:44px;min-height:44px;
@@ -1636,13 +1654,13 @@ body.in-stage.is-paused .lang-btn{
 
 /* CRITICAL LAYOUT FIX: Give .wrap enough top clearance so .lang-btn & .snd NEVER overlap view headings */
 body:not(.in-stage) .wrap{
-  padding-top:calc(env(safe-area-inset-top,0px) + 114px)!important;
+  padding-top:calc(env(safe-area-inset-top,0px) + 120px)!important;
   padding-bottom:calc(env(safe-area-inset-bottom,0px) + 72px);
 }
 body:not(.in-stage) #viewStart .start-wrap{
   width:100%;
   max-width:none;
-  padding-top:calc(env(safe-area-inset-top,0px) + 64px)!important;
+  padding-top:calc(env(safe-area-inset-top,0px) + 70px)!important;
   padding-bottom:calc(env(safe-area-inset-bottom,0px) + 34px)!important;
   gap:clamp(4px,1.1vh,10px);
 }

@@ -1133,6 +1133,39 @@
       }
       .ic-spin { animation: none !important; }
     }
+
+    /* Digital & Online Activities Module */
+    .digital-kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .digital-kpi-card { cursor: pointer; transition: transform 0.14s ease, border-color 0.14s ease; }
+    .digital-kpi-card:hover { transform: translateY(-1px); border-color: var(--ocean); }
+    .digital-filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; justify-content: space-between; }
+    .digital-pill-group { display: inline-flex; gap: 4px; padding: 4px; border-radius: 10px; background: var(--surface-2, rgba(148,163,184,0.12)); border: 1px solid var(--border-subtle); }
+    .digital-pill { border: 0; background: transparent; color: var(--text-soft); padding: 6px 12px; border-radius: 7px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .digital-pill.active { background: var(--navy, #0f2942); color: #fff; }
+    .digital-subtabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .digital-subtab { border: 1px solid var(--border-subtle); background: var(--surface); color: var(--text); padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .digital-subtab.active { background: var(--ocean, #0284c7); color: #fff; border-color: var(--ocean, #0284c7); }
+    .digital-bar-row { display: grid; grid-template-columns: 120px 1fr 64px; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 13px; }
+    .digital-bar-track { height: 10px; border-radius: 999px; background: rgba(148,163,184,0.18); overflow: hidden; }
+    .digital-bar-fill { height: 100%; border-radius: 999px; background: var(--ocean, #0284c7); transition: width 0.25s ease; }
+    .digital-two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .digital-fb-list { display: flex; flex-direction: column; gap: 8px; max-height: 420px; overflow-y: auto; }
+    .digital-fb-item { padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border-subtle); background: var(--surface-2, rgba(148,163,184,0.06)); display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .digital-fb-item.is-hidden { opacity: 0.52; border-style: dashed; }
+    .digital-fb-meta { font-size: 11.5px; color: var(--text-soft); margin-bottom: 3px; }
+    .digital-fb-text { font-size: 13.5px; line-height: 1.45; white-space: pre-wrap; word-break: break-word; }
+    .digital-chart-wrap { width: 100%; overflow-x: auto; }
+    .digital-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--text-soft); margin-top: 8px; }
+    .digital-legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+    .digital-warn-box { padding: 10px 12px; border-radius: 10px; background: rgba(245,158,11,0.12); border: 1px solid rgba(245,158,11,0.35); color: var(--text); font-size: 12.5px; margin-bottom: 12px; }
+    @media (max-width: 900px) {
+      .digital-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .digital-two-col { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .digital-kpi-grid { grid-template-columns: 1fr; }
+      .digital-bar-row { grid-template-columns: 96px 1fr 48px; }
+    }
   </style>
 <style id="waghor-no-zoom-css">*,*::before,*::after{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y;}html,body{touch-action:pan-x pan-y!important;-ms-touch-action:pan-x pan-y!important;}@supports (-webkit-touch-callout:none){input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:max(16px,1em)!important;}}</style><script id="waghor-no-zoom-js">(function(){var o={passive:false,capture:true};var p=function(e){if(e.cancelable!==false)e.preventDefault();};var t=function(e){if((e.touches&&e.touches.length>1)||(typeof e.scale==="number"&&e.scale!==1)){if(e.cancelable!==false)e.preventDefault();}};["gesturestart","gesturechange","gestureend"].forEach(function(ev){document.addEventListener(ev,p,o);window.addEventListener(ev,p,o);});document.addEventListener("touchstart",t,o);document.addEventListener("touchmove",t,o);})();</script>
 </head>
@@ -1155,7 +1188,7 @@
       </div>
 
       <div class="sidebar-nav-block">
-        <div class="sidebar-section-label">หมวดหมู่รายงาน (7)</div>
+        <div class="sidebar-section-label">หมวดหมู่รายงาน (8)</div>
         <nav class="tabs-bar" aria-label="หมวดหมู่รายงาน">
           <div class="tabs-inner" id="tabsNav">
             <button type="button" class="tab-btn active" data-tab="overview" data-ic="layout-dashboard">1. บันทึกข้อความ &amp; ภาพรวม</button>
@@ -1165,6 +1198,7 @@
             <button type="button" class="tab-btn" data-tab="adminDev" data-ic="briefcase">5. ธุรการ &amp; พัฒนางาน</button>
             <button type="button" class="tab-btn" data-tab="problems" data-ic="alert-triangle">6. ปัญหา (ผอ.) <span class="tab-badge tabular-nums" id="badgeProb">0</span></button>
             <button type="button" class="tab-btn" data-tab="staff" data-ic="settings">7. บุคลากร &amp; ตั้งค่า</button>
+            <button type="button" class="tab-btn" data-tab="digital" data-ic="globe">8. กิจกรรมดิจิทัล &amp; ออนไลน์ <span class="tab-badge tabular-nums" id="badgeDigital">0</span></button>
           </div>
         </nav>
       </div>
@@ -1234,6 +1268,48 @@
               <div class="kpi-label">งานธุรการ (รับ-ส่ง)</div>
               <div class="kpi-val tabular-nums" id="kpiAdminOut">ส่ง 0 เรื่อง</div>
               <div class="kpi-sub tabular-nums" id="kpiAdminIn">รับภายใน 0 • ภายนอก 0</div>
+            </div>
+          </div>
+
+          <div class="card" id="overviewDigitalCard">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">กิจกรรมดิจิทัลและนักท่องเที่ยวออนไลน์ (Live ประจำเดือน)</h2>
+                <div class="card-desc" id="overviewDigitalSub">ดึงข้อมูลสดจาก WaghorHub Visitor, AquaQuest, AquaChoice และ AquaSeeker</div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline btn-sm" id="btnOverviewDigitalRefresh">รีเฟรชสด</button>
+                <button type="button" class="btn btn-primary btn-sm" id="btnOpenDigitalTab">ดูรายละเอียดเจาะลึก</button>
+              </div>
+            </div>
+            <div class="digital-kpi-grid">
+              <div class="kpi-card accent-ocean digital-kpi-card" data-jump-digital="visitor">
+                <div class="kpi-label">WaghorHub นักท่องเที่ยว</div>
+                <div class="kpi-val tabular-nums" id="kpiDigVisitor">-</div>
+                <div class="kpi-sub tabular-nums" id="kpiDigVisitorSub">กำลังโหลดข้อมูลสด...</div>
+              </div>
+              <div class="kpi-card accent-green digital-kpi-card" data-jump-digital="aquaquest">
+                <div class="kpi-label">AquaQuest (เล่น / ผ่าน)</div>
+                <div class="kpi-val tabular-nums" id="kpiDigQuest">-</div>
+                <div class="kpi-sub tabular-nums" id="kpiDigQuestSub">อัตราผ่าน - • ข้อเสนอแนะ -</div>
+              </div>
+              <div class="kpi-card accent-gold digital-kpi-card" data-jump-digital="aquachoice">
+                <div class="kpi-label">ผลโหวต AquaChoice</div>
+                <div class="kpi-val tabular-nums" id="kpiDigChoice">-</div>
+                <div class="kpi-sub" id="kpiDigChoiceSub">ยอดนิยม: รอข้อมูล</div>
+              </div>
+              <div class="kpi-card accent-navy digital-kpi-card" data-jump-digital="aquaseeker">
+                <div class="kpi-label">AquaSeeker (เล่น / ผ่าน)</div>
+                <div class="kpi-val tabular-nums" id="kpiDigSeeker">-</div>
+                <div class="kpi-sub tabular-nums" id="kpiDigSeekerSub">อัตราผ่าน - • ข้อเสนอแนะ -</div>
+              </div>
+            </div>
+            <div class="digital-chart-wrap" id="overviewDigitalChart"></div>
+            <div class="digital-legend">
+              <span><span class="digital-legend-dot" style="background:#0284c7;"></span>WaghorHub Visitor</span>
+              <span><span class="digital-legend-dot" style="background:#10b981;"></span>AquaQuest เล่น</span>
+              <span><span class="digital-legend-dot" style="background:#f59e0b;"></span>AquaChoice โหวต</span>
+              <span><span class="digital-legend-dot" style="background:#6366f1;"></span>AquaSeeker เล่น</span>
             </div>
           </div>
 
@@ -1507,6 +1583,69 @@
             </div>
           </div>
         </section>
+
+        <!-- TAB 8: DIGITAL & ONLINE ACTIVITIES -->
+        <section class="tab-panel" id="panel-digital">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">กิจกรรมดิจิทัล &amp; นักท่องเที่ยวออนไลน์ (Live D1 / API)</h2>
+                <div class="card-desc" id="digitalRangeDesc">นับเฉพาะยอดนักท่องเที่ยว (ตัดรอบทดสอบของเจ้าหน้าที่และยึดหลัก Zero-PII)</div>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" id="btnDigitalRefresh">โหลดข้อมูลสด</button>
+            </div>
+            <div class="digital-filter-bar">
+              <div class="digital-pill-group" role="tablist" aria-label="เลือกช่วงเวลา">
+                <button type="button" class="digital-pill active" data-dig-mode="month">รายเดือน</button>
+                <button type="button" class="digital-pill" data-dig-mode="day">รายวัน</button>
+                <button type="button" class="digital-pill" data-dig-mode="range">ช่วงวันที่</button>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <input type="month" id="digMonthInput" class="input" style="width:auto;min-width:150px;" aria-label="เลือกเดือน" />
+                <input type="date" id="digDayInput" class="input" style="width:auto;display:none;" aria-label="เลือกวันที่" />
+                <input type="date" id="digFromInput" class="input" style="width:auto;display:none;" aria-label="วันที่เริ่มต้น" />
+                <span id="digRangeSep" style="display:none;font-size:13px;color:var(--text-soft);">ถึง</span>
+                <input type="date" id="digToInput" class="input" style="width:auto;display:none;" aria-label="วันที่สิ้นสุด" />
+                <button type="button" class="btn btn-primary btn-sm" id="btnDigitalApply">ดูข้อมูล</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="digitalWarningsBox" class="digital-warn-box" style="display:none;"></div>
+
+          <div class="digital-kpi-grid">
+            <div class="kpi-card accent-ocean">
+              <div class="kpi-label">เข้าใช้ WaghorHub</div>
+              <div class="kpi-val tabular-nums" id="digStatVisitor">0</div>
+              <div class="kpi-sub tabular-nums" id="digStatVisitorSub">คลิกเปิดแอป 0 ครั้ง</div>
+            </div>
+            <div class="kpi-card accent-green">
+              <div class="kpi-label">AquaQuest (เล่น / ผ่าน)</div>
+              <div class="kpi-val tabular-nums" id="digStatQuest">0 / 0</div>
+              <div class="kpi-sub tabular-nums" id="digStatQuestSub">อัตราผ่าน 0% • ดาวเฉลี่ย -</div>
+            </div>
+            <div class="kpi-card accent-gold">
+              <div class="kpi-label">โหวต AquaChoice</div>
+              <div class="kpi-val tabular-nums" id="digStatChoice">0</div>
+              <div class="kpi-sub" id="digStatChoiceSub">ข้อเสนอแนะ 0 รายการ</div>
+            </div>
+            <div class="kpi-card accent-navy">
+              <div class="kpi-label">AquaSeeker (เล่น / ผ่าน)</div>
+              <div class="kpi-val tabular-nums" id="digStatSeeker">0 / 0</div>
+              <div class="kpi-sub tabular-nums" id="digStatSeekerSub">อัตราผ่าน 0% • ดาวเฉลี่ย -</div>
+            </div>
+          </div>
+
+          <div class="digital-subtabs" id="digitalSubtabs">
+            <button type="button" class="digital-subtab active" data-dig-view="all">ภาพรวมทั้งหมด</button>
+            <button type="button" class="digital-subtab" data-dig-view="visitor">WaghorHub นักท่องเที่ยว</button>
+            <button type="button" class="digital-subtab" data-dig-view="aquaquest">AquaQuest</button>
+            <button type="button" class="digital-subtab" data-dig-view="aquachoice">AquaChoice</button>
+            <button type="button" class="digital-subtab" data-dig-view="aquaseeker">AquaSeeker</button>
+          </div>
+
+          <div id="digitalContentRoot"></div>
+        </section>
       </main>
 
       <footer class="app-footer">
@@ -1545,6 +1684,10 @@
   <div class="more-sheet" id="moreSheet" role="dialog" aria-modal="true" aria-label="หมวดหมู่เพิ่มเติม">
     <div class="sheet-handle" aria-hidden="true"></div>
     <div class="sheet-title">หมวดหมู่เพิ่มเติม</div>
+    <button type="button" class="sheet-item" data-tab="digital">
+      <span class="sheet-item-left" data-sheet-ic="globe">8. กิจกรรมดิจิทัล &amp; ออนไลน์</span>
+      <span class="tab-badge tabular-nums" id="sBadgeDigital">0</span>
+    </button>
     <button type="button" class="sheet-item" data-tab="adminDev">
       <span class="sheet-item-left" data-sheet-ic="briefcase">5. งานธุรการ &amp; พัฒนางาน</span>
     </button>
@@ -1626,7 +1769,8 @@
       'moon': [['path', 'M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z']],
       'sun': [['circle', '12,12,4'], ['line', '12,2,12,4'], ['line', '12,20,12,22'], ['line', '4.93,4.93,6.34,6.34'], ['line', '17.66,17.66,19.07,19.07'], ['line', '2,12,4,12'], ['line', '20,12,22,12'], ['line', '6.34,17.66,4.93,19.07'], ['line', '19.07,4.93,17.66,6.34']],
       'loader': [['path', 'M21 12a9 9 0 1 1-6.219-8.56']],
-      'wifi': [['path', 'M5 12.55a11 11 0 0 1 14.08 0'], ['path', 'M1.42 9a16 16 0 0 1 21.16 0'], ['path', 'M8.53 16.11a6 6 0 0 1 6.95 0'], ['line', '12,20,12.01,20']]
+      'wifi': [['path', 'M5 12.55a11 11 0 0 1 14.08 0'], ['path', 'M1.42 9a16 16 0 0 1 21.16 0'], ['path', 'M8.53 16.11a6 6 0 0 1 6.95 0'], ['line', '12,20,12.01,20']],
+      'globe': [['circle', '12,12,10'], ['line', '2,12,22,12'], ['path', 'M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z']]
     };
 
     function svgIcon(name, cls) {
@@ -2641,6 +2785,10 @@
         setActivity('sync');
         try {
           const data = await callApi('loadReport', { month: mk });
+          if (data.viewer) {
+            ssoProfile = data.viewer;
+            applyDigitalPermissions();
+          }
           if (Array.isArray(data.staff) && data.staff.length) {
             staffList = data.staff;
             saveLocalStaff();
@@ -2661,6 +2809,7 @@
           setActivity('err');
           $('syncStatusPill').textContent = 'โหมดในเครื่อง (ออฟไลน์)';
         }
+        loadDigitalStats({ mode: 'month', month: mk, silent: true });
       }
     }
 
@@ -2679,16 +2828,409 @@
         }
         saveLocalDraft();
         renderAll();
+        loadDigitalStats({ mode: 'month', month: state.monthKey, nocache: true, silent: true });
         const warnText = (data.warnings && data.warnings.length) ? ' (หมายเหตุ: ' + data.warnings.join(', ') + ')' : '';
         $('syncStatusPill').textContent = 'ซิงก์ล่าสุด: ' + new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) + ' น.';
         setActivity('done');
         flashButtonSuccess(btn, 'ซิงก์แล้ว', 'refresh-cw', 'ดึงข้อมูลอัตโนมัติ (Sync)');
-        showToast('ดึงข้อมูล AquaSchedule (' + state.tours.length + ' คณะ) และ AquaVoice เรียบร้อย' + warnText, 'ok');
+        showToast('ดึงข้อมูล AquaSchedule (' + state.tours.length + ' คณะ), AquaVoice และกิจกรรมดิจิทัลเรียบร้อย' + warnText, 'ok');
       } catch (err) {
         console.error(err);
         setActivity('err');
         restoreButton(btn, 'refresh-cw', 'ดึงข้อมูลอัตโนมัติ (Sync)');
         showToast(err.message || 'ดึงข้อมูลไม่สำเร็จ', 'err');
+      }
+    }
+
+    /* =========================================================================
+     * DIGITAL & ONLINE ACTIVITIES MODULE (LIVE D1 / API)
+     * ======================================================================= */
+    const digitalState = {
+      mode: 'month',
+      month: getMonthKey(currentYearCE, currentMonthIdx),
+      date: new Date().toISOString().slice(0, 10),
+      from: getMonthKey(currentYearCE, currentMonthIdx) + '-01',
+      to: new Date().toISOString().slice(0, 10),
+      activeView: 'all',
+      currentData: null,
+      monthlyCache: Object.create(null),
+      canExport: true,
+      canModerate: false,
+      loading: false
+    };
+
+    function hasEditPermFromProfile(prof) {
+      if (!prof || typeof prof !== 'object') return true;
+      if (String(prof.role || '').trim().toUpperCase() === 'ADMIN') return true;
+      const perms = prof.permissions || {};
+      const raw = String(perms.Perm_AquaEdia || '').trim().toUpperCase();
+      if (!raw) return true;
+      return raw === 'EDIT' || raw === 'ADMIN' || raw === 'TRUE' || raw === '1';
+    }
+
+    function applyDigitalPermissions() {
+      const allow = (digitalState.currentData && digitalState.currentData.permissions)
+        ? Boolean(digitalState.currentData.permissions.canExport)
+        : hasEditPermFromProfile(ssoProfile);
+      digitalState.canExport = allow;
+      digitalState.canModerate = (digitalState.currentData && digitalState.currentData.permissions)
+        ? Boolean(digitalState.currentData.permissions.canModerate)
+        : allow;
+      ['btnExportHead', 'btnExportDirector'].forEach((id) => {
+        const b = $(id);
+        if (!b) return;
+        b.disabled = !allow;
+        b.title = allow ? '' : 'สิทธิ์ดูอย่างเดียว (VIEW) — เฉพาะระดับ EDIT หรือ ADMIN เท่านั้นที่ส่งออกรายงานได้';
+      });
+    }
+
+    function syncDigitalFilterInputs() {
+      const mEl = $('digMonthInput');
+      const dEl = $('digDayInput');
+      const fEl = $('digFromInput');
+      const tEl = $('digToInput');
+      const sep = $('digRangeSep');
+      if (mEl) { mEl.style.display = digitalState.mode === 'month' ? '' : 'none'; mEl.value = digitalState.month; }
+      if (dEl) { dEl.style.display = digitalState.mode === 'day' ? '' : 'none'; dEl.value = digitalState.date; }
+      if (fEl) { fEl.style.display = digitalState.mode === 'range' ? '' : 'none'; fEl.value = digitalState.from; }
+      if (tEl) { tEl.style.display = digitalState.mode === 'range' ? '' : 'none'; tEl.value = digitalState.to; }
+      if (sep) sep.style.display = digitalState.mode === 'range' ? '' : 'none';
+      document.querySelectorAll('.digital-pill[data-dig-mode]').forEach((b) => {
+        b.classList.toggle('active', b.getAttribute('data-dig-mode') === digitalState.mode);
+      });
+    }
+
+    function buildTrendSvg(dailyTrend) {
+      const wrap = document.createElement('div');
+      const rows = Array.isArray(dailyTrend) ? dailyTrend : [];
+      if (!rows.length) {
+        const empty = el('div', { style: 'padding:16px;text-align:center;color:var(--text-soft);font-size:13px;' }, 'ยังไม่มีข้อมูลรายวันในช่วงเวลานี้');
+        wrap.appendChild(empty);
+        return wrap;
+      }
+      const w = 680;
+      const h = 165;
+      const padL = 34;
+      const padR = 14;
+      const padT = 14;
+      const padB = 26;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+      const maxVal = Math.max(1, ...rows.map((r) => Math.max(r.visitorVisits || 0, r.questStarted || 0, r.choiceVotes || 0, r.seekerStarted || 0)));
+      const xAt = (i) => rows.length === 1 ? padL + plotW / 2 : padL + (i / (rows.length - 1)) * plotW;
+      const yAt = (v) => padT + plotH - ((v || 0) / maxVal) * plotH;
+
+      const svg = document.createElementNS(SVG_NS, 'svg');
+      svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+      svg.setAttribute('style', 'width:100%;min-width:320px;height:165px;display:block;');
+      svg.setAttribute('role', 'img');
+      svg.setAttribute('aria-label', 'กราฟแนวโน้มรายวันของกิจกรรมดิจิทัลทั้ง 4 ระบบ');
+
+      [0, 0.5, 1].forEach((ratio) => {
+        const y = padT + plotH * (1 - ratio);
+        const line = document.createElementNS(SVG_NS, 'line');
+        line.setAttribute('x1', padL); line.setAttribute('y1', y); line.setAttribute('x2', w - padR); line.setAttribute('y2', y);
+        line.setAttribute('stroke', 'rgba(148,163,184,0.22)'); line.setAttribute('stroke-dasharray', '3 3');
+        svg.appendChild(line);
+        const lbl = document.createElementNS(SVG_NS, 'text');
+        lbl.setAttribute('x', padL - 6); lbl.setAttribute('y', y + 4); lbl.setAttribute('text-anchor', 'end');
+        lbl.setAttribute('fill', 'currentColor'); lbl.setAttribute('opacity', '0.55'); lbl.setAttribute('font-size', '10');
+        lbl.textContent = String(Math.round(maxVal * ratio));
+        svg.appendChild(lbl);
+      });
+
+      const series = [
+        { key: 'visitorVisits', color: '#0284c7', label: 'WaghorHub' },
+        { key: 'questStarted', color: '#10b981', label: 'AquaQuest' },
+        { key: 'choiceVotes', color: '#f59e0b', label: 'AquaChoice' },
+        { key: 'seekerStarted', color: '#6366f1', label: 'AquaSeeker' }
+      ];
+      series.forEach((s) => {
+        const pts = rows.map((r, i) => `${xAt(i).toFixed(1)},${yAt(r[s.key] || 0).toFixed(1)}`).join(' ');
+        const pl = document.createElementNS(SVG_NS, 'polyline');
+        pl.setAttribute('fill', 'none'); pl.setAttribute('stroke', s.color); pl.setAttribute('stroke-width', '2.2');
+        pl.setAttribute('stroke-linejoin', 'round'); pl.setAttribute('stroke-linecap', 'round');
+        pl.setAttribute('points', pts);
+        svg.appendChild(pl);
+        rows.forEach((r, i) => {
+          const c = document.createElementNS(SVG_NS, 'circle');
+          c.setAttribute('cx', xAt(i).toFixed(1)); c.setAttribute('cy', yAt(r[s.key] || 0).toFixed(1));
+          c.setAttribute('r', '3.2'); c.setAttribute('fill', s.color);
+          const t = document.createElementNS(SVG_NS, 'title');
+          t.textContent = `${r.date} • ${s.label}: ${fmtNum(r[s.key] || 0)}`;
+          c.appendChild(t);
+          svg.appendChild(c);
+        });
+      });
+
+      const step = Math.max(1, Math.ceil(rows.length / 7));
+      rows.forEach((r, i) => {
+        if (i % step !== 0 && i !== rows.length - 1) return;
+        const lbl = document.createElementNS(SVG_NS, 'text');
+        lbl.setAttribute('x', xAt(i).toFixed(1)); lbl.setAttribute('y', h - 6); lbl.setAttribute('text-anchor', 'middle');
+        lbl.setAttribute('fill', 'currentColor'); lbl.setAttribute('opacity', '0.6'); lbl.setAttribute('font-size', '10');
+        lbl.textContent = String(r.date || '').slice(5);
+        svg.appendChild(lbl);
+      });
+
+      wrap.appendChild(svg);
+      return wrap;
+    }
+
+    function renderOverviewDigital() {
+      const d = digitalState.monthlyCache[state.monthKey] || digitalState.currentData;
+      if (!d) return;
+      const v = d.visitor || {};
+      const q = d.aquaquest || {};
+      const c = d.aquachoice || {};
+      const s = d.aquaseeker || {};
+
+      const totalActivity = (v.totalVisits || 0) + (q.totalStarted || 0) + (c.totalVotes || 0) + (s.totalStarted || 0);
+      if ($('badgeDigital')) $('badgeDigital').textContent = fmtNum(totalActivity);
+      if ($('sBadgeDigital')) $('sBadgeDigital').textContent = fmtNum(totalActivity);
+
+      if ($('overviewDigitalSub')) {
+        $('overviewDigitalSub').textContent = 'ข้อมูลสดประจำเดือน ' + (d.range && d.range.label ? d.range.label : state.monthKey) + ' (นับเฉพาะนักท่องเที่ยว)';
+      }
+      if ($('kpiDigVisitor')) $('kpiDigVisitor').textContent = fmtNum(v.totalVisits || 0) + ' ครั้ง';
+      if ($('kpiDigVisitorSub')) $('kpiDigVisitorSub').textContent = 'คลิกเปิดแอป ' + fmtNum(v.totalAppEvents || 0) + ' ครั้ง';
+      if ($('kpiDigQuest')) $('kpiDigQuest').textContent = fmtNum(q.totalStarted || 0) + ' / ' + fmtNum(q.totalPassed || 0);
+      if ($('kpiDigQuestSub')) $('kpiDigQuestSub').textContent = 'ผ่าน ' + (q.passRate || 0) + '% • ข้อเสนอแนะ ' + fmtNum((q.feedbacks || []).filter((x) => !x.hidden).length);
+      if ($('kpiDigChoice')) $('kpiDigChoice').textContent = fmtNum(c.totalVotes || 0) + ' โหวต';
+      const topFresh = (c.freshBest && c.freshBest[0]) ? c.freshBest[0].name : '-';
+      const topSalt = (c.saltBest && c.saltBest[0]) ? c.saltBest[0].name : '-';
+      if ($('kpiDigChoiceSub')) $('kpiDigChoiceSub').textContent = 'ยอดนิยม: ' + topFresh + ' / ' + topSalt;
+      if ($('kpiDigSeeker')) $('kpiDigSeeker').textContent = fmtNum(s.totalStarted || 0) + ' / ' + fmtNum(s.totalPassed || 0);
+      if ($('kpiDigSeekerSub')) $('kpiDigSeekerSub').textContent = 'ผ่าน ' + (s.passRate || 0) + '% • ข้อเสนอแนะ ' + fmtNum((s.feedbacks || []).filter((x) => !x.hidden).length);
+
+      const chartHost = $('overviewDigitalChart');
+      if (chartHost) {
+        chartHost.textContent = '';
+        chartHost.appendChild(buildTrendSvg(d.dailyTrend || []));
+      }
+    }
+
+    async function copyDigitalFeedbacks(title, items) {
+      const visible = (items || []).filter((x) => !x.hidden);
+      if (!visible.length) {
+        showToast('ไม่มีข้อเสนอแนะสำหรับคัดลอกในช่วงเวลานี้', 'err');
+        return;
+      }
+      const lines = [title + ' (' + visible.length + ' รายการ)'];
+      visible.forEach((it, idx) => {
+        const star = it.rating ? ` [${it.rating}★]` : '';
+        lines.push(`${idx + 1}. (${it.date || '-'})${star} ${it.comment}`);
+      });
+      try {
+        await navigator.clipboard.writeText(lines.join('\n'));
+        showToast('คัดลอกข้อเสนอแนะ ' + visible.length + ' รายการแล้ว', 'ok');
+      } catch (_) {
+        showToast('ไม่สามารถคัดลอกอัตโนมัติได้', 'err');
+      }
+    }
+
+    async function toggleHideDigitalFeedback(source, itemKey, nextHide) {
+      if (!digitalState.canModerate) {
+        showToast('เฉพาะระดับ EDIT หรือ ADMIN เท่านั้นที่ซ่อน/กรองข้อเสนอแนะได้', 'err');
+        return;
+      }
+      try {
+        await callApi('toggleHideFeedback', { source, itemKey, hide: nextHide });
+        showToast(nextHide ? 'ซ่อนข้อเสนอแนะจากรายงานแล้ว' : 'แสดงข้อเสนอแนะกลับคืนแล้ว', 'ok');
+        await loadDigitalStats({ nocache: true, silent: true });
+      } catch (err) {
+        showToast(err.message || 'อัปเดตสถานะไม่สำเร็จ', 'err');
+      }
+    }
+
+    function buildFeedbackCard(title, sourceKey, items) {
+      const card = el('div', { className: 'card' });
+      const visibleCount = (items || []).filter((x) => !x.hidden).length;
+      const head = el('div', { className: 'card-header' }, [
+        el('div', {}, [
+          el('h3', { className: 'card-title' }, title + ' (' + fmtNum(visibleCount) + ' รายการ)'),
+          el('div', { className: 'card-desc' }, digitalState.canModerate ? 'สิทธิ์ EDIT/ADMIN สามารถกดซ่อนข้อความสแปมหรือทดสอบไม่ให้ติดไปในรายงาน Word ได้' : 'แสดงเฉพาะข้อเสนอแนะที่ผ่านการคัดกรองแล้ว')
+        ]),
+        el('button', {
+          type: 'button',
+          className: 'btn btn-outline btn-sm',
+          onClick: () => copyDigitalFeedbacks(title, items)
+        }, 'คัดลอกทั้งหมด')
+      ]);
+      card.appendChild(head);
+
+      if (!items || !items.length) {
+        card.appendChild(el('div', { style: 'padding:14px;color:var(--text-soft);font-size:13px;' }, 'ยังไม่มีข้อเสนอแนะในช่วงเวลานี้'));
+        return card;
+      }
+      const list = el('div', { className: 'digital-fb-list' });
+      items.forEach((it) => {
+        const row = el('div', { className: 'digital-fb-item' + (it.hidden ? ' is-hidden' : '') });
+        const left = el('div', { style: 'min-width:0;flex:1;' });
+        const metaParts = [it.date || '-'];
+        if (it.rating) metaParts.push('★ ' + it.rating + '/5');
+        if (it.visitorGroup) metaParts.push(it.visitorGroup);
+        if (it.hidden) metaParts.push('[ซ่อนจากรายงาน]');
+        left.appendChild(el('div', { className: 'digital-fb-meta' }, metaParts.join(' • ')));
+        left.appendChild(el('div', { className: 'digital-fb-text' }, it.comment || '-'));
+        row.appendChild(left);
+        if (digitalState.canModerate && it.key) {
+          row.appendChild(el('button', {
+            type: 'button',
+            className: 'btn btn-outline btn-sm',
+            style: 'flex-shrink:0;',
+            onClick: () => toggleHideDigitalFeedback(sourceKey, it.key, !it.hidden)
+          }, it.hidden ? 'แสดงกลับ' : 'ซ่อน'));
+        }
+        list.appendChild(row);
+      });
+      card.appendChild(list);
+      return card;
+    }
+
+    function buildBarSection(title, desc, rows, color) {
+      const card = el('div', { className: 'card' });
+      card.appendChild(el('div', { className: 'card-header' }, [
+        el('div', {}, [
+          el('h3', { className: 'card-title' }, title),
+          desc ? el('div', { className: 'card-desc' }, desc) : null
+        ])
+      ]));
+      if (!rows || !rows.length) {
+        card.appendChild(el('div', { style: 'padding:12px;color:var(--text-soft);font-size:13px;' }, 'ยังไม่มีข้อมูลในช่วงเวลานี้'));
+        return card;
+      }
+      const max = Math.max(1, ...rows.map((r) => r.value || 0));
+      rows.forEach((r) => {
+        const pct = Math.round(((r.value || 0) / max) * 100);
+        const row = el('div', { className: 'digital-bar-row' }, [
+          el('div', { style: 'font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;', title: r.label }, r.label),
+          el('div', { className: 'digital-bar-track' }, [
+            el('div', { className: 'digital-bar-fill', style: `width:${pct}%;background:${color || '#0284c7'};` })
+          ]),
+          el('div', { className: 'tabular-nums', style: 'text-align:right;font-weight:700;' }, fmtNum(r.value || 0))
+        ]);
+        card.appendChild(row);
+      });
+      return card;
+    }
+
+    function renderDigitalPanel() {
+      const root = $('digitalContentRoot');
+      if (!root) return;
+      const d = digitalState.currentData;
+      if (!d) {
+        root.textContent = '';
+        root.appendChild(el('div', { className: 'card', style: 'text-align:center;color:var(--text-soft);padding:24px;' }, digitalState.loading ? 'กำลังโหลดข้อมูลสดจาก D1 และ API...' : 'กดปุ่ม "โหลดข้อมูลสด" เพื่อดึงข้อมูลกิจกรรมดิจิทัล'));
+        return;
+      }
+      const v = d.visitor || {};
+      const q = d.aquaquest || {};
+      const c = d.aquachoice || {};
+      const s = d.aquaseeker || {};
+
+      if ($('digitalRangeDesc')) {
+        $('digitalRangeDesc').textContent = 'ช่วงข้อมูล: ' + (d.range ? d.range.label : '') + ' (' + (d.range ? d.range.from + ' ถึง ' + d.range.to : '') + ') • นับเฉพาะนักท่องเที่ยวแบบ Zero-PII';
+      }
+      const warnBox = $('digitalWarningsBox');
+      if (warnBox) {
+        const ws = (d.warnings || []).filter(Boolean);
+        warnBox.style.display = ws.length ? '' : 'none';
+        warnBox.textContent = ws.length ? 'หมายเหตุระบบ: ' + ws.join(' | ') : '';
+      }
+
+      $('digStatVisitor').textContent = fmtNum(v.totalVisits || 0);
+      $('digStatVisitorSub').textContent = 'คลิกเปิดแอป ' + fmtNum(v.totalAppEvents || 0) + ' ครั้ง';
+      $('digStatQuest').textContent = fmtNum(q.totalStarted || 0) + ' / ' + fmtNum(q.totalPassed || 0);
+      $('digStatQuestSub').textContent = 'อัตราผ่าน ' + (q.passRate || 0) + '% • ดาวเฉลี่ย ' + (q.avgRating || '-');
+      $('digStatChoice').textContent = fmtNum(c.totalVotes || 0);
+      $('digStatChoiceSub').textContent = 'ข้อเสนอแนะ ' + fmtNum((c.feedbacks || []).filter((x) => !x.hidden).length) + ' รายการ';
+      $('digStatSeeker').textContent = fmtNum(s.totalStarted || 0) + ' / ' + fmtNum(s.totalPassed || 0);
+      $('digStatSeekerSub').textContent = 'อัตราผ่าน ' + (s.passRate || 0) + '% • ดาวเฉลี่ย ' + (s.avgRating || '-');
+
+      document.querySelectorAll('.digital-subtab[data-dig-view]').forEach((b) => {
+        b.classList.toggle('active', b.getAttribute('data-dig-view') === digitalState.activeView);
+      });
+
+      root.textContent = '';
+      const view = digitalState.activeView;
+
+      if (view === 'all' || view === 'visitor') {
+        const appRows = Object.entries(v.apps || {}).map(([name, val]) => ({ label: name, value: val })).sort((a, b) => b.value - a.value);
+        root.appendChild(buildBarSection('1. WaghorHub ฝั่งนักท่องเที่ยว — ยอดคลิกแยกตามแอป', 'ยอดเข้าหน้า Portal รวม ' + fmtNum(v.totalVisits || 0) + ' ครั้ง • คลิกเข้าแอปย่อยรวม ' + fmtNum(v.totalAppEvents || 0) + ' ครั้ง', appRows, '#0284c7'));
+      }
+
+      if (view === 'all' || view === 'aquaquest') {
+        const qWrap = el('div', { className: 'digital-two-col' });
+        qWrap.appendChild(buildBarSection('2. AquaQuest — สถิติการเล่นและผ่าน 7 ด่าน', 'อัตราผ่าน ' + (q.passRate || 0) + '% • คะแนนความพึงพอใจเฉลี่ย ' + (q.avgRating || '-') + ' (' + fmtNum(q.ratingCount || 0) + ' คน)', [
+          { label: 'เริ่มเล่นทั้งหมด', value: q.totalStarted || 0 },
+          { label: 'ผ่านครบ 7 ด่าน', value: q.totalPassed || 0 },
+          { label: 'ยังไม่ผ่าน', value: q.totalIncomplete || 0 }
+        ], '#10b981'));
+        qWrap.appendChild(buildFeedbackCard('ข้อเสนอแนะ AquaQuest', 'aquaquest', q.feedbacks || []));
+        root.appendChild(qWrap);
+      }
+
+      if (view === 'all' || view === 'aquachoice') {
+        const cGrid = el('div', { className: 'digital-two-col' });
+        cGrid.appendChild(buildBarSection('3. AquaChoice — ตู้ยอดนิยมโซนน้ำจืด', 'รวมโหวตทั้งหมด ' + fmtNum(c.totalVotes || 0) + ' โหวต (ตัดรอบเทสแล้ว)', (c.freshBest || []).slice(0, 8).map((x) => ({ label: x.name, value: x.votes })), '#0ea5e9'));
+        cGrid.appendChild(buildBarSection('3. AquaChoice — ตู้ยอดนิยมโซนน้ำเค็ม', 'อันดับตู้จัดแสดงที่นักท่องเที่ยวชื่นชอบสูงสุด', (c.saltBest || []).slice(0, 8).map((x) => ({ label: x.name, value: x.votes })), '#f59e0b'));
+        root.appendChild(cGrid);
+        const cFixGrid = el('div', { className: 'digital-two-col' });
+        cFixGrid.appendChild(buildBarSection('แท็กปัญหาที่ถูกแจ้งปรับปรุง (AquaChoice)', 'สรุปประเด็นที่นักท่องเที่ยวแนะนำให้ดูแลเพิ่มเติม', (c.fixTagSummary || []).slice(0, 6).map((x) => ({ label: x.tag, value: x.count })), '#ef4444'));
+        cFixGrid.appendChild(buildFeedbackCard('ข้อเสนอแนะจาก AquaChoice', 'aquachoice', c.feedbacks || []));
+        root.appendChild(cFixGrid);
+      }
+
+      if (view === 'all' || view === 'aquaseeker') {
+        const sWrap = el('div', { className: 'digital-two-col' });
+        const rk = s.rankCounts || { S: 0, A: 0, B: 0 };
+        sWrap.appendChild(buildBarSection('4. AquaSeeker — สถิติการเล่น ผ่าน และ Rank', 'อัตราผ่าน ' + (s.passRate || 0) + '% • เวลาเฉลี่ย ' + fmtNum(s.avgDurationSec || 0) + ' วินาที • ดาวเฉลี่ย ' + (s.avgRating || '-'), [
+          { label: 'เริ่มเล่นทั้งหมด', value: s.totalStarted || 0 },
+          { label: 'ผ่านภารกิจ', value: s.totalPassed || 0 },
+          { label: 'Rank S', value: rk.S || 0 },
+          { label: 'Rank A', value: rk.A || 0 },
+          { label: 'Rank B', value: rk.B || 0 }
+        ], '#6366f1'));
+        sWrap.appendChild(buildFeedbackCard('ข้อเสนอแนะ AquaSeeker', 'aquaseeker', s.feedbacks || []));
+        root.appendChild(sWrap);
+      }
+    }
+
+    async function loadDigitalStats(opts = {}) {
+      if (!getApiUrl() || !getActiveSsoToken()) return null;
+      if (opts.mode) digitalState.mode = opts.mode;
+      if (opts.month) digitalState.month = opts.month;
+      if (opts.date) digitalState.date = opts.date;
+      if (opts.from) digitalState.from = opts.from;
+      if (opts.to) digitalState.to = opts.to;
+      syncDigitalFilterInputs();
+      digitalState.loading = true;
+      if (!opts.silent) renderDigitalPanel();
+      try {
+        const payload = {
+          mode: digitalState.mode,
+          month: digitalState.month,
+          date: digitalState.date,
+          from: digitalState.from,
+          to: digitalState.to
+        };
+        if (opts.nocache) payload.nocache = '1';
+        const data = await callApi('digitalStats', payload);
+        digitalState.currentData = data;
+        if (digitalState.mode === 'month' && data.range && data.range.month) {
+          digitalState.monthlyCache[data.range.month] = data;
+        }
+        applyDigitalPermissions();
+        renderOverviewDigital();
+        renderDigitalPanel();
+        return data;
+      } catch (err) {
+        console.error('[DigitalStats]', err);
+        if (!opts.silent) showToast(err.message || 'โหลดข้อมูลกิจกรรมดิจิทัลไม่สำเร็จ', 'err');
+        return null;
+      } finally {
+        digitalState.loading = false;
       }
     }
 
@@ -3351,6 +3893,71 @@
         return s;
       }
 
+      function buildSectionDigital(secNo) {
+        const dig = digitalState.monthlyCache[state.monthKey];
+        if (!dig) return '';
+        const v = dig.visitor || {};
+        const q = dig.aquaquest || {};
+        const c = dig.aquachoice || {};
+        const sk = dig.aquaseeker || {};
+        const apps = v.apps || {};
+        const rk = sk.rankCounts || { S: 0, A: 0, B: 0 };
+
+        let s = pageBreakP();
+        s += pText(secNo + '. ผลการให้บริการผ่านสื่อดิจิทัลและกิจกรรมออนไลน์ ประจำเดือน ' + monthYearFull, { bold: true, size: 16, after: 100 });
+
+        let rows = '<w:tr>' +
+          tcXml('ระบบ / กิจกรรมออนไลน์', { w: 2600, jc: 'center', bold: true, size: 14 }) +
+          tcXml('ยอดผู้เข้าใช้งาน / เล่น', { w: 2050, jc: 'center', bold: true, size: 14 }) +
+          tcXml('รายละเอียดผลการดำเนินงาน', { w: 4100, jc: 'center', bold: true, size: 14 }) + '</w:tr>';
+
+        const appBreakdown = ['AquaCodex', 'AquaSeeker', 'AquaQuest', 'AquaChoice', 'AquaVoice']
+          .map((k) => k + ' ' + fmtNum(apps[k] || 0)).join(', ');
+        rows += '<w:tr>' +
+          tcXml('1. WaghorHub ฝั่งนักท่องเที่ยว', { w: 2600, bold: true, size: 14 }) +
+          tcXml(fmtNum(v.totalVisits || 0) + ' ครั้ง', { w: 2050, jc: 'center', size: 14 }) +
+          tcXml('คลิกเปิดแอปรวม ' + fmtNum(v.totalAppEvents || 0) + ' ครั้ง (' + appBreakdown + ')', { w: 4100, size: 14 }) + '</w:tr>';
+
+        rows += '<w:tr>' +
+          tcXml('2. เกมผจญภัย AquaQuest', { w: 2600, bold: true, size: 14 }) +
+          tcXml(fmtNum(q.totalStarted || 0) + ' ครั้ง', { w: 2050, jc: 'center', size: 14 }) +
+          tcXml('ผ่านครบ 7 ด่าน ' + fmtNum(q.totalPassed || 0) + ' ครั้ง (อัตราผ่าน ' + (q.passRate || 0) + '%) ดาวเฉลี่ย ' + (q.avgRating || '-'), { w: 4100, size: 14 }) + '</w:tr>';
+
+        const topF = (c.freshBest || []).slice(0, 3).map((x, i) => `${i + 1}.${x.name} (${fmtNum(x.votes)})`).join(', ') || '-';
+        const topS = (c.saltBest || []).slice(0, 3).map((x, i) => `${i + 1}.${x.name} (${fmtNum(x.votes)})`).join(', ') || '-';
+        rows += '<w:tr>' +
+          tcXml('3. โหวตตู้จัดแสดง AquaChoice', { w: 2600, bold: true, size: 14 }) +
+          tcXml(fmtNum(c.totalVotes || 0) + ' โหวต', { w: 2050, jc: 'center', size: 14 }) +
+          tcXml('ยอดนิยมน้ำจืด: ' + topF + ' | น้ำเค็ม: ' + topS, { w: 4100, size: 14 }) + '</w:tr>';
+
+        rows += '<w:tr>' +
+          tcXml('4. ภารกิจ AI AquaSeeker', { w: 2600, bold: true, size: 14 }) +
+          tcXml(fmtNum(sk.totalStarted || 0) + ' ครั้ง', { w: 2050, jc: 'center', size: 14 }) +
+          tcXml('ผ่านภารกิจ ' + fmtNum(sk.totalPassed || 0) + ' ครั้ง (อัตราผ่าน ' + (sk.passRate || 0) + '%) Rank S:' + fmtNum(rk.S || 0) + ' A:' + fmtNum(rk.A || 0) + ' B:' + fmtNum(rk.B || 0), { w: 4100, size: 14 }) + '</w:tr>';
+
+        s += tableXml(rows, [2600, 2050, 4100]);
+
+        const qFb = (q.feedbacks || []).filter((x) => !x.hidden).slice(0, 5);
+        const sFb = (sk.feedbacks || []).filter((x) => !x.hidden).slice(0, 5);
+        const cFb = (c.feedbacks || []).filter((x) => !x.hidden).slice(0, 5);
+        if (qFb.length || sFb.length || cFb.length) {
+          s += pText('ข้อเสนอแนะจากผู้ร่วมกิจกรรมดิจิทัล (คัดกรองแล้ว)', { bold: true, size: 15, before: 120, after: 40 });
+          if (qFb.length) {
+            s += pText('• AquaQuest:', { bold: true, indentLeft: 360, after: 20 });
+            qFb.forEach((f) => { s += pText('- ' + f.comment, { indentLeft: 720, after: 20 }); });
+          }
+          if (sFb.length) {
+            s += pText('• AquaSeeker:', { bold: true, indentLeft: 360, after: 20 });
+            sFb.forEach((f) => { s += pText('- ' + f.comment, { indentLeft: 720, after: 20 }); });
+          }
+          if (cFb.length) {
+            s += pText('• AquaChoice:', { bold: true, indentLeft: 360, after: 20 });
+            cFb.forEach((f) => { s += pText('- ' + f.comment, { indentLeft: 720, after: 20 }); });
+          }
+        }
+        return s;
+      }
+
       function buildSectionStaff(secNo) {
         let s = pageBreakP();
         s += pText(secNo + '. บุคลากรงานส่งเสริมวิชาการและพัฒนาสื่อ', { bold: true, size: 16, after: 100 });
@@ -3372,6 +3979,7 @@
         body += buildSectionAdmin(++sec);
         body += buildSectionFacebook(++sec);
         body += buildSectionTourTable(++sec);
+        if (digitalState.monthlyCache[state.monthKey]) body += buildSectionDigital(++sec);
         if (state.dev.enabled) body += buildSectionDev(++sec);
         body += buildSectionProblems(++sec);
         body += buildSectionSatisfaction(++sec);
@@ -3382,6 +3990,7 @@
         body += buildSectionAdmin(++sec);
         body += buildSectionFacebook(++sec);
         body += buildSectionTourTable(++sec);
+        if (digitalState.monthlyCache[state.monthKey]) body += buildSectionDigital(++sec);
         if (state.dev.enabled) body += buildSectionDev(++sec);
         body += buildSectionStaff(++sec);
       }
@@ -3429,7 +4038,11 @@
       ].concat(mediaFiles));
     }
 
-    function exportWord(mode) {
+    async function exportWord(mode) {
+      if (!digitalState.canExport) {
+        showToast('บัญชีสิทธิ์ดูอย่างเดียว (VIEW) ไม่สามารถส่งออกไฟล์ Word ได้', 'err');
+        return;
+      }
       const isDir = mode === 'director';
       const btn = isDir ? $('btnExportDirector') : $('btnExportHead');
       const iconName = isDir ? 'landmark' : 'file-text';
@@ -3437,6 +4050,9 @@
       lockButtonBusy(btn, 'กำลังสร้างไฟล์...');
       setActivity(isDir ? 'director' : 'sync');
       try {
+        if (!digitalState.monthlyCache[state.monthKey] && getApiUrl() && getActiveSsoToken()) {
+          await loadDigitalStats({ mode: 'month', month: state.monthKey, silent: true });
+        }
         const bytes = buildDocxBytes(mode);
         const blob = new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
         const url = URL.createObjectURL(blob);
@@ -3693,6 +4309,57 @@
           showToast('เชื่อมต่อไม่สำเร็จ: ' + err.message, 'err');
         }
       });
+
+      // Digital & Online Activities tab controls
+      document.querySelectorAll('.digital-pill[data-dig-mode]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          digitalState.mode = btn.getAttribute('data-dig-mode') || 'month';
+          syncDigitalFilterInputs();
+        });
+      });
+      document.querySelectorAll('.digital-subtab[data-dig-view]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          digitalState.activeView = btn.getAttribute('data-dig-view') || 'all';
+          renderDigitalPanel();
+        });
+      });
+      document.querySelectorAll('.digital-kpi-card[data-jump-digital]').forEach((card) => {
+        card.addEventListener('click', () => {
+          digitalState.activeView = card.getAttribute('data-jump-digital') || 'all';
+          switchTab('digital');
+          renderDigitalPanel();
+        });
+      });
+      if ($('btnOpenDigitalTab')) {
+        $('btnOpenDigitalTab').addEventListener('click', () => {
+          digitalState.activeView = 'all';
+          switchTab('digital');
+          if (!digitalState.currentData) loadDigitalStats({ mode: 'month', month: state.monthKey });
+          else renderDigitalPanel();
+        });
+      }
+      if ($('btnOverviewDigitalRefresh')) {
+        $('btnOverviewDigitalRefresh').addEventListener('click', () => {
+          loadDigitalStats({ mode: 'month', month: state.monthKey, nocache: true });
+        });
+      }
+      if ($('btnDigitalRefresh')) {
+        $('btnDigitalRefresh').addEventListener('click', () => {
+          loadDigitalStats({ nocache: true });
+        });
+      }
+      if ($('btnDigitalApply')) {
+        $('btnDigitalApply').addEventListener('click', () => {
+          loadDigitalStats({
+            mode: digitalState.mode,
+            month: $('digMonthInput') ? $('digMonthInput').value : digitalState.month,
+            date: $('digDayInput') ? $('digDayInput').value : digitalState.date,
+            from: $('digFromInput') ? $('digFromInput').value : digitalState.from,
+            to: $('digToInput') ? $('digToInput').value : digitalState.to
+          });
+        });
+      }
+      syncDigitalFilterInputs();
     }
 
     function initAuth() {
